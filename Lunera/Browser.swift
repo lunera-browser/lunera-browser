@@ -13,6 +13,7 @@ final class Browser: ObservableObject {
   let icons: SiteIcons
   let downloads: Downloads
   private let dataStore: WKWebsiteDataStore
+  private var warm: WKWebView?
 
   @Published private(set) var spaces: [Space]
   @Published private(set) var tabs: [Tab] = []
@@ -34,8 +35,25 @@ final class Browser: ObservableObject {
     tabs = (s?.tabs ?? []).map { r in
       Tab(browser: self, id: r.id, url: r.url, title: r.title, space: list.contains { $0.id == r.space } ? r.space : list[0].id)
     }
+    Marks.add("Start")
     ensureTab()
     refreshBlocker(reload: false)
+    Task { @MainActor [weak self] in
+      try? await Task.sleep(nanoseconds: 300_000_000)
+      self?.warmUp()
+      try? await Task.sleep(nanoseconds: 60_000_000_000)
+      self?.warm = nil
+    }
+  }
+
+  // Startet die WebKit-Prozesse, solange noch die Startseite steht.
+  private func warmUp() {
+    guard warm == nil, tabs.allSatisfy({ $0.view == nil }) else { return }
+    let c = WKWebViewConfiguration()
+    c.websiteDataStore = dataStore
+    let w = WKWebView(frame: .zero, configuration: c)
+    w.loadHTMLString("", baseURL: nil)
+    warm = w
   }
 
   // MARK: Tabs

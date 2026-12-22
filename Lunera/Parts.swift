@@ -76,7 +76,7 @@ struct Segments<T: Hashable>: View {
           Text(o.1).typo(.body, .medium).lineLimit(1).minimumScaleFactor(0.8)
             .foregroundStyle(value == o.0 ? p.text : p.text2)
             .frame(maxWidth: .infinity, minHeight: 40)
-            .background(value == o.0 ? p.strong : .clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .background(value == o.0 ? p.raised : .clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

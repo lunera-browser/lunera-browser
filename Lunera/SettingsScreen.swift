@@ -118,6 +118,7 @@ private struct BlockerRows: View {
       Text(title).typo(.body).foregroundStyle(p.text)
     }
     .tint(p.accent)
+    .padding(.trailing, 2)
     .frame(minHeight: 44)
   }
 }

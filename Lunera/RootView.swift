@@ -94,14 +94,13 @@ struct TabScreen: View {
     .ignoresSafeArea(.keyboard)
   }
 
-  @ViewBuilder
   private func page(inset: CGFloat) -> some View {
-    if tab.url == nil {
-      StartScreen(search: search)
-    } else {
-      ZStack {
-        if let v = tab.view { WebHost(view: v, inset: inset).id(tab.id) }
-        if let f = tab.failure { FailureScreen(tab: tab, failure: f) }
+    ZStack {
+      WebHost(view: tab.url == nil ? nil : tab.view, inset: inset)
+      if tab.url == nil {
+        StartScreen(search: search)
+      } else if let f = tab.failure {
+        FailureScreen(tab: tab, failure: f)
       }
     }
   }
@@ -200,12 +199,13 @@ struct TabScreen: View {
       .accessibilityLabel(tab.loading ? s.t("Anhalten", "Stop") : s.t("Neu laden", "Reload"))
     }
     .frame(height: GlassMode.on ? 44 : 40)
-    .overlay(alignment: .bottom) { if GlassMode.on { progress.padding(.horizontal, 16) } }
+    .overlay(alignment: .bottom) { if GlassMode.on { progress.clipShape(Capsule()).padding(.horizontal, 18).padding(.bottom, 4) } }
   }
 }
 
+// Alle wachen Seiten bleiben in einer Flaeche, sichtbar ist nur die gewaehlte.
 struct WebHost: UIViewRepresentable {
-  let view: WKWebView
+  let view: WKWebView?
   let inset: CGFloat
   var top: CGFloat = 0
 
@@ -213,7 +213,6 @@ struct WebHost: UIViewRepresentable {
   final class Container: UIView {
     weak var web: WKWebView?
     var top: CGFloat = 0, bar: CGFloat = 0
-    private var applied: UIEdgeInsets?
 
     override func didMoveToWindow() {
       super.didMoveToWindow()
@@ -233,8 +232,7 @@ struct WebHost: UIViewRepresentable {
     func fit() {
       guard #available(iOS 26.0, *), GlassMode.on, let web, let window else { return }
       let edges = UIEdgeInsets(top: top, left: 0, bottom: bar > 0 ? bar + window.safeAreaInsets.bottom : 0, right: 0)
-      guard edges != applied else { return }
-      applied = edges
+      guard web.obscuredContentInsets != edges else { return }
       web.scrollView.contentInsetAdjustmentBehavior = .never
       web.scrollView.contentInset = edges
       web.scrollView.verticalScrollIndicatorInsets = edges
@@ -252,12 +250,13 @@ struct WebHost: UIViewRepresentable {
     c.top = top
     c.bar = inset
     c.web = view
+    if let view, view.superview !== c {
+      view.frame = c.bounds
+      view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+      c.addSubview(view)
+    }
+    for v in c.subviews where v.isHidden != (v !== view) { v.isHidden = v !== view }
     c.fit()
-    guard view.superview !== c else { return }
-    c.subviews.forEach { $0.removeFromSuperview() }
-    view.frame = c.bounds
-    view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-    c.addSubview(view)
   }
 }
 

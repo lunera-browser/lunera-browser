@@ -85,9 +85,9 @@ struct Pair {
 
 struct Palette {
   let tint: Tint
-  let bgPair, surfacePair, strongPair, fieldPair, edgePair, textPair, text2Pair, text3Pair, accentPair: Pair
+  let bgPair, surfacePair, strongPair, fieldPair, raisedPair, edgePair, textPair, text2Pair, text3Pair, accentPair: Pair
 
-  let bg, surface, strong, field, edge, text, text2, text3, accent, mark, danger: Color
+  let bg, surface, strong, field, raised, edge, text, text2, text3, accent, mark, danger: Color
 
   static let markPair = Pair(0x3F4A52, 0xB9C3CA)
   static let dangerPair = Pair(0xA3231A, 0xFFA59C)
@@ -110,6 +110,7 @@ struct Palette {
       surfacePair = Pair(0xEEF1F3, 0x181D23)
       strongPair = Pair(0xF9FAFB, 0x20262D)
       fieldPair = Pair(0xD4DAE0, 0x282F37)
+      raisedPair = Pair(0xF9FAFB, 0x434D58)
       edgePair = Pair(RGBA(20 / 255, 35 / 255, 50 / 255, 0.14), RGBA(hex: 0x353D45))
       textPair = Pair(0x121A22, 0xE6EAED)
       text2Pair = Pair(0x36424D, 0xB9C3CA)
@@ -120,6 +121,7 @@ struct Palette {
       surfacePair = Pair(RGBA(h: 66, s: 30, l: 92), c(8, 16))
       strongPair = Pair(RGBA(h: 62, s: 36, l: 95), c(8, 20))
       fieldPair = Pair(c(20, 80), c(8, 20))
+      raisedPair = Pair(RGBA(h: 62, s: 36, l: 95), c(8, 32))
       edgePair = Pair(RGBA(0, 0, 0, 0.12), RGBA(1, 1, 1, 0.10))
       textPair = Pair(c(14, 16), RGBA(h: 60, s: 12, l: 85))
       text2Pair = Pair(c(10, 28), RGBA(h: 60, s: 8, l: 70))
@@ -130,6 +132,7 @@ struct Palette {
       surfacePair = Pair(c(sl, 96), c(s, 15))
       strongPair = Pair(c(sl, 98), c(s, 19))
       fieldPair = Pair(c(sl, 82), c(s, 19))
+      raisedPair = Pair(c(sl, 98), c(s, 31))
       edgePair = Pair(RGBA(0, 0, 0, 0.12), RGBA(1, 1, 1, 0.10))
       textPair = Pair(c(12, 10), c(8, 93))
       text2Pair = Pair(c(8, 28), c(6, 71))
@@ -140,6 +143,7 @@ struct Palette {
     surface = surfacePair.color
     strong = strongPair.color
     field = fieldPair.color
+    raised = raisedPair.color
     edge = edgePair.color
     text = textPair.color
     text2 = text2Pair.color

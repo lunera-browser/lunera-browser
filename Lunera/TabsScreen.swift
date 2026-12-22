@@ -184,6 +184,7 @@ struct SpaceEditor: View {
   private var exists: Bool { browser.spaces.contains { $0.id == space.id } }
   private var trimmed: String { String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(60)) }
   private var isHome: Bool { space.id == Space.homeID }
+  private var blocked: Bool { trimmed.isEmpty && !isHome }
 
   var body: some View {
     VStack(spacing: 0) {
@@ -220,13 +221,12 @@ struct SpaceEditor: View {
             browser.save(space)
             dismiss()
           } label: {
-            Text(exists ? s.t("Speichern", "Save") : s.t("Erstellen", "Create")).typo(.body, .semibold).foregroundStyle(p.bg)
+            Text(exists ? s.t("Speichern", "Save") : s.t("Erstellen", "Create")).typo(.body, .semibold).foregroundStyle(blocked ? p.text3 : p.bg)
               .frame(maxWidth: .infinity, minHeight: 48)
-              .background(p.text, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+              .background(blocked ? p.field : p.text, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
           }
           .buttonStyle(.plain)
-          .disabled(trimmed.isEmpty && !isHome)
-          .opacity(trimmed.isEmpty && !isHome ? 0.45 : 1)
+          .disabled(blocked)
           .accessibilityIdentifier("space-sichern")
           if exists, let target = browser.neighbour(of: space) {
             Button { asking = true } label: {

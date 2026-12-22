@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import WebKit
 
@@ -90,7 +91,7 @@ enum BlockRules {
         "action": ["type": "ignore-previous-rules"],
       ])
     }
-    guard let data = try? JSONSerialization.data(withJSONObject: rules) else { return nil }
+    guard let data = try? JSONSerialization.data(withJSONObject: rules, options: .sortedKeys) else { return nil }
     return String(data: data, encoding: .utf8)
   }
 }
@@ -100,11 +101,28 @@ final class Blocker: ObservableObject {
   @Published private(set) var failed = false
   private(set) var list: WKContentRuleList?
   private var ready = false
+  private var late = false
   private var waiting: [() -> Void] = []
   private var generation = 0
 
   func whenReady(_ run: @escaping () -> Void) {
-    if ready { run() } else { waiting.append(run) }
+    if ready || late { return run() }
+    waiting.append(run)
+    guard waiting.count == 1 else { return }
+    // Haengt der Aufbau der Regeln, laedt die Seite trotzdem.
+    Task { @MainActor [weak self] in
+      try? await Task.sleep(nanoseconds: 5_000_000_000)
+      guard let self, !self.ready else { return }
+      self.late = true
+      Marks.add("Blocker zu spaet")
+      self.release()
+    }
+  }
+
+  private func release() {
+    let run = waiting
+    waiting = []
+    run.forEach { $0() }
   }
 
   func rebuild(_ s: Settings, done: @escaping () -> Void) {
@@ -114,11 +132,38 @@ final class Blocker: ObservableObject {
       finish(nil, failed: false, done)
       return
     }
-    WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "lunera", encodedContentRuleList: json) { [weak self] list, error in
+    let id = "lunera-" + SHA256.hash(data: Data(json.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
+    WKContentRuleListStore.default().lookUpContentRuleList(forIdentifier: id) { [weak self] list, _ in
+      MainActor.assumeIsolated {
+        guard let self, self.generation == mine else { return }
+        if let list {
+          Marks.add("Blocker aus Speicher")
+          self.finish(list, failed: false, done)
+        } else {
+          self.compile(id, json, mine, done)
+        }
+      }
+    }
+  }
+
+  private func compile(_ id: String, _ json: String, _ mine: Int, _ done: @escaping () -> Void) {
+    WKContentRuleListStore.default().compileContentRuleList(forIdentifier: id, encodedContentRuleList: json) { [weak self] list, error in
       MainActor.assumeIsolated {
         guard let self, self.generation == mine else { return }
         if let error { NSLog("Werbeblocker: %@", String(describing: error)) }
+        Marks.add("Blocker gebaut")
         self.finish(list ?? self.list, failed: list == nil, done)
+        if list != nil { self.removeOld(keep: id) }
+      }
+    }
+  }
+
+  private func removeOld(keep id: String) {
+    WKContentRuleListStore.default().getAvailableContentRuleListIdentifiers { ids in
+      MainActor.assumeIsolated {
+        for old in ids ?? [] where old != id && old.hasPrefix("lunera") {
+          WKContentRuleListStore.default().removeContentRuleList(forIdentifier: old) { _ in }
+        }
       }
     }
   }
@@ -128,9 +173,7 @@ final class Blocker: ObservableObject {
     self.failed = failed
     done()
     ready = true
-    let run = waiting
-    waiting = []
-    run.forEach { $0() }
+    release()
   }
 
   func attach(to c: WKUserContentController) {

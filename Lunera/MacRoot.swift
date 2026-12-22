@@ -109,16 +109,15 @@ private struct MacPage: View {
 
   var body: some View {
     ZStack(alignment: .top) {
+      ZStack {
+        WebHost(view: tab.url == nil ? nil : tab.view, inset: 0, top: GlassMode.on ? 60 : 0)
+        if tab.url != nil, let f = tab.failure { FailureScreen(tab: tab, failure: f) }
+      }
+      .padding(.leading, lead)
+      .padding(.top, GlassMode.on ? 0 : 60)
       if tab.url == nil {
         if s.backdrop == .stripes { Stripes(scale: 1) }
         start.padding(.leading, lead)
-      } else {
-        ZStack {
-          if let v = tab.view { WebHost(view: v, inset: 0, top: GlassMode.on ? 60 : 0).id(tab.id) }
-          if let f = tab.failure { FailureScreen(tab: tab, failure: f) }
-        }
-        .padding(.leading, lead)
-        .padding(.top, GlassMode.on ? 0 : 60)
       }
       bar.padding(.leading, lead)
     }

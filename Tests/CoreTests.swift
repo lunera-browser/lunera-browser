@@ -46,6 +46,7 @@ final class CoreTests: XCTestCase {
         for (n, c) in [("text", p.textPair), ("text2", p.text2Pair)] {
           for g in grounds { XCTAssertGreaterThanOrEqual(c.value(dark: dark).contrast(g), 4.5, "\(t) \(n) dark=\(dark)") }
         }
+        XCTAssertGreaterThanOrEqual(p.textPair.value(dark: dark).contrast(p.raisedPair.value(dark: dark)), 4.5, "\(t) raised dark=\(dark)")
         XCTAssertGreaterThanOrEqual(p.text3Pair.value(dark: dark).contrast(p.fieldPair.value(dark: dark)), 4.5, "\(t) text3 dark=\(dark)")
         XCTAssertGreaterThanOrEqual(Palette.dangerPair.value(dark: dark).contrast(p.bgPair.value(dark: dark)), 4.5, "\(t) danger dark=\(dark)")
       }

@@ -145,10 +145,12 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private func start(_ u: URL) {
     pending = u
     loading = true
+    Marks.add("Aufruf")
     browser.blocker.whenReady { [weak self] in
       guard let self, self.pending == u, let w = self.view else { return }
       self.pending = nil
       self.browser.blocker.attach(to: w.configuration.userContentController)
+      Marks.add("Anfrage an WebKit")
       w.load(URLRequest(url: u))
     }
   }
@@ -238,9 +240,11 @@ extension Tab: WKNavigationDelegate {
 
   func webView(_ w: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
     failure = nil
+    Marks.add("WebKit laedt")
   }
 
   func webView(_ w: WKWebView, didCommit navigation: WKNavigation!) {
+    Marks.add("Inhalt da")
     guard let u = w.url, u.absoluteString != "about:blank" else { return }
     if url != u { url = u }
     if let t = w.title, !t.isEmpty { title = t }

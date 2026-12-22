@@ -79,7 +79,7 @@ struct LibraryScreen: View {
           ForEach(list) { d in
             Section {
               ForEach(d.visits) { v in
-                row(v.url, v.title, time(v.date) + "  " + Address.display(v.url)) { store.removeVisit(v.id) }
+                row(v.url, v.title, detail(v)) { store.removeVisit(v.id) }
               }
             } header: {
               Text(d.name).typo(.meta, .semibold).foregroundStyle(p.text2).textCase(nil)
@@ -111,6 +111,11 @@ struct LibraryScreen: View {
     }
   }
 
+  private func detail(_ v: Visit) -> String {
+    let host = Address.display(v.url)
+    return Address.title(v.title, v.url) == host ? time(v.date) : time(v.date) + "  " + host
+  }
+
   private func time(_ d: Date) -> String {
     d.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: s.locale))
   }
@@ -134,7 +139,8 @@ struct LibraryScreen: View {
 
 struct PlainList: ViewModifier {
   func body(content: Content) -> some View {
-    content.listStyle(.plain).scrollContentBackground(.hidden).scrollDismissesKeyboard(.immediately)
+    let list = content.listStyle(.plain).scrollContentBackground(.hidden).scrollDismissesKeyboard(.immediately)
+    if #available(iOS 17.0, *) { list.listSectionSpacing(0).contentMargins(.top, 0, for: .scrollContent) } else { list }
   }
 }
 
@@ -170,11 +176,11 @@ struct BookmarkEditor: View {
             store.updateBookmark(Bookmark(id: bookmark.id, url: url, title: title.trimmingCharacters(in: .whitespacesAndNewlines)))
             dismiss()
           } label: {
-            Text(s.t("Speichern", "Save")).typo(.body, .semibold).foregroundStyle(p.bg)
+            Text(s.t("Speichern", "Save")).typo(.body, .semibold).foregroundStyle(url == nil ? p.text3 : p.bg)
               .frame(maxWidth: .infinity, minHeight: 48)
-              .background(p.text, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+              .background(url == nil ? p.field : p.text, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
           }
-          .buttonStyle(.plain).disabled(url == nil).opacity(url == nil ? 0.45 : 1).padding(.top, 8)
+          .buttonStyle(.plain).disabled(url == nil).padding(.top, 8)
         }
         .padding(.horizontal, 16).padding(.bottom, 24)
       }

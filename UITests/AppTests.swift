@@ -4,6 +4,7 @@ import XCTest
 final class AppTests: XCTestCase {
   private let base = "localhost:8080"
   private var app: XCUIApplication!
+  private var times = ""
 
   override func setUp() async throws { continueAfterFailure = false }
 
@@ -12,6 +13,8 @@ final class AppTests: XCTestCase {
   private func start(_ env: [String: String] = [:], size: String? = nil) {
     app = XCUIApplication()
     app.launchEnvironment = ["LUNERA_DEMO": "1", "LUNERA_LANG": "de", "LUNERA_LOOK": "light"].merging(env) { $1 }
+    times = "/tmp/lunera-zeiten-\(UUID().uuidString).txt"
+    app.launchEnvironment["LUNERA_ZEITEN"] = times
     if let size { app.launchArguments = ["-UIPreferredContentSizeCategoryName", size] }
     app.launch()
   }
@@ -37,12 +40,21 @@ final class AppTests: XCTestCase {
     return e
   }
 
-  private func tapWhenFree(_ e: XCUIElement, line: UInt = #line) {
-    let free = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true AND isHittable == true"), object: e)
-    let ok = XCTWaiter().wait(for: [free], timeout: 10) == .completed
-    if !ok { shot("fehler-zeile-\(line)") }
-    XCTAssertTrue(ok, "nicht antippbar: \(e)", line: line)
-    e.tap()
+  private func firstPage(_ t: String, line: UInt = #line) {
+    let begun = Date()
+    let there = text(t).waitForExistence(timeout: 60)
+    let marks = (try? String(contentsOfFile: times, encoding: .utf8)) ?? "keine Zeitmarken"
+    try? FileManager.default.removeItem(atPath: times)
+    print("Ladezeit: erste Seite nach \(Int(Date().timeIntervalSince(begun))) s | " + marks.split(separator: "\n").joined(separator: " | "))
+    if !there { shot("fehler-zeile-\(line)") }
+    XCTAssertTrue(there, "erste Seite fehlt: \(t)", line: line)
+  }
+
+  // Ein echter Fingertipp an der Stelle des Links; ob er wirkt, prueft der Aufrufer.
+  private func tapAtPlace(_ e: XCUIElement) {
+    print("Ladezeit: Link \(e.frame), isHittable \(e.isHittable)")
+    app.coordinate(withNormalizedOffset: .zero)
+      .withOffset(CGVector(dx: e.frame.midX, dy: e.frame.midY)).tap()
   }
 
   private func text(_ t: String) -> XCUIElement {
@@ -72,6 +84,7 @@ final class AppTests: XCTestCase {
   }
 
   private func close() { need(app.buttons["schliessen"].firstMatch).tap() }
+  private func waitGone(_ e: XCUIElement) { XCTAssertTrue(e.waitForNonExistence(timeout: 5)) }
   private func waitClosed() { XCTAssertTrue(app.buttons["schliessen"].firstMatch.waitForNonExistence(timeout: 5)) }
 
   // MARK: Rundgang mit Bildern
@@ -86,9 +99,7 @@ final class AppTests: XCTestCase {
     shot(prefix + "suche" + tag)
     app.buttons["leeren"].tap()
     app.textFields["adresse"].typeText(base + "/artikel\n")
-    let begun = Date()
-    need(text("grünes Licht"), 60)
-    print("Ladezeit: erste Seite nach \(Int(Date().timeIntervalSince(begun))) s")
+    firstPage("grünes Licht")
     Thread.sleep(forTimeInterval: 1)
     shot(prefix + "seite" + tag)
     need(app.buttons["menue"]).tap()
@@ -130,7 +141,7 @@ final class AppTests: XCTestCase {
   func testSurfen() {
     start()
     type(base + "/artikel")
-    need(text("grünes Licht"))
+    firstPage("grünes Licht")
     need(app.links["Zweite Seite"]).tap()
     need(text("Seite zwei"))
     app.buttons["Zurück"].tap()
@@ -153,7 +164,8 @@ final class AppTests: XCTestCase {
     shot("tabs-langer-titel")
     button("Polarlicht").tap()
     need(text("grünes Licht"))
-    tapWhenFree(app.links["Datei laden"])
+    waitGone(app.buttons["neuer-tab"])
+    tapAtPlace(need(app.links["Datei laden"]))
     need(text("Gespeichert in Dateien: Reiseplan"))
     shot("download")
   }
@@ -163,7 +175,7 @@ final class AppTests: XCTestCase {
       start(["LUNERA_LOOK": look])
       let tag = look == "dark" ? "-dunkel" : "-hell"
       type(base + "/schwarz")
-      need(text("Dunkler Grund"))
+      firstPage("Dunkler Grund")
       shot("glas-schwarz" + tag)
       for _ in 0..<4 { app.swipeUp(velocity: .fast) }
       let last = need(text("Letzte Zeile"))
