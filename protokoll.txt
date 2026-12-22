@@ -1,0 +1,73 @@
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-22 10:43:56.918 system_profiler[4249:18247] Device PreExisted [00000001000002e1] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 10:44:13 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 10:44:13 Datei ==
+-rw-r--r--  1 runner  staff  94527906 Dec 22 10:43 /Users/runner/Downloads/Lunera-0.8.9-macos.dmg
+58fb1f01e56226ffadb133e3f51d6f87037726f2eace9e942542ac4df7731705  /Users/runner/Downloads/Lunera-0.8.9-macos.dmg
+verified   CRC32 $7B83A84A
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.8.9-macos.dmg" is VALID
+	Compressed Ratio: 0.29044161615398656
+Format: ULMO
+
+== 10:44:25 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 10:44:25 Als Download markieren und oeffnen ==
+com.apple.diskimages.recentcksum: i:12887877954 on EC52D3DE-1EB4-3FE8-94C5-3846CFFEFEAE @ 1797936180 - CRC32:$7B83A84A
+com.apple.quarantine: 0083;6b2a5489;Safari;B71B80A4-7D5C-46FA-B89B-DD97C772D4FE
+.github/lunera/verify.sh: line 12:  4744 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$s" "$@"
+ZEITGRENZE 45 s: /usr/bin/open
+Window Server | Menubar | ["Height": 30.0, "Y": 0.0, "Width": 1920.0, "X": 1680.0]
+Window Server | Menubar | ["Height": 30.0, "Y": 0.0, "Width": 1680.0, "X": 0.0]
+Dock | Dock | ["Height": 1080.0, "Y": 0.0, "Width": 1920.0, "X": 0.0]
+CoreServicesUIAgent |  | ["Height": 300.0, "Y": 189.0, "Width": 260.0, "X": 710.0]
+[CoreServicesUIAgent] TEXT: “Lunera-0.8.9-macos.dmg” Not Opened
+[CoreServicesUIAgent] TEXT: Apple could not verify “Lunera-0.8.9-macos.dmg” is free of malware that may harm your Mac or compromise your privacy.
+[CoreServicesUIAgent] KNOPF: missing value
+[CoreServicesUIAgent] KNOPF: Move to Trash
+[CoreServicesUIAgent] KNOPF: Done
+[CoreServicesUIAgent] 
+Volume: 
+ls: : No such file or directory
+find: : No such file or directory
+
+== 10:45:30 Nach Programme ziehen (Finder) ==
+57:62: execution error: An error of type -4960 has occurred. (-4960)
+xattr: /Applications/: No such xattr: com.apple.quarantine
+
+== 10:45:30 Info ==
+CFBundleName: Print: Entry, ":CFBundleName", Does Not Exist File Doesn't Exist, Will Create: /Applications//Contents/Info.plist 
+CFBundleDisplayName: Print: Entry, ":CFBundleDisplayName", Does Not Exist File Doesn't Exist, Will Create: /Applications//Contents/Info.plist 
+CFBundleIdentifier: Print: Entry, ":CFBundleIdentifier", Does Not Exist File Doesn't Exist, Will Create: /Applications//Contents/Info.plist 
+CFBundleShortVersionString: Print: Entry, ":CFBundleShortVersionString", Does Not Exist File Doesn't Exist, Will Create: /Applications//Contents/Info.plist 
+CFBundleVersion: Print: Entry, ":CFBundleVersion", Does Not Exist File Doesn't Exist, Will Create: /Applications//Contents/Info.plist 
+CFBundleGetInfoString: Print: Entry, ":CFBundleGetInfoString", Does Not Exist File Doesn't Exist, Will Create: /Applications//Contents/Info.plist 
+LSMinimumSystemVersion: Print: Entry, ":LSMinimumSystemVersion", Does Not Exist File Doesn't Exist, Will Create: /Applications//Contents/Info.plist 
+CFBundleIconFile: Print: Entry, ":CFBundleIconFile", Does Not Exist File Doesn't Exist, Will Create: /Applications//Contents/Info.plist 
+CFBundleIconName: Print: Entry, ":CFBundleIconName", Does Not Exist File Doesn't Exist, Will Create: /Applications//Contents/Info.plist 
+MozillaDeveloperRepoPath: Print: Entry, ":MozillaDeveloperRepoPath", Does Not Exist File Doesn't Exist, Will Create: /Applications//Contents/Info.plist 
+CFBundleLocalizations: Print: Entry, ":CFBundleLocalizations", Does Not Exist File Doesn't Exist, Will Create: /Applications//Contents/Info.plist 
+grep: /Applications//Contents/Resources/application.ini: No such file or directory
+grep: /Applications//Contents/Resources/*.ini: No such file or directory
+ 35G	/Applications/
+Warning: /Applications//Contents/Resources/firefox.icns not a valid file - skipping
+
+== 10:47:32 Architektur und fremde Pfade ==
