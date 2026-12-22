@@ -1,0 +1,13 @@
+  simulator:
+    name: simulator
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    environment:
+      xcode: "26.6"
+    scripts:
+      - name: Bilder aus dem iPhone-Simulator
+        script: bash codemagic/simulator.sh "$PWD/ergebnis/simulator" 960
+    artifacts:
+      - ergebnis/simulator/bilder/*.png
+      - ergebnis/simulator/log/*
+      - ergebnis/simulator/anhang-*/**

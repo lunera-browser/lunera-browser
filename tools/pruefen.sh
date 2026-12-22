@@ -2,10 +2,7 @@
 # Baut fuer den Simulator, startet den Demo-Server und laesst alle Tests laufen.
 set -uo pipefail
 log=aus/log; bilder="$PWD/aus/bilder"
-rt=$(xcrun simctl list runtimes -j | python3 -c "
-import json,sys
-r=[x for x in json.load(sys.stdin)['runtimes'] if x['isAvailable'] and x['platform']=='iOS']
-print(sorted(r,key=lambda x:[int(v) for v in x['version'].split('.')])[-1]['identifier'])")
+rt=$(bash tools/laufzeit.sh)
 neu() { xcrun simctl create "$1" "$2" "$rt"; }
 haupt=$(neu Lunera-Test com.apple.CoreSimulator.SimDeviceType.iPhone-17)
 klein=$(neu Lunera-Klein com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation) || klein=
