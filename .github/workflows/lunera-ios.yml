@@ -6,6 +6,7 @@ on:
 
 concurrency:
   group: lunera-ios
+  cancel-in-progress: true
 
 permissions:
   contents: write

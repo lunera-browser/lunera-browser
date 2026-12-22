@@ -27,9 +27,10 @@ lauf() {
   grep -E "Test Case .*(passed|failed)|error:|TEST " "$log/$n.log" | cut -c1-600 | tee "$log/$n-kurz.txt"
   return $r
 }
-ok=0
+ok=0; k=
+if [ -n "$klein" ]; then lauf klein "$klein" -only-testing:LuneraUITests/AppTests/testKlein & k=$!; fi
 lauf haupt "$haupt" -skip-testing:LuneraUITests/AppTests/testKlein || ok=1
-if [ -n "$klein" ]; then lauf klein "$klein" -only-testing:LuneraUITests/AppTests/testKlein || ok=1; fi
+if [ -n "$k" ]; then wait $k || ok=1; fi
 kill $server
 ls "$bilder" | wc -l
 exit $ok

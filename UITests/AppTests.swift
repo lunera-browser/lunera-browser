@@ -1,10 +1,11 @@
 import XCTest
 
+@MainActor
 final class AppTests: XCTestCase {
   private let base = "localhost:8080"
   private var app: XCUIApplication!
 
-  override func setUp() { continueAfterFailure = false }
+  override func setUp() async throws { continueAfterFailure = false }
 
   // MARK: Hilfen
 
