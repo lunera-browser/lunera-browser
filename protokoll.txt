@@ -1,0 +1,41 @@
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+x86_64
+6301 Dateien, davon 10 ersetzt, 1 neu
+/Users/runner/work/lunera-browser/lunera-browser/app/Lunera.app: replacing existing signature
+codesign: 0
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-22 11:42:51.569 system_profiler[1791:9138] Device PreExisted [00000001000002eb] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+probe.swift:3:26: warning: 'sharingServices(forItems:)' was deprecated in macOS 13.0: Use -[NSSharingServicePicker standardShareMenuItem] instead.
+1 | import AppKit
+2 | let t = Date()
+3 | let s = NSSharingService.sharingServices(forItems: [URL(string: "https://example.com/")!])
+  |                          `- warning: 'sharingServices(forItems:)' was deprecated in macOS 13.0: Use -[NSSharingServicePicker standardShareMenuItem] instead.
+4 | print("Dienste:", s.map { $0.menuItemTitle }, String(format: "%.1f s", Date().timeIntervalSince(t)))
+5 | 
+  112   03:20   0.0 /System/Library/CoreServices/iconservicesd
+  426   03:02   0.0 /System/Library/CoreServices/iconservicesagent
+  779   02:16   0.0 /System/Library/CoreServices/iconservicesagent
+-- ohne Lunera, 1
+Symbol: true 0.1 s
+Dienste: ["Add to Reading List", "AirDrop", "Mail", "Messages", "Notes", "Open in News", "Freeform", "Reminders"] 0.7 s
+-- Lunera, Menue wirklich geoeffnet
+ok   Teilen                             60 s: [['showing file-menu', 847], ['file-menu', 1125, 0, ['New Tab', 'New Window', 'New Smart Window', 'New Classic Window', 'New Private Window', 'Open Location…', 'Open File…', 'Close Tab', 'Close Window', 'Save Page As…', 'Page Setup…', 'Print…']], ['showing share-tab-url-item', 3211], ['share-tab-url-item', 3293, 8, ['Copy Link', 'Generate QR Code…', 'AirDrop', 'Mail', 'Messages', 'Notes', 'Open in News', 'Freeform', 'Reminders', 'More…']]] (66 s)
+Dienste: ["Add to Reading List", "AirDrop", "Mail", "Messages", "Notes", "Open in News", "Freeform", "Reminders"] 0.7 s
+-- ohne Lunera, 2
+Dienste: ["Add to Reading List", "AirDrop", "Mail", "Messages", "Notes", "Open in News", "Freeform", "Reminders"] 0.1 s
+-- Symboldienst neu gestartet
+Symbol: true 0.3 s
+Dienste: ["Add to Reading List", "AirDrop", "Mail", "Messages", "Notes", "Open in News", "Freeform", "Reminders"] 0.1 s
+-- Lunera danach
+ok   Teilen                             13 s: [['showing file-menu', 626], ['file-menu', 749, 0, ['New Tab', 'New Window', 'New Smart Window', 'New Classic Window', 'New Private Window', 'Open Location…', 'Open File…', 'Close Tab', 'Close Window', 'Save Page As…', 'Page Setup…', 'Print…']], ['showing share-tab-url-item', 3007], ['share-tab-url-item', 3083, 8, ['Copy Link', 'Generate QR Code…', 'AirDrop', 'Mail', 'Messages', 'Notes', 'Open in News', 'Freeform', 'Reminders', 'More…']]] (20 s)
