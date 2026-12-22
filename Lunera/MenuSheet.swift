@@ -1,0 +1,66 @@
+import SwiftUI
+
+struct MenuSheet: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @EnvironmentObject private var store: Store
+  @Environment(\.palette) private var p
+  @Environment(\.dismiss) private var dismiss
+  let go: (Panel) -> Void
+
+  var body: some View {
+    ScrollView {
+      VStack(spacing: 0) {
+        row("plus", s.t("Neuer Tab", "New tab")) { browser.newTab() }
+        if let tab = browser.current, let url = tab.url {
+          let marked = store.bookmark(for: url) != nil
+          row("bookmark", marked ? s.t("Lesezeichen entfernen", "Remove bookmark") : s.t("Lesezeichen hinzufügen", "Add bookmark")) {
+            store.toggleBookmark(url, title: tab.title)
+          }
+          row("upload", s.t("Seite teilen", "Share page"), after: true) { browser.share(url) }
+          row("search", s.t("Auf der Seite suchen", "Find on page"), after: true) { tab.find() }
+          row("monitor", tab.desktop ? s.t("Mobile Website", "Mobile website") : s.t("Desktop-Website", "Desktop website")) {
+            tab.setDesktop(!tab.desktop)
+          }
+          if s.blockAds || s.blockTrackers, BlockRules.cleanHost(url.host) != nil {
+            let allowed = browser.isAllowed(url)
+            row("shield", allowed ? s.t("Werbeblocker hier einschalten", "Turn ad blocker on here") : s.t("Werbeblocker hier ausschalten", "Turn ad blocker off here")) {
+              browser.setAllowed(!allowed, for: url)
+            }
+          }
+        }
+        Hairline().padding(.horizontal, 12).padding(.vertical, 8)
+        row("bookmark", s.t("Lesezeichen", "Bookmarks"), id: "m-lesezeichen") { go(.bookmarks) }
+        row("history", s.t("Verlauf", "History"), id: "m-verlauf") { go(.history) }
+        row("settings", s.t("Einstellungen", "Settings"), id: "m-einstellungen") { go(.settings) }
+      }
+      .padding(.horizontal, 8).padding(.top, 20).padding(.bottom, 8)
+    }
+    .scrollBounceBehavior(.basedOnSize)
+    .background(p.surface.ignoresSafeArea())
+    .presentationDetents(browser.current?.url == nil ? [.height(270)] : [.height(530), .large])
+    .presentationDragIndicator(.visible)
+    .presentationCornerRadius(14)
+  }
+
+  private func row(_ icon: String, _ label: String, id: String? = nil, after: Bool = false, action: @escaping () -> Void) -> some View {
+    Button {
+      if after {
+        dismiss()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: action)
+      } else {
+        action()
+        if id == nil { dismiss() }
+      }
+    } label: {
+      HStack(spacing: 14) {
+        Icon(icon).foregroundStyle(p.text2)
+        Text(label).typo(.body).foregroundStyle(p.text)
+        Spacer(minLength: 0)
+      }
+      .padding(.horizontal, 12).frame(minHeight: 48).contentShape(Rectangle())
+    }
+    .buttonStyle(Press())
+    .accessibilityIdentifier(id ?? "")
+  }
+}

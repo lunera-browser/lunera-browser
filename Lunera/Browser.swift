@@ -1,0 +1,292 @@
+import SwiftUI
+import UIKit
+import WebKit
+
+@MainActor
+final class Browser: ObservableObject {
+  static let liveLimit = 8
+  static let desktopAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15"
+
+  let settings: Settings
+  let store: Store
+  let blocker = Blocker()
+  let icons: SiteIcons
+  let downloads: Downloads
+  private let dataStore: WKWebsiteDataStore
+
+  @Published private(set) var spaces: [Space]
+  @Published private(set) var tabs: [Tab] = []
+  @Published private(set) var spaceID: String
+  @Published private var selected: [String: UUID] = [:]
+
+  init(settings: Settings, store: Store, icons: SiteIcons, dataStore: WKWebsiteDataStore) {
+    self.settings = settings
+    self.store = store
+    self.icons = icons
+    self.dataStore = dataStore
+    downloads = Downloads()
+    let s = store.loadSession()
+    var list = s?.spaces ?? []
+    if list.isEmpty { list = [Space(id: Space.homeID, icon: "home")] }
+    spaces = list
+    spaceID = list.contains { $0.id == s?.current } ? s!.current : list[0].id
+    selected = s?.selected ?? [:]
+    tabs = (s?.tabs ?? []).map { r in
+      Tab(browser: self, id: r.id, url: r.url, title: r.title, space: list.contains { $0.id == r.space } ? r.space : list[0].id)
+    }
+    ensureTab()
+    refreshBlocker(reload: false)
+  }
+
+  // MARK: Tabs
+
+  var spaceTabs: [Tab] { tabs(in: spaceID) }
+  func tabs(in id: String) -> [Tab] { tabs.filter { $0.space == id } }
+
+  var current: Tab? {
+    let list = spaceTabs
+    return list.first { $0.id == selected[spaceID] } ?? list.last
+  }
+
+  private func ensureTab() {
+    if spaceTabs.isEmpty {
+      let t = Tab(browser: self, space: spaceID)
+      tabs.append(t)
+      selected[spaceID] = t.id
+    }
+    current?.activate()
+    trim(Browser.liveLimit)
+  }
+
+  func select(_ tab: Tab) {
+    spaceID = tab.space
+    selected[tab.space] = tab.id
+    ensureTab()
+    persist()
+  }
+
+  func newTab(_ url: URL? = nil) {
+    if url == nil, let blank = spaceTabs.first(where: { $0.url == nil && $0.view == nil }) { return select(blank) }
+    let t = Tab(browser: self, url: url, space: spaceID)
+    tabs.append(t)
+    select(t)
+  }
+
+  @discardableResult
+  func insertTab(after tab: Tab, url: URL? = nil) -> Tab {
+    let t = Tab(browser: self, url: url, title: "", space: tab.space)
+    let i = tabs.firstIndex { $0 === tab } ?? tabs.count - 1
+    tabs.insert(t, at: i + 1)
+    persist()
+    return t
+  }
+
+  func close(_ tab: Tab) {
+    let list = tabs(in: tab.space)
+    if selected[tab.space] == tab.id, let i = list.firstIndex(where: { $0 === tab }) {
+      let next = i + 1 < list.count ? list[i + 1] : i > 0 ? list[i - 1] : nil
+      selected[tab.space] = next?.id
+    }
+    tab.sleep()
+    tabs.removeAll { $0 === tab }
+    ensureTab()
+    persist()
+  }
+
+  func closeOthers(than tab: Tab) {
+    selected[tab.space] = tab.id
+    tabs.filter { $0.space == tab.space && $0 !== tab }.forEach { $0.sleep() }
+    tabs.removeAll { $0.space == tab.space && $0 !== tab }
+    ensureTab()
+    persist()
+  }
+
+  func move(_ tab: Tab, to space: String) {
+    guard tab.space != space else { return }
+    let old = tab.space
+    if selected[old] == tab.id { selected[old] = nil }
+    objectWillChange.send()
+    tab.space = space
+    ensureTab()
+    persist()
+  }
+
+  func trim(_ limit: Int) {
+    let live = tabs.filter { $0.view != nil && $0 !== current }.sorted { $0.lastUsed > $1.lastUsed }
+    live.dropFirst(max(0, limit - 1)).forEach { $0.sleep() }
+  }
+
+  func open(_ url: URL) {
+    if let t = current { t.open(url) } else { newTab(url) }
+  }
+
+  // MARK: Spaces
+
+  var space: Space { spaces.first { $0.id == spaceID } ?? spaces[0] }
+
+  func name(_ s: Space) -> String {
+    !s.name.isEmpty ? s.name : s.id == Space.homeID ? settings.t("Persönlich", "Personal") : "Space"
+  }
+
+  func select(space id: String) {
+    guard spaces.contains(where: { $0.id == id }) else { return }
+    spaceID = id
+    ensureTab()
+    persist()
+  }
+
+  func save(_ s: Space) {
+    if let i = spaces.firstIndex(where: { $0.id == s.id }) {
+      spaces[i] = s
+      persist()
+    } else {
+      spaces.append(s)
+      select(space: s.id)
+    }
+  }
+
+  func neighbour(of s: Space) -> Space? {
+    guard let i = spaces.firstIndex(where: { $0.id == s.id }), spaces.count > 1 else { return nil }
+    return i > 0 ? spaces[i - 1] : spaces[1]
+  }
+
+  func delete(_ s: Space) {
+    guard let target = neighbour(of: s) else { return }
+    tabs.filter { $0.space == s.id }.forEach { $0.space = target.id }
+    selected[s.id] = nil
+    spaces.removeAll { $0.id == s.id }
+    if spaceID == s.id { spaceID = target.id }
+    ensureTab()
+    persist()
+  }
+
+  // MARK: Werbeblocker
+
+  func refreshBlocker(reload: Bool) {
+    blocker.rebuild(settings) { [weak self] in
+      guard let self else { return }
+      for t in self.tabs { if let v = t.view { self.blocker.attach(to: v.configuration.userContentController) } }
+      if reload { self.current?.reload() }
+    }
+  }
+
+  func isAllowed(_ url: URL?) -> Bool {
+    guard let h = BlockRules.cleanHost(url?.host) else { return false }
+    return settings.allowedHosts.contains(h)
+  }
+
+  func setAllowed(_ on: Bool, for url: URL?) {
+    guard let h = BlockRules.cleanHost(url?.host) else { return }
+    settings.allowedHosts.removeAll { $0 == h }
+    if on { settings.allowedHosts.append(h) }
+    refreshBlocker(reload: true)
+  }
+
+  // MARK: Web
+
+  func makeConfiguration() -> WKWebViewConfiguration {
+    let c = WKWebViewConfiguration()
+    c.websiteDataStore = dataStore
+    c.allowsInlineMediaPlayback = true
+    c.ignoresViewportScaleLimits = true
+    let major = UIDevice.current.systemVersion.split(separator: ".").prefix(2).joined(separator: ".")
+    c.applicationNameForUserAgent = "Version/\(major) Mobile/15E148 Safari/604.1"
+    blocker.attach(to: c.userContentController)
+    return c
+  }
+
+  func clearData(done: @escaping () -> Void) {
+    store.clearHistory(since: nil)
+    icons.clear()
+    dataStore.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast) {
+      MainActor.assumeIsolated { done() }
+    }
+  }
+
+  // MARK: Sitzung
+
+  func persist() {
+    store.saveSession(Session(spaces: spaces, tabs: tabs.map(\.record), current: spaceID, selected: selected))
+  }
+
+  // MARK: Systemdialoge
+
+  static func topController() -> UIViewController? {
+    let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+    let window = scenes.flatMap(\.windows).first { $0.isKeyWindow } ?? scenes.first?.windows.first
+    var c = window?.rootViewController
+    while let n = c?.presentedViewController, !n.isBeingDismissed { c = n }
+    return c is UIAlertController ? nil : c
+  }
+
+  func share(_ url: URL) {
+    guard let top = Browser.topController() else { return }
+    let a = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+    a.popoverPresentationController?.sourceView = top.view
+    top.present(a, animated: true)
+  }
+
+  func askExternal(_ url: URL, from host: String) {
+    guard let top = Browser.topController() else { return }
+    let a = UIAlertController(
+      title: settings.t("In anderer App öffnen?", "Open in another app?"),
+      message: settings.t("\(host) möchte eine andere App öffnen.", "\(host) wants to open another app."),
+      preferredStyle: .alert)
+    a.addAction(UIAlertAction(title: settings.t("Abbrechen", "Cancel"), style: .cancel))
+    a.addAction(UIAlertAction(title: settings.t("Öffnen", "Open"), style: .default) { _ in UIApplication.shared.open(url) })
+    top.present(a, animated: true)
+  }
+}
+
+@MainActor
+final class Downloads: NSObject, ObservableObject, WKDownloadDelegate {
+  enum Notice: Equatable { case saved(String), failed }
+  @Published var notice: Notice?
+  private var running: [ObjectIdentifier: (WKDownload, URL?)] = [:]
+
+  func take(_ d: WKDownload) {
+    running[ObjectIdentifier(d)] = (d, nil)
+    d.delegate = self
+  }
+
+  static func target(_ suggested: String, in dir: URL) -> URL {
+    let clean = suggested.replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: ":", with: "_")
+      .trimmingCharacters(in: CharacterSet(charactersIn: ". "))
+    let name = clean.isEmpty ? "Download" : clean
+    let ext = String((name as NSString).pathExtension.prefix(16))
+    let base = String((name as NSString).deletingPathExtension.prefix(80))
+    func make(_ n: Int) -> URL {
+      let stem = n == 0 ? base : "\(base) \(n + 1)"
+      return dir.appendingPathComponent(ext.isEmpty ? stem : stem + "." + ext)
+    }
+    var n = 0
+    while FileManager.default.fileExists(atPath: make(n).path) { n += 1 }
+    return make(n)
+  }
+
+  func download(_ d: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String,
+                completionHandler: @escaping @MainActor @Sendable (URL?) -> Void) {
+    let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+    let u = Downloads.target(suggestedFilename, in: dir)
+    running[ObjectIdentifier(d)] = (d, u)
+    completionHandler(u)
+  }
+
+  func downloadDidFinish(_ d: WKDownload) {
+    let u = running.removeValue(forKey: ObjectIdentifier(d))?.1
+    show(.saved(u?.lastPathComponent ?? ""))
+  }
+
+  func download(_ d: WKDownload, didFailWithError error: Error, resumeData: Data?) {
+    running.removeValue(forKey: ObjectIdentifier(d))
+    show(.failed)
+  }
+
+  private func show(_ n: Notice) {
+    notice = n
+    Task { [weak self] in
+      try? await Task.sleep(nanoseconds: 4_000_000_000)
+      if self?.notice == n { self?.notice = nil }
+    }
+  }
+}

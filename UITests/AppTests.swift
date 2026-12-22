@@ -1,0 +1,326 @@
+import XCTest
+
+final class AppTests: XCTestCase {
+  private let base = "localhost:8080"
+  private var app: XCUIApplication!
+
+  override func setUp() { continueAfterFailure = false }
+
+  // MARK: Hilfen
+
+  private func start(_ env: [String: String] = [:], size: String? = nil) {
+    app = XCUIApplication()
+    app.launchEnvironment = ["LUNERA_DEMO": "1", "LUNERA_LANG": "de", "LUNERA_LOOK": "light"].merging(env) { $1 }
+    if let size { app.launchArguments = ["-UIPreferredContentSizeCategoryName", size] }
+    app.launch()
+  }
+
+  private func shot(_ name: String) {
+    Thread.sleep(forTimeInterval: 0.7)
+    let s = XCUIScreen.main.screenshot()
+    if let dir = ProcessInfo.processInfo.environment["SHOTS"] {
+      try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+      try? s.pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent(name + ".png"))
+    }
+    let a = XCTAttachment(screenshot: s)
+    a.name = name
+    a.lifetime = .keepAlways
+    add(a)
+  }
+
+  @discardableResult
+  private func need(_ e: XCUIElement, _ seconds: TimeInterval = 15, line: UInt = #line) -> XCUIElement {
+    XCTAssertTrue(e.waitForExistence(timeout: seconds), "fehlt: \(e)", line: line)
+    return e
+  }
+
+  private func text(_ t: String) -> XCUIElement {
+    app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", t)).firstMatch
+  }
+
+  private func button(_ t: String) -> XCUIElement {
+    app.buttons.matching(NSPredicate(format: "label CONTAINS %@", t)).firstMatch
+  }
+
+  private func openField() {
+    let onStart = app.buttons["suchfeld"]
+    if onStart.waitForExistence(timeout: 2) { onStart.tap() } else { need(app.buttons["adressfeld"]).tap() }
+    need(app.textFields["adresse"])
+  }
+
+  private func type(_ s: String, go: Bool = true) {
+    openField()
+    let clear = app.buttons["leeren"]
+    if clear.exists { clear.tap() }
+    app.textFields["adresse"].typeText(s + (go ? "\n" : ""))
+  }
+
+  private func menu(_ item: String) {
+    need(app.buttons["menue"]).tap()
+    need(button(item)).tap()
+  }
+
+  private func close() { need(app.buttons["schliessen"].firstMatch).tap() }
+  private func waitClosed() { XCTAssertTrue(app.buttons["schliessen"].firstMatch.waitForNonExistence(timeout: 5)) }
+
+  // MARK: Rundgang mit Bildern
+
+  private func tour(_ lang: String, _ look: String, prefix: String = "") {
+    let de = lang == "de", tag = "-\(look == "dark" ? "dunkel" : "hell")-\(lang)"
+    start(["LUNERA_LANG": lang, "LUNERA_LOOK": look, "LUNERA_COUNT": "8"])
+    need(app.buttons["suchfeld"])
+    shot(prefix + "start" + tag)
+    type("wiki", go: false)
+    need(app.buttons["suche-duckduckgo"])
+    shot(prefix + "suche" + tag)
+    app.buttons["leeren"].tap()
+    app.textFields["adresse"].typeText(base + "/artikel\n")
+    need(text("grünes Licht"))
+    Thread.sleep(forTimeInterval: 1)
+    shot(prefix + "seite" + tag)
+    need(app.buttons["menue"]).tap()
+    need(app.buttons["m-verlauf"])
+    shot(prefix + "menue" + tag)
+    app.buttons["m-verlauf"].tap()
+    need(app.buttons["schliessen"])
+    shot(prefix + "verlauf" + tag)
+    app.buttons[de ? "Lesezeichen" : "Bookmarks"].firstMatch.tap()
+    shot(prefix + "lesezeichen" + tag)
+    close(); waitClosed()
+    need(app.buttons["tabs"]).tap()
+    need(app.buttons["neuer-tab"])
+    shot(prefix + "tabs" + tag)
+    app.buttons["neuer-space"].tap()
+    need(app.textFields["space-name"])
+    shot(prefix + "space" + tag)
+    close()
+    XCTAssertTrue(app.textFields["space-name"].waitForNonExistence(timeout: 5))
+    app.buttons["Arbeit"].firstMatch.tap()
+    shot(prefix + "tabs-arbeit" + tag)
+    close(); waitClosed()
+    need(app.buttons["menue"]).tap()
+    need(app.buttons["m-einstellungen"]).tap()
+    need(app.buttons["schliessen"])
+    shot(prefix + "einstellungen" + tag)
+    app.swipeUp(velocity: .fast)
+    shot(prefix + "einstellungen-unten" + tag)
+  }
+
+  func testTourDeHell() { tour("de", "light") }
+  func testTourDeDunkel() { tour("de", "dark") }
+  func testTourEnHell() { tour("en", "light") }
+  func testTourEnDunkel() { tour("en", "dark") }
+  func testKlein() { tour("de", "light", prefix: "klein-") }
+
+  // MARK: Bedienung
+
+  func testSurfen() {
+    start()
+    type(base + "/artikel")
+    need(text("grünes Licht"))
+    need(app.links["Zweite Seite"]).tap()
+    need(text("Seite zwei"))
+    app.buttons["Zurück"].tap()
+    need(text("grünes Licht"))
+    need(app.buttons["Vorwärts"]).tap()
+    need(text("Seite zwei"))
+    app.buttons["Zurück"].tap()
+    need(app.buttons["Nachfrage"]).tap()
+    need(app.alerts.buttons["OK"]).tap()
+    need(text("Antwort ja"))
+    app.buttons["Nachfrage"].tap()
+    need(app.alerts.buttons["Abbrechen"]).tap()
+    need(text("Antwort nein"))
+    app.links["Neues Fenster"].tap()
+    need(text("sehr langen Titel"))
+    need(app.buttons["tabs"])
+    XCTAssertEqual(app.buttons["tabs"].label, "Tabs, 2 offen")
+    app.buttons["tabs"].tap()
+    need(button("Donaudampf"))
+    shot("tabs-langer-titel")
+    button("Polarlicht").tap()
+    need(text("grünes Licht"))
+    app.links["Datei laden"].tap()
+    need(text("Gespeichert in Dateien: Reiseplan"))
+    shot("download")
+  }
+
+  func testSuche() {
+    start()
+    type("polarlicht tromsø")
+    let f = need(app.buttons["adressfeld"])
+    expectation(for: NSPredicate(format: "value CONTAINS 'duckduckgo.com'"), evaluatedWith: f)
+    waitForExpectations(timeout: 20)
+    Thread.sleep(forTimeInterval: 6)
+    shot("duckduckgo")
+  }
+
+  func testLesezeichenUndVerlauf() {
+    start()
+    type(base + "/artikel")
+    need(text("grünes Licht"))
+    menu("Lesezeichen hinzufügen")
+    type(base + "/ohne")
+    need(text("Seite ohne Titel"))
+    menu("Verlauf")
+    need(button("Polarlicht"))
+    need(button("localhost:8080"))
+    shot("verlauf-ohne-titel")
+    app.buttons["Lesezeichen"].firstMatch.tap()
+    let mark = need(button("Polarlicht"))
+    XCTAssertFalse(button("Seite ohne").exists)
+    mark.press(forDuration: 1.2)
+    need(app.buttons["Bearbeiten …"]).tap()
+    let title = need(app.textFields["Titel"])
+    title.tap()
+    title.typeText(" Notiz")
+    app.buttons["Speichern"].tap()
+    let changed = need(button("Notiz"))
+    changed.swipeLeft()
+    need(app.buttons["Löschen"].firstMatch).tap()
+    need(text("Keine Lesezeichen."))
+    app.buttons["Verlauf"].firstMatch.tap()
+    need(app.buttons["Verlauf löschen"]).tap()
+    need(app.buttons["Alles"]).tap()
+    need(text("Kein Verlauf."))
+  }
+
+  func testWerbeblocker() {
+    start()
+    type(base + "/werbung")
+    need(text("Werbung blockiert"), 30)
+    need(text("Tracker blockiert"), 30)
+    need(text("Eigenes geladen"))
+    XCTAssertFalse(text("Anzeigenplatz").exists)
+    shot("werbeblocker-an")
+    menu("Werbeblocker hier ausschalten")
+    need(text("Werbung geladen"), 30)
+    need(text("Tracker geladen"), 30)
+    need(text("Anzeigenplatz"))
+    shot("werbeblocker-aus")
+    menu("Einstellungen")
+    app.swipeUp(velocity: .fast)
+    need(app.buttons["Ausnahme entfernen"])
+    shot("werbeblocker-ausnahme")
+    app.buttons["Ausnahme entfernen"].tap()
+    close(); waitClosed()
+    need(text("Werbung blockiert"), 30)
+  }
+
+  func testSpacesUndNeustart() {
+    start()
+    type(base + "/artikel")
+    need(text("grünes Licht"))
+    menu("Lesezeichen hinzufügen")
+    app.buttons["tabs"].tap()
+    need(app.buttons["neuer-space"]).tap()
+    let name = need(app.textFields["space-name"])
+    name.tap()
+    name.typeText("Reise")
+    app.buttons["Reisen"].tap()
+    app.buttons["Petrol"].tap()
+    shot("space-neu")
+    app.buttons["space-sichern"].tap()
+    need(app.staticTexts["Reise"])
+    need(button("Startseite")).tap()
+    type(base + "/zweite")
+    need(text("Seite zwei"))
+    menu("Einstellungen")
+    need(app.buttons["Ozean"]).tap()
+    app.buttons["Dunkel"].tap()
+    shot("ozean-dunkel")
+    app.buttons["Hell"].tap()
+    app.swipeUp(velocity: .fast)
+    need(app.buttons["English"]).tap()
+    need(app.staticTexts["Settings"])
+    close(); waitClosed()
+
+    XCUIDevice.shared.press(.home)
+    Thread.sleep(forTimeInterval: 2)
+    app.terminate()
+    start(["LUNERA_KEEP": "1"])
+    need(text("Seite zwei"))
+    app.buttons["tabs"].tap()
+    need(app.staticTexts["Reise"])
+    app.buttons["Personal"].firstMatch.tap()
+    need(button("Polarlicht"))
+    app.buttons["Reise"].firstMatch.tap()
+    need(app.buttons["Edit space"]).tap()
+    need(app.buttons["Delete space …"]).tap()
+    need(app.alerts.buttons["Delete"]).tap()
+    need(app.staticTexts["Personal"])
+    need(button("Zweite Seite"))
+    need(button("Polarlicht"))
+  }
+
+  func testLeer() {
+    start()
+    shot("leer-start")
+    menu("Verlauf")
+    need(text("Kein Verlauf."))
+    shot("leer-verlauf")
+    app.buttons["Lesezeichen"].firstMatch.tap()
+    need(text("Keine Lesezeichen."))
+    shot("leer-lesezeichen")
+    close(); waitClosed()
+    app.buttons["tabs"].tap()
+    need(button("Startseite"))
+    shot("leer-tabs")
+  }
+
+  func testViele() {
+    start(["LUNERA_COUNT": "500", "LUNERA_LOOK": "dark"])
+    shot("viele-start")
+    menu("Verlauf")
+    let t = Date()
+    need(button("Donaudampf"))
+    XCTAssertLessThan(Date().timeIntervalSince(t), 5)
+    for _ in 0..<6 { app.swipeUp(velocity: .fast) }
+    shot("viele-verlauf")
+    app.buttons["Lesezeichen"].firstMatch.tap()
+    let f = need(app.textFields.firstMatch)
+    f.tap()
+    f.typeText("Seite 499")
+    need(button("Seite 499"))
+    shot("viele-suche")
+    close(); waitClosed()
+    app.buttons["tabs"].tap()
+    need(app.buttons["neuer-tab"])
+    shot("viele-tabs")
+    app.buttons["Arbeit"].firstMatch.tap()
+    need(button("Startseite"))
+  }
+
+  func testFehlerseite() {
+    start()
+    type("gibt-es-nicht.invalid")
+    need(text("Seite nicht gefunden"), 40)
+    shot("fehler-nicht-gefunden")
+    type("localhost:9")
+    need(text("Seite lädt nicht"), 40)
+    type(base + "/artikel")
+    need(text("grünes Licht"))
+  }
+
+  func testGrosseSchrift() {
+    start(["LUNERA_COUNT": "8"], size: "UICTContentSizeCategoryAccessibilityXL")
+    shot("gross-start")
+    menu("Einstellungen")
+    need(app.buttons["schliessen"])
+    shot("gross-einstellungen")
+    close(); waitClosed()
+    app.buttons["tabs"].tap()
+    shot("gross-tabs")
+  }
+
+  func testQuer() {
+    start(["LUNERA_COUNT": "8"])
+    need(app.buttons["suchfeld"])
+    XCUIDevice.shared.orientation = .landscapeLeft
+    shot("quer-start")
+    type(base + "/artikel")
+    need(text("Polarlicht"))
+    shot("quer-seite")
+    XCUIDevice.shared.orientation = .portrait
+  }
+}

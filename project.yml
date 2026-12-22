@@ -1,0 +1,82 @@
+name: Lunera
+options:
+  bundleIdPrefix: lu.lunera
+  deploymentTarget:
+    iOS: "16.4"
+  developmentLanguage: de
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  Lunera:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lunera
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lu.lunera.browser
+        PRODUCT_NAME: Lunera
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: Lunera
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations: [de, en]
+        LSRequiresIPhoneOS: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UIFileSharingEnabled: true
+        UILaunchScreen:
+          UIColorName: Launch
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoadsInWebContent: true
+          NSAllowsLocalNetworking: true
+        NSCameraUsageDescription: Websites can use the camera only if you allow it.
+        NSMicrophoneUsageDescription: Websites can use the microphone only if you allow it.
+        NSLocationWhenInUseUsageDescription: Websites can use your location only if you allow it.
+        NSPhotoLibraryAddUsageDescription: So Lunera can save images from websites to your photos.
+        ITSAppUsesNonExemptEncryption: false
+  LuneraTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Lunera
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: lu.lunera.browser.tests
+  LuneraUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Lunera
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: lu.lunera.browser.uitests
+schemes:
+  Lunera:
+    build:
+      targets:
+        Lunera: all
+        LuneraTests: [test]
+        LuneraUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [LuneraTests, LuneraUITests]
+    archive:
+      config: Release

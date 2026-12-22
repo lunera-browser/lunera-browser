@@ -1,0 +1,123 @@
+import SwiftUI
+
+struct SettingsScreen: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @Environment(\.palette) private var p
+  @Environment(\.colorScheme) private var scheme
+  @State private var asking = false
+  @State private var cleared = false
+
+  var body: some View {
+    VStack(spacing: 0) {
+      SheetHeader(title: s.t("Einstellungen", "Settings"))
+      ScrollView {
+        VStack(alignment: .leading, spacing: 32) {
+          group(s.t("Aussehen", "Appearance")) {
+            label(s.t("Hell oder dunkel", "Light or dark"))
+            Segments(options: [(.auto, s.t("Automatisch", "Automatic")), (.light, s.t("Hell", "Light")), (.dark, s.t("Dunkel", "Dark"))], value: $s.look)
+            label(s.t("Farbton", "Color")).padding(.top, 8)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
+              ForEach(Tint.allCases, id: \.self) { swatch($0) }
+            }
+            label(s.t("Hintergrund der Startseite", "Start page background")).padding(.top, 8)
+            Segments(options: [(.stripes, s.t("Streifen", "Stripes")), (.plain, s.t("Schlicht", "Plain"))], value: $s.backdrop)
+          }
+          group(s.t("Sprache", "Language")) {
+            Segments(options: [(.auto, s.t("Automatisch", "Automatic")), (.de, "Deutsch"), (.en, "English")], value: $s.lang)
+          }
+          group(s.t("Werbeblocker", "Ad blocker")) {
+            BlockerRows(blocker: browser.blocker)
+          }
+          group(s.t("Browserdaten", "Browsing data")) {
+            Button { asking = true } label: {
+              Text(cleared ? s.t("Gelöscht", "Deleted") : s.t("Verlauf, Cookies und Cache löschen …", "Delete history, cookies and cache …"))
+                .typo(.body, .medium).foregroundStyle(cleared ? p.text2 : p.danger)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).disabled(cleared)
+            .alert(s.t("Browserdaten löschen?", "Delete browsing data?"), isPresented: $asking) {
+              Button(s.t("Abbrechen", "Cancel"), role: .cancel) {}
+              Button(s.t("Löschen", "Delete"), role: .destructive) { browser.clearData { cleared = true } }
+            } message: {
+              Text(s.t("Du wirst auf Webseiten abgemeldet. Lesezeichen, Tabs und Spaces bleiben.", "You will be signed out of websites. Bookmarks, tabs and spaces stay."))
+            }
+          }
+          HStack(spacing: 8) {
+            Curve(size: 20)
+            Text("Lunera " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")).typo(.meta).foregroundStyle(p.text2)
+          }
+        }
+        .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 32)
+      }
+    }
+    .background(p.bg.ignoresSafeArea())
+    .presentationCornerRadius(14)
+  }
+
+  private func group<C: View>(_ title: String, @ViewBuilder content: () -> C) -> some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text(title).typo(.title, .semibold).foregroundStyle(p.text).accessibilityAddTraits(.isHeader)
+      content()
+    }
+  }
+
+  private func label(_ t: String) -> some View { Text(t).typo(.meta).foregroundStyle(p.text2) }
+
+  private func swatch(_ t: Tint) -> some View {
+    let q = Palette.of(t), on = s.tint == t, name = s.t(t.names.0, t.names.1)
+    return Button { s.tint = t } label: {
+      VStack(spacing: 6) {
+        HStack(spacing: 0) { q.bg; q.strong; q.accent }
+          .frame(height: 40)
+          .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+          .padding(4)
+          .overlay { if on { RoundedRectangle(cornerRadius: 11, style: .continuous).stroke(p.text2, lineWidth: 2) } }
+        Text(name).typo(.meta).foregroundStyle(p.text).lineLimit(1).minimumScaleFactor(0.8)
+      }
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel(name)
+    .accessibilityAddTraits(on ? .isSelected : [])
+  }
+}
+
+private struct BlockerRows: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @Environment(\.palette) private var p
+  @ObservedObject var blocker: Blocker
+
+  var body: some View {
+    toggle(s.t("Werbung blockieren", "Block ads"), $s.blockAds)
+    toggle(s.t("Tracker blockieren", "Block trackers"), $s.blockTrackers)
+    if blocker.failed {
+      Text(s.t("Der Werbeblocker konnte nicht geladen werden.", "The ad blocker could not be loaded.")).typo(.body).foregroundStyle(p.danger)
+    }
+    if !s.allowedHosts.isEmpty {
+      Text(s.t("Ausgeschaltet auf", "Turned off on")).typo(.meta).foregroundStyle(p.text2).padding(.top, 8)
+      ForEach(s.allowedHosts, id: \.self) { h in
+        HStack {
+          Text(h).typo(.body).foregroundStyle(p.text).lineLimit(1).truncationMode(.head)
+          Spacer(minLength: 8)
+          IconButton("x", s.t("Ausnahme entfernen", "Remove exception")) {
+            s.allowedHosts.removeAll { $0 == h }
+            browser.refreshBlocker(reload: true)
+          }
+        }
+      }
+    }
+  }
+
+  private func toggle(_ title: String, _ value: Binding<Bool>) -> some View {
+    Toggle(isOn: Binding(get: { value.wrappedValue }, set: { v in
+      value.wrappedValue = v
+      browser.refreshBlocker(reload: true)
+    })) {
+      Text(title).typo(.body).foregroundStyle(p.text)
+    }
+    .tint(p.accent)
+    .frame(minHeight: 44)
+  }
+}

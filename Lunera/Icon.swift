@@ -1,0 +1,108 @@
+import SwiftUI
+
+struct IconShape: Shape {
+  let ops: String
+
+  func path(in rect: CGRect) -> Path {
+    var p = Path()
+    let k = min(rect.width, rect.height) / 24
+    let t = ops.split(separator: " ")
+    var i = 0
+    func point() -> CGPoint {
+      defer { i += 2 }
+      guard i + 1 < t.count, let x = Double(t[i]), let y = Double(t[i + 1]) else { return .zero }
+      return CGPoint(x: rect.minX + CGFloat(x) * k, y: rect.minY + CGFloat(y) * k)
+    }
+    while i < t.count {
+      let op = t[i]
+      i += 1
+      switch op {
+      case "M": p.move(to: point())
+      case "L": p.addLine(to: point())
+      case "C":
+        let a = point(), b = point(), c = point()
+        p.addCurve(to: c, control1: a, control2: b)
+      case "Z": p.closeSubpath()
+      default: break
+      }
+    }
+    return p
+  }
+}
+
+struct Icon: View {
+  private let parts: [(fill: Bool, ops: String)]
+  private let size: CGFloat
+
+  init(_ name: String, size: CGFloat = 22) {
+    self.init(data: IconData.ui[name] ?? "", size: size)
+  }
+
+  init(space name: String, size: CGFloat = 22) {
+    self.init(data: IconData.space[name] ?? "", size: size)
+  }
+
+  private init(data: String, size: CGFloat) {
+    self.size = size
+    parts = data.split(separator: "|").map { ($0.hasPrefix("F"), String($0.dropFirst(2))) }
+  }
+
+  var body: some View {
+    ZStack {
+      ForEach(parts.indices, id: \.self) { i in
+        if parts[i].fill {
+          IconShape(ops: parts[i].ops).fill()
+        } else {
+          IconShape(ops: parts[i].ops)
+            .stroke(style: StrokeStyle(lineWidth: 1.75 * size / 24, lineCap: .round, lineJoin: .round))
+        }
+      }
+    }
+    .frame(width: size, height: size)
+    .accessibilityHidden(true)
+  }
+}
+
+struct Curve: View {
+  @Environment(\.palette) private var p
+  let size: CGFloat
+
+  var body: some View {
+    Path { b in
+      let k = size / 100
+      b.move(to: CGPoint(x: 30 * k, y: 15 * k))
+      b.addLine(to: CGPoint(x: 30 * k, y: 48 * k))
+      b.addArc(center: CGPoint(x: 64 * k, y: 48 * k), radius: 34 * k, startAngle: .degrees(180), endAngle: .degrees(90), clockwise: true)
+      b.addLine(to: CGPoint(x: 84 * k, y: 82 * k))
+    }
+    .stroke(p.mark, style: StrokeStyle(lineWidth: 17 * size / 100, lineCap: .round, lineJoin: .round))
+    .frame(width: size, height: size)
+    .accessibilityHidden(true)
+  }
+}
+
+struct Stripes: View {
+  @Environment(\.palette) private var p
+  var scale: CGFloat = 900.0 / 1400
+  var offset = CGSize(width: 40, height: 30)
+
+  var body: some View {
+    GeometryReader { g in
+      ForEach(0..<4, id: \.self) { i in
+        Path { b in
+          let k = scale, n = CGFloat(i)
+          let ox = g.size.width + offset.width - 1400 * k, oy = g.size.height + offset.height - 900 * k
+          func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: ox + x * k, y: oy + y * k) }
+          b.move(to: at(1040 - 42 * n, 420 - 48 * n))
+          b.addLine(to: at(1040 - 42 * n, 560))
+          b.addArc(center: at(1150, 560), radius: (110 + 42 * n) * k, startAngle: .degrees(180), endAngle: .degrees(90), clockwise: true)
+          b.addLine(to: at(1440, 670 + 42 * n))
+        }
+        .stroke(p.mark.opacity(0.1), style: StrokeStyle(lineWidth: 17 * scale, lineCap: .round))
+      }
+    }
+    .clipped()
+    .allowsHitTesting(false)
+    .accessibilityHidden(true)
+  }
+}

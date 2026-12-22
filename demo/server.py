@@ -1,0 +1,40 @@
+"""Demo-Seiten fuer die Pruefung im Simulator."""
+import http.server, struct, sys, zlib
+
+def png(n=96, bg=(47, 89, 128)):
+    raw = b"".join(b"\0" + bytes(v for x in range(n) for v in ((249, 250, 251) if 30 < x < 66 and 30 < y < 66 else bg)) for y in range(n))
+    c = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+    return b"\x89PNG\r\n\x1a\n" + c(b"IHDR", struct.pack(">IIBBBBB", n, n, 8, 2, 0, 0, 0)) + c(b"IDAT", zlib.compress(raw)) + c(b"IEND", b"")
+
+ICON = png()
+STYLE = """<meta name=viewport content="width=device-width"><meta name=color-scheme content="light dark"><link rel="apple-touch-icon" href="/icon.png">
+<style>body{font:17px/1.55 -apple-system;margin:24px 20px;max-width:640px}h1{font-size:28px;line-height:1.2}a,button{display:block;margin:14px 0;font:inherit}</style>"""
+LONG = "Donaudampfschifffahrtsgesellschaftskapitänsmütze und andere sehr lange Wörter: " + "Wie zusammengesetzte Hauptwörter entstehen, " * 3
+PAGES = {
+    "/artikel": ("Polarlicht über Tromsø", """<h1>Polarlicht über Tromsø</h1><p>Polarlichter entstehen, wenn geladene Teilchen des Sonnenwinds auf die obere Atmosphäre treffen. In Nordnorwegen sind sie von September bis März zu sehen.</p>
+<p>Am häufigsten ist grünes Licht. Es stammt von Sauerstoff in rund hundert Kilometern Höhe.</p>
+<a href="/zweite">Zweite Seite</a><a href="/lang" target="_blank">Neues Fenster</a>
+<button onclick="document.getElementById('a').textContent=confirm('Wirklich senden?')?'Antwort ja':'Antwort nein'">Nachfrage</button><p id=a></p><a href="/datei">Datei laden</a>"""),
+    "/zweite": ("Zweite Seite", "<h1>Seite zwei</h1><p>Ein kurzer Text.</p>"),
+    "/lang": (LONG, "<h1>Langer Titel</h1><p>Diese Seite hat einen sehr langen Titel.</p>"),
+    "/ohne": ("", "<p>Seite ohne Titel</p>"),
+    "/werbung": ("Werbetest", """<h1>Werbetest</h1><p id=w>Werbung wartet</p><p id=t>Tracker wartet</p><p id=e>Eigenes wartet</p><ins class="adsbygoogle" style="display:block">Anzeigenplatz</ins>
+<script>function l(u,i,n){const s=document.createElement('script');s.onload=()=>document.getElementById(i).textContent=n+' geladen';s.onerror=()=>document.getElementById(i).textContent=n+' blockiert';s.src=u;document.body.append(s)}
+l('https://securepubads.g.doubleclick.net/tag/js/gpt.js','w','Werbung');l('https://www.google-analytics.com/analytics.js','t','Tracker');l('/eigen.js','e','Eigenes')</script>"""),
+}
+
+class H(http.server.BaseHTTPRequestHandler):
+    def send(self, body, kind, extra=(), code=200):
+        self.send_response(code)
+        for k, v in (("Content-Type", kind), ("Content-Length", str(len(body))), ("Cache-Control", "no-store"), *extra): self.send_header(k, v)
+        self.end_headers(); self.wfile.write(body)
+    def do_GET(self):
+        p = self.path.split("?")[0]
+        if p == "/icon.png": return self.send(ICON, "image/png")
+        if p == "/eigen.js": return self.send(b"1", "text/javascript")
+        if p == "/datei": return self.send(b"Demo", "text/plain", [("Content-Disposition", 'attachment; filename="Reiseplan.txt"')])
+        if p not in PAGES: return self.send(b"404", "text/plain", code=404)
+        t, b = PAGES[p]
+        self.send(f"<!doctype html><html lang=de><meta charset=utf-8><title>{t}</title>{STYLE}{b}".encode(), "text/html; charset=utf-8")
+
+http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1]) if len(sys.argv) > 1 else 8080), H).serve_forever()

@@ -1,0 +1,139 @@
+import WebKit
+import XCTest
+@testable import Lunera
+
+@MainActor
+final class CoreTests: XCTestCase {
+  private var dir: URL!
+
+  override func setUp() async throws {
+    dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+  }
+
+  override func tearDown() async throws { try? FileManager.default.removeItem(at: dir) }
+
+  func testAddress() {
+    let cases: [(String, String?)] = [
+      ("lunera.lu", "https://lunera.lu"),
+      (" LUNERA.lu/download?x=1 ", "https://LUNERA.lu/download?x=1"),
+      ("http://example.org/a", "http://example.org/a"),
+      ("localhost:8080/artikel", "http://localhost:8080/artikel"),
+      ("192.168.1.1", "http://192.168.1.1"),
+      ("wetter lissabon", "https://duckduckgo.com/?q=wetter%20lissabon"),
+      ("c++ & mehr", "https://duckduckgo.com/?q=c%2B%2B%20%26%20mehr"),
+      ("3.14", "https://duckduckgo.com/?q=3.14"),
+      ("1.2.3.999", "https://duckduckgo.com/?q=1.2.3.999"),
+      ("jemand@example.org", "https://duckduckgo.com/?q=jemand@example.org"),
+      ("z.b. brot", "https://duckduckgo.com/?q=z.b.%20brot"),
+      ("javascript:alert(1)", "https://duckduckgo.com/?q=javascript:alert(1)"),
+      ("file:///etc/hosts", "https://duckduckgo.com/?q=file:///etc/hosts"),
+      ("wort", "https://duckduckgo.com/?q=wort"),
+      ("   ", nil),
+    ]
+    for (i, o) in cases { XCTAssertEqual(Address.resolve(i)?.absoluteString, o, i) }
+  }
+
+  func testTitles() {
+    XCTAssertEqual(Address.title("", URL(string: "https://www.example.org/x")), "example.org")
+    XCTAssertEqual(Address.title(nil, URL(string: "http://localhost:8080/")), "localhost:8080")
+  }
+
+  func testContrast() {
+    for t in Tint.allCases {
+      let p = Palette.of(t)
+      for dark in [false, true] {
+        let grounds = [p.bgPair, p.surfacePair, p.strongPair, p.fieldPair].map { $0.value(dark: dark) }
+        for (n, c) in [("text", p.textPair), ("text2", p.text2Pair)] {
+          for g in grounds { XCTAssertGreaterThanOrEqual(c.value(dark: dark).contrast(g), 4.5, "\(t) \(n) dark=\(dark)") }
+        }
+        XCTAssertGreaterThanOrEqual(p.text3Pair.value(dark: dark).contrast(p.fieldPair.value(dark: dark)), 4.5, "\(t) text3 dark=\(dark)")
+        XCTAssertGreaterThanOrEqual(Palette.dangerPair.value(dark: dark).contrast(p.bgPair.value(dark: dark)), 4.5, "\(t) danger dark=\(dark)")
+      }
+    }
+  }
+
+  func testLanguage() {
+    XCTAssertTrue(Settings.systemIsGerman(["de-LU", "en-US"]))
+    XCTAssertTrue(Settings.systemIsGerman(["lb-LU", "de-LU"]))
+    XCTAssertFalse(Settings.systemIsGerman(["en-US", "de-DE"]))
+    XCTAssertFalse(Settings.systemIsGerman(["pt-PT"]))
+  }
+
+  func testHistory() {
+    let s = Store(directory: dir)
+    let a = URL(string: "https://a.example/")!, b = URL(string: "https://b.example/")!
+    s.visited(a, title: "")
+    s.visited(a, title: "A")
+    XCTAssertEqual(s.history.map(\.title), ["A"])
+    s.visited(b, title: "Zürich")
+    XCTAssertEqual(s.suggestions("zurich").map(\.url), [b])
+    XCTAssertTrue(s.suggestions(" ").isEmpty)
+    for i in 0..<20 { s.visited(URL(string: "https://a.example/\(i)")!, title: "Seite \(i)") }
+    XCTAssertEqual(s.suggestions("seite").count, 8)
+    s.flush()
+    XCTAssertEqual(Store(directory: dir).history, s.history)
+    s.clearHistory(since: Date().addingTimeInterval(-3600))
+    XCTAssertTrue(s.history.isEmpty)
+  }
+
+  func testBrokenFile() throws {
+    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    try Data("kaputt".utf8).write(to: dir.appendingPathComponent("lesezeichen.json"))
+    XCTAssertTrue(Store(directory: dir).bookmarks.isEmpty)
+    XCTAssertTrue(FileManager.default.fileExists(atPath: dir.appendingPathComponent("lesezeichen.defekt.json").path))
+  }
+
+  func testSpaces() {
+    let suite = UserDefaults(suiteName: "lunera-test")!
+    suite.removePersistentDomain(forName: "lunera-test")
+    let app = AppState(defaults: suite, directory: dir, caches: dir.appendingPathComponent("i"), dataStore: .nonPersistent())
+    let b = app.browser
+    XCTAssertEqual(b.tabs.count, 1)
+    b.insertTab(after: b.current!, url: URL(string: "https://a.example/")!)
+    let work = Space(name: "Arbeit", icon: "work")
+    b.save(work)
+    XCTAssertEqual(b.spaceID, work.id)
+    XCTAssertEqual(b.spaceTabs.count, 1)
+    b.move(b.tabs[1], to: work.id)
+    XCTAssertEqual(b.spaceTabs.count, 2)
+    b.delete(work)
+    XCTAssertEqual(b.spaces.count, 1)
+    XCTAssertEqual(b.spaceTabs.count, 3)
+    b.delete(b.space)
+    XCTAssertEqual(b.spaces.count, 1)
+    while b.spaceTabs.count > 1 { b.close(b.spaceTabs[0]) }
+    b.close(b.current!)
+    XCTAssertEqual(b.spaceTabs.count, 1)
+    XCTAssertNil(b.current?.url)
+  }
+
+  func testRulesCompile() async throws {
+    for (ads, trackers) in [(true, true), (true, false), (false, true)] {
+      let json = try XCTUnwrap(BlockRules.json(ads: ads, trackers: trackers, allowed: ["example.org", "bücher.example", "localhost"]))
+      let list = try await WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "test", encodedContentRuleList: json)
+      XCTAssertNotNil(list)
+    }
+    XCTAssertNil(BlockRules.json(ads: false, trackers: false, allowed: []))
+    XCTAssertNil(BlockRules.cleanHost("bücher.example"))
+  }
+
+  func testIcons() {
+    for d in [IconData.ui, IconData.space] {
+      for (k, v) in d {
+        for part in v.split(separator: "|") {
+          let r = IconShape(ops: String(part.dropFirst(2))).path(in: CGRect(x: 0, y: 0, width: 24, height: 24)).boundingRect
+          XCTAssertTrue(CGRect(x: 0, y: 0, width: 24, height: 24).contains(r), k)
+        }
+      }
+    }
+  }
+
+  func testDownloadNames() throws {
+    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    XCTAssertEqual(Downloads.target("../../x/y.pdf", in: dir).deletingLastPathComponent().path, dir.path)
+    XCTAssertEqual(Downloads.target("", in: dir).lastPathComponent, "Download")
+    try Data().write(to: dir.appendingPathComponent("a.pdf"))
+    XCTAssertEqual(Downloads.target("a.pdf", in: dir).lastPathComponent, "a 2.pdf")
+    XCTAssertLessThan(Downloads.target(String(repeating: "ü", count: 400) + ".pdf", in: dir).lastPathComponent.utf8.count, 255)
+  }
+}

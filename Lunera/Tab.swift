@@ -1,0 +1,323 @@
+import Combine
+import SwiftUI
+import UIKit
+import WebKit
+
+struct LoadFailure: Equatable {
+  enum Kind { case offline, notFound, insecure, other }
+  let url: URL, kind: Kind
+
+  init(url: URL, code: Int) {
+    self.url = url
+    switch code {
+    case NSURLErrorNotConnectedToInternet, NSURLErrorNetworkConnectionLost, NSURLErrorDataNotAllowed, NSURLErrorInternationalRoamingOff:
+      kind = .offline
+    case NSURLErrorCannotFindHost, NSURLErrorDNSLookupFailed: kind = .notFound
+    case NSURLErrorSecureConnectionFailed, NSURLErrorServerCertificateHasBadDate, NSURLErrorServerCertificateUntrusted,
+      NSURLErrorServerCertificateHasUnknownRoot, NSURLErrorServerCertificateNotYetValid:
+      kind = .insecure
+    default: kind = .other
+    }
+  }
+}
+
+@MainActor
+final class Tab: NSObject, ObservableObject, Identifiable {
+  let id: UUID
+  @Published var space: String
+  @Published private(set) var url: URL?
+  @Published private(set) var title: String
+  @Published private(set) var loading = false
+  @Published private(set) var progress = 0.0
+  @Published private(set) var canGoBack = false
+  @Published private(set) var canGoForward = false
+  @Published private(set) var failure: LoadFailure?
+  @Published private(set) var desktop = false
+
+  var lastUsed = Date.distantPast
+  private(set) var view: WKWebView?
+  private var interaction: Any?
+  private var watchers: [AnyCancellable] = []
+  private var pending: URL?
+  unowned let browser: Browser
+
+  init(browser: Browser, id: UUID = UUID(), url: URL? = nil, title: String = "", space: String) {
+    self.browser = browser
+    self.id = id
+    self.url = url
+    self.title = title
+    self.space = space
+  }
+
+  var record: TabRecord { TabRecord(id: id, url: url, title: title, space: space) }
+
+  // MARK: Ansicht
+
+  func activate() {
+    lastUsed = Date()
+    guard view == nil, let url else { return }
+    let w = attach(WKWebView(frame: .zero, configuration: browser.makeConfiguration()))
+    if let interaction {
+      w.interactionState = interaction
+      self.interaction = nil
+    } else {
+      start(url)
+    }
+  }
+
+  func adopt(_ configuration: WKWebViewConfiguration) -> WKWebView {
+    lastUsed = Date()
+    return attach(WKWebView(frame: .zero, configuration: configuration))
+  }
+
+  private func attach(_ w: WKWebView) -> WKWebView {
+    w.navigationDelegate = self
+    w.uiDelegate = self
+    w.allowsBackForwardNavigationGestures = true
+    w.isFindInteractionEnabled = true
+    w.isOpaque = false
+    w.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? Palette.of(.sturm).bgPair.dark.ui : .white }
+    #if DEBUG
+    w.isInspectable = true
+    #endif
+    let refresh = UIRefreshControl()
+    refresh.addAction(UIAction { [weak self, weak refresh] _ in
+      self?.reload()
+      refresh?.endRefreshing()
+    }, for: .valueChanged)
+    w.scrollView.refreshControl = refresh
+    view = w
+    watchers = [
+      w.publisher(for: \.isLoading).sink { [weak self] in self?.loading = $0 },
+      w.publisher(for: \.estimatedProgress).sink { [weak self] in self?.progress = $0 },
+      w.publisher(for: \.canGoBack).sink { [weak self] in self?.canGoBack = $0 },
+      w.publisher(for: \.canGoForward).sink { [weak self] in self?.canGoForward = $0 },
+      w.publisher(for: \.title).dropFirst().sink { [weak self] in self?.retitled($0) },
+      w.publisher(for: \.url).dropFirst().sink { [weak self] in self?.moved(to: $0) },
+    ]
+    return w
+  }
+
+  func sleep() {
+    guard let w = view else { return }
+    interaction = w.interactionState
+    w.stopLoading()
+    w.navigationDelegate = nil
+    w.uiDelegate = nil
+    w.removeFromSuperview()
+    watchers = []
+    view = nil
+    loading = false
+  }
+
+  private func retitled(_ t: String?) {
+    guard let t, !t.isEmpty, t != title else { return }
+    title = t
+    if let url { browser.store.retitle(url, t) }
+    browser.persist()
+  }
+
+  private func moved(to u: URL?) {
+    guard let u, u != url, u.absoluteString != "about:blank", failure == nil else { return }
+    let inPage = view?.isLoading == false
+    url = u
+    if inPage { browser.store.visited(u, title: title) }
+    browser.persist()
+  }
+
+  // MARK: Befehle
+
+  func open(_ u: URL) {
+    failure = nil
+    title = ""
+    url = u
+    if view == nil {
+      interaction = nil
+      activate()
+    } else {
+      start(u)
+    }
+    browser.persist()
+  }
+
+  private func start(_ u: URL) {
+    pending = u
+    loading = true
+    browser.blocker.whenReady { [weak self] in
+      guard let self, self.pending == u, let w = self.view else { return }
+      self.pending = nil
+      self.browser.blocker.attach(to: w.configuration.userContentController)
+      w.load(URLRequest(url: u))
+    }
+  }
+
+  func goBack() {
+    failure = nil
+    view?.goBack()
+  }
+
+  func goForward() {
+    failure = nil
+    view?.goForward()
+  }
+
+  func reload() {
+    if let f = failure {
+      failure = nil
+      start(f.url)
+    } else if view?.url == nil, let url {
+      start(url)
+    } else {
+      view?.reload()
+    }
+  }
+
+  func stop() {
+    pending = nil
+    view?.stopLoading()
+    loading = false
+  }
+
+  func setDesktop(_ on: Bool) {
+    desktop = on
+    view?.customUserAgent = on ? Browser.desktopAgent : nil
+    view?.reload()
+  }
+
+  func find() { view?.findInteraction?.presentFindNavigator(showingReplace: false) }
+
+  private func failed(_ error: Error) {
+    let e = error as NSError
+    if e.domain == "WebKitErrorDomain" && (e.code == 102 || e.code == 104 || e.code == 204) { return }
+    if e.domain == NSURLErrorDomain && e.code == NSURLErrorCancelled { return }
+    let u = (e.userInfo[NSURLErrorFailingURLErrorKey] as? URL) ?? url
+    guard let u else { return }
+    failure = LoadFailure(url: u, code: e.domain == NSURLErrorDomain ? e.code : 0)
+    url = u
+    title = ""
+    loading = false
+    browser.persist()
+  }
+}
+
+// MARK: - Navigation
+
+extension Tab: WKNavigationDelegate {
+  func webView(_ w: WKWebView, decidePolicyFor action: WKNavigationAction, preferences: WKWebpagePreferences,
+               decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy, WKWebpagePreferences) -> Void) {
+    preferences.preferredContentMode = desktop ? .desktop : .mobile
+    guard let u = action.request.url, let scheme = u.scheme?.lowercased() else { return decisionHandler(.cancel, preferences) }
+    if action.shouldPerformDownload { return decisionHandler(.download, preferences) }
+    if ["http", "https", "about", "data", "blob"].contains(scheme) { return decisionHandler(.allow, preferences) }
+    decisionHandler(.cancel, preferences)
+    if scheme != "javascript", scheme != "file", action.navigationType == .linkActivated || action.targetFrame?.isMainFrame == true {
+      browser.askExternal(u, from: Address.display(w.url))
+    }
+  }
+
+  func webView(_ w: WKWebView, decidePolicyFor response: WKNavigationResponse,
+               decisionHandler: @escaping @MainActor @Sendable (WKNavigationResponsePolicy) -> Void) {
+    let attachment = (response.response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Disposition")?
+      .lowercased().hasPrefix("attachment") ?? false
+    decisionHandler(response.canShowMIMEType && !attachment ? .allow : .download)
+  }
+
+  func webView(_ w: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+    browser.downloads.take(download)
+  }
+
+  func webView(_ w: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
+    browser.downloads.take(download)
+  }
+
+  func webView(_ w: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+    failure = nil
+  }
+
+  func webView(_ w: WKWebView, didCommit navigation: WKNavigation!) {
+    guard let u = w.url, u.absoluteString != "about:blank" else { return }
+    if url != u { url = u }
+    if let t = w.title, !t.isEmpty { title = t }
+    browser.store.visited(u, title: title)
+    browser.persist()
+  }
+
+  func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
+    browser.icons.fetch(from: w)
+  }
+
+  func webView(_ w: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { failed(error) }
+  func webView(_ w: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { failed(error) }
+
+  func webViewWebContentProcessDidTerminate(_ w: WKWebView) {
+    if browser.current === self { w.reload() } else { sleep() }
+  }
+}
+
+// MARK: - Fenster und Dialoge der Seite
+
+extension Tab: WKUIDelegate {
+  func webView(_ w: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for action: WKNavigationAction,
+               windowFeatures: WKWindowFeatures) -> WKWebView? {
+    if let s = action.request.url?.scheme?.lowercased(), !["http", "https", "about", "blob", "data", ""].contains(s) {
+      if let u = action.request.url, s != "javascript", s != "file" { browser.askExternal(u, from: Address.display(w.url)) }
+      return nil
+    }
+    let tab = browser.insertTab(after: self)
+    let view = tab.adopt(configuration)
+    browser.select(tab)
+    return view
+  }
+
+  func webViewDidClose(_ w: WKWebView) { browser.close(self) }
+
+  private func dialog(_ message: String, _ build: (UIAlertController) -> Void, fallback: () -> Void) {
+    guard browser.current === self, let top = Browser.topController() else { return fallback() }
+    let a = UIAlertController(title: Address.display(url), message: String(message.prefix(1000)), preferredStyle: .alert)
+    build(a)
+    top.present(a, animated: true)
+  }
+
+  func webView(_ w: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo,
+               completionHandler: @escaping @MainActor @Sendable () -> Void) {
+    dialog(message, { a in
+      a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler() })
+    }, fallback: { completionHandler() })
+  }
+
+  func webView(_ w: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo,
+               completionHandler: @escaping @MainActor @Sendable (Bool) -> Void) {
+    dialog(message, { a in
+      a.addAction(UIAlertAction(title: browser.settings.t("Abbrechen", "Cancel"), style: .cancel) { _ in completionHandler(false) })
+      a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
+    }, fallback: { completionHandler(false) })
+  }
+
+  func webView(_ w: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?,
+               initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping @MainActor @Sendable (String?) -> Void) {
+    dialog(prompt, { a in
+      a.addTextField { $0.text = defaultText }
+      a.addAction(UIAlertAction(title: browser.settings.t("Abbrechen", "Cancel"), style: .cancel) { _ in completionHandler(nil) })
+      a.addAction(UIAlertAction(title: "OK", style: .default) { [weak a] _ in completionHandler(a?.textFields?.first?.text) })
+    }, fallback: { completionHandler(nil) })
+  }
+
+  func webView(_ w: WKWebView, contextMenuConfigurationForElement element: WKContextMenuElementInfo,
+               completionHandler: @escaping @MainActor @Sendable (UIContextMenuConfiguration?) -> Void) {
+    guard let link = element.linkURL, ["http", "https"].contains(link.scheme?.lowercased() ?? "") else { return completionHandler(nil) }
+    let s = browser.settings
+    completionHandler(UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] suggested in
+      guard let self else { return nil }
+      return UIMenu(title: link.absoluteString.count > 120 ? String(link.absoluteString.prefix(120)) + "…" : link.absoluteString, children: [
+        UIAction(title: s.t("In neuem Tab öffnen", "Open in new tab")) { _ in
+          self.browser.select(self.browser.insertTab(after: self, url: link))
+        },
+        UIAction(title: s.t("Im Hintergrund öffnen", "Open in background")) { _ in
+          self.browser.insertTab(after: self, url: link)
+        },
+        UIAction(title: s.t("Adresse kopieren", "Copy address")) { _ in UIPasteboard.general.url = link },
+        UIAction(title: s.t("Teilen", "Share")) { _ in self.browser.share(link) },
+      ])
+    })
+  }
+}

@@ -1,0 +1,7 @@
+*.xcodeproj
+Generated/
+dd*/
+aus/
+__pycache__/
+AUFTRAG.md
+ANLEITUNG.md
