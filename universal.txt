@@ -1,0 +1,70 @@
+Delete: Entry, ":MozillaDeveloperRepoPath", Does Not Exist
+Delete: Entry, ":MozillaDeveloperObjPath", Does Not Exist
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Info.plist: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Resources/cs.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Resources/de.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Resources/en.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Resources/es.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Resources/fr.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Resources/ja.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Resources/nl.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Resources/pl.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Resources/zh-Hans.lproj/InfoPlist.strings: OK
+7246 Dateien, davon 3 ersetzt, 1 neu
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Frameworks/ChannelPrefs.framework: replacing existing signature
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/pingsender
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/pingsender
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libfreebl3.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libfreebl3.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/liblgpllibs.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/liblgpllibs.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/plugin-container.app
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/plugin-container.app
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/nmhproxy
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/nmhproxy
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libsoftokn3.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libsoftokn3.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/XUL
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/XUL
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libmozavutil.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libmozavutil.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libmozglue.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libmozglue.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libgkcodecs.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libgkcodecs.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/gpu-helper.app
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/gpu-helper.app
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libmozavcodec.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libmozavcodec.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/media-plugin-helper.app
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/media-plugin-helper.app
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libonnxruntime.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libonnxruntime.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libnss3.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/MacOS/libnss3.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Frameworks/ChannelPrefs.framework
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app/Contents/Frameworks/ChannelPrefs.framework
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app: valid on disk
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/dmg/Lunera.app: satisfies its Designated Requirement
+Signatur x86_64 gueltig
+2 images written to /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.FH2unP1R0Q/bild.tiff.
+Checksumming Protective Master Boot Record (MBR : 0)…
+Protective Master Boot Record (MBR :: verified   CRC32 $2FC506F8
+Checksumming GPT Header (Primary GPT Header : 1)…
+ GPT Header (Primary GPT Header : 1): verified   CRC32 $8B2A544E
+Checksumming GPT Partition Data (Primary GPT Table : 2)…
+GPT Partition Data (Primary GPT Tabl: verified   CRC32 $73746E21
+Checksumming  (Apple_Free : 3)…
+                    (Apple_Free : 3): verified   CRC32 $00000000
+Checksumming disk image (Apple_HFS : 4)…
+          disk image (Apple_HFS : 4): verified   CRC32 $ED229132
+Checksumming  (Apple_Free : 5)…
+                    (Apple_Free : 5): verified   CRC32 $00000000
+Checksumming GPT Partition Data (Backup GPT Table : 6)…
+GPT Partition Data (Backup GPT Table: verified   CRC32 $73746E21
+Checksumming GPT Header (Backup GPT Header : 7)…
+  GPT Header (Backup GPT Header : 7): verified   CRC32 $684D5867
+verified   CRC32 $86834C93
+hdiutil: verify: checksum of "/Users/runner/work/lunera-browser/lunera-browser/out/Lunera-0.8.9-macos-x86_64.dmg" is VALID
+-rw-r--r--@ 1 runner  staff  95317031 Dec 22 13:21 /Users/runner/work/lunera-browser/lunera-browser/out/Lunera-0.8.9-macos-x86_64.dmg
+0dfea6404c44dbd6452f4959551050d2a468edc144f2e86c174e7e3602315e29  /Users/runner/work/lunera-browser/lunera-browser/out/Lunera-0.8.9-macos-x86_64.dmg
