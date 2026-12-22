@@ -5,9 +5,9 @@
     environment:
       xcode: "26.6"
     scripts:
-      - name: Bilder aus dem iPhone-Simulator
-        script: bash codemagic/simulator.sh "$PWD/ergebnis/simulator" 960
+      - name: iPhone-App pruefen, Bilder, .ipa
+        script: bash codemagic/simulator.sh "$PWD/ergebnis/simulator" 1050
     artifacts:
+      - ergebnis/iphone-alles.zip
       - ergebnis/simulator/bilder/*.png
       - ergebnis/simulator/log/*
-      - ergebnis/simulator/anhang/**

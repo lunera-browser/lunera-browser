@@ -1,11 +1,14 @@
 #!/bin/bash
-# Startet Lunera im iPhone-Simulator und macht Bilder: simulator.sh <ergebnisordner> [sekunden]
+# Startet Lunera im iPhone-Simulator, macht Bilder und baut die unsignierte .ipa: simulator.sh <ergebnisordner> [sekunden]
 # Braucht Xcode 26 mit iOS-Simulator, git, python3. Bilder liegen sofort nach der Aufnahme im Ergebnisordner.
 set -uo pipefail
-mkdir -p "$1"; ziel="$(cd "$1" && pwd)"; grenze="${2:-1020}"; SECONDS=0
-mkdir -p "$ziel/bilder" "$ziel/log"
+mkdir -p "$1"; ziel="$(cd "$1" && pwd)"; grenze="${2:-1050}"; fuer_ipa=170; SECONDS=0
+mkdir -p "$ziel/bilder" "$ziel/log" "$ziel/ipa"
 arbeit="$(mktemp -d "${TMPDIR:-/tmp}/lunera-sim.XXXXXX")"; server= geraet=
-ende() { [ -n "$server" ] && kill "$server" 2>/dev/null; [ -n "$geraet" ] && xcrun simctl delete "$geraet" >/dev/null 2>&1; cd /; rm -rf "$arbeit"; }
+ende() {
+  rm -f "$ziel/../iphone-alles.zip"; ditto -c -k "$ziel" "$ziel/../iphone-alles.zip"
+  [ -n "$server" ] && kill "$server" 2>/dev/null; [ -n "$geraet" ] && xcrun simctl delete "$geraet" >/dev/null 2>&1; cd /; rm -rf "$arbeit"
+}
 trap ende EXIT
 rest() { local r=$((grenze - SECONDS)); [ $r -gt 5 ] && echo $r || echo 5; }
 lim() { perl -e 'alarm shift; exec @ARGV' "$@"; }
@@ -26,10 +29,17 @@ export TEST_RUNNER_SHOTS="$ziel/bilder"
 ok=0
 # Ein Aufruf fuer alle Tests, das spart den Anlauf je Test.
 nur=(); for t in testTourDeHell testTourDeDunkel testGlas testSurfen; do nur+=(-only-testing:"LuneraUITests/AppTests/$t"); done
-lim "$(rest)" xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$geraet" -derivedDataPath dd -parallel-testing-enabled NO \
+lim "$(($(rest) > fuer_ipa + 60 ? $(rest) - fuer_ipa : 60))" xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$geraet" -derivedDataPath dd -parallel-testing-enabled NO \
   -resultBundlePath "$arbeit/tests.xcresult" "${nur[@]}" CODE_SIGNING_ALLOWED=NO test-without-building >"$ziel/log/tests.log" 2>&1 || ok=1
 grep -E "Test Case .*(passed|failed)|error:|Ladezeit" "$ziel/log/tests.log" | cut -c1-500 | tee -a "$ziel/log/kurz.txt"
 [ -n "$(ls "$ziel/bilder")" ] || xcrun xcresulttool export attachments --path "$arbeit/tests.xcresult" --output-path "$ziel/anhang" >/dev/null 2>&1
 n=$(grep -cE "Test Case .* passed" "$ziel/log/tests.log"); [ "$n" = 4 ] || ok=1; echo "Bestanden: $n von 4" | tee -a "$ziel/log/kurz.txt"
 echo "Bilder: $(ls "$ziel/bilder" | wc -l | tr -d ' '), Dauer: $SECONDS s" | tee -a "$ziel/log/kurz.txt"
+if lim "$(rest)" xcodebuild -project Lunera.xcodeproj -scheme Lunera -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+  -derivedDataPath dd-ipa CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build >"$ziel/log/ipa.log" 2>&1 &&
+  bash tools/ipa.sh dd-ipa/Build/Products/Release-iphoneos/Lunera.app "$ziel/ipa" >"$ziel/log/ipa-inhalt.txt" 2>&1; then
+  echo ".ipa gebaut nach $SECONDS s" | tee -a "$ziel/log/kurz.txt"
+else
+  rm -f "$ziel/ipa/"*; echo ".ipa fehlt nach $SECONDS s" | tee -a "$ziel/log/kurz.txt"; grep -E 'error:' "$ziel/log/ipa.log" | sort -u; ok=1
+fi
 exit $ok
