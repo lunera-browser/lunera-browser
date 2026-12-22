@@ -1,0 +1,47 @@
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+6301 Dateien, davon 10 ersetzt, 1 neu
+/Users/runner/work/lunera-browser/lunera-browser/app/Lunera.app: replacing existing signature
+codesign: 0
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+2026-12-22 11:18:31.539 system_profiler[2646:13846] Device PreExisted [00000001000002ed] Apple Paravirtual device
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          UI Looks like: 1920 x 1080 @ 30.00Hz
+          Main Display: Yes
+== 1-de
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt (60 s)
+ok   Neustart mit demselben Profil      beendet nach 0.9 s, Code 0; Lesezeichen da: True; Konto da: True, gesperrt: True, Eintraege nach Entsperren: 1 (14 s)
+ok   Lock aendern und loeschen          geaendert: ['S Stadtarchiv ausweis-2041'] (1 Eintrag); geloescht: [] (0 Eintraege); Schluessel, Passwort oder Klartext in Dateien: nirgends; Rechte: 700, active-session.dat 600, lumen-data.json 600, lumen-data.json.bak 600 (19 s)
+ok   Lock Absturz beim Schreiben        je Absturz (Eintraege lesbar, danach gespeichert, Reste vorher, Reste nachher, Sekunden): [(8, True, 3, 0, 1.2), (9, True, 3, 0, 1.4), (9, True, 2, 0, 1.9)] (55 s)
+ok   Fehlerkonsole                      0 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+== 2-de
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt (70 s)
+ok   Neustart mit demselben Profil      beendet nach 1.6 s, Code 0; Lesezeichen da: True; Konto da: True, gesperrt: True, Eintraege nach Entsperren: 1 (16 s)
+ok   Lock aendern und loeschen          geaendert: ['S Stadtarchiv ausweis-2041'] (1 Eintrag); geloescht: [] (0 Eintraege); Schluessel, Passwort oder Klartext in Dateien: nirgends; Rechte: 700, active-session.dat 600, lumen-data.json 600, lumen-data.json.bak 600 (41 s)
+ok   Lock Absturz beim Schreiben        je Absturz (Eintraege lesbar, danach gespeichert, Reste vorher, Reste nachher, Sekunden): [(8, True, 3, 0, 4.6), (9, True, 3, 0, 1.5), (9, True, 1, 0, 2.2)] (50 s)
+ok   Fehlerkonsole                      0 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+== 3-de
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt (88 s)
+ok   Neustart mit demselben Profil      beendet nach 0.9 s, Code 0; Lesezeichen da: True; Konto da: True, gesperrt: True, Eintraege nach Entsperren: 1 (11 s)
+ok   Lock aendern und loeschen          geaendert: ['S Stadtarchiv ausweis-2041'] (1 Eintrag); geloescht: [] (0 Eintraege); Schluessel, Passwort oder Klartext in Dateien: nirgends; Rechte: 700, active-session.dat 600, lumen-data.json 600, lumen-data.json.bak 600 (19 s)
+ok   Lock Absturz beim Schreiben        je Absturz (Eintraege lesbar, danach gespeichert, Reste vorher, Reste nachher, Sekunden): [(8, True, 0, 0, 1.4), (9, True, 3, 0, 2.1), (9, True, 3, 0, 1.4)] (43 s)
+ok   Fehlerkonsole                      0 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+== 4-de
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt (50 s)
+ok   Neustart mit demselben Profil      beendet nach 0.7 s, Code 0; Lesezeichen da: True; Konto da: True, gesperrt: True, Eintraege nach Entsperren: 1 (13 s)
+ok   Lock aendern und loeschen          geaendert: ['S Stadtarchiv ausweis-2041'] (1 Eintrag); geloescht: [] (0 Eintraege); Schluessel, Passwort oder Klartext in Dateien: nirgends; Rechte: 700, active-session.dat 600, lumen-data.json 600, lumen-data.json.bak 600 (27 s)
+ok   Lock Absturz beim Schreiben        je Absturz (Eintraege lesbar, danach gespeichert, Reste vorher, Reste nachher, Sekunden): [(8, True, 3, 0, 1.1), (9, True, 3, 0, 2.4), (9, True, 3, 0, 1.4)] (44 s)
+ok   Fehlerkonsole                      0 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+== 5-de
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt (48 s)
+ok   Neustart mit demselben Profil      beendet nach 0.7 s, Code 0; Lesezeichen da: True; Konto da: True, gesperrt: True, Eintraege nach Entsperren: 1 (11 s)
+ok   Lock aendern und loeschen          geaendert: ['S Stadtarchiv ausweis-2041'] (1 Eintrag); geloescht: [] (0 Eintraege); Schluessel, Passwort oder Klartext in Dateien: nirgends; Rechte: 700, active-session.dat 600, lumen-data.json 600, lumen-data.json.bak 600 (21 s)
+ok   Lock Absturz beim Schreiben        je Absturz (Eintraege lesbar, danach gespeichert, Reste vorher, Reste nachher, Sekunden): [(8, True, 1, 0, 1.8), (9, True, 2, 0, 1.1), (9, True, 3, 0, 0.9)] (44 s)
+ok   Fehlerkonsole                      0 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+== Ordner ohne Testvariable
+Standard True False ['../../../../../Library/Application Support/Lunera/Lock/active-session.dat 600', '../../../../../Library/Application Support/Lunera/Lock/lumen-data.json 600']
