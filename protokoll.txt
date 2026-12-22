@@ -1,0 +1,43 @@
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+6301 Dateien, davon 10 ersetzt, 1 neu
+/Users/runner/work/lunera-browser/lunera-browser/app/Lunera.app: replacing existing signature
+codesign: 0
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+2026-12-22 11:40:08.495 system_profiler[2374:12664] Device PreExisted [00000001000002ec] Apple Paravirtual device
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          UI Looks like: 1920 x 1080 @ 30.00Hz
+          Main Display: Yes
+probe.swift:3:26: warning: 'sharingServices(forItems:)' was deprecated in macOS 13.0: Use -[NSSharingServicePicker standardShareMenuItem] instead. [#DeprecatedDeclaration]
+1 | import AppKit
+2 | let t = Date()
+3 | let s = NSSharingService.sharingServices(forItems: [URL(string: "https://example.com/")!])
+  |                          `- warning: 'sharingServices(forItems:)' was deprecated in macOS 13.0: Use -[NSSharingServicePicker standardShareMenuItem] instead. [#DeprecatedDeclaration]
+4 | print("Dienste:", s.map { $0.menuItemTitle }, String(format: "%.1f s", Date().timeIntervalSince(t)))
+5 | 
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+  120   03:44   0.0 /System/Library/CoreServices/iconservicesd
+  812   02:48   0.0 /System/Library/CoreServices/iconservicesagent
+-- ohne Lunera, 1
+/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/teilen.sh: line 18:  2637 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$1" "$2" 2>&1
+./icon: keine Antwort in 60 s
+Dienste: keine Antwort in 40 s
+-- Lunera, Menue wirklich geoeffnet
+NEIN Teilen                             Fehler: timed out (163 s)
+-- ohne Lunera, 2
+/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/teilen.sh: line 18:  3894 Killed: 9               ./probe > p1.txt 2>&1
+/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/teilen.sh: line 18: 11700 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$1" "$2" 2>&1
+./probe: keine Antwort in 60 s
+-- Symboldienst neu gestartet
+/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/teilen.sh: line 18: 13235 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$1" "$2" 2>&1
+./icon: keine Antwort in 60 s
+/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/teilen.sh: line 18: 14560 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$1" "$2" 2>&1
+./probe: keine Antwort in 90 s
+-- Lunera danach
+NEIN Teilen                             Fehler: timed out (142 s)
