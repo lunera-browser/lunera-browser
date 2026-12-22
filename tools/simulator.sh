@@ -24,12 +24,12 @@ lim "$(rest)" xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "
 wait $hoch; echo "Bau und Start: $SECONDS s"
 export TEST_RUNNER_SHOTS="$ziel/bilder"
 ok=0
-for t in testTourDeHell testTourDeDunkel testGlas testSurfen; do
-  [ $((grenze - SECONDS)) -gt 60 ] || { echo "Keine Zeit mehr: $t"; ok=1; continue; }
-  lim "$(rest)" xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$geraet" -derivedDataPath dd -parallel-testing-enabled NO \
-    -resultBundlePath "$arbeit/$t.xcresult" -only-testing:"LuneraUITests/AppTests/$t" CODE_SIGNING_ALLOWED=NO test-without-building >"$ziel/log/$t.log" 2>&1 || ok=1
-  grep -E "Test Case .*(passed|failed)|error:" "$ziel/log/$t.log" | cut -c1-500 | tee -a "$ziel/log/kurz.txt"
-  [ -n "$(ls "$ziel/bilder")" ] || xcrun xcresulttool export attachments --path "$arbeit/$t.xcresult" --output-path "$ziel/anhang-$t" >/dev/null 2>&1
-done
+# Ein Aufruf fuer alle Tests, das spart den Anlauf je Test.
+nur=(); for t in testTourDeHell testTourDeDunkel testGlas testSurfen; do nur+=(-only-testing:"LuneraUITests/AppTests/$t"); done
+lim "$(rest)" xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$geraet" -derivedDataPath dd -parallel-testing-enabled NO \
+  -resultBundlePath "$arbeit/tests.xcresult" "${nur[@]}" CODE_SIGNING_ALLOWED=NO test-without-building >"$ziel/log/tests.log" 2>&1 || ok=1
+grep -E "Test Case .*(passed|failed)|error:|Ladezeit" "$ziel/log/tests.log" | cut -c1-500 | tee -a "$ziel/log/kurz.txt"
+[ -n "$(ls "$ziel/bilder")" ] || xcrun xcresulttool export attachments --path "$arbeit/tests.xcresult" --output-path "$ziel/anhang" >/dev/null 2>&1
+n=$(grep -cE "Test Case .* passed" "$ziel/log/tests.log"); [ "$n" = 4 ] || ok=1; echo "Bestanden: $n von 4" | tee -a "$ziel/log/kurz.txt"
 echo "Bilder: $(ls "$ziel/bilder" | wc -l | tr -d ' '), Dauer: $SECONDS s" | tee -a "$ziel/log/kurz.txt"
 exit $ok

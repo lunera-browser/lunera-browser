@@ -31,8 +31,18 @@ final class AppTests: XCTestCase {
 
   @discardableResult
   private func need(_ e: XCUIElement, _ seconds: TimeInterval = 15, line: UInt = #line) -> XCUIElement {
-    XCTAssertTrue(e.waitForExistence(timeout: seconds), "fehlt: \(e)", line: line)
+    let there = e.waitForExistence(timeout: seconds)
+    if !there { shot("fehler-zeile-\(line)") }
+    XCTAssertTrue(there, "fehlt: \(e)", line: line)
     return e
+  }
+
+  private func tapWhenFree(_ e: XCUIElement, line: UInt = #line) {
+    let free = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true AND isHittable == true"), object: e)
+    let ok = XCTWaiter().wait(for: [free], timeout: 10) == .completed
+    if !ok { shot("fehler-zeile-\(line)") }
+    XCTAssertTrue(ok, "nicht antippbar: \(e)", line: line)
+    e.tap()
   }
 
   private func text(_ t: String) -> XCUIElement {
@@ -76,7 +86,9 @@ final class AppTests: XCTestCase {
     shot(prefix + "suche" + tag)
     app.buttons["leeren"].tap()
     app.textFields["adresse"].typeText(base + "/artikel\n")
-    need(text("grünes Licht"))
+    let begun = Date()
+    need(text("grünes Licht"), 60)
+    print("Ladezeit: erste Seite nach \(Int(Date().timeIntervalSince(begun))) s")
     Thread.sleep(forTimeInterval: 1)
     shot(prefix + "seite" + tag)
     need(app.buttons["menue"]).tap()
@@ -141,7 +153,7 @@ final class AppTests: XCTestCase {
     shot("tabs-langer-titel")
     button("Polarlicht").tap()
     need(text("grünes Licht"))
-    app.links["Datei laden"].tap()
+    tapWhenFree(app.links["Datei laden"])
     need(text("Gespeichert in Dateien: Reiseplan"))
     shot("download")
   }

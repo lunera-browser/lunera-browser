@@ -209,19 +209,50 @@ struct WebHost: UIViewRepresentable {
   let inset: CGFloat
   var top: CGFloat = 0
 
-  func makeUIView(context: Context) -> UIView {
-    let c = UIView()
+  // Verdeckt sind die Leiste und darunter der sichere Bereich des Bildschirms.
+  final class Container: UIView {
+    weak var web: WKWebView?
+    var top: CGFloat = 0, bar: CGFloat = 0
+    private var applied: UIEdgeInsets?
+
+    override func didMoveToWindow() {
+      super.didMoveToWindow()
+      fit()
+    }
+
+    override func safeAreaInsetsDidChange() {
+      super.safeAreaInsetsDidChange()
+      fit()
+    }
+
+    override func layoutSubviews() {
+      super.layoutSubviews()
+      fit()
+    }
+
+    func fit() {
+      guard #available(iOS 26.0, *), GlassMode.on, let web, let window else { return }
+      let edges = UIEdgeInsets(top: top, left: 0, bottom: bar > 0 ? bar + window.safeAreaInsets.bottom : 0, right: 0)
+      guard edges != applied else { return }
+      applied = edges
+      web.scrollView.contentInsetAdjustmentBehavior = .never
+      web.scrollView.contentInset = edges
+      web.scrollView.verticalScrollIndicatorInsets = edges
+      web.obscuredContentInsets = edges
+    }
+  }
+
+  func makeUIView(context: Context) -> Container {
+    let c = Container()
     c.clipsToBounds = true
     return c
   }
 
-  func updateUIView(_ c: UIView, context: Context) {
-    let edges = UIEdgeInsets(top: top, left: 0, bottom: inset, right: 0)
-    if #available(iOS 26.0, *), view.scrollView.contentInset != edges {
-      view.scrollView.contentInset = edges
-      view.scrollView.verticalScrollIndicatorInsets = edges
-      view.obscuredContentInsets = edges
-    }
+  func updateUIView(_ c: Container, context: Context) {
+    c.top = top
+    c.bar = inset
+    c.web = view
+    c.fit()
     guard view.superview !== c else { return }
     c.subviews.forEach { $0.removeFromSuperview() }
     view.frame = c.bounds

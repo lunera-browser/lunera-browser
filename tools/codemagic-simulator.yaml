@@ -10,4 +10,4 @@
     artifacts:
       - ergebnis/simulator/bilder/*.png
       - ergebnis/simulator/log/*
-      - ergebnis/simulator/anhang-*/**
+      - ergebnis/simulator/anhang/**
