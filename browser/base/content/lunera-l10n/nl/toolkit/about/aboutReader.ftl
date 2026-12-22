@@ -1,0 +1,91 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+about-reader-loading = Laden…
+about-reader-load-error = Laden van artikel van pagina mislukt
+about-reader-color-light-theme = Licht
+    .title = Licht thema
+about-reader-color-dark-theme = Donker
+    .title = Donker thema
+about-reader-color-sepia-theme = Sepia
+    .title = Sepiathema
+about-reader-color-auto-theme = Automatisch
+    .title = Automatisch thema
+about-reader-color-gray-theme = Grijs
+    .title = Grijs thema
+about-reader-color-contrast-theme = Contrast
+    .title = Contrastthema
+about-reader-toolbar-close = Lezerweergave sluiten
+about-reader-toolbar-text-layout-controls = Tekst en indeling
+about-reader-toolbar-theme-controls = Thema
+about-reader-toolbar-savetopocket = Opslaan in { -pocket-brand-name }
+about-reader-colors-menu-header = Thema
+about-reader-fxtheme-tab = Standaard
+about-reader-customtheme-tab = Aangepast
+about-reader-custom-colors-foreground2 =
+    .label = Tekst
+    .title = Kleur bewerken
+about-reader-custom-colors-background2 =
+    .label = Achtergrond
+    .title = Kleur bewerken
+about-reader-custom-colors-unvisited-links2 =
+    .label = Niet-bezochte koppelingen
+    .title = Kleur bewerken
+about-reader-custom-colors-visited-links2 =
+    .label = Bezochte koppelingen
+    .title = Kleur bewerken
+about-reader-custom-colors-selection-highlight2 =
+    .label = Markering bij voorlezen
+    .title = Kleur bewerken
+about-reader-reset-button = Standaardwaarden herstellen
+about-reader-text-header = Tekst
+about-reader-text-size-label = Tekstgrootte
+about-reader-toolbar-minus =
+    .title = Lettergrootte verkleinen
+about-reader-toolbar-plus =
+    .title = Lettergrootte vergroten
+about-reader-font-type-selector-label = Lettertype
+about-reader-font-weight-selector-label = Letterdikte
+about-reader-font-weight-light = Licht
+about-reader-font-weight-regular = Normaal
+about-reader-font-weight-bold = Vet
+about-reader-layout-header = Indeling
+about-reader-slider-label-spacing-standard = Standaard
+about-reader-slider-label-spacing-wide = Breed
+about-reader-content-width-label =
+    .label = Inhoudsbreedte
+about-reader-line-spacing-label =
+    .label = Regelafstand
+about-reader-advanced-layout-header = Geavanceerd
+about-reader-character-spacing-label =
+    .label = Tekenafstand
+about-reader-word-spacing-label =
+    .label = Woordafstand
+about-reader-text-alignment-label = Tekstuitlijning
+about-reader-text-alignment-left =
+    .title = Tekst links uitlijnen
+about-reader-text-alignment-center =
+    .title = Tekst centreren
+about-reader-text-alignment-right =
+    .title = Tekst rechts uitlijnen
+about-reader-text-alignment-justify =
+    .title = Tekst uitvullen
+
+### en-US
+
+## These are the styles of typeface that are options in the reader view controls.
+
+about-reader-font-type-serif = Serif
+about-reader-font-type-sans-serif = Sans-serif
+about-reader-font-type-monospace = Monospace
+
+## Reader View toolbar buttons
+
+## Reader View colors menu
+
+## These are used as labels for the custom theme color pickers.
+## The .title element is used to make the editing functionality
+## clear and give context for screen reader users.
+
+## Reader View text and layout menu

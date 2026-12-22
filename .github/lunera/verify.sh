@@ -1,0 +1,198 @@
+#!/bin/bash
+# verify.sh <dmg> [install|de|en]: prueft die Datei so, wie ein Nutzer sie bekommt. Ergebnis in verify/
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd)
+V=$PWD/verify
+mkdir -p "$V"
+exec > >(tee "$V/protokoll.txt") 2>&1
+T=${2:-alles}
+DMG=$HOME/Downloads/$(basename "$1")
+mkdir -p "$HOME/Downloads"; cp "$1" "$DMG"
+h() { echo; echo "== $(date +%T) $* =="; }
+# Kein Schritt darf haengen bleiben (Rueckfragen des Systems)
+lim() { local s=$1; shift; perl -e 'alarm shift; exec @ARGV' "$s" "$@"; local r=$?; [ $r = 142 ] && echo "ZEITGRENZE $s s: $1"; return $r; }
+osascript() { lim 45 /usr/bin/osascript "$@"; }
+open() { lim 45 /usr/bin/open "$@"; }
+spctl() { lim 60 /usr/sbin/spctl "$@"; }
+log() { lim 60 /usr/bin/log "$@"; }
+qlmanage() { lim 40 /usr/bin/qlmanage "$@"; }
+screencapture() { lim 20 /usr/sbin/screencapture "$@"; }
+hdiutil() { lim 90 /usr/bin/hdiutil "$@"; }
+syspolicy_check() { lim 90 /usr/bin/syspolicy_check "$@"; }
+n=0
+pic() { n=$((n + 1)); screencapture -x "$V/$(printf %02d $n)-$1.png"; }
+if [ "$T" = kurz ]; then
+  h "Kurzer Startauftrag"; sw_vers; uname -m; sysctl -n machdep.cpu.brand_string; shasum -a 256 "$DMG"
+  bash "$HERE/display.sh"
+  xattr -w com.apple.quarantine "0083;$(printf %x $(date +%s));Safari;$(uuidgen)" "$DMG"
+  mkdir -p mnt; /usr/bin/hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$PWD/mnt" > /dev/null || { xattr -d com.apple.quarantine "$DMG"; /usr/bin/hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$PWD/mnt" > /dev/null; }
+  APP=/Applications/Lunera.app; ditto mnt/Lunera.app "$APP"; /usr/bin/hdiutil detach mnt -quiet
+  lipo -archs "$APP/Contents/MacOS/lumen" "$APP/Contents/MacOS/XUL" 2>/dev/null || for f in lumen XUL; do lipo -archs "$APP/Contents/MacOS/$f"; done
+  codesign --verify --deep --strict --verbose=1 "$APP"; echo "codesign: $?"
+  for c in x86_64 arm64; do codesign --verify --deep --strict --arch $c "$APP"; echo "codesign $c: $?"; done
+  xattr -dr com.apple.quarantine "$APP"; sleep 3
+  for i in 1 2; do
+    open "$APP"; echo "open: $?"; sleep 20; pic start-$i
+    PID=$(pgrep -f "$APP/Contents/MacOS/lumen" | head -1); echo "Prozess: ${PID:-keiner}"
+    [ -n "$PID" ] && lim 60 /usr/bin/vmmap --summary "$PID" 2>/dev/null | grep "Code Type"
+    osascript -e "tell application \"$APP\" to quit" || pkill -TERM -f "$APP/Contents/MacOS/lumen"; sleep 8; pgrep -f "$APP/Contents/MacOS" > /dev/null && echo "laeuft noch" || echo "sauber beendet"
+  done
+  for L in ${KURZ_LANGS:-de en}; do
+    h "Funktionen kurz $L"; perl -e 'alarm shift; exec @ARGV' 700 python3 -u "$HERE/verify.py" --bin "$APP/Contents/MacOS/lumen" --lang $L --out "$V/kurz-$L" --work "$PWD/kurz-work-$L" --only "Echte Websites,Lunera Lock,Neustart,Menuesprache,Fehlerkonsole"; echo "Ende: $?"; pkill -f "$APP/Contents/MacOS"; sleep 3
+  done
+  xattr -w com.apple.quarantine "0083;$(printf %x $(date +%s));Safari;$(uuidgen)" "$APP"; open "$APP"; echo "open mit Download-Merkmal: $?"; sleep 8; pic gesperrt
+  ls "$HOME/Library/Logs/DiagnosticReports" 2>/dev/null | grep -iE "lum|lun|plugin" || echo "keine Absturzberichte"
+  rm -rf "$V"/kurz-*/ohne-schatten "$V"/kurz-*/render-2x; exit 0
+fi
+pgrep -x vdisplay >/dev/null || bash "$HERE/display.sh"
+[ "$T" = einf ] && { . "$HERE/einf.sh"; exit 0; }
+cat > winlist.swift <<'S'
+import CoreGraphics
+import Foundation
+for w in CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? [] {
+  let b = w[kCGWindowBounds as String] as? [String: Double] ?? [:]
+  if (w[kCGWindowLayer as String] as? Int ?? 0) < 25, (b["Width"] ?? 0) > 80 { print(w[kCGWindowOwnerName as String] ?? "", "|", w[kCGWindowName as String] ?? "", "|", b) }
+}
+S
+swiftc -O winlist.swift -o winlist
+says() {
+  for p in CoreServicesUIAgent UserNotificationCenter SecurityAgent; do
+    osascript -e "tell application \"System Events\" to if exists process \"$p\" then
+      set r to \"\"
+      repeat with w in windows of process \"$p\"
+        repeat with s in static texts of w
+          set r to r & \"TEXT: \" & (value of s as text) & linefeed
+        end repeat
+        repeat with b in buttons of w
+          set r to r & \"KNOPF: \" & (name of b as text) & linefeed
+        end repeat
+      end repeat
+      return r
+    end if" 2>&1 | sed "s/^/[$p] /"
+  done
+}
+
+h System; sw_vers; uname -m; sysctl -n machdep.cpu.brand_string
+h Datei; ls -la "$DMG"; shasum -a 256 "$DMG"; hdiutil verify "$DMG" 2>&1 | tail -2; hdiutil imageinfo "$DMG" | grep -E "Format:|Compressed Ratio"
+h "Gatekeeper-Zustand des Rechners"; spctl --status; sudo spctl --status --verbose 2>&1
+
+funk() {
+  for L in "$@"; do
+    h "Funktionen $L"; perl -e 'alarm shift; exec @ARGV' 1700 python3 -u "$HERE/verify.py" --bin "$APP/Contents/MacOS/lumen" --lang $L --out "$V/funktionen-$L" --work "$PWD/verify-work-$L"; echo "Ende: $?"; pkill -f "$APP/Contents/MacOS"; sleep 3
+  done
+  ls "$HOME/Library/Logs/DiagnosticReports" 2>/dev/null
+  rm -f "$V"/funktionen-*/druck.pdf; rm -rf "$V"/funktionen-*/ohne-schatten "$V"/funktionen-*/render-2x
+}
+if [ "$T" = de ] || [ "$T" = en ]; then
+  mkdir -p mnt; hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$PWD/mnt" >/dev/null; ditto mnt/Lunera.app /Applications/Lunera.app; hdiutil detach mnt -quiet
+  APP=/Applications/Lunera.app; funk "$T"; exit 0
+fi
+
+h "Als Download markieren und oeffnen"
+xattr -w com.apple.quarantine "0083;$(printf %x "$(date +%s)");Safari;$(uuidgen)" "$DMG"; xattr -l "$DMG"
+open "$DMG"; sleep 12; ./winlist; says; pic dmg-offen
+VOL=$(hdiutil info | awk -F'\t' '/\/Volumes\//{print $NF}' | tail -1); echo "Volume: $VOL"
+if [ -z "$VOL" ]; then
+  echo "NEIN: heruntergeladene DMG laesst sich nicht direkt oeffnen, weiter mit eingehaengter Kopie"
+  pkill -x CoreServicesUIAgent; cp "$DMG" kopie.dmg; xattr -c kopie.dmg; hdiutil attach kopie.dmg > /dev/null; sleep 5
+  VOL=$(hdiutil info | awk -F'\t' '/\/Volumes\//{print $NF}' | tail -1); echo "Volume: $VOL"; pic dmg-eingehaengt
+fi; ls -la "$VOL"; ls "$VOL/.background" 2>/dev/null
+SRC=$(find "$VOL" -maxdepth 1 -name '*.app' | head -1); NAME=$(basename "$SRC"); APP="/Applications/$NAME"
+
+h "Nach Programme ziehen (Finder)"
+osascript -e "tell application \"Finder\" to duplicate (POSIX file \"$SRC\" as alias) to folder \"Applications\" of startup disk with replacing" 2>&1
+[ -d "$APP" ] && echo "Finder-Kopie ging" || {
+  pic finder-fehler; says
+  echo "Gegenprobe: dieselbe App per Finder auf den Schreibtisch"; osascript -e "tell application \"Finder\" to duplicate (POSIX file \"$SRC\" as alias) to desktop with replacing" 2>&1; ls -d "$HOME/Desktop/$NAME" 2>&1; rm -rf "$HOME/Desktop/$NAME"
+  mkdir -p gegen; printf 'on run\nend run\n' > gegen/a.applescript; osacompile -o gegen/Gegenprobe.app gegen/a.applescript
+  echo "Gegenprobe: leere fremde App per Finder nach Programme"; osascript -e "tell application \"Finder\" to duplicate (POSIX file \"$PWD/gegen/Gegenprobe.app\" as alias) to folder \"Applications\" of startup disk with replacing" 2>&1; ls -d /Applications/Gegenprobe.app 2>&1; rm -rf /Applications/Gegenprobe.app
+}
+[ -d "$APP" ] || { echo "Finder-Kopie ging nicht, nehme ditto"; ditto "$SRC" "$APP"; }
+xattr -p com.apple.quarantine "$APP" >/dev/null 2>&1 || xattr -w com.apple.quarantine "$(xattr -p com.apple.quarantine "$DMG")" "$APP"
+xattr "$APP"; xattr -p com.apple.quarantine "$APP" 2>&1
+
+h Info; P="$APP/Contents/Info.plist"
+for k in CFBundleName CFBundleDisplayName CFBundleIdentifier CFBundleShortVersionString CFBundleVersion CFBundleGetInfoString LSMinimumSystemVersion CFBundleIconFile CFBundleIconName MozillaDeveloperRepoPath CFBundleLocalizations; do echo "$k: $(/usr/libexec/PlistBuddy -c "Print :$k" "$P" 2>&1 | tr '\n' ' ')"; done
+grep -A3 '^\[App\]' "$APP/Contents/Resources/application.ini"; grep -E "BuildID|SourceRepo" "$APP/Contents/Resources/"*.ini; du -sh "$APP"
+qlmanage -t -s 512 -o "$V" "$APP" >/dev/null 2>&1; sips -s format png "$APP/Contents/Resources/firefox.icns" --out "$V/symbol.png" >/dev/null
+
+h "Architektur und fremde Pfade"
+find "$APP" -type f -print0 | while IFS= read -r -d '' f; do case "$(file -b "$f")" in Mach-O*) echo "$f";; esac; done > macho.txt
+while read -r f; do
+  echo "$(lipo -archs "$f") | min $(vtool -show-build "$f" 2>/dev/null | awk '/minos|version 1/{print $2}' | sort -u | tr '\n' ' ') | ${f#"$APP"/}"
+  otool -L "$f" | tail -n +2 | awk '{print $1}' | grep -vE '^(/usr/lib/|/System/|@|/Applications/)' | sed 's/^/   FREMD: /'
+  otool -l "$f" | awk '/LC_RPATH/{r=1} r&&/ path /{print "   RPATH: "$2; r=0}' | sort -u
+done < macho.txt
+echo "Bau-Pfade in Dateien:"; grep -rlE "/Users/runner" "$APP" | sed "s|$APP/|   |"
+
+h Signatur
+codesign --verify --deep --strict --verbose=2 "$APP"; echo "codesign: $?"
+codesign -dv --verbose=2 "$APP" 2>&1; codesign -d --entitlements - "$APP" 2>&1 | head
+spctl -a -t exec -vv "$APP"; echo "spctl App: $?"; spctl -a -t open --context context:primary-signature -vv "$DMG"; echo "spctl DMG: $?"
+[ -x /usr/bin/syspolicy_check ] && syspolicy_check distribution "$APP" 2>&1 | head -30
+
+h "Erster Start als heruntergeladene App"
+open "$APP"; echo "open: $?"; sleep 15; ./winlist; says; pic gatekeeper; pgrep -lf "$APP/Contents/MacOS" | head -5 || echo "laeuft nicht"
+osascript -e 'tell application "System Events" to tell process "CoreServicesUIAgent" to click (first button of window 1 whose name is "Done" or name is "OK")' 2>&1; sleep 3; ./winlist
+open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security"; sleep 10; pic datenschutz-sicherheit
+osascript -e 'tell application "System Events" to tell process "System Settings"
+set o to ""
+repeat with e in (entire contents of window 1)
+try
+if role of e is "AXButton" or role of e is "AXStaticText" then set o to o & (name of e as text) & " / " & (value of e as text) & linefeed
+end try
+end repeat
+return o
+end tell' 2>&1 | grep -iE "lunera|anyway|blocked" | head; for i in 1 2 3; do osascript -e 'tell application "System Events" to key code 119' 2>/dev/null; sleep 1; done; pic dennoch-oeffnen
+h "Dasselbe mit deutschem System"
+osascript -e 'tell application "System Settings" to quit' 2>/dev/null; sleep 2
+defaults write -g AppleLanguages -array de-DE en-US; defaults write -g AppleLocale de_DE; pkill -x CoreServicesUIAgent; sleep 3
+open "$APP"; echo "open: $?"; sleep 12; says; pic gatekeeper-de
+osascript -e 'tell application "System Events" to tell process "CoreServicesUIAgent" to click (first button of window 1 whose name is "Fertig" or name is "Done" or name is "OK")' 2>&1; sleep 3
+open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security"; sleep 10
+for i in 1 2 3; do osascript -e 'tell application "System Events" to key code 119' 2>/dev/null; sleep 1; done; pic dennoch-oeffnen-de
+osascript -e 'tell application "System Events"
+set p to first process whose bundle identifier is "com.apple.systempreferences"
+repeat with e in (entire contents of window 1 of p)
+try
+if role of e is "AXButton" then
+set n to (name of e as text) & "|" & (description of e as text)
+if n contains "Dennoch" or n contains "Open Anyway" then
+click e
+return "geklickt: " & n
+end if
+end if
+end try
+end repeat
+return "Knopf nicht gefunden"
+end tell' 2>&1; sleep 8; ./winlist; says; pic nach-dennoch-oeffnen; osascript -e 'tell application "System Events" to key code 53' 2>/dev/null
+defaults delete -g AppleLanguages; defaults delete -g AppleLocale; pkill -x CoreServicesUIAgent
+osascript -e 'tell application "System Settings" to quit' 2>/dev/null
+log show --last 2m --style compact --predicate 'subsystem == "com.apple.syspolicy" OR process == "syspolicyd"' 2>/dev/null | grep -iE "lun|lumen|deny|notar" | tail -15
+pkill -x CoreServicesUIAgent; sleep 2
+
+h "Gegenprobe: leere fremde App oeffnen"
+[ -d gegen/Gegenprobe.app ] || { mkdir -p gegen; printf 'delay 5\n' > gegen/a.applescript; osacompile -o gegen/Gegenprobe.app gegen/a.applescript; }
+open gegen/Gegenprobe.app; echo "open fremde App: $?"; ls -la@ /Applications | head -4; ls -t "$HOME/Library/Logs/DiagnosticReports" | grep -c iconservicesagent
+h "Start nach Freigabe (Quarantaene dieser Kopie entfernt)"
+pkill -f "$APP/Contents/MacOS"; sleep 3
+xattr -dr com.apple.quarantine "$APP"
+hdiutil detach "$VOL" -quiet
+S="$HOME/Library/Application Support"; ls "$S" > before.txt; ls "$HOME/Library/Caches" > beforec.txt
+start() { open "$APP"; for i in $(seq 40); do sleep 1; ./winlist | grep -qi "^lun" && { echo "Fenster nach $i s"; break; }; done; sleep 12; ./winlist; }
+start; pic erster-start
+osascript -e 'tell application "System Events" to get name of menu bar items of menu bar 1 of (first process whose frontmost is true)' 2>&1
+echo "Neue Ordner:"; ls "$S" | comm -13 before.txt - ; ls "$HOME/Library/Caches" | comm -13 beforec.txt -; ls "$HOME/Library/Preferences" | grep -iE "lum|lun|moz"
+find "$S" -maxdepth 4 -name prefs.js
+osascript -e "tell application \"$APP\" to quit" 2>&1 || pkill -TERM -f "$APP/Contents/MacOS/lumen"; for i in $(seq 30); do pgrep -f "$APP/Contents/MacOS" >/dev/null || { echo "beendet nach $i s"; break; }; sleep 1; done; pgrep -lf "$APP/Contents/MacOS" || echo "keine Prozesse uebrig"
+start; pic zweiter-start; find "$S" -maxdepth 4 -name prefs.js
+osascript -e "tell application \"$APP\" to quit" || pkill -TERM -f "$APP/Contents/MacOS/lumen"; sleep 8; pgrep -lf "$APP/Contents/MacOS" || echo "sauber beendet"
+ls "$HOME/Library/Logs/DiagnosticReports" /Library/Logs/DiagnosticReports 2>/dev/null | grep -iE "lum|lun|plugin" || echo "keine Absturzberichte"
+h "Verbindungen im Leerlauf (frisches Profil, 90 s, ohne Zutun)"
+mkdir -p nprof; MOZ_LOG="nsHostResolver:4,nsHttp:3" MOZ_LOG_FILE="$PWD/net" LUMEN_DATA_ROOT="$PWD/ndata" "$APP/Contents/MacOS/lumen" -profile "$PWD/nprof" -no-remote -new-instance > "$V/ausgabe.txt" 2>&1 &
+NP=$!; sleep 90; screencapture -x "$V/leerlauf.png"; kill -TERM $NP; sleep 6
+cat net*.moz_log* 2>/dev/null | grep -oE "uri=[a-z]+://[^/ ]+" | sort | uniq -c | sort -rn
+echo "Namen: $(cat net*.moz_log* 2>/dev/null | grep -oiE "Resolving host \[?[a-z0-9.-]+|host \[[a-z0-9.-]+\]" | grep -oE "[a-z0-9-]+(\.[a-z0-9-]+)+" | sort -u | tr '\n' ' ')"
+
+[ "$T" = install ] || funk de en
+exit 0

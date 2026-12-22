@@ -1,0 +1,7 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="-18 -26.5 150 150">
+  <style>.s { stroke: #3F4A52; } .f { fill: #3F4A52; } @media (prefers-color-scheme: dark) { .s { stroke: #B9C3CA; } .f { fill: #B9C3CA; } }</style>
+  <path class="s" d="M30,15 V48 A34,34 0 0 0 64,82 H84" fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

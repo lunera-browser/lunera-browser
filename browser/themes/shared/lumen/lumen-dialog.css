@@ -1,0 +1,63 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Dialoge im Fenster: Farben der Oberflaeche (von SubDialog als --lumen-* gesetzt), runde Form, eine Schriftleiter */
+@media not (forced-colors) {
+  :root[lumen-dialog] {
+    --background-color-canvas: var(--lumen-surface-strong);
+    --background-color-box: var(--lumen-surface-strong);
+    --text-color: var(--lumen-text);
+    --text-color-deemphasized: var(--lumen-text-2);
+    --link-color: var(--lumen-link);
+    --border-color: var(--lumen-edge);
+    --color-accent-primary: var(--lumen-primary);
+    --color-accent-primary-hover: color-mix(in srgb, var(--lumen-primary) 88%, var(--lumen-bg));
+    --color-accent-primary-active: color-mix(in srgb, var(--lumen-primary) 76%, var(--lumen-bg));
+    --color-accent-primary-selected: var(--lumen-primary);
+    --button-text-color-primary: var(--lumen-on-primary);
+    --button-text-color-primary-hover: var(--lumen-on-primary);
+    --button-text-color-primary-active: var(--lumen-on-primary);
+    --button-background-color: var(--lumen-field);
+    --button-background-color-hover: color-mix(in srgb, var(--lumen-text) 8%, var(--lumen-field));
+    --button-background-color-active: color-mix(in srgb, var(--lumen-text) 14%, var(--lumen-field));
+    --button-text-color: var(--lumen-text);
+    --button-text-color-hover: var(--lumen-text);
+    --button-text-color-active: var(--lumen-text);
+    --button-border-radius: 10px;
+    --button-min-height: 34px;
+    --border-radius-small: 8px;
+    --border-radius-medium: 10px;
+    --focus-outline-color: var(--lumen-focus);
+    --input-text-background-color: var(--lumen-field);
+    --input-text-color: var(--lumen-text);
+
+    background-color: var(--lumen-surface-strong);
+    color: var(--lumen-text);
+    font-size: 14px;
+  }
+
+  :root[lumen-dialog] #titleContainer {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  :root[lumen-dialog] :is(#infoBody, #infoTitle, .checkbox-label, label) {
+    font-size: 14px;
+  }
+
+  :root[lumen-dialog] input:is([type="text"], [type="password"], :not([type])) {
+    min-height: 34px;
+    border: 0;
+    border-radius: 10px;
+    background-color: var(--lumen-field);
+    color: var(--lumen-text);
+    font-size: 14px;
+
+    &:focus-visible {
+      outline: 2px solid var(--lumen-focus);
+      outline-offset: 0;
+      background-color: var(--lumen-field-focus);
+    }
+  }
+}

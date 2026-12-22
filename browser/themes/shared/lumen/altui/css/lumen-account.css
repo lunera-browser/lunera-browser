@@ -1,0 +1,17 @@
+.lumen-account .lumen-acc-me { gap: 16px; }
+.lumen-acc-avatar { display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 600; overflow: hidden; }
+/* ohne eigene Farbe liegt der Buchstabe auf der Akzentfarbe: im dunklen Schema ist sie hell, Weiss haette 2,2:1 */
+.lumen-acc-avatar:not([style*="background"]) { color: var(--bg); }
+.lumen-acc-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.lumen-acc-form { display: grid; gap: 10px; padding: 12px 0 4px; max-width: 420px; }
+.lumen-acc-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 4px 0 8px; }
+.lumen-acc-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 10px; border: 1px solid var(--glass-edge); background: var(--glass); color: inherit; cursor: pointer; font: inherit; }
+.lumen-acc-chip.active { border-color: var(--accent); }
+.lumen-acc-error { color: var(--danger, #e5484d); font-size: 13px; }
+.set-nav-item.lumen-acc-nav { gap: 10px; }
+.set-nav-item.lumen-acc-nav .avatar { flex: none; }
+.lumen-account .avatar-btn .avatar-edit { opacity: 1; transform: none; }
+.lumen-account .lumen-acc-me > .btn { margin-inline-start: auto; }
+.lumen-acc-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; cursor: pointer; }
+.lumen-acc-check input { flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--accent); }
+.lumen-acc-error:empty { display: none; }

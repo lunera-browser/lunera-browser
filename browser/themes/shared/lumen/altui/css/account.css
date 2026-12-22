@@ -1,0 +1,17 @@
+/* Lunera (Android) – Anmeldung mit dem Lunera-Konto */
+html, body { overflow-x: hidden; overflow-y: auto; overscroll-behavior: none; }
+#app { position: relative; z-index: 1; min-height: 100%; display: grid; place-items: center; padding: 28px 18px; }
+.card { width: min(440px, 100%); padding: 28px 24px 22px; border-radius: var(--r-xl); animation: in .3s cubic-bezier(.22, .8, .24, 1) both; }
+@keyframes in { from { opacity: 0; transform: translateY(10px); } }
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.brand img { width: 44px; height: 44px; filter: drop-shadow(0 0 10px var(--glow-2)); }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.lead { margin: 0 0 18px; line-height: 1.5; color: var(--text-2); font-size: 14px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.input { height: 48px; font-size: 16px; }
+.btn-block { height: 50px; font-size: 16px; }
+.links { display: flex; justify-content: space-between; margin-top: 14px; }
+.close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--glass-hover); color: var(--text); font-size: 18px; }
+.note { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-md); background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); color: var(--text-2); font-size: 13px; line-height: 1.45; margin-bottom: 14px; }
+.busy { display: grid; place-items: center; gap: 14px; color: var(--text-2); }
+* { -webkit-tap-highlight-color: transparent; }

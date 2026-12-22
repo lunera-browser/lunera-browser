@@ -1,0 +1,36 @@
+/* Feste Breite statt Fensterbreite: sonst springt die Grafik beim Ein- und Ausklappen der Tab-Leiste */
+:root { --streifen: 1400px; }
+@media (max-width: 760px) { :root { --streifen: 900px; } }
+
+/* Steht sofort: ohne diese Zeile gleitet die Grafik in jedem neuen Fenster von links oben herein */
+.backdrop { transition: none; }
+
+/* Unbekannte und alte Werte zeigen die Streifen */
+@media (not -moz-pref("lumen.design.backdrop", "sterne")) and (not -moz-pref("lumen.design.backdrop", "ruhig")) {
+  html.flat body .backdrop, html body.flat .backdrop { background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271400%27 height=%27900%27 viewBox=%270 0 1400 900%27%3E%3Cg fill=%27none%27 stroke-width=%2717%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M1040,420 V560 A110,110 0 0 0 1150,670 H1440%27 stroke=%27%23B9C3CA%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M998,372 V560 A152,152 0 0 0 1150,712 H1440%27 stroke=%27%23B9C3CA%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M956,324 V560 A194,194 0 0 0 1150,754 H1440%27 stroke=%27%23B9C3CA%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M914,276 V560 A236,236 0 0 0 1150,796 H1440%27 stroke=%27%23B9C3CA%27 stroke-opacity=%270.1%27/%3E%3C/g%3E%3C/svg%3E") !important; background-size: var(--streifen) auto !important; background-position: right -40px bottom -30px !important; background-repeat: no-repeat !important; }
+  html[data-theme="light"].flat body .backdrop, html[data-theme="light"] body.flat .backdrop { background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271400%27 height=%27900%27 viewBox=%270 0 1400 900%27%3E%3Cg fill=%27none%27 stroke-width=%2717%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M1040,420 V560 A110,110 0 0 0 1150,670 H1440%27 stroke=%27%233F4A52%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M998,372 V560 A152,152 0 0 0 1150,712 H1440%27 stroke=%27%233F4A52%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M956,324 V560 A194,194 0 0 0 1150,754 H1440%27 stroke=%27%233F4A52%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M914,276 V560 A236,236 0 0 0 1150,796 H1440%27 stroke=%27%233F4A52%27 stroke-opacity=%270.1%27/%3E%3C/g%3E%3C/svg%3E") !important; background-size: var(--streifen) auto !important; background-position: right -40px bottom -30px !important; background-repeat: no-repeat !important; }
+}
+@media -moz-pref("lumen.design.backdrop", "ruhig") {
+  html.flat body .backdrop, html body.flat .backdrop { background-image: none !important; }
+}
+
+/* Sterne: ein Himmel fuer Leiste und Startseite, Masse und Bild kommen aus dem Fenster (gLuneraStartPage.sky) */
+html.flat.lunera-sky body .backdrop {
+  inset: auto;
+  left: var(--sky-x);
+  top: var(--sky-y);
+  width: var(--sky-w);
+  height: var(--sky-h);
+  background-color: var(--sky-color) !important;
+  background-image: var(--sky-image) !important;
+  background-size: var(--sky-size) !important;
+}
+
+.sec-title,
+.panel-head h2 {
+  font-family: "Bahnschrift", "Roboto Condensed", "Arial Narrow", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-stretch: 87.5%;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}

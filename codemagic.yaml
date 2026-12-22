@@ -1,0 +1,35 @@
+# Nur von Hand starten: ohne "triggering" gibt es keinen automatischen Lauf.
+# mac_mini_m2 ist die einzige Maschine mit freien Minuten. Keine Schluessel, keine Veroeffentlichung.
+# Scheitert ein Schritt, endet der Lauf sofort. Fertiges liegt schon in ergebnis/.
+workflows:
+  bilder:
+    name: bilder
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      xcode: "26.6"
+    scripts:
+      - name: App holen
+        script: bash codemagic/cm.sh holen
+      - name: Erster Start auf Apple-Chip
+        script: bash codemagic/cm.sh start
+      - name: Kacheln, Tabs und Spaces
+        script: bash codemagic/cm.sh bilder alltag,kacheln,tabs,spaces-wechsel 660
+      - name: Weitere Bilder
+        script: bash codemagic/cm.sh bilder alltag,start,geteilt,suche,video,vollbild 600
+      - name: Videos umwandeln
+        script: bash codemagic/cm.sh videos
+    artifacts:
+      - ergebnis/*.zip
+  iphone:
+    name: iphone
+    instance_type: mac_mini_m2
+    max_build_duration: 75
+    environment:
+      xcode: "26.6"
+    scripts:
+      - name: iPhone-App
+        script: bash codemagic/cm.sh iphone
+    artifacts:
+      - ergebnis/iphone/ipa/*.ipa
+      - ergebnis/*.zip

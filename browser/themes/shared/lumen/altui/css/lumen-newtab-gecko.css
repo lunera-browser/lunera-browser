@@ -1,0 +1,53 @@
+/* Gecko: Stil Pur mit denselben Farben wie die Browser-Oberflaeche (lumen.css), von lumen-newtab-host.js als --lp-* gesetzt. */
+html.flat.lumen-chrome-colors body {
+  --bg: var(--lp-bg); --bg-1: var(--lp-bg); --bg-2: var(--lp-surface); --bg-3: var(--lp-field); --bg-4: var(--lp-bg);
+  --glass: var(--lp-surface); --glass-strong: var(--lp-surface-strong); --field: var(--lp-field); --field-focus: var(--lp-field-focus);
+  --field-solid: var(--lp-field); --input-solid: var(--lp-surface-strong); --glass-edge: var(--lp-edge); --glass-hover: var(--lp-hover);
+  --text: var(--lp-text); --text-2: var(--lp-text-2); --text-3: var(--lp-text-3);
+  --accent: var(--lp-accent); --teal: var(--lp-accent); --link: var(--lp-link);
+}
+html.flat.themed.lumen-chrome-colors { background: var(--lp-bg) !important; }
+
+/* Kurve: the search is a plain field on the start page, no glass edge, no blur, focus as one ring. */
+.nt-search.glass {
+  background: var(--field-solid, var(--field)) !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+.nt-search.glass::before, .nt-search.glass::after { display: none; }
+.nt-search.glass:focus-within { box-shadow: 0 0 0 2px var(--accent) !important; }
+/* Suchfeld in Form und Mass der Befehlsleiste, Kacheln wie angeheftete Tabs */
+.nt-search { width: min(680px, 100%); height: 54px; gap: 12px; padding: 0 12px 0 16px; border-radius: 14px; }
+.nt-search svg { width: 18px; height: 18px; color: var(--text-3); }
+.nt-search input { font-size: 18px; }
+.nt-search.glass:focus-within { box-shadow: 0 0 0 2px var(--lp-focus, var(--accent)) !important; }
+.nt-search kbd { font-size: 12px; border-radius: 8px; box-shadow: none; }
+.tiles { gap: 6px; max-width: 520px; }
+.tile { width: 96px; gap: 8px; padding: 12px 6px 10px; border-radius: 10px; transition: background-color .11s ease-out; }
+.tile:hover { transform: none; }
+.tile:focus-visible { outline: 2px solid var(--lp-focus, var(--accent)); outline-offset: -2px; }
+.tile.over { box-shadow: inset 0 0 0 2px var(--lp-focus, var(--accent)); }
+.tile .ic { box-shadow: none; font-size: 18px; font-weight: 700; }
+.tile .ic img { border-radius: 8px; }
+.tile .ic.big img { border-radius: 10px; }
+.tile > span { font-size: 12px; }
+.tile.add .ic, .tile.add:hover .ic { box-shadow: none; border: 0; }
+.tile.add:hover .ic { background: var(--field-focus, var(--field)); }
+.tiles.no-favs .tile.add { width: 190px; }
+.private-note { max-width: 560px; padding: 0; margin-top: 18px; border-radius: 0; background: none; box-shadow: none; font-size: 12px; text-align: center; }
+.nt-dialog h2 { font-size: 18px; }
+.rt-t { font-size: 14px; }
+.rt-h { font-size: 12px; }
+
+/* Menue und Dialog der Startseite: deckende Flaeche in den Farben der Oberflaeche, kein Glas */
+html.lumen-chrome-colors .nt-menu { background: var(--lp-surface-strong) !important; backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: 0 12px 32px -8px var(--shadow), 0 0 0 1px var(--lp-edge); }
+html.lumen-chrome-colors .nt-menu .mi { font-size: 14px; }
+html.lumen-chrome-colors .nt-dialog.glass, html.lumen-chrome-colors .nt-dialog.glass-strong { background: var(--lp-surface-strong) !important; border-radius: 14px;
+  backdrop-filter: none; box-shadow: 0 12px 32px -8px var(--shadow), 0 0 0 1px var(--lp-edge); }
+html.lumen-chrome-colors .nt-dialog .input { background: var(--lp-field); box-shadow: none; border-radius: 10px; font-size: 14px; color: var(--lp-text); }
+html.lumen-chrome-colors .nt-dialog .input:focus { box-shadow: 0 0 0 2px var(--lp-focus); }
+html.lumen-chrome-colors .nt-dialog .btn { border-radius: 10px; font-size: 14px; }
+html.lumen-chrome-colors .nt-dialog .btn-primary, html.lumen-chrome-colors .nt-dialog .btn-primary:hover { color: var(--lp-on-primary); background: var(--lp-primary); }
+html.lumen-chrome-colors .nt-dialog .btn-primary:hover { opacity: .9; }
+@media (prefers-reduced-motion: reduce) { .nt-dialog, .nt-modal, .nt-menu { animation: none; } }

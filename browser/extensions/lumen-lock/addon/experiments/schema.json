@@ -1,0 +1,115 @@
+[
+  {
+    "namespace": "lumenAccount",
+    "description": "Lunera: gemeinsame Anmeldung des Browsers, fuer Lunera Vault.",
+    "functions": [
+      {
+        "name": "getSession",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "localItems",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "saveLocalItems",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "put",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": { "id": { "type": "string" }, "data": { "type": "string" } }
+            }
+          },
+          { "name": "del", "type": "array", "items": { "type": "string" } }
+        ]
+      },
+      {
+        "name": "unlock",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "password", "type": "string" }]
+      },
+      {
+        "name": "lock",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "setAutoLock",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "minutes", "type": "integer" }]
+      },
+      {
+        "name": "signIn",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "username", "type": "string" },
+          { "name": "password", "type": "string" },
+          { "name": "code", "type": "string" }
+        ]
+      },
+      {
+        "name": "homeServer",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "startLock",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "clearClipboardLater",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "text", "type": "string" },
+          { "name": "seconds", "type": "integer" }
+        ]
+      },
+      {
+        "name": "holdPopup",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "hold", "type": "boolean" }]
+      },
+      {
+        "name": "getDesign",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "baseDomain",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "host", "type": "string" }]
+      }
+    ],
+    "events": [
+      {
+        "name": "onChanged",
+        "type": "function",
+        "parameters": []
+      },
+      {
+        "name": "onDesignChanged",
+        "type": "function",
+        "parameters": []
+      }
+    ]
+  }
+]

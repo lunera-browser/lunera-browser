@@ -1,0 +1,218 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Verlauf, Lesezeichen und Downloads als Seite im Tab: Luneras Farben und Masse. Braucht lumen-content.css. */
+
+@media not (forced-colors) {
+  :root {
+    --lumen-selected: light-dark(rgba(16, 24, 32, 0.07), rgba(255, 255, 255, 0.09));
+    --organizer-color: var(--lumen-text);
+    --organizer-deemphasized-color: var(--lumen-text-3);
+    --organizer-toolbar-background: var(--lumen-surface);
+    --organizer-pane-background: var(--lumen-bg);
+    --organizer-content-background: var(--lumen-surface);
+    --organizer-hover-background: var(--lumen-hover);
+    --organizer-hover-color: var(--lumen-text);
+    --organizer-selected-background: var(--lumen-selected);
+    --organizer-selected-color: var(--lumen-text);
+    --organizer-focus-selected-background: var(--lumen-selected);
+    --organizer-focus-selected-color: var(--lumen-text);
+    --organizer-outline-color: var(--lumen-focus);
+    --organizer-separator-color: var(--lumen-edge);
+    --organizer-border-color: var(--lumen-edge);
+    --organizer-pane-field-border-color: var(--lumen-edge);
+    --input-border-color: transparent;
+    --input-text-background-color: var(--lumen-field);
+    --input-text-color: var(--lumen-text);
+    --focus-outline-color: var(--lumen-focus);
+    --text-color-deemphasized: var(--lumen-text-3);
+    scrollbar-color: color-mix(in srgb, var(--lumen-text) 28%, transparent) transparent;
+    background-color: var(--lumen-surface);
+    color: var(--lumen-text);
+    font-size: 14px;
+  }
+
+  #places,
+  #contentAreaDownloadsView {
+    background-color: var(--lumen-surface);
+    color: var(--lumen-text);
+    font-size: 14px;
+  }
+
+  #placesToolbar {
+    min-height: 52px;
+    padding-inline: 12px;
+    gap: 2px;
+    border-bottom-color: var(--lumen-edge);
+
+    > toolbarbutton {
+      padding: 8px;
+      border-radius: 10px;
+    }
+  }
+
+  #placesMenu > menu {
+    min-height: 32px;
+    padding-inline: 8px;
+    border-radius: 10px;
+    font-size: 14px;
+
+    &:hover:active,
+    &[open] {
+      background-color: var(--lumen-selected);
+      color: var(--lumen-text);
+    }
+  }
+
+  #searchFilter {
+    width: 280px;
+    margin-inline-end: 4px;
+  }
+
+  #placesList {
+    width: 220px;
+    padding: 6px;
+    border-inline-end: 1px solid var(--lumen-edge);
+  }
+
+  #placesView > splitter {
+    border: none;
+    min-width: 0;
+    width: 4px;
+    margin-inline: -2px;
+    background: transparent;
+  }
+
+  #contentView treecol {
+    min-height: 32px;
+    padding-inline: 10px;
+    border: none;
+    border-bottom: 1px solid var(--lumen-edge);
+    background-color: var(--lumen-surface);
+    color: var(--lumen-text-3);
+    font-size: 12px;
+
+    &:hover {
+      color: var(--lumen-text);
+    }
+  }
+
+  #contentView .tree-splitter {
+    border: none;
+    min-width: 1px;
+    width: 1px;
+    background-color: transparent;
+  }
+
+  tree {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  treechildren::-moz-tree-row {
+    min-height: 32px;
+    border-radius: 10px;
+  }
+
+  treechildren::-moz-tree-row(selected, focus) {
+    box-shadow: none;
+    outline: none;
+  }
+
+  treechildren::-moz-tree-cell-text {
+    padding-inline-start: 4px;
+  }
+
+  treechildren::-moz-tree-image {
+    width: 16px;
+    height: 16px;
+    margin-inline-end: 6px;
+  }
+
+  #detailsPane {
+    padding: 16px 20px;
+    border-top: 1px solid var(--lumen-edge);
+    background-color: var(--lumen-bg);
+    color: var(--lumen-text);
+    font-size: 14px;
+  }
+
+  #itemsCountText,
+  #selectItemDescription {
+    color: var(--lumen-text-3);
+    font-size: 14px;
+  }
+
+  #detailsPane input,
+  #detailsPane html|input {
+    min-height: 32px;
+    padding-inline: 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background-color: var(--lumen-field);
+    color: var(--lumen-text);
+
+    &:focus-visible {
+      border-color: var(--lumen-focus);
+      outline: none;
+    }
+  }
+
+  #contentAreaDownloadsView {
+    padding: 32px max(24px, calc((100vw - 760px) / 2));
+  }
+
+  #downloadsListBox {
+    border: none;
+    background-color: transparent;
+    color: var(--lumen-text);
+
+    > richlistitem {
+      min-height: 56px;
+      padding-inline: 10px;
+      border-radius: 10px;
+
+      &:hover {
+        background-color: var(--lumen-hover);
+      }
+
+      &[selected] {
+        background-color: var(--lumen-selected);
+        color: var(--lumen-text);
+        outline: none;
+      }
+    }
+  }
+
+  .downloadDetails {
+    color: var(--lumen-text-3);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .downloadButton {
+    border-radius: 10px;
+  }
+
+  #downloadsListEmptyDescription {
+    margin: 0;
+    padding-block: 48px;
+    color: var(--lumen-text-3);
+    font-size: 14px;
+  }
+
+  menupopup {
+    font-size: 14px;
+    --panel-border-radius: 14px;
+    --panel-padding: 6px;
+    --panel-background-color: var(--lumen-surface);
+    --panel-color: var(--lumen-text);
+    --panel-border-color: var(--lumen-edge);
+  }
+
+  menupopup :is(menuitem, menu) {
+    min-height: 32px;
+    border-radius: 10px;
+  }
+}

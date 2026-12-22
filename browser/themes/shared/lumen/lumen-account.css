@@ -1,0 +1,527 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Lunera Konto: Karte unten in der Seitenleiste und Knopf in der Symbolleiste. */
+
+.lumen-account-face {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--lumen-account-color, var(--lumen-field));
+  color: var(--lumen-text);
+  box-shadow: inset 0 0 0 1px var(--lumen-edge);
+}
+
+.lumen-account-entry:not([lumen-signed-in]) .lumen-account-face {
+  background: var(--lumen-field) url("chrome://browser/skin/lumen/icons/user.svg") center / 15px no-repeat;
+  -moz-context-properties: fill;
+  fill: var(--lumen-text-2);
+}
+
+.lumen-account-entry[lumen-signed-in]:not([style*="--lumen-account-color"]) .lumen-account-face {
+  background-image: var(--lumen-logo);
+  color: var(--lumen-on-primary, #fff);
+}
+
+.lumen-account-initial {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.lumen-account-photo {
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  display: none;
+}
+
+.lumen-account-entry[lumen-photo] .lumen-account-photo {
+  display: block;
+}
+
+.lumen-account-entry[lumen-photo] .lumen-account-initial {
+  visibility: hidden;
+}
+
+#lumen-account-card {
+  appearance: none;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  margin: 4px var(--tab-inner-inline-margin, 6px) 6px;
+  padding: 6px 8px;
+  border-radius: var(--lumen-radius, 8px);
+  color: var(--lumen-text);
+  transition: background-color 0.15s ease;
+
+  > .toolbarbutton-icon,
+  > .toolbarbutton-text {
+    display: none;
+  }
+
+  &:hover,
+  &[open] {
+    background-color: var(--lumen-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lumen-focus);
+    outline-offset: -2px;
+  }
+}
+
+#lumen-account-card[hidden],
+#lumen-account-button[hidden] {
+  display: none !important;
+}
+
+.lumen-account-labels {
+  min-width: 0;
+  flex: 1;
+}
+
+.lumen-account-name,
+.lumen-account-sub {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.lumen-account-name {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.lumen-account-sub {
+  font-size: 11px;
+  color: var(--lumen-text-2);
+}
+
+/* Nur das Profilbild; Name und Ort stehen im Menue, das ein Klick oeffnet */
+#lumen-account-card {
+  align-self: flex-start;
+  justify-content: center;
+  padding-inline: 0;
+
+  > .lumen-account-labels {
+    display: none;
+  }
+}
+
+#lumen-account-button {
+  > .toolbarbutton-icon,
+  > .toolbarbutton-text {
+    display: none;
+  }
+
+  /* Linienzeichen wie die Nachbarn: 16 px in einer 32 px grossen Flaeche, die nur bei Hover und offen sichtbar ist */
+  &:not([lumen-photo]) > .lumen-account-face,
+  &[lumen-photo] > .lumen-account-face {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--lumen-radius, 10px);
+    background: transparent url("chrome://browser/skin/lumen/icons/user.svg") center / 16px no-repeat;
+    -moz-context-properties: fill;
+    color: var(--lumen-text);
+    fill: currentColor;
+    box-shadow: none;
+  }
+
+  &[lumen-photo] > .lumen-account-face {
+    background-image: none;
+  }
+
+  &:hover > .lumen-account-face {
+    background-color: var(--toolbarbutton-background-color-hover);
+  }
+
+  &:is(:hover:active, [open]) > .lumen-account-face {
+    background-color: var(--toolbarbutton-background-color-active);
+  }
+
+  .lumen-account-initial {
+    display: none;
+  }
+
+  .lumen-account-photo {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    place-self: center;
+  }
+}
+
+#lumen-account-panel {
+  --panel-padding: 0;
+  --panel-border-radius: 16px;
+  --panel-background: var(--lumen-surface-strong);
+  --panel-color: var(--lumen-text);
+  --panel-border-color: var(--lumen-edge);
+  appearance: none;
+}
+
+.lumen-acc-card {
+  display: flex;
+  flex-direction: column;
+  width: 288px;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background-color: var(--lumen-surface-strong);
+  color: var(--lumen-text);
+  font-size: 13.5px;
+}
+
+.lumen-acc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 12px;
+}
+
+.lumen-acc-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.lumen-acc-face {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  overflow: visible;
+  background: var(--lumen-field) url("chrome://browser/skin/lumen/icons/user.svg") center / 22px no-repeat;
+  -moz-context-properties: fill;
+  fill: var(--lumen-text-2);
+  box-shadow: inset 0 0 0 1px var(--lumen-edge);
+  color: var(--lumen-on-primary, #fff);
+  font: inherit;
+
+  &[signed-in] {
+    background: var(--lumen-account-color, var(--lumen-logo, var(--lumen-accent)));
+    background-size: cover;
+    cursor: pointer;
+  }
+
+  > img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lumen-focus);
+    outline-offset: 2px;
+  }
+}
+
+.lumen-acc-initial {
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.lumen-acc-edit {
+  position: absolute;
+  inset-block-end: -3px;
+  inset-inline-end: -3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--lumen-surface-strong) url("chrome://browser/skin/lumen/icons/edit.svg") center / 11px no-repeat;
+  -moz-context-properties: fill;
+  fill: var(--lumen-text);
+  box-shadow: 0 0 0 1px var(--lumen-edge);
+  transition: scale 140ms ease;
+
+  .lumen-acc-face:hover > & {
+    scale: 1.1;
+  }
+}
+
+.lumen-acc-name {
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.lumen-acc-sub {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--lumen-text-2);
+  overflow-wrap: anywhere;
+}
+
+.lumen-acc-actions {
+  display: flex;
+  flex-direction: column;
+  padding-block-start: 5px;
+  border-block-start: 1px solid var(--lumen-edge);
+}
+
+.lumen-acc-action {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 17px;
+    height: 17px;
+    background: var(--lumen-acc-icon) center / 17px no-repeat;
+    -moz-context-properties: fill;
+    fill: var(--lumen-text-2);
+  }
+
+  &:hover {
+    background-color: var(--lumen-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lumen-focus);
+    outline-offset: -2px;
+  }
+
+  &[icon="edit"] { --lumen-acc-icon: url("chrome://browser/skin/lumen/icons/edit.svg"); }
+  &[icon="key"] { --lumen-acc-icon: url("chrome://browser/skin/lumen/icons/key.svg"); }
+  &[icon="user"] { --lumen-acc-icon: url("chrome://browser/skin/lumen/icons/user.svg"); }
+  &[icon="vault"] { --lumen-acc-icon: url("chrome://browser/skin/lumen/icons/vault.svg"); }
+  &[icon="switchUser"] { --lumen-acc-icon: url("chrome://browser/skin/lumen/icons/switchUser.svg"); }
+  &[icon="logout"] { --lumen-acc-icon: url("chrome://browser/skin/lumen/icons/logout.svg"); }
+}
+
+.lumen-acc-primary {
+  justify-content: center;
+  margin-block: 1px 4px;
+  background-color: var(--lumen-primary, var(--lumen-accent, var(--lumen-hover)));
+  color: var(--lumen-on-primary, #fff);
+  font-weight: 600;
+
+  &::before {
+    fill: currentColor;
+  }
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--lumen-primary, var(--lumen-accent, var(--lumen-hover))) 88%, var(--lumen-bg, white));
+  }
+}
+
+.lumen-acc-sep {
+  width: auto;
+  margin: 5px 6px;
+  border: none;
+  border-block-start: 1px solid var(--lumen-edge);
+}
+
+.lumen-acc-signout {
+  color: light-dark(#b3261e, #ff8a80);
+
+  &::before {
+    fill: currentColor;
+  }
+}
+
+/* Erweiterungen: kleines Fenster am Erweiterungsknopf (lumen-extensions-ui.js) */
+#lumen-ext-panel {
+  --panel-padding: 0;
+  --panel-border-radius: 14px;
+  --panel-background: var(--lumen-surface-strong);
+  --panel-color: var(--lumen-text);
+  --panel-border-color: var(--lumen-edge);
+  appearance: none;
+}
+
+.lumen-ext-card {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background-color: var(--lumen-surface-strong);
+  color: var(--lumen-text);
+  font-size: 14px;
+}
+
+.lumen-ext-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 10px;
+
+  > span {
+    color: var(--lumen-text-2);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.lumen-ext-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.lumen-ext-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 4px 0 8px;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: var(--lumen-hover);
+  }
+
+  &[off] > .lumen-ext-tile {
+    opacity: 0.5;
+  }
+}
+
+.lumen-ext-tile {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--lumen-field) url("chrome://browser/skin/lumen/icons/puzzle.svg") center / 16px no-repeat;
+  -moz-context-properties: fill;
+  fill: var(--lumen-text-2);
+
+  > img {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:has(> img) {
+    background: none;
+  }
+}
+
+.lumen-ext-txt {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  > b {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  > span {
+    color: var(--lumen-text-2);
+    font-size: 12px;
+  }
+}
+
+.lumen-ext-btn {
+  appearance: none;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent center / 16px no-repeat;
+  -moz-context-properties: fill;
+  fill: var(--lumen-text-2);
+  color: var(--lumen-text-2);
+
+  &[icon="settings"] { background-image: url("chrome://browser/skin/lumen/icons/settings.svg"); }
+  &[icon="pin"] { background-image: url("chrome://browser/skin/lumen/icons/pin.svg"); }
+  &[icon="dots"] { background-image: url("chrome://browser/skin/lumen/icons/dots.svg"); }
+
+  &[on] {
+    fill: var(--lumen-accent);
+  }
+
+  &:hover {
+    background-color: var(--lumen-hover);
+    fill: var(--lumen-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lumen-focus);
+    outline-offset: -2px;
+  }
+}
+
+.lumen-ext-empty {
+  padding: 14px 10px;
+  color: var(--lumen-text-2);
+}
+
+.lumen-ext-foot {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--lumen-edge);
+}
+
+.lumen-ext-action {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--lumen-text);
+  font: inherit;
+  text-align: start;
+
+  &::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: url("chrome://browser/skin/lumen/icons/folder.svg") center / contain no-repeat;
+    -moz-context-properties: fill;
+    fill: var(--lumen-text-2);
+  }
+
+  &[icon="puzzle"]::before {
+    background-image: url("chrome://browser/skin/lumen/icons/puzzle.svg");
+  }
+
+  &:hover {
+    background-color: var(--lumen-hover);
+  }
+}

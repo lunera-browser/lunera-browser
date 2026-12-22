@@ -1,0 +1,56 @@
+#!/bin/bash
+# screenshots.sh <website|rest>: shots/website/ (Motive, Rohclips in roh/) oder shots/<en|de>/<light|dark>/*.png
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd)
+ROOT=$PWD
+PART=${1:-website}
+APP=$(find obj-mac/dist -maxdepth 2 -name "*.app" -type d | head -1)
+BIN="$ROOT/$APP/Contents/MacOS/lumen"
+if [ ! -x "$BIN" ]; then
+  echo "Browser nicht gefunden: $BIN"
+  exit 1
+fi
+mkdir -p shots/website shots-work
+exec > >(tee "shots/protokoll-$PART.txt") 2>&1
+
+take() {
+  echo "$(date +%T) $*"
+  perl -e 'alarm shift; exec @ARGV' "$LIMIT" python3 -u "$@"
+  local c=$?
+  echo "$(date +%T) Ende $c"
+  [ "$c" = 0 ] || { rc=1; screencapture -x "shots/fehler-$(date +%H%M%S).png"; }
+  pkill -x lumen && sleep 3
+  return 0
+}
+
+echo "App: $APP"
+for k in CFBundleName CFBundleDisplayName CFBundleIdentifier CFBundleIconFile CFBundleIconName; do
+  echo "$k: $(/usr/libexec/PlistBuddy -c "Print :$k" "$APP/Contents/Info.plist" 2>/dev/null || echo -)"
+done
+pgrep -x vdisplay >/dev/null || bash "$HERE/display.sh"
+echo "$(date +%T) Bildschirm bereit"
+
+rc=0
+if [ "$PART" = website ]; then
+  LIMIT=660; script=website.py
+  case "${LUNERA_ONLY:-}" in alltag*) script=alltag.py; LIMIT=1200;; esac
+  cp "$HERE/stand.txt" shots/website/stand.txt 2>/dev/null
+  for lang in ${LUNERA_LANGS:-en de}; do
+    for scheme in ${LUNERA_SCHEMES:-light dark}; do
+      take "$HERE/$script" --bin "$BIN" --lang "$lang" --scheme "$scheme" --out shots/website --work "shots-work/web-$lang-$scheme"
+    done
+  done
+else
+  LIMIT=480
+  for lang in ${LUNERA_LANGS:-en de}; do
+    for scheme in ${LUNERA_SCHEMES:-light dark}; do
+      take "$HERE/screenshots.py" --bin "$BIN" --lang "$lang" --scheme "$scheme" --out "shots/$lang/$scheme" --work "shots-work/$lang-$scheme"
+    done
+  done
+fi
+
+find shots -name '*.png' | sort | while read -r f; do
+  echo "$f $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/ {printf "%s ", $2}')"
+done
+ls -la shots/website/roh 2>/dev/null
+exit $rc
