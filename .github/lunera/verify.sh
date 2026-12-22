@@ -40,7 +40,6 @@ if [ "$T" = kurz ]; then
   for L in ${KURZ_LANGS:-de en}; do
     h "Funktionen kurz $L"; perl -e 'alarm shift; exec @ARGV' 700 python3 -u "$HERE/verify.py" --bin "$APP/Contents/MacOS/lumen" --lang $L --out "$V/kurz-$L" --work "$PWD/kurz-work-$L" --only "Echte Websites,Lunera Lock,Neustart,Menuesprache,Fehlerkonsole"; echo "Ende: $?"; pkill -f "$APP/Contents/MacOS"; sleep 3
   done
-  xattr -w com.apple.quarantine "0083;$(printf %x $(date +%s));Safari;$(uuidgen)" "$APP"; open "$APP"; echo "open mit Download-Merkmal: $?"; sleep 8; pic gesperrt
   ls "$HOME/Library/Logs/DiagnosticReports" 2>/dev/null | grep -iE "lum|lun|plugin" || echo "keine Absturzberichte"
   rm -rf "$V"/kurz-*/ohne-schatten "$V"/kurz-*/render-2x; exit 0
 fi

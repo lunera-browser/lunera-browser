@@ -10,7 +10,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from demo_site import LOGIN  # noqa: E402
-from screenshots import MAC, Shooter  # noqa: E402
+from screenshots import MAC, OHNE, Shooter  # noqa: E402
 from website import TABS, Website  # noqa: E402
 
 val = lambda v: v.get("value") if isinstance(v, dict) and "value" in v else v
@@ -48,7 +48,8 @@ class Check(Website):
     def hang(self, name):
         """Browser antwortet nicht: Bildschirm, Prozesse und Aufrufstapel sichern."""
         base = os.path.join(self.out, "haenger-" + re.sub(r"\W+", "-", name))
-        subprocess.run(["screencapture", "-x", base + ".png"], timeout=20)
+        if not OHNE:
+            subprocess.run(["screencapture", "-x", base + ".png"], timeout=20)
         for cmd in (["ps", "-axo", "pid,ppid,stat,%cpu,etime,comm"], ["sample", str(self.proc.pid), "4", "-mayDie"]):
             try:
                 r = subprocess.run(cmd, capture_output=True, text=True, timeout=60).stdout
@@ -58,11 +59,15 @@ class Check(Website):
                 f.write(r)
 
     def pic(self, name):
-        if MAC:
-            self.front()
-            subprocess.run(["screencapture", "-x", os.path.join(self.out, name + ".png")])
-        else:
-            self.render(name)
+        """Ein misslungenes Bild bricht keine Pruefung ab."""
+        try:
+            if MAC and not OHNE:
+                self.front()
+                subprocess.run(["screencapture", "-x", os.path.join(self.out, name + ".png")], timeout=20)
+            else:
+                self.render(name)
+        except Exception as e:
+            print("     Bild %s fehlt: %s" % (name, (str(e).splitlines() or [repr(e)])[0][:120]), flush=True)
 
     def js(self, script, *args, system=False):
         self.content()

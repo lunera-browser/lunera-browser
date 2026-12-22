@@ -9,7 +9,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from demo_site import LOGIN, Site  # noqa: E402
-from screenshots import H, MAC, W, Shooter  # noqa: E402
+from screenshots import H, MAC, OHNE, W, Shooter  # noqa: E402
 
 ALL = ["start", "seite", "oben", "spaces", "lock", "farben", "spaces-wechsel", "tabs-lage", "lock-ausfuellen"]
 SPACES = {
@@ -96,6 +96,22 @@ class Website(Shooter):
         else:
             self.render(name + self.suffix)
 
+    def probe(self):
+        """Erstes Bild: richtige Groesse und echter Inhalt, sonst Abbruch."""
+        self.newtab()
+        Website.front(self)
+        self.render("probe" + self.suffix)
+        r = self.m.run("""
+          const w = W(), b = await w.createImageBitmap(new w.Blob([await IOUtils.read(args[0])], { type: "image/png" }));
+          const c = new w.OffscreenCanvas(b.width, b.height), x = c.getContext("2d"); x.drawImage(b, 0, 0);
+          const d = x.getImageData(0, 0, b.width, b.height).data, s = new Set();
+          for (let i = 0; i < d.length; i += 404) s.add((d[i] >> 3 << 10) | (d[i + 1] >> 3 << 5) | (d[i + 2] >> 3));
+          return [b.width, b.height, s.size];
+        """, os.path.join(self.out, "render-2x", "probe" + self.suffix + ".png"))
+        print("   Probebild %dx%d, %d Farben" % tuple(r), flush=True)
+        if r[:2] != [2 * W, 2 * H] or r[2] < 8:
+            raise SystemExit("Probebild unbrauchbar: %s" % r)
+
     def screen(self, name):
         """Ganzer Bildschirm; offene Systemabfragen vorher ablehnen."""
         print("  ", name + self.suffix, "(ganzer Bildschirm)", flush=True)
@@ -105,6 +121,8 @@ class Website(Shooter):
           await sleep(500); return 1;
         """)
         if not self.main_window():
+            if OHNE:
+                self.render(name + self.suffix)
             return
         for proc in ("UserNotificationCenter", "CoreServicesUIAgent"):
             subprocess.run(["osascript", "-e", 'tell application "System Events" to tell process "%s" to click (first button of window 1 whose name starts with "Don")' % proc],
@@ -512,6 +530,8 @@ def main():
     print("Website-Motive %s/%s, Fenster %dx%d" % (a.lang, a.scheme, W, H), flush=True)
     try:
         s.start()
+        if OHNE:
+            s.probe()
         s.scenes()
     finally:
         s.stop()

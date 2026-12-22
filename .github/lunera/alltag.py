@@ -7,7 +7,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import website  # noqa: E402
 
-ALL = ["kacheln", "tabs", "start", "video", "geteilt", "suche", "spaces-wechsel", "lock-funktionen", "lock-vorschlag", "farbtoene"]
+ALL = ["kacheln", "tabs", "spaces", "start", "video", "geteilt", "suche", "spaces-wechsel", "lock-funktionen", "lock-vorschlag", "farbtoene"]
 TINTS = ["sturm", "ruhe", "nacht", "grau", "schiefer", "ozean", "salbei", "wald", "sand", "terrakotta", "pflaume"]
 SITE = {
     "film": "https://video.blender.org/w/23f3ef79-15dc-44c5-aa45-cf92e78a4509?start=61s",
@@ -120,6 +120,19 @@ class Alltag(website.Website):
           return t.length && t.every(i => i.complete && i.naturalWidth);
         """)
         time.sleep(3)
+        if website.OHNE:
+            # drawSnapshot beschneidet die einzelnen Kartenteile: dieselben Teile an derselben Stelle auf einer Zeichenflaeche
+            self.page("""
+              const m = document.querySelector("#map"), pane = m.querySelector(".leaflet-map-pane"), tiles = m.querySelector(".leaflet-tile-pane");
+              document.getElementById("karte-ganz")?.remove(); tiles.style.display = "";
+              const R = m.getBoundingClientRect(), P = pane.getBoundingClientRect(), c = document.createElement("canvas"), x = c.getContext("2d");
+              c.id = "karte-ganz"; c.width = R.width * 2; c.height = R.height * 2;
+              c.style.cssText = `position: absolute; left: ${R.x - P.x}px; top: ${R.y - P.y}px; width: ${R.width}px; height: ${R.height}px;`;
+              x.scale(2, 2);
+              for (const i of tiles.querySelectorAll("img.leaflet-tile")) { const r = i.getBoundingClientRect(); x.drawImage(i, r.x - R.x, r.y - R.y, r.width, r.height); }
+              pane.prepend(c); tiles.style.display = "none"; return 1;
+            """)
+            time.sleep(1)
 
     def weather_ready(self):
         self.page("return document.querySelectorAll('main img, main svg').length > 10;")
@@ -129,7 +142,7 @@ class Alltag(website.Website):
         """Film im Kinomodus der Seite, angehalten bei 1:02."""
         self.page("const v = document.querySelector('video'); return v && v.readyState > 2 && v.currentTime > 1;", 160)
         self.page("const b = document.querySelector('.vjs-theater-control'); if (!b) return 0; if (!/vjs-theater-enabled/.test(document.querySelector('.video-js').className)) b.click(); return 1;")
-        self.m.run("W().ZoomManager.setZoomForBrowser(W().gBrowser.selectedBrowser, 1.2); await sleep(1500); return 1;")
+        self.m.run("const z = W().ZoomManager, b = W().gBrowser.selectedBrowser; z.setZoomForBrowser(b, 1.2); await sleep(1500); return 1;")
         self.page("const v = document.querySelector('video'); v.pause(); v.currentTime = 62; return 1;")
         self.page("return [...document.querySelectorAll('my-video-miniature img')].every(i => i.getBoundingClientRect().top >= innerHeight);", 10)
         self.page("const v = document.querySelector('video'); return !v.seeking && v.readyState > 1;", 160)
@@ -138,6 +151,7 @@ class Alltag(website.Website):
     def film(self):
         self.open(["film", "bunny", "pizza", "map"])
         self.play()
+        self.m.run("const g = W().gBrowser, t = g.selectedTab; g.selectedTab = g.visibleTabs.find(x => x.linkedBrowser.currentURI.spec.includes('nutrition.gov')); await sleep(1500); g.selectedTab = t; await sleep(2500); return 1;")
         self.shot("video")
 
     def split(self):
@@ -169,8 +183,8 @@ class Alltag(website.Website):
     def spaces(self):
         self.pins()
         self.m.run("""
-          const w = W(), S = w.gLumenSpaces; const ids = []; const old = [...w.gBrowser.tabs].filter(t => !t.pinned);
-          for (const [name, icon] of args[0]) { ids.push(S.create(name, { icon }).id); await sleep(30); }
+          const w = W(), S = w.gLumenSpaces; const ids = w.__demoSpaces || []; const old = [...w.gBrowser.tabs].filter(t => !t.pinned);
+          if (!ids.length) for (const [name, icon] of args[0]) { ids.push(S.create(name, { icon }).id); await sleep(30); }
           for (const [i, [, , urls]] of args[0].entries()) {
             S.switchTo(ids[i], { animate: false }); await sleep(500);
             const blank = [...w.gBrowser.tabs].filter(t => !t.pinned && !t.hidden && !old.includes(t));
@@ -189,11 +203,18 @@ class Alltag(website.Website):
         self.go(0)
         self.tidy()
 
+    def space_views(self):
+        self.spaces()
+        for i, (name, _, _) in enumerate(SPACES):
+            self.go(i)
+            self.shot("spaces-" + name.lower())
+
     def full(self):
         """Ganzer Bildschirm, danach echtes Mac-Vollbild."""
         self.spaces()
         self.go(1)
-        self.screen("schreibtisch")
+        if not website.OHNE:
+            self.screen("schreibtisch")
         self.m.cmd("WebDriver:FullscreenWindow")
         time.sleep(6)
         if not self.m.run("return W().fullScreen;"):
@@ -290,7 +311,7 @@ class Alltag(website.Website):
             self.spaces()
             self.clip("spaces-wechsel", 7, self.switch_spaces)
             self.tall(lambda: self.clip("spaces-wechsel-hoch", 7, self.switch_spaces))
-        for n, f in (("kacheln", self.tiles), ("tabs", self.tabs), ("spaces-wechsel", switch), ("video", self.film), ("start", self.begin), ("geteilt", self.split), ("suche", self.search), ("vollbild", self.full),
+        for n, f in (("kacheln", self.tiles), ("tabs", self.tabs), ("video", self.film), ("start", self.begin), ("geteilt", self.split), ("suche", self.search), ("spaces-wechsel", switch), ("spaces", self.space_views), ("vollbild", self.full),
                      ("farbtoene", self.tints), ("lock-funktionen", self.lock_views), ("lock-vorschlag", self.offer)):
             if n in self.motifs:
                 self.step(n, f)

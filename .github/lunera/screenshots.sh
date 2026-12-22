@@ -18,7 +18,7 @@ take() {
   perl -e 'alarm shift; exec @ARGV' "$LIMIT" python3 -u "$@"
   local c=$?
   echo "$(date +%T) Ende $c"
-  [ "$c" = 0 ] || { rc=1; screencapture -x "shots/fehler-$(date +%H%M%S).png"; }
+  [ "$c" = 0 ] || { rc=1; [ -n "${LUNERA_OHNE_RECHTE:-}" ] || screencapture -x "shots/fehler-$(date +%H%M%S).png"; }
   pkill -x lumen && sleep 3
   return 0
 }

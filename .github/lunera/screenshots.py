@@ -17,6 +17,8 @@ import sys
 import time
 
 MAC = sys.platform == "darwin"
+# Ohne macOS-Erlaubnisse: Bilder zeichnet der Browser selbst (2x), kein osascript, kein screencapture
+OHNE = bool(os.environ.get("LUNERA_OHNE_RECHTE"))
 
 
 def free_port():
@@ -150,7 +152,7 @@ class Shooter:
         self.log = []
         for sub in ("", "ohne-schatten", "render-2x"):
             os.makedirs(os.path.join(self.out, sub), exist_ok=True)
-        if MAC:
+        if MAC and not OHNE:
             self.winid = os.path.join(self.work, "..", "winid")
             if not os.path.exists(self.winid):
                 src = os.path.join(self.work, "..", "winid.swift")
@@ -236,7 +238,9 @@ class Shooter:
 
     def front(self):
         self.m.run("W().focus(); await sleep(300); return 1;")
-        if MAC:
+        if MAC and OHNE:
+            self.m.run('Cc["@mozilla.org/widget/macdocksupport;1"].getService(Ci.nsIMacDockSupport).activateApplication(true); await sleep(500); return 1;')
+        elif MAC:
             subprocess.run(["osascript", "-e",
                             'tell application "System Events" to set frontmost of (first process whose unix id is %d) to true'
                             % self.proc.pid], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)

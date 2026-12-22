@@ -12,6 +12,6 @@ if ! grep -q "HiDPI gesetzt" "$D/display.log"; then
   fi
 fi
 system_profiler SPDisplaysDataType | grep -i -E "resolution|looks like|retina|main display" || true
-osascript -e 'tell application "System Events" to tell every desktop to set picture to "/System/Library/Desktop Pictures/Solid Colors/Silver.png"' >/dev/null 2>&1 || true
+[ -n "${LUNERA_OHNE_RECHTE:-}" ] || osascript -e 'tell application "System Events" to tell every desktop to set picture to "/System/Library/Desktop Pictures/Solid Colors/Silver.png"' >/dev/null 2>&1 || true
 defaults write com.apple.dock autohide -bool true; killall Dock 2>/dev/null || true
 exit 0
