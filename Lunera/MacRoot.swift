@@ -8,11 +8,12 @@ struct MacRoot: View {
   @EnvironmentObject private var downloads: Downloads
   @State private var panel: Panel?
   @State private var searching = false
+  @State private var filled = false
   @State private var sidebar = true
   @State private var editing: Space?
 
   private let sideWidth: CGFloat = 256
-  private var lead: CGFloat { sidebar ? sideWidth + 8 : 0 }
+  private var lead: CGFloat { sidebar ? sideWidth : 0 }
 
   var body: some View {
     let p = Palette.of(s.tint)
@@ -24,13 +25,12 @@ struct MacRoot: View {
       if sidebar {
         MacSidebar(editing: $editing, search: { searching = true })
           .frame(width: sideWidth)
-          .padding(8)
           .transition(.move(edge: .leading))
       }
       if searching, let tab = browser.current {
-        Color.black.opacity(0.12).onTapGesture { searching = false }
-        SearchScreen(tab: tab, close: { searching = false })
-          .frame(width: 660, height: 440)
+        Color.black.opacity(0.12).onTapGesture { searching = false; filled = false }
+        SearchScreen(tab: tab, filled: { filled = $0 }, close: { searching = false; filled = false })
+          .frame(width: 660, height: filled ? 440 : 66)
           .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
           .shadow(color: .black.opacity(0.25), radius: 24, y: 8)
           .frame(maxWidth: .infinity)
@@ -198,30 +198,62 @@ private struct MacPage: View {
   }
 
   private var menu: some View {
-    Menu {
-      if let url = tab.url {
-        Button(store.bookmark(for: url) != nil ? s.t("Lesezeichen entfernen", "Remove bookmark") : s.t("Lesezeichen hinzufügen", "Add bookmark")) {
+    MacMenuButton(name: s.t("Menü", "Menu"), color: UIColor(p.text), items: items).frame(width: 44, height: 44)
+  }
+
+  private func items() -> [UIMenuElement] {
+    var out: [UIMenuElement] = []
+    if let url = tab.url {
+      var page = [
+        UIAction(title: store.bookmark(for: url) != nil ? s.t("Lesezeichen entfernen", "Remove bookmark") : s.t("Lesezeichen hinzufügen", "Add bookmark")) { _ in
           store.toggleBookmark(url, title: tab.title)
-        }
-        Button(s.t("Auf der Seite suchen", "Find on page")) { tab.find() }
-        if s.blockAds || s.blockTrackers {
-          let allowed = browser.isAllowed(url)
-          Button(allowed ? s.t("Werbeblocker hier einschalten", "Turn ad blocker on here") : s.t("Werbeblocker hier ausschalten", "Turn ad blocker off here")) {
-            browser.setAllowed(!allowed, for: url)
-          }
-        }
-        Divider()
+        },
+        UIAction(title: s.t("Auf der Seite suchen", "Find on page")) { _ in tab.find() },
+      ]
+      if s.blockAds || s.blockTrackers {
+        let allowed = browser.isAllowed(url)
+        page.append(UIAction(title: allowed ? s.t("Werbeblocker hier einschalten", "Turn ad blocker on here") : s.t("Werbeblocker hier ausschalten", "Turn ad blocker off here")) { _ in
+          browser.setAllowed(!allowed, for: url)
+        })
       }
-      Button(s.t("Lesezeichen", "Bookmarks")) { panel = .bookmarks }
-      Button(s.t("Verlauf", "History")) { panel = .history }
-      Button(s.t("Einstellungen", "Settings")) { panel = .settings }
-    } label: {
-      Icon("dots").foregroundStyle(p.text).frame(width: 44, height: 44).contentShape(Rectangle())
+      out.append(UIMenu(options: .displayInline, children: page))
     }
-    .menuStyle(.borderlessButton)
-    .menuIndicator(.hidden)
-    .frame(width: 44, height: 44)
-    .accessibilityLabel(s.t("Menü", "Menu"))
+    out.append(UIMenu(options: .displayInline, children: [
+      UIAction(title: s.t("Lesezeichen", "Bookmarks")) { _ in panel = .bookmarks },
+      UIAction(title: s.t("Verlauf", "History")) { _ in panel = .history },
+      UIAction(title: s.t("Einstellungen", "Settings")) { _ in panel = .settings },
+    ]))
+    return out
+  }
+}
+
+// Der Menueknopf von SwiftUI zeigt auf dem Mac keine eigenen Symbole.
+private struct MacMenuButton: UIViewRepresentable {
+  let name: String, color: UIColor, items: () -> [UIMenuElement]
+
+  @MainActor
+  final class Coordinator {
+    var items: () -> [UIMenuElement] = { [] }
+  }
+
+  func makeCoordinator() -> Coordinator { Coordinator() }
+
+  func makeUIView(context: Context) -> UIButton {
+    let b = UIButton(type: .custom)
+    b.preferredBehavioralStyle = .pad
+    let r = ImageRenderer(content: Icon("dots").foregroundStyle(Color.black))
+    r.scale = 3
+    b.setImage(r.uiImage?.withRenderingMode(.alwaysTemplate), for: .normal)
+    b.showsMenuAsPrimaryAction = true
+    let c = context.coordinator
+    b.menu = UIMenu(children: [UIDeferredMenuElement.uncached { done in done(c.items()) }])
+    return b
+  }
+
+  func updateUIView(_ b: UIButton, context: Context) {
+    context.coordinator.items = items
+    b.tintColor = color
+    b.accessibilityLabel = name
   }
 }
 
@@ -275,7 +307,7 @@ private struct MacSidebar: View {
       .frame(height: 52)
     }
     .frame(maxHeight: .infinity)
-    .glass(RoundedRectangle(cornerRadius: 18, style: .continuous), fallback: p.surface, interactive: false)
+    .glass(Rectangle(), fallback: p.surface, interactive: false)
   }
 }
 

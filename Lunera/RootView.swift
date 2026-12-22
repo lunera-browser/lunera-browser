@@ -366,12 +366,14 @@ struct SearchScreen: View {
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   let tab: Tab, close: () -> Void
+  let filled: (Bool) -> Void
   @State private var text = ""
   @State private var original = ""
   @State private var hits: [Store.Hit] = []
 
-  init(tab: Tab, close: @escaping () -> Void) {
+  init(tab: Tab, filled: @escaping (Bool) -> Void = { _ in }, close: @escaping () -> Void) {
     self.tab = tab
+    self.filled = filled
     self.close = close
     let u = tab.url?.absoluteString ?? ""
     _text = State(initialValue: u)
@@ -440,6 +442,9 @@ struct SearchScreen: View {
       .scrollDismissesKeyboard(.interactively)
     }
     .background(p.bg.ignoresSafeArea())
-    .onChange(of: text) { t in hits = t == original ? [] : store.suggestions(t) }
+    .onChange(of: text) { t in
+      hits = t == original ? [] : store.suggestions(t)
+      filled(!query.isEmpty && t != original)
+    }
   }
 }
