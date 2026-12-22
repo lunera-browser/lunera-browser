@@ -1,0 +1,76 @@
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-22 08:05:54.904 system_profiler[4981:17626] Device PreExisted [00000001000002f1] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== System ==
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== Datei ==
+-rw-r--r--  1 runner  staff  106288697 Dec 22 08:05 /Users/runner/Downloads/lumen-153.8.0.en-US.mac.dmg
+e780f301535b51572b2ca98805e1f23ca3f179a1936fa95c1cda34ead83192f6  /Users/runner/Downloads/lumen-153.8.0.en-US.mac.dmg
+verified   CRC32 $86F25C86
+hdiutil: verify: checksum of "/Users/runner/Downloads/lumen-153.8.0.en-US.mac.dmg" is VALID
+	Compressed Ratio: 0.33309848191831343
+Format: UDBZ
+
+== Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== Als Download markieren und oeffnen ==
+com.apple.diskimages.recentcksum: i:12888207207 on 9BF63B6D-A8A3-32F1-9535-868608D8A105 @ 1797926732 - CRC32:$86F25C86
+com.apple.quarantine: 0083;6b2a2f79;Safari;2B6FD053-C073-48AE-B693-DC47D6C702E4
+Window Server | Menubar | ["Width": 1920.0, "Height": 24.0, "Y": 0.0, "X": 1680.0]
+Window Server | Menubar | ["Width": 1680.0, "Height": 24.0, "Y": 0.0, "X": 0.0]
+Finder | Lunera Browser | ["Width": 680.0, "Height": 425.0, "Y": 25.0, "X": 200.0]
+[CoreServicesUIAgent] 
+Volume: /Volumes/Lunera Browser
+total 132
+lrwxr-xr-x@ 1 runner  staff     13 Dec 22 05:25   -> /Applications
+drwxr-xr-x@ 7 runner  staff    238 Dec 22 05:25 .
+drwxr-xr-x  4 root    wheel    128 Dec 22 08:06 ..
+drwxr-xr-x@ 3 runner  staff    102 Dec 22 05:25 .background
+-rw-r--r--@ 1 runner  staff  10244 Dec 22 05:25 .DS_Store
+-rw-r--r--@ 1 runner  staff  52685 Dec 22 05:25 .VolumeIcon.icns
+drwxr-xr-x@ 3 runner  staff    102 Dec 22 05:24 Lunera Browser.app
+background.png
+
+== Nach Programme ziehen (Finder) ==
+29:161: execution error: Finder got an error: The operation can’t be completed. (-8058)
+Finder-Kopie ging nicht, nehme ditto
+com.apple.FinderInfo
+com.apple.quarantine
+0083;6b2a2f79;Safari;2B6FD053-C073-48AE-B693-DC47D6C702E4
+
+== Info ==
+CFBundleName: Lunera Browser 
+CFBundleDisplayName: Print: Entry, ":CFBundleDisplayName", Does Not Exist 
+CFBundleIdentifier: org.mozilla.org.lumen.browser 
+CFBundleShortVersionString: 153.8.0 
+CFBundleVersion: 15326.12.22 
+CFBundleGetInfoString: Lunera Browser 153.8.0 
+LSMinimumSystemVersion: 10.15.0 
+CFBundleIconFile: firefox.icns 
+CFBundleIconName: AppIcon 
+MozillaDeveloperRepoPath: Print: Entry, ":MozillaDeveloperRepoPath", Does Not Exist 
+CFBundleLocalizations: Print: Entry, ":CFBundleLocalizations", Does Not Exist 
+[App]
+Vendor=Lumen
+Name=Lumen
+RemotingName=lumen-default
+/Applications/Lunera Browser.app/Contents/Resources/application.ini:BuildID=20261222052256
+/Applications/Lunera Browser.app/Contents/Resources/platform.ini:BuildID=20261222052256
+309M	/Applications/Lunera Browser.app
