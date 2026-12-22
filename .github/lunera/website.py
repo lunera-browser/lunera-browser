@@ -390,7 +390,7 @@ class Website(Shooter):
 
     def fill_login(self):
         box = """
-          const root = document.querySelector("lumen-lock-ui")?.openOrClosedShadowRoot;
+          const root = document.querySelector("lunera-vault-ui, lumen-lock-ui")?.openOrClosedShadowRoot;
           const e = arguments[0] ? root?.querySelector(arguments[0]) : document.querySelector("input[name=username]");
           if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];
         """

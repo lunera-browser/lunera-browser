@@ -340,11 +340,12 @@ class Check(Website):
         try:
             self.tab("https://" + LOGIN + "/", 2500)
             try:
+                self.front()
                 self.fill_login()
                 fill = "ausgefuellt"
             except RuntimeError as e:
                 self.pic("lock-4-ausfuellen")
-                fill = "%s (%s)" % (e, self.js("return document.querySelector('lumen-lock-ui')?.openOrClosedShadowRoot?.textContent.slice(-200)", system=True))
+                fill = "%s; Fenster aktiv: %s; Feld: %s; Vault: %s" % (e, *self.js("const u = document.querySelector('lunera-vault-ui, lumen-lock-ui'); return [document.hasFocus(), document.activeElement?.name || document.activeElement?.localName, u ? u.localName + ' (' + (u.openOrClosedShadowRoot?.textContent.slice(-200) || '') + ')' : 'fehlt']", system=True))
         finally:
             self.m.run("for (const k of args[0]) Services.prefs.clearUserPref(k); return 1;", list(self.site.prefs()))
         self.close()

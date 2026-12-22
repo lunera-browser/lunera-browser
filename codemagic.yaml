@@ -23,6 +23,19 @@ workflows:
         script: bash codemagic/cm.sh fazit
     artifacts:
       - ergebnis/*.zip
+  tresor:
+    name: tresor
+    instance_type: mac_mini_m2
+    max_build_duration: 10
+    environment:
+      xcode: "26.6"
+    scripts:
+      - name: App holen
+        script: bash codemagic/cm.sh holen
+      - name: Tresor und Anmeldeseite
+        script: bash codemagic/cm.sh tresor
+    artifacts:
+      - ergebnis/*.zip
   iphone:
     name: iphone
     instance_type: mac_mini_m2

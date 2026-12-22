@@ -228,7 +228,7 @@ class Alltag(website.Website):
         """Feld anklicken, Lock schlaegt den Eintrag vor, Vorschlag schliessen. Es wird nichts eingetragen."""
         m = self.m
         val = lambda v: v.get("value") if isinstance(v, dict) and "value" in v else v
-        panel = "return !!document.querySelector('lumen-lock-ui')?.openOrClosedShadowRoot?.querySelector('.panel .item');"
+        panel = "return !!document.querySelector('lunera-vault-ui, lumen-lock-ui')?.openOrClosedShadowRoot?.querySelector('.panel .item');"
         try:
             self.content()
             time.sleep(1.4)
