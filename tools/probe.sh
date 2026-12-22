@@ -13,7 +13,7 @@ hdiutil create -quiet -volname "$name" -srcfolder dmg -format UDZO "$z/Lunera-We
 bau Debug dd-probe "$(uname -m)" || exit 1
 bash tools/mac/display.sh >aus/log/bildschirm.log 2>&1
 swiftc tools/fenster.swift -o dd-probe/fenster || exit 1
-python3 demo/server.py 8080 >/dev/null 2>&1 & server=$!
+python3 demo/server.py 8080 >/dev/null 2>&1 & server=$!; trap "kill $server 2>/dev/null" EXIT
 prog="$PWD/dd-probe/Build/Products/Debug-maccatalyst/$name.app/Contents/MacOS/$name"
 bild() {
   local datei="$1"; shift
@@ -31,4 +31,4 @@ for look in light dark; do
   bild suche-$t-en LUNERA_LANG=en LUNERA_LOOK=$look LUNERA_PANEL=search
   bild einstellungen-$t-de LUNERA_LANG=de LUNERA_LOOK=$look LUNERA_PANEL=settings
 done
-kill $server; ls -la "$z" "$z/bilder"
+ls -la "$z" "$z/bilder"
