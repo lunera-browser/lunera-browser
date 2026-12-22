@@ -1,0 +1,9 @@
+7 x Promise resolved after context unloaded
+ @ cachestorage.js:161
+5 x WebExtension context not found! @ ExtensionParent.sys.mjs:1435
+1 x sendRemoveListener on closed conduit lock@lumen.browser.412316860426 @ ConduitsChild.sys.mjs:122
+1 x can't access dead object @ IndexedDB.sys.mjs:93
+1 x Promise rejected after context unloaded: An unexpected error occurred
+ @ vapi-background.js:141
+1 x Promise resolved after context unloaded
+ @ cachestorage.js:173

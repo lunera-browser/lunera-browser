@@ -1,0 +1,5 @@
+1 x WebExtension context not found! @ ExtensionParent.sys.mjs:1435
+1 x Promise resolved after context unloaded
+ @ vapi-background.js:141
+1 x Promise resolved after context unloaded
+ @ vapi-background.js:136

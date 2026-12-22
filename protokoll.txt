@@ -1,0 +1,26 @@
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+x86_64
+6302 Dateien, davon 12 ersetzt, 2 neu
+/Users/runner/work/lunera-browser/lunera-browser/app/Lunera.app: replacing existing signature
+codesign: 0
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-22 12:14:11.604 system_profiler[2034:9428] Device PreExisted [00000001000002e8] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+== 1-menue-de
+ok   Menuesprache                       {'start': (['Datei', 'Bearbeiten', 'Ansicht', 'Verlauf', 'Lesezeichen', 'Extras', 'Fenster', 'Hilfe'], [['Datei', 'Bearbeiten', 'Ansicht', 'Verlauf', 'Lesezeichen', 'Profile', 'Extras', 'Fenster', 'Hilfe'], ['Datei', 'Bearbeiten', 'Ansicht', 'Verlauf', 'Lesezeichen', 'Profile', 'Extras', 'Fenster', 'Hilfe'], ['0-toolkit', '5-browser', 'lunera-l10n-de'], False]), 'fr': (['Fichier', 'Édition', 'Affichage', 'Historique', 'Marque-pages', 'Outils', 'Fenêtre', 'Aide'], [['Fichier', 'Édition', 'Affichage', 'Historique', 'Marque-pages', 'Profils', 'Outils', 'Fenêtre', 'Aide'], ['Fichier', 'Édition', 'Affichage', 'Historique', 'Marque-pages', 'Profils', 'Outils', 'Fenêtre', 'Aide']]), 'zurueck': (['Datei', 'Bearbeiten', 'Ansicht', 'Verlauf', 'Lesezeichen', 'Extras', 'Fenster', 'Hilfe'], [['Datei', 'Bearbeiten', 'Ansicht', 'Verlauf', 'Lesezeichen', 'Profile', 'Extras', 'Fenster', 'Hilfe'], ['Datei', 'Bearbeiten', 'Ansicht', 'Verlauf', 'Lesezeichen', 'Profile', 'Extras', 'Fenster', 'Hilfe']])} | Datei-Menue: Neuer Tab, Neuer Container-Tab, Neues Fenster, Neues Inkognito-Fenster, Datei öffnen…, Tab schließen, missing value, Seite speichern unter…, Teilen, missing value, Drucken…, missing value, Aus anderem Browser importieren…, missing value, Offline arbeiten | App-Menue: Über Lunera, missing value, Einstellungen…, missing value, Dienste, missing value, Lunera ausblenden, Andere ausblenden, Alle einblenden, missing value, Lunera beenden (19 s)
+ok   Fehlerkonsole                      6 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+== 2-menue-en
+ok   Menuesprache                       {'start': (['File', 'Edit', 'View', 'History', 'Bookmarks', 'Tools', 'Window', 'Help'], [['File', 'Edit', 'View', 'History', 'Bookmarks', 'Profiles', 'Tools', 'Window', 'Help'], ['File', 'Edit', 'View', 'History', 'Bookmarks', 'Profiles', 'Tools', 'Window', 'Help'], ['0-toolkit', '5-browser'], False]), 'fr': (['Fichier', 'Édition', 'Affichage', 'Historique', 'Marque-pages', 'Outils', 'Fenêtre', 'Aide'], [['Fichier', 'Édition', 'Affichage', 'Historique', 'Marque-pages', 'Profils', 'Outils', 'Fenêtre', 'Aide'], ['Fichier', 'Édition', 'Affichage', 'Historique', 'Marque-pages', 'Profils', 'Outils', 'Fenêtre', 'Aide']]), 'zurueck': (['File', 'Edit', 'View', 'History', 'Bookmarks', 'Tools', 'Window', 'Help'], [['File', 'Edit', 'View', 'History', 'Bookmarks', 'Profiles', 'Tools', 'Window', 'Help'], ['File', 'Edit', 'View', 'History', 'Bookmarks', 'Profiles', 'Tools', 'Window', 'Help']])} | Datei-Menue: New Tab, New Container Tab, New Window, New Private Window, Open File…, Close Tab, missing value, Save Page As…, Share, missing value, Print…, missing value, Import From Another Browser…, missing value, Work Offline | App-Menue: About Lunera, missing value, Settings…, missing value, Services, missing value, Hide Lunera, Hide Others, Show All, missing value, Quit Lunera (9 s)
+ok   Fehlerkonsole                      3 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+== Ordner ohne Testvariable
+Standard True False ['../../../../../Library/Application Support/Lunera/Lock/active-session.dat 600', '../../../../../Library/Application Support/Lunera/Lock/lumen-data.json 600']
