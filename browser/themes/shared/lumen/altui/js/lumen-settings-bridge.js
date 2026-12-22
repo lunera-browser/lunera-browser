@@ -387,7 +387,7 @@ function placeLumenRows() {
   const tabs = sectionCard("Tabs");
   if (tabs && !tabs.querySelector(".lumen-ws-row")) tabs.append(wsRow());
   const sec = sectionCard("Sicherheit und Datenschutz");
-  // Eigene Filterregeln und Warnliste haben kein Eingabefeld mehr (Nico, 07.12.2026);
+  // Eigene Filterregeln und Warnliste haben kein Eingabefeld mehr;
   // gespeicherte Regeln gelten weiter (LumenFilters.sys.mjs).
   if (!sec || sec.querySelector(".lumen-perm-row")) return;
   sec.append(permRow());

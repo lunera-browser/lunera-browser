@@ -952,7 +952,7 @@ html[data-style="pur"] :focus-visible { outline-color: var(--text-2); }
 .theme-seg button { flex: 1 1 0; min-width: 0; padding: 0 6px; justify-content: center; overflow: hidden; text-overflow: clip; }
 @container (max-width: 430px) { .theme-seg button { font-size: 0; gap: 0; } .theme-seg button svg { width: 16px; height: 16px; } }
 /* Auswahlleisten (auch Auto/Hell/Grau/Dunkel) sehen überall gleich aus: schlichte Leiste mit deckendem Schieber,
-   ohne Glaslook (Wunsch Nico 07.12.2026). Funktion und Ziehen bleiben unverändert. */
+   ohne Glaslook. Funktion und Ziehen bleiben unverändert. */
 /* Design Seite: Zeilen mit Umschaltern brechen bei wenig Platz um statt seitlich zu laufen */
 .set-row:has(> .segmented) { flex-wrap: wrap; }
 .set-row > .segmented { max-width: 100%; flex-wrap: wrap; }

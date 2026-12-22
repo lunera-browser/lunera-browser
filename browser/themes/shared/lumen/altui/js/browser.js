@@ -7763,7 +7763,7 @@ function mockCall(c, a) {
   if (window.__filmMock) { const r = window.__filmMock(c, a); if (r !== undefined) return r; }
   switch (c) {
     case 'ready': return { windowId: 1, first: true, url: null, private: false, session: null, version: APP_VERSION, engine: 'Vorschau', max: false };
-    case 'shared': return JSON.stringify({ prefs: { theme: 'dark', scheme: 'nacht' }, displayNames: { 'local|nico': 'Nico' }, localVault: { users: { nico: {} } }, accounts: { local: ['nico'] } });
+    case 'shared': return JSON.stringify({ prefs: { theme: 'dark', scheme: 'nacht' }, displayNames: { 'local|alex': 'Alex' }, localVault: { users: { alex: {} } }, accounts: { local: ['alex'] } });
     case 'kv-get': return null;
     case 'tab-new': return ++mockTab;
     case 'freeze': return null;

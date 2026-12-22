@@ -1,0 +1,35 @@
+#!/bin/bash
+# Startet Lunera im iPhone-Simulator und macht Bilder: simulator.sh <ergebnisordner> [sekunden]
+# Braucht Xcode 26 mit iOS-Simulator, git, python3. Bilder liegen sofort nach der Aufnahme im Ergebnisordner.
+set -uo pipefail
+mkdir -p "$1"; ziel="$(cd "$1" && pwd)"; grenze="${2:-1020}"; SECONDS=0
+mkdir -p "$ziel/bilder" "$ziel/log"
+arbeit="$(mktemp -d "${TMPDIR:-/tmp}/lunera-sim.XXXXXX")"; server= geraet=
+ende() { [ -n "$server" ] && kill "$server" 2>/dev/null; [ -n "$geraet" ] && xcrun simctl delete "$geraet" >/dev/null 2>&1; cd /; rm -rf "$arbeit"; }
+trap ende EXIT
+rest() { local r=$((grenze - SECONDS)); [ $r -gt 5 ] && echo $r || echo 5; }
+lim() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+[ "$(xcodebuild -version | awk 'NR==1{print int($2)}')" = 26 ] || { echo "Xcode 26 fehlt"; exit 1; }
+git clone -q --depth 1 -b ios-quelle https://github.com/lunera-browser/lunera-browser.git "$arbeit/ios" && cd "$arbeit/ios" || exit 1
+curl -fsSL --retry 3 --max-time 120 -o "$arbeit/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip &&
+  unzip -q "$arbeit/xg.zip" -d "$arbeit/xg" && "$arbeit/xg/xcodegen/bin/xcodegen" generate || exit 1
+rt=$(bash tools/laufzeit.sh); echo "Simulator: $rt"; [ -n "$rt" ] || { xcrun simctl list runtimes; exit 1; }
+geraet=$(xcrun simctl create Lunera-Bilder com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$rt") || exit 1
+python3 demo/server.py 8080 >"$ziel/log/server.log" 2>&1 & server=$!
+{ xcrun simctl boot "$geraet"; lim 400 xcrun simctl bootstatus "$geraet" -b >/dev/null
+  xcrun simctl status_bar "$geraet" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+  xcrun simctl spawn "$geraet" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true; } & hoch=$!
+lim "$(rest)" xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$geraet" -derivedDataPath dd ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO \
+  build-for-testing >"$ziel/log/bau.log" 2>&1 || { grep -E 'error:' "$ziel/log/bau.log" | sort -u; tail -5 "$ziel/log/bau.log"; exit 1; }
+wait $hoch; echo "Bau und Start: $SECONDS s"
+export TEST_RUNNER_SHOTS="$ziel/bilder"
+ok=0
+for t in testTourDeHell testTourDeDunkel testGlas testSurfen; do
+  [ $((grenze - SECONDS)) -gt 60 ] || { echo "Keine Zeit mehr: $t"; ok=1; continue; }
+  lim "$(rest)" xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$geraet" -derivedDataPath dd -parallel-testing-enabled NO \
+    -resultBundlePath "$arbeit/$t.xcresult" -only-testing:"LuneraUITests/AppTests/$t" CODE_SIGNING_ALLOWED=NO test-without-building >"$ziel/log/$t.log" 2>&1 || ok=1
+  grep -E "Test Case .*(passed|failed)|error:" "$ziel/log/$t.log" | cut -c1-500 | tee -a "$ziel/log/kurz.txt"
+  [ -n "$(ls "$ziel/bilder")" ] || xcrun xcresulttool export attachments --path "$arbeit/$t.xcresult" --output-path "$ziel/anhang-$t" >/dev/null 2>&1
+done
+echo "Bilder: $(ls "$ziel/bilder" | wc -l | tr -d ' '), Dauer: $SECONDS s" | tee -a "$ziel/log/kurz.txt"
+exit $ok

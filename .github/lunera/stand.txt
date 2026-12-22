@@ -1,1 +1,1 @@
-Stand der Aufnahmen: Lunera 0.8.9, Port-Commit ba3a9cf06d vom 2026-12-22.
+Stand der Aufnahmen: Lunera 0.8.9, Port-Commit bf77700cb2 vom 2026-12-22.
