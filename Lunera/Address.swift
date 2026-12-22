@@ -17,10 +17,11 @@ enum Address {
   }
 
   static func search(_ q: String) -> URL? {
-    var c = URLComponents(string: "https://duckduckgo.com/")
-    c?.queryItems = [URLQueryItem(name: "q", value: q)]
-    c?.percentEncodedQuery = c?.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
-    return c?.url
+    guard var c = URLComponents(string: "https://duckduckgo.com/") else { return nil }
+    c.queryItems = [URLQueryItem(name: "q", value: q)]
+    let query = c.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+    c.percentEncodedQuery = query
+    return c.url
   }
 
   private static func hostPart(_ s: String) -> String? {
