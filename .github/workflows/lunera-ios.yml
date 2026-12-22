@@ -1,5 +1,6 @@
 name: Lunera iPhone
 
+# Gebaut wird im Sammellauf mit tools/alles.sh. Dieser Auftrag belegt keinen Mac.
 on:
   push:
     branches: [ios-build]
@@ -9,49 +10,11 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write
-
-defaults:
-  run:
-    shell: bash
+  contents: read
 
 jobs:
-  bau:
-    runs-on: macos-26-intel
-    timeout-minutes: 120
-    env:
-      GH_TOKEN: ${{ github.token }}
+  hinweis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
-      - uses: actions/checkout@v7
-
-      - name: Projekt erzeugen
-        run: |
-          mkdir -p aus/log aus/bilder aus/ipa "$RUNNER_TEMP/xg"
-          { sw_vers; xcodebuild -version; uname -m; xcrun simctl list runtimes; } | tee aus/log/system.txt
-          curl -fsSL -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
-          unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP/xg"
-          "$RUNNER_TEMP/xg/xcodegen/bin/xcodegen" generate
-
-      - name: App fuer das iPhone bauen
-        run: |
-          set -o pipefail
-          xcodebuild -project Lunera.xcodeproj -scheme Lunera -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
-            -derivedDataPath dd-ipa CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build 2>&1 | tee aus/log/ipa.log | grep -E 'error:|warning:|BUILD' || { tail -40 aus/log/ipa.log; exit 1; }
-          tools/ipa.sh dd-ipa/Build/Products/Release-iphoneos/Lunera.app aus/ipa | tee aus/log/ipa-inhalt.txt
-
-      - name: WebKit-Probe fuer den Mac
-        continue-on-error: true
-        timeout-minutes: 30
-        run: tools/probe.sh
-
-      - name: Im Simulator pruefen
-        run: tools/pruefen.sh
-
-      - name: Ergebnisse ablegen
-        if: ${{ !cancelled() }}
-        run: |
-          tools/ablegen.sh ios-ipa aus/ipa & a=$!
-          tools/ablegen.sh ios-bilder aus/bilder & b=$!
-          tools/ablegen.sh ios-log aus/log
-          tools/ablegen.sh ios-macprobe aus/macprobe & c=$!
-          wait $a; wait $b; wait $c
+      - run: echo "Bau im Sammellauf mit tools/alles.sh"
