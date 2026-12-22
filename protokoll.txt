@@ -1,0 +1,58 @@
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-22 12:47:55.495 system_profiler[2181:10143] Device PreExisted [00000001000002e0] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 12:48:13 System ==
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 12:48:13 Datei ==
+-rw-r--r--  1 runner  staff  94530383 Dec 22 12:47 /Users/runner/Downloads/Lunera-0.8.9-macos.dmg
+54862f32e5d0e82bd5e42b2901a4f6d8fba64cfafb28cb2f0c0e1c6cdc51d69a  /Users/runner/Downloads/Lunera-0.8.9-macos.dmg
+verified   CRC32 $F3D96B6B
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.8.9-macos.dmg" is VALID
+	Compressed Ratio: 0.2903946482400992
+Format: ULMO
+
+== 12:48:22 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 12:48:28 Funktionen de ==
+ok   Echte Websites                     Polarlicht – Wikipedia | Lissabon – Reiseführer auf Wikivoyage | Kochbuch – Wikibooks, Sammlung freier Lehr-, Sach- und Fachbücher | OpenStreetMap | Free eBooks | Project Gutenberg (25 s)
+ok   Video und Ton                      {'H.264/AAC': 'probably', 'HEVC': 'probably', 'VP9/Opus': 'probably', 'AV1': 'probably'}; Wiedergabe {'vor': 2.5, 'bild': '960x540', 'ton': True, 'bilder': 82}; Tab meldet Ton: False (41 s)
+ok   Downloads                          {'ok': True, 'size': 189251, 'path': 'pg11-images-3.epub', 'err': None}; Quarantaene-Kennung: 0081;6b2a7217;Lunera;B3A0EC14-669A-44CC-9491-AF25912713D9 (1 s)
+ok   PDF drucken und ansehen            PDF 11317377 Bytes, Ansicht zeigt 12 Seiten (29 s)
+ok   Druckansicht                       Druckansicht offen: 1 (9 s)
+ok   Tabs oben und seitlich             oben [False, 0, 76], seitlich [True, 124, 0] (7 s)
+ok   Spaces                             3:Lissabon – Reisefü | 2:Das Python-Tutoria | 4:Leuchtturm – Wikip (49 s)
+ok   Farben hell und dunkel             hell/sturm light-dark(#e3e8ec, #12171c) | nacht/sturm light-dark(#e3e8ec, #12171c) | hell/salbei light-dark(hsl(95 calc(38 * 1%) 89%), hsl(95 calc(26 * 1%) 12%)) | nacht/salbei light-dark(hsl(95 calc(38 * 1%) 89%), hsl(95 calc(26 * 1%) 12%)) (6 s)
+ok   Privates Fenster                   privat: True, Seite: Privacy - Wikipedia, im Verlauf: False (13 s)
+ok   Verlauf, Lesezeichen, Downloads    Verlauf 23, Lesezeichen 3, Downloads 2 (18 s)
+ok   Einstellungen                      14 Bereiche: Anmelden, Design, Aufbau, Start und neuer Tab, Suche, Sicherheit und Datenschutz, Werbung und Tracker, Tabs, Bedienung, Leistung, Erweiterungen, Tastenkürzel, Daten, Über (21 s)
+ok   Updates                            {'updater': False, 'platform': 'macosx', 'crash': False, 'tele': False}; Einstellungen: {"vorher":"UpdatesSuchen","stand":"off","nachher":"UpdatesUpdates sind hier nicht verfügbar."}; Ueber-Fenster:  (5 s)
+ok   uBlock                             uBlock 1.78.0 an: {'cdn.taboola.com': 'blockiert', 'upload.wikimedia.org': 'geladen'}; aus: {'cdn.taboola.com': 'geladen', 'upload.wikimedia.org': 'geladen'} (13 s)
+ok   Import                             gefundene Quellen: safari, internal-testing (0 s)
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt (40 s)
+ok   Neustart mit demselben Profil      beendet nach 3.2 s, Code 0; Lesezeichen da: True; Konto da: True, gesperrt: True, Eintraege nach Entsperren: 1 (18 s)
+ok   Tastenkuerzel und Vollbild         geht: ⌘T ⌘W ⇧⌘T ⌘L ⌘F ⌘N ⇧⌘W ⌘, ⌘1 ⌃⌘F Vollbild an Vollbild aus; geht nicht: - (59 s)
+ok   Fensterknoepfe                     minimieren und zurueck: True; Knoepfe AXCloseButton, AXFullScreenButton, AXMinimizeButton, 71, 50, 111, 50, 91, 50, 16, 16, 16, 16, 16, 16 (8 s)
+NEIN Menueleiste                        Apple | Lunera | Datei | Bearbeiten | Ansicht | Verlauf | Lesezeichen | Extras | Fenster | Hilfe; englisch: ['Zoom']; fremde Namen: - (6 s)
+ok   Lock aendern und loeschen          geaendert: ['S Stadtarchiv ausweis-2041'] (1 Eintrag); geloescht: [] (0 Eintraege); Schluessel, Passwort oder Klartext in Dateien: nirgends; Rechte: 700, active-session.dat 600, lumen-data.json 600, lumen-data.json.bak 600 (18 s)
+ok   Lock Absturz beim Schreiben        je Absturz (Eintraege lesbar, danach gespeichert, Reste vorher, Reste nachher, Sekunden): [(8, True, 3, 0, 1.3), (9, True, 1, 0, 1.5), (9, True, 0, 0, 1.3)] (44 s)
+ok   Fehlerkonsole                      0 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+Ende: 0
+localspeechrecognition-2026-12-15-045058.ips
+Retired
