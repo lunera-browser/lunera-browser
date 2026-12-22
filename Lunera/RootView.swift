@@ -207,6 +207,7 @@ struct TabScreen: View {
 struct WebHost: UIViewRepresentable {
   let view: WKWebView
   let inset: CGFloat
+  var top: CGFloat = 0
 
   func makeUIView(context: Context) -> UIView {
     let c = UIView()
@@ -215,10 +216,11 @@ struct WebHost: UIViewRepresentable {
   }
 
   func updateUIView(_ c: UIView, context: Context) {
-    if #available(iOS 26.0, *), view.scrollView.contentInset.bottom != inset {
-      view.scrollView.contentInset.bottom = inset
-      view.scrollView.verticalScrollIndicatorInsets.bottom = inset
-      view.obscuredContentInsets = UIEdgeInsets(top: 0, left: 0, bottom: inset, right: 0)
+    let edges = UIEdgeInsets(top: top, left: 0, bottom: inset, right: 0)
+    if #available(iOS 26.0, *), view.scrollView.contentInset != edges {
+      view.scrollView.contentInset = edges
+      view.scrollView.verticalScrollIndicatorInsets = edges
+      view.obscuredContentInsets = edges
     }
     guard view.superview !== c else { return }
     c.subviews.forEach { $0.removeFromSuperview() }

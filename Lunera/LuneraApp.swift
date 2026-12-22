@@ -6,9 +6,18 @@ struct LuneraApp: App {
   @StateObject private var app = AppState.make()
   @Environment(\.scenePhase) private var phase
 
+  @ViewBuilder
+  private var root: some View {
+    #if targetEnvironment(macCatalyst)
+    MacRoot()
+    #else
+    RootView()
+    #endif
+  }
+
   var body: some Scene {
     WindowGroup {
-      RootView()
+      root
         .environmentObject(app.settings)
         .environmentObject(app.store)
         .environmentObject(app.icons)
@@ -50,8 +59,13 @@ final class AppState: ObservableObject {
     #if DEBUG
     if let demo = Demo.state() { return demo }
     #endif
-    let support = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Lunera", isDirectory: true)
-    let caches = fm.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("Symbole", isDirectory: true)
+    #if targetEnvironment(macCatalyst)
+    let own = "Lunera WebKit-Probe", icons = "Lunera WebKit-Probe"
+    #else
+    let own = "Lunera", icons = "Symbole"
+    #endif
+    let support = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent(own, isDirectory: true)
+    let caches = fm.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent(icons, isDirectory: true)
     return AppState(defaults: .standard, directory: support, caches: caches, dataStore: .default())
   }
 }

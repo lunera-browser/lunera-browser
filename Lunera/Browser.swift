@@ -190,7 +190,11 @@ final class Browser: ObservableObject {
     c.allowsInlineMediaPlayback = true
     c.ignoresViewportScaleLimits = true
     let major = UIDevice.current.systemVersion.split(separator: ".").prefix(2).joined(separator: ".")
+    #if targetEnvironment(macCatalyst)
+    c.applicationNameForUserAgent = "Version/26.0 Safari/605.1.15"
+    #else
     c.applicationNameForUserAgent = "Version/\(major) Mobile/15E148 Safari/604.1"
+    #endif
     blocker.attach(to: c.userContentController)
     return c
   }
@@ -266,7 +270,11 @@ final class Downloads: NSObject, ObservableObject, WKDownloadDelegate {
 
   func download(_ d: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String,
                 completionHandler: @escaping @MainActor @Sendable (URL?) -> Void) {
+    #if targetEnvironment(macCatalyst)
+    let dir = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0]
+    #else
     let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+    #endif
     let u = Downloads.target(suggestedFilename, in: dir)
     running[ObjectIdentifier(d)] = (d, u)
     completionHandler(u)

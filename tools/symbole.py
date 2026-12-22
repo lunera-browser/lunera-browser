@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NAMES = "back forward reload x tabs plus dots settings bookmark star history globe lock trash edit check home layers shield external upload copy info chevronRight broom warn search monitor palette translate contrast".split()
+NAMES = "back forward reload x tabs plus dots settings bookmark star history globe lock trash edit check home layers shield external upload copy info chevronRight broom warn search monitor palette translate contrast sidebar".split()
 
 def tokens(d):
     i, out, cmd, n = 0, [], None, 0

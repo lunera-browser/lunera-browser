@@ -80,12 +80,14 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     #if DEBUG
     w.isInspectable = true
     #endif
+    #if !targetEnvironment(macCatalyst)
     let refresh = UIRefreshControl()
     refresh.addAction(UIAction { [weak self, weak refresh] _ in
       self?.reload()
       refresh?.endRefreshing()
     }, for: .valueChanged)
     w.scrollView.refreshControl = refresh
+    #endif
     view = w
     watchers = [
       w.publisher(for: \.isLoading).sink { [weak self] in self?.loading = $0 },
@@ -205,7 +207,11 @@ final class Tab: NSObject, ObservableObject, Identifiable {
 extension Tab: WKNavigationDelegate {
   func webView(_ w: WKWebView, decidePolicyFor action: WKNavigationAction, preferences: WKWebpagePreferences,
                decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy, WKWebpagePreferences) -> Void) {
+    #if targetEnvironment(macCatalyst)
+    preferences.preferredContentMode = .desktop
+    #else
     preferences.preferredContentMode = desktop ? .desktop : .mobile
+    #endif
     guard let u = action.request.url, let scheme = u.scheme?.lowercased() else { return decisionHandler(.cancel, preferences) }
     if action.shouldPerformDownload { return decisionHandler(.download, preferences) }
     if ["http", "https", "about", "data", "blob"].contains(scheme) { return decisionHandler(.allow, preferences) }

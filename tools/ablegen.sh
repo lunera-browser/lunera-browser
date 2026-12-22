@@ -1,7 +1,7 @@
 #!/bin/bash
 # Legt einen Ordner als einzigen Commit in einen Branch: ablegen.sh <ios-log|ios-bilder|ios-ipa> <ordner>
 set -eu
-case "$1" in ios-log|ios-bilder|ios-ipa) ;; *) echo "Branch nicht erlaubt: $1"; exit 1 ;; esac
+case "$1" in ios-log|ios-bilder|ios-ipa|ios-macprobe) ;; *) echo "Branch nicht erlaubt: $1"; exit 1 ;; esac
 [ -n "$(ls -A "$2" 2>/dev/null)" ] || { echo "Leer: $2"; exit 0; }
 T=$(mktemp -d)
 cp -R "$2/." "$T/"
