@@ -1,0 +1,61 @@
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+x86_64
+screencapture: 0
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-22 07:07:07.330 system_profiler[6567:21851] Device PreExisted [00000001000002e3] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+2026-12-22 07:07:08.931 system_profiler[6588:21927] Device PreExisted [00000001000002e3] Apple Paravirtual device
+Graphics/Displays:
+
+    Apple Paravirtualized Graphics Device:
+
+      Chipset Model: Apple Paravirtualized Graphics Device
+      Type: GPU
+      VRAM (Total): 64 MB
+      Vendor: Apple (0x106b)
+      Device ID: 0xeeee
+      Revision ID: 0x0000
+      Metal Support: Metal 2
+      Displays:
+        Lunera:
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Framebuffer Depth: 24-Bit Color (ARGB8888)
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+
+Finder, TextEdit
+osascript: 0
+45 25 Control Center
+43 25 Control Center
+42 25 Spotlight
+24 25 Spotlight
+21 25 Control Center
+11 25 Control Center
+66 24 Window Server
+65 24 Window Server
+77 0 TextEdit
+12 -2147483603 Finder
+40 -2147483603 Finder
+64 -2147483624 Dock
+63 -2147483624 Dock
+34 -2147483626 Window Server
+2 -2147483626 Window Server
+TextEdit-Fenster: 77
+Fensterbild: 0
+Video: 0
+-rw-r--r--  1 runner  staff  633396 Dec 22 07:07 /tmp/clip.mov
+probe/fenster.png 1546 1090 
+probe/nachher.png 3360 2100 
+probe/vorher.png 1920 1080 
