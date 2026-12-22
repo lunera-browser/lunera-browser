@@ -37,10 +37,9 @@ struct MenuSheet: View {
       .padding(.horizontal, 8).padding(.top, 20).padding(.bottom, 8)
     }
     .scrollBounceBehavior(.basedOnSize)
-    .background(p.surface.ignoresSafeArea())
+    .modifier(SheetSurface())
     .presentationDetents(browser.current?.url == nil ? [.height(270)] : [.height(530), .large])
     .presentationDragIndicator(.visible)
-    .presentationCornerRadius(14)
   }
 
   private func row(_ icon: String, _ label: String, id: String? = nil, after: Bool = false, action: @escaping () -> Void) -> some View {

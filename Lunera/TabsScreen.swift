@@ -31,6 +31,34 @@ struct TabsScreen: View {
         .onAppear { if let c = browser.current { scroll.scrollTo(c.id, anchor: .center) } }
         .id(browser.spaceID)
       }
+      .safeAreaInset(edge: .bottom, spacing: 0) { if GlassMode.on { glassBar } }
+      if !GlassMode.on { bottom }
+    }
+    .background(p.bg.ignoresSafeArea())
+    .sheet(item: $editing) { sp in
+      SpaceEditor(space: sp).environment(\.palette, p).tint(p.accent)
+    }
+  }
+
+  private var glassBar: some View {
+    GlassGroup {
+      HStack(spacing: 8) {
+        spaces.glass(Capsule(), interactive: false)
+        IconButton("plus", s.t("Neuer Tab", "New tab")) {
+          browser.newTab()
+          dismiss()
+        }
+        .accessibilityIdentifier("neuer-tab")
+        .frame(width: 52, height: 52)
+        .glass(Circle())
+      }
+    }
+    .padding(.horizontal, 12)
+    .padding(.vertical, 8)
+  }
+
+  private var bottom: some View {
+    VStack(spacing: 0) {
       Button {
         browser.newTab()
         dismiss()
@@ -48,10 +76,6 @@ struct TabsScreen: View {
       Hairline()
       spaces
     }
-    .background(p.bg.ignoresSafeArea())
-    .sheet(item: $editing) { sp in
-      SpaceEditor(space: sp).environment(\.palette, p).tint(p.accent)
-    }
   }
 
   private var spaces: some View {
@@ -64,7 +88,7 @@ struct TabsScreen: View {
               Button { browser.select(space: sp.id) } label: {
                 SpaceMark(space: sp, name: browser.name(sp))
                   .frame(width: 48, height: 44)
-                  .background(on ? p.strong : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                  .background(on ? p.text.opacity(0.12) : .clear, in: RoundedRectangle(cornerRadius: GlassMode.on ? 22 : 10, style: .continuous))
                   .contentShape(Rectangle())
               }
               .buttonStyle(.plain)
@@ -74,15 +98,16 @@ struct TabsScreen: View {
               .contextMenu { Button(s.t("Bearbeiten …", "Edit …")) { editing = sp } }
             }
           }
-          .padding(.horizontal, 12)
+          .padding(.horizontal, GlassMode.on ? 4 : 12)
         }
         .onAppear { scroll.scrollTo(browser.spaceID) }
       }
-      IconButton("plus", s.t("Neuer Space", "New space")) { editing = Space() }
+      IconButton("layers", s.t("Neuer Space", "New space")) { editing = Space() }
         .accessibilityIdentifier("neuer-space")
         .padding(.trailing, 8)
     }
-    .frame(height: 60)
+    .frame(height: GlassMode.on ? 52 : 60)
+    .clipShape(RoundedRectangle(cornerRadius: GlassMode.on ? 26 : 0, style: .continuous))
   }
 }
 

@@ -64,9 +64,8 @@ struct RootView: View {
       }())
       .typo(.body).foregroundStyle(p.text).lineLimit(2)
       .padding(.horizontal, 16).padding(.vertical, 12)
-      .background(p.strong, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-      .shadow(color: .black.opacity(0.18), radius: 12, y: 4)
-      .padding(.horizontal, 16).padding(.bottom, 64)
+      .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), fallback: p.strong, interactive: false)
+      .padding(.horizontal, 16).padding(.bottom, 68)
     }
   }
 }
@@ -79,52 +78,97 @@ struct TabScreen: View {
   let search: () -> Void, tabs: () -> Void, menu: () -> Void
 
   var body: some View {
-    VStack(spacing: 0) {
-      if tab.url == nil {
-        StartScreen(search: search)
+    Group {
+      if GlassMode.on {
+        ZStack(alignment: .bottom) {
+          page(inset: 60).ignoresSafeArea(.container, edges: .bottom)
+          glassBar
+        }
       } else {
-        ZStack {
-          if let v = tab.view { WebHost(view: v).id(tab.id) }
-          if let f = tab.failure { FailureScreen(tab: tab, failure: f) }
+        VStack(spacing: 0) {
+          page(inset: 0)
+          bar
         }
       }
-      bar
     }
     .ignoresSafeArea(.keyboard)
   }
 
+  @ViewBuilder
+  private func page(inset: CGFloat) -> some View {
+    if tab.url == nil {
+      StartScreen(search: search)
+    } else {
+      ZStack {
+        if let v = tab.view { WebHost(view: v, inset: inset).id(tab.id) }
+        if let f = tab.failure { FailureScreen(tab: tab, failure: f) }
+      }
+    }
+  }
+
+  private var glassBar: some View {
+    GlassGroup {
+      HStack(spacing: 8) {
+        HStack(spacing: 0) { arrows }.glass(Capsule())
+        if tab.url == nil { Spacer(minLength: 0) } else { address.glass(Capsule()) }
+        HStack(spacing: 0) { tools }.glass(Capsule())
+      }
+    }
+    .padding(.horizontal, 12)
+    .padding(.bottom, 8)
+  }
+
+  @ViewBuilder
+  private var arrows: some View {
+    IconButton("back", s.t("Zurück", "Back")) { tab.goBack() }.disabled(!tab.canGoBack)
+    if tab.canGoForward || tab.url == nil {
+      IconButton("forward", s.t("Vorwärts", "Forward")) { tab.goForward() }.disabled(!tab.canGoForward)
+    }
+  }
+
+  @ViewBuilder
+  private var tools: some View {
+    Button(action: tabs) {
+      Icon("tabs").foregroundStyle(p.text).frame(width: 44, height: 44).contentShape(Rectangle())
+    }
+    .buttonStyle(Press())
+    .accessibilityLabel(s.t("Tabs, \(browser.spaceTabs.count) offen", "Tabs, \(browser.spaceTabs.count) open"))
+    .accessibilityIdentifier("tabs")
+    .contextMenu {
+      Button(s.t("Neuer Tab", "New tab")) { browser.newTab() }
+      Button(s.t("Tab schließen", "Close tab")) { browser.close(tab) }
+    }
+    IconButton("dots", s.t("Menü", "Menu"), action: menu).accessibilityIdentifier("menue")
+  }
+
+  @ViewBuilder
+  private var progress: some View {
+    if tab.loading {
+      GeometryReader { g in
+        p.accent.frame(width: g.size.width * max(0.05, tab.progress), height: 2)
+          .animation(.linear(duration: 0.2), value: tab.progress)
+      }
+      .frame(height: 2)
+      .accessibilityHidden(true)
+    }
+  }
+
   private var bar: some View {
     HStack(spacing: 0) {
-      IconButton("back", s.t("Zurück", "Back")) { tab.goBack() }.disabled(!tab.canGoBack)
-      if tab.canGoForward || tab.url == nil {
-        IconButton("forward", s.t("Vorwärts", "Forward")) { tab.goForward() }.disabled(!tab.canGoForward)
+      arrows
+      if tab.url == nil {
+        Spacer()
+      } else {
+        address
+          .background(p.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+          .padding(.horizontal, 4)
       }
-      if tab.url == nil { Spacer() } else { address }
-      Button(action: tabs) {
-        Icon("tabs").foregroundStyle(p.text).frame(width: 44, height: 44).contentShape(Rectangle())
-      }
-      .buttonStyle(Press())
-      .accessibilityLabel(s.t("Tabs, \(browser.spaceTabs.count) offen", "Tabs, \(browser.spaceTabs.count) open"))
-      .accessibilityIdentifier("tabs")
-      .contextMenu {
-        Button(s.t("Neuer Tab", "New tab")) { browser.newTab() }
-        Button(s.t("Tab schließen", "Close tab")) { browser.close(tab) }
-      }
-      IconButton("dots", s.t("Menü", "Menu"), action: menu).accessibilityIdentifier("menue")
+      tools
     }
     .padding(.horizontal, 6)
     .frame(minHeight: 52)
     .background(alignment: .top) { Hairline() }
-    .overlay(alignment: .top) {
-      if tab.loading {
-        GeometryReader { g in
-          p.accent.frame(width: g.size.width * max(0.05, tab.progress), height: 2)
-            .animation(.linear(duration: 0.2), value: tab.progress)
-        }
-        .frame(height: 2)
-        .accessibilityHidden(true)
-      }
-    }
+    .overlay(alignment: .top) { progress }
     .background(p.bg)
   }
 
@@ -155,14 +199,14 @@ struct TabScreen: View {
       .buttonStyle(.plain)
       .accessibilityLabel(tab.loading ? s.t("Anhalten", "Stop") : s.t("Neu laden", "Reload"))
     }
-    .frame(height: 40)
-    .background(p.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-    .padding(.horizontal, 4)
+    .frame(height: GlassMode.on ? 44 : 40)
+    .overlay(alignment: .bottom) { if GlassMode.on { progress.padding(.horizontal, 16) } }
   }
 }
 
 struct WebHost: UIViewRepresentable {
   let view: WKWebView
+  let inset: CGFloat
 
   func makeUIView(context: Context) -> UIView {
     let c = UIView()
@@ -171,6 +215,11 @@ struct WebHost: UIViewRepresentable {
   }
 
   func updateUIView(_ c: UIView, context: Context) {
+    if #available(iOS 26.0, *), view.scrollView.contentInset.bottom != inset {
+      view.scrollView.contentInset.bottom = inset
+      view.scrollView.verticalScrollIndicatorInsets.bottom = inset
+      view.obscuredContentInsets = UIEdgeInsets(top: 0, left: 0, bottom: inset, right: 0)
+    }
     guard view.superview !== c else { return }
     c.subviews.forEach { $0.removeFromSuperview() }
     view.frame = c.bounds
@@ -235,10 +284,11 @@ struct StartScreen: View {
                 Text(s.t("Suchen oder Adresse eingeben", "Search or enter address")).typo(.title).lineLimit(1).minimumScaleFactor(0.75)
                 Spacer(minLength: 0)
               }
-              .foregroundStyle(p.text3)
+              .foregroundStyle(GlassMode.on ? p.text2 : p.text3)
               .padding(.horizontal, 16)
               .frame(minHeight: 54)
-              .background(p.field, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+              .contentShape(Rectangle())
+              .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), fallback: p.field)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("suchfeld")
@@ -251,7 +301,7 @@ struct StartScreen: View {
           .frame(maxWidth: 520)
           .padding(.horizontal, 16)
           .padding(.top, g.size.height * (g.size.height > 420 ? 0.26 : 0.08))
-          .padding(.bottom, 16)
+          .padding(.bottom, GlassMode.on ? 80 : 16)
           .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)

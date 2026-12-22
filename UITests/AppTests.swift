@@ -146,6 +146,32 @@ final class AppTests: XCTestCase {
     shot("download")
   }
 
+  func testGlas() {
+    for look in ["light", "dark"] {
+      start(["LUNERA_LOOK": look])
+      let tag = look == "dark" ? "-dunkel" : "-hell"
+      type(base + "/schwarz")
+      need(text("Dunkler Grund"))
+      shot("glas-schwarz" + tag)
+      for _ in 0..<4 { app.swipeUp(velocity: .fast) }
+      let last = need(text("Letzte Zeile"))
+      XCTAssertLessThan(last.frame.maxY, app.buttons["menue"].frame.minY, "Seitenende unter der Leiste")
+      type(base + "/weiss")
+      need(text("Heller Grund"))
+      shot("glas-weiss" + tag)
+      type(base + "/bunt")
+      let foot = need(app.buttons["Fuss der Seite"])
+      shot("glas-bunt" + tag)
+      XCTAssertLessThan(foot.frame.maxY, app.buttons["menue"].frame.minY + 1, "Fester Fuss unter der Leiste")
+      foot.tap()
+      need(app.buttons["Fuss getroffen"])
+      need(app.buttons["menue"]).tap()
+      need(app.buttons["m-verlauf"])
+      shot("glas-menue" + tag)
+      app.terminate()
+    }
+  }
+
   func testSuche() {
     start()
     type("polarlicht tromsø")

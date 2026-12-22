@@ -17,6 +17,9 @@ PAGES = {
 <button onclick="document.getElementById('a').textContent=confirm('Wirklich senden?')?'Antwort ja':'Antwort nein'">Nachfrage</button><p id=a></p><a href="/datei">Datei laden</a>"""),
     "/zweite": ("Zweite Seite", "<h1>Seite zwei</h1><p>Ein kurzer Text.</p>"),
     "/lang": (LONG, "<h1>Langer Titel</h1><p>Diese Seite hat einen sehr langen Titel.</p>"),
+    "/schwarz": ("Schwarz", "<style>html{background:#000;color:#fff}</style><h1>Schwarz</h1><p>Dunkler Grund</p><div style='height:1500px'></div><p>Letzte Zeile</p>"),
+    "/weiss": ("Weiß", "<style>html{background:#fff;color:#000}</style><h1>Hell</h1><p>Heller Grund</p>"),
+    "/bunt": ("Bunt", "<style>body{margin:0}div{height:60px}</style>" + "".join(f"<div style='background:hsl({i*37%360} 80% 50%)'>Streifen {i}</div>" for i in range(30)) + "<button style='position:fixed;left:20px;bottom:0;margin:0;font-size:20px' onclick=\"this.textContent='Fuss getroffen'\">Fuss der Seite</button>"),
     "/ohne": ("", "<p>Seite ohne Titel</p>"),
     "/werbung": ("Werbetest", """<h1>Werbetest</h1><p id=w>Werbung wartet</p><p id=t>Tracker wartet</p><p id=e>Eigenes wartet</p><ins class="adsbygoogle" style="display:block">Anzeigenplatz</ins>
 <script>function l(u,i,n){const s=document.createElement('script');s.onload=()=>document.getElementById(i).textContent=n+' geladen';s.onerror=()=>document.getElementById(i).textContent=n+' blockiert';s.src=u;document.body.append(s)}
