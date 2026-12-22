@@ -83,22 +83,25 @@ struct Curve: View {
 
 struct Stripes: View {
   @Environment(\.palette) private var p
-  var scale: CGFloat = 900.0 / 1400
+  // Ohne festen Wert passt sich das Zeichen in die freie Flaeche ein.
+  var scale: CGFloat?
   var offset = CGSize(width: 40, height: 30)
 
   var body: some View {
     GeometryReader { g in
-      ForEach(0..<4, id: \.self) { i in
+      let k = scale ?? min(900.0 / 1400, g.size.height / 538)
+      let ox = scale == nil ? g.size.width - 1420 * k : g.size.width + offset.width - 1400 * k
+      let oy = scale == nil ? g.size.height - 805 * k : g.size.height + offset.height - 900 * k
+      ForEach(0..<(scale == nil && g.size.height < 120 ? 0 : 4), id: \.self) { i in
         Path { b in
-          let k = scale, n = CGFloat(i)
-          let ox = g.size.width + offset.width - 1400 * k, oy = g.size.height + offset.height - 900 * k
+          let n = CGFloat(i)
           func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: ox + x * k, y: oy + y * k) }
           b.move(to: at(1040 - 42 * n, 420 - 48 * n))
           b.addLine(to: at(1040 - 42 * n, 560))
           b.addArc(center: at(1150, 560), radius: (110 + 42 * n) * k, startAngle: .degrees(180), endAngle: .degrees(90), clockwise: true)
           b.addLine(to: at(1440, 670 + 42 * n))
         }
-        .stroke(p.mark.opacity(0.1), style: StrokeStyle(lineWidth: 17 * scale, lineCap: .round))
+        .stroke(p.mark.opacity(0.1), style: StrokeStyle(lineWidth: 17 * k, lineCap: .round))
       }
     }
     .clipped()

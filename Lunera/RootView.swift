@@ -307,7 +307,6 @@ struct StartScreen: View {
   var body: some View {
     GeometryReader { g in
       ZStack {
-        if s.backdrop == .stripes { Stripes() }
         ScrollView {
           VStack(spacing: 24) {
             Button(action: search) {
@@ -329,12 +328,13 @@ struct StartScreen: View {
                 ForEach(store.bookmarks.prefix(8)) { b in tile(b) }
               }
             }
+            if s.backdrop == .stripes { Stripes().padding(.trailing, -16) }
           }
           .frame(maxWidth: 520)
           .padding(.horizontal, 16)
           .padding(.top, g.size.height * (g.size.height > 420 ? 0.26 : 0.08))
-          .padding(.bottom, GlassMode.on ? 80 : 16)
-          .frame(maxWidth: .infinity)
+          .padding(.bottom, GlassMode.on ? 98 : 16)
+          .frame(maxWidth: .infinity, minHeight: g.size.height, alignment: .top)
         }
         .scrollBounceBehavior(.basedOnSize)
       }

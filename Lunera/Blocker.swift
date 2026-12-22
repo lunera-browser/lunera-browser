@@ -111,7 +111,7 @@ final class Blocker: ObservableObject {
     guard waiting.count == 1 else { return }
     // Haengt der Aufbau der Regeln, laedt die Seite trotzdem.
     Task { @MainActor [weak self] in
-      try? await Task.sleep(nanoseconds: 5_000_000_000)
+      try? await Task.sleep(nanoseconds: 2_000_000_000)
       guard let self, !self.ready else { return }
       self.late = true
       Marks.add("Blocker zu spaet")
