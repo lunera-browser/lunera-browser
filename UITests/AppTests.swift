@@ -89,9 +89,9 @@ final class AppTests: XCTestCase {
 
   // MARK: Rundgang mit Bildern
 
-  private func tour(_ lang: String, _ look: String, prefix: String = "") {
+  private func tour(_ lang: String, _ look: String, prefix: String = "", count: Int = 8) {
     let de = lang == "de", tag = "-\(look == "dark" ? "dunkel" : "hell")-\(lang)"
-    start(["LUNERA_LANG": lang, "LUNERA_LOOK": look, "LUNERA_COUNT": "8"])
+    start(["LUNERA_LANG": lang, "LUNERA_LOOK": look, "LUNERA_COUNT": "\(count)"])
     need(app.buttons["suchfeld"])
     shot(prefix + "start" + tag)
     type("wiki", go: false)
@@ -105,8 +105,10 @@ final class AppTests: XCTestCase {
     need(app.buttons["menue"]).tap()
     need(app.buttons["m-verlauf"])
     shot(prefix + "menue" + tag)
+    let opened = Date()
     app.buttons["m-verlauf"].tap()
     need(app.buttons["schliessen"])
+    print("Ladezeit: Verlauf mit \(count) nach \(Int(Date().timeIntervalSince(opened))) s")
     shot(prefix + "verlauf" + tag)
     app.buttons[de ? "Lesezeichen" : "Bookmarks"].firstMatch.tap()
     shot(prefix + "lesezeichen" + tag)
@@ -131,7 +133,7 @@ final class AppTests: XCTestCase {
   }
 
   func testTourDeHell() { tour("de", "light") }
-  func testTourDeDunkel() { tour("de", "dark") }
+  func testTourDeDunkel() { tour("de", "dark", count: 500) }
   func testTourEnHell() { tour("en", "light") }
   func testTourEnDunkel() { tour("en", "dark") }
   func testKlein() { tour("de", "light", prefix: "klein-") }
@@ -140,6 +142,12 @@ final class AppTests: XCTestCase {
 
   func testSurfen() {
     start()
+    let opened = Date()
+    menu("Verlauf")
+    need(text("Kein Verlauf."))
+    print("Ladezeit: leerer Verlauf nach \(Int(Date().timeIntervalSince(opened))) s")
+    shot("leer-verlauf")
+    close(); waitClosed()
     type(base + "/artikel")
     firstPage("grünes Licht")
     need(app.links["Zweite Seite"]).tap()

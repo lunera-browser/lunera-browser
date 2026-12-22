@@ -58,9 +58,10 @@ struct MacRoot: View {
         default: SettingsScreen()
         }
       }
+      .data(browser)
       .environment(\.palette, p).tint(p.accent)
     }
-    .sheet(item: $editing) { SpaceEditor(space: $0).environment(\.palette, p).tint(p.accent) }
+    .sheet(item: $editing) { SpaceEditor(space: $0).data(browser).environment(\.palette, p).tint(p.accent) }
     .onAppear {
       hideTitle()
       #if DEBUG

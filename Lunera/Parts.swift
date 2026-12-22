@@ -75,6 +75,7 @@ struct Segments<T: Hashable>: View {
         Button { value = o.0 } label: {
           Text(o.1).typo(.body, .medium).lineLimit(1).minimumScaleFactor(0.8)
             .foregroundStyle(value == o.0 ? p.text : p.text2)
+            .padding(.horizontal, 6)
             .frame(maxWidth: .infinity, minHeight: 40)
             .background(value == o.0 ? p.raised : .clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             .contentShape(Rectangle())
@@ -130,7 +131,7 @@ struct SiteRow: View {
       }
       Spacer(minLength: 0)
     }
-    .padding(.horizontal, 12)
+    .padding(.horizontal, 12).padding(.vertical, 6)
     .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
     .contentShape(Rectangle())
   }

@@ -36,7 +36,7 @@ struct TabsScreen: View {
     }
     .background(p.bg.ignoresSafeArea())
     .sheet(item: $editing) { sp in
-      SpaceEditor(space: sp).environment(\.palette, p).tint(p.accent)
+      SpaceEditor(space: sp).data(browser).environment(\.palette, p).tint(p.accent)
     }
   }
 

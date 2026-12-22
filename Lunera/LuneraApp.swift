@@ -18,11 +18,7 @@ struct LuneraApp: App {
   var body: some Scene {
     WindowGroup {
       root
-        .environmentObject(app.settings)
-        .environmentObject(app.store)
-        .environmentObject(app.icons)
-        .environmentObject(app.browser)
-        .environmentObject(app.browser.downloads)
+        .data(app.browser)
         .onAppear { app.settings.applyLook() }
         .onOpenURL { if ["http", "https"].contains($0.scheme?.lowercased() ?? "") { app.browser.newTab($0) } }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
@@ -67,5 +63,17 @@ final class AppState: ObservableObject {
     let support = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent(own, isDirectory: true)
     let caches = fm.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent(icons, isDirectory: true)
     return AppState(defaults: .standard, directory: support, caches: caches, dataStore: .default())
+  }
+}
+
+extension View {
+  // Dialoge erben diese Daten auf dem Mac nicht von selbst.
+  @MainActor
+  func data(_ b: Browser) -> some View {
+    environmentObject(b.settings)
+      .environmentObject(b.store)
+      .environmentObject(b.icons)
+      .environmentObject(b.downloads)
+      .environmentObject(b)
   }
 }

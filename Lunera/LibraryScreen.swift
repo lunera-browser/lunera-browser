@@ -64,7 +64,7 @@ struct LibraryScreen: View {
       Button(s.t("Alles", "Everything"), role: .destructive) { store.clearHistory(since: nil) }
       Button(s.t("Abbrechen", "Cancel"), role: .cancel) {}
     }
-    .sheet(item: $editing) { b in BookmarkEditor(bookmark: b).environment(\.palette, p).tint(p.accent) }
+    .sheet(item: $editing) { b in BookmarkEditor(bookmark: b).data(browser).environment(\.palette, p).tint(p.accent) }
   }
 
   @ViewBuilder
