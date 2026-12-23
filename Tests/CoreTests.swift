@@ -99,6 +99,14 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(Settings(store: d).barLook, .curve)
     Settings(store: d).barLook = .buttons
     XCTAssertEqual(Settings(store: d).barLook, .buttons)
+    XCTAssertTrue(Settings(store: d).barField)
+    Settings(store: d).barField = false
+    XCTAssertFalse(Settings(store: d).barField)
+    // Das Feld bleibt in jeder Groesse mindestens 5 Punkte innerhalb der Kurve.
+    for size in [BarSize(), BarSize(width: 375, home: false), BarSize(width: 874, flat: true)] {
+      let k = Kurve(size), x = max(0, k.radius - (k.leading - k.line) - k.nest), y = max(0, k.radius - k.top - k.nest)
+      XCTAssertGreaterThan(k.radius - k.nest - (x * x + y * y).squareRoot(), 4.9)
+    }
   }
 
   func testPadLayout() {

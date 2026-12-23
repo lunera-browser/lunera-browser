@@ -36,6 +36,8 @@ struct Kurve {
   }
 
   var inset: CGFloat { line + top + 46 + bottom }
+  // Rundung eines Feldes, das in der Ecke der Kurve liegt. Es folgt ihr mit gleichem Abstand.
+  var nest: CGFloat { max(23, min(34, radius - max(top, leading - line))) }
 }
 
 private struct BarSizeKey: EnvironmentKey { static let defaultValue = BarSize() }
@@ -92,6 +94,30 @@ struct CurveShape: Shape {
   }
 
   nonisolated static func mirror(_ r: CGRect) -> CGAffineTransform { CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: r.minX + r.maxX, ty: 0) }
+}
+
+// Feld in der Ecke der Kurve: links oben gross gerundet, sonst wie die Knoepfe.
+struct NestShape: Shape {
+  var corner: CGFloat
+
+  var animatableData: CGFloat {
+    get { corner }
+    set { corner = newValue }
+  }
+
+  func path(in r: CGRect) -> Path {
+    let other = min(16, r.width / 2, r.height / 2)
+    let big = max(other, min(corner, r.width - other, r.height - 12))
+    let foot = max(0, min(other, r.height - big))
+    return Path { b in
+      b.move(to: CGPoint(x: r.minX, y: r.minY + big))
+      b.addArc(center: CGPoint(x: r.minX + big, y: r.minY + big), radius: big, startAngle: .degrees(180), endAngle: .degrees(270), clockwise: false)
+      b.addArc(center: CGPoint(x: r.maxX - other, y: r.minY + other), radius: other, startAngle: .degrees(270), endAngle: .degrees(360), clockwise: false)
+      b.addArc(center: CGPoint(x: r.maxX - other, y: r.maxY - other), radius: other, startAngle: .degrees(0), endAngle: .degrees(90), clockwise: false)
+      b.addArc(center: CGPoint(x: r.minX + foot, y: r.maxY - foot), radius: foot, startAngle: .degrees(90), endAngle: .degrees(180), clockwise: false)
+      b.closeSubpath()
+    }
+  }
 }
 
 struct CurveLine: Shape {
@@ -227,8 +253,10 @@ struct PageBar: View {
         if tab.url == nil {
           Spacer(minLength: 0)
         } else {
-          AddressField(tab: tab, height: 46, search: search)
-            .background(p.field, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+          // Liegt die Kurve links in der Ecke, steht das Feld auf der geraden Seite.
+          let nested = corner != .left
+          AddressField(tab: tab, height: 46, lead: nested ? 18 : 12, search: search)
+            .background(s.barField ? p.field : .clear, in: NestShape(corner: nested ? Kurve(size).nest : 16))
           if !size.narrow { plus }
         }
         overview(44)
@@ -308,7 +336,7 @@ struct AddressField: View {
   @Environment(\.barSize) private var size
   @ObservedObject var tab: Tab
   let height: CGFloat
-  var centered = false
+  var centered = false, lead: CGFloat = 12
   let search: () -> Void
 
   private var secure: Bool { browser.isSecure(tab.url) }
@@ -323,7 +351,7 @@ struct AddressField: View {
             .lineLimit(1).minimumScaleFactor(0.75).truncationMode(.head)
           Spacer(minLength: 0)
         }
-        .padding(.leading, centered ? 44 : 12)
+        .padding(.leading, centered ? 44 : lead)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(Rectangle())
       }
@@ -430,6 +458,8 @@ struct SpaceSlider: View {
   @GestureState(resetTransaction: Transaction(animation: .spring(response: 0.32, dampingFraction: 0.86))) private var drag: CGFloat = 0
   // Verschiebung durch Wischen ueber die Karten, in Plaetzen.
   let shift: CGFloat
+  // Rundung links oben, solange die Markierung ganz links liegt.
+  var nest: CGFloat = 16
   let edit: (Space) -> Void, done: () -> Void
 
   private static let unit: CGFloat = 48
@@ -470,11 +500,12 @@ struct SpaceSlider: View {
         }
         .background(alignment: .leading) {
           if stops.count > 1 {
-            RoundedRectangle(cornerRadius: 16, style: .continuous).fill(p.field)
+            NestShape(corner: 16 + (nest - 16) * max(0, 1 - place)).fill(p.field)
               .frame(width: wide, height: 46).offset(x: place * Self.unit)
           }
         }
       }
+      .clipShape(NestShape(corner: nest))
       .onAppear { scroll.scrollTo(browser.spaceID) }
       .scrollDisabled(drag != 0)
       .onChange(of: browser.spaceID) { id in withAnimation(Snap.motion(still)) { scroll.scrollTo(id) } }
@@ -574,7 +605,7 @@ struct TabsBar: View {
 
   var body: some View {
     if panelClose != nil {
-      HStack(spacing: 4) { slider }
+      HStack(spacing: 4) { slider(16) }
         .frame(height: 46)
         .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, size.home ? 24 : 12)
         .background(p.surface)
@@ -584,8 +615,8 @@ struct TabsBar: View {
   }
 
   @ViewBuilder
-  private var slider: some View {
-    SpaceSlider(shift: shift, edit: edit, done: done)
+  private func slider(_ nest: CGFloat) -> some View {
+    SpaceSlider(shift: shift, nest: nest, edit: edit, done: done)
     AddButton(side: 46, radius: 16, done: done)
   }
 
@@ -593,7 +624,7 @@ struct TabsBar: View {
   private var bar: some View {
     switch s.barLook {
     case .curve:
-      CurveBar { slider }
+      CurveBar { slider(Kurve(size).nest) }
     case .buttons:
       ButtonsBar {
         Menu {
@@ -632,6 +663,9 @@ struct BarChoice: View {
       choice(.curve, s.t("Kurve", "Curve"))
       choice(.buttons, s.t("Einzelne Knöpfe", "Separate buttons"))
     }
+    if s.barLook == .curve || (Pad.on && s.padLook == .corner) {
+      Segments(options: [(true, s.t("Adresse mit Feld", "Address with field")), (false, s.t("Ohne Feld", "Without field"))], value: $s.barField)
+    }
   }
 
   private func choice(_ look: BarLook, _ name: String) -> some View {
@@ -659,8 +693,12 @@ struct BarChoice: View {
         CurveLine(radius: 26, width: 2).stroke(p.text3, lineWidth: 2).frame(height: 40)
         CurveShape(radius: 20).fill(p.surface).frame(height: 34).padding(.leading, 6)
         HStack(spacing: 5) {
+          if s.barField {
+            RoundedRectangle(cornerRadius: 5).fill(p.text3).frame(height: 10)
+          } else {
+            RoundedRectangle(cornerRadius: 2).fill(p.text3).frame(width: 40, height: 4).frame(maxWidth: .infinity, alignment: .leading)
+          }
           dot
-          RoundedRectangle(cornerRadius: 5).fill(p.text3).frame(height: 10)
           dot
           dot
         }

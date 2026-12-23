@@ -365,6 +365,16 @@ final class AppTests: XCTestCase {
         shot(small + "leiste-seite" + tag)
         swipeAddress(90)
         need(text("Heller Grund"))
+        if kind == "kurve" {
+          menu("Einstellungen")
+          reach(app.buttons["Ohne Feld"]).tap()
+          shot(small + "leiste-einstellung" + tag)
+          close(); waitClosed()
+          shot(small + "leiste-ohne-feld" + tag)
+          menu("Einstellungen")
+          reach(app.buttons["Adresse mit Feld"]).tap()
+          close(); waitClosed()
+        }
         need(app.buttons["tabs"]).tap()
         need(app.buttons["neuer-tab"])
         shot(small + "leiste-tabs" + tag)

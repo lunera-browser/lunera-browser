@@ -23,6 +23,8 @@ final class Settings: ObservableObject {
   @Published var engine: Engine { didSet { store.set(engine.rawValue, forKey: "engine"); Address.engine = engine } }
   @Published var pageText: PageText { didSet { store.set(pageText.rawValue, forKey: "pageText") } }
   @Published var barLook: BarLook { didSet { store.set(barLook.rawValue, forKey: "barLook") } }
+  // Flaeche hinter der Adresse in der Kurve.
+  @Published var barField: Bool { didSet { store.set(barField, forKey: "barField") } }
   @Published var tabLook: TabLook { didSet { store.set(tabLook.rawValue, forKey: "tabLook") } }
   // iPad: Aufteilung, Ecke der Kurve, Seitenleiste sichtbar und mit Karten.
   @Published var padLook: PadLook { didSet { store.set(padLook.rawValue, forKey: "padLook") } }
@@ -47,6 +49,7 @@ final class Settings: ObservableObject {
     Address.engine = search
     pageText = PageText(rawValue: store.integer(forKey: "pageText")) ?? .normal
     barLook = BarLook(rawValue: store.string(forKey: "barLook") ?? "") ?? .curve
+    barField = store.object(forKey: "barField") as? Bool ?? true
     tabLook = TabLook(rawValue: store.string(forKey: "tabLook") ?? "") ?? .images
     padLook = PadLook(rawValue: store.string(forKey: "padLook") ?? "") ?? .side
     cornerLeft = store.bool(forKey: "cornerLeft")
