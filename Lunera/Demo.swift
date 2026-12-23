@@ -24,6 +24,7 @@ enum Demo {
     }
     let count = Int(env["LUNERA_COUNT"] ?? "0") ?? 0
     return AppState(defaults: defaults, directory: dir, caches: dir.appendingPathComponent("symbole"), dataStore: .nonPersistent()) { _, store in
+      if !keep, env["LUNERA_FILM"] == "1" { return film(store) }
       guard !keep, count > 0 else { return }
       seed(store, count, spaces: Int(env["LUNERA_SPACES"] ?? "0") ?? 0)
     }
@@ -37,6 +38,23 @@ enum Demo {
     ("Project Gutenberg", "https://www.gutenberg.org/"),
     ("Internet Archive", "https://archive.org/"),
   ]
+
+  // Tabs fuer das Video, alle ungeladen. Ausgewaehlt ist die leere Startseite.
+  private static func film(_ store: Store) {
+    let home = Space(id: Space.homeID, name: "Personal", icon: "home")
+    let trip = Space(id: "travel", name: "Travel", icon: "travel", color: "clay")
+    let pages: [(Space, String, String)] = [
+      (home, "NASA Mars", "https://science.nasa.gov/mars/"),
+      (home, "BBC News", "https://www.bbc.com/news"),
+      (home, "Google Maps", "https://www.google.com/maps/@38.7101,-9.1390,13z?hl=en"),
+      (home, "GitHub", "https://github.com/lunera-browser/lunera-browser"),
+      (trip, "Google Maps", "https://www.google.com/maps/@48.8584,2.2945,14z?hl=en"),
+    ]
+    let start = TabRecord(id: UUID(), url: nil, title: "", space: home.id)
+    let tabs = pages.map { TabRecord(id: UUID(), url: URL(string: $0.2), title: $0.1, space: $0.0.id) } + [start]
+    store.saveSession(Session(spaces: [home, trip], tabs: tabs, current: home.id, selected: [home.id: start.id]))
+    store.flush()
+  }
 
   private static func seed(_ store: Store, _ count: Int, spaces: Int) {
     var visits: [Visit] = []
