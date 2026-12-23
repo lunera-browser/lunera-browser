@@ -31,7 +31,7 @@ struct SettingsScreen: View {
           }
           #if !targetEnvironment(macCatalyst)
           group(s.t("Tab-Übersicht", "Tab overview")) {
-            Segments(options: [(.list, s.t("Liste", "List")), (.images, s.t("Bilder", "Images"))],
+            Segments(options: [(.images, s.t("Bilder", "Images")), (.list, s.t("Liste", "List"))],
                      value: Binding<TabLook>(get: { s.tabLook }, set: { v in
                        s.tabLook = v
                        if v == .list { browser.previews.clear() }

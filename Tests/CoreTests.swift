@@ -79,9 +79,9 @@ final class CoreTests: XCTestCase {
     let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
     defer { d.removePersistentDomain(forName: name) }
     let s = Settings(store: d)
-    XCTAssertEqual(s.tabLook, .list)
-    s.tabLook = .images
-    XCTAssertEqual(Settings(store: d).tabLook, .images)
+    XCTAssertEqual(s.tabLook, .images)
+    s.tabLook = .list
+    XCTAssertEqual(Settings(store: d).tabLook, .list)
   }
 
   func testTitles() {

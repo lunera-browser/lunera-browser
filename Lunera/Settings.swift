@@ -39,7 +39,7 @@ final class Settings: ObservableObject {
     engine = search
     Address.engine = search
     pageText = PageText(rawValue: store.integer(forKey: "pageText")) ?? .normal
-    tabLook = TabLook(rawValue: store.string(forKey: "tabLook") ?? "") ?? .list
+    tabLook = TabLook(rawValue: store.string(forKey: "tabLook") ?? "") ?? .images
     blockAds = store.object(forKey: "blockAds") as? Bool ?? true
     blockTrackers = store.object(forKey: "blockTrackers") as? Bool ?? true
     allowedHosts = store.stringArray(forKey: "allowedHosts") ?? []

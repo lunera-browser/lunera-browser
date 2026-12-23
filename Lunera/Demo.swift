@@ -18,7 +18,6 @@ enum Demo {
       try? FileManager.default.removeItem(at: dir)
       if let l = env["LUNERA_LANG"] { defaults.set(l, forKey: "lang") }
       if let l = env["LUNERA_LOOK"] { defaults.set(l, forKey: "look") }
-      if env["LUNERA_BILDER"] == "1" { defaults.set("images", forKey: "tabLook") }
       if let l = env["LUNERA_TINT"] { defaults.set(l, forKey: "tint") }
     }
     let count = Int(env["LUNERA_COUNT"] ?? "0") ?? 0
