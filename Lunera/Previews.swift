@@ -73,6 +73,8 @@ final class Previews: ObservableObject {
     let c = WKSnapshotConfiguration()
     c.snapshotWidth = NSNumber(value: Pad.on ? 320 : 200)
     c.afterScreenUpdates = false
+    // Ohne den leeren Streifen, den die Seite fuer das schwebende Feld frei haelt.
+    if Pad.on { c.rect = w.bounds.inset(by: UIEdgeInsets(top: max(0, w.scrollView.contentInset.top), left: 0, bottom: 0, right: 0)) }
     let ground = (w.backgroundColor ?? .white).resolvedColor(with: w.traitCollection)
     w.takeSnapshot(with: c) { [weak self, weak tab, weak w] image, _ in
       MainActor.assumeIsolated {

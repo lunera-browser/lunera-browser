@@ -101,6 +101,34 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(Settings(store: d).barLook, .buttons)
   }
 
+  // Das Feld wird erst nach einem Stueck klein, am Ende der Seite wackelt es nicht.
+  func testShrink() {
+    var f = Shrink()
+    f.move(30, end: 2000); XCTAssertFalse(f.small)
+    f.move(50, end: 2000); XCTAssertFalse(f.small)
+    f.move(90, end: 2000); XCTAssertTrue(f.small)
+    f.move(500, end: 2000); f.move(480, end: 2000); XCTAssertTrue(f.small)
+    f.move(470, end: 2000); XCTAssertFalse(f.small)
+    f.move(1990, end: 2000); XCTAssertTrue(f.small)
+    f.move(2100, end: 2000); f.move(2000, end: 2000); XCTAssertTrue(f.small)
+    f.move(0, end: 2000); XCTAssertFalse(f.small)
+    f.move(-80, end: 2000); XCTAssertFalse(f.small)
+    // Kurze Seite, die gar nicht scrollt.
+    f.move(120, end: 0); XCTAssertFalse(f.small)
+  }
+
+  // Schrift, Akzent und Spaces auf dem Glas ueber ganz schwarzen und ganz weissen Seiten.
+  func testGlasKontrast() {
+    for p in Tint.allCases.map({ Palette.of($0) }) + [Palette.privat] {
+      for dark in [false, true] {
+        let grounds = BarTint.grounds(p, dark: dark)
+        for g in grounds { XCTAssertGreaterThanOrEqual(p.textPair.value(dark: dark).contrast(g), 4.5) }
+        let a = p.accentPair.value(dark: dark).readable(on: grounds, towards: p.textPair.value(dark: dark), least: 3.05)
+        for g in grounds { XCTAssertGreaterThanOrEqual(a.contrast(g), 3) }
+      }
+    }
+  }
+
   func testPadLayout() {
     func at(_ w: CGFloat, _ h: CGFloat, pad: Bool = true, compact: Bool = false, _ look: PadLook = .side) -> PadLayout {
       .of(CGSize(width: w, height: h), pad: pad, compact: compact, look: look)
@@ -119,11 +147,11 @@ final class CoreTests: XCTestCase {
     XCTAssertTrue(at(1180, 820).header && at(820, 1180).header)
     XCTAssertFalse(at(400, 800).header || at(1180, 820, .corner).header)
     // Suchleiste zwischen den Knoepfen, auch in schmalen Fenstern antippbar.
-    XCTAssertEqual(Side.field(BarSize(width: 1180), 300), 560)
-    XCTAssertEqual(Side.field(BarSize(width: 1000), 440), 412)
-    XCTAssertEqual(Side.field(BarSize(width: 820), nil), 560)
-    XCTAssertEqual(Side.field(BarSize(width: 600), nil), 368)
-    XCTAssertEqual(Side.field(BarSize(width: 600, corner: CGSize(width: 70, height: 20)), nil), 228)
+    XCTAssertEqual(Side.field(BarSize(width: 1180), 292), 360)
+    XCTAssertEqual(Side.field(BarSize(width: 1000), 438), 360)
+    XCTAssertEqual(Side.field(BarSize(width: 820), nil), 480)
+    XCTAssertEqual(Side.field(BarSize(width: 600), nil), 480)
+    XCTAssertEqual(Side.field(BarSize(width: 600, corner: CGSize(width: 70, height: 20)), nil), 428)
     let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
     defer { d.removePersistentDomain(forName: name) }
     let s = Settings(store: d)

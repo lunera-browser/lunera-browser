@@ -669,13 +669,24 @@ final class AppTests: XCTestCase {
       XCTAssertFalse(app.buttons["tabs"].exists, "Zweiter Knopf fuer die Tabs")
       XCTAssertFalse(app.buttons["adressfeld"].exists, "Zweites Suchfeld auf der Startseite")
       shot("pad-quer-start" + tag)
+      type(base + "/bunt")
+      need(app.buttons["Fuss der Seite"], 60)
+      Thread.sleep(forTimeInterval: 1)
+      shot("pad-quer-glas" + tag)
+      XCTAssertGreaterThan(need(app.buttons["Fuss der Seite"]).frame.minX, 292, "Seite unter der Seitenleiste")
+      app.webViews.firstMatch.swipeUp()
+      XCTAssertTrue(waitWidth(app.buttons["adressfeld"]) { $0 < 230 }, "Feld wird beim Scrollen nicht klein")
+      shot("pad-quer-glas-klein" + tag)
+      app.webViews.firstMatch.swipeDown()
+      XCTAssertTrue(waitWidth(app.buttons["adressfeld"]) { $0 > 280 }, "Feld bleibt klein")
       type(base + "/artikel")
       firstPage("grünes Licht")
       let field = need(app.buttons["adressfeld"]).frame, line = text("grünes Licht").frame
-      XCTAssertGreaterThan(line.minX, 300, "Seite unter der Seitenleiste")
-      XCTAssertGreaterThan(line.minY, field.maxY, "Seite unter der Kopfzeile")
-      XCTAssertGreaterThan(field.minX, 300)
-      XCTAssertLessThan(field.maxX, need(app.buttons["menue"]).frame.minX, "Suchleiste unter den Knoepfen")
+      XCTAssertGreaterThan(line.minX, 292, "Seite unter der Seitenleiste")
+      XCTAssertGreaterThan(line.minY, field.maxY, "Seite unter dem Feld")
+      XCTAssertLessThan(field.width, 400, "Feld zu breit")
+      XCTAssertGreaterThan(field.minX, 292)
+      XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, 292, "Menue liegt nicht in der Seitenleiste")
       app.buttons["adressfeld"].tap()
       need(app.textFields["adresse"])
       app.textFields["adresse"].typeText("wiki")
@@ -723,16 +734,24 @@ final class AppTests: XCTestCase {
     }
   }
 
-  // Fuer das Video: Leiste in der Ecke ueber bunter Seite, dann das Menue.
+  private func waitWidth(_ e: XCUIElement, _ fits: (CGFloat) -> Bool) -> Bool {
+    for _ in 0..<20 {
+      if e.exists, fits(e.frame.width) { return true }
+      Thread.sleep(forTimeInterval: 0.25)
+    }
+    return false
+  }
+
+  // Fuer das Video: Seitenleiste und Ecke ueber bunter Seite, dann das Menue.
   func testPadGlasFilm() throws {
-    for look in ["light", "dark"] {
+    for (look, pad) in [("light", "side"), ("dark", "side"), ("light", "corner")] {
       try onPad(.landscapeLeft)
-      start(["LUNERA_LOOK": look, "LUNERA_PAD": "corner"])
+      start(["LUNERA_LOOK": look, "LUNERA_PAD": pad, "LUNERA_COUNT": "8"])
       type(base + "/bunt")
       need(app.buttons["Fuss der Seite"], 60)
       let area = app.windows.firstMatch
-      let low = area.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.7))
-      let high = area.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.3))
+      let low = area.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.7))
+      let high = area.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.3))
       for _ in 0..<2 { low.press(forDuration: 0.05, thenDragTo: high, withVelocity: XCUIGestureVelocity(180), thenHoldForDuration: 0.2) }
       high.press(forDuration: 0.05, thenDragTo: low, withVelocity: XCUIGestureVelocity(180), thenHoldForDuration: 0.2)
       need(app.buttons["menue"]).tap()

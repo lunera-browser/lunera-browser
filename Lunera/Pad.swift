@@ -145,51 +145,65 @@ struct Rounded: Shape {
 // MARK: Seitenleiste
 
 enum Side {
-  static let list: CGFloat = 300, cards: CGFloat = 440, drawer: CGFloat = 340
-  // Abstand der Seite zur Leiste, darin liegt die Linie.
-  static let gap: CGFloat = 8
-  static let radius: CGFloat = 36
-  // Schmale Kopfzeile, darunter die Linie und die Seite. Knoepfe ragen fuer den Finger unsichtbar hinaus.
-  static let head: CGFloat = 34, line: CGFloat = 38, page: CGFloat = 46
+  // Breiten mit Linie, die Seite beginnt direkt daneben.
+  static let list: CGFloat = 292, cards: CGFloat = 438, drawer: CGFloat = 332
+  // Kurve wie auf dem iPhone, aufgestellt an der linken Kante. Der Rand daneben ist schmaler: 3 Luft, 3 Linie.
+  static let radius: CGFloat = 44, line: CGFloat = 6, stroke: CGFloat = 3
+  // So viel Platz haelt die Seite ganz oben fuer das schwebende Feld frei.
+  static let top: CGFloat = 50
 
-  // Breite der Suchleiste, mittig zwischen den Knoepfen.
   static func field(_ s: BarSize, _ lead: CGFloat?) -> CGFloat {
-    let free = lead.map { s.width - $0 - gap - 140 } ?? s.width - 232 - 2 * s.corner.width
-    return max(200, min(560, free))
+    min(lead == nil ? 480 : 360, s.width - (lead ?? 0) - 2 * s.corner.width - 32)
+  }
+}
+
+// Entscheidet beim Scrollen, ob das Feld klein wird. Runter macht klein, hoch oder ganz oben wieder gross.
+struct Shrink {
+  private(set) var small = false
+  private var mark: CGFloat = 0
+
+  mutating func move(_ y: CGFloat, end: CGFloat) {
+    let y = min(y, max(0, end))
+    if y <= 40 {
+      small = false
+      mark = y
+    } else if small {
+      mark = max(mark, y)
+      if y < mark - 24 { small = false; mark = y }
+    } else {
+      mark = min(mark, y)
+      if y > mark + 24 { small = true; mark = y }
+    }
   }
 }
 
 // Seite und Leiste in allen Aufteilungen. Der Aufbau bleibt beim Drehen gleich, damit die Seite nicht neu laedt.
 struct PadPage<Page: View, Bar: View>: View {
   @EnvironmentObject private var s: Settings
-  @Environment(\.palette) private var p
   @Environment(\.barSize) private var size
+  @Environment(\.accessibilityReduceTransparency) private var solid
+  @Environment(\.colorSchemeContrast) private var contrast
   @ObservedObject var tab: Tab
   let layout: PadLayout, side: CGFloat?, covered: Bool
   let search: () -> Void, sidebar: () -> Void, menu: () -> Void
-  @ViewBuilder let page: (CGFloat, CGFloat) -> Page
+  // Verdeckt unten, verdeckt oben, unter der Seitenleiste gespiegelt.
+  @ViewBuilder let page: (CGFloat, CGFloat, Bool) -> Page
   @ViewBuilder let bar: Bar
 
   var body: some View {
-    let head = layout.header
+    let head = layout.header, glass = GlassMode.on
     let under = head ? 0 : size.inset(layout == .corner ? .curve : s.barLook)
     // Ohne Glas endet die Seite ueber der Leiste. Die Ecke verdeckt nur ein Stueck, dort laeuft sie durch.
-    let ends = layout == .phone && !GlassMode.on
-    let lead = side.map { $0 + Side.gap } ?? 0
+    let ends = layout == .phone && !glass
+    // Auch bei zugeklappter Leiste gespiegelt, sonst springt die Farbe beim Zuklappen.
+    let mirror = layout == .side && glass && !solid && contrast == .standard
     ZStack(alignment: .bottom) {
-      if head {
-        p.surface.ignoresSafeArea()
-        Rounded(radius: Side.radius, corners: .topLeft).fill(p.bg)
-          .padding(.leading, lead).padding(.top, Side.page)
-          .ignoresSafeArea(edges: .bottom)
-      }
-      page(ends ? 0 : under, head ? Side.radius : 0)
-        .padding(.leading, lead)
-        .padding(.top, head ? Side.page : size.corner.height)
+      page(ends ? 0 : under, head && glass ? Side.top : 0, mirror)
+        .padding(.leading, side ?? 0)
+        .padding(.top, head ? (glass ? 0 : Side.top) : size.corner.height)
         .padding(.bottom, ends ? under : 0)
         .ignoresSafeArea(.container, edges: ends ? [] : .bottom)
       if head {
-        PageLine(tab: tab).padding(.leading, lead - Side.gap).padding(.top, Side.line).ignoresSafeArea(edges: .bottom)
         PageHead(tab: tab, side: side, search: search, sidebar: sidebar, menu: menu)
           .frame(maxHeight: .infinity, alignment: .top)
       } else if layout == .corner {
@@ -205,64 +219,119 @@ struct PadPage<Page: View, Bar: View>: View {
   }
 }
 
-// Die Kurve vom iPhone: an der Seitenleiste hoch und oben an der Seite entlang. Beim Laden fuellt sie sich.
-private struct PageLine: View {
-  @Environment(\.palette) private var p
-  @ObservedObject var tab: Tab
-
-  var body: some View {
-    let line = CurveLine(radius: Side.radius + Side.gap, width: 4)
-    ZStack {
-      line.stroke(p.edge, lineWidth: 4)
-      if tab.loading {
-        line.trim(from: 0, to: 0.2 + 0.8 * max(0.05, min(1, tab.progress)))
-          .stroke(p.accent, style: StrokeStyle(lineWidth: 4, lineCap: .round))
-          .animation(.linear(duration: 0.2), value: tab.progress)
-      }
-    }
-    .allowsHitTesting(false)
-    .accessibilityHidden(true)
-  }
-}
-
-// Kopfzeile ueber der Seite. Auf der Startseite steht das Suchfeld in der Mitte, deshalb fehlt es hier.
+// Schwebt ueber der Seite, beim Scrollen bleibt nur die Adresse. Auf der Startseite steht das Suchfeld in der Mitte.
 private struct PageHead: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   @Environment(\.barSize) private var size
+  @Environment(\.accessibilityReduceMotion) private var still
+  @Environment(\.padMenu) private var padMenu
   @ObservedObject var tab: Tab
   let side: CGFloat?
   let search: () -> Void, sidebar: () -> Void, menu: () -> Void
 
   var body: some View {
-    ZStack {
-      HStack(spacing: 2) {
-        if side == nil {
+    let page = tab.url != nil
+    // Solange das Menue am Knopf haengt, bleibt der Knopf da.
+    let small = page && tab.small && !tab.loading && GlassMode.on && padMenu?.open.wrappedValue != true
+    let shape = RoundedRectangle(cornerRadius: small ? 10 : 14, style: .continuous)
+    let wide: CGFloat? = small ? 190 : page ? Side.field(size, side) : nil
+    if page || side == nil {
+      HStack(spacing: 0) {
+        if side == nil, !small {
           IconButton("sidebar", s.t("Tabs zeigen", "Show tabs"), action: sidebar)
             .accessibilityIdentifier("tabs")
             .accessibilityValue(s.t("\(browser.spaceTabs.count) offen", "\(browser.spaceTabs.count) open"))
-            .modifier(WindowCorner())
         }
-        Spacer(minLength: 0)
-        if side == nil {
+        if page { AddressField(tab: tab, height: 44, centered: true, small: small, search: search) }
+        if side == nil, !small {
           IconButton("plus", browser.isPrivate ? s.t("Neuer privater Tab", "New private tab") : s.t("Neuer Tab", "New tab")) { browser.addTab() }
             .accessibilityIdentifier("plus")
             .contextMenu { Button(s.t("Neuer privater Tab", "New private tab")) { browser.newPrivateTab() } }
+          IconButton("dots", s.t("Menü", "Menu"), action: menu)
+            .accessibilityIdentifier("menue")
+            .modifier(MenuPopover())
         }
-        IconButton("dots", s.t("Menü", "Menu"), action: menu)
-          .accessibilityIdentifier("menue")
-          .modifier(MenuPopover())
       }
-      .padding(.leading, 12).padding(.trailing, 10)
-      if tab.url != nil {
-        AddressField(tab: tab, height: 44, centered: true, search: search)
-          .background { RoundedRectangle(cornerRadius: 12, style: .continuous).fill(p.strong).frame(height: Side.head) }
-          .frame(width: Side.field(size, side))
+      .frame(width: wide)
+      // Knoepfe bleiben fuer den Finger 44 hoch und ragen unsichtbar hinaus.
+      .frame(height: small ? 28 : 38)
+      .background {
+        shape.fill(.clear).modifier(BarGlass(shape: shape))
+          .overlay(alignment: .bottomLeading) {
+            if tab.loading, side == nil {
+              GeometryReader { g in
+                Rectangle().fill(BarTint.accent(p))
+                  .frame(width: g.size.width * max(0.05, min(1, tab.progress)), height: 3)
+                  .frame(maxHeight: .infinity, alignment: .bottom)
+              }
+              .clipShape(shape)
+              .allowsHitTesting(false)
+            }
+          }
+          .accessibilityHidden(true)
+      }
+      .padding(.top, small ? 4 : 6)
+      .frame(maxWidth: .infinity)
+      .padding(.leading, side ?? 0)
+      .animation(still ? nil : .easeOut(duration: 0.2), value: small)
+    }
+  }
+}
+
+// Die iPhone-Leiste aufgestellt: Glas an der linken Kante, daneben laeuft die Linie und fuellt sich beim Laden.
+struct SidePanel<Content: View>: View {
+  @Environment(\.barSize) private var size
+  @Environment(\.palette) private var p
+  let width: CGFloat, tab: Tab?
+  // Steht fest neben der Seite, nicht darueber.
+  var fixed = false
+  @ViewBuilder let content: Content
+
+  var body: some View {
+    let shape = CurveShape(radius: Side.radius, flip: true)
+    content
+      .padding(.top, Side.line).padding(.trailing, Side.line)
+      .frame(width: width)
+      .frame(maxHeight: .infinity)
+      .background {
+        ZStack {
+          shape.fill(.clear)
+            .contentShape(shape)
+            .onTapGesture {}
+            .modifier(BarGlass(shape: shape))
+            .padding(.top, Side.line).padding(.trailing, Side.line)
+          if let tab { SideLine(tab: tab) }
+        }
+        .ignoresSafeArea(edges: [.leading, .bottom])
+        .accessibilityHidden(true)
+      }
+      // Unter den Fensterknoepfen von iPadOS 26.
+      .padding(.top, size.corner.height)
+      .background(alignment: .top) {
+        if fixed { p.bg.frame(height: size.corner.height).accessibilityHidden(true) }
+      }
+      .ignoresSafeArea(.keyboard)
+  }
+}
+
+private struct SideLine: View {
+  @Environment(\.palette) private var p
+  @ObservedObject var tab: Tab
+
+  var body: some View {
+    let line = CurveLine(radius: Side.radius + Side.line, width: Side.stroke, flip: true)
+    ZStack {
+      line.stroke(p.bg, lineWidth: Side.stroke)
+      line.stroke(p.edge, lineWidth: Side.stroke)
+      if tab.loading {
+        line.trim(from: 0, to: 0.2 + 0.8 * max(0.05, min(1, tab.progress)))
+          .stroke(p.accent, style: StrokeStyle(lineWidth: Side.stroke, lineCap: .round))
+          .animation(.linear(duration: 0.2), value: tab.progress)
       }
     }
-    .frame(height: Side.head)
-    .padding(.leading, side.map { $0 + Side.gap } ?? 0)
+    .allowsHitTesting(false)
   }
 }
 
@@ -275,6 +344,8 @@ struct SideBar: View {
   // Umschalten zwischen Liste und Karten, wenn das Fenster dafuer breit genug ist.
   var switchable = false
   let hide: () -> Void, done: () -> Void
+  // Nur wenn die Leiste fest steht, sonst liegt das Menue am Feld oben.
+  let menu: (() -> Void)?
   let edit: (Space) -> Void
 
   private func open(_ t: Tab) {
@@ -293,10 +364,14 @@ struct SideBar: View {
             }
           }
         Spacer(minLength: 0)
+        if let menu {
+          IconButton("dots", s.t("Menü", "Menu"), action: menu)
+            .accessibilityIdentifier("menue")
+            .modifier(MenuPopover())
+        }
       }
-      .frame(height: Side.head)
-      .modifier(WindowCorner())
-      .padding(.bottom, Side.page - Side.head)
+      .frame(height: 46)
+      .padding(.top, 6).padding(.bottom, 4)
       ScrollViewReader { scroll in
         Group { if cards { grid } else { list } }
           .onAppear { if let c = browser.current { scroll.scrollTo(c.id, anchor: .center) } }
@@ -337,7 +412,7 @@ struct SideBar: View {
     ScrollView {
       LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
         ForEach(browser.spaceTabs) { t in
-          TabTile(tab: t, selected: t === browser.current, head: p.strong, ratio: 1.25, open: { open(t) }, close: { browser.close(t) })
+          TabTile(tab: t, selected: t === browser.current, head: p.strong, ring: BarTint.accent(p), ratio: 1.25, open: { open(t) }, close: { browser.close(t) })
             .id(t.id)
         }
       }
@@ -362,7 +437,7 @@ private struct SideRow: View {
       Button(action: open) {
         HStack(spacing: 12) {
           SiteIcon(url: tab.url, size: 24)
-          Text(title).typo(.body, selected ? .semibold : .regular).foregroundStyle(selected ? p.text : p.text2).lineLimit(1)
+          Text(title).typo(.body, selected ? .semibold : .regular).foregroundStyle(p.text).lineLimit(1)
           Spacer(minLength: 0)
         }
         .padding(.leading, 12).padding(.trailing, selected || hover ? 0 : 12)
@@ -393,7 +468,7 @@ struct SideGrip: View {
 
   var body: some View {
     Color.clear
-      .frame(width: 20)
+      .frame(width: 18)
       .contentShape(Rectangle())
       .gesture(DragGesture(minimumDistance: 4, coordinateSpace: .global).onChanged { v in
         if !cards, v.translation.width > 40 { s.sideWide = true }
@@ -403,26 +478,6 @@ struct SideGrip: View {
       .accessibilityLabel(s.t("Breite der Seitenleiste", "Sidebar width"))
       .accessibilityValue(cards ? s.t("Karten", "Cards") : s.t("Liste", "List"))
       .accessibilityAdjustableAction { d in s.sideWide = d == .increment }
-  }
-}
-
-// In hohen Fenstern gleitet die Leiste ueber die Seite.
-struct SideDrawer<Content: View>: View {
-  @Environment(\.palette) private var p
-  let close: () -> Void
-  @ViewBuilder let content: Content
-
-  var body: some View {
-    content
-      .frame(width: Side.drawer)
-      .frame(maxHeight: .infinity)
-      .background {
-        Rounded(radius: Side.radius, corners: [.topRight, .bottomRight]).fill(p.surface)
-          .shadow(color: .black.opacity(0.2), radius: 24)
-          .ignoresSafeArea()
-      }
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .accessibilityAction(.escape, close)
   }
 }
 
@@ -472,20 +527,18 @@ struct SearchCard: View {
   @State private var rows = 0
 
   var body: some View {
-    let head = layout.header, lead = side.map { $0 + Side.gap } ?? 0
+    let head = layout.header, lead = side ?? 0
     let list = rows == 0 ? 0 : CGFloat(rows) * 52 + 12
-    let top = head ? 0 : 16 + size.corner.height
+    let top = head ? 4 : 16 + size.corner.height
     GeometryReader { g in
-      // Neben den Fensterknoepfen ist das Feld schmal, zum Tippen darf es ueber die anderen Knoepfe reichen.
-      let room = min(440, g.size.width - lead - 2 * (size.corner.width + 16))
       ZStack(alignment: .top) {
         Color.clear.contentShape(Rectangle()).ignoresSafeArea().onTapGesture(perform: close).accessibilityHidden(true)
-        Rounded(radius: head ? Side.radius : 0, corners: .topLeft).fill(.black.opacity(0.2))
-          .padding(.leading, lead).padding(.top, head ? Side.page : 0)
+        Color.black.opacity(0.2)
+          .padding(.leading, lead)
           .ignoresSafeArea(edges: head ? .bottom : .all)
           .allowsHitTesting(false)
         SearchScreen(tab: tab, inline: true, rows: { rows = $0 }, close: close)
-          .frame(width: head ? max(Side.field(size, side), room) : min(560, g.size.width - 48))
+          .frame(width: min(560, g.size.width - lead - 2 * size.corner.width - 32))
           .frame(height: max(46, min(46 + list, 480, g.size.height - top - 16)))
           .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
           .shadow(color: .black.opacity(0.25), radius: 24, y: 8)
@@ -592,15 +645,15 @@ struct PadChoice: View {
     switch look {
     case .side:
       ZStack(alignment: .topLeading) {
-        p.surface
-        Rounded(radius: 12, corners: .topLeft).fill(p.bg).padding(.leading, 48).padding(.top, 22)
-        CurveLine(radius: 16, width: 2).stroke(p.text3, lineWidth: 2).padding(.leading, 44).padding(.top, 18)
+        p.bg
+        CurveShape(radius: 12, flip: true).fill(p.surface).frame(width: 40).padding(.top, 8)
+        CurveLine(radius: 16, width: 2, flip: true).stroke(p.text3, lineWidth: 2).frame(width: 45).padding(.top, 3)
         VStack(spacing: 6) {
-          ForEach(0..<4, id: \.self) { _ in RoundedRectangle(cornerRadius: 3).fill(p.text3).frame(width: 28, height: 6) }
+          ForEach(0..<4, id: \.self) { _ in RoundedRectangle(cornerRadius: 3).fill(p.text3).frame(width: 26, height: 6) }
         }
-        .padding(.leading, 8).padding(.top, 24)
-        RoundedRectangle(cornerRadius: 4).fill(p.text3).frame(width: 44, height: 8)
-          .frame(maxWidth: .infinity).padding(.leading, 48).padding(.top, 6)
+        .padding(.leading, 7).padding(.top, 20)
+        RoundedRectangle(cornerRadius: 4).fill(p.text3).frame(width: 34, height: 8)
+          .frame(maxWidth: .infinity).padding(.leading, 45).padding(.top, 7)
       }
     case .corner:
       let left = s.cornerLeft

@@ -172,7 +172,7 @@ struct TabTile: View {
   @Environment(\.palette) private var p
   @ObservedObject var tab: Tab
   let selected: Bool
-  var head: Color?
+  var head: Color?, ring: Color?
   var ratio: CGFloat = 1.03
   let open: () -> Void, close: () -> Void
 
@@ -203,7 +203,7 @@ struct TabTile: View {
     }
     .overlay {
       if selected {
-        RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(p.accent, lineWidth: 2.5)
+        RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(ring ?? p.accent, lineWidth: 2.5)
           .padding(-1.5).allowsHitTesting(false)
       }
     }

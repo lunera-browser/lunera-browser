@@ -41,6 +41,7 @@ struct RootView: View {
 
   private func toggle() {
     searching = false
+    menuOpen = false
     if layout == .side, s.sideOpen { move { s.sideOpen = false } } else if open { move { open = false } } else { overview() }
   }
 
@@ -59,7 +60,7 @@ struct RootView: View {
   }
 
   private func sidebar(_ hide: @escaping () -> Void, done: @escaping () -> Void) -> some View {
-    SideBar(cards: cards, switchable: roomy, hide: hide, done: done, edit: { editing = $0 })
+    SideBar(cards: cards, switchable: roomy, hide: hide, done: done, menu: layout == .side ? menu : nil, edit: { editing = $0 })
   }
 
   var body: some View {
@@ -74,9 +75,8 @@ struct RootView: View {
           .accessibilityHidden(searching || open)
       }
       if let w = sideWidth {
-        sidebar({ move { s.sideOpen = false } }, done: {})
-          .frame(width: w)
-          .overlay(alignment: .trailing) { if roomy { SideGrip(cards: cards).offset(x: Side.gap) } }
+        SidePanel(width: w, tab: browser.current, fixed: true) { sidebar({ move { s.sideOpen = false } }, done: {}) }
+          .overlay(alignment: .trailing) { if roomy { SideGrip(cards: cards) } }
           .frame(maxWidth: .infinity, alignment: .leading)
           .transition(.move(edge: .leading))
           .accessibilityHidden(searching)
@@ -86,10 +86,10 @@ struct RootView: View {
           .onTapGesture { move { open = false } }
           .accessibilityHidden(true)
           .transition(.opacity)
-        SideDrawer(close: { move { open = false } }) {
-          sidebar({ move { open = false } }, done: { move { open = false } })
-        }
-        .transition(.move(edge: .leading))
+        SidePanel(width: Side.drawer, tab: browser.current) { sidebar({ move { open = false } }, done: { move { open = false } }) }
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .accessibilityAction(.escape) { move { open = false } }
+          .transition(.move(edge: .leading))
       }
       if open, layout == .corner {
         CornerPanel(close: { move { open = false } }).transition(.move(edge: .bottom).combined(with: .opacity))
@@ -210,7 +210,7 @@ struct TabScreen: View {
   var body: some View {
     Group {
       if Pad.on {
-        PadPage(tab: tab, layout: layout, side: side, covered: covered, search: search, sidebar: tabs, menu: menu) { inset, radius in page(inset: inset, radius: radius) } bar: { bar }
+        PadPage(tab: tab, layout: layout, side: side, covered: covered, search: search, sidebar: tabs, menu: menu) { inset, top, mirror in page(inset: inset, top: top, mirror: mirror) } bar: { bar }
       } else if GlassMode.on {
         ZStack(alignment: .bottom) {
           page(inset: size.inset(s.barLook)).ignoresSafeArea(.container, edges: .bottom)
@@ -228,13 +228,13 @@ struct TabScreen: View {
 
   private var bar: some View { PageBar(tab: tab, search: search, tabs: tabs, menu: menu) }
 
-  private func page(inset: CGFloat, radius: CGFloat = 0) -> some View {
+  private func page(inset: CGFloat, top: CGFloat = 0, mirror: Bool = false) -> some View {
     ZStack {
-      WebHost(view: tab.url == nil ? nil : tab.view, inset: inset, radius: radius)
+      WebHost(view: tab.url == nil ? nil : tab.view, inset: inset, top: top, mirror: mirror && tab.failure == nil)
       if tab.url == nil {
         StartScreen(search: search, bottom: inset == 0 ? 16 : inset + 38)
       } else if let f = tab.failure {
-        FailureScreen(tab: tab, failure: f).id(f.url).clipShape(Rounded(radius: radius, corners: .topLeft))
+        FailureScreen(tab: tab, failure: f).id(f.url)
       }
     }
   }
@@ -260,12 +260,27 @@ struct WebHost: UIViewRepresentable {
   let view: WKWebView?
   let inset: CGFloat
   var top: CGFloat = 0
-  // Runde Ecke oben links unter der Kopfzeile auf dem iPad.
-  var radius: CGFloat = 0
+  // iPad: Die laufende Seite spiegelt sich nach links unter die Seitenleiste, damit das Glas etwas zu brechen hat.
+  var mirror = false
+
+  final class Mirror: UIView {
+    override class var layerClass: AnyClass { CAReplicatorLayer.self }
+    var on = false { didSet { if on != oldValue { setNeedsLayout() } } }
+
+    override func layoutSubviews() {
+      super.layoutSubviews()
+      guard let l = layer as? CAReplicatorLayer else { return }
+      l.instanceCount = on ? 2 : 1
+      // Gerechnet wird ab der Mitte: umklappen und um die eigene Breite nach links.
+      l.instanceTransform = CATransform3DScale(CATransform3DMakeTranslation(-bounds.width, 0, 0), -1, 1, 1)
+    }
+  }
 
   // Verdeckt sind die Leiste und darunter der sichere Bereich des Bildschirms.
   final class Container: UIView {
     weak var web: WKWebView?
+    let mirror: Mirror? = Pad.on ? Mirror() : nil
+    var hold: UIView { mirror ?? self }
     var top: CGFloat = 0, bar: CGFloat = 0
     private let applied = NSMapTable<WKWebView, NSNumber>.weakToStrongObjects()
 
@@ -294,20 +309,27 @@ struct WebHost: UIViewRepresentable {
         }
       }
       guard #available(iOS 26.0, *), GlassMode.on, let web, let window else { return }
-      let edges = UIEdgeInsets(top: top, left: 0, bottom: bar > 0 ? bar + window.safeAreaInsets.bottom : 0, right: 0)
-      guard web.obscuredContentInsets != edges else { return }
+      let edges = UIEdgeInsets(top: top, left: 0, bottom: bar > 0 || Pad.on ? bar + window.safeAreaInsets.bottom : 0, right: 0)
+      let old = web.obscuredContentInsets
+      guard old != edges else { return }
+      let scroll = web.scrollView, start = scroll.contentOffset.y <= 1 - old.top
       web.scrollView.contentInsetAdjustmentBehavior = edges == .zero ? .automatic : .never
       web.scrollView.contentInset = edges
       web.scrollView.verticalScrollIndicatorInsets = edges
       web.obscuredContentInsets = edges
+      // Wer ganz oben war, bleibt ganz oben, sonst laege der Anfang unter dem Feld.
+      if Pad.on, start, old.top != edges.top { scroll.contentOffset.y = -edges.top }
     }
   }
 
   func makeUIView(context: Context) -> Container {
     let c = Container()
-    c.clipsToBounds = true
-    c.layer.cornerCurve = .continuous
-    c.layer.maskedCorners = .layerMinXMinYCorner
+    c.clipsToBounds = c.mirror == nil
+    if let m = c.mirror {
+      m.frame = c.bounds
+      m.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+      c.addSubview(m)
+    }
     return c
   }
 
@@ -315,13 +337,14 @@ struct WebHost: UIViewRepresentable {
     c.top = top
     c.bar = inset
     c.web = view
-    if c.layer.cornerRadius != radius { c.layer.cornerRadius = radius }
-    if let view, view.superview !== c {
-      view.frame = c.bounds
+    c.mirror?.on = mirror
+    let hold = c.hold
+    if let view, view.superview !== hold {
+      view.frame = hold.bounds
       view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-      c.addSubview(view)
+      hold.addSubview(view)
     }
-    for v in c.subviews where v.isHidden != (v !== view) { v.isHidden = v !== view }
+    for v in hold.subviews where v.isHidden != (v !== view) { v.isHidden = v !== view }
     c.fit()
   }
 }

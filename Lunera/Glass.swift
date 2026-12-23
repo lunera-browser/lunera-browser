@@ -47,6 +47,12 @@ enum BarTint {
     func over(_ v: Double) -> RGBA { RGBA(s.r * f + v * (1 - f), s.g * f + v * (1 - f), s.b * f + v * (1 - f)) }
     return [over(0), over(1), s, p.fieldPair.value(dark: isDark)]
   }
+
+  // Akzent fuer Raender und Balken direkt auf dem Glas.
+  static func accent(_ p: Palette) -> Color {
+    Pair(p.accentPair.light.readable(on: grounds(p, dark: false), towards: p.textPair.light, least: 3.05),
+         p.accentPair.dark.readable(on: grounds(p, dark: true), towards: p.textPair.dark, least: 3.05)).color
+  }
 }
 
 extension View {

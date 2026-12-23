@@ -309,6 +309,8 @@ struct AddressField: View {
   @ObservedObject var tab: Tab
   let height: CGFloat
   var centered = false
+  // Beim Scrollen auf dem iPad bleibt nur die Adresse.
+  var small = false
   let search: () -> Void
 
   private var secure: Bool { browser.isSecure(tab.url) }
@@ -318,12 +320,12 @@ struct AddressField: View {
       Button(action: search) {
         HStack(spacing: 6) {
           if centered { Spacer(minLength: 0) }
-          Icon(secure ? "lock" : "warn", size: 16).foregroundStyle(p.text)
-          Text(Address.display(tab.url)).typo(.body, .medium).foregroundStyle(p.text)
+          Icon(secure ? "lock" : "warn", size: small ? 14 : 16).foregroundStyle(p.text)
+          Text(Address.display(tab.url)).typo(small ? .meta : .body, .medium).foregroundStyle(p.text)
             .lineLimit(1).minimumScaleFactor(0.75).truncationMode(.head)
           Spacer(minLength: 0)
         }
-        .padding(.leading, centered ? 44 : 12)
+        .padding(.leading, small ? 10 : centered ? 44 : 12).padding(.trailing, small ? 10 : 0)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(Rectangle())
       }
@@ -333,7 +335,7 @@ struct AddressField: View {
       .accessibilityLabel(s.t("Adresse", "Address"))
       .accessibilityValue(Address.display(tab.url) + (secure ? "" : s.t(", nicht sicher", ", not secure")))
       .accessibilityIdentifier("adressfeld")
-      if tab.loading || !size.narrow {
+      if !small, tab.loading || !size.narrow {
         Button { tab.loading ? tab.stop() : tab.reload() } label: {
           Icon(tab.loading ? "x" : "reload", size: 18).foregroundStyle(p.text)
             .frame(width: 44, height: height).contentShape(Rectangle())
