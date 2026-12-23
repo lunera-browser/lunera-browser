@@ -46,6 +46,7 @@ targets:
         NSMicrophoneUsageDescription: Websites can use the microphone only if you allow it.
         NSLocationWhenInUseUsageDescription: Websites can use your location only if you allow it.
         NSPhotoLibraryAddUsageDescription: So Lunera can save images from websites to your photos.
+        NSLocalNetworkUsageDescription: So Lunera can open devices in your home network, such as a router.
         ITSAppUsesNonExemptEncryption: false
   LuneraProbe:
     type: application

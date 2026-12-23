@@ -287,6 +287,22 @@ final class Browser: ObservableObject {
     refreshBlocker(reload: true)
   }
 
+  // MARK: Ausnahmen fuer Zertifikate, nur bis Lunera beendet wird
+
+  @Published private(set) var trusted: [String: Data] = [:]
+
+  static func host(_ u: URL) -> String? {
+    guard u.scheme?.lowercased() == "https", let h = u.host?.lowercased() else { return nil }
+    return "\(h):\(u.port ?? 443)"
+  }
+
+  func trust(_ host: String, _ certificate: Data) { trusted[host] = certificate }
+
+  func isSecure(_ u: URL?) -> Bool {
+    guard let u, let h = Browser.host(u) else { return false }
+    return trusted[h] == nil
+  }
+
   // MARK: Web
 
   private func cookies(for space: String) -> WKWebsiteDataStore {

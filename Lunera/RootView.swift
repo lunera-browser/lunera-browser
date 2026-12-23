@@ -106,7 +106,7 @@ struct TabScreen: View {
       if tab.url == nil {
         StartScreen(search: search)
       } else if let f = tab.failure {
-        FailureScreen(tab: tab, failure: f)
+        FailureScreen(tab: tab, failure: f).id(f.url)
       }
     }
   }
@@ -191,7 +191,7 @@ struct TabScreen: View {
     .background(p.bg)
   }
 
-  private var secure: Bool { tab.url?.scheme?.lowercased() == "https" }
+  private var secure: Bool { browser.isSecure(tab.url) }
 
   private var address: some View {
     HStack(spacing: 0) {
@@ -209,7 +209,7 @@ struct TabScreen: View {
       .accessibilityElement(children: .ignore)
       .accessibilityAddTraits(.isButton)
       .accessibilityLabel(s.t("Adresse", "Address"))
-      .accessibilityValue(Address.display(tab.url) + (secure ? "" : s.t(", nicht verschlüsselt", ", not encrypted")))
+      .accessibilityValue(Address.display(tab.url) + (secure ? "" : s.t(", nicht sicher", ", not secure")))
       .accessibilityIdentifier("adressfeld")
       Button { tab.loading ? tab.stop() : tab.reload() } label: {
         Icon(tab.loading ? "x" : "reload", size: 18).foregroundStyle(p.text2)
@@ -299,6 +299,14 @@ struct FailureScreen: View {
   @EnvironmentObject private var s: Settings
   @Environment(\.palette) private var p
   let tab: Tab, failure: LoadFailure
+  @State private var more = false
+
+  private func plain(_ title: String, _ run: @escaping () -> Void) -> some View {
+    Button(action: run) {
+      Text(title).typo(.body, .medium).foregroundStyle(p.text).frame(minHeight: 44).contentShape(Rectangle())
+    }
+    .buttonStyle(Press())
+  }
 
   private var words: (String, String) {
     switch failure.kind {
@@ -325,6 +333,16 @@ struct FailureScreen: View {
       }
       .buttonStyle(.plain)
       .padding(.top, 12)
+      if failure.kind == .insecure, tab.canTrust(failure.url) {
+        if more {
+          Text(s.t("Öffne die Seite nur, wenn das Gerät dir gehört, etwa ein Router oder Server zu Hause. Sonst kann jemand mitlesen, was du eingibst.",
+                   "Only open this page if the device is yours, such as a router or server at home. Otherwise someone may read what you enter."))
+            .typo(.body).foregroundStyle(p.danger).fixedSize(horizontal: false, vertical: true).padding(.top, 8)
+          plain(s.t("Trotzdem öffnen", "Open anyway")) { tab.openAnyway(failure.url) }
+        } else {
+          plain(s.t("Erweitert", "Advanced")) { more = true }
+        }
+      }
     }
     .padding(24)
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

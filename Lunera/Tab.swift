@@ -1,4 +1,5 @@
 import Combine
+import CryptoKit
 import SwiftUI
 import UIKit
 import WebKit
@@ -37,6 +38,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   var lastUsed = Date.distantPast
   var typed = false
   var touchedImage: URL?
+  // Zuletzt gezeigte Zertifikate, damit eine Ausnahme nur fuer genau dieses gilt.
+  private var certificates: [String: Data] = [:]
   private(set) var view: WKWebView?
   private var interaction: Any?
   private var watchers: [AnyCancellable] = []
@@ -191,6 +194,14 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     }
   }
 
+  func canTrust(_ u: URL) -> Bool { Browser.host(u).map { certificates[$0] != nil } ?? false }
+
+  func openAnyway(_ u: URL) {
+    guard let h = Browser.host(u), let c = certificates[h] else { return }
+    browser.trust(h, c)
+    reload()
+  }
+
   func stop() {
     pending = nil
     view?.stopLoading()
@@ -268,6 +279,7 @@ extension Tab: WKNavigationDelegate {
   func webView(_ w: WKWebView, didCommit navigation: WKNavigation!) {
     Marks.add("Inhalt da")
     typed = false
+    certificates = [:]
     guard let u = w.url, u.absoluteString != "about:blank" else { return }
     if url != u { url = u }
     if let t = w.title, !t.isEmpty { title = t }
@@ -281,6 +293,52 @@ extension Tab: WKNavigationDelegate {
 
   func webView(_ w: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { failed(error) }
   func webView(_ w: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { failed(error) }
+
+  func webView(_ w: WKWebView, didReceive challenge: URLAuthenticationChallenge,
+               completionHandler: @escaping @MainActor @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+    let place = challenge.protectionSpace
+    switch place.authenticationMethod {
+    case NSURLAuthenticationMethodServerTrust:
+      guard let trust = place.serverTrust, let chain = SecTrustCopyCertificateChain(trust) as? [SecCertificate], let leaf = chain.first else {
+        return completionHandler(.performDefaultHandling, nil)
+      }
+      let mark = Data(SHA256.hash(data: SecCertificateCopyData(leaf) as Data)), host = "\(place.host.lowercased()):\(place.port)"
+      certificates[host] = mark
+      if browser.trusted[host] == mark { return completionHandler(.useCredential, URLCredential(trust: trust)) }
+      completionHandler(.performDefaultHandling, nil)
+    case NSURLAuthenticationMethodHTTPBasic, NSURLAuthenticationMethodHTTPDigest:
+      signIn(challenge, completionHandler)
+    default:
+      completionHandler(.performDefaultHandling, nil)
+    }
+  }
+
+  private func signIn(_ challenge: URLAuthenticationChallenge,
+                      _ done: @escaping @MainActor @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+    let s = browser.settings, place = challenge.protectionSpace
+    guard browser.current === self, let top = Browser.topController() else { return done(.performDefaultHandling, nil) }
+    var lines: [String] = []
+    if challenge.previousFailureCount > 0 { lines.append(s.t("Name oder Passwort stimmt nicht.", "Name or password is wrong.")) }
+    if !place.receivesCredentialSecurely { lines.append(s.t("Die Verbindung ist nicht verschlüsselt. Andere im Netz können das Passwort mitlesen.", "The connection is not encrypted. Others on the network can read the password.")) }
+    let a = UIAlertController(title: s.t("Anmelden bei \(place.host)", "Sign in to \(place.host)"), message: lines.isEmpty ? nil : lines.joined(separator: "\n"), preferredStyle: .alert)
+    a.addTextField { f in
+      f.placeholder = s.t("Benutzername", "User name")
+      f.textContentType = .username
+      f.autocapitalizationType = .none
+      f.autocorrectionType = .no
+    }
+    a.addTextField { f in
+      f.placeholder = s.t("Passwort", "Password")
+      f.textContentType = .password
+      f.isSecureTextEntry = true
+    }
+    a.addAction(UIAlertAction(title: s.t("Abbrechen", "Cancel"), style: .cancel) { _ in done(.performDefaultHandling, nil) })
+    a.addAction(UIAlertAction(title: s.t("Anmelden", "Sign in"), style: .default) { [weak a] _ in
+      let f = a?.textFields ?? []
+      done(.useCredential, URLCredential(user: f.first?.text ?? "", password: f.last?.text ?? "", persistence: .forSession))
+    })
+    top.present(a, animated: true)
+  }
 
   func webViewWebContentProcessDidTerminate(_ w: WKWebView) {
     if browser.current === self { w.reload() } else { sleep() }

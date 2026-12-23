@@ -111,7 +111,7 @@ private struct MacPage: View {
     ZStack(alignment: .top) {
       ZStack {
         WebHost(view: tab.url == nil ? nil : tab.view, inset: 0, top: GlassMode.on ? 60 : 0)
-        if tab.url != nil, let f = tab.failure { FailureScreen(tab: tab, failure: f) }
+        if tab.url != nil, let f = tab.failure { FailureScreen(tab: tab, failure: f).id(f.url) }
       }
       .padding(.leading, lead)
       .padding(.top, GlassMode.on ? 0 : 60)
@@ -173,7 +173,7 @@ private struct MacPage: View {
           HStack(spacing: 0) {
             Button(action: search) {
               HStack(spacing: 8) {
-                Icon(tab.url?.scheme == "https" ? "lock" : "warn", size: 16).foregroundStyle(p.text2)
+                Icon(browser.isSecure(tab.url) ? "lock" : "warn", size: 16).foregroundStyle(p.text2)
                 Text(Address.display(tab.url)).typo(.body).foregroundStyle(p.text).lineLimit(1)
                 Spacer(minLength: 0)
               }
