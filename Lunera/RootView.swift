@@ -29,11 +29,12 @@ struct RootView: View {
       }
     }
     .overlay(alignment: .bottom) { if !searching { notice } }
+    .modifier(PrivateCover())
     .animation(.easeOut(duration: 0.15), value: searching)
     .environment(\.palette, p)
     .tint(p.accent)
     .fullScreenCover(isPresented: $showTabs) {
-      TabsScreen().environment(\.palette, p).tint(p.accent)
+      TabsScreen().modifier(PrivateCover()).environment(\.palette, p).tint(p.accent)
     }
     .sheet(item: $panel, onDismiss: {
       if let n = next {
@@ -74,6 +75,16 @@ struct RootView: View {
       }
     }
     .padding(.horizontal, 16).padding(.bottom, 68)
+  }
+}
+
+// Verdeckt private Tabs, bevor iOS das Bild fuer den App-Umschalter aufnimmt.
+struct PrivateCover: ViewModifier {
+  @EnvironmentObject private var browser: Browser
+  @Environment(\.scenePhase) private var phase
+
+  func body(content: Content) -> some View {
+    content.overlay { if browser.isPrivate, phase != .active { browser.palette.bg.ignoresSafeArea() } }
   }
 }
 

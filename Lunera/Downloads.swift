@@ -73,11 +73,10 @@ final class Downloads: NSObject, ObservableObject, WKDownloadDelegate {
                 completionHandler: @escaping @MainActor @Sendable (URL?) -> Void) {
     let key = ObjectIdentifier(d)
     let name = Downloads.target(suggestedFilename, in: Downloads.folder).lastPathComponent
-    var about = response.expectedContentLength > 0 ? [size(response.expectedContentLength)] : []
-    let host = Address.display(response.url)
-    if !host.isEmpty { about.append(host) }
+    let length = response.expectedContentLength
+    let about = [length > 0 ? size(length) : "", Address.display(response.url)].filter { !$0.isEmpty }.joined(separator: ", ")
     Task { [weak self] in
-      let yes = await self?.ask(name, about.joined(separator: ", ")) ?? false
+      let yes = await self?.ask(name, about) ?? false
       guard let self, yes, let job = self.asking.removeValue(forKey: key) else {
         self?.asking[key] = nil
         return completionHandler(nil)
@@ -96,13 +95,7 @@ final class Downloads: NSObject, ObservableObject, WKDownloadDelegate {
   }
 
   private func ask(_ name: String, _ about: String) async -> Bool {
-    var top = Browser.topController()
-    // Ist gerade ein anderer Dialog offen, kurz auf ihn warten.
-    for _ in 0..<60 where top == nil {
-      try? await Task.sleep(nanoseconds: 500_000_000)
-      top = Browser.topController()
-    }
-    guard let top else { return false }
+    guard let top = await Browser.freeController() else { return false }
     return await withCheckedContinuation { answer in
       let a = UIAlertController(title: settings.t("Datei herunterladen?", "Download file?"),
                                 message: about.isEmpty ? name : name + "\n" + about, preferredStyle: .alert)
@@ -130,12 +123,19 @@ final class Downloads: NSObject, ObservableObject, WKDownloadDelegate {
 
   func download(_ d: WKDownload, didFailWithError error: Error, resumeData: Data?) {
     asking[ObjectIdentifier(d)] = nil
-    if finish(d) != nil { show(.failed, seconds: 5) }
+    guard let job = finish(d) else { return }
+    removePartial(job)
+    show(.failed, seconds: 5)
   }
 
   func cancel(_ job: Job) {
     jobs.removeAll { $0 === job }
-    job.download.cancel { _ in }
+    job.download.cancel { [weak self] _ in self?.removePartial(job) }
+  }
+
+  // Nur die eigene, unfertige Datei: Ihr Name war beim Start noch frei.
+  private func removePartial(_ job: Job) {
+    try? FileManager.default.removeItem(at: Downloads.folder.appendingPathComponent(job.name))
   }
 
   // MARK: Liste

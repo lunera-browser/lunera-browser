@@ -191,7 +191,7 @@ final class Browser: ObservableObject {
     if let b = c.blank { tabs.removeAll { $0.id == b && $0.url == nil } }
     let there = spaces.contains { $0.id == c.space }
     for (tab, at) in c.items {
-      if !there { tab.space = spaceID }
+      if !there { tab.space = lastSpace }
       tabs.insert(tab, at: min(at, tabs.count))
     }
     if there, let s = c.selected { selected[c.space] = s }
@@ -380,7 +380,17 @@ final class Browser: ObservableObject {
     let window = scenes.flatMap(\.windows).first { $0.isKeyWindow } ?? scenes.first?.windows.first
     var c = window?.rootViewController
     while let n = c?.presentedViewController, !n.isBeingDismissed { c = n }
-    return c is UIAlertController ? nil : c
+    // Auch waehrend etwas schliesst, nimmt iOS keinen neuen Dialog an.
+    return c is UIAlertController || c?.presentedViewController != nil ? nil : c
+  }
+
+  // Wartet bis zu 30 s auf einen freien Platz fuer einen Dialog.
+  static func freeController() async -> UIViewController? {
+    for _ in 0..<120 {
+      if let c = topController() { return c }
+      try? await Task.sleep(nanoseconds: 250_000_000)
+    }
+    return nil
   }
 
   func share(_ url: URL) {

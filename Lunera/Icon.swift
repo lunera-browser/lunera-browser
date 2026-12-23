@@ -99,9 +99,11 @@ struct Stars: View {
 
   var body: some View {
     GeometryReader { g in
+      let w = Double(g.size.width), h = Double(g.size.height)
       Path { b in
         for d in Stars.dots {
-          b.addEllipse(in: CGRect(x: d.x * g.size.width - d.r, y: d.y * g.size.height - d.r, width: d.r * 2, height: d.r * 2))
+          let x = d.x * w - d.r, y = d.y * h - d.r, q = d.r * 2
+          b.addEllipse(in: CGRect(x: x, y: y, width: q, height: q))
         }
       }
       .fill(p.mark.opacity(0.35))

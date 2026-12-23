@@ -119,7 +119,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
 
   func sleep() {
     guard let w = view else { return }
-    interaction = w.interactionState
+    // Ohne geladene Seite gibt es nichts wiederherzustellen, dann zaehlt die Adresse.
+    interaction = w.backForwardList.currentItem == nil ? nil : w.interactionState
     w.stopLoading()
     w.navigationDelegate = nil
     w.uiDelegate = nil
@@ -316,7 +317,6 @@ extension Tab: WKNavigationDelegate {
   private func signIn(_ challenge: URLAuthenticationChallenge,
                       _ done: @escaping @MainActor @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
     let s = browser.settings, place = challenge.protectionSpace
-    guard browser.current === self, let top = Browser.topController() else { return done(.performDefaultHandling, nil) }
     var lines: [String] = []
     if challenge.previousFailureCount > 0 { lines.append(s.t("Name oder Passwort stimmt nicht.", "Name or password is wrong.")) }
     if !place.receivesCredentialSecurely { lines.append(s.t("Die Verbindung ist nicht verschlüsselt. Andere im Netz können das Passwort mitlesen.", "The connection is not encrypted. Others on the network can read the password.")) }
@@ -337,7 +337,12 @@ extension Tab: WKNavigationDelegate {
       let f = a?.textFields ?? []
       done(.useCredential, URLCredential(user: f.first?.text ?? "", password: f.last?.text ?? "", persistence: .forSession))
     })
-    top.present(a, animated: true)
+    Task { [weak self] in
+      guard let top = await Browser.freeController(), let self, self.browser.current === self else {
+        return done(.performDefaultHandling, nil)
+      }
+      top.present(a, animated: true)
+    }
   }
 
   func webViewWebContentProcessDidTerminate(_ w: WKWebView) {

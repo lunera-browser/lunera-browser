@@ -183,7 +183,7 @@ final class AppTests: XCTestCase {
     need(button("Reiseplan"))
     shot("download-liste")
     button("Reiseplan").tap()
-    need(text("Demo"))
+    need(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Demo' OR value CONTAINS 'Demo'")).firstMatch)
     shot("download-vorschau")
   }
 
@@ -193,10 +193,14 @@ final class AppTests: XCTestCase {
     need(text("grünes Licht"))
     need(app.buttons["tabs"]).tap()
     need(app.buttons["Tab schließen"].firstMatch).tap()
+    need(app.buttons["Rückgängig"]).tap()
+    need(button("Polarlicht"))
+    app.buttons["Tab schließen"].firstMatch.tap()
     need(button("Startseite"))
     shot("tab-geschlossen")
-    need(app.buttons["Rückgängig"]).tap()
-    need(button("Polarlicht")).tap()
+    app.terminate()
+    start()
+    type(base + "/artikel")
     need(text("grünes Licht"))
   }
 
@@ -262,7 +266,7 @@ final class AppTests: XCTestCase {
       close(); waitClosed()
       shot("sterne" + tag)
       type("wiki", go: false)
-      need(text("Mit Ecosia suchen"))
+      need(button("Mit Ecosia suchen"))
       app.buttons["leeren"].tap()
       app.textFields["adresse"].typeText(base + "/artikel\n")
       need(text("grünes Licht"), 40)

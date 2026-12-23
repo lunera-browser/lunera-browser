@@ -34,7 +34,7 @@ struct SettingsScreen: View {
           }
           group(s.t("Textgröße auf Webseiten", "Text size on web pages")) {
             Segments(options: [(.small, s.t("Klein", "Small")), (.normal, "Normal"), (.large, s.t("Groß", "Large")), (.larger, s.t("Größer", "Larger"))],
-                     value: Binding(get: { s.pageText }, set: { s.pageText = $0; browser.applyPageText() }))
+                     value: Binding<PageText>(get: { s.pageText }, set: { s.pageText = $0; browser.applyPageText() }))
           }
           group(s.t("Suche", "Search")) {
             Menu {
