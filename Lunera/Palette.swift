@@ -21,6 +21,25 @@ struct RGBA: Equatable {
     self.init(f(0), f(8), f(4))
   }
 
+  // Saettigung in Prozent, hoechstens 60.
+  var hueSaturation: (Double, Double) {
+    let top = max(r, g, b), low = min(r, g, b), d = top - low, l = (top + low) / 2
+    guard d > 0 else { return (0, 0) }
+    var h = top == r ? (g - b) / d : top == g ? (b - r) / d + 2 : (r - g) / d + 4
+    if h < 0 { h += 6 }
+    return (h * 60, min(60, d / (1 - abs(2 * l - 1)) * 100))
+  }
+
+  // Mischt Richtung o, bis der Kontrast auf allen Gruenden reicht.
+  func readable(on grounds: [RGBA], towards o: RGBA) -> RGBA {
+    for i in 0...20 {
+      let f = Double(i) / 20
+      let c = RGBA(r + (o.r - r) * f, g + (o.g - g) * f, b + (o.b - b) * f)
+      if grounds.allSatisfy({ c.contrast($0) >= 4.55 }) { return c }
+    }
+    return o
+  }
+
   var ui: UIColor { UIColor(red: r, green: g, blue: b, alpha: a) }
 
   var luminance: Double {
@@ -35,7 +54,7 @@ struct RGBA: Equatable {
 }
 
 enum Tint: String, CaseIterable, Codable {
-  case sturm, ruhe, nacht, grau, schiefer, ozean, salbei, wald, sand, terrakotta, pflaume
+  case sturm, ruhe, nacht, grau, schiefer, ozean, salbei, wald, sand, terrakotta, pflaume, eigene
 
   var names: (String, String) {
     switch self {
@@ -50,6 +69,7 @@ enum Tint: String, CaseIterable, Codable {
     case .sand: return ("Sand", "Sand")
     case .terrakotta: return ("Terrakotta", "Terracotta")
     case .pflaume: return ("Pflaume", "Plum")
+    case .eigene: return ("Eigene", "Custom")
     }
   }
 
@@ -66,6 +86,9 @@ enum Tint: String, CaseIterable, Codable {
     case .sand: return (40, 32, 62)
     case .terrakotta: return (14, 38, 60)
     case .pflaume: return (285, 32, 45)
+    case .eigene:
+      let (h, s) = Palette.own.hueSaturation
+      return (h, s, min(s * 2.4, 62))
     }
   }
 }
@@ -91,6 +114,7 @@ struct Palette {
   static let markPair = Pair(0x3F4A52, 0xB9C3CA)
   static let privat = Palette(nil)
   static let dangerPair = Pair(0xA3231A, 0xFFA59C)
+  static var own = RGBA(hex: 0x3F6E8C) { didSet { cache[.eigene] = nil } }
   private static var cache: [Tint: Palette] = [:]
 
   static func of(_ tint: Tint) -> Palette {
@@ -143,11 +167,21 @@ struct Palette {
       surfacePair = Pair(c(sl, 96), c(s, 15))
       strongPair = Pair(c(sl, 98), c(s, 19))
       fieldPair = Pair(c(sl, 82), c(s, 19))
-      raisedPair = Pair(c(sl, 98), c(s, 31))
       edgePair = Pair(RGBA(0, 0, 0, 0.12), RGBA(1, 1, 1, 0.10))
       textPair = Pair(c(12, 10), c(8, 93))
-      text2Pair = Pair(c(8, 28), c(6, 71))
-      text3Pair = Pair(c(6, 31), c(5, 63))
+      if tint == .eigene {
+        let low = [bgPair, surfacePair, strongPair, fieldPair]
+        func clear(_ x: Pair) -> Pair {
+          Pair(x.light.readable(on: low.map(\.light), towards: c(12, 10)), x.dark.readable(on: low.map(\.dark), towards: c(8, 93)))
+        }
+        raisedPair = Pair(c(sl, 98), c(min(s, 20), 31))
+        text2Pair = clear(Pair(c(8, 28), c(6, 71)))
+        text3Pair = clear(Pair(c(6, 31), c(5, 63)))
+      } else {
+        raisedPair = Pair(c(sl, 98), c(s, 31))
+        text2Pair = Pair(c(8, 28), c(6, 71))
+        text3Pair = Pair(c(6, 31), c(5, 63))
+      }
       accentPair = Pair(c(min(sl * 1.2, 72), 36), c(min(s * 2.3, 60), 74))
     }
     bg = bgPair.color

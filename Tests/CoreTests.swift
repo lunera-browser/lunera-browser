@@ -69,6 +69,25 @@ final class CoreTests: XCTestCase {
     }
   }
 
+  func testOwnColor() {
+    defer { Palette.own = RGBA(hex: 0x3F6E8C) }
+    for h in stride(from: 0.0, to: 360, by: 15) {
+      for s in [0.0, 40, 100] {
+        Palette.own = RGBA(h: h, s: s, l: 50)
+        let p = Palette.of(.eigene)
+        for dark in [false, true] {
+          for g in [p.bgPair, p.surfacePair, p.strongPair, p.fieldPair] {
+            for c in [p.textPair, p.text2Pair, p.text3Pair] {
+              XCTAssertGreaterThanOrEqual(c.value(dark: dark).contrast(g.value(dark: dark)), 4.5, "h=\(h) s=\(s) dark=\(dark)")
+            }
+          }
+          XCTAssertGreaterThanOrEqual(p.textPair.value(dark: dark).contrast(p.raisedPair.value(dark: dark)), 4.5, "raised h=\(h) s=\(s)")
+          XCTAssertGreaterThanOrEqual(Palette.dangerPair.value(dark: dark).contrast(p.bgPair.value(dark: dark)), 4.5, "danger h=\(h) s=\(s)")
+        }
+      }
+    }
+  }
+
   func testLanguage() {
     XCTAssertTrue(Settings.systemIsGerman(["de-LU", "en-US"]))
     XCTAssertTrue(Settings.systemIsGerman(["lb-LU", "de-LU"]))

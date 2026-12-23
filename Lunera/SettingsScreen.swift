@@ -20,8 +20,14 @@ struct SettingsScreen: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
               ForEach(Tint.allCases, id: \.self) { swatch($0) }
             }
+            if s.tint == .eigene {
+              ColorPicker(selection: own, supportsOpacity: false) {
+                Text(s.t("Eigene Farbe", "Custom color")).typo(.body).foregroundStyle(p.text)
+              }
+              .frame(minHeight: 44)
+            }
             label(s.t("Hintergrund der Startseite", "Start page background")).padding(.top, 8)
-            Segments(options: [(.stripes, s.t("Streifen", "Stripes")), (.plain, s.t("Schlicht", "Plain"))], value: $s.backdrop)
+            Segments(options: [(.stripes, s.t("Streifen", "Stripes")), (.stars, s.t("Sterne", "Stars")), (.plain, s.t("Schlicht", "Plain"))], value: $s.backdrop)
           }
           group(s.t("Sprache", "Language")) {
             Segments(options: [(.auto, s.t("Automatisch", "Automatic")), (.de, "Deutsch"), (.en, "English")], value: $s.lang)
@@ -73,6 +79,15 @@ struct SettingsScreen: View {
     }
     .background(p.bg.ignoresSafeArea())
     .presentationCornerRadius(14)
+  }
+
+  private var own: Binding<Color> {
+    Binding(get: { Color(uiColor: RGBA(hex: UInt32(clamping: s.ownColor)).ui) }, set: { v in
+      var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+      guard UIColor(v).getRed(&r, green: &g, blue: &b, alpha: &a) else { return }
+      func n(_ x: CGFloat) -> Int { Int((max(0, min(1, x)) * 255).rounded()) }
+      s.ownColor = n(r) << 16 | n(g) << 8 | n(b)
+    })
   }
 
   private func group<C: View>(_ title: String, @ViewBuilder content: () -> C) -> some View {

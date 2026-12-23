@@ -365,6 +365,7 @@ struct StartScreen: View {
   var body: some View {
     GeometryReader { g in
       ZStack {
+        if s.backdrop == .stars { Stars() }
         ScrollView {
           VStack(spacing: 24) {
             Button(action: search) {

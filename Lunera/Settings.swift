@@ -6,7 +6,7 @@ enum Lang: String, CaseIterable { case auto, de, en }
 enum PageText: Int, CaseIterable {
   case small = 90, normal = 100, large = 120, larger = 140
 }
-enum Backdrop: String, CaseIterable { case stripes, plain }
+enum Backdrop: String, CaseIterable { case stripes, stars, plain }
 
 @MainActor
 final class Settings: ObservableObject {
@@ -14,6 +14,8 @@ final class Settings: ObservableObject {
 
   @Published var look: Look { didSet { store.set(look.rawValue, forKey: "look"); applyLook() } }
   @Published var tint: Tint { didSet { store.set(tint.rawValue, forKey: "tint") } }
+  // Nur Farbton und Saettigung davon wirken.
+  @Published var ownColor: Int { didSet { store.set(ownColor, forKey: "ownColor"); Palette.own = RGBA(hex: UInt32(clamping: ownColor)) } }
   @Published var backdrop: Backdrop { didSet { store.set(backdrop.rawValue, forKey: "backdrop") } }
   @Published var lang: Lang { didSet { store.set(lang.rawValue, forKey: "lang") } }
   @Published var engine: Engine { didSet { store.set(engine.rawValue, forKey: "engine"); Address.engine = engine } }
@@ -26,6 +28,9 @@ final class Settings: ObservableObject {
     self.store = store
     look = Look(rawValue: store.string(forKey: "look") ?? "") ?? .auto
     tint = Tint(rawValue: store.string(forKey: "tint") ?? "") ?? .sturm
+    let own = store.object(forKey: "ownColor") as? Int ?? 0x3F6E8C
+    ownColor = own
+    Palette.own = RGBA(hex: UInt32(clamping: own))
     backdrop = Backdrop(rawValue: store.string(forKey: "backdrop") ?? "") ?? .stripes
     lang = Lang(rawValue: store.string(forKey: "lang") ?? "") ?? .auto
     let search = Engine(rawValue: store.string(forKey: "engine") ?? "") ?? .duckduckgo

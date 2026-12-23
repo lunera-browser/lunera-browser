@@ -81,6 +81,36 @@ struct Curve: View {
   }
 }
 
+// Feste Punkte, gleich verteilt wie in den anderen Fassungen.
+struct Stars: View {
+  @Environment(\.palette) private var p
+
+  private static let dots: [(x: Double, y: Double, r: Double)] = {
+    var n = 7
+    func next() -> Double {
+      n = n * 16807 % 2147483647
+      return Double(n) / 2147483647
+    }
+    return (0..<70).map { _ in
+      let x = next(), y = next()
+      return (x: x, y: y, r: 0.6 + next() * 1.1)
+    }
+  }()
+
+  var body: some View {
+    GeometryReader { g in
+      Path { b in
+        for d in Stars.dots {
+          b.addEllipse(in: CGRect(x: d.x * g.size.width - d.r, y: d.y * g.size.height - d.r, width: d.r * 2, height: d.r * 2))
+        }
+      }
+      .fill(p.mark.opacity(0.35))
+    }
+    .allowsHitTesting(false)
+    .accessibilityHidden(true)
+  }
+}
+
 struct Stripes: View {
   @Environment(\.palette) private var p
   // Ohne festen Wert passt sich das Zeichen in die freie Flaeche ein.
