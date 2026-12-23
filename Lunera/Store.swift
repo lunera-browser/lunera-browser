@@ -98,7 +98,11 @@ final class Store: ObservableObject {
   @Published private(set) var shortcuts: [Bookmark]
   // Zuletzt entfernte Kachel, solange sie sich zurueckholen laesst.
   @Published private(set) var dropped: Dropped?
-  struct Dropped { let id = UUID(), mark: Bookmark, at: Int }
+  struct Dropped {
+    let id = UUID()
+    let mark: Bookmark
+    let at: Int
+  }
 
   let directory: URL
   private let queue: DispatchQueue

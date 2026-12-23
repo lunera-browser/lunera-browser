@@ -24,7 +24,10 @@ final class Dusk: ObservableObject {
 
   // Ein Stueck hinter der Leiste. Ohne top liegt es am unteren Rand, ohne width reicht es ueber die ganze Breite.
   struct Zone: Equatable {
-    var x: CGFloat = 0, width: CGFloat?, top: CGFloat?, height: CGFloat?
+    var x: CGFloat = 0
+    var width: CGFloat?
+    var top: CGFloat?
+    var height: CGFloat?
     // So hell laesst eine Abdunklung darueber die Seite noch durch.
     var shade = 1.0
 

@@ -239,7 +239,8 @@ struct TabScreen: View {
   var layout = PadLayout.phone
   // Breite der festen Seitenleiste, wenn sie steht.
   var side: CGFloat?
-  var panel: CGFloat?, drip = Drip()
+  var panel: CGFloat?
+  var drip = Drip()
   // Die Tab-Uebersicht waechst aus der Ecke, darunter faellt die Leiste weg.
   var covered = false, searching = false
   let search: () -> Void, tabs: () -> Void, menu: () -> Void
