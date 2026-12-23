@@ -40,7 +40,7 @@ fi
 # Videos entscheiden nicht ueber das Ergebnis: film <name> <geraet> <Test>...
 film() {
   local n=$1 g=$2 f; shift 2
-  xcrun simctl io "$g" recordVideo --codec h264 --force "$bilder/$n.mp4" >"$log/$n-aufnahme.log" 2>&1 & f=$!
+  perl -e '$SIG{INT} = "DEFAULT"; exec @ARGV' xcrun simctl io "$g" recordVideo --codec h264 --force "$bilder/$n.mp4" >"$log/$n-aufnahme.log" 2>&1 & f=$!
   echo "Aufnahme ab Uhr $(date +%s)" >"$log/$n-beginn.txt"
   lauf "$n" "$g" "$@" || echo "Video unvollstaendig: $n"
   kill -INT $f 2>/dev/null; for _ in $(seq 20); do kill -0 $f 2>/dev/null || break; sleep 1; done; kill -9 $f 2>/dev/null; wait $f 2>/dev/null

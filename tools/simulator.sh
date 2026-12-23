@@ -43,7 +43,7 @@ teste zuerst "${zuerst[@]}" || ok=1
 teste dann "${dann[@]}"
 # Video vom Glas, nur wenn danach noch Zeit fuer die .ipa bleibt. Es entscheidet nicht ueber das Ergebnis.
 if [ "$(rest)" -gt $((fuer_ipa + 130)) ]; then
-  xcrun simctl io "$geraet" recordVideo --codec h264 --force "$ziel/bilder/glas-film.mp4" >"$ziel/log/film.log" 2>&1 & film=$!
+  perl -e '$SIG{INT} = "DEFAULT"; exec @ARGV' xcrun simctl io "$geraet" recordVideo --codec h264 --force "$ziel/bilder/glas-film.mp4" >"$ziel/log/film.log" 2>&1 & film=$!
   lim 120 xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$geraet" -derivedDataPath dd -parallel-testing-enabled NO \
     -only-testing:LuneraUITests/AppTests/$film_test CODE_SIGNING_ALLOWED=NO test-without-building >>"$ziel/log/film.log" 2>&1 && echo "Video fertig" || echo "Video unvollstaendig"
   kill -INT $film 2>/dev/null; for _ in $(seq 20); do kill -0 $film 2>/dev/null || break; sleep 1; done; kill -9 $film 2>/dev/null; wait $film 2>/dev/null
