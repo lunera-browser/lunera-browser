@@ -50,6 +50,19 @@ struct Well<S: Shape>: ViewModifier {
   func body(content: Content) -> some View { content.background(fill, in: shape) }
 }
 
+// Feld oder Knopf auf einem Bogen, ein eigenes Stueck Glas. Kraeftig getoent, damit Nebentexte lesbar bleiben.
+struct Pane<S: Shape>: ViewModifier {
+  @Environment(\.palette) private var p
+  let shape: S
+  // live: antwortet auf den Finger, nur fuer Knoepfe.
+  var raised = false, live = false
+
+  func body(content: Content) -> some View {
+    let fill = raised ? p.raised : p.field
+    content.glass(shape, tint: fill.opacity(raised ? GlassTint.strong : GlassTint.pane), fallback: fill, interactive: live)
+  }
+}
+
 // Kraeftiger Knopf, der frei schwebt. Feste Farben, damit Schrift und Flaeche immer zusammenpassen.
 struct Strong<S: Shape>: ViewModifier {
   @Environment(\.palette) private var p
@@ -102,7 +115,7 @@ enum GlassTint {
   // Leiste oder Menue: Schrift und Zeichen. Bogen: auch Nebentexte und Felder.
   case bar, sheet
 
-  static let well = 0.6, strong = 0.9
+  static let well = 0.6, pane = 0.8, strong = 0.9
 
   static func tile(_ p: Palette) -> Double { p.cover(0.5, clear: 0.5) }
 
@@ -211,6 +224,8 @@ extension View {
     modifier(GlassSurface(shape: shape, tint: tint, fallback: fallback, interactive: interactive))
   }
 
+  func pane<S: Shape>(_ shape: S) -> some View { modifier(Pane(shape: shape)) }
+
   func well<S: Shape>(_ shape: S) -> some View { modifier(Well(shape: shape)) }
 }
 
@@ -239,6 +254,8 @@ struct SheetSurface: ViewModifier {
 
   // Im Querformat fuellt ein Bogen das ganze iPhone und ist nie Glas.
   private var glass: Bool { glassy && height != .compact }
+  // Form und Hoehe bleiben gleich, auch wenn der Regler auf Aus steht.
+  private var free: Bool { GlassMode.on && height != .compact }
 
   private var fill: Color {
     if glass { return cover.color(p, dark: scheme == .dark) }
@@ -248,12 +265,12 @@ struct SheetSurface: ViewModifier {
   // Beim Drehen bleibt es dieselbe Ansicht, sonst ginge Getipptes verloren.
   @ViewBuilder
   func body(content: Content) -> some View {
-    let sheet = content.background(fill.ignoresSafeArea()).presentationCornerRadius(glass ? nil : 14)
-    if tall { sheet.presentationDetents([.top(glass)]) } else { sheet }
+    let sheet = content.background(fill.ignoresSafeArea()).presentationCornerRadius(free ? nil : 14)
+    if tall { sheet.presentationDetents([.top(free)]) } else { sheet }
   }
 }
 
 extension PresentationDetent {
   // In voller Hoehe macht iOS den Bogen deckend, knapp darunter bleibt er Glas.
-  static func top(_ glassy: Bool) -> PresentationDetent { glassy ? .fraction(0.97) : .large }
+  static func top(_ free: Bool) -> PresentationDetent { free ? .fraction(0.97) : .large }
 }

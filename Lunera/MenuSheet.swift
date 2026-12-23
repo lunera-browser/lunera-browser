@@ -67,7 +67,7 @@ struct MenuSheet: View {
     .scrollBounceBehavior(.basedOnSize)
     .modifier(MenuFrame(height: padMenu == nil ? nil : height - 12))
     .modifier(SheetSurface(cover: .bar))
-    .presentationDetents(browser.current?.url == nil ? [.height(height)] : [.height(height), .top(glassy)])
+    .presentationDetents(browser.current?.url == nil ? [.height(height)] : [.height(height), .top(GlassMode.on)])
     .presentationDragIndicator(.visible)
   }
 

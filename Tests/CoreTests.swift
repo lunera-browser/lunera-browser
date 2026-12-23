@@ -116,9 +116,6 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(BarLook.read("buttons", pad: false), .buttons)
     XCTAssertEqual(BarLook.read("buttons", pad: true), .curve)
     XCTAssertEqual(BarLook.read(nil, pad: false), .curve)
-    XCTAssertTrue(Settings(store: d).barField)
-    Settings(store: d).barField = false
-    XCTAssertFalse(Settings(store: d).barField)
     // Das Feld bleibt in jeder Groesse mindestens 5 Punkte innerhalb der Kurve.
     for size in [BarSize(), BarSize(width: 375, home: false), BarSize(width: 874, flat: true)] {
       let k = Kurve(size), x = max(0, k.radius - (k.leading - k.line) - k.nest), y = max(0, k.radius - k.top - k.nest)
@@ -432,10 +429,11 @@ final class CoreTests: XCTestCase {
   }
 
   func testWaves() {
-    XCTAssertEqual(Backdrop.read(nil, pad: true), .waves)
+    XCTAssertEqual(Backdrop.read(nil, pad: true), .stars)
     XCTAssertEqual(Backdrop.read("stripes", pad: true), .waves)
     XCTAssertEqual(Backdrop.read("stars", pad: true), .stars)
-    XCTAssertEqual(Backdrop.read(nil, pad: false), .stripes)
+    XCTAssertEqual(Backdrop.read(nil, pad: false), .stars)
+    XCTAssertEqual(Backdrop.read("stripes", pad: false), .stripes)
     XCTAssertEqual(Backdrop.read("waves", pad: false), .waves)
     for size in [CGSize(width: 1180, height: 820), CGSize(width: 820, height: 1180), CGSize(width: 402, height: 874), CGSize(width: 874, height: 402)] {
       for i in 0..<Waves.count {

@@ -20,6 +20,7 @@ enum Demo {
       if let l = env["LUNERA_LOOK"] { defaults.set(l, forKey: "look") }
       if let l = env["LUNERA_TINT"] { defaults.set(l, forKey: "tint") }
       if let l = env["LUNERA_BAR"] { defaults.set(l, forKey: "barLook") }
+      if let l = env["LUNERA_BACKDROP"] { defaults.set(l, forKey: "backdrop") }
       if let l = env["LUNERA_PAD"] { defaults.set(l, forKey: "padLook") }
       if let l = env["LUNERA_GLASS"].flatMap(Double.init) { defaults.set(l, forKey: "glass") }
       if env["LUNERA_TOP"] == "wide" { defaults.set(true, forKey: "topWide") }

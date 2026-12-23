@@ -5,21 +5,33 @@ struct IconButton: View {
   @Environment(\.palette) private var p
   @Environment(\.isEnabled) private var enabled
   let icon: String, label: String
+  // Eigenes Glas, nur wo der Knopf nicht schon auf einer Leiste aus Glas liegt.
+  let glass: Bool
   let action: () -> Void
 
-  init(_ icon: String, _ label: String, action: @escaping () -> Void) {
-    self.icon = icon; self.label = label; self.action = action
+  init(_ icon: String, _ label: String, glass: Bool = false, action: @escaping () -> Void) {
+    self.icon = icon; self.label = label; self.glass = glass; self.action = action
   }
 
   var body: some View {
     Button(action: action) {
       Icon(icon)
         .foregroundStyle(enabled ? p.text : p.text3.opacity(0.45))
+        .modifier(RoundGlass(on: glass))
         .frame(width: 44, height: 44)
         .contentShape(Rectangle())
     }
-    .buttonStyle(Press())
+    .buttonStyle(Press(quiet: glass))
     .accessibilityLabel(label)
+  }
+}
+
+private struct RoundGlass: ViewModifier {
+  let on: Bool
+
+  @ViewBuilder
+  func body(content: Content) -> some View {
+    if on { content.frame(width: 38, height: 38).modifier(Pane(shape: Circle(), live: true)) } else { content }
   }
 }
 
@@ -41,12 +53,12 @@ struct MainLabel: View {
   let text: String, blocked: Bool
 
   var body: some View {
-    let shape = RoundedRectangle(cornerRadius: 10, style: .continuous)
-    let label = Text(text).typo(.body, .semibold).frame(maxWidth: .infinity, minHeight: 48)
+    let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+    let label = Text(text).typo(.body, .semibold).frame(maxWidth: .infinity, minHeight: 52)
     if blocked {
-      label.foregroundStyle(glassy ? p.text2 : p.text3).well(shape)
+      label.foregroundStyle(glassy ? p.text2 : p.text3).pane(shape)
     } else {
-      label.foregroundStyle(p.bg).background(p.text, in: shape)
+      label.modifier(Strong(shape: shape))
     }
   }
 }
@@ -81,7 +93,7 @@ struct SheetHeader<Extra: View>: View {
         .accessibilityAddTraits(.isHeader)
       Spacer(minLength: 8)
       extra
-      IconButton("x", s.t("Schließen", "Close")) { if let c = panelClose ?? leave { c() } else { dismiss() } }
+      IconButton("x", s.t("Schließen", "Close"), glass: panelClose == nil && height == 56) { if let c = panelClose ?? leave { c() } else { dismiss() } }
         .accessibilityIdentifier("schliessen")
     }
     .padding(.leading, 16)
@@ -204,7 +216,7 @@ struct SearchField: View {
     .padding(.leading, 12)
     .padding(.trailing, text.isEmpty ? 12 : 0)
     .frame(minHeight: 44)
-    .well(RoundedRectangle(cornerRadius: 10, style: .continuous))
+    .pane(RoundedRectangle(cornerRadius: 14, style: .continuous))
   }
 }
 

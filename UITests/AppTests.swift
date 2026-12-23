@@ -405,22 +405,17 @@ final class AppTests: XCTestCase {
     close(); waitClosed()
   }
 
-  // Lange Adresse mit und ohne Feld, danach die Wahl der Leiste.
+  // Lange Adresse, gleich breite Felder im Umschalter, danach die Wahl der Leiste.
   func testLeisteWahl() {
     start()
     type("http://ein-wirklich-sehr-langer-name-fuer-eine-unterdomain.donaudampfschifffahrt.invalid/")
     need(text("Seite nicht gefunden"), 40)
     shot(small + "leiste-lange-adresse")
     menu("Einstellungen")
-    let bare = reach(app.buttons["Ohne Feld"])
-    XCTAssertEqual(bare.frame.width, app.buttons["Adresse mit Feld"].frame.width, accuracy: 3, "Felder im Umschalter sind verschieden breit")
-    bare.tap()
-    shot(small + "leiste-einstellung-ohne-feld")
-    close(); waitClosed()
-    shot(small + "leiste-ohne-feld")
-    menu("Einstellungen")
+    XCTAssertTrue(reach(app.buttons["Sterne"]).isSelected, "Sterne sind nicht die Vorgabe")
+    XCTAssertEqual(app.buttons["Sterne"].frame.width, app.buttons["Streifen"].frame.width, accuracy: 3, "Felder im Umschalter sind verschieden breit")
     reach(app.buttons["Einzelne Knöpfe"]).tap()
-    waitGone(app.buttons["Ohne Feld"])
+    XCTAssertFalse(app.buttons["Ohne Feld"].exists)
     shot(small + "leiste-einstellung-knoepfe")
     close(); waitClosed()
     need(app.buttons["plus"])
@@ -869,7 +864,7 @@ final class AppTests: XCTestCase {
   // Verknuepfungen in der Mitte: keine, fuenf mit angebrochener Reihe, sechzig zum Scrollen.
   func testStartKacheln() {
     for count in [0, 5, 60] {
-      start(["LUNERA_COUNT": "\(count)", "LUNERA_LINKS": "\(count)"])
+      start(["LUNERA_COUNT": "\(count)", "LUNERA_LINKS": "\(count)", "LUNERA_BACKDROP": count == 5 ? "stars" : "stripes"])
       let add = need(app.buttons["neue-verknuepfung"]), field = need(app.buttons["adressfeld"]).frame
       let all = app.windows.firstMatch.frame
       XCTAssertGreaterThan(field.minY, all.height * 0.75, "Suchfeld steht nicht unten")
@@ -887,6 +882,41 @@ final class AppTests: XCTestCase {
       }
       app.terminate()
     }
+  }
+
+  // Das Suchfeld steht direkt ueber der Tastatur. Danach steht die Startseite genau wie vorher.
+  func testSucheTastatur() {
+    for bar in ["curve", "buttons"] {
+      start(["LUNERA_BAR": bar])
+      let add = need(app.buttons["neue-verknuepfung"]).frame
+      need(app.buttons["adressfeld"]).tap()
+      let field = need(app.textFields["adresse"]), keys = app.keyboards.firstMatch
+      Thread.sleep(forTimeInterval: 1.5)
+      shot(small + "suche-tastatur-\(bar)")
+      if keys.exists, keys.frame.height > 200 {
+        XCTAssertLessThan(field.frame.maxY, keys.frame.minY + 1, "Suchfeld unter der Tastatur")
+        XCTAssertLessThan(keys.frame.minY - field.frame.maxY, 90, "Suchfeld nicht direkt ueber der Tastatur")
+      }
+      field.typeText("wiki")
+      XCTAssertLessThan(need(app.buttons["suche-start"]).frame.minY, field.frame.minY, "Vorschlaege stehen nicht darueber")
+      shot(small + "suche-tastatur-vorschlaege-\(bar)")
+      app.buttons["leeren"].tap()
+      need(app.buttons["abbrechen"]).tap()
+      waitGone(app.textFields["adresse"])
+      XCTAssertEqual(need(app.buttons["neue-verknuepfung"]).frame, add, "Startseite steht nach dem Tippen woanders")
+      app.terminate()
+    }
+  }
+
+  // Der Bogen fuer eine neue Verknuepfung.
+  func testNeueVerknuepfung() {
+    start()
+    need(app.buttons["neue-verknuepfung"]).tap()
+    need(app.buttons["Speichern"])
+    shot(small + "verknuepfung-neu")
+    app.textFields["Name"].tap()
+    app.textFields["Name"].typeText("Beispiel")
+    shot(small + "verknuepfung-neu-tastatur")
   }
 
   func testQuer() {

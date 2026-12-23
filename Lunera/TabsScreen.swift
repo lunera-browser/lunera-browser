@@ -76,7 +76,7 @@ struct TabsScreen: View {
             tabs.safeAreaInset(edge: .bottom, spacing: 0) { foot }
           }
         }
-      } else if glassy {
+      } else if GlassMode.on {
         // Kopf und Fuss schweben, die Tabs laufen darunter durch.
         tabs
           .safeAreaInset(edge: .top, spacing: 0) {
@@ -432,7 +432,7 @@ struct SpaceEditor: View {
           TextField("", text: $name, prompt: Text(isHome ? s.t("Persönlich", "Personal") : s.t("Zum Beispiel Arbeit", "For example Work")).foregroundColor(glassy ? p.text2 : p.text3))
             .typo(.body).foregroundStyle(p.text)
             .padding(.horizontal, 12).frame(minHeight: 46)
-            .well(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .pane(RoundedRectangle(cornerRadius: 14, style: .continuous))
             .accessibilityLabel("Name").accessibilityIdentifier("space-name")
           section(s.t("Symbol", "Icon")) {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {

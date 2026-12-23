@@ -18,6 +18,9 @@ struct RootView: View {
   @State private var showTabs = false
   @State private var tabsSeen = false
   @State private var searching = false
+  // iPhone: Das Suchfeld bleibt noch stehen, bis es zurueck in der Leiste ist.
+  @State private var lifted = false
+  @State private var round = 0
   // Nur iPad: Fenster, geoeffnete Tabs, Menue am Knopf, Space aus der Seitenleiste.
   @State private var area = CGSize.zero
   @State private var open = false
@@ -69,6 +72,18 @@ struct RootView: View {
     }
     tabsSeen = false
     DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { if !tabsSeen { atOnce { showTabs = false } } }
+  }
+
+  private func lift(_ on: Bool) {
+    if on {
+      open = false
+      // Noch auf dem Rueckweg: Ein neues Feld nimmt die Eingabe von vorn an.
+      if lifted { round += 1 }
+      lifted = layout == .phone
+      return
+    }
+    let now = round
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { if !searching, round == now { lifted = false } }
   }
 
   private func showHistory() {
@@ -145,12 +160,10 @@ struct RootView: View {
       if open, layout == .corner {
         CornerPanel(close: { move { open = false } }).transition(.move(edge: .bottom).combined(with: .opacity))
       }
-      if searching, let tab = browser.current {
-        if layout == .phone {
-          SearchScreen(tab: tab, close: { searching = false }).id(tab.id).transition(.opacity)
-        } else {
-          SearchCard(tab: tab, layout: layout, close: { searching = false }).id(tab.id).transition(.opacity)
-        }
+      if searching || lifted, layout == .phone, let tab = browser.current {
+        SearchLift(tab: tab, on: searching, close: { searching = false }).id(round).transition(.identity)
+      } else if searching, let tab = browser.current {
+        SearchCard(tab: tab, layout: layout, close: { searching = false }).id(tab.id).transition(.opacity)
       }
     }
     .overlay(alignment: .bottom) { if !searching, !(open && layout == .corner) { notice.accessibilityHidden(showTabs) } }
@@ -169,7 +182,8 @@ struct RootView: View {
       open = false
       menuOpen = false
     }
-    .onChange(of: searching) { if $0 { open = false } }
+    .onChange(of: searching, perform: lift)
+    .onChange(of: browser.current?.id) { _ in if searching, layout == .phone { round += 1 } }
     .environment(\.corner, corner)
     .environment(\.padMenu, padMenu)
     .environment(\.palette, p)
@@ -281,18 +295,24 @@ struct TabScreen: View {
         PadPage(tab: tab, layout: layout, side: side, covered: covered, searching: searching, panel: panel, drip: drip, search: search, sidebar: tabs, menu: menu) { inset, top in page(inset: inset, top: top) } bar: { bar }
       } else if GlassMode.on {
         ZStack(alignment: .bottom) {
-          page(inset: size.inset(s.barLook)).ignoresSafeArea(.container, edges: .bottom)
-          bar
+          // Auch die Tastatur zaehlt hier nicht, sonst wird die Seite beim Tippen niedriger und springt.
+          page(inset: size.inset(s.barLook)).ignoresSafeArea(.all, edges: .bottom)
+          foot
         }
       } else {
         VStack(spacing: 0) {
           page(inset: 0)
-          bar
+          foot
         }
       }
     }
     .ignoresSafeArea(.keyboard)
     .modifier(DuskWatch(tab: tab, layout: layout, side: side, covered: covered))
+  }
+
+  // Beim Suchen uebernimmt SearchLift das Feld.
+  private var foot: some View {
+    bar.opacity(searching ? 0 : 1).animation(.easeOut(duration: 0.18), value: searching)
   }
 
   private var bar: some View {
@@ -473,6 +493,16 @@ struct StartScreen: View {
   var side: CGFloat = 0
   let bottom: CGFloat
   @State private var draft: Draft?
+  @State private var still = Still()
+
+  // iOS nimmt der Seite mit der Tastatur unten kurz ein Stueck weg. Dann bleibt das alte Mass, sonst springen die Kacheln.
+  struct Still: Equatable {
+    var size = CGSize.zero, bottom: CGFloat = 0
+
+    func holds(_ new: CGSize, _ foot: CGFloat) -> Bool {
+      new.width == size.width && foot == bottom && new.height < size.height && size.height - new.height <= 40
+    }
+  }
 
   private struct Draft: Identifiable {
     let id = UUID()
@@ -481,13 +511,18 @@ struct StartScreen: View {
 
   var body: some View {
     GeometryReader { g in
+      let size = still.holds(g.size, bottom) ? still.size : g.size
       ZStack {
         if s.backdrop == .stars { Stars() } else if s.backdrop == .waves { Waves() }
         ScrollView {
-          if phone { middle(g.size) } else { wide(g.size) }
+          if phone { middle(size) } else { wide(size) }
         }
         .scrollBounceBehavior(.basedOnSize)
       }
+      .frame(width: size.width, height: size.height)
+      .onAppear { still = Still(size: g.size, bottom: bottom) }
+      .onChange(of: g.size) { if !still.holds($0, bottom) { still = Still(size: $0, bottom: bottom) } }
+      .onChange(of: bottom) { still = Still(size: g.size, bottom: $0) }
     }
     .task(id: browser.isPrivate ? [] : store.shortcuts.map(\.url)) {
       if !browser.isPrivate { browser.icons.want(store.shortcuts.map(\.url)) }
@@ -592,6 +627,74 @@ struct StartScreen: View {
       Button(s.t("Bearbeiten …", "Edit …")) { draft = Draft(mark: b) }
       Button(s.t("Entfernen", "Remove"), role: .destructive) { store.removeShortcut(b.id) }
     }
+  }
+}
+
+// iPhone: Das Feld faehrt mit der Tastatur aus der Leiste hoch, steht direkt ueber ihr und faehrt beim Schliessen zurueck.
+struct SearchLift: View {
+  @EnvironmentObject private var s: Settings
+  @Environment(\.barSize) private var size
+  @Environment(\.accessibilityReduceMotion) private var still
+  let tab: Tab, on: Bool, close: () -> Void
+  @State private var up = false
+  @State private var rows = 0
+  // Oberkante der Tastatur auf dem Bildschirm.
+  @State private var keys: CGFloat?
+
+  // Dieselbe Feder, mit der iOS die Tastatur bewegt.
+  private static let glide = Animation.interpolatingSpring(mass: 3, stiffness: 1000, damping: 500, initialVelocity: 0)
+
+  // Platz links und rechts neben dem Feld in der Leiste und sein Abstand vom Rand des Bildschirms.
+  private var home: (left: CGFloat, right: CGFloat, below: CGFloat) {
+    let plus = tab.url != nil && !size.narrow
+    let edge = Browser.edge
+    if s.barLook == .curve {
+      let k = Kurve(size)
+      return (k.leading, plus ? 152 : 104, edge + k.bottom)
+    }
+    let gap: CGFloat = size.narrow ? 6 : 10, side: CGFloat = size.narrow ? 10 : 16
+    return (side + size.tall + gap, side + size.tall + gap + (plus ? 50 : 0), edge + size.bottom + (size.tall - 46) / 2)
+  }
+
+  private func top(_ note: Notification) -> CGFloat? {
+    guard let f = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return nil }
+    return f.height > 0 && f.minY < UIScreen.main.bounds.height - 1 ? f.minY : nil
+  }
+
+  var body: some View {
+    let open = up && on, rest = home
+    let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+    let list: CGFloat = rows == 0 ? 0 : CGFloat(rows) * 52 + 12
+    GeometryReader { g in
+      let all = g.frame(in: .global)
+      let below: CGFloat = keys.map { max(all.maxY - $0 + 8, 8) } ?? rest.below
+      let high: CGFloat = open ? max(46, min(46 + list, all.height - below - 8)) : 46
+      ZStack(alignment: .bottom) {
+        Color.black.opacity(open ? 0.2 : 0).ignoresSafeArea().allowsHitTesting(false)
+        Color.clear.contentShape(Rectangle()).ignoresSafeArea().onTapGesture(perform: close).accessibilityHidden(true)
+        SearchScreen(tab: tab, inline: true, low: true, rows: { rows = $0 }, close: close)
+          .frame(height: high)
+          .clipShape(shape)
+          .modifier(BarGlass(shape: shape, cover: .sheet))
+          .opacity(open ? 1 : 0)
+          .animation(.easeOut(duration: open ? 0.12 : 0.3), value: open)
+          .frame(maxWidth: 640)
+          .padding(.leading, open ? 12 : rest.left).padding(.trailing, open ? 12 : rest.right)
+          .padding(.bottom, below)
+      }
+      .frame(width: g.size.width, height: g.size.height, alignment: .bottom)
+      .animation(.easeOut(duration: 0.18), value: rows)
+      .animation(still ? nil : SearchLift.glide, value: open)
+      .animation(SearchLift.glide, value: keys)
+    }
+    .ignoresSafeArea(.all, edges: .bottom)
+    .allowsHitTesting(on)
+    .accessibilityHidden(!on)
+    .accessibilityAction(.escape, close)
+    .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { keys = top($0) }
+    .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keys = nil }
+    .onAppear { up = true }
+    .onChange(of: on) { if !$0 { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) } }
   }
 }
 

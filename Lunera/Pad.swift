@@ -837,7 +837,6 @@ struct PadChoice: View {
       Segments(options: [(false, s.t("Kompakt", "Compact")), (true, s.t("Ganze Breite", "Full width"))], value: $s.topWide)
     } else {
       Segments(options: [(true, s.t("Links", "Left")), (false, s.t("Rechts", "Right"))], value: $s.cornerLeft)
-      FieldChoice()
     }
   }
 
@@ -850,7 +849,7 @@ struct PadChoice: View {
         Text(name).typo(.body, .medium).foregroundStyle(on ? p.text : p.text2).lineLimit(1).minimumScaleFactor(0.75)
       }
       .padding(8)
-      .modifier(Well(shape: RoundedRectangle(cornerRadius: 10, style: .continuous), raised: on))
+      .modifier(Pane(shape: RoundedRectangle(cornerRadius: 14, style: .continuous), raised: on, live: true))
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)

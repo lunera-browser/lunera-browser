@@ -69,9 +69,9 @@ struct LibraryScreen: View {
       HStack(spacing: 0) {
         Segments(options: [(.history, s.t("Verlauf", "History")), (.bookmarks, s.t("Lesezeichen", "Bookmarks")), (.downloads, "Downloads")], value: $part)
         if part == .history, !store.history.isEmpty {
-          IconButton("trash", s.t("Verlauf löschen", "Clear history")) { asking = true }
+          IconButton("trash", s.t("Verlauf löschen", "Clear history"), glass: true) { asking = true }
         }
-        IconButton("x", s.t("Schließen", "Close")) { dismiss() }.accessibilityIdentifier("schliessen")
+        IconButton("x", s.t("Schließen", "Close"), glass: true) { dismiss() }.accessibilityIdentifier("schliessen")
       }
       .padding(.leading, 16).padding(.trailing, 4).padding(.top, 12)
       SearchField(prompt: prompt, text: $query)
@@ -265,9 +265,11 @@ struct BookmarkEditor: View {
 
   var body: some View {
     VStack(spacing: 0) {
+      // Oben liegt der Griff, darunter braucht der Titel Luft.
       SheetHeader(title: heading ?? s.t("Lesezeichen bearbeiten", "Edit bookmark"))
+        .padding(.horizontal, 8).padding(.top, 16)
       ScrollView {
-        VStack(spacing: 12) {
+        VStack(spacing: 16) {
           field(save == nil ? s.t("Titel", "Title") : "Name", $title)
           field(s.t("Adresse", "Address"), $address).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
           Button {
@@ -280,17 +282,17 @@ struct BookmarkEditor: View {
           }
           .buttonStyle(Filled()).disabled(url == nil).padding(.top, 8)
         }
-        .padding(.horizontal, 16).padding(.bottom, 24)
+        .padding(.horizontal, 24).padding(.top, 12).padding(.bottom, 24)
       }
     }
-    .presentationDetents([.medium, .top(glassy)])
+    .presentationDetents([.height(340), .top(GlassMode.on)])
     .modifier(SheetSurface(cover: .sheet))
   }
 
   private func field(_ label: String, _ value: Binding<String>) -> some View {
     TextField("", text: value, prompt: Text(label).foregroundColor(glassy ? p.text2 : p.text3))
-      .typo(.body).foregroundStyle(p.text).padding(.horizontal, 12).frame(minHeight: 46)
-      .well(RoundedRectangle(cornerRadius: 10, style: .continuous))
+      .typo(.body).foregroundStyle(p.text).padding(.horizontal, 16).frame(minHeight: 52)
+      .pane(RoundedRectangle(cornerRadius: 14, style: .continuous))
       .accessibilityLabel(label)
   }
 }

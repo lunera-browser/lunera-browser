@@ -18,7 +18,7 @@ enum Backdrop: String, CaseIterable {
 
   // Auf dem iPad stehen die Wellen an der Stelle der Streifen.
   static func read(_ saved: String?, pad: Bool) -> Backdrop {
-    let v = saved.flatMap(Backdrop.init(rawValue:)) ?? .stripes
+    let v = saved.flatMap(Backdrop.init(rawValue:)) ?? .stars
     return pad && v == .stripes ? .waves : v
   }
 }
@@ -36,8 +36,6 @@ final class Settings: ObservableObject {
   @Published var engine: Engine { didSet { store.set(engine.rawValue, forKey: "engine"); Address.engine = engine } }
   @Published var pageText: PageText { didSet { store.set(pageText.rawValue, forKey: "pageText") } }
   @Published var barLook: BarLook { didSet { store.set(barLook.rawValue, forKey: "barLook") } }
-  // Flaeche hinter der Adresse in der Kurve.
-  @Published var barField: Bool { didSet { store.set(barField, forKey: "barField") } }
   // Regler fuer das Glas der Leisten, Menues und Boegen.
   @Published var glass: Double { didSet { store.set(glass, forKey: "glass") } }
   @Published var tabLook: TabLook { didSet { store.set(tabLook.rawValue, forKey: "tabLook") } }
@@ -66,7 +64,6 @@ final class Settings: ObservableObject {
     Address.engine = search
     pageText = PageText(rawValue: store.integer(forKey: "pageText")) ?? .normal
     barLook = BarLook.read(store.string(forKey: "barLook"), pad: Pad.on)
-    barField = store.object(forKey: "barField") as? Bool ?? true
     glass = max(0, min(1, store.object(forKey: "glass") as? Double ?? Palette.glassStart))
     tabLook = TabLook(rawValue: store.string(forKey: "tabLook") ?? "") ?? .images
     padLook = PadLook(rawValue: store.string(forKey: "padLook") ?? "") ?? .side

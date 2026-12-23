@@ -286,7 +286,7 @@ struct PageBar: View {
         // Liegt die Kurve links in der Ecke, steht das Feld auf der geraden Seite.
         let nested = corner != .left
         AddressField(tab: tab, height: 46, lead: nested ? 18 : 12, search: search)
-          .modifier(Well(shape: NestShape(corner: nested ? Kurve(size).nest : 16), on: s.barField))
+          .modifier(Well(shape: NestShape(corner: nested ? Kurve(size).nest : 16)))
         // Auf dem iPhone waere Plus im leeren Tab ein zweites neben dem fuer Verknuepfungen.
         if !size.narrow, tab.url != nil || corner != nil { plus }
         overview(44)
@@ -729,14 +729,6 @@ struct TabsBar: View {
 
 // MARK: Vorschau in den Einstellungen
 
-struct FieldChoice: View {
-  @EnvironmentObject private var s: Settings
-
-  var body: some View {
-    Segments(options: [(true, s.t("Adresse mit Feld", "Address with field")), (false, s.t("Ohne Feld", "Without field"))], value: $s.barField)
-  }
-}
-
 struct BarChoice: View {
   @EnvironmentObject private var s: Settings
   @Environment(\.palette) private var p
@@ -746,7 +738,6 @@ struct BarChoice: View {
       choice(.curve, s.t("Kurve", "Curve"))
       choice(.buttons, s.t("Einzelne Knöpfe", "Separate buttons"))
     }
-    if s.barLook == .curve { FieldChoice() }
   }
 
   private func choice(_ look: BarLook, _ name: String) -> some View {
@@ -758,7 +749,7 @@ struct BarChoice: View {
         Text(name).typo(.body, .medium).foregroundStyle(on ? p.text : p.text2).lineLimit(1).minimumScaleFactor(0.75)
       }
       .padding(8)
-      .modifier(Well(shape: RoundedRectangle(cornerRadius: 10, style: .continuous), raised: on))
+      .modifier(Pane(shape: RoundedRectangle(cornerRadius: 14, style: .continuous), raised: on, live: true))
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
@@ -774,11 +765,7 @@ struct BarChoice: View {
         CurveLine(radius: 26, width: 2).stroke(p.text3, lineWidth: 2).frame(height: 40)
         CurveShape(radius: 20).fill(p.surface).frame(height: 34).padding(.leading, 6)
         HStack(spacing: 5) {
-          if s.barField {
-            RoundedRectangle(cornerRadius: 5).fill(p.text3).frame(height: 10)
-          } else {
-            RoundedRectangle(cornerRadius: 2).fill(p.text3).frame(width: 40, height: 4).frame(maxWidth: .infinity, alignment: .leading)
-          }
+          RoundedRectangle(cornerRadius: 5).fill(p.text3).frame(height: 10)
           dot
           dot
           dot
