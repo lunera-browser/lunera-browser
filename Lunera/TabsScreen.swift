@@ -108,13 +108,7 @@ struct TabsScreen: View {
               .floating()
               .modifier(WindowCorner())
               .padding(.horizontal, 8).padding(.vertical, 4)
-              .background {
-                // Grund hinter der Uhrzeit. Faengt auch Beruehrungen neben den Knoepfen ab, dahinter liegen Tabs.
-                LinearGradient(stops: [.init(color: p.bg, location: 0.5), .init(color: p.bg.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
-                  .contentShape(Rectangle()).onTapGesture {}
-                  .accessibilityHidden(true)
-                  .ignoresSafeArea(edges: .top)
-              }
+              .background { shade }
           }
           .safeAreaInset(edge: .bottom, spacing: 0) { foot }
           .environment(\.glassCover, .bar)
@@ -129,6 +123,15 @@ struct TabsScreen: View {
     .sheet(item: $editing) { sp in
       SpaceEditor(space: sp).data(browser).environment(\.palette, p).environment(\.panelClose, nil).tint(p.accent)
     }
+  }
+
+  // Grund hinter der Uhrzeit. Faengt auch Beruehrungen neben den Knoepfen ab, dahinter liegen Tabs.
+  private var shade: some View {
+    let stops: [Gradient.Stop] = [.init(color: p.bg, location: 0.5), .init(color: p.bg.opacity(0), location: 1)]
+    return LinearGradient(stops: stops, startPoint: .top, endPoint: .bottom)
+      .contentShape(Rectangle()).onTapGesture {}
+      .accessibilityHidden(true)
+      .ignoresSafeArea(edges: .top)
   }
 
   private var tabs: some View {
@@ -168,10 +171,11 @@ struct TabsScreen: View {
   private var large: Bool { Pad.on && panelClose == nil && size.width >= 600 }
 
   private var grid: some View {
-    ScrollView {
+    let ring: Color? = glassy && panelClose != nil ? GlassTint.accent(p) : nil
+    return ScrollView {
       LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 280 : large ? 220 : 150), spacing: large ? 16 : 12)], spacing: large ? 16 : 12) {
         ForEach(browser.spaceTabs) { t in
-          TabTile(tab: t, selected: t === browser.current, ring: glassy && panelClose != nil ? GlassTint.accent(p) : nil, ratio: large || panelClose != nil ? 1.25 : 1.03, open: { open(t) }, close: { close(t) })
+          TabTile(tab: t, selected: t === browser.current, ring: ring, ratio: large || panelClose != nil ? 1.25 : 1.03, open: { open(t) }, close: { close(t) })
           .id(t.id)
         }
       }

@@ -222,15 +222,19 @@ struct SheetSurface: ViewModifier {
   // Fuellt fast die ganze Hoehe.
   var tall = false
 
+  // Im Querformat fuellt ein Bogen das ganze iPhone und ist nie Glas.
+  private var glass: Bool { glassy && height != .compact }
+
+  private var fill: Color {
+    if glass { return cover.color(p, dark: scheme == .dark) }
+    return cover == .bar ? p.surface : p.bg
+  }
+
+  // Beim Drehen bleibt es dieselbe Ansicht, sonst ginge Getipptes verloren.
   @ViewBuilder
   func body(content: Content) -> some View {
-    // Im Querformat fuellt ein Bogen das ganze iPhone und ist nie Glas.
-    if glassy, height != .compact {
-      let sheet = content.background(cover.color(p, dark: scheme == .dark).ignoresSafeArea())
-      if tall { sheet.presentationDetents([.top(true)]) } else { sheet }
-    } else {
-      content.background((cover == .bar ? p.surface : p.bg).ignoresSafeArea()).presentationCornerRadius(14)
-    }
+    let sheet = content.background(fill.ignoresSafeArea()).presentationCornerRadius(glass ? nil : 14)
+    if tall { sheet.presentationDetents([.top(glass)]) } else { sheet }
   }
 }
 

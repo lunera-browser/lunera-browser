@@ -274,6 +274,7 @@ final class AppTests: XCTestCase {
     let tag = look == "dark" ? "-dunkel" : "-hell"
     menu("Neuer privater Tab")
     needPrivate()
+    need(text("beim Schließen verworfen"))
     shot("privat-start" + tag)
     type(base + "/zweite")
     need(text("Seite zwei"))

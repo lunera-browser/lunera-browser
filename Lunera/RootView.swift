@@ -473,6 +473,13 @@ struct StartScreen: View {
     return VStack(spacing: 0) {
       Spacer(minLength: size.height * 0.08)
       centered(fit, cell)
+      if browser.isPrivate {
+        Text(s.t("Verlauf und Anmeldungen aus privaten Tabs werden beim Schließen verworfen.", "History and sign-ins from private tabs are discarded when you close them."))
+          .typo(.body).foregroundStyle(p.text2).multilineTextAlignment(.center)
+          .fixedSize(horizontal: false, vertical: true)
+          .frame(maxWidth: 520)
+          .padding(.horizontal, 24).padding(.top, 16)
+      }
       // Fester Abstand, damit stehen die Kacheln etwas ueber der Mitte.
       Color.clear.frame(height: 24)
       if s.backdrop == .stripes { Stripes() } else { Spacer(minLength: 0) }
