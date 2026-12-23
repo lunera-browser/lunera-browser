@@ -461,6 +461,7 @@ struct SideBar: View {
             }
           }
         Spacer(minLength: 0)
+        PrivateButton(done: done)
         IconButton("sheets", s.t("Alle Tabs zeigen", "Show all tabs"), action: all)
           .accessibilityIdentifier("alle-tabs")
         if let menu {
@@ -478,7 +479,7 @@ struct SideBar: View {
           .onChange(of: browser.current?.id) { id in if let id { scroll.scrollTo(id) } }
           .id(browser.spaceID)
       }
-      SpaceSlider(shift: 0, edit: edit, done: done)
+      SpaceSlider(shift: 0, edit: edit)
         .frame(height: 46)
         .padding(.top, 10)
     }

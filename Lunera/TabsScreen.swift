@@ -1,5 +1,20 @@
 import SwiftUI
 
+// Steht immer oben neben dem Schliessen, auch wenn es schon private Tabs gibt.
+struct PrivateButton: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  let done: () -> Void
+
+  var body: some View {
+    IconButton("mask", s.t("Neuer privater Tab", "New private tab")) {
+      browser.newPrivateTab()
+      done()
+    }
+    .accessibilityIdentifier("neuer-privater-tab")
+  }
+}
+
 struct TabsScreen: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
@@ -55,7 +70,7 @@ struct TabsScreen: View {
 
   var body: some View {
     VStack(spacing: 0) {
-      SheetHeader(title: title)
+      SheetHeader(title: title) { PrivateButton(done: finish) }
         .padding(corner == .left ? .trailing : .leading, panelClose == nil ? 0 : 28)
         .padding(.top, panelClose == nil ? 0 : 8)
         .modifier(WindowCorner(on: panelClose == nil))

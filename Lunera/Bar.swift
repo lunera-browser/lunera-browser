@@ -478,7 +478,7 @@ struct SpaceSlider: View {
   let shift: CGFloat
   // Rundung links oben, solange die Markierung ganz links liegt.
   var nest: CGFloat = 16
-  let edit: (Space) -> Void, done: () -> Void
+  let edit: (Space) -> Void
 
   private static let unit: CGFloat = 48
 
@@ -509,13 +509,6 @@ struct SpaceSlider: View {
             }
           }
           plus
-          if browser.tabs(in: Browser.privateID).isEmpty {
-            IconButton("mask", s.t("Neuer privater Tab", "New private tab")) {
-              browser.newPrivateTab()
-              done()
-            }
-            .accessibilityIdentifier("privat")
-          }
         }
         .background(alignment: .leading) {
           if stops.count > 1 {
@@ -665,7 +658,7 @@ struct TabsBar: View {
 
   @ViewBuilder
   private func slider(_ nest: CGFloat) -> some View {
-    SpaceSlider(shift: shift, nest: nest, edit: edit, done: done)
+    SpaceSlider(shift: shift, nest: nest, edit: edit)
     AddButton(side: 46, radius: 16, titled: true, done: done)
   }
 
@@ -678,10 +671,6 @@ struct TabsBar: View {
       ButtonsBar {
         Menu {
           SpaceChoices()
-          Button(s.t("Neuer privater Tab", "New private tab")) {
-            browser.newPrivateTab()
-            done()
-          }
           if browser.isPrivate {
             Button(s.t("Private Tabs schließen", "Close private tabs"), role: .destructive) { browser.closePrivate() }
           } else if !browser.bare {

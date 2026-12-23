@@ -422,8 +422,9 @@ final class AppTests: XCTestCase {
     XCTAssertTrue(app.buttons["Space 12"].isSelected)
     XCTAssertTrue(app.buttons["neuer-tab"].isHittable)
     shot(small + "spaces-letzter" + tag)
-    app.buttons["neuer-tab"].press(forDuration: 1.2)
-    need(app.collectionViews.buttons["Neuer privater Tab"]).tap()
+    let secret = need(app.buttons["neuer-privater-tab"]), shut = app.buttons["schliessen"].firstMatch.frame
+    XCTAssertEqual(secret.frame.maxX, shut.minX, accuracy: 2, "Privater Tab steht nicht neben dem Schliessen")
+    secret.tap()
     need(text("beim Schließen verworfen"))
     shot(small + "leiste-privat" + tag)
     app.terminate()
