@@ -13,6 +13,7 @@ final class Settings: ObservableObject {
   @Published var tint: Tint { didSet { store.set(tint.rawValue, forKey: "tint") } }
   @Published var backdrop: Backdrop { didSet { store.set(backdrop.rawValue, forKey: "backdrop") } }
   @Published var lang: Lang { didSet { store.set(lang.rawValue, forKey: "lang") } }
+  @Published var engine: Engine { didSet { store.set(engine.rawValue, forKey: "engine"); Address.engine = engine } }
   @Published var blockAds: Bool { didSet { store.set(blockAds, forKey: "blockAds") } }
   @Published var blockTrackers: Bool { didSet { store.set(blockTrackers, forKey: "blockTrackers") } }
   @Published var allowedHosts: [String] { didSet { store.set(allowedHosts, forKey: "allowedHosts") } }
@@ -23,6 +24,9 @@ final class Settings: ObservableObject {
     tint = Tint(rawValue: store.string(forKey: "tint") ?? "") ?? .sturm
     backdrop = Backdrop(rawValue: store.string(forKey: "backdrop") ?? "") ?? .stripes
     lang = Lang(rawValue: store.string(forKey: "lang") ?? "") ?? .auto
+    let search = Engine(rawValue: store.string(forKey: "engine") ?? "") ?? .duckduckgo
+    engine = search
+    Address.engine = search
     blockAds = store.object(forKey: "blockAds") as? Bool ?? true
     blockTrackers = store.object(forKey: "blockTrackers") as? Bool ?? true
     allowedHosts = store.stringArray(forKey: "allowedHosts") ?? []

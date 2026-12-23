@@ -33,6 +33,15 @@ final class CoreTests: XCTestCase {
     for (i, o) in cases { XCTAssertEqual(Address.resolve(i)?.absoluteString, o, i) }
   }
 
+  func testEngines() {
+    defer { Address.engine = .duckduckgo }
+    for e in Engine.allCases {
+      Address.engine = e
+      XCTAssertEqual(Address.resolve("rot & blau")?.absoluteString, e.base + "?q=rot%20%26%20blau")
+      XCTAssertEqual(Address.resolve("lunera.lu")?.absoluteString, "https://lunera.lu")
+    }
+  }
+
   func testTitles() {
     XCTAssertEqual(Address.title("", URL(string: "https://www.example.org/x")), "example.org")
     XCTAssertEqual(Address.title(nil, URL(string: "http://localhost:8080/")), "localhost:8080")

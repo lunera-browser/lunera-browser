@@ -452,14 +452,14 @@ struct SearchScreen: View {
                 Icon("search", size: 20).foregroundStyle(p.text2).frame(width: 22)
                 VStack(alignment: .leading, spacing: 2) {
                   Text(query).typo(.body).foregroundStyle(p.text).lineLimit(1)
-                  Text(s.t("Mit DuckDuckGo suchen", "Search with DuckDuckGo")).typo(.meta).foregroundStyle(p.text2)
+                  Text(s.t("Mit \(s.engine.name) suchen", "Search with \(s.engine.name)")).typo(.meta).foregroundStyle(p.text2)
                 }
                 Spacer(minLength: 0)
               }
               .padding(.horizontal, 12).frame(minHeight: 52).contentShape(Rectangle())
             }
             .buttonStyle(Press())
-            .accessibilityIdentifier("suche-duckduckgo")
+            .accessibilityIdentifier("suche-start")
           }
           ForEach(hits) { h in
             Button { go(h.url) } label: {

@@ -26,6 +26,22 @@ struct SettingsScreen: View {
           group(s.t("Sprache", "Language")) {
             Segments(options: [(.auto, s.t("Automatisch", "Automatic")), (.de, "Deutsch"), (.en, "English")], value: $s.lang)
           }
+          group(s.t("Suche", "Search")) {
+            Menu {
+              Picker(s.t("Suchmaschine", "Search engine"), selection: $s.engine) {
+                ForEach(Engine.allCases, id: \.self) { Text($0.name).tag($0) }
+              }
+            } label: {
+              HStack(spacing: 8) {
+                Text(s.t("Suchmaschine", "Search engine")).foregroundStyle(p.text)
+                Spacer(minLength: 8)
+                Text(s.engine.name).foregroundStyle(p.text2)
+                Icon("chevronRight", size: 16).foregroundStyle(p.text2)
+              }
+              .typo(.body).frame(minHeight: 44).contentShape(Rectangle())
+            }
+            .accessibilityIdentifier("suchmaschine")
+          }
           group(s.t("Werbeblocker", "Ad blocker")) {
             BlockerRows(blocker: browser.blocker)
           }

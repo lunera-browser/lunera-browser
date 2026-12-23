@@ -95,7 +95,7 @@ final class AppTests: XCTestCase {
     need(app.buttons["suchfeld"])
     shot(prefix + "start" + tag)
     type("wiki", go: false)
-    need(app.buttons["suche-duckduckgo"])
+    need(app.buttons["suche-start"])
     shot(prefix + "suche" + tag)
     app.buttons["leeren"].tap()
     app.textFields["adresse"].typeText(base + "/artikel\n")

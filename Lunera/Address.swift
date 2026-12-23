@@ -1,6 +1,39 @@
 import Foundation
 
+enum Engine: String, CaseIterable {
+  case duckduckgo, startpage, ecosia, qwant, brave, google, bing, mojeek
+
+  var name: String {
+    switch self {
+    case .duckduckgo: return "DuckDuckGo"
+    case .startpage: return "Startpage"
+    case .ecosia: return "Ecosia"
+    case .qwant: return "Qwant"
+    case .brave: return "Brave Search"
+    case .google: return "Google"
+    case .bing: return "Bing"
+    case .mojeek: return "Mojeek"
+    }
+  }
+
+  var base: String {
+    switch self {
+    case .duckduckgo: return "https://duckduckgo.com/"
+    case .startpage: return "https://www.startpage.com/do/search"
+    case .ecosia: return "https://www.ecosia.org/search"
+    case .qwant: return "https://www.qwant.com/"
+    case .brave: return "https://search.brave.com/search"
+    case .google: return "https://www.google.com/search"
+    case .bing: return "https://www.bing.com/search"
+    case .mojeek: return "https://www.mojeek.com/search"
+    }
+  }
+}
+
 enum Address {
+  // Wird von den Einstellungen gesetzt.
+  static var engine = Engine.duckduckgo
+
   static func resolve(_ input: String) -> URL? {
     let s = input.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !s.isEmpty else { return nil }
@@ -17,7 +50,7 @@ enum Address {
   }
 
   static func search(_ q: String) -> URL? {
-    guard var c = URLComponents(string: "https://duckduckgo.com/") else { return nil }
+    guard var c = URLComponents(string: engine.base) else { return nil }
     c.queryItems = [URLQueryItem(name: "q", value: q)]
     let query = c.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
     c.percentEncodedQuery = query
