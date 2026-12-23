@@ -137,11 +137,26 @@ struct CurveLine: Shape {
   }
 }
 
+// Beim Laden wird die ganze Kurve farbig, von unten bis ans andere Ende.
+private struct LoadLine: View {
+  @Environment(\.palette) private var p
+  @Environment(\.accessibilityReduceMotion) private var still
+  let radius: CGFloat, flip: Bool
+  @State private var end: CGFloat = 0
+
+  var body: some View {
+    CurveLine(radius: radius, width: 4, flip: flip)
+      .trim(from: 0, to: still ? 1 : end)
+      .stroke(p.accent, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+      .onAppear { withAnimation(.easeOut(duration: 0.35)) { end = 1 } }
+  }
+}
+
 struct CurveBar<Content: View>: View {
   @Environment(\.palette) private var p
   @Environment(\.barSize) private var size
   @Environment(\.corner) private var corner
-  var progress: Double?
+  var loading = false
   @ViewBuilder let content: Content
 
   var body: some View {
@@ -167,11 +182,9 @@ struct CurveBar<Content: View>: View {
             CurveLine(radius: k.radius + k.line, width: 4, flip: flip).stroke(p.bg, lineWidth: 4)
             CurveLine(radius: k.radius + k.line, width: 4, flip: flip).stroke(p.edge, lineWidth: 4)
           }
-          if let progress {
-            CurveLine(radius: k.radius + k.line, width: 4, flip: flip)
-              .trim(from: 0, to: 0.2 + 0.8 * max(0.05, min(1, progress)))
-              .stroke(p.accent, style: StrokeStyle(lineWidth: 4, lineCap: .round))
-              .animation(.linear(duration: 0.2), value: progress)
+          if loading {
+            LoadLine(radius: k.radius + k.line, flip: flip)
+              .transition(.asymmetric(insertion: .identity, removal: .opacity.animation(.easeOut(duration: 0.25))))
           }
         }
         .padding(.top, k.line > 0 ? -k.line : -2)
@@ -260,7 +273,7 @@ struct PageBar: View {
   var body: some View {
     switch corner == nil ? s.barLook : .curve {
     case .curve:
-      CurveBar(progress: tab.loading ? tab.progress : nil) {
+      CurveBar(loading: tab.loading) {
         // Auf dem iPhone steht das Feld im leeren Tab auf der Startseite.
         if tab.url == nil, corner == nil {
           Spacer(minLength: 0)
