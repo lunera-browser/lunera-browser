@@ -121,9 +121,9 @@ final class Browser: ObservableObject {
   var palette: Palette { isPrivate ? .privat : .of(settings.tint) }
   var spaceName: String { isPrivate ? settings.t("Privat", "Private") : name(space) }
 
-  // Alle Spaces der Reihe nach, private Tabs zuletzt und nur, wenn es welche gibt.
   // Noch kein eigener Space angelegt: nichts zum Umschalten.
   var bare: Bool { spaces == [Space(id: Space.homeID, icon: "home")] && stops.count == 1 }
+  // Alle Spaces der Reihe nach, private Tabs zuletzt und nur, wenn es welche gibt.
   var stops: [String] { spaces.map(\.id) + (tabs(in: Browser.privateID).isEmpty ? [] : [Browser.privateID]) }
 
   func stopName(_ id: String) -> String {

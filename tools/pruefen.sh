@@ -40,7 +40,7 @@ fi
 # Video vom Glas, entscheidet nicht ueber das Ergebnis.
 xcrun simctl io "$haupt" recordVideo --codec h264 --force "$bilder/glas-film.mp4" >"$log/film-aufnahme.log" 2>&1 & film=$!
 lauf film "$haupt" -only-testing:LuneraUITests/AppTests/testGlasFilm || echo "Video unvollstaendig"
-kill -INT $film; wait $film
+kill -INT $film 2>/dev/null; for _ in $(seq 20); do kill -0 $film 2>/dev/null || break; sleep 1; done; kill -9 $film 2>/dev/null; wait $film 2>/dev/null
 xcrun simctl shutdown "$haupt"
 if [ -n "$klein" ]; then
   hoch "$klein"

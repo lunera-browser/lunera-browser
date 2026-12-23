@@ -153,7 +153,9 @@ enum Side {
   static let top: CGFloat = 50
 
   static func field(_ s: BarSize, _ lead: CGFloat?) -> CGFloat {
-    min(lead == nil ? 480 : 360, s.width - (lead ?? 0) - 2 * s.corner.width - 32)
+    let most: CGFloat = lead == nil ? 480 : 360
+    let free: CGFloat = s.width - (lead ?? 0) - 2 * s.corner.width - 32
+    return min(most, free)
   }
 }
 

@@ -543,7 +543,14 @@ struct SearchScreen: View {
       hits = t == original ? [] : store.suggestions(t)
       filled(!query.isEmpty && t != original)
     }
-    .onChange(of: (offersCopied ? 1 : 0) + (offersSearch ? 1 : 0) + hits.count) { rows($0) }
+    .onChange(of: rowCount) { rows($0) }
+  }
+
+  private var rowCount: Int {
+    var n = hits.count
+    if offersCopied { n += 1 }
+    if offersSearch { n += 1 }
+    return n
   }
 
   private var wide: some View {

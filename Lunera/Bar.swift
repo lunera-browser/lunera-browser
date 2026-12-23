@@ -401,14 +401,16 @@ struct AddressSwipe: ViewModifier {
   func body(content: Content) -> some View {
     let open = pull != 0 && allowed(pull)
     let ready = open && abs(pull) >= Self.enough
+    let done = Double(min(1, abs(pull) / Self.enough))
+    let shift: CGFloat = still ? 0 : max(-40, min(40, open ? pull * 0.5 : pull * 0.1))
     content
-      .opacity(open ? 1 - 0.7 * Double(min(1, abs(pull) / Self.enough)) : 1)
-      .offset(x: still ? 0 : max(-40, min(40, pull * (open ? 0.5 : 0.1))))
+      .opacity(open ? 1 - 0.7 * done : 1)
+      .offset(x: shift)
       .overlay {
         if open {
           Text(pull > 0 ? s.t("Zurück", "Back") : s.t("Vorwärts", "Forward"))
             .typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1)
-            .opacity(ready ? 1 : 0.6 * Double(min(1, abs(pull) / Self.enough)))
+            .opacity(ready ? 1 : 0.6 * done)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
         }
