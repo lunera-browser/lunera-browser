@@ -26,6 +26,10 @@ struct SettingsScreen: View {
           group(s.t("Sprache", "Language")) {
             Segments(options: [(.auto, s.t("Automatisch", "Automatic")), (.de, "Deutsch"), (.en, "English")], value: $s.lang)
           }
+          group(s.t("Textgröße auf Webseiten", "Text size on web pages")) {
+            Segments(options: [(.small, s.t("Klein", "Small")), (.normal, "Normal"), (.large, s.t("Groß", "Large")), (.larger, s.t("Größer", "Larger"))],
+                     value: Binding(get: { s.pageText }, set: { s.pageText = $0; browser.applyPageText() }))
+          }
           group(s.t("Suche", "Search")) {
             Menu {
               Picker(s.t("Suchmaschine", "Search engine"), selection: $s.engine) {

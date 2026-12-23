@@ -275,6 +275,8 @@ final class Browser: ObservableObject {
     }
   }
 
+  func applyPageText() { tabs.compactMap(\.view).forEach(watcher.resize) }
+
   func isAllowed(_ url: URL?) -> Bool {
     guard let h = BlockRules.cleanHost(url?.host) else { return false }
     return settings.allowedHosts.contains(h)
@@ -420,8 +422,28 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
   """
   weak var browser: Browser?
 
+  private func sizing(_ t: PageText) -> String {
+    let style = "document.documentElement.style"
+    return t == .normal ? "\(style).removeProperty('-webkit-text-size-adjust')"
+      : "\(style).setProperty('-webkit-text-size-adjust', '\(t.rawValue)%', 'important')"
+  }
+
   func install(on c: WKUserContentController) {
     c.add(self, contentWorld: PageWatcher.world, name: "lunera")
+    scripts(on: c)
+  }
+
+  func resize(_ w: WKWebView) {
+    guard let browser else { return }
+    scripts(on: w.configuration.userContentController)
+    w.evaluateJavaScript(sizing(browser.settings.pageText), in: nil, in: PageWatcher.world)
+  }
+
+  private func scripts(on c: WKUserContentController) {
+    c.removeAllUserScripts()
+    if let t = browser?.settings.pageText, t != .normal {
+      c.addUserScript(WKUserScript(source: sizing(t), injectionTime: .atDocumentStart, forMainFrameOnly: false, in: PageWatcher.world))
+    }
     c.addUserScript(WKUserScript(source: PageWatcher.script, injectionTime: .atDocumentStart, forMainFrameOnly: false, in: PageWatcher.world))
   }
 
