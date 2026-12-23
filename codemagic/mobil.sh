@@ -26,6 +26,9 @@ hoch() {
 # tests <iphone|ipad> <geraet> <hoechstens Sekunden> <Test>...
 tests() {
   local art=$1 g=$2 s=$3 nur=() t p="$L/tests-$1-$4.log"; shift 3
+  # Ein umbenannter Test darf nicht den ganzen Aufruf scheitern lassen
+  for t in "$@"; do shift; if grep -q "func $t()" UITests/AppTests.swift; then set -- "$@" "$t"; else sag "Test fehlt in ios-quelle: $t"; ok=1; fi; done
+  [ $# -gt 0 ] || return 1
   [ "$s" -ge 40 ] || { sag "$art ausgelassen, Zeit zu knapp: $*"; return 1; }
   for t in "$@"; do nur+=(-only-testing:"LuneraUITests/AppTests/$t"); done
   sag "$art, hoechstens $s s: $*"
@@ -38,12 +41,12 @@ tests() {
   [ "$t" = $# ]
 }
 film() {
-  local art=$1 g=$2 pid
+  local art=$1 g=$2 pid s=100; [ "$(rest)" -gt 210 ] && s=${4:-100}
   [ "$(rest)" -gt 130 ] || { sag "Video $art ausgelassen, Zeit zu knapp"; return; }
   xcrun simctl io "$g" recordVideo --codec h264 --force "$B/$art/glas-film.mp4" >"$L/film-$art.log" 2>&1 & pid=$!
-  tests "$art" "$g" 100 "$3" && sag "Video $art fertig" || sag "Video $art unvollstaendig"
+  tests "$art" "$g" $s "$3" && sag "Video $art fertig" || sag "Video $art unvollstaendig"
   # simctl schliesst die Datei bei INT sauber ab, darf aber nicht den Lauf aufhalten
-  kill -INT $pid; for a in 1 2 3 4 5 6 7 8 9 10; do kill -0 $pid 2>/dev/null || break; sleep 1; done; kill -9 $pid 2>/dev/null; wait $pid 2>/dev/null
+  kill -INT $pid; for a in $(seq 20); do kill -0 $pid 2>/dev/null || break; sleep 1; done; kill -9 $pid 2>/dev/null; wait $pid 2>/dev/null
 }
 
 [ "$(xcodebuild -version | awk 'NR==1{print int($2)}')" = 26 ] || { echo "Xcode 26 fehlt"; exit 1; }
@@ -72,5 +75,5 @@ else rm -f "$ziel/ipa/"*; sag ".ipa fehlt"; grep -E 'error:' "$L/ipa.log" | sort
 tests iphone "$iphone" $(($(rest) - 15)) testTabUebersicht testVieleSpaces testTourDeHell testTourDeDunkel testSurfen
 [ -n "$ipad" ] && tests ipad "$ipad" $(($(rest) - 15)) testPadVoll testPadTastatur
 film iphone "$iphone" testGlasFilm
-[ -n "$ipad" ] && film ipad "$ipad" testPadGlasFilm
+[ -n "$ipad" ] && film ipad "$ipad" testPadGlasFilm 180
 sag "Ende, Ergebnis $ok"; exit $ok
