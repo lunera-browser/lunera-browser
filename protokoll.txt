@@ -1,0 +1,239 @@
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+2026-12-23 00:07:36.079 system_profiler[63219:1105684] Device PreExisted [00000001000002ea] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 00:07:37 DMG-Fenster hell ==
+240, 450, 900, 870, Lunera
+
+== 00:08:04 DMG-Fenster dunkel ==
+240, 450, 900, 870, Lunera
+
+== 00:08:23 Start aus der DMG ==
+
+
+== 00:08:48 Nicht jetzt ==
+102:136: execution error: System Events got an error: Can’t get window 1 of process 1 whose name = "Lunera" or name = "lumen". Invalid index. (-1719)
+ls: /Applications/Lunera.app: No such file or directory
+65085 /Volumes/Lunera/Lunera.app/Contents/MacOS/lumen
+
+== 00:09:54 In Programme bewegen ==
+102:149: execution error: System Events got an error: Can’t get window 1 of process 1 whose name = "Lunera" or name = "lumen". Invalid index. (-1719)
+ls: /Applications/Lunera.app: No such file or directory
+67791 /Volumes/Lunera/Lunera.app/Contents/MacOS/lumen
+/Applications/Lunera.app: No such file or directory
+codesign: 1
+xattr: No such file: /Applications/Lunera.app
+
+== 00:11:41 Vorhandene App bleibt ==
+xattr: No such file: /Applications/Lunera.app
+stat: /Applications/Lunera.app: stat: No such file or directory
+
+102:142: execution error: System Events got an error: Can’t get window 1 of process 1 whose name = "Lunera" or name = "lumen". Invalid index. (-1719)
+stat: /Applications/Lunera.app: stat: No such file or directory
+xattr: No such file: /Applications/Lunera.app
+FEHLER: veraendert
+
+== 00:13:00 Download-Schutz bleibt ==
+xattr: No such file: /Applications/Lunera.app
+xattr: No such file: /Applications/Lunera.app
+102:147: execution error: System Events got an error: Can’t get window 1 of process 1 whose name = "Lunera" or name = "lumen". Invalid index. (-1719)
+FEHLER: Merkmal entfernt
+xattr: No such file: /Applications/Lunera.app
+"disk24" ejected.
+
+== 00:14:20 Einfuehrung ==
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/einfuehrung.py", line 21, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+Ende: 1
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/einfuehrung.py", line 21, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+Ende: 1
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/einfuehrung.py", line 21, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+Ende: 1
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/einfuehrung.py", line 21, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+Ende: 1
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/einfuehrung.py", line 21, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+nl: 1
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/einfuehrung.py", line 21, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+fr: 1
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/einfuehrung.py", line 21, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+es: 1
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/einfuehrung.py", line 21, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+ja: 1
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/einfuehrung.py", line 21, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+pl: 1
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/einfuehrung.py", line 21, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+zh: 1
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/einfuehrung.py", line 21, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+cs: 1
+
+== 00:15:11 Import, Standardbrowser, Tasten ==
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/mac_einf.py", line 52, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+Ende: 1
+
+== 00:15:14 Kuerzel, Tastatur us ==
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/mac_tasten.py", line 116, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+Ende: 1
+
+== 00:15:53 Kuerzel, Tastatur de ==
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/mac_tasten.py", line 116, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+Ende: 1
+
+== 00:16:33 Licht, Himmel, Erweiterungen, Tresor ==
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/mac_neu.py", line 123, in <module>
+    s.start()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 205, in start
+    self.proc = subprocess.Popen(
+                ^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Applications/Lunera.app/Contents/MacOS/lumen'
+Ende: 1
+Lunera WebKit-Probe-2026-12-22-215212.ips
+Lunera WebKit-Probe-2026-12-22-215244.ips
