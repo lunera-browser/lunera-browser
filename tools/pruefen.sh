@@ -30,13 +30,17 @@ lauf() {
 }
 # Nacheinander: zwei Simulatoren zugleich haben sich auf dem Intel-Mac gegenseitig ausgebremst.
 ok=0
-lauf haupt "$haupt" -skip-testing:LuneraUITests/AppTests/testKlein || ok=1
+lauf haupt "$haupt" -skip-testing:LuneraUITests/AppTests/testKlein -skip-testing:LuneraUITests/AppTests/testGlasFilm || ok=1
 if grep -q "Failed to initialize for UI testing" "$log/haupt.log"; then
   echo "Bedientests nicht gestartet, zweiter Anlauf"
   mv "$log/haupt.log" "$log/haupt-anlauf1.log"; mv aus/haupt.xcresult aus/haupt-anlauf1.xcresult
   xcrun simctl shutdown "$haupt"; hoch "$haupt"; sleep 20
-  ok=0; lauf haupt "$haupt" -skip-testing:LuneraUITests/AppTests/testKlein || ok=1
+  ok=0; lauf haupt "$haupt" -skip-testing:LuneraUITests/AppTests/testKlein -skip-testing:LuneraUITests/AppTests/testGlasFilm || ok=1
 fi
+# Video vom Glas, entscheidet nicht ueber das Ergebnis.
+xcrun simctl io "$haupt" recordVideo --codec h264 --force "$bilder/glas-film.mp4" >"$log/film-aufnahme.log" 2>&1 & film=$!
+lauf film "$haupt" -only-testing:LuneraUITests/AppTests/testGlasFilm || echo "Video unvollstaendig"
+kill -INT $film; wait $film
 xcrun simctl shutdown "$haupt"
 if [ -n "$klein" ]; then
   hoch "$klein"

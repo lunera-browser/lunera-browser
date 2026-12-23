@@ -423,6 +423,30 @@ final class AppTests: XCTestCase {
     shot("gross-tabs-bilder")
   }
 
+  // Ruhiger Ablauf fuer das Video: bunte Seite unter der Leiste, Menue, Space-Regler.
+  func testGlasFilm() {
+    for look in ["light", "dark"] {
+      start(["LUNERA_LOOK": look])
+      type(base + "/bunt")
+      need(app.buttons["Fuss der Seite"], 60)
+      let area = app.windows.firstMatch
+      let low = area.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+      let high = area.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
+      for _ in 0..<2 { low.press(forDuration: 0.05, thenDragTo: high, withVelocity: XCUIGestureVelocity(180), thenHoldForDuration: 0.2) }
+      high.press(forDuration: 0.05, thenDragTo: low, withVelocity: XCUIGestureVelocity(180), thenHoldForDuration: 0.2)
+      need(app.buttons["menue"]).tap()
+      need(app.buttons["m-verlauf"])
+      Thread.sleep(forTimeInterval: 1)
+      high.withOffset(CGVector(dx: 0, dy: -150)).tap()
+      waitGone(app.buttons["m-verlauf"])
+      need(app.buttons["tabs"]).tap()
+      let grip = need(app.buttons["Persönlich"]).coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+      grip.press(forDuration: 0.05, thenDragTo: grip.withOffset(CGVector(dx: 100, dy: 0)), withVelocity: XCUIGestureVelocity(120), thenHoldForDuration: 0.3)
+      Thread.sleep(forTimeInterval: 1)
+      app.terminate()
+    }
+  }
+
   func testGlas() {
     for look in ["light", "dark"] {
       start(["LUNERA_LOOK": look])
@@ -695,6 +719,25 @@ final class AppTests: XCTestCase {
       XCUIDevice.shared.orientation = .landscapeLeft
       need(app.buttons["seitenleiste"])
       need(text("Antwort ja"))
+      app.terminate()
+    }
+  }
+
+  // Fuer das Video: Leiste in der Ecke ueber bunter Seite, dann das Menue.
+  func testPadGlasFilm() throws {
+    for look in ["light", "dark"] {
+      try onPad(.landscapeLeft)
+      start(["LUNERA_LOOK": look, "LUNERA_PAD": "corner"])
+      type(base + "/bunt")
+      need(app.buttons["Fuss der Seite"], 60)
+      let area = app.windows.firstMatch
+      let low = area.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.7))
+      let high = area.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.3))
+      for _ in 0..<2 { low.press(forDuration: 0.05, thenDragTo: high, withVelocity: XCUIGestureVelocity(180), thenHoldForDuration: 0.2) }
+      high.press(forDuration: 0.05, thenDragTo: low, withVelocity: XCUIGestureVelocity(180), thenHoldForDuration: 0.2)
+      need(app.buttons["menue"]).tap()
+      need(app.buttons["m-verlauf"])
+      Thread.sleep(forTimeInterval: 1)
       app.terminate()
     }
   }

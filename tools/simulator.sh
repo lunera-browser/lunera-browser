@@ -18,8 +18,8 @@ curl -fsSL --retry 3 --max-time 120 -o "$arbeit/xg.zip" https://github.com/yonas
   unzip -q "$arbeit/xg.zip" -d "$arbeit/xg" && "$arbeit/xg/xcodegen/bin/xcodegen" generate || exit 1
 rt=$(bash tools/laufzeit.sh); echo "Simulator: $rt"; [ -n "$rt" ] || { xcrun simctl list runtimes; exit 1; }
 typ=com.apple.CoreSimulator.SimDeviceType.iPhone-17
-tests=(testTourDeHell testTourDeDunkel testGlas testSurfen testTabUebersicht testLeiste testVieleSpaces)
-if [ "$art" = ipad ]; then typ=$(bash tools/ipad.sh); tests=(testPadLeiste testPadEcke testPadTastatur testPadVoll); fi
+tests=(testTourDeHell testTourDeDunkel testGlas testSurfen testTabUebersicht testLeiste testVieleSpaces); film_test=testGlasFilm
+if [ "$art" = ipad ]; then typ=$(bash tools/ipad.sh); tests=(testPadLeiste testPadEcke testPadTastatur testPadVoll); film_test=testPadGlasFilm; fi
 geraet=$(xcrun simctl create Lunera-Bilder "$typ" "$rt") || exit 1
 python3 demo/server.py 8080 >"$ziel/log/server.log" 2>&1 & server=$!
 { xcrun simctl boot "$geraet"; lim 400 xcrun simctl bootstatus "$geraet" -b >/dev/null
@@ -37,6 +37,13 @@ lim "$(($(rest) > fuer_ipa + 60 ? $(rest) - fuer_ipa : 60))" xcodebuild -project
 grep -E "Test Case .*(passed|failed)|error:|Ladezeit" "$ziel/log/tests.log" | cut -c1-500 | tee -a "$ziel/log/kurz.txt"
 [ -n "$(ls "$ziel/bilder")" ] || xcrun xcresulttool export attachments --path "$arbeit/tests.xcresult" --output-path "$ziel/anhang" >/dev/null 2>&1
 n=$(grep -cE "Test Case .* passed" "$ziel/log/tests.log"); [ "$n" = ${#tests[@]} ] || ok=1; echo "Bestanden: $n von ${#tests[@]}" | tee -a "$ziel/log/kurz.txt"
+# Video vom Glas, nur wenn danach noch Zeit fuer die .ipa bleibt. Es entscheidet nicht ueber das Ergebnis.
+if [ "$(rest)" -gt $((fuer_ipa + 130)) ]; then
+  xcrun simctl io "$geraet" recordVideo --codec h264 --force "$ziel/bilder/glas-film.mp4" >"$ziel/log/film.log" 2>&1 & film=$!
+  lim 120 xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$geraet" -derivedDataPath dd -parallel-testing-enabled NO \
+    -only-testing:LuneraUITests/AppTests/$film_test CODE_SIGNING_ALLOWED=NO test-without-building >>"$ziel/log/film.log" 2>&1 && echo "Video fertig" || echo "Video unvollstaendig"
+  kill -INT $film; wait $film
+else echo "Video ausgelassen, Zeit zu knapp"; fi | tee -a "$ziel/log/kurz.txt"
 echo "Bilder: $(ls "$ziel/bilder" | wc -l | tr -d ' '), Dauer: $SECONDS s" | tee -a "$ziel/log/kurz.txt"
 if lim "$(rest)" xcodebuild -project Lunera.xcodeproj -scheme Lunera -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
   -derivedDataPath dd-ipa CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build >"$ziel/log/ipa.log" 2>&1 &&
