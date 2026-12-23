@@ -74,3 +74,18 @@ workflows:
       - ergebnis/ipad-alles.zip
       - ergebnis/ipad/bilder/*.png
       - ergebnis/ipad/log/*
+  mobil:
+    name: mobil
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    environment:
+      xcode: "26.6"
+    scripts:
+      - name: iPhone, iPad und .ipa
+        script: bash codemagic/mobil.sh "$PWD/ergebnis/mobil" 1020
+    artifacts:
+      - ergebnis/mobil-alles.zip
+      - ergebnis/mobil/bilder/iphone/*.png
+      - ergebnis/mobil/bilder/ipad/*.png
+      - ergebnis/mobil/ipa/*.ipa
+      - ergebnis/mobil/log/*
