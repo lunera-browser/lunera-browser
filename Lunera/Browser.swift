@@ -12,6 +12,7 @@ final class Browser: ObservableObject {
   let blocker = Blocker()
   let icons: SiteIcons
   let downloads: Downloads
+  let previews: Previews
   private let dataStore: WKWebsiteDataStore
   static let privateID = "#privat"
   // Lebt nur, solange private Tabs offen sind, und wird nie gespeichert.
@@ -37,10 +38,11 @@ final class Browser: ObservableObject {
   }
   @Published private(set) var closed: Closed?
 
-  init(settings: Settings, store: Store, icons: SiteIcons, dataStore: WKWebsiteDataStore) {
+  init(settings: Settings, store: Store, icons: SiteIcons, previews: Previews, dataStore: WKWebsiteDataStore) {
     self.settings = settings
     self.store = store
     self.icons = icons
+    self.previews = previews
     self.dataStore = dataStore
     downloads = Downloads(store: store, settings: settings)
     let s = store.loadSession()
@@ -57,6 +59,7 @@ final class Browser: ObservableObject {
     watcher.browser = self
     Marks.add("Start")
     ensureTab()
+    tidy()
     refreshBlocker(reload: false)
     Task { @MainActor [weak self] in
       try? await Task.sleep(nanoseconds: 300_000_000)
@@ -131,6 +134,7 @@ final class Browser: ObservableObject {
     tabs.removeAll { $0.space == Browser.privateID }
     selected[Browser.privateID] = nil
     ensureTab()
+    tidy()
     persist()
   }
 
@@ -160,6 +164,7 @@ final class Browser: ObservableObject {
     tabs.removeAll { $0 === tab }
     ensureTab()
     if undo { remember([(tab, at)], space: tab.space, selected: chosen, emptied: list.count == 1) }
+    tidy()
     persist()
   }
 
@@ -171,6 +176,7 @@ final class Browser: ObservableObject {
     tabs.removeAll { $0.space == tab.space && $0 !== tab }
     ensureTab()
     remember(gone, space: tab.space, selected: chosen, emptied: false)
+    tidy()
     persist()
   }
 
@@ -181,8 +187,15 @@ final class Browser: ObservableObject {
     closed = c
     Task { [weak self] in
       try? await Task.sleep(nanoseconds: 7_000_000_000)
-      if self?.closed?.id == c.id { self?.closed = nil }
+      guard let self, self.closed?.id == c.id else { return }
+      self.closed = nil
+      self.tidy()
     }
+  }
+
+  // Vorschaubilder geschlossener Tabs entfernen, sobald sie nicht mehr zurueckgeholt werden koennen.
+  private func tidy(without gone: [UUID] = []) {
+    previews.keep(Set(tabs.map(\.id) + (closed?.items.map(\.tab.id) ?? [])).subtracting(gone))
   }
 
   func undoClose() {
@@ -252,13 +265,15 @@ final class Browser: ObservableObject {
   func delete(_ s: Space) {
     guard let target = neighbour(of: s) else { return }
     let foreign = cookies(for: s.id) !== cookies(for: target.id)
-    tabs.filter { $0.space == s.id }.forEach {
+    let moved = tabs.filter { $0.space == s.id }
+    moved.forEach {
       if foreign { $0.sleep() }
       $0.space = target.id
     }
     selected[s.id] = nil
     spaces.removeAll { $0.id == s.id }
     if let key = s.profile { discard(key) }
+    if foreign { tidy(without: moved.map(\.id)) }
     if lastSpace == s.id { lastSpace = target.id }
     if spaceID == s.id { spaceID = target.id }
     ensureTab()
@@ -357,6 +372,7 @@ final class Browser: ObservableObject {
   func clearData(done: @escaping () -> Void) {
     store.clearHistory(since: nil)
     icons.clear()
+    previews.clear()
     let all = [dataStore] + spaces.filter { $0.profile != nil }.map { cookies(for: $0.id) } + (privateStore.map { [$0] } ?? [])
     let group = DispatchGroup()
     for d in all {

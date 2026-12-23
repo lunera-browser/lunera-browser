@@ -290,6 +290,10 @@ extension Tab: WKNavigationDelegate {
 
   func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
     if !isPrivate { browser.icons.fetch(from: w) }
+    Task { [weak self] in
+      try? await Task.sleep(nanoseconds: 700_000_000)
+      if let self { self.browser.previews.capture(self) }
+    }
   }
 
   func webView(_ w: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { failed(error) }

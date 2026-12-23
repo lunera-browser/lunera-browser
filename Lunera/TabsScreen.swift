@@ -5,6 +5,7 @@ struct TabsScreen: View {
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.dynamicTypeSize) private var typeSize
   @State private var editing: Space?
 
   var body: some View {
@@ -15,21 +16,7 @@ struct TabsScreen: View {
         }
       }
       ScrollViewReader { scroll in
-        List {
-          ForEach(browser.spaceTabs) { t in
-            TabRow(tab: t, selected: t === browser.current) {
-              browser.select(t)
-              dismiss()
-            }
-            .id(t.id)
-            .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
-            .listRowSeparator(.hidden)
-            .listRowBackground(Color.clear)
-          }
-        }
-        .listStyle(.plain)
-        .scrollContentBackground(.hidden)
-        .environment(\.defaultMinListRowHeight, 44)
+        Group { if s.tabLook == .images { grid } else { list } }
         .onAppear { if let c = browser.current { scroll.scrollTo(c.id, anchor: .center) } }
         .id(browser.spaceID)
       }
@@ -45,6 +32,39 @@ struct TabsScreen: View {
     .background(p.bg.ignoresSafeArea())
     .sheet(item: $editing) { sp in
       SpaceEditor(space: sp).data(browser).environment(\.palette, p).tint(p.accent)
+    }
+  }
+
+  private var list: some View {
+    List {
+      ForEach(browser.spaceTabs) { t in
+        TabRow(tab: t, selected: t === browser.current) {
+          browser.select(t)
+          dismiss()
+        }
+        .id(t.id)
+        .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
+        .listRowSeparator(.hidden)
+        .listRowBackground(Color.clear)
+      }
+    }
+    .listStyle(.plain)
+    .scrollContentBackground(.hidden)
+    .environment(\.defaultMinListRowHeight, 44)
+  }
+
+  private var grid: some View {
+    ScrollView {
+      LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 280 : 150), spacing: 8)], spacing: 8) {
+        ForEach(browser.spaceTabs) { t in
+          TabTile(tab: t, selected: t === browser.current) {
+            browser.select(t)
+            dismiss()
+          }
+          .id(t.id)
+        }
+      }
+      .padding(.horizontal, 8).padding(.bottom, 8)
     }
   }
 
@@ -189,18 +209,82 @@ struct TabRow: View {
       .accessibilityLabel(s.t("Tab schließen", "Close tab"))
     }
     .background(selected ? p.strong : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-    .contextMenu {
-      if browser.spaces.count > 1, !tab.isPrivate {
-        Menu(s.t("In Space verschieben", "Move to space")) {
-          ForEach(browser.spaces.filter { $0.id != tab.space }) { sp in
-            Button(browser.name(sp)) { browser.move(tab, to: sp.id) }
+    .modifier(TabActions(tab: tab))
+  }
+}
+
+struct TabTile: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @EnvironmentObject private var previews: Previews
+  @Environment(\.palette) private var p
+  @ObservedObject var tab: Tab
+  let selected: Bool
+  let open: () -> Void
+
+  private var title: String { tab.url == nil ? s.t("Startseite", "Start page") : Address.title(tab.title, tab.url) }
+  private var image: UIImage? { tab.url == nil || tab.failure != nil ? nil : previews.image(for: tab.id) }
+
+  var body: some View {
+    Button(action: open) {
+      VStack(spacing: 0) {
+        picture
+        HStack(spacing: 8) {
+          if image != nil { SiteIcon(url: tab.url, size: 16) }
+          Text(title).typo(.body).foregroundStyle(p.text).lineLimit(1)
+          Spacer(minLength: 0)
+        }
+        .padding(.leading, 4).padding(.trailing, 40)
+        .frame(minHeight: 44)
+      }
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel([title, Address.display(tab.url)].filter { !$0.isEmpty }.joined(separator: ", "))
+    .accessibilityAddTraits(selected ? .isSelected : [])
+    .overlay(alignment: .bottomTrailing) {
+      Button { browser.close(tab) } label: {
+        Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel(s.t("Tab schließen", "Close tab"))
+    }
+    .padding(6)
+    .background(selected ? p.strong : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    .modifier(TabActions(tab: tab))
+  }
+
+  private var picture: some View {
+    Color.clear
+      .aspectRatio(0.85, contentMode: .fit)
+      .overlay(alignment: .top) {
+        if let image { Image(uiImage: image).resizable().aspectRatio(contentMode: .fill).allowsHitTesting(false) }
+      }
+      .overlay { if image == nil { SiteIcon(url: tab.url, size: 32) } }
+      .background(p.surface)
+      .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+  }
+}
+
+private struct TabActions: ViewModifier {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @ObservedObject var tab: Tab
+
+  func body(content: Content) -> some View {
+    content
+      .contextMenu {
+        if browser.spaces.count > 1, !tab.isPrivate {
+          Menu(s.t("In Space verschieben", "Move to space")) {
+            ForEach(browser.spaces.filter { $0.id != tab.space }) { sp in
+              Button(browser.name(sp)) { browser.move(tab, to: sp.id) }
+            }
           }
         }
+        if browser.spaceTabs.count > 1 {
+          Button(s.t("Andere Tabs schließen", "Close other tabs"), role: .destructive) { browser.closeOthers(than: tab) }
+        }
       }
-      if browser.spaceTabs.count > 1 {
-        Button(s.t("Andere Tabs schließen", "Close other tabs"), role: .destructive) { browser.closeOthers(than: tab) }
-      }
-    }
   }
 }
 

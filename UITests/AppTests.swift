@@ -280,6 +280,49 @@ final class AppTests: XCTestCase {
     }
   }
 
+  func testTabUebersicht() {
+    for look in ["light", "dark"] {
+      start(["LUNERA_LOOK": look])
+      let tag = look == "dark" ? "-dunkel" : "-hell"
+      menu("Einstellungen")
+      need(app.buttons["Bilder"]).tap()
+      shot("einstellung-tabs" + tag)
+      close(); waitClosed()
+      for (path, sign) in [("/artikel", "grünes Licht"), ("/bunt", "Streifen 1"), ("/lang", "Diese Seite hat"), ("/ohne", "Seite ohne Titel")] {
+        type(base + path)
+        need(text(sign), 60)
+        Thread.sleep(forTimeInterval: 1.2)
+        need(app.buttons["tabs"]).tap()
+        need(app.buttons["neuer-tab"]).tap()
+      }
+      need(app.buttons["tabs"]).tap()
+      need(button("Polarlicht"))
+      shot("tabs-bilder" + tag)
+      close(); waitClosed()
+      menu("Einstellungen")
+      need(app.buttons["Liste"]).tap()
+      close(); waitClosed()
+      need(app.buttons["tabs"]).tap()
+      need(button("Polarlicht"))
+      shot("tabs-liste" + tag)
+      app.terminate()
+    }
+  }
+
+  func testVieleBilder() {
+    start(["LUNERA_COUNT": "500", "LUNERA_BILDER": "1"])
+    need(app.buttons["tabs"]).tap()
+    need(button("Startseite"))
+    shot("viele-tabs-bilder")
+    for _ in 0..<3 { app.swipeDown(velocity: .fast) }
+    shot("viele-tabs-bilder-oben")
+    app.terminate()
+    start(["LUNERA_COUNT": "8", "LUNERA_BILDER": "1"], size: "UICTContentSizeCategoryAccessibilityXL")
+    need(app.buttons["tabs"]).tap()
+    need(button("Startseite"))
+    shot("gross-tabs-bilder")
+  }
+
   func testGlas() {
     for look in ["light", "dark"] {
       start(["LUNERA_LOOK": look])

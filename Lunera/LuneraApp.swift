@@ -47,7 +47,8 @@ final class AppState: ObservableObject {
     self.settings = settings
     self.store = store
     self.icons = icons
-    browser = Browser(settings: settings, store: store, icons: icons, dataStore: dataStore)
+    browser = Browser(settings: settings, store: store, icons: icons,
+                      previews: Previews(directory: caches.appendingPathComponent("Tabs", isDirectory: true)), dataStore: dataStore)
   }
 
   static func make() -> AppState {
@@ -74,6 +75,7 @@ extension View {
       .environmentObject(b.store)
       .environmentObject(b.icons)
       .environmentObject(b.downloads)
+      .environmentObject(b.previews)
       .environmentObject(b)
   }
 }

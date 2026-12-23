@@ -29,6 +29,15 @@ struct SettingsScreen: View {
             label(s.t("Hintergrund der Startseite", "Start page background")).padding(.top, 8)
             Segments(options: [(.stripes, s.t("Streifen", "Stripes")), (.stars, s.t("Sterne", "Stars")), (.plain, s.t("Schlicht", "Plain"))], value: $s.backdrop)
           }
+          #if !targetEnvironment(macCatalyst)
+          group(s.t("Tab-Übersicht", "Tab overview")) {
+            Segments(options: [(.list, s.t("Liste", "List")), (.images, s.t("Bilder", "Images"))],
+                     value: Binding<TabLook>(get: { s.tabLook }, set: { v in
+                       s.tabLook = v
+                       if v == .list { browser.previews.clear() }
+                     }))
+          }
+          #endif
           group(s.t("Sprache", "Language")) {
             Segments(options: [(.auto, s.t("Automatisch", "Automatic")), (.de, "Deutsch"), (.en, "English")], value: $s.lang)
           }

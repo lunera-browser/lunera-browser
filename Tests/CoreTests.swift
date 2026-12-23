@@ -50,6 +50,40 @@ final class CoreTests: XCTestCase {
     XCTAssertNil(Address.pick(from: ""))
   }
 
+  func testPreviews() throws {
+    let folder = dir.appendingPathComponent("Tabs"), p = Previews(directory: folder)
+    func files() -> [String] { (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? [] }
+    let picture = UIGraphicsImageRenderer(size: CGSize(width: 20, height: 40)).image { c in
+      UIColor.red.setFill()
+      c.fill(CGRect(x: 0, y: 0, width: 20, height: 40))
+    }
+    let open = UUID(), hidden = UUID()
+    p.put(picture, for: hidden, secret: true)
+    p.flush()
+    XCTAssertNotNil(p.image(for: hidden))
+    XCTAssertEqual(files(), [], "Privates Bild auf der Platte")
+    p.put(picture, for: open, secret: false)
+    p.flush()
+    XCTAssertEqual(files(), [open.uuidString + ".jpg"])
+    XCTAssertNotNil(Previews(directory: folder).image(for: open), "Bild fehlt nach Neustart")
+    p.keep([hidden])
+    p.flush()
+    XCTAssertEqual(files(), [])
+    XCTAssertNil(p.image(for: open))
+    XCTAssertNotNil(p.image(for: hidden))
+    p.clear()
+    XCTAssertNil(p.image(for: hidden))
+  }
+
+  func testTabLook() {
+    let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
+    defer { d.removePersistentDomain(forName: name) }
+    let s = Settings(store: d)
+    XCTAssertEqual(s.tabLook, .list)
+    s.tabLook = .images
+    XCTAssertEqual(Settings(store: d).tabLook, .images)
+  }
+
   func testTitles() {
     XCTAssertEqual(Address.title("", URL(string: "https://www.example.org/x")), "example.org")
     XCTAssertEqual(Address.title(nil, URL(string: "http://localhost:8080/")), "localhost:8080")

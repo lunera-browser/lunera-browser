@@ -6,6 +6,7 @@ enum Lang: String, CaseIterable { case auto, de, en }
 enum PageText: Int, CaseIterable {
   case small = 90, normal = 100, large = 120, larger = 140
 }
+enum TabLook: String, CaseIterable { case list, images }
 enum Backdrop: String, CaseIterable { case stripes, stars, plain }
 
 @MainActor
@@ -20,6 +21,7 @@ final class Settings: ObservableObject {
   @Published var lang: Lang { didSet { store.set(lang.rawValue, forKey: "lang") } }
   @Published var engine: Engine { didSet { store.set(engine.rawValue, forKey: "engine"); Address.engine = engine } }
   @Published var pageText: PageText { didSet { store.set(pageText.rawValue, forKey: "pageText") } }
+  @Published var tabLook: TabLook { didSet { store.set(tabLook.rawValue, forKey: "tabLook") } }
   @Published var blockAds: Bool { didSet { store.set(blockAds, forKey: "blockAds") } }
   @Published var blockTrackers: Bool { didSet { store.set(blockTrackers, forKey: "blockTrackers") } }
   @Published var allowedHosts: [String] { didSet { store.set(allowedHosts, forKey: "allowedHosts") } }
@@ -37,6 +39,7 @@ final class Settings: ObservableObject {
     engine = search
     Address.engine = search
     pageText = PageText(rawValue: store.integer(forKey: "pageText")) ?? .normal
+    tabLook = TabLook(rawValue: store.string(forKey: "tabLook") ?? "") ?? .list
     blockAds = store.object(forKey: "blockAds") as? Bool ?? true
     blockTrackers = store.object(forKey: "blockTrackers") as? Bool ?? true
     allowedHosts = store.stringArray(forKey: "allowedHosts") ?? []

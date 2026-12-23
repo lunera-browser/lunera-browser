@@ -21,7 +21,7 @@ struct RootView: View {
     ZStack {
       p.bg.ignoresSafeArea()
       if let tab = browser.current {
-        TabScreen(tab: tab, search: { searching = true }, tabs: { showTabs = true }, menu: { panel = .menu })
+        TabScreen(tab: tab, search: { searching = true }, tabs: { browser.previews.capture(tab); showTabs = true }, menu: { panel = .menu })
           .accessibilityHidden(searching)
       }
       if searching, let tab = browser.current {
