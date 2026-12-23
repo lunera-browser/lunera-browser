@@ -518,6 +518,12 @@ final class CoreTests: XCTestCase {
     XCTAssertTrue(b.makeConfiguration(for: home).websiteDataStore.isPersistent)
     b.newPrivateTab()
     XCTAssertTrue(b.isPrivate)
+    XCTAssertEqual(b.stops, [home], "Private Tabs stehen bei den Spaces")
+    b.togglePrivate()
+    XCTAssertEqual(b.spaceID, home)
+    XCTAssertTrue(b.hasPrivate, "Private Tabs gehen beim Ausschalten verloren")
+    b.togglePrivate()
+    XCTAssertTrue(b.isPrivate)
     let jar = b.makeConfiguration(for: Browser.privateID).websiteDataStore
     XCTAssertFalse(jar.isPersistent)
     XCTAssertTrue(jar === b.makeConfiguration(for: Browser.privateID).websiteDataStore)

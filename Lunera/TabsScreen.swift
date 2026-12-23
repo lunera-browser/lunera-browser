@@ -1,17 +1,33 @@
 import SwiftUI
 
-// Steht immer oben neben dem Schliessen, auch wenn es schon private Tabs gibt.
+// Steht immer oben neben dem Schliessen. Schaltet Inkognito ein und aus, offene private Tabs warten solange.
 struct PrivateButton: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
+  @Environment(\.accessibilityReduceMotion) private var still
   let done: () -> Void
 
+  private var label: String {
+    if browser.isPrivate { return s.t("Private Tabs verlassen", "Leave private tabs") }
+    return browser.hasPrivate ? s.t("Private Tabs zeigen", "Show private tabs") : s.t("Neuer privater Tab", "New private tab")
+  }
+
   var body: some View {
-    IconButton("mask", s.t("Neuer privater Tab", "New private tab")) {
-      browser.newPrivateTab()
-      done()
+    IconButton("mask", label) {
+      if browser.isPrivate || browser.hasPrivate {
+        withAnimation(Snap.motion(still)) { browser.togglePrivate() }
+      } else {
+        browser.newPrivateTab()
+        done()
+      }
     }
+    .accessibilityAddTraits(browser.isPrivate ? .isSelected : [])
     .accessibilityIdentifier("neuer-privater-tab")
+    .contextMenu {
+      if browser.hasPrivate {
+        Button(s.t("Private Tabs schließen", "Close private tabs"), role: .destructive) { browser.closePrivate() }
+      }
+    }
   }
 }
 
@@ -80,7 +96,7 @@ struct TabsScreen: View {
         .id(browser.spaceID)
         .offset(x: still ? 0 : pull * 0.25)
         .contentShape(Rectangle())
-        .simultaneousGesture(swipeSpaces)
+        .simultaneousGesture(swipeSpaces, including: browser.isPrivate ? .subviews : .all)
       }
       .safeAreaInset(edge: .bottom, spacing: 0) {
         VStack(spacing: 0) {

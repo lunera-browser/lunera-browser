@@ -240,6 +240,27 @@ final class AppTests: XCTestCase {
     need(text("grünes Licht"))
   }
 
+  // Das Zeichen neben dem Schliessen schaltet Inkognito aus und wieder ein, bei den Spaces steht es nicht.
+  func testPrivatSchalter() {
+    start(["LUNERA_COUNT": "8"])
+    need(app.buttons["tabs"]).tap()
+    need(app.buttons["neuer-privater-tab"]).tap()
+    need(text("beim Schließen verworfen"))
+    need(app.buttons["tabs"]).tap()
+    need(app.staticTexts["1 privater Tab"])
+    let home = need(app.buttons["Persönlich"]), mask = need(app.buttons["neuer-privater-tab"])
+    XCTAssertFalse(home.isSelected)
+    XCTAssertTrue(mask.isSelected)
+    XCTAssertFalse(app.buttons["Private Tabs"].exists, "Inkognito steht noch bei den Spaces")
+    shot(small + "privat-an")
+    mask.tap()
+    need(app.staticTexts["9 Tabs"])
+    XCTAssertTrue(home.isSelected)
+    shot(small + "privat-aus")
+    mask.tap()
+    need(app.staticTexts["1 privater Tab"])
+  }
+
   func testPrivat() { privat("light") }
   func testPrivatDunkel() { privat("dark") }
 
