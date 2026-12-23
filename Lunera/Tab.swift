@@ -279,7 +279,7 @@ extension Tab: WKUIDelegate {
     return view
   }
 
-  func webViewDidClose(_ w: WKWebView) { browser.close(self) }
+  func webViewDidClose(_ w: WKWebView) { browser.close(self, undo: false) }
 
   private func dialog(_ message: String, _ build: (UIAlertController) -> Void, fallback: () -> Void) {
     guard browser.current === self, let top = Browser.topController() else { return fallback() }

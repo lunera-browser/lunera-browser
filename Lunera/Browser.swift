@@ -20,6 +20,15 @@ final class Browser: ObservableObject {
   @Published private(set) var spaceID: String
   @Published private var selected: [String: UUID] = [:]
 
+  struct Closed: Identifiable {
+    let id = UUID()
+    let items: [(tab: Tab, at: Int)]
+    let space: String, selected: UUID?
+    // Startseite, die nur als Ersatz fuer den letzten Tab entstand.
+    let blank: UUID?
+  }
+  @Published private(set) var closed: Closed?
+
   init(settings: Settings, store: Store, icons: SiteIcons, dataStore: WKWebsiteDataStore) {
     self.settings = settings
     self.store = store
@@ -99,8 +108,9 @@ final class Browser: ObservableObject {
     return t
   }
 
-  func close(_ tab: Tab) {
+  func close(_ tab: Tab, undo: Bool = true) {
     let list = tabs(in: tab.space)
+    let at = tabs.firstIndex { $0 === tab } ?? 0, chosen = selected[tab.space]
     if selected[tab.space] == tab.id, let i = list.firstIndex(where: { $0 === tab }) {
       let next = i + 1 < list.count ? list[i + 1] : i > 0 ? list[i - 1] : nil
       selected[tab.space] = next?.id
@@ -108,13 +118,42 @@ final class Browser: ObservableObject {
     tab.sleep()
     tabs.removeAll { $0 === tab }
     ensureTab()
+    if undo { remember([(tab, at)], space: tab.space, selected: chosen, emptied: list.count == 1) }
     persist()
   }
 
   func closeOthers(than tab: Tab) {
+    let chosen = selected[tab.space]
     selected[tab.space] = tab.id
-    tabs.filter { $0.space == tab.space && $0 !== tab }.forEach { $0.sleep() }
+    let gone = tabs.enumerated().filter { $0.element.space == tab.space && $0.element !== tab }.map { (tab: $0.element, at: $0.offset) }
+    gone.forEach { $0.tab.sleep() }
     tabs.removeAll { $0.space == tab.space && $0 !== tab }
+    ensureTab()
+    remember(gone, space: tab.space, selected: chosen, emptied: false)
+    persist()
+  }
+
+  private func remember(_ items: [(tab: Tab, at: Int)], space: String, selected: UUID?, emptied: Bool) {
+    guard items.contains(where: { $0.tab.url != nil }) else { return }
+    let left = tabs(in: space)
+    let c = Closed(items: items, space: space, selected: selected, blank: emptied && left.count == 1 ? left[0].id : nil)
+    closed = c
+    Task { [weak self] in
+      try? await Task.sleep(nanoseconds: 7_000_000_000)
+      if self?.closed?.id == c.id { self?.closed = nil }
+    }
+  }
+
+  func undoClose() {
+    guard let c = closed else { return }
+    closed = nil
+    if let b = c.blank { tabs.removeAll { $0.id == b && $0.url == nil } }
+    let there = spaces.contains { $0.id == c.space }
+    for (tab, at) in c.items {
+      if !there { tab.space = spaceID }
+      tabs.insert(tab, at: min(at, tabs.count))
+    }
+    if there, let s = c.selected { selected[c.space] = s }
     ensureTab()
     persist()
   }

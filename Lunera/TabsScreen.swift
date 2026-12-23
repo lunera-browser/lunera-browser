@@ -31,7 +31,13 @@ struct TabsScreen: View {
         .onAppear { if let c = browser.current { scroll.scrollTo(c.id, anchor: .center) } }
         .id(browser.spaceID)
       }
-      .safeAreaInset(edge: .bottom, spacing: 0) { if GlassMode.on { glassBar } }
+      .safeAreaInset(edge: .bottom, spacing: 0) {
+        VStack(spacing: 0) {
+          ClosedNotice().padding(.horizontal, 12)
+          if GlassMode.on { glassBar }
+        }
+        .padding(.bottom, GlassMode.on || browser.closed == nil ? 0 : 8)
+      }
       if !GlassMode.on { bottom }
     }
     .background(p.bg.ignoresSafeArea())

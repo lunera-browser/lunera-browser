@@ -144,6 +144,42 @@ struct SiteRow: View {
   }
 }
 
+struct NoticeBar: View {
+  @Environment(\.palette) private var p
+  let text: String
+  var action: String?
+  var run: () -> Void = {}
+
+  var body: some View {
+    HStack(spacing: 8) {
+      Text(text).typo(.body).foregroundStyle(p.text).lineLimit(2)
+      if let action {
+        Spacer(minLength: 0)
+        Button(action: run) {
+          Text(action).typo(.body, .semibold).foregroundStyle(p.text)
+            .padding(.horizontal, 12).frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(Press())
+      }
+    }
+    .padding(.leading, 16).padding(.trailing, action == nil ? 16 : 4)
+    .frame(minHeight: 48)
+    .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), fallback: p.strong, interactive: false)
+  }
+}
+
+struct ClosedNotice: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+
+  var body: some View {
+    if let c = browser.closed {
+      NoticeBar(text: c.items.count == 1 ? s.t("Tab geschlossen", "Tab closed") : s.t("\(c.items.count) Tabs geschlossen", "\(c.items.count) tabs closed"),
+                action: s.t("Rückgängig", "Undo")) { browser.undoClose() }
+    }
+  }
+}
+
 struct Empty: View {
   @Environment(\.palette) private var p
   let text: String

@@ -27,7 +27,7 @@ struct RootView: View {
         SearchScreen(tab: tab, close: { searching = false }).transition(.opacity)
       }
     }
-    .overlay(alignment: .bottom) { notice(p) }
+    .overlay(alignment: .bottom) { if !searching { notice } }
     .animation(.easeOut(duration: 0.15), value: searching)
     .environment(\.palette, p)
     .tint(p.accent)
@@ -54,19 +54,18 @@ struct RootView: View {
   }
 
   @ViewBuilder
-  private func notice(_ p: Palette) -> some View {
-    if let n = downloads.notice {
-      Text({ () -> String in
+  private var notice: some View {
+    Group {
+      if browser.closed != nil {
+        ClosedNotice()
+      } else if let n = downloads.notice {
         switch n {
-        case .saved(let name): return s.t("Gespeichert in Dateien: \(name)", "Saved to Files: \(name)")
-        case .failed: return s.t("Der Download ist fehlgeschlagen.", "The download failed.")
+        case .saved(let name): NoticeBar(text: s.t("Gespeichert in Dateien: \(name)", "Saved to Files: \(name)"))
+        case .failed: NoticeBar(text: s.t("Der Download ist fehlgeschlagen.", "The download failed."))
         }
-      }())
-      .typo(.body).foregroundStyle(p.text).lineLimit(2)
-      .padding(.horizontal, 16).padding(.vertical, 12)
-      .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), fallback: p.strong, interactive: false)
-      .padding(.horizontal, 16).padding(.bottom, 68)
+      }
     }
+    .padding(.horizontal, 16).padding(.bottom, 68)
   }
 }
 

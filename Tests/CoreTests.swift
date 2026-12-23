@@ -108,6 +108,33 @@ final class CoreTests: XCTestCase {
     XCTAssertNil(b.current?.url)
   }
 
+  func testUndoClose() {
+    let suite = UserDefaults(suiteName: "lunera-test")!
+    suite.removePersistentDomain(forName: "lunera-test")
+    let app = AppState(defaults: suite, directory: dir, caches: dir.appendingPathComponent("i"), dataStore: .nonPersistent())
+    let b = app.browser
+    b.close(b.current!)
+    XCTAssertNil(b.closed, "Leere Startseite braucht kein Rueckgaengig")
+    let first = b.current!
+    let all = (0..<3).map { b.insertTab(after: b.tabs.last!, url: URL(string: "https://a.example/\($0)")!) }
+    b.close(all[1])
+    XCTAssertEqual(b.tabs.map(\.id), [first.id, all[0].id, all[2].id])
+    b.undoClose()
+    XCTAssertEqual(b.tabs.map(\.id), [first.id] + all.map(\.id))
+    XCTAssertNil(b.closed)
+    b.select(all[0])
+    b.closeOthers(than: all[2])
+    XCTAssertEqual(b.closed?.items.count, 3)
+    b.undoClose()
+    XCTAssertEqual(b.tabs.map(\.id), [first.id] + all.map(\.id))
+    XCTAssertEqual(b.current?.id, all[0].id)
+    for t in [first, all[0], all[1], all[2]] { b.close(t) }
+    XCTAssertEqual(b.tabs.count, 1)
+    XCTAssertNil(b.current?.url)
+    b.undoClose()
+    XCTAssertEqual(b.tabs.map(\.id), [all[2].id])
+  }
+
   func testRulesCompile() async throws {
     for (ads, trackers) in [(true, true), (true, false), (false, true)] {
       let json = try XCTUnwrap(BlockRules.json(ads: ads, trackers: trackers, allowed: ["example.org", "bücher.example", "localhost"]))
