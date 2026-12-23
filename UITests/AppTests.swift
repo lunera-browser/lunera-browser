@@ -104,6 +104,12 @@ final class AppTests: XCTestCase {
     need(button(item)).tap()
   }
 
+  // Der leere private Tab ist offen: Der Knopf fuer die Tabs nennt ihn.
+  private func needPrivate(line: UInt = #line) {
+    need(app.buttons.matching(NSPredicate(format: "identifier == 'tabs' AND value == 'Privat'")).firstMatch, line: line)
+    need(app.buttons["neue-verknuepfung"], line: line)
+  }
+
   private func close() { need(app.buttons["schliessen"].firstMatch).tap() }
   private func waitGone(_ e: XCUIElement) { XCTAssertTrue(e.waitForNonExistence(timeout: 5)) }
   private func waitClosed() { XCTAssertTrue(app.buttons["schliessen"].firstMatch.waitForNonExistence(timeout: 5)) }
@@ -244,7 +250,7 @@ final class AppTests: XCTestCase {
     start(["LUNERA_COUNT": "8"])
     need(app.buttons["tabs"]).tap()
     need(app.buttons["neuer-privater-tab"]).tap()
-    need(text("beim Schließen verworfen"))
+    needPrivate()
     need(app.buttons["tabs"]).tap()
     need(app.staticTexts["1 privater Tab"])
     let home = need(app.buttons["Persönlich"]), mask = need(app.buttons["neuer-privater-tab"])
@@ -267,7 +273,7 @@ final class AppTests: XCTestCase {
     start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8"])
     let tag = look == "dark" ? "-dunkel" : "-hell"
     menu("Neuer privater Tab")
-    need(text("beim Schließen verworfen"))
+    needPrivate()
     shot("privat-start" + tag)
     type(base + "/zweite")
     need(text("Seite zwei"))
@@ -450,7 +456,7 @@ final class AppTests: XCTestCase {
     let secret = need(app.buttons["neuer-privater-tab"]), shut = app.buttons["schliessen"].firstMatch.frame
     XCTAssertEqual(secret.frame.maxX, shut.minX, accuracy: 2, "Privater Tab steht nicht neben dem Schliessen")
     secret.tap()
-    need(text("beim Schließen verworfen"))
+    needPrivate()
     shot(small + "leiste-privat" + tag)
     app.terminate()
   }
