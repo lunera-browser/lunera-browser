@@ -421,7 +421,11 @@ final class Browser: ObservableObject {
   func share(_ url: URL) {
     guard let top = Browser.topController() else { return }
     let a = UIActivityViewController(activityItems: [url], applicationActivities: nil)
-    a.popoverPresentationController?.sourceView = top.view
+    if let place = a.popoverPresentationController {
+      place.sourceView = top.view
+      place.sourceRect = CGRect(x: top.view.bounds.midX, y: top.view.bounds.midY, width: 0, height: 0)
+      place.permittedArrowDirections = []
+    }
     top.present(a, animated: true)
   }
 

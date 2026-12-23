@@ -30,7 +30,7 @@ teil() {
 ende() {
   du -sh "$arbeit" 2>/dev/null | cut -f1 | sed 's/^/Platzbedarf: /' | tee -a aus/log/ergebnis.txt
   ablegen ios-log log
-  xcrun simctl delete Lunera-Test Lunera-Klein >/dev/null 2>&1
+  xcrun simctl delete Lunera-Test Lunera-Klein Lunera-iPad >/dev/null 2>&1
   cd /; rm -rf "$arbeit"
 }
 trap ende EXIT

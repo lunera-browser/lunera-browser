@@ -7,6 +7,7 @@ struct MenuSheet: View {
   @Environment(\.palette) private var p
   @Environment(\.dismiss) private var dismiss
   @Environment(\.barSize) private var size
+  @Environment(\.padMenu) private var padMenu
   let go: (Panel) -> Void
 
   // Sonst steht Plus in der Leiste.
@@ -52,9 +53,10 @@ struct MenuSheet: View {
         row("download", "Downloads", id: "m-downloads") { go(.downloads) }
         row("settings", s.t("Einstellungen", "Settings"), id: "m-einstellungen") { go(.settings) }
       }
-      .padding(.horizontal, 8).padding(.top, 20).padding(.bottom, 8)
+      .padding(.horizontal, 8).padding(.top, padMenu == nil ? 20 : 8).padding(.bottom, 8)
     }
     .scrollBounceBehavior(.basedOnSize)
+    .modifier(MenuFrame(height: padMenu == nil ? nil : height - 12))
     .modifier(SheetSurface())
     .presentationDetents(browser.current?.url == nil ? [.height(height)] : [.height(height), .large])
     .presentationDragIndicator(.visible)

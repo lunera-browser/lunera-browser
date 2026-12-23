@@ -101,6 +101,66 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(Settings(store: d).barLook, .buttons)
   }
 
+  func testPadLayout() {
+    func at(_ w: CGFloat, _ h: CGFloat, pad: Bool = true, compact: Bool = false, _ look: PadLook = .side) -> PadLayout {
+      .of(CGSize(width: w, height: h), pad: pad, compact: compact, look: look)
+    }
+    XCTAssertEqual(at(1180, 820), .side)
+    XCTAssertEqual(at(820, 1180), .drawer)
+    XCTAssertEqual(at(1024, 1366), .drawer)
+    XCTAssertEqual(at(899, 700), .drawer)
+    XCTAssertEqual(at(599, 1180), .phone)
+    XCTAssertEqual(at(700, 1180, compact: true), .phone)
+    XCTAssertEqual(at(1180, 820, .corner), .corner)
+    XCTAssertEqual(at(820, 1180, .corner), .corner)
+    XCTAssertEqual(at(400, 800, .corner), .phone)
+    XCTAssertEqual(at(874, 402, pad: false), .phone)
+    XCTAssertEqual(at(0, 0), .phone)
+    XCTAssertTrue(at(1180, 820).header && at(820, 1180).header)
+    XCTAssertFalse(at(400, 800).header || at(1180, 820, .corner).header)
+    // Suchleiste zwischen den Knoepfen, auch in schmalen Fenstern antippbar.
+    XCTAssertEqual(Side.field(BarSize(width: 1180), 300), 560)
+    XCTAssertEqual(Side.field(BarSize(width: 1000), 440), 412)
+    XCTAssertEqual(Side.field(BarSize(width: 820), nil), 560)
+    XCTAssertEqual(Side.field(BarSize(width: 600), nil), 368)
+    XCTAssertEqual(Side.field(BarSize(width: 600, corner: CGSize(width: 70, height: 20)), nil), 228)
+    let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
+    defer { d.removePersistentDomain(forName: name) }
+    let s = Settings(store: d)
+    XCTAssertEqual(s.padLook, .side)
+    XCTAssertTrue(s.sideOpen)
+    XCTAssertFalse(s.sideWide)
+    XCTAssertFalse(s.cornerLeft)
+    s.padLook = .corner
+    s.sideOpen = false
+    XCTAssertEqual(Settings(store: d).padLook, .corner)
+    XCTAssertFalse(Settings(store: d).sideOpen)
+  }
+
+  // Leere Startseite, ein Tab und viele: Weiterblaettern bleibt im Space.
+  func testStep() {
+    let d = UserDefaults(suiteName: "lunera-test-\(UUID().uuidString)")!
+    let app = AppState(defaults: d, directory: dir, caches: dir.appendingPathComponent("s"), dataStore: .nonPersistent())
+    let b = app.browser
+    let begin = b.current
+    b.step(1)
+    XCTAssertTrue(b.current === begin)
+    guard let first = begin, let u = URL(string: "about:blank") else { return XCTFail("kein Tab") }
+    let two = b.insertTab(after: first, url: u), three = b.insertTab(after: two, url: u)
+    b.step(1)
+    XCTAssertTrue(b.current === two)
+    b.pick(9)
+    XCTAssertTrue(b.current === three)
+    b.step(1)
+    XCTAssertTrue(b.current === first)
+    b.step(-1)
+    XCTAssertTrue(b.current === three)
+    b.pick(5)
+    XCTAssertTrue(b.current === three)
+    b.pick(1)
+    XCTAssertTrue(b.current === first)
+  }
+
   func testTabLook() {
     let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
     defer { d.removePersistentDomain(forName: name) }

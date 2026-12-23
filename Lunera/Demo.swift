@@ -19,6 +19,7 @@ enum Demo {
       if let l = env["LUNERA_LANG"] { defaults.set(l, forKey: "lang") }
       if let l = env["LUNERA_LOOK"] { defaults.set(l, forKey: "look") }
       if let l = env["LUNERA_TINT"] { defaults.set(l, forKey: "tint") }
+      if let l = env["LUNERA_PAD"] { defaults.set(l, forKey: "padLook") }
     }
     let count = Int(env["LUNERA_COUNT"] ?? "0") ?? 0
     return AppState(defaults: defaults, directory: dir, caches: dir.appendingPathComponent("symbole"), dataStore: .nonPersistent()) { _, store in

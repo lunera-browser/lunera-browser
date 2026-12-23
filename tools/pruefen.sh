@@ -6,6 +6,7 @@ rt=$(bash tools/laufzeit.sh)
 neu() { xcrun simctl create "$1" "$2" "$rt"; }
 haupt=$(neu Lunera-Test com.apple.CoreSimulator.SimDeviceType.iPhone-17)
 klein=$(neu Lunera-Klein com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation) || klein=
+ipad=$(neu Lunera-iPad "$(bash tools/ipad.sh)") || ipad=
 python3 demo/server.py 8080 >"$log/server.log" 2>&1 &
 server=$!; trap "kill $server 2>/dev/null" EXIT
 hoch() {
@@ -40,6 +41,12 @@ xcrun simctl shutdown "$haupt"
 if [ -n "$klein" ]; then
   hoch "$klein"
   lauf klein "$klein" -only-testing:LuneraUITests/AppTests/testKlein -only-testing:LuneraUITests/AppTests/testLeiste -only-testing:LuneraUITests/AppTests/testVieleSpaces || ok=1
+  xcrun simctl shutdown "$klein"
 else echo "Kleines iPhone fehlt"; ok=1; fi
+if [ -n "$ipad" ]; then
+  hoch "$ipad"
+  p=LuneraUITests/AppTests
+  lauf ipad "$ipad" -only-testing:LuneraTests -only-testing:$p/testPadLeiste -only-testing:$p/testPadEcke -only-testing:$p/testPadTastatur -only-testing:$p/testPadVoll || ok=1
+else echo "iPad fehlt"; ok=1; fi
 ls "$bilder" | wc -l
 exit $ok

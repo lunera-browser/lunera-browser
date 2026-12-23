@@ -24,6 +24,11 @@ final class Settings: ObservableObject {
   @Published var pageText: PageText { didSet { store.set(pageText.rawValue, forKey: "pageText") } }
   @Published var barLook: BarLook { didSet { store.set(barLook.rawValue, forKey: "barLook") } }
   @Published var tabLook: TabLook { didSet { store.set(tabLook.rawValue, forKey: "tabLook") } }
+  // iPad: Aufteilung, Ecke der Kurve, Seitenleiste sichtbar und mit Karten.
+  @Published var padLook: PadLook { didSet { store.set(padLook.rawValue, forKey: "padLook") } }
+  @Published var cornerLeft: Bool { didSet { store.set(cornerLeft, forKey: "cornerLeft") } }
+  @Published var sideOpen: Bool { didSet { store.set(sideOpen, forKey: "sideOpen") } }
+  @Published var sideWide: Bool { didSet { store.set(sideWide, forKey: "sideWide") } }
   @Published var blockAds: Bool { didSet { store.set(blockAds, forKey: "blockAds") } }
   @Published var blockTrackers: Bool { didSet { store.set(blockTrackers, forKey: "blockTrackers") } }
   @Published var allowedHosts: [String] { didSet { store.set(allowedHosts, forKey: "allowedHosts") } }
@@ -43,6 +48,10 @@ final class Settings: ObservableObject {
     pageText = PageText(rawValue: store.integer(forKey: "pageText")) ?? .normal
     barLook = BarLook(rawValue: store.string(forKey: "barLook") ?? "") ?? .curve
     tabLook = TabLook(rawValue: store.string(forKey: "tabLook") ?? "") ?? .images
+    padLook = PadLook(rawValue: store.string(forKey: "padLook") ?? "") ?? .side
+    cornerLeft = store.bool(forKey: "cornerLeft")
+    sideOpen = store.object(forKey: "sideOpen") as? Bool ?? true
+    sideWide = store.bool(forKey: "sideWide")
     blockAds = store.object(forKey: "blockAds") as? Bool ?? true
     blockTrackers = store.object(forKey: "blockTrackers") as? Bool ?? true
     allowedHosts = store.stringArray(forKey: "allowedHosts") ?? []

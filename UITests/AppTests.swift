@@ -626,4 +626,173 @@ final class AppTests: XCTestCase {
     shot("quer-seite")
     XCUIDevice.shared.orientation = .portrait
   }
+
+  // MARK: iPad
+
+  private func onPad(_ way: UIDeviceOrientation) throws {
+    try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "Nur iPad")
+    XCUIDevice.shared.orientation = way
+    addTeardownBlock { await MainActor.run { XCUIDevice.shared.orientation = .portrait } }
+  }
+
+  func testPadLeiste() throws {
+    for look in ["light", "dark"] {
+      try onPad(.landscapeLeft)
+      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8"])
+      let tag = look == "dark" ? "-dunkel" : "-hell"
+      need(app.buttons["suchfeld"])
+      need(app.buttons["seitenleiste"])
+      XCTAssertFalse(app.buttons["tabs"].exists, "Zweiter Knopf fuer die Tabs")
+      XCTAssertFalse(app.buttons["adressfeld"].exists, "Zweites Suchfeld auf der Startseite")
+      shot("pad-quer-start" + tag)
+      type(base + "/artikel")
+      firstPage("grünes Licht")
+      let field = need(app.buttons["adressfeld"]).frame, line = text("grünes Licht").frame
+      XCTAssertGreaterThan(line.minX, 300, "Seite unter der Seitenleiste")
+      XCTAssertGreaterThan(line.minY, field.maxY, "Seite unter der Kopfzeile")
+      XCTAssertGreaterThan(field.minX, 300)
+      XCTAssertLessThan(field.maxX, need(app.buttons["menue"]).frame.minX, "Suchleiste unter den Knoepfen")
+      app.buttons["adressfeld"].tap()
+      need(app.textFields["adresse"])
+      app.textFields["adresse"].typeText("wiki")
+      need(app.buttons["suche-start"])
+      shot("pad-quer-suche" + tag)
+      app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.45)).tap()
+      waitGone(app.textFields["adresse"])
+      need(app.buttons["Nachfrage"]).tap()
+      need(app.alerts.buttons["OK"]).tap()
+      need(text("Antwort ja"))
+      Thread.sleep(forTimeInterval: 1)
+      shot("pad-quer-seite" + tag)
+      need(app.buttons["menue"]).tap()
+      need(app.buttons["m-verlauf"])
+      shot("pad-quer-menue" + tag)
+      app.buttons["m-verlauf"].tap()
+      need(app.buttons["schliessen"])
+      shot("pad-quer-verlauf" + tag)
+      close(); waitClosed()
+      need(app.buttons["seitenleiste"]).press(forDuration: 1.2)
+      need(app.buttons["Tabs als Karten"]).tap()
+      need(button("Polarlicht"))
+      shot("pad-quer-karten" + tag)
+      app.buttons["seitenleiste"].tap()
+      need(app.buttons["tabs"])
+      waitGone(app.buttons["seitenleiste"])
+      shot("pad-quer-ohne-leiste" + tag)
+      app.buttons["tabs"].tap()
+      need(app.buttons["seitenleiste"])
+
+      XCUIDevice.shared.orientation = .portrait
+      need(app.buttons["tabs"])
+      need(text("Antwort ja"))
+      XCTAssertLessThan(need(app.buttons["adressfeld"]).frame.maxY, 110, "Suchleiste springt beim Drehen")
+      shot("pad-hoch-seite" + tag)
+      app.buttons["tabs"].tap()
+      need(app.buttons["seitenleiste"])
+      shot("pad-hoch-leiste" + tag)
+      app.buttons["seitenleiste"].tap()
+      need(app.buttons["tabs"])
+      XCUIDevice.shared.orientation = .landscapeLeft
+      need(app.buttons["seitenleiste"])
+      need(text("Antwort ja"))
+      app.terminate()
+    }
+  }
+
+  func testPadEcke() throws {
+    for look in ["light", "dark"] {
+      try onPad(.landscapeLeft)
+      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8", "LUNERA_PAD": "corner"])
+      let tag = look == "dark" ? "-dunkel" : "-hell"
+      need(app.buttons["suchfeld"])
+      XCTAssertFalse(app.buttons["seitenleiste"].exists)
+      shot("pad-ecke-start" + tag)
+      type(base + "/bunt")
+      let foot = need(app.buttons["Fuss der Seite"], 60)
+      XCTAssertTrue(foot.isHittable)
+      type(base + "/artikel")
+      firstPage("grünes Licht")
+      Thread.sleep(forTimeInterval: 1)
+      XCTAssertGreaterThan(need(app.buttons["adressfeld"]).frame.minX, app.windows.firstMatch.frame.midX, "Leiste liegt nicht rechts")
+      shot("pad-ecke-seite" + tag)
+      app.buttons["tabs"].tap()
+      need(app.buttons["neuer-tab"])
+      shot("pad-ecke-tabs" + tag)
+      close(); waitClosed()
+      XCUIDevice.shared.orientation = .portrait
+      need(app.buttons["tabs"])
+      shot("pad-ecke-hoch" + tag)
+      app.buttons["tabs"].tap()
+      need(app.buttons["neuer-tab"])
+      shot("pad-ecke-hoch-tabs" + tag)
+      close(); waitClosed()
+      menu("Einstellungen")
+      reach(app.buttons["Links"]).tap()
+      shot("pad-ecke-einstellung" + tag)
+      close(); waitClosed()
+      XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, 480, "Leiste liegt nicht links")
+      shot("pad-ecke-links" + tag)
+      menu("Seite teilen")
+      Thread.sleep(forTimeInterval: 2)
+      XCTAssertEqual(app.state, .runningForeground, "Teilen beendet die App")
+      shot("pad-ecke-teilen" + tag)
+      app.terminate()
+    }
+  }
+
+  func testPadTastatur() throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_COUNT": "3"])
+    need(app.buttons["suchfeld"])
+    app.typeKey("l", modifierFlags: .command)
+    need(app.textFields["adresse"])
+    shot("pad-suche")
+    app.typeKey(.escape, modifierFlags: [])
+    waitGone(app.textFields["adresse"])
+    type(base + "/artikel")
+    need(text("grünes Licht"), 60)
+    type(base + "/zweite")
+    need(text("Seite zwei"), 60)
+    app.typeKey("[", modifierFlags: .command)
+    need(text("grünes Licht"))
+    app.typeKey("]", modifierFlags: .command)
+    need(text("Seite zwei"))
+    app.typeKey("s", modifierFlags: [.command, .shift])
+    waitGone(app.buttons["seitenleiste"])
+    app.typeKey("s", modifierFlags: [.command, .shift])
+    need(app.buttons["seitenleiste"])
+    app.typeKey("n", modifierFlags: [.command, .shift])
+    need(app.textFields["adresse"])
+    app.typeKey(.escape, modifierFlags: [])
+    need(text("beim Schließen verworfen"))
+    shot("pad-privat")
+    app.typeKey("w", modifierFlags: .command)
+    need(text("Seite zwei"))
+    menu("Seite teilen")
+    Thread.sleep(forTimeInterval: 2)
+    XCTAssertEqual(app.state, .runningForeground, "Teilen beendet die App")
+    shot("pad-teilen")
+  }
+
+  func testPadVoll() throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_COUNT": "500", "LUNERA_SPACES": "12", "LUNERA_LOOK": "dark"])
+    need(app.buttons["seitenleiste"])
+    need(button("Startseite"))
+    shot("pad-viele")
+    for _ in 0..<3 { app.collectionViews.firstMatch.swipeDown(velocity: .fast) }
+    shot("pad-viele-oben")
+    app.terminate()
+    start()
+    need(app.buttons["seitenleiste"])
+    shot("pad-leer")
+    app.terminate()
+    start(["LUNERA_COUNT": "8"], size: "UICTContentSizeCategoryAccessibilityXL")
+    need(app.buttons["seitenleiste"])
+    shot("pad-gross")
+    XCUIDevice.shared.orientation = .portrait
+    need(app.buttons["tabs"]).tap()
+    need(app.buttons["seitenleiste"])
+    shot("pad-gross-hoch")
+  }
 }

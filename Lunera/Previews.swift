@@ -71,7 +71,7 @@ final class Previews: ObservableObject {
     guard tab.browser.settings.tabLook == .images, tab.failure == nil, let page = tab.url,
           let w = tab.view, w.window != nil, !w.isHidden, w.url != nil, w.bounds.width > 0 else { return }
     let c = WKSnapshotConfiguration()
-    c.snapshotWidth = 200
+    c.snapshotWidth = NSNumber(value: Pad.on ? 320 : 200)
     c.afterScreenUpdates = false
     let ground = (w.backgroundColor ?? .white).resolvedColor(with: w.traitCollection)
     w.takeSnapshot(with: c) { [weak self, weak tab, weak w] image, _ in

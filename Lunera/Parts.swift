@@ -48,6 +48,7 @@ struct SheetHeader<Extra: View>: View {
   @EnvironmentObject private var s: Settings
   @Environment(\.palette) private var p
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.panelClose) private var panelClose
   let title: String
   @ViewBuilder let extra: Extra
 
@@ -57,7 +58,7 @@ struct SheetHeader<Extra: View>: View {
         .accessibilityAddTraits(.isHeader)
       Spacer(minLength: 8)
       extra
-      IconButton("x", s.t("Schließen", "Close")) { dismiss() }
+      IconButton("x", s.t("Schließen", "Close")) { if let panelClose { panelClose() } else { dismiss() } }
         .accessibilityIdentifier("schliessen")
     }
     .padding(.leading, 16)
@@ -164,6 +165,7 @@ struct NoticeBar: View {
     }
     .padding(.leading, 16).padding(.trailing, action == nil ? 16 : 4)
     .frame(minHeight: 48)
+    .frame(maxWidth: Pad.on ? 480 : nil)
     .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), fallback: p.strong, interactive: false)
   }
 }

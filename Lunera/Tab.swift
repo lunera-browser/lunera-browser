@@ -33,7 +33,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   @Published private(set) var canGoBack = false
   @Published private(set) var canGoForward = false
   @Published private(set) var failure: LoadFailure?
-  @Published private(set) var desktop = false
+  // Auf dem iPad kommen Seiten wie am Computer.
+  @Published private(set) var desktop = Pad.on
 
   var lastUsed = Date.distantPast
   var typed = false
@@ -81,6 +82,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     w.uiDelegate = self
     w.allowsBackForwardNavigationGestures = true
     w.isFindInteractionEnabled = true
+    if desktop { w.customUserAgent = Browser.desktopAgent }
     w.isOpaque = false
     w.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? Palette.of(.sturm).bgPair.dark.ui : .white }
     #if DEBUG

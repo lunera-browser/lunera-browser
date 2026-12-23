@@ -5,6 +5,8 @@ struct TabsScreen: View {
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.panelClose) private var panelClose
+  @Environment(\.corner) private var corner
   @Environment(\.dynamicTypeSize) private var typeSize
   @Environment(\.barSize) private var size
   @Environment(\.accessibilityReduceMotion) private var still
@@ -37,10 +39,14 @@ struct TabsScreen: View {
 
   private var swiping: Bool { pull != 0 || Date().timeIntervalSince(swipe.last) < 0.3 }
 
+  private func finish() {
+    if let panelClose { panelClose() } else { dismiss() }
+  }
+
   private func open(_ t: Tab) {
     if swiping { return }
     browser.select(t)
-    dismiss()
+    finish()
   }
 
   private func close(_ t: Tab) {
@@ -50,6 +56,9 @@ struct TabsScreen: View {
   var body: some View {
     VStack(spacing: 0) {
       SheetHeader(title: title)
+        .padding(corner == .left ? .trailing : .leading, panelClose == nil ? 0 : 28)
+        .padding(.top, panelClose == nil ? 0 : 8)
+        .modifier(WindowCorner(on: panelClose == nil))
       ScrollViewReader { scroll in
         Group { if s.tabLook == .images { grid } else { list } }
         .onAppear { if let c = browser.current { scroll.scrollTo(c.id, anchor: .center) } }
@@ -61,13 +70,13 @@ struct TabsScreen: View {
       .safeAreaInset(edge: .bottom, spacing: 0) {
         VStack(spacing: 0) {
           if browser.closed != nil { ClosedNotice().padding(.horizontal, 16).padding(.bottom, 8) }
-          TabsBar(shift: -pull / max(size.width, 1), edit: { editing = $0 }, done: { dismiss() })
+          TabsBar(shift: -pull / max(size.width, 1), edit: { editing = $0 }, done: finish)
         }
       }
     }
     .background(p.bg.ignoresSafeArea())
     .sheet(item: $editing) { sp in
-      SpaceEditor(space: sp).data(browser).environment(\.palette, p).tint(p.accent)
+      SpaceEditor(space: sp).data(browser).environment(\.palette, p).environment(\.panelClose, nil).tint(p.accent)
     }
   }
 
@@ -90,7 +99,7 @@ struct TabsScreen: View {
     ScrollView {
       LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 280 : 150), spacing: 12)], spacing: 12) {
         ForEach(browser.spaceTabs) { t in
-          TabTile(tab: t, selected: t === browser.current, open: { open(t) }, close: { close(t) })
+          TabTile(tab: t, selected: t === browser.current, ratio: panelClose == nil ? 1.03 : 1.25, open: { open(t) }, close: { close(t) })
           .id(t.id)
         }
       }
@@ -163,6 +172,8 @@ struct TabTile: View {
   @Environment(\.palette) private var p
   @ObservedObject var tab: Tab
   let selected: Bool
+  var head: Color?
+  var ratio: CGFloat = 1.03
   let open: () -> Void, close: () -> Void
 
   private var title: String { tab.url == nil ? s.t("Startseite", "Start page") : Address.title(tab.title, tab.url) }
@@ -176,7 +187,7 @@ struct TabTile: View {
           .padding(.leading, 14).padding(.trailing, 44)
         picture
       }
-      .background(p.surface)
+      .background(head ?? p.surface)
       .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
       .contentShape(Rectangle())
     }
@@ -201,7 +212,7 @@ struct TabTile: View {
 
   private var picture: some View {
     Color.clear
-      .aspectRatio(1.03, contentMode: .fit)
+      .aspectRatio(ratio, contentMode: .fit)
       .overlay(alignment: .top) {
         if let image { Image(uiImage: image).resizable().aspectRatio(contentMode: .fill).allowsHitTesting(false) }
       }
@@ -211,14 +222,17 @@ struct TabTile: View {
   }
 }
 
-private struct TabActions: ViewModifier {
+struct TabActions: ViewModifier {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
   @ObservedObject var tab: Tab
+  // Nur wo nicht jede Zeile ein Kreuz zeigt.
+  var close: (() -> Void)?
 
   func body(content: Content) -> some View {
     content
       .contextMenu {
+        if let close { Button(s.t("Tab schließen", "Close tab"), action: close) }
         if browser.spaces.count > 1, !tab.isPrivate {
           Menu(s.t("In Space verschieben", "Move to space")) {
             ForEach(browser.spaces.filter { $0.id != tab.space }) { sp in

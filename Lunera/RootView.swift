@@ -11,26 +11,117 @@ struct RootView: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
   @EnvironmentObject private var downloads: Downloads
+  @Environment(\.horizontalSizeClass) private var width
+  @Environment(\.accessibilityReduceMotion) private var still
   @State private var panel: Panel?
   @State private var next: Panel?
   @State private var showTabs = false
   @State private var searching = false
+  // Nur iPad: Fenster, geoeffnete Tabs, Menue am Knopf, Space aus der Seitenleiste.
+  @State private var area = CGSize.zero
+  @State private var open = false
+  @State private var menuOpen = false
+  @State private var editing: Space?
+
+  private var layout: PadLayout { .of(area, pad: Pad.on, compact: width == .compact, look: s.padLook) }
+  private var sideWidth: CGFloat? { layout == .side && s.sideOpen ? (cards ? Side.cards : Side.list) : nil }
+  private var roomy: Bool { layout == .side && area.width >= 1000 && s.tabLook == .images }
+  private var cards: Bool { roomy && s.sideWide }
+
+  private func move(_ change: () -> Void) { withAnimation(still ? nil : .easeOut(duration: 0.22), change) }
+
+  private func overview() {
+    if let tab = browser.current { browser.previews.capture(tab) }
+    switch layout {
+    case .phone: showTabs = true
+    case .side: move { s.sideOpen = true }
+    case .drawer, .corner: move { open = true }
+    }
+  }
+
+  private func toggle() {
+    searching = false
+    if layout == .side, s.sideOpen { move { s.sideOpen = false } } else if open { move { open = false } } else { overview() }
+  }
+
+  private func menu() {
+    if layout == .phone { panel = .menu } else { menuOpen = true }
+  }
+
+  // Erst wenn das Menue weg ist, nimmt iOS das naechste Blatt an.
+  private func menuGone() {
+    guard next != nil else { return }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+      guard let n = next else { return }
+      next = nil
+      panel = n
+    }
+  }
+
+  private func sidebar(_ hide: @escaping () -> Void, done: @escaping () -> Void) -> some View {
+    SideBar(cards: cards, switchable: roomy, hide: hide, done: done, edit: { editing = $0 })
+  }
 
   var body: some View {
-    let p = browser.palette
+    let p = browser.palette, layout = self.layout
+    let corner: Corner? = layout == .corner ? (s.cornerLeft ? .left : .right) : nil
+    let padMenu: PadMenu? = layout == .phone ? nil
+      : PadMenu(open: $menuOpen, go: { next = $0; menuOpen = false }, gone: menuGone)
     ZStack {
       p.bg.ignoresSafeArea()
       if let tab = browser.current {
-        TabScreen(tab: tab, search: { searching = true }, tabs: { browser.previews.capture(tab); showTabs = true }, menu: { panel = .menu })
+        TabScreen(tab: tab, layout: layout, side: sideWidth, covered: open, search: { searching = true }, tabs: overview, menu: menu)
+          .accessibilityHidden(searching || open)
+      }
+      if let w = sideWidth {
+        sidebar({ move { s.sideOpen = false } }, done: {})
+          .frame(width: w)
+          .overlay(alignment: .trailing) { if roomy { SideGrip(cards: cards).offset(x: Side.gap) } }
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .transition(.move(edge: .leading))
           .accessibilityHidden(searching)
       }
+      if open, layout == .drawer {
+        Color.black.opacity(0.3).ignoresSafeArea()
+          .onTapGesture { move { open = false } }
+          .accessibilityHidden(true)
+          .transition(.opacity)
+        SideDrawer(close: { move { open = false } }) {
+          sidebar({ move { open = false } }, done: { move { open = false } })
+        }
+        .transition(.move(edge: .leading))
+      }
+      if open, layout == .corner {
+        CornerPanel(close: { move { open = false } }).transition(.move(edge: .bottom).combined(with: .opacity))
+      }
       if searching, let tab = browser.current {
-        SearchScreen(tab: tab, close: { searching = false }).transition(.opacity)
+        if layout == .phone {
+          SearchScreen(tab: tab, close: { searching = false }).id(tab.id).transition(.opacity)
+        } else {
+          SearchCard(tab: tab, layout: layout, side: sideWidth, close: { searching = false }).id(tab.id).transition(.opacity)
+        }
       }
     }
-    .overlay(alignment: .bottom) { if !searching { notice } }
+    .overlay(alignment: .bottom) { if !searching, !(open && layout == .corner) { notice } }
     .modifier(PrivateCover())
     .animation(.easeOut(duration: 0.15), value: searching)
+    .background {
+      if Pad.on {
+        GeometryReader { g in
+          Color.clear.onAppear { area = g.size }.onChange(of: g.size) { area = $0 }
+        }
+        .ignoresSafeArea()
+        Shortcuts(searching: $searching, tabs: toggle)
+      }
+    }
+    .onChange(of: layout) { l in
+      open = false
+      menuOpen = false
+      if l != .phone { showTabs = false }
+    }
+    .onChange(of: searching) { if $0 { open = false } }
+    .environment(\.corner, corner)
+    .environment(\.padMenu, padMenu)
     .environment(\.palette, p)
     .tint(p.accent)
     .fullScreenCover(isPresented: $showTabs) {
@@ -54,6 +145,9 @@ struct RootView: View {
       .environment(\.palette, p)
       .tint(p.accent)
     }
+    .background {
+      Color.clear.sheet(item: $editing) { SpaceEditor(space: $0).data(browser).environment(\.palette, p).tint(p.accent) }
+    }
     .modifier(MeasureBar())
   }
 
@@ -75,15 +169,20 @@ struct RootView: View {
         }
       }
     }
-    .modifier(AboveBar())
+    .modifier(AboveBar(layout: layout, side: sideWidth))
   }
 }
 
 struct AboveBar: ViewModifier {
   @EnvironmentObject private var s: Settings
   @Environment(\.barSize) private var size
+  var layout = PadLayout.phone
+  var side: CGFloat?
+
   func body(content: Content) -> some View {
-    content.padding(.horizontal, 16).padding(.bottom, size.inset(s.barLook) + 8)
+    content.padding(.horizontal, 16)
+      .padding(.bottom, layout.header ? 12 : size.inset(layout == .corner ? .curve : s.barLook) + 8)
+      .padding(.leading, side ?? 0)
   }
 }
 
@@ -101,11 +200,18 @@ struct TabScreen: View {
   @EnvironmentObject private var s: Settings
   @Environment(\.barSize) private var size
   @ObservedObject var tab: Tab
+  var layout = PadLayout.phone
+  // Breite der festen Seitenleiste, wenn sie steht.
+  var side: CGFloat?
+  // Die Tab-Uebersicht waechst aus der Ecke, darunter faellt die Leiste weg.
+  var covered = false
   let search: () -> Void, tabs: () -> Void, menu: () -> Void
 
   var body: some View {
     Group {
-      if GlassMode.on {
+      if Pad.on {
+        PadPage(tab: tab, layout: layout, side: side, covered: covered, search: search, sidebar: tabs, menu: menu) { inset, radius in page(inset: inset, radius: radius) } bar: { bar }
+      } else if GlassMode.on {
         ZStack(alignment: .bottom) {
           page(inset: size.inset(s.barLook)).ignoresSafeArea(.container, edges: .bottom)
           bar
@@ -122,13 +228,13 @@ struct TabScreen: View {
 
   private var bar: some View { PageBar(tab: tab, search: search, tabs: tabs, menu: menu) }
 
-  private func page(inset: CGFloat) -> some View {
+  private func page(inset: CGFloat, radius: CGFloat = 0) -> some View {
     ZStack {
-      WebHost(view: tab.url == nil ? nil : tab.view, inset: inset)
+      WebHost(view: tab.url == nil ? nil : tab.view, inset: inset, radius: radius)
       if tab.url == nil {
         StartScreen(search: search, bottom: inset == 0 ? 16 : inset + 38)
       } else if let f = tab.failure {
-        FailureScreen(tab: tab, failure: f).id(f.url)
+        FailureScreen(tab: tab, failure: f).id(f.url).clipShape(Rounded(radius: radius, corners: .topLeft))
       }
     }
   }
@@ -154,11 +260,14 @@ struct WebHost: UIViewRepresentable {
   let view: WKWebView?
   let inset: CGFloat
   var top: CGFloat = 0
+  // Runde Ecke oben links unter der Kopfzeile auf dem iPad.
+  var radius: CGFloat = 0
 
   // Verdeckt sind die Leiste und darunter der sichere Bereich des Bildschirms.
   final class Container: UIView {
     weak var web: WKWebView?
     var top: CGFloat = 0, bar: CGFloat = 0
+    private let applied = NSMapTable<WKWebView, NSNumber>.weakToStrongObjects()
 
     override func didMoveToWindow() {
       super.didMoveToWindow()
@@ -176,10 +285,18 @@ struct WebHost: UIViewRepresentable {
     }
 
     func fit() {
+      // Nur der Unterschied zaehlt, WebKit rechnet hier selbst die Tastatur dazu.
+      if Pad.on, !GlassMode.on, let web {
+        let old = CGFloat(applied.object(forKey: web)?.doubleValue ?? 0)
+        if old != bar {
+          web.scrollView.contentInset.bottom += bar - old
+          applied.setObject(NSNumber(value: Double(bar)), forKey: web)
+        }
+      }
       guard #available(iOS 26.0, *), GlassMode.on, let web, let window else { return }
       let edges = UIEdgeInsets(top: top, left: 0, bottom: bar > 0 ? bar + window.safeAreaInsets.bottom : 0, right: 0)
       guard web.obscuredContentInsets != edges else { return }
-      web.scrollView.contentInsetAdjustmentBehavior = .never
+      web.scrollView.contentInsetAdjustmentBehavior = edges == .zero ? .automatic : .never
       web.scrollView.contentInset = edges
       web.scrollView.verticalScrollIndicatorInsets = edges
       web.obscuredContentInsets = edges
@@ -189,6 +306,8 @@ struct WebHost: UIViewRepresentable {
   func makeUIView(context: Context) -> Container {
     let c = Container()
     c.clipsToBounds = true
+    c.layer.cornerCurve = .continuous
+    c.layer.maskedCorners = .layerMinXMinYCorner
     return c
   }
 
@@ -196,6 +315,7 @@ struct WebHost: UIViewRepresentable {
     c.top = top
     c.bar = inset
     c.web = view
+    if c.layer.cornerRadius != radius { c.layer.cornerRadius = radius }
     if let view, view.superview !== c {
       view.frame = c.bounds
       view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -336,14 +456,19 @@ struct SearchScreen: View {
   @Environment(\.palette) private var p
   let tab: Tab, close: () -> Void
   let filled: (Bool) -> Void
+  // Als Feld in der Kopfzeile auf dem iPad, mit der Zahl der Zeilen darunter.
+  let inline: Bool
+  let rows: (Int) -> Void
   @State private var text = ""
   @State private var original = ""
   @State private var hits: [Store.Hit] = []
   @State private var copied = false
 
-  init(tab: Tab, filled: @escaping (Bool) -> Void = { _ in }, close: @escaping () -> Void) {
+  init(tab: Tab, filled: @escaping (Bool) -> Void = { _ in }, inline: Bool = false, rows: @escaping (Int) -> Void = { _ in }, close: @escaping () -> Void) {
     self.tab = tab
     self.filled = filled
+    self.inline = inline
+    self.rows = rows
     self.close = close
     let u = tab.url?.absoluteString ?? ""
     _text = State(initialValue: u)
@@ -351,6 +476,8 @@ struct SearchScreen: View {
   }
 
   private var query: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
+  private var offersCopied: Bool { copied && (query.isEmpty || text == original) }
+  private var offersSearch: Bool { !query.isEmpty && text != original }
 
   // Erkennt nur, dass eine Adresse kopiert ist. Gelesen wird sie erst beim Antippen.
   private func lookForCopied() {
@@ -367,75 +494,100 @@ struct SearchScreen: View {
     browser.open(url)
   }
 
+  private var slim: some View {
+    HStack(spacing: 10) {
+      Icon("search", size: 18).foregroundStyle(p.text2)
+      AddressInput(text: $text, prompt: s.t("Suchen oder Adresse", "Search or address"), palette: p) { go(Address.resolve(text)) }
+      Button { if text.isEmpty { close() } else { text = "" } } label: {
+        Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel(text.isEmpty ? s.t("Abbrechen", "Cancel") : s.t("Eingabe löschen", "Clear text"))
+      .accessibilityIdentifier(text.isEmpty ? "abbrechen" : "leeren")
+    }
+    .padding(.leading, 14)
+    .frame(height: 46)
+  }
+
   var body: some View {
     VStack(spacing: 0) {
-      HStack(spacing: 4) {
-        HStack(spacing: 10) {
-          Icon("search", size: 18).foregroundStyle(p.text3)
-          AddressInput(text: $text, prompt: s.t("Suchen oder Adresse", "Search or address"), palette: p) { go(Address.resolve(text)) }
-          if !text.isEmpty {
-            Button { text = "" } label: {
-              Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 36, height: 44).contentShape(Rectangle())
-            }
-            .accessibilityLabel(s.t("Eingabe löschen", "Clear text"))
-            .accessibilityIdentifier("leeren")
-          }
-        }
-        .padding(.leading, 14)
-        .padding(.trailing, 4)
-        .frame(height: 50)
-        .background(p.field, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        Button(action: close) {
-          Text(s.t("Abbrechen", "Cancel")).typo(.body, .medium).foregroundStyle(p.text)
-            .padding(.horizontal, 8).frame(minHeight: 44).contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-      }
-      .padding(.leading, 12).padding(.trailing, 4).padding(.vertical, 8)
-      ScrollView {
-        LazyVStack(spacing: 0) {
-          if copied, query.isEmpty || text == original {
-            Button { go(Address.pick(from: UIPasteboard.general.string ?? UIPasteboard.general.url?.absoluteString ?? "")) } label: {
-              HStack(spacing: 12) {
-                Icon("copy", size: 20).foregroundStyle(p.text2).frame(width: 22)
-                Text(s.t("Kopierte Adresse öffnen", "Open copied address")).typo(.body).foregroundStyle(p.text)
-                Spacer(minLength: 0)
-              }
-              .padding(.horizontal, 12).frame(minHeight: 52).contentShape(Rectangle())
-            }
-            .buttonStyle(Press())
-          }
-          if !query.isEmpty, text != original {
-            Button { go(Address.search(query)) } label: {
-              HStack(spacing: 12) {
-                Icon("search", size: 20).foregroundStyle(p.text2).frame(width: 22)
-                VStack(alignment: .leading, spacing: 2) {
-                  Text(query).typo(.body).foregroundStyle(p.text).lineLimit(1)
-                  Text(s.t("Mit \(s.engine.name) suchen", "Search with \(s.engine.name)")).typo(.meta).foregroundStyle(p.text2)
-                }
-                Spacer(minLength: 0)
-              }
-              .padding(.horizontal, 12).frame(minHeight: 52).contentShape(Rectangle())
-            }
-            .buttonStyle(Press())
-            .accessibilityIdentifier("suche-start")
-          }
-          ForEach(hits) { h in
-            Button { go(h.url) } label: {
-              SiteRow(url: h.url, title: Address.title(h.title, h.url), detail: Address.display(h.url))
-            }
-            .buttonStyle(Press())
-          }
-        }
-        .padding(.horizontal, 8)
-      }
-      .scrollDismissesKeyboard(.interactively)
+      if inline { slim } else { wide }
+      results
     }
-    .background(p.bg.ignoresSafeArea())
+    .background((inline ? p.strong : p.bg).ignoresSafeArea())
     .onAppear(perform: lookForCopied)
     .onChange(of: text) { t in
       hits = t == original ? [] : store.suggestions(t)
       filled(!query.isEmpty && t != original)
     }
+    .onChange(of: (offersCopied ? 1 : 0) + (offersSearch ? 1 : 0) + hits.count) { rows($0) }
+  }
+
+  private var wide: some View {
+    HStack(spacing: 4) {
+      HStack(spacing: 10) {
+        Icon("search", size: 18).foregroundStyle(p.text3)
+        AddressInput(text: $text, prompt: s.t("Suchen oder Adresse", "Search or address"), palette: p) { go(Address.resolve(text)) }
+        if !text.isEmpty {
+          Button { text = "" } label: {
+            Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 36, height: 44).contentShape(Rectangle())
+          }
+          .accessibilityLabel(s.t("Eingabe löschen", "Clear text"))
+          .accessibilityIdentifier("leeren")
+        }
+      }
+      .padding(.leading, 14)
+      .padding(.trailing, 4)
+      .frame(height: 50)
+      .background(p.field, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+      Button(action: close) {
+        Text(s.t("Abbrechen", "Cancel")).typo(.body, .medium).foregroundStyle(p.text)
+          .padding(.horizontal, 8).frame(minHeight: 44).contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+    }
+    .padding(.leading, 12).padding(.trailing, 4).padding(.vertical, 8)
+    .modifier(WindowCorner())
+  }
+
+  private var results: some View {
+    ScrollView {
+      LazyVStack(spacing: 0) {
+        if offersCopied {
+          Button { go(Address.pick(from: UIPasteboard.general.string ?? UIPasteboard.general.url?.absoluteString ?? "")) } label: {
+            HStack(spacing: 12) {
+              Icon("copy", size: 20).foregroundStyle(p.text2).frame(width: 22)
+              Text(s.t("Kopierte Adresse öffnen", "Open copied address")).typo(.body).foregroundStyle(p.text)
+              Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 12).frame(minHeight: 52).contentShape(Rectangle())
+          }
+          .buttonStyle(Press())
+        }
+        if offersSearch {
+          Button { go(Address.search(query)) } label: {
+            HStack(spacing: 12) {
+              Icon("search", size: 20).foregroundStyle(p.text2).frame(width: 22)
+              VStack(alignment: .leading, spacing: 2) {
+                Text(query).typo(.body).foregroundStyle(p.text).lineLimit(1)
+                Text(s.t("Mit \(s.engine.name) suchen", "Search with \(s.engine.name)")).typo(.meta).foregroundStyle(p.text2)
+              }
+              Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 12).frame(minHeight: 52).contentShape(Rectangle())
+          }
+          .buttonStyle(Press())
+          .accessibilityIdentifier("suche-start")
+        }
+        ForEach(hits) { h in
+          Button { go(h.url) } label: {
+            SiteRow(url: h.url, title: Address.title(h.title, h.url), detail: Address.display(h.url))
+          }
+          .buttonStyle(Press())
+        }
+      }
+      .padding(.horizontal, 8).padding(.top, inline ? 4 : 0)
+    }
+    .scrollDismissesKeyboard(.interactively)
   }
 }

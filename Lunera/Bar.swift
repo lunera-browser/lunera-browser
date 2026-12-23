@@ -4,6 +4,8 @@ import UIKit
 struct BarSize: Equatable {
   // home: unten liegt der Strich zum Wischen. flat: Querformat.
   var width: CGFloat = 402, home = true, flat = false
+  // iPad-Fenster: Platz der Fensterknoepfe links oben, soweit er nicht schon frei ist.
+  var corner = CGSize.zero
 
   // Hoehe der Leiste ueber dem sicheren Bereich, bei der Kurve mit Linie.
   func inset(_ look: BarLook) -> CGFloat {
@@ -51,7 +53,7 @@ struct MeasureBar: ViewModifier {
 
   func body(content: Content) -> some View {
     content
-      .environment(\.barSize, BarSize(width: size.width, home: size.home, flat: vertical == .compact))
+      .environment(\.barSize, BarSize(width: size.width, home: size.home, flat: vertical == .compact, corner: size.corner))
       .background {
         GeometryReader { g in
           Color.clear
@@ -59,22 +61,25 @@ struct MeasureBar: ViewModifier {
             .onChange(of: g.size) { _ in read(g) }
         }
       }
+      .background { if Pad.on { CornerProbe { size.corner = $0 }.ignoresSafeArea().accessibilityHidden(true) } }
   }
 
   private func read(_ g: GeometryProxy) {
     var n = size
     if g.size.width > 0 { n.width = g.size.width }
     // Groessere Werte kommen von der Tastatur.
-    if g.safeAreaInsets.bottom < 60 { n.home = g.safeAreaInsets.bottom > 0 }
+    if g.safeAreaInsets.bottom < 40 { n.home = g.safeAreaInsets.bottom > 0 }
     if n != size { size = n }
   }
 }
 
 struct CurveShape: Shape {
   let radius: CGFloat
+  // Gespiegelt fuer die linke Ecke auf dem iPad.
+  var flip = false
 
   func path(in r: CGRect) -> Path {
-    Path { b in
+    let path = Path { b in
       b.move(to: CGPoint(x: r.minX, y: r.maxY))
       b.addLine(to: CGPoint(x: r.minX, y: r.minY + radius))
       b.addArc(center: CGPoint(x: r.minX + radius, y: r.minY + radius), radius: radius,
@@ -83,55 +88,61 @@ struct CurveShape: Shape {
       b.addLine(to: CGPoint(x: r.maxX, y: r.maxY))
       b.closeSubpath()
     }
+    return flip ? path.applying(Self.mirror(r)) : path
   }
+
+  nonisolated static func mirror(_ r: CGRect) -> CGAffineTransform { CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: r.minX + r.maxX, ty: 0) }
 }
 
 struct CurveLine: Shape {
   let radius, width: CGFloat
+  var flip = false
 
   func path(in r: CGRect) -> Path {
     let i = width / 2
-    return Path { b in
+    let path = Path { b in
       b.move(to: CGPoint(x: r.minX + i, y: r.maxY))
       b.addLine(to: CGPoint(x: r.minX + i, y: r.minY + radius))
       b.addArc(center: CGPoint(x: r.minX + radius, y: r.minY + radius), radius: radius - i,
                startAngle: .degrees(180), endAngle: .degrees(270), clockwise: false)
       b.addLine(to: CGPoint(x: r.maxX + width, y: r.minY + i))
     }
+    return flip ? path.applying(CurveShape.mirror(r)) : path
   }
 }
 
 struct CurveBar<Content: View>: View {
   @Environment(\.palette) private var p
   @Environment(\.barSize) private var size
+  @Environment(\.corner) private var corner
   var progress: Double?
   @ViewBuilder let content: Content
 
   var body: some View {
-    let k = Kurve(size)
+    let k = Kurve(size), flip = corner == .left
     HStack(spacing: 4) { content }
       .frame(maxWidth: .infinity, minHeight: 46, maxHeight: 46)
-      .padding(.leading, k.leading).padding(.trailing, 8)
+      .padding(flip ? .trailing : .leading, k.leading).padding(flip ? .leading : .trailing, 8)
       .padding(.top, k.top).padding(.bottom, k.bottom)
       .background {
         // Faengt Beruehrungen zwischen den Knoepfen ab, die Ecke links davon bleibt frei.
-        CurveShape(radius: k.radius).fill(.clear)
-          .contentShape(CurveShape(radius: k.radius))
+        CurveShape(radius: k.radius, flip: flip).fill(.clear)
+          .contentShape(CurveShape(radius: k.radius, flip: flip))
           .onTapGesture {}
           .accessibilityHidden(true)
-          .modifier(BarGlass(shape: CurveShape(radius: k.radius)))
-          .padding(.leading, k.line)
+          .modifier(BarGlass(shape: CurveShape(radius: k.radius, flip: flip)))
+          .padding(flip ? .trailing : .leading, k.line)
           .ignoresSafeArea(.container, edges: [.horizontal, .bottom])
       }
       .background {
         ZStack {
           if k.line > 0 {
             // Der Rand ist durchscheinend, darunter liegt deshalb der Grund.
-            CurveLine(radius: k.radius + k.line, width: 4).stroke(p.bg, lineWidth: 4)
-            CurveLine(radius: k.radius + k.line, width: 4).stroke(p.edge, lineWidth: 4)
+            CurveLine(radius: k.radius + k.line, width: 4, flip: flip).stroke(p.bg, lineWidth: 4)
+            CurveLine(radius: k.radius + k.line, width: 4, flip: flip).stroke(p.edge, lineWidth: 4)
           }
           if let progress {
-            CurveLine(radius: k.radius + k.line, width: 4)
+            CurveLine(radius: k.radius + k.line, width: 4, flip: flip)
               .trim(from: 0, to: 0.2 + 0.8 * max(0.05, min(1, progress)))
               .stroke(p.accent, style: StrokeStyle(lineWidth: 4, lineCap: .round))
               .animation(.linear(duration: 0.2), value: progress)
@@ -205,17 +216,18 @@ struct PageBar: View {
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   @Environment(\.barSize) private var size
+  @Environment(\.corner) private var corner
   @ObservedObject var tab: Tab
   let search: () -> Void, tabs: () -> Void, menu: () -> Void
 
   var body: some View {
-    switch s.barLook {
+    switch corner == nil ? s.barLook : .curve {
     case .curve:
       CurveBar(progress: tab.loading ? tab.progress : nil) {
         if tab.url == nil {
           Spacer(minLength: 0)
         } else {
-          address(height: 46)
+          AddressField(tab: tab, height: 46, search: search)
             .background(p.field, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
           if !size.narrow { plus }
         }
@@ -229,7 +241,7 @@ struct PageBar: View {
           Spacer(minLength: 0)
         } else {
           HStack(spacing: 0) {
-            address(height: size.tall)
+            AddressField(tab: tab, height: size.tall, search: search)
             plus
           }
           .padding(.trailing, 6)
@@ -254,6 +266,7 @@ struct PageBar: View {
     .buttonStyle(Press())
     .accessibilityLabel(s.t("Menü", "Menu"))
     .accessibilityIdentifier("menue")
+    .modifier(MenuPopover())
   }
 
   private func overview(_ side: CGFloat) -> some View {
@@ -272,19 +285,45 @@ struct PageBar: View {
     }
   }
 
+  @ViewBuilder
+  private var progress: some View {
+    if tab.loading {
+      GeometryReader { g in
+        p.accent.frame(width: g.size.width * max(0.05, tab.progress), height: 2)
+          .animation(.linear(duration: 0.2), value: tab.progress)
+      }
+      .frame(height: 2)
+      .padding(.horizontal, 18).padding(.bottom, 4)
+      .allowsHitTesting(false)
+      .accessibilityHidden(true)
+    }
+  }
+}
+
+// Rechts Neu laden, beim Laden Anhalten. Bei schmaler Anzeige steht Neu laden im Menue.
+struct AddressField: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @Environment(\.palette) private var p
+  @Environment(\.barSize) private var size
+  @ObservedObject var tab: Tab
+  let height: CGFloat
+  var centered = false
+  let search: () -> Void
+
   private var secure: Bool { browser.isSecure(tab.url) }
 
-  // Rechts Neu laden, beim Laden Anhalten. Bei schmaler Anzeige steht Neu laden im Menue.
-  private func address(height: CGFloat) -> some View {
+  var body: some View {
     HStack(spacing: 0) {
       Button(action: search) {
         HStack(spacing: 6) {
+          if centered { Spacer(minLength: 0) }
           Icon(secure ? "lock" : "warn", size: 16).foregroundStyle(p.text)
           Text(Address.display(tab.url)).typo(.body, .medium).foregroundStyle(p.text)
             .lineLimit(1).minimumScaleFactor(0.75).truncationMode(.head)
           Spacer(minLength: 0)
         }
-        .padding(.leading, 12)
+        .padding(.leading, centered ? 44 : 12)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(Rectangle())
       }
@@ -305,20 +344,6 @@ struct PageBar: View {
     }
     .frame(height: height)
     .modifier(AddressSwipe(tab: tab))
-  }
-
-  @ViewBuilder
-  private var progress: some View {
-    if tab.loading {
-      GeometryReader { g in
-        p.accent.frame(width: g.size.width * max(0.05, tab.progress), height: 2)
-          .animation(.linear(duration: 0.2), value: tab.progress)
-      }
-      .frame(height: 2)
-      .padding(.horizontal, 18).padding(.bottom, 4)
-      .allowsHitTesting(false)
-      .accessibilityHidden(true)
-    }
   }
 }
 
@@ -543,16 +568,32 @@ struct TabsBar: View {
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   @Environment(\.barSize) private var size
+  @Environment(\.panelClose) private var panelClose
   let shift: CGFloat
   let edit: (Space) -> Void, done: () -> Void
 
   var body: some View {
+    if panelClose != nil {
+      HStack(spacing: 4) { slider }
+        .frame(height: 46)
+        .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, size.home ? 24 : 12)
+        .background(p.surface)
+    } else {
+      bar
+    }
+  }
+
+  @ViewBuilder
+  private var slider: some View {
+    SpaceSlider(shift: shift, edit: edit, done: done)
+    AddButton(side: 46, radius: 16, done: done)
+  }
+
+  @ViewBuilder
+  private var bar: some View {
     switch s.barLook {
     case .curve:
-      CurveBar {
-        SpaceSlider(shift: shift, edit: edit, done: done)
-        AddButton(side: 46, radius: 16, done: done)
-      }
+      CurveBar { slider }
     case .buttons:
       ButtonsBar {
         Menu {
