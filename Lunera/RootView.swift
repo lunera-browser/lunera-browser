@@ -471,7 +471,8 @@ struct StartScreen: View {
     let room: CGFloat = max(200, min(620, size.width - 32))
     let cell: CGFloat = min(88, room / CGFloat(fit) - 4)
     return VStack(spacing: 0) {
-      Spacer(minLength: size.height * 0.08)
+      // Kein Spacer: Der bekaeme erst Platz, wenn das Muster schon alles hat.
+      Color.clear.frame(minHeight: size.height * 0.08)
       centered(fit, cell)
       if browser.isPrivate {
         Text(s.t("Verlauf und Anmeldungen aus privaten Tabs werden beim Schließen verworfen.", "History and sign-ins from private tabs are discarded when you close them."))
@@ -482,7 +483,7 @@ struct StartScreen: View {
       }
       // Fester Abstand, damit stehen die Kacheln etwas ueber der Mitte.
       Color.clear.frame(height: 24)
-      if s.backdrop == .stripes { Stripes() } else { Spacer(minLength: 0) }
+      if s.backdrop == .stripes { Stripes() } else { Color.clear }
     }
     .padding(.bottom, bottom)
     .frame(maxWidth: .infinity, minHeight: size.height)
