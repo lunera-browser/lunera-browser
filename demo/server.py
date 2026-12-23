@@ -1,5 +1,5 @@
 """Demo-Seiten fuer die Pruefung im Simulator."""
-import http.server, struct, sys, zlib
+import http.server, os, ssl, struct, subprocess, sys, tempfile, threading, zlib
 
 def png(n=96, bg=(47, 89, 128)):
     raw = b"".join(b"\0" + bytes(v for x in range(n) for v in ((249, 250, 251) if 30 < x < 66 and 30 < y < 66 else bg)) for y in range(n))
@@ -36,8 +36,21 @@ class H(http.server.BaseHTTPRequestHandler):
         if p == "/icon.png": return self.send(ICON, "image/png")
         if p == "/eigen.js": return self.send(b"1", "text/javascript")
         if p == "/datei": return self.send(b"Demo", "text/plain", [("Content-Disposition", 'attachment; filename="Reiseplan.txt"')])
+        if p == "/anmeldung":
+            if self.headers.get("Authorization") == "Basic ZGVtbzpkZW1v": return self.send("<!doctype html><meta charset=utf-8><title>Router</title><p>Angemeldet am Router</p>".encode(), "text/html; charset=utf-8")
+            return self.send(b"Anmeldung noetig", "text/plain", [("WWW-Authenticate", 'Basic realm="Router"')], 401)
         if p not in PAGES: return self.send(b"404", "text/plain", code=404)
         t, b = PAGES[p]
         self.send(f"<!doctype html><html lang=de><meta charset=utf-8><title>{t}</title>{STYLE}{b}".encode(), "text/html; charset=utf-8")
 
+def secure():
+    # Selbst erstelltes Zertifikat wie bei einem Router zu Hause, nur fuer diesen Lauf.
+    d = tempfile.mkdtemp(); k, c = os.path.join(d, "k.pem"), os.path.join(d, "c.pem")
+    subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=localhost", "-keyout", k, "-out", c], check=True, capture_output=True)
+    x = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); x.load_cert_chain(c, k)
+    s = http.server.ThreadingHTTPServer(("127.0.0.1", 8443), H); s.socket = x.wrap_socket(s.socket, server_side=True)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+
+try: secure()
+except Exception as e: print("Kein HTTPS:", e, flush=True)
 http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1]) if len(sys.argv) > 1 else 8080), H).serve_forever()

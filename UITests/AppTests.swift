@@ -174,8 +174,106 @@ final class AppTests: XCTestCase {
     need(text("grünes Licht"))
     waitGone(app.buttons["neuer-tab"])
     tapAtPlace(need(app.links["Datei laden"]))
+    need(app.alerts.buttons["Herunterladen"])
+    shot("download-frage")
+    app.alerts.buttons["Herunterladen"].tap()
     need(text("Gespeichert in Dateien: Reiseplan"))
     shot("download")
+    menu("Downloads")
+    need(button("Reiseplan"))
+    shot("download-liste")
+    button("Reiseplan").tap()
+    need(text("Demo"))
+    shot("download-vorschau")
+  }
+
+  func testGeschlossen() {
+    start()
+    type(base + "/artikel")
+    need(text("grünes Licht"))
+    need(app.buttons["tabs"]).tap()
+    need(app.buttons["Tab schließen"].firstMatch).tap()
+    need(button("Startseite"))
+    shot("tab-geschlossen")
+    need(app.buttons["Rückgängig"]).tap()
+    need(button("Polarlicht")).tap()
+    need(text("grünes Licht"))
+  }
+
+  func testPrivat() {
+    for look in ["light", "dark"] {
+      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8"])
+      let tag = look == "dark" ? "-dunkel" : "-hell"
+      menu("Neuer privater Tab")
+      need(text("beim Schließen verworfen"))
+      shot("privat-start" + tag)
+      type(base + "/zweite")
+      need(text("Seite zwei"))
+      shot("privat-seite" + tag)
+      menu("Verlauf")
+      need(button("OpenStreetMap"))
+      XCTAssertFalse(button("Zweite Seite").exists, "Privates steht im Verlauf")
+      close(); waitClosed()
+      app.buttons["tabs"].tap()
+      need(app.staticTexts["Privat"])
+      shot("privat-tabs" + tag)
+      app.buttons["Tab schließen"].firstMatch.tap()
+      need(app.staticTexts["Persönlich"])
+      XCTAssertFalse(app.buttons["Rückgängig"].exists)
+      app.terminate()
+    }
+  }
+
+  func testHeimnetz() {
+    start()
+    type("https://localhost:8443/artikel")
+    need(text("Keine sichere Verbindung"), 40)
+    need(app.buttons["Erweitert"]).tap()
+    need(app.buttons["Trotzdem öffnen"])
+    shot("zertifikat")
+    app.buttons["Trotzdem öffnen"].tap()
+    need(text("grünes Licht"), 40)
+    XCTAssertTrue("\(need(app.buttons["adressfeld"]).value ?? "")".contains("nicht sicher"))
+    shot("zertifikat-offen")
+    type(base + "/anmeldung")
+    let name = need(app.alerts.textFields.firstMatch, 40)
+    shot("anmeldung")
+    name.tap()
+    name.typeText("demo")
+    app.alerts.secureTextFields.firstMatch.tap()
+    app.alerts.secureTextFields.firstMatch.typeText("demo")
+    app.alerts.buttons["Anmelden"].tap()
+    need(text("Angemeldet am Router"), 40)
+  }
+
+  func testNeueEinstellungen() {
+    for look in ["light", "dark"] {
+      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "3"])
+      let tag = look == "dark" ? "-dunkel" : "-hell"
+      menu("Einstellungen")
+      need(app.buttons["Eigene"]).tap()
+      shot("eigene-farbe" + tag)
+      app.buttons["Sterne"].tap()
+      app.swipeUp()
+      app.buttons["Größer"].tap()
+      need(app.buttons["suchmaschine"]).tap()
+      need(app.buttons["Ecosia"]).tap()
+      shot("einstellungen-suche" + tag)
+      close(); waitClosed()
+      shot("sterne" + tag)
+      type("wiki", go: false)
+      need(text("Mit Ecosia suchen"))
+      app.buttons["leeren"].tap()
+      app.textFields["adresse"].typeText(base + "/artikel\n")
+      need(text("grünes Licht"), 40)
+      shot("text-groesser" + tag)
+      need(app.buttons["tabs"]).press(forDuration: 1.2)
+      need(app.buttons["Arbeit"])
+      shot("space-wechsel" + tag)
+      app.buttons["Arbeit"].tap()
+      need(app.buttons["suchfeld"])
+      app.terminate()
+    }
   }
 
   func testGlas() {

@@ -141,7 +141,7 @@ struct LibraryScreen: View {
             .listRowSeparator(.hidden)
             .listRowBackground(Color.clear)
             .swipeActions(edge: .trailing) {
-              Button(s.t("Aus Liste entfernen", "Remove from list")) { downloads.forget(f.id) }.tint(p.accent)
+              Button(s.t("Aus Liste entfernen", "Remove from list")) { downloads.forget(f.id) }
             }
           }
         }
