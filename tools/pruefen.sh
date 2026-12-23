@@ -25,22 +25,28 @@ lauf() {
   xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$g" -derivedDataPath dd -parallel-testing-enabled NO -resultBundlePath "aus/$n.xcresult" \
     -retry-tests-on-failure -test-iterations 2 test-without-building CODE_SIGNING_ALLOWED=NO "$@" >"$log/$n.log" 2>&1
   local r=$?
-  grep -E "Test Case .*(passed|failed)|error:|TEST |Ladezeit" "$log/$n.log" | cut -c1-600 | tee "$log/$n-kurz.txt"
+  grep -E "Test Case .*(passed|failed)|error:|TEST |Ladezeit|Filmzeit" "$log/$n.log" | cut -c1-600 | tee "$log/$n-kurz.txt"
   return $r
 }
 # Nacheinander: zwei Simulatoren zugleich haben sich auf dem Intel-Mac gegenseitig ausgebremst.
 ok=0
-lauf haupt "$haupt" -skip-testing:LuneraUITests/AppTests/testKlein -skip-testing:LuneraUITests/AppTests/testGlasFilm || ok=1
+lauf haupt "$haupt" -skip-testing:LuneraUITests/AppTests/testKlein -skip-testing:LuneraUITests/AppTests/testGlasFilm -skip-testing:LuneraUITests/FilmTests || ok=1
 if grep -q "Failed to initialize for UI testing" "$log/haupt.log"; then
   echo "Bedientests nicht gestartet, zweiter Anlauf"
   mv "$log/haupt.log" "$log/haupt-anlauf1.log"; mv aus/haupt.xcresult aus/haupt-anlauf1.xcresult
   xcrun simctl shutdown "$haupt"; hoch "$haupt"; sleep 20
-  ok=0; lauf haupt "$haupt" -skip-testing:LuneraUITests/AppTests/testKlein -skip-testing:LuneraUITests/AppTests/testGlasFilm || ok=1
+  ok=0; lauf haupt "$haupt" -skip-testing:LuneraUITests/AppTests/testKlein -skip-testing:LuneraUITests/AppTests/testGlasFilm -skip-testing:LuneraUITests/FilmTests || ok=1
 fi
-# Video vom Glas, entscheidet nicht ueber das Ergebnis.
-xcrun simctl io "$haupt" recordVideo --codec h264 --force "$bilder/glas-film.mp4" >"$log/film-aufnahme.log" 2>&1 & film=$!
-lauf film "$haupt" -only-testing:LuneraUITests/AppTests/testGlasFilm || echo "Video unvollstaendig"
-kill -INT $film 2>/dev/null; for _ in $(seq 20); do kill -0 $film 2>/dev/null || break; sleep 1; done; kill -9 $film 2>/dev/null; wait $film 2>/dev/null
+# Videos entscheiden nicht ueber das Ergebnis: film <name> <geraet> <Test>...
+film() {
+  local n=$1 g=$2 f; shift 2
+  xcrun simctl io "$g" recordVideo --codec h264 --force "$bilder/$n.mp4" >"$log/$n-aufnahme.log" 2>&1 & f=$!
+  echo "Aufnahme ab Uhr $(date +%s)" >"$log/$n-beginn.txt"
+  lauf "$n" "$g" "$@" || echo "Video unvollstaendig: $n"
+  kill -INT $f 2>/dev/null; for _ in $(seq 20); do kill -0 $f 2>/dev/null || break; sleep 1; done; kill -9 $f 2>/dev/null; wait $f 2>/dev/null
+}
+film glas-film "$haupt" -only-testing:LuneraUITests/AppTests/testGlasFilm
+film film-iphone "$haupt" -only-testing:LuneraUITests/FilmTests/testFilmIPhone -only-testing:LuneraUITests/FilmTests/testFilmIPhoneDunkel
 xcrun simctl shutdown "$haupt"
 if [ -n "$klein" ]; then
   hoch "$klein"
@@ -50,6 +56,7 @@ else echo "Kleines iPhone fehlt"; ok=1; fi
 if [ -n "$ipad" ]; then
   hoch "$ipad"
   lauf ipad "$ipad" -only-testing:LuneraTests $(nur "${ipad_zuerst[@]}" "${ipad_dann[@]}") || ok=1
+  film film-ipad "$ipad" -only-testing:LuneraUITests/FilmTests/testFilmIPad -only-testing:LuneraUITests/FilmTests/testFilmIPadDunkel
 else echo "iPad fehlt"; ok=1; fi
 ls "$bilder" | wc -l
 exit $ok
