@@ -126,9 +126,11 @@ struct Palette {
 
   // Wellen der Startseite: vier Flaechen uebereinander, jede deckt so viel.
   static let waveCover = 0.055
+  // Ganz unten liegen alle vier uebereinander.
+  static let waveSum = 1 - pow(1 - waveCover, 4)
 
   static func waved(_ g: RGBA, _ m: RGBA) -> RGBA {
-    let k = pow(1 - waveCover, 4), f = 1 - k
+    let f = waveSum, k = 1 - f
     return RGBA(g.r * k + m.r * f, g.g * k + m.g * f, g.b * k + m.b * f)
   }
 

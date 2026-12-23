@@ -233,6 +233,7 @@ struct PrivateCover: ViewModifier {
 
 struct TabScreen: View {
   @EnvironmentObject private var s: Settings
+  @Environment(\.palette) private var p
   @Environment(\.barSize) private var size
   @ObservedObject var tab: Tab
   var layout = PadLayout.phone
@@ -263,7 +264,15 @@ struct TabScreen: View {
     .modifier(DuskWatch(tab: tab, layout: layout, side: side, covered: covered))
   }
 
-  private var bar: some View { PageBar(tab: tab, search: search, tabs: tabs, menu: menu).modifier(BarLight(dusk: tab.dusk)) }
+  private var bar: some View {
+    PageBar(tab: tab, search: search, tabs: tabs, menu: menu).modifier(BarLight(dusk: tab.dusk))
+      .background {
+        // Vor iOS 26 endet die Startseite ueber der Leiste, neben der Kurve gehen die Wellen weiter.
+        if !GlassMode.on, layout == .phone, tab.url == nil, s.backdrop == .waves {
+          p.mark.opacity(Palette.waveSum).ignoresSafeArea(.container, edges: .bottom)
+        }
+      }
+  }
 
   private func page(inset: CGFloat, top: CGFloat = 0) -> some View {
     ZStack {
