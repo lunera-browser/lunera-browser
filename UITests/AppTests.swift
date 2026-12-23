@@ -943,7 +943,8 @@ final class AppTests: XCTestCase {
 
   private func fixedField(_ fixed: CGRect, _ why: String) {
     let now = need(app.buttons["adressfeld"]).frame
-    XCTAssertEqual(now.midX, app.windows.firstMatch.frame.midX, accuracy: 25, why)
+    // Der Text steht mittig. Die Flaeche zum Antippen reicht auf der leeren Seite 88 Punkte weiter nach rechts, ihre Mitte also 44.
+    XCTAssertEqual(now.midX, app.windows.firstMatch.frame.midX, accuracy: 46, why)
     XCTAssertEqual(now.minX, fixed.minX, accuracy: 1, why)
     XCTAssertEqual(now.width, fixed.width, accuracy: 1, why)
     XCTAssertEqual(now.minY, fixed.minY, accuracy: 1, why)
