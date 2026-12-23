@@ -289,7 +289,9 @@ private struct SideVeil: View {
   let width: CGFloat
 
   var body: some View {
-    let fade = Gradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.7), .init(color: .clear, location: 0.97)])
+    // Weich bis zum Rand der Leiste, sonst stehen dort gespiegelte Buchstaben.
+    let end: CGFloat = 1 - Side.gap / max(width, 1)
+    let fade = Gradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: end), .init(color: .clear, location: 1)])
     Rectangle().fill(.ultraThinMaterial)
       .mask(LinearGradient(gradient: fade, startPoint: .leading, endPoint: .trailing))
       .frame(width: width)
