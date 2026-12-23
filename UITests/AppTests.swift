@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 @MainActor
@@ -706,6 +707,21 @@ final class AppTests: XCTestCase {
     XCTAssertEqual(now.minY, fixed.minY, accuracy: 1, why)
   }
 
+  // Farbe eines Punkts auf dem Bildschirm, Werte von 0 bis 1.
+  private func colour(_ at: CGPoint) -> [CGFloat] {
+    let image = app.windows.firstMatch.screenshot().image
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    let dot = UIGraphicsImageRenderer(size: CGSize(width: 1, height: 1), format: format).image { _ in image.draw(at: CGPoint(x: -at.x, y: -at.y)) }
+    var data = [UInt8](repeating: 0, count: 4)
+    data.withUnsafeMutableBytes { raw in
+      let x = CGContext(data: raw.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
+                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+      if let c = dot.cgImage { x?.draw(c, in: CGRect(x: 0, y: 0, width: 1, height: 1)) }
+    }
+    return data.prefix(3).map { CGFloat($0) / 255 }
+  }
+
   // Startseite, Glas ueber der bunten Seite, Einklappen.
   private func padLeiste(_ look: String) throws {
     try onPad(.landscapeLeft)
@@ -726,8 +742,12 @@ final class AppTests: XCTestCase {
     XCTAssertLessThan(fixed.width, 400, "Feld zu breit")
     XCTAssertGreaterThan(fixed.minX, 292)
     XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, 292, "Menue liegt nicht in der Seitenleiste")
-    Thread.sleep(forTimeInterval: 1)
+    Thread.sleep(forTimeInterval: 3)
     shot("pad-quer-glas" + tag)
+    // Neben dem Feld beginnt die Seite direkt unter der Uhrzeit, ohne Streifen in der Farbe des Browsers.
+    let strip = colour(CGPoint(x: page.width - 60, y: fixed.midY))
+    XCTAssertGreaterThan(strip[0], 0.7, "Leerer Streifen ueber der Seite")
+    XCTAssertLessThan(max(strip[1], strip[2]), 0.4, "Leerer Streifen ueber der Seite")
     app.buttons["seitenleiste"].tap()
     need(app.buttons["tabs"])
     waitGone(app.buttons["seitenleiste"])

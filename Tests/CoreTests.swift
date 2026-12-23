@@ -33,6 +33,21 @@ final class CoreTests: XCTestCase {
     for (i, o) in cases { XCTAssertEqual(Address.resolve(i)?.absoluteString, o, i) }
   }
 
+  func testCrown() {
+    func row(_ parts: [(Int, [UInt8])]) -> [UInt8] { parts.flatMap { p in (0..<p.0).flatMap { _ in p.1 } } }
+    func parts(_ c: UIColor?) -> [CGFloat]? {
+      var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+      guard let c, c.getRed(&r, green: &g, blue: &b, alpha: &a) else { return nil }
+      return [r, g, b]
+    }
+    // Die haeufigste Farbe zaehlt, nicht das Zeichen in der Mitte.
+    let blue: [UInt8] = [0, 0, 255, 255], white: [UInt8] = [255, 255, 255, 255], none: [UInt8] = [0, 0, 0, 0]
+    XCTAssertEqual(parts(Crown.color(row([(40, blue), (24, white)]))), [0, 0, 1])
+    XCTAssertNil(Crown.color(row([(64, none)])))
+    XCTAssertNil(Crown.color(row([(20, blue), (44, none)])))
+    XCTAssertNil(Crown.color([]))
+  }
+
   func testEngines() {
     defer { Address.engine = .duckduckgo }
     for e in Engine.allCases {

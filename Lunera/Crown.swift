@@ -1,0 +1,99 @@
+import UIKit
+import WebKit
+
+// Auf dem iPad haelt die Seite ganz oben Platz fuer das schwebende Feld frei.
+// Diese Flaeche nimmt die Farbe an, mit der die Seite beginnt, sonst stuende dort ein leerer Streifen.
+@MainActor
+final class Crown {
+  private final class Sheet: UIView {
+    var changed: () -> Void = {}
+
+    override func traitCollectionDidChange(_ old: UITraitCollection?) {
+      super.traitCollectionDidChange(old)
+      if let old, old.userInterfaceStyle != traitCollection.userInterfaceStyle { changed() }
+    }
+  }
+
+  private weak var web: WKWebView?
+  private let sheet = Sheet()
+  private var round = 0
+  private var host: String?
+
+  init(_ w: WKWebView) {
+    web = w
+    sheet.isUserInteractionEnabled = false
+    // Hinter der Seite und hinter dem Zeichen fuer Neu laden.
+    sheet.layer.zPosition = -1
+    sheet.frame = CGRect(x: -2000, y: -2000, width: w.scrollView.bounds.width + 4000, height: 2000)
+    sheet.autoresizingMask = .flexibleWidth
+    w.scrollView.insertSubview(sheet, at: 0)
+    sheet.changed = { [weak self] in self?.look() }
+  }
+
+  // Eine andere Website beginnt ohne die Farbe der alten.
+  func begin(_ url: URL?) {
+    if url?.host != host { sheet.backgroundColor = nil }
+    host = url?.host
+    look()
+  }
+
+  // Mehrmals, weil Kopfzeilen oft erst nachgeladen werden.
+  func look() {
+    round += 1
+    let mine = round
+    for wait in [0.2, 0.9, 2.5] {
+      Task { [weak self] in
+        try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
+        guard let self, self.round == mine else { return }
+        self.sample()
+      }
+    }
+  }
+
+  private var top: CGFloat? {
+    guard let w = web, w.window != nil, !w.isHidden, w.bounds.width > 0 else { return nil }
+    let inset = w.scrollView.contentInset.top
+    return inset > 0 && abs(w.scrollView.contentOffset.y + inset) <= 1 ? inset : nil
+  }
+
+  private func sample() {
+    guard let w = web, let y = top else { return }
+    let c = WKSnapshotConfiguration()
+    c.rect = CGRect(x: 0, y: y, width: w.bounds.width, height: 1)
+    c.afterScreenUpdates = false
+    let mine = round
+    w.takeSnapshot(with: c) { [weak self] image, _ in
+      MainActor.assumeIsolated {
+        guard let self, self.round == mine, self.top != nil, let image = image?.cgImage else { return }
+        self.sheet.backgroundColor = Crown.color(Crown.pixels(image))
+      }
+    }
+  }
+
+  nonisolated static func pixels(_ image: CGImage) -> [UInt8] {
+    let count = 64
+    var data = [UInt8](repeating: 0, count: count * 4)
+    data.withUnsafeMutableBytes { raw in
+      guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+            let x = CGContext(data: raw.baseAddress, width: count, height: 1, bitsPerComponent: 8, bytesPerRow: count * 4,
+                              space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
+      x.draw(image, in: CGRect(x: 0, y: 0, width: count, height: 1))
+    }
+    return data
+  }
+
+  // Haeufigste Farbe. Leer, wenn die Seite dort keinen eigenen Hintergrund hat.
+  nonisolated static func color(_ data: [UInt8]) -> UIColor? {
+    var groups: [Int: [Int]] = [:]
+    var clear = 0
+    for i in stride(from: 0, to: data.count - 3, by: 4) {
+      if data[i + 3] < 250 { clear += 1; continue }
+      let key: Int = Int(data[i] >> 4) << 8 | Int(data[i + 1] >> 4) << 4 | Int(data[i + 2] >> 4)
+      groups[key, default: []].append(i)
+    }
+    guard let most = groups.max(by: { $0.value.count < $1.value.count || ($0.value.count == $1.value.count && $0.key < $1.key) })?.value,
+          most.count >= clear else { return nil }
+    func mean(_ part: Int) -> CGFloat { CGFloat(most.reduce(0) { $0 + Int(data[$1 + part]) }) / CGFloat(most.count) / 255 }
+    return UIColor(red: mean(0), green: mean(1), blue: mean(2), alpha: 1)
+  }
+}
