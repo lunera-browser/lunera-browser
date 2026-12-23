@@ -35,6 +35,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   @Published private(set) var desktop = false
 
   var lastUsed = Date.distantPast
+  var typed = false
   private(set) var view: WKWebView?
   private var interaction: Any?
   private var watchers: [AnyCancellable] = []
@@ -101,6 +102,17 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     return w
   }
 
+  // Schlafen legen, ausser es laeuft Ton, eine Aufnahme oder es steht Text in einem Feld.
+  func rest() {
+    guard let w = view, !typed, w.cameraCaptureState == .none, w.microphoneCaptureState == .none else { return }
+    w.requestMediaPlaybackState { [weak self] state in
+      MainActor.assumeIsolated {
+        guard let self, self.view === w, !self.typed, state != .playing, self.browser.current !== self else { return }
+        self.sleep()
+      }
+    }
+  }
+
   func sleep() {
     guard let w = view else { return }
     interaction = w.interactionState
@@ -110,6 +122,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     w.removeFromSuperview()
     watchers = []
     view = nil
+    typed = false
     loading = false
   }
 
@@ -246,6 +259,7 @@ extension Tab: WKNavigationDelegate {
 
   func webView(_ w: WKWebView, didCommit navigation: WKNavigation!) {
     Marks.add("Inhalt da")
+    typed = false
     guard let u = w.url, u.absoluteString != "about:blank" else { return }
     if url != u { url = u }
     if let t = w.title, !t.isEmpty { title = t }

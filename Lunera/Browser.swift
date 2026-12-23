@@ -18,6 +18,7 @@ final class Browser: ObservableObject {
   private var privateStore: WKWebsiteDataStore?
   private var lastSpace: String
   private var warm: WKWebView?
+  private let watcher = PageWatcher()
 
   @Published private(set) var spaces: [Space]
   @Published private(set) var tabs: [Tab] = []
@@ -52,6 +53,7 @@ final class Browser: ObservableObject {
     tabs = (s?.tabs ?? []).map { r in
       Tab(browser: self, id: r.id, url: r.url, title: r.title, space: list.contains { $0.id == r.space } ? r.space : list[0].id)
     }
+    watcher.browser = self
     Marks.add("Start")
     ensureTab()
     refreshBlocker(reload: false)
@@ -208,7 +210,7 @@ final class Browser: ObservableObject {
 
   func trim(_ limit: Int) {
     let live = tabs.filter { $0.view != nil && $0 !== current }.sorted { $0.lastUsed > $1.lastUsed }
-    live.dropFirst(max(0, limit - 1)).forEach { $0.sleep() }
+    live.dropFirst(max(0, limit - 1)).forEach { $0.rest() }
   }
 
   func open(_ url: URL) {
@@ -299,6 +301,7 @@ final class Browser: ObservableObject {
     c.applicationNameForUserAgent = "Version/\(major) Mobile/15E148 Safari/604.1"
     #endif
     blocker.attach(to: c.userContentController)
+    watcher.install(on: c.userContentController)
     return c
   }
 
@@ -343,6 +346,34 @@ final class Browser: ObservableObject {
     a.addAction(UIAlertAction(title: settings.t("Abbrechen", "Cancel"), style: .cancel))
     a.addAction(UIAlertAction(title: settings.t("Öffnen", "Open"), style: .default) { _ in UIApplication.shared.open(url) })
     top.present(a, animated: true)
+  }
+}
+
+// Meldet Eingaben auf Webseiten, damit Tabs mit angefangenem Text wach bleiben. Der Text selbst bleibt auf der Seite.
+@MainActor
+final class PageWatcher: NSObject, WKScriptMessageHandler {
+  private static let world = WKContentWorld.world(name: "lunera")
+  private static let script = """
+  (() => {
+    let last = 0;
+    addEventListener('input', e => {
+      if (!e.isTrusted || Date.now() - last < 1000) return;
+      last = Date.now();
+      webkit.messageHandlers.lunera.postMessage({ typed: true });
+    }, true);
+  })();
+  """
+  weak var browser: Browser?
+
+  func install(on c: WKUserContentController) {
+    c.add(self, contentWorld: PageWatcher.world, name: "lunera")
+    c.addUserScript(WKUserScript(source: PageWatcher.script, injectionTime: .atDocumentStart, forMainFrameOnly: false, in: PageWatcher.world))
+  }
+
+  func userContentController(_ c: WKUserContentController, didReceive message: WKScriptMessage) {
+    guard let body = message.body as? [String: Any], let w = message.webView,
+          let tab = browser?.tabs.first(where: { $0.view === w }) else { return }
+    if body["typed"] != nil { tab.typed = true }
   }
 }
 
