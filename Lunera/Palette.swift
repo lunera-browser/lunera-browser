@@ -84,12 +84,12 @@ struct Pair {
 }
 
 struct Palette {
-  let tint: Tint
   let bgPair, surfacePair, strongPair, fieldPair, raisedPair, edgePair, textPair, text2Pair, text3Pair, accentPair: Pair
 
   let bg, surface, strong, field, raised, edge, text, text2, text3, accent, mark, danger: Color
 
   static let markPair = Pair(0x3F4A52, 0xB9C3CA)
+  static let privat = Palette(nil)
   static let dangerPair = Pair(0xA3231A, 0xFFA59C)
   private static var cache: [Tint: Palette] = [:]
 
@@ -100,11 +100,22 @@ struct Palette {
     return p
   }
 
-  init(_ tint: Tint) {
-    self.tint = tint
-    let (h, s, sl) = tint.values
+  // Ohne Farbton: das Violett der privaten Tabs.
+  init(_ tint: Tint?) {
+    let (h, s, sl) = tint?.values ?? (270, 30, 45)
     func c(_ s: Double, _ l: Double) -> RGBA { RGBA(h: h, s: s, l: l) }
     switch tint {
+    case nil:
+      bgPair = Pair(0xE7DDF1, 0x1E1527)
+      surfacePair = Pair(0xF2ECF8, 0x261B31)
+      strongPair = Pair(0xFCFAFF, 0x30233D)
+      fieldPair = Pair(0xDBCDEA, 0x33263F)
+      raisedPair = Pair(0xFCFAFF, 0x523F66)
+      edgePair = Pair(RGBA(60 / 255, 25 / 255, 95 / 255, 0.15), RGBA(hex: 0x43354F))
+      textPair = Pair(0x1D1428, 0xEFE8F6)
+      text2Pair = Pair(0x3F3152, 0xCDBFE0)
+      text3Pair = Pair(0x56466B, 0xB09FC6)
+      accentPair = Pair(0x6A3FA0, 0xC9AAF2)
     case .sturm:
       bgPair = Pair(0xE1E6EA, 0x12171C)
       surfacePair = Pair(0xEEF1F3, 0x181D23)

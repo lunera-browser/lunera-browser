@@ -13,11 +13,17 @@ final class Browser: ObservableObject {
   let icons: SiteIcons
   let downloads: Downloads
   private let dataStore: WKWebsiteDataStore
+  static let privateID = "#privat"
+  // Lebt nur, solange private Tabs offen sind, und wird nie gespeichert.
+  private var privateStore: WKWebsiteDataStore?
+  private var lastSpace: String
   private var warm: WKWebView?
 
   @Published private(set) var spaces: [Space]
   @Published private(set) var tabs: [Tab] = []
-  @Published private(set) var spaceID: String
+  @Published private(set) var spaceID: String {
+    didSet { if spaceID != Browser.privateID { lastSpace = spaceID } }
+  }
   @Published private var selected: [String: UUID] = [:]
 
   struct Closed: Identifiable {
@@ -39,7 +45,9 @@ final class Browser: ObservableObject {
     var list = s?.spaces ?? []
     if list.isEmpty { list = [Space(id: Space.homeID, icon: "home")] }
     spaces = list
-    spaceID = list.contains { $0.id == s?.current } ? s!.current : list[0].id
+    let begin = list.contains { $0.id == s?.current } ? s!.current : list[0].id
+    lastSpace = begin
+    spaceID = begin
     selected = s?.selected ?? [:]
     tabs = (s?.tabs ?? []).map { r in
       Tab(browser: self, id: r.id, url: r.url, title: r.title, space: list.contains { $0.id == r.space } ? r.space : list[0].id)
@@ -76,6 +84,10 @@ final class Browser: ObservableObject {
   }
 
   private func ensureTab() {
+    if tabs(in: Browser.privateID).isEmpty {
+      privateStore = nil
+      if isPrivate { spaceID = lastSpace }
+    }
     if spaceTabs.isEmpty {
       let t = Tab(browser: self, space: spaceID)
       tabs.append(t)
@@ -99,9 +111,35 @@ final class Browser: ObservableObject {
     select(t)
   }
 
+  var isPrivate: Bool { spaceID == Browser.privateID }
+  var palette: Palette { isPrivate ? .privat : .of(settings.tint) }
+  var spaceName: String { isPrivate ? settings.t("Privat", "Private") : name(space) }
+
+  func newPrivateTab() {
+    if let blank = tabs(in: Browser.privateID).first(where: { $0.url == nil && $0.view == nil }) { return select(blank) }
+    let t = Tab(browser: self, space: Browser.privateID)
+    tabs.append(t)
+    select(t)
+  }
+
+  func closePrivate() {
+    let gone = tabs(in: Browser.privateID)
+    gone.forEach { $0.sleep() }
+    tabs.removeAll { $0.space == Browser.privateID }
+    selected[Browser.privateID] = nil
+    ensureTab()
+    persist()
+  }
+
+  // Oeffnet ausserhalb der privaten Tabs.
+  func newNormalTab(_ url: URL? = nil) {
+    if isPrivate { spaceID = lastSpace }
+    newTab(url)
+  }
+
   @discardableResult
-  func insertTab(after tab: Tab, url: URL? = nil) -> Tab {
-    let t = Tab(browser: self, url: url, title: "", space: tab.space)
+  func insertTab(after tab: Tab, url: URL? = nil, private secret: Bool = false) -> Tab {
+    let t = Tab(browser: self, url: url, title: "", space: secret ? Browser.privateID : tab.space)
     let i = tabs.firstIndex { $0 === tab } ?? tabs.count - 1
     tabs.insert(t, at: i + 1)
     persist()
@@ -134,7 +172,7 @@ final class Browser: ObservableObject {
   }
 
   private func remember(_ items: [(tab: Tab, at: Int)], space: String, selected: UUID?, emptied: Bool) {
-    guard items.contains(where: { $0.tab.url != nil }) else { return }
+    guard space != Browser.privateID, items.contains(where: { $0.tab.url != nil }) else { return }
     let left = tabs(in: space)
     let c = Closed(items: items, space: space, selected: selected, blank: emptied && left.count == 1 ? left[0].id : nil)
     closed = c
@@ -186,7 +224,7 @@ final class Browser: ObservableObject {
   }
 
   func select(space id: String) {
-    guard spaces.contains(where: { $0.id == id }) else { return }
+    guard spaces.contains(where: { $0.id == id }) || (id == Browser.privateID && !tabs(in: id).isEmpty) else { return }
     spaceID = id
     ensureTab()
     persist()
@@ -212,6 +250,7 @@ final class Browser: ObservableObject {
     tabs.filter { $0.space == s.id }.forEach { $0.space = target.id }
     selected[s.id] = nil
     spaces.removeAll { $0.id == s.id }
+    if lastSpace == s.id { lastSpace = target.id }
     if spaceID == s.id { spaceID = target.id }
     ensureTab()
     persist()
@@ -241,9 +280,16 @@ final class Browser: ObservableObject {
 
   // MARK: Web
 
-  func makeConfiguration() -> WKWebViewConfiguration {
+  private func cookies(for space: String) -> WKWebsiteDataStore {
+    guard space == Browser.privateID else { return dataStore }
+    let s = privateStore ?? .nonPersistent()
+    privateStore = s
+    return s
+  }
+
+  func makeConfiguration(for space: String) -> WKWebViewConfiguration {
     let c = WKWebViewConfiguration()
-    c.websiteDataStore = dataStore
+    c.websiteDataStore = cookies(for: space)
     c.allowsInlineMediaPlayback = true
     c.ignoresViewportScaleLimits = true
     let major = UIDevice.current.systemVersion.split(separator: ".").prefix(2).joined(separator: ".")
@@ -267,7 +313,8 @@ final class Browser: ObservableObject {
   // MARK: Sitzung
 
   func persist() {
-    store.saveSession(Session(spaces: spaces, tabs: tabs.map(\.record), current: spaceID, selected: selected))
+    let kept = tabs.filter { !$0.isPrivate }.map(\.record)
+    store.saveSession(Session(spaces: spaces, tabs: kept, current: lastSpace, selected: selected.filter { $0.key != Browser.privateID }))
   }
 
   // MARK: Systemdialoge

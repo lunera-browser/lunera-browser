@@ -20,7 +20,7 @@ struct LuneraApp: App {
       root
         .data(app.browser)
         .onAppear { app.settings.applyLook() }
-        .onOpenURL { if ["http", "https"].contains($0.scheme?.lowercased() ?? "") { app.browser.newTab($0) } }
+        .onOpenURL { if ["http", "https"].contains($0.scheme?.lowercased() ?? "") { app.browser.newNormalTab($0) } }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
           app.browser.trim(1)
         }

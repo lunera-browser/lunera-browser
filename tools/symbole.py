@@ -7,6 +7,10 @@ from PIL import Image, ImageDraw
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAMES = "back forward reload x tabs plus dots settings bookmark star history globe lock trash edit check home layers shield external upload copy info chevronRight broom warn search monitor palette translate contrast sidebar".split()
 
+# Symbole, die nur die Fassungen fuer das Handy haben.
+EXTRA = {"mask": '<path fill="none" d="M4 10H20M7 10L9 5H15L17 10M10.5 15H13.5"/><circle fill="none" cx="8" cy="15.5" r="2.5"/><circle fill="none" cx="16" cy="15.5" r="2.5"/>',
+         "download": '<path fill="none" d="M12 4V15M8 11L12 15L16 11M5 19.5H19"/>'}
+
 def tokens(d):
     i, out, cmd, n = 0, [], None, 0
     num = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
@@ -113,6 +117,7 @@ def stroke(d, p, k, ox, oy, w, col):
 if __name__ == "__main__":
     src, js = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]).read_text("utf8")
     icons = {n: shapes((src / f"{n}.svg").read_text("utf8")) for n in NAMES}
+    icons |= {n: shapes(f'<svg viewBox="0 0 24 24">{b}</svg>') for n, b in EXTRA.items()}
     block = js[js.index("  ICONS: {"):js.index("EMOJI_ICONS")]
     space = {k: shapes(f'<svg viewBox="0 0 24 24">{b}</svg>') for k, b in re.findall(r"^\s+(\w+): \[\"[^\"]+\", '([^']+)'\]", block, re.M)}
     out = "// Erzeugt von tools/symbole.py, nicht von Hand aendern.\nenum IconData {\n  static let ui: [String: String] = [\n"

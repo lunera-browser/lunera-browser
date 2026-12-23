@@ -49,6 +49,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     self.space = space
   }
 
+  var isPrivate: Bool { space == Browser.privateID }
   var record: TabRecord { TabRecord(id: id, url: url, title: title, space: space) }
 
   // MARK: Ansicht
@@ -56,7 +57,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   func activate() {
     lastUsed = Date()
     guard view == nil, let url else { return }
-    let w = attach(WKWebView(frame: .zero, configuration: browser.makeConfiguration()))
+    let w = attach(WKWebView(frame: .zero, configuration: browser.makeConfiguration(for: space)))
     if let interaction {
       w.interactionState = interaction
       self.interaction = nil
@@ -115,7 +116,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private func retitled(_ t: String?) {
     guard let t, !t.isEmpty, t != title else { return }
     title = t
-    if let url { browser.store.retitle(url, t) }
+    if let url, !isPrivate { browser.store.retitle(url, t) }
     browser.persist()
   }
 
@@ -123,7 +124,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     guard let u, u != url, u.absoluteString != "about:blank", failure == nil else { return }
     let inPage = view?.isLoading == false
     url = u
-    if inPage { browser.store.visited(u, title: title) }
+    if inPage, !isPrivate { browser.store.visited(u, title: title) }
     browser.persist()
   }
 
@@ -248,12 +249,12 @@ extension Tab: WKNavigationDelegate {
     guard let u = w.url, u.absoluteString != "about:blank" else { return }
     if url != u { url = u }
     if let t = w.title, !t.isEmpty { title = t }
-    browser.store.visited(u, title: title)
+    if !isPrivate { browser.store.visited(u, title: title) }
     browser.persist()
   }
 
   func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
-    browser.icons.fetch(from: w)
+    if !isPrivate { browser.icons.fetch(from: w) }
   }
 
   func webView(_ w: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { failed(error) }
@@ -324,6 +325,9 @@ extension Tab: WKUIDelegate {
         },
         UIAction(title: s.t("Im Hintergrund öffnen", "Open in background")) { _ in
           self.browser.insertTab(after: self, url: link)
+        },
+        UIAction(title: s.t("In privatem Tab öffnen", "Open in private tab")) { _ in
+          self.browser.select(self.browser.insertTab(after: self, url: link, private: true))
         },
         UIAction(title: s.t("Adresse kopieren", "Copy address")) { _ in UIPasteboard.general.url = link },
         UIAction(title: s.t("Teilen", "Share")) { _ in self.browser.share(link) },

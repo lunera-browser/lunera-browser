@@ -11,7 +11,8 @@ struct MenuSheet: View {
   var body: some View {
     ScrollView {
       VStack(spacing: 0) {
-        row("plus", s.t("Neuer Tab", "New tab")) { browser.newTab() }
+        row("plus", s.t("Neuer Tab", "New tab")) { browser.newNormalTab() }
+        row("mask", s.t("Neuer privater Tab", "New private tab")) { browser.newPrivateTab() }
         if let tab = browser.current, let url = tab.url {
           let marked = store.bookmark(for: url) != nil
           row("bookmark", marked ? s.t("Lesezeichen entfernen", "Remove bookmark") : s.t("Lesezeichen hinzufügen", "Add bookmark")) {
@@ -38,7 +39,7 @@ struct MenuSheet: View {
     }
     .scrollBounceBehavior(.basedOnSize)
     .modifier(SheetSurface())
-    .presentationDetents(browser.current?.url == nil ? [.height(270)] : [.height(530), .large])
+    .presentationDetents(browser.current?.url == nil ? [.height(318)] : [.height(578), .large])
     .presentationDragIndicator(.visible)
   }
 

@@ -16,7 +16,7 @@ struct MacRoot: View {
   private var lead: CGFloat { sidebar ? sideWidth : 0 }
 
   var body: some View {
-    let p = Palette.of(s.tint)
+    let p = browser.palette
     ZStack(alignment: .topLeading) {
       p.bg
       if let tab = browser.current {
@@ -266,7 +266,7 @@ private struct MacSidebar: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      Text(browser.name(browser.space)).typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1)
+      Text(browser.spaceName).typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1)
         .padding(.leading, 14).padding(.top, 44).padding(.bottom, 8)
       ScrollView {
         LazyVStack(spacing: 2) {

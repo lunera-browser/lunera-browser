@@ -9,8 +9,10 @@ struct TabsScreen: View {
 
   var body: some View {
     VStack(spacing: 0) {
-      SheetHeader(title: browser.name(browser.space)) {
-        IconButton("edit", s.t("Space bearbeiten", "Edit space")) { editing = browser.space }
+      SheetHeader(title: browser.spaceName) {
+        if !browser.isPrivate {
+          IconButton("edit", s.t("Space bearbeiten", "Edit space")) { editing = browser.space }
+        }
       }
       ScrollViewReader { scroll in
         List {
@@ -46,14 +48,42 @@ struct TabsScreen: View {
     }
   }
 
+  private var newLabel: String { browser.isPrivate ? s.t("Neuer privater Tab", "New private tab") : s.t("Neuer Tab", "New tab") }
+
+  private func add() {
+    if browser.isPrivate { browser.newPrivateTab() } else { browser.newTab() }
+    dismiss()
+  }
+
+  private var hasPrivate: Bool { !browser.tabs(in: Browser.privateID).isEmpty }
+
+  private var mask: some View {
+    Button {
+      if hasPrivate { browser.select(space: Browser.privateID) } else {
+        browser.newPrivateTab()
+        dismiss()
+      }
+    } label: {
+      Icon("mask").foregroundStyle(p.text).frame(width: 44, height: 44)
+        .background(browser.isPrivate ? p.text.opacity(0.12) : .clear, in: RoundedRectangle(cornerRadius: GlassMode.on ? 22 : 10, style: .continuous))
+        .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel(hasPrivate ? s.t("Private Tabs", "Private tabs") : s.t("Neuer privater Tab", "New private tab"))
+    .accessibilityAddTraits(browser.isPrivate ? .isSelected : [])
+    .accessibilityIdentifier("privat")
+    .contextMenu {
+      if hasPrivate {
+        Button(s.t("Private Tabs schließen", "Close private tabs"), role: .destructive) { browser.closePrivate() }
+      }
+    }
+  }
+
   private var glassBar: some View {
     GlassGroup {
       HStack(spacing: 8) {
         spaces.glass(Capsule(), interactive: false)
-        IconButton("plus", s.t("Neuer Tab", "New tab")) {
-          browser.newTab()
-          dismiss()
-        }
+        IconButton("plus", newLabel) { add() }
         .accessibilityIdentifier("neuer-tab")
         .frame(width: 52, height: 52)
         .glass(Circle())
@@ -65,13 +95,10 @@ struct TabsScreen: View {
 
   private var bottom: some View {
     VStack(spacing: 0) {
-      Button {
-        browser.newTab()
-        dismiss()
-      } label: {
+      Button(action: add) {
         HStack(spacing: 12) {
           Icon("plus")
-          Text(s.t("Neuer Tab", "New tab")).typo(.body, .medium)
+          Text(newLabel).typo(.body, .medium)
           Spacer(minLength: 0)
         }
         .foregroundStyle(p.text)
@@ -108,6 +135,7 @@ struct TabsScreen: View {
         }
         .onAppear { scroll.scrollTo(browser.spaceID) }
       }
+      mask
       IconButton("layers", s.t("Neuer Space", "New space")) { editing = Space() }
         .accessibilityIdentifier("neuer-space")
         .padding(.trailing, 8)
@@ -162,7 +190,7 @@ struct TabRow: View {
     }
     .background(selected ? p.strong : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     .contextMenu {
-      if browser.spaces.count > 1 {
+      if browser.spaces.count > 1, !tab.isPrivate {
         Menu(s.t("In Space verschieben", "Move to space")) {
           ForEach(browser.spaces.filter { $0.id != tab.space }) { sp in
             Button(browser.name(sp)) { browser.move(tab, to: sp.id) }

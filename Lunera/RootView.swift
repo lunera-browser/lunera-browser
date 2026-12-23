@@ -16,7 +16,7 @@ struct RootView: View {
   @State private var searching = false
 
   var body: some View {
-    let p = Palette.of(s.tint)
+    let p = browser.palette
     ZStack {
       p.bg.ignoresSafeArea()
       if let tab = browser.current {
@@ -322,6 +322,10 @@ struct StartScreen: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("suchfeld")
+            if browser.isPrivate {
+              Text(s.t("Verlauf und Anmeldungen aus privaten Tabs werden beim Schließen verworfen.", "History and sign-ins from private tabs are discarded when you close them."))
+                .typo(.body).foregroundStyle(p.text2).multilineTextAlignment(.center)
+            }
             if !store.bookmarks.isEmpty {
               LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4, alignment: .top), count: 4), spacing: 8) {
                 ForEach(store.bookmarks.prefix(8)) { b in tile(b) }

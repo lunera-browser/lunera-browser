@@ -39,8 +39,7 @@ final class CoreTests: XCTestCase {
   }
 
   func testContrast() {
-    for t in Tint.allCases {
-      let p = Palette.of(t)
+    for (t, p) in Tint.allCases.map({ ($0.rawValue, Palette.of($0)) }) + [("privat", .privat)] {
       for dark in [false, true] {
         let grounds = [p.bgPair, p.surfacePair, p.strongPair, p.fieldPair].map { $0.value(dark: dark) }
         for (n, c) in [("text", p.textPair), ("text2", p.text2Pair)] {
@@ -106,6 +105,37 @@ final class CoreTests: XCTestCase {
     b.close(b.current!)
     XCTAssertEqual(b.spaceTabs.count, 1)
     XCTAssertNil(b.current?.url)
+  }
+
+  func testPrivate() {
+    let suite = UserDefaults(suiteName: "lunera-test")!
+    suite.removePersistentDomain(forName: "lunera-test")
+    let app = AppState(defaults: suite, directory: dir, caches: dir.appendingPathComponent("i"), dataStore: .default())
+    let b = app.browser, home = b.spaceID
+    XCTAssertTrue(b.makeConfiguration(for: home).websiteDataStore.isPersistent)
+    b.newPrivateTab()
+    XCTAssertTrue(b.isPrivate)
+    let jar = b.makeConfiguration(for: Browser.privateID).websiteDataStore
+    XCTAssertFalse(jar.isPersistent)
+    XCTAssertTrue(jar === b.makeConfiguration(for: Browser.privateID).websiteDataStore)
+    b.insertTab(after: b.current!, url: URL(string: "https://geheim.example/")!)
+    XCTAssertEqual(b.spaceTabs.count, 2)
+    app.store.flush()
+    let saved = app.store.loadSession()
+    XCTAssertEqual(saved?.current, home)
+    XCTAssertEqual(saved?.tabs.count, 1)
+    XCTAssertNil(saved?.selected[Browser.privateID])
+    b.close(b.spaceTabs[1])
+    XCTAssertNil(b.closed, "Private Tabs kommen nicht zurueck")
+    b.newNormalTab()
+    XCTAssertEqual(b.spaceID, home)
+    b.select(space: Browser.privateID)
+    b.close(b.current!)
+    XCTAssertEqual(b.spaceID, home)
+    b.newPrivateTab()
+    XCTAssertFalse(jar === b.makeConfiguration(for: Browser.privateID).websiteDataStore, "Anmeldungen muessen weg sein")
+    b.closePrivate()
+    XCTAssertEqual(b.tabs.count, 1)
   }
 
   func testUndoClose() {
