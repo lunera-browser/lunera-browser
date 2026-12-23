@@ -1,0 +1,753 @@
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-23 06:50:46.845 system_profiler[1375:7417] Device PreExisted [00000001000002e8] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 06:50:50 DMG-Fenster hell ==
+240, 450, 900, 870, Lunera
+
+== 06:51:09 DMG-Fenster dunkel ==
+240, 450, 900, 870, Lunera
+
+== 06:51:30 Start aus der DMG ==
+Hinweis nach 12 s
+TEXT: Move Lunera to the Applications folder?
+TEXT: Lunera is running from the disk image. The copy in the Applications folder stays on your Mac after you eject it.
+KNOPF: Move to Applications
+KNOPF: Not Now
+
+== 06:51:51 Nicht jetzt ==
+button Not Now of window 1 of application process lumen
+ls: /Applications/Lunera.app: No such file or directory
+2042 /Volumes/Lunera/Lunera.app/Contents/MacOS/lumen
+
+== 06:52:15 In Programme bewegen ==
+button Move to Applications of window 1 of application process lumen
+/Applications/Lunera.app
+2606 /Volumes/Lunera/Lunera.app/Contents/MacOS/lumen
+2885 /private/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/AppTranslocation/1D591EB5-8D3C-4F90-B419-792EB866DD06/d/Lunera.app/Contents/MacOS/lumen
+codesign: 0
+com.apple.quarantine
+
+== 06:54:07 Vorhandene App bleibt ==
+Hinweis nach 5 s
+TEXT: Open Lunera from the Applications folder?
+TEXT: Lunera is already in your Applications folder. To replace it with this version, quit Lunera and drag it to Applications in the disk image window.
+KNOPF: Open Installed App
+KNOPF: Continue Here
+button Continue Here of window 1 of application process lumen
+OK: nicht ueberschrieben
+
+== 06:54:32 Download-Schutz bleibt ==
+button Open Installed App of window 1 of application process lumen
+OK: Merkmal noch da (0083;6b2b7028;Safari;083B96BA-A3AB-4CE3-857A-D679BB10F687)
+"disk2" ejected.
+
+== 06:55:42 Einfuehrung ==
+   einfuehrung-1-hell-de
+   einfuehrung-2-hell-de
+   einfuehrung-3-hell-de
+   einfuehrung-4-hell-de
+   einfuehrung-5-hell-de
+   einfuehrung-5-import-hell-de
+   einfuehrung-6-hell-de
+   einfuehrung-7-hell-de
+   einfuehrung-8-hell-de
+   einfuehrung-9-hell-de
+   einfuehrung-10-hell-de
+   einfuehrung-11-hell-de
+   einstellungen-tasten-hell-de
+   einstellungen-ende-hell-de
+Ende: 0
+   einfuehrung-1-dunkel-de
+   einfuehrung-2-dunkel-de
+   einfuehrung-3-dunkel-de
+   einfuehrung-4-dunkel-de
+   einfuehrung-5-dunkel-de
+   einfuehrung-5-import-dunkel-de
+   einfuehrung-6-dunkel-de
+   einfuehrung-7-dunkel-de
+   einfuehrung-8-dunkel-de
+   einfuehrung-9-dunkel-de
+   einfuehrung-10-dunkel-de
+   einfuehrung-11-dunkel-de
+   einstellungen-tasten-dunkel-de
+   einstellungen-ende-dunkel-de
+Ende: 0
+   einfuehrung-1-hell-en
+   einfuehrung-2-hell-en
+   einfuehrung-3-hell-en
+   einfuehrung-4-hell-en
+   einfuehrung-5-hell-en
+   einfuehrung-5-import-hell-en
+   einfuehrung-6-hell-en
+   einfuehrung-7-hell-en
+   einfuehrung-8-hell-en
+   einfuehrung-9-hell-en
+   einfuehrung-10-hell-en
+   einfuehrung-11-hell-en
+   einstellungen-tasten-hell-en
+   einstellungen-ende-hell-en
+Ende: 0
+   einfuehrung-1-dunkel-en
+   einfuehrung-2-dunkel-en
+   einfuehrung-3-dunkel-en
+   einfuehrung-4-dunkel-en
+   einfuehrung-5-dunkel-en
+   einfuehrung-5-import-dunkel-en
+   einfuehrung-6-dunkel-en
+   einfuehrung-7-dunkel-en
+   einfuehrung-8-dunkel-en
+   einfuehrung-9-dunkel-en
+   einfuehrung-10-dunkel-en
+   einfuehrung-11-dunkel-en
+   einstellungen-tasten-dunkel-en
+   einstellungen-ende-dunkel-en
+Ende: 0
+nl: 0
+fr: 0
+es: 0
+ja: 0
+pl: 0
+zh: 0
+cs: 0
+
+== 07:03:45 Import, Standardbrowser, Tasten ==
+[{'id': 'safari', 'name': 'Safari', 'icon': True}, {'id': 'chrome', 'name': 'Google Chrome', 'icon': True}, {'id': 'html', 'name': 'Bookmarks file (HTML)', 'icon': False}]
+OK     Quelle chrome {'id': 'chrome', 'name': 'Google Chrome', 'icon': True}
+Zugriff ohne Nachfrage: True
+OK     Import chrome {'counts': {'bookmarks': 1, 'history': 0, 'searches': 0, 'shortcuts': 0}}
+OK     Quelle safari {'id': 'safari', 'name': 'Safari', 'icon': True}
+Zugriff ohne Nachfrage: True
+OK     Import safari {'counts': {'bookmarks': 1, 'history': 0, 'searches': 0, 'shortcuts': 0}}
+Keep “Safari”, Use “Lunera”
+button Use “Lunera” of window 1 of application process CoreServicesUIAgent
+OK     Standardbrowser 
+FEHLER Cmd T 
+OK     Cmd W 
+FEHLER Cmd L 
+FEHLER Cmd B 
+FEHLER Cmd Shift K oeffnet das Suchfeld 
+OK     Cmd Shift K schliesst es 
+FEHLER Cmd Shift P 
+OK     Cmd Shift W 
+FEHLER Cmd Q beendet 
+Fehler: 6
+Ende: 0
+
+== 07:04:53 Kuerzel, Tastatur us ==
+
+Belegung: true
+mehrfach belegt: []
+OK     kein Kuerzel auf einer Systemtaste []
+OK     eigene Kuerzel sonst frei {'spotlight': 'Ctrl+Shift+K', 'space': 'Control+Ctrl+{n}', 'spacePrev': 'Control+Ctrl+Left', 'spaceNext': 'Control+Ctrl+Right'}
+OK     Seite Ctrl+Alt+I key_toggleToolbox ['key_toggleToolbox', 'I']
+OK     Seite F12 key_toggleToolboxF12 ['key_toggleToolboxF12']
+OK     Seite Ctrl+Alt+Shift+I key_browserToolbox ['key_browserToolbox', 'I']
+OK     Seite Ctrl+Shift+J key_browserConsole ['key_browserConsole', 'J']
+OK     Seite Ctrl+Alt+M key_responsiveDesignMode ['key_responsiveDesignMode', 'M']
+OK     Seite Ctrl+Alt+C key_inspector ['key_inspector', 'C']
+OK     Seite Ctrl+Alt+K key_webconsole ['key_webconsole', 'K']
+OK     Seite Ctrl+Alt+Z key_jsdebugger ['key_jsdebugger', 'Z']
+OK     Seite Ctrl+Alt+E key_netmonitor ['key_netmonitor', 'E']
+OK     Seite Shift+F7 key_styleeditor ['key_styleeditor']
+OK     Seite Shift+F5 key_performance ['key_performance']
+OK     Seite Shift+F9 key_storage ['key_storage']
+OK     Seite Ctrl+Alt+W key_dom ['key_dom', 'W']
+OK     Seite Shift+F12 key_accessibility ['key_accessibility']
+OK     Seite Ctrl+Shift+C key_inspectorMac ['key_inspectorMac', 'C']
+OK     Seite Ctrl+N key_newNavigator ['cmd_newNavigator', 'key_newNavigator']
+OK     Seite Ctrl+T key_newNavigatorTab ['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']
+OK     Seite Ctrl+L focusURLBar ['Browser:OpenLocation', 'focusURLBar']
+OK     Seite Ctrl+K key_search ['Tools:Search', 'key_search']
+OK     Seite Ctrl+Alt+F key_search2 ['Tools:Search', 'key_search2']
+OK     Seite Ctrl+J key_openDownloads ['Tools:Downloads', 'key_openDownloads']
+OK     Seite Ctrl+Comma key_lumenSettings ['Lumen:Settings', 'key_lumenSettings']
+OK     Seite Ctrl+Shift+A key_openAddons ['Tools:Addons', 'key_openAddons']
+OK     Seite Ctrl+O openFileKb ['Browser:OpenFile', 'openFileKb']
+OK     Seite Ctrl+S key_savePage ['Browser:SavePage', 'key_savePage']
+OK     Seite Ctrl+P printKb ['cmd_print', 'printKb']
+OK     Seite Ctrl+W key_close ['cmd_close', 'key_close']
+OK     Seite Ctrl+Shift+W key_closeWindow ['cmd_closeWindow', 'key_closeWindow']
+OK     Seite Control+M key_toggleMute ['cmd_toggleMute', 'key_toggleMute']
+nicht gedrueckt: Delete key_delete
+FEHLER Seite Ctrl+Left goBackKb []
+FEHLER Seite Ctrl+Right goForwardKb []
+FEHLER Seite Ctrl+[ goBackKb2 []
+FEHLER Seite Ctrl+] goForwardKb2 []
+OK     Seite Alt+Home goHome ['goHome']
+OK     Seite F5 key_reload2 ['Browser:Reload', 'key_reload2']
+OK     Seite Ctrl+Y showAllHistoryKb ['Browser:ShowAllHistory', 'showAllHistoryKb']
+OK     Seite Ctrl+Control+F key_enterFullScreen ['View:FullScreen', 'key_enterFullScreen']
+OK     Seite Ctrl+Shift+F key_enterFullScreen_old ['View:FullScreen', 'key_enterFullScreen_old']
+nicht gedrueckt: F11 key_enterFullScreen_compat
+OK     Seite Ctrl+Alt+Shift+] key_togglePictureInPicture ['View:PictureInPicture']
+OK     Seite Ctrl+R key_reload ['Browser:Reload', 'key_reload']
+OK     Seite Ctrl+Shift+R key_reload_skip_cache ['Browser:ReloadSkipCache', 'key_reload_skip_cache']
+OK     Seite Shift+Escape key_aboutProcesses ['View:AboutProcesses', 'key_aboutProcesses']
+OK     Seite Ctrl+U key_viewSource ['View:PageSource', 'key_viewSource']
+OK     Seite Ctrl+Alt+U key_viewSourceSafari ['View:PageSource', 'key_viewSourceSafari']
+OK     Seite Ctrl+I key_viewInfo ['View:PageInfo', 'key_viewInfo']
+OK     Seite Ctrl+F key_find ['cmd_find', 'key_find']
+OK     Seite Ctrl+G key_findAgain ['cmd_findAgain', 'key_findAgain']
+OK     Seite Ctrl+Shift+G key_findPrevious ['cmd_findPrevious', 'key_findPrevious']
+OK     Seite Ctrl+E key_findSelection ['cmd_findSelection', 'key_findSelection']
+OK     Seite F3 key_findAgain2 ['cmd_findAgain', 'key_findAgain2']
+OK     Seite Shift+F3 key_findPrevious2 ['cmd_findPrevious', 'key_findPrevious2']
+OK     Seite Ctrl+D addBookmarkAsKb ['Browser:AddBookmarkAs', 'addBookmarkAsKb']
+OK     Seite Ctrl+Shift+D bookmarkAllTabsKb ['bookmarkAllTabsKb', 'D']
+OK     Seite Ctrl+Shift+O manBookmarkKb ['Browser:ShowAllBookmarks', 'manBookmarkKb']
+OK     Seite Ctrl+B viewBookmarksSidebarKb ['viewBookmarksSidebarKb', 'B']
+OK     Seite Ctrl+Shift+B viewBookmarksToolbarKb ['viewBookmarksToolbarKb', 'B']
+FEHLER Seite Escape key_stop []
+FEHLER Seite Ctrl+Period key_stop_mac []
+OK     Seite Control+X viewGenaiChatSidebarKb ['viewGenaiChatSidebarKb', 'X']
+OK     Seite Control+U viewOpenTabsSidebarKb ['viewOpenTabsSidebarKb', 'U']
+OK     Seite Control+Z toggleSidebarKb ['toggleSidebarKb', 'Z']
+OK     Seite Ctrl+Shift+H key_gotoHistory ['key_gotoHistory', 'H']
+OK     Seite Ctrl+Minus key_fullZoomReduce ['cmd_fullZoomReduce', 'key_fullZoomReduce']
+OK     Seite Ctrl+Plus key_fullZoomEnlarge ['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']
+FEHLER Seite Ctrl+0 key_fullZoomReset []
+FEHLER Seite Control+Shift+Tab key_showAllTabs []
+FEHLER Seite Ctrl+Shift+X key_switchTextDirection []
+OK     Seite Ctrl+Shift+P key_privatebrowsing ['Tools:PrivateBrowsing', 'key_privatebrowsing']
+OK     Seite Ctrl+Shift+S key_screenshot ['Browser:Screenshot', 'key_screenshot']
+nicht gedrueckt: Ctrl+Shift+Delete key_sanitize
+OK     Seite Ctrl+Shift+Backspace key_sanitize_mac ['Tools:Sanitize', 'key_sanitize_mac']
+OK     Seite Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession ['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']
+OK     Seite Ctrl+Shift+N key_undoCloseWindow ['History:UndoCloseWindow', 'key_undoCloseWindow']
+OK     Seite Ctrl+1 key_selectTab1 ['key_selectTab1', '1']
+OK     Seite Ctrl+2 key_selectTab2 ['key_selectTab2', '2']
+OK     Seite Ctrl+3 key_selectTab3 ['key_selectTab3', '3']
+OK     Seite Ctrl+4 key_selectTab4 ['key_selectTab4', '4']
+OK     Seite Ctrl+5 key_selectTab5 ['key_selectTab5', '5']
+OK     Seite Ctrl+6 key_selectTab6 ['key_selectTab6', '6']
+OK     Seite Ctrl+7 key_selectTab7 ['key_selectTab7', '7']
+OK     Seite Ctrl+8 key_selectTab8 ['key_selectTab8', '8']
+OK     Seite Ctrl+9 key_selectLastTab ['key_selectLastTab', '9']
+FEHLER Seite Control+Shift+3 key_wrCaptureCmd []
+FEHLER Seite Control+Shift+6 key_wrToggleCaptureSequenceCmd []
+OK     Textfeld Ctrl+Alt+I key_toggleToolbox ['key_toggleToolbox', 'I']
+OK     Textfeld F12 key_toggleToolboxF12 ['key_toggleToolboxF12']
+OK     Textfeld Ctrl+Alt+Shift+I key_browserToolbox ['key_browserToolbox', 'I']
+OK     Textfeld Ctrl+Shift+J key_browserConsole ['key_browserConsole', 'J']
+OK     Textfeld Ctrl+Alt+M key_responsiveDesignMode ['key_responsiveDesignMode', 'M']
+OK     Textfeld Ctrl+Alt+C key_inspector ['key_inspector', 'C']
+OK     Textfeld Ctrl+Alt+K key_webconsole ['key_webconsole', 'K']
+OK     Textfeld Ctrl+Alt+Z key_jsdebugger ['key_jsdebugger', 'Z']
+OK     Textfeld Ctrl+Alt+E key_netmonitor ['key_netmonitor', 'E']
+OK     Textfeld Shift+F7 key_styleeditor ['key_styleeditor']
+OK     Textfeld Shift+F5 key_performance ['key_performance']
+OK     Textfeld Shift+F9 key_storage ['key_storage']
+OK     Textfeld Ctrl+Alt+W key_dom ['key_dom', 'W']
+OK     Textfeld Shift+F12 key_accessibility ['key_accessibility']
+OK     Textfeld Ctrl+Shift+C key_inspectorMac ['key_inspectorMac', 'C']
+OK     Textfeld Ctrl+N key_newNavigator ['cmd_newNavigator', 'key_newNavigator']
+OK     Textfeld Ctrl+T key_newNavigatorTab ['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']
+OK     Textfeld Ctrl+L focusURLBar ['Browser:OpenLocation', 'focusURLBar']
+OK     Textfeld Ctrl+K key_search ['Tools:Search', 'key_search']
+OK     Textfeld Ctrl+Alt+F key_search2 ['Tools:Search', 'key_search2']
+OK     Textfeld Ctrl+J key_openDownloads ['Tools:Downloads', 'key_openDownloads']
+OK     Textfeld Ctrl+Comma key_lumenSettings ['Lumen:Settings', 'key_lumenSettings']
+OK     Textfeld Ctrl+Shift+A key_openAddons ['Tools:Addons', 'key_openAddons']
+OK     Textfeld Ctrl+O openFileKb ['Browser:OpenFile', 'openFileKb']
+OK     Textfeld Ctrl+S key_savePage ['Browser:SavePage', 'key_savePage']
+OK     Textfeld Ctrl+P printKb ['cmd_print', 'printKb']
+OK     Textfeld Ctrl+W key_close ['cmd_close', 'key_close']
+OK     Textfeld Ctrl+Shift+W key_closeWindow ['cmd_closeWindow', 'key_closeWindow']
+OK     Textfeld Control+M key_toggleMute ['cmd_toggleMute', 'key_toggleMute']
+nicht gedrueckt: Delete key_delete
+FEHLER Textfeld Ctrl+[ goBackKb2 []
+FEHLER Textfeld Ctrl+] goForwardKb2 []
+OK     Textfeld F5 key_reload2 ['Browser:Reload', 'key_reload2']
+OK     Textfeld Ctrl+Y showAllHistoryKb ['Browser:ShowAllHistory', 'showAllHistoryKb']
+OK     Textfeld Ctrl+Control+F key_enterFullScreen ['View:FullScreen', 'key_enterFullScreen']
+OK     Textfeld Ctrl+Shift+F key_enterFullScreen_old ['View:FullScreen', 'key_enterFullScreen_old']
+nicht gedrueckt: F11 key_enterFullScreen_compat
+OK     Textfeld Ctrl+Alt+Shift+] key_togglePictureInPicture ['View:PictureInPicture']
+OK     Textfeld Ctrl+R key_reload ['Browser:Reload', 'key_reload']
+OK     Textfeld Ctrl+Shift+R key_reload_skip_cache ['Browser:ReloadSkipCache', 'key_reload_skip_cache']
+OK     Textfeld Ctrl+U key_viewSource ['View:PageSource', 'key_viewSource']
+OK     Textfeld Ctrl+Alt+U key_viewSourceSafari ['View:PageSource', 'key_viewSourceSafari']
+OK     Textfeld Ctrl+I key_viewInfo ['View:PageInfo', 'key_viewInfo']
+OK     Textfeld Ctrl+F key_find ['cmd_find', 'key_find']
+OK     Textfeld Ctrl+G key_findAgain ['cmd_findAgain', 'key_findAgain']
+OK     Textfeld Ctrl+Shift+G key_findPrevious ['cmd_findPrevious', 'key_findPrevious']
+OK     Textfeld Ctrl+E key_findSelection ['cmd_findSelection', 'key_findSelection']
+OK     Textfeld F3 key_findAgain2 ['cmd_findAgain', 'key_findAgain2']
+OK     Textfeld Shift+F3 key_findPrevious2 ['cmd_findPrevious', 'key_findPrevious2']
+OK     Textfeld Ctrl+D addBookmarkAsKb ['Browser:AddBookmarkAs', 'addBookmarkAsKb']
+OK     Textfeld Ctrl+Shift+D bookmarkAllTabsKb ['bookmarkAllTabsKb', 'D']
+OK     Textfeld Ctrl+Shift+O manBookmarkKb ['Browser:ShowAllBookmarks', 'manBookmarkKb']
+OK     Textfeld Ctrl+B viewBookmarksSidebarKb ['viewBookmarksSidebarKb', 'B']
+OK     Textfeld Ctrl+Shift+B viewBookmarksToolbarKb ['viewBookmarksToolbarKb', 'B']
+FEHLER Textfeld Ctrl+Period key_stop_mac []
+OK     Textfeld Control+X viewGenaiChatSidebarKb ['viewGenaiChatSidebarKb', 'X']
+OK     Textfeld Control+U viewOpenTabsSidebarKb ['viewOpenTabsSidebarKb', 'U']
+OK     Textfeld Control+Z toggleSidebarKb ['toggleSidebarKb', 'Z']
+OK     Textfeld Ctrl+Shift+H key_gotoHistory ['key_gotoHistory', 'H']
+OK     Textfeld Ctrl+Minus key_fullZoomReduce ['cmd_fullZoomReduce', 'key_fullZoomReduce']
+OK     Textfeld Ctrl+Plus key_fullZoomEnlarge ['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']
+FEHLER Textfeld Ctrl+0 key_fullZoomReset []
+FEHLER Textfeld Control+Shift+Tab key_showAllTabs []
+FEHLER Textfeld Ctrl+Shift+X key_switchTextDirection []
+OK     Textfeld Ctrl+Shift+P key_privatebrowsing ['Tools:PrivateBrowsing', 'key_privatebrowsing']
+OK     Textfeld Ctrl+Shift+S key_screenshot ['Browser:Screenshot', 'key_screenshot']
+nicht gedrueckt: Ctrl+Shift+Delete key_sanitize
+OK     Textfeld Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession ['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']
+OK     Textfeld Ctrl+Shift+N key_undoCloseWindow ['History:UndoCloseWindow', 'key_undoCloseWindow']
+OK     Textfeld Ctrl+1 key_selectTab1 ['key_selectTab1', '1']
+OK     Textfeld Ctrl+2 key_selectTab2 ['key_selectTab2', '2']
+OK     Textfeld Ctrl+3 key_selectTab3 ['key_selectTab3', '3']
+OK     Textfeld Ctrl+4 key_selectTab4 ['key_selectTab4', '4']
+OK     Textfeld Ctrl+5 key_selectTab5 ['key_selectTab5', '5']
+OK     Textfeld Ctrl+6 key_selectTab6 ['key_selectTab6', '6']
+OK     Textfeld Ctrl+7 key_selectTab7 ['key_selectTab7', '7']
+OK     Textfeld Ctrl+8 key_selectTab8 ['key_selectTab8', '8']
+OK     Textfeld Ctrl+9 key_selectLastTab ['key_selectLastTab', '9']
+FEHLER Textfeld Control+Shift+3 key_wrCaptureCmd []
+FEHLER Textfeld Control+Shift+6 key_wrToggleCaptureSequenceCmd []
+OK     Textfeld unveraendert abc
+OK     Adressleiste Ctrl+Alt+I key_toggleToolbox ['key_toggleToolbox', 'I']
+OK     Adressleiste F12 key_toggleToolboxF12 ['key_toggleToolboxF12']
+OK     Adressleiste Ctrl+Alt+Shift+I key_browserToolbox ['key_browserToolbox', 'I']
+OK     Adressleiste Ctrl+Shift+J key_browserConsole ['key_browserConsole', 'J']
+OK     Adressleiste Ctrl+Alt+M key_responsiveDesignMode ['key_responsiveDesignMode', 'M']
+OK     Adressleiste Ctrl+Alt+C key_inspector ['key_inspector', 'C']
+OK     Adressleiste Ctrl+Alt+K key_webconsole ['key_webconsole', 'K']
+OK     Adressleiste Ctrl+Alt+Z key_jsdebugger ['key_jsdebugger', 'Z']
+OK     Adressleiste Ctrl+Alt+E key_netmonitor ['key_netmonitor', 'E']
+OK     Adressleiste Shift+F7 key_styleeditor ['key_styleeditor']
+OK     Adressleiste Shift+F5 key_performance ['key_performance']
+OK     Adressleiste Shift+F9 key_storage ['key_storage']
+OK     Adressleiste Ctrl+Alt+W key_dom ['key_dom', 'W']
+OK     Adressleiste Shift+F12 key_accessibility ['key_accessibility']
+OK     Adressleiste Ctrl+Shift+C key_inspectorMac ['key_inspectorMac', 'C']
+OK     Adressleiste Ctrl+N key_newNavigator ['cmd_newNavigator', 'key_newNavigator']
+OK     Adressleiste Ctrl+T key_newNavigatorTab ['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']
+OK     Adressleiste Ctrl+L focusURLBar ['Browser:OpenLocation', 'focusURLBar']
+OK     Adressleiste Ctrl+K key_search ['Tools:Search', 'key_search']
+OK     Adressleiste Ctrl+Alt+F key_search2 ['Tools:Search', 'key_search2']
+OK     Adressleiste Ctrl+J key_openDownloads ['Tools:Downloads', 'key_openDownloads']
+OK     Adressleiste Ctrl+Comma key_lumenSettings ['Lumen:Settings', 'key_lumenSettings']
+OK     Adressleiste Ctrl+Shift+A key_openAddons ['Tools:Addons', 'key_openAddons']
+OK     Adressleiste Ctrl+O openFileKb ['Browser:OpenFile', 'openFileKb']
+OK     Adressleiste Ctrl+S key_savePage ['Browser:SavePage', 'key_savePage']
+OK     Adressleiste Ctrl+P printKb ['cmd_print', 'printKb']
+OK     Adressleiste Ctrl+W key_close ['cmd_close', 'key_close']
+OK     Adressleiste Ctrl+Shift+W key_closeWindow ['cmd_closeWindow', 'key_closeWindow']
+OK     Adressleiste Control+M key_toggleMute ['cmd_toggleMute', 'key_toggleMute']
+nicht gedrueckt: Delete key_delete
+FEHLER Adressleiste Ctrl+[ goBackKb2 []
+FEHLER Adressleiste Ctrl+] goForwardKb2 []
+OK     Adressleiste F5 key_reload2 ['Browser:Reload', 'key_reload2']
+OK     Adressleiste Ctrl+Y showAllHistoryKb ['Browser:ShowAllHistory', 'showAllHistoryKb']
+OK     Adressleiste Ctrl+Control+F key_enterFullScreen ['View:FullScreen', 'key_enterFullScreen']
+OK     Adressleiste Ctrl+Shift+F key_enterFullScreen_old ['View:FullScreen', 'key_enterFullScreen_old']
+nicht gedrueckt: F11 key_enterFullScreen_compat
+OK     Adressleiste Ctrl+Alt+Shift+] key_togglePictureInPicture ['View:PictureInPicture']
+OK     Adressleiste Ctrl+R key_reload ['Browser:Reload', 'key_reload']
+OK     Adressleiste Ctrl+Shift+R key_reload_skip_cache ['Browser:ReloadSkipCache', 'key_reload_skip_cache']
+OK     Adressleiste Ctrl+U key_viewSource ['View:PageSource', 'key_viewSource']
+OK     Adressleiste Ctrl+Alt+U key_viewSourceSafari ['View:PageSource', 'key_viewSourceSafari']
+OK     Adressleiste Ctrl+I key_viewInfo ['View:PageInfo', 'key_viewInfo']
+OK     Adressleiste Ctrl+F key_find ['cmd_find', 'key_find']
+OK     Adressleiste Ctrl+G key_findAgain ['cmd_findAgain', 'key_findAgain']
+OK     Adressleiste Ctrl+Shift+G key_findPrevious ['cmd_findPrevious', 'key_findPrevious']
+OK     Adressleiste Ctrl+E key_findSelection ['cmd_findSelection', 'key_findSelection']
+OK     Adressleiste F3 key_findAgain2 ['cmd_findAgain', 'key_findAgain2']
+OK     Adressleiste Shift+F3 key_findPrevious2 ['cmd_findPrevious', 'key_findPrevious2']
+OK     Adressleiste Ctrl+D addBookmarkAsKb ['Browser:AddBookmarkAs', 'addBookmarkAsKb']
+OK     Adressleiste Ctrl+Shift+D bookmarkAllTabsKb ['bookmarkAllTabsKb', 'D']
+OK     Adressleiste Ctrl+Shift+O manBookmarkKb ['Browser:ShowAllBookmarks', 'manBookmarkKb']
+OK     Adressleiste Ctrl+B viewBookmarksSidebarKb ['viewBookmarksSidebarKb', 'B']
+OK     Adressleiste Ctrl+Shift+B viewBookmarksToolbarKb ['viewBookmarksToolbarKb', 'B']
+FEHLER Adressleiste Ctrl+Period key_stop_mac []
+OK     Adressleiste Control+X viewGenaiChatSidebarKb ['viewGenaiChatSidebarKb', 'X']
+OK     Adressleiste Control+U viewOpenTabsSidebarKb ['viewOpenTabsSidebarKb', 'U']
+OK     Adressleiste Control+Z toggleSidebarKb ['toggleSidebarKb', 'Z']
+OK     Adressleiste Ctrl+Shift+H key_gotoHistory ['key_gotoHistory', 'H']
+OK     Adressleiste Ctrl+Minus key_fullZoomReduce ['cmd_fullZoomReduce', 'key_fullZoomReduce']
+OK     Adressleiste Ctrl+Plus key_fullZoomEnlarge ['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']
+FEHLER Adressleiste Ctrl+0 key_fullZoomReset []
+FEHLER Adressleiste Control+Shift+Tab key_showAllTabs []
+FEHLER Adressleiste Ctrl+Shift+X key_switchTextDirection []
+OK     Adressleiste Ctrl+Shift+P key_privatebrowsing ['Tools:PrivateBrowsing', 'key_privatebrowsing']
+OK     Adressleiste Ctrl+Shift+S key_screenshot ['Browser:Screenshot', 'key_screenshot']
+nicht gedrueckt: Ctrl+Shift+Delete key_sanitize
+OK     Adressleiste Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession ['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']
+OK     Adressleiste Ctrl+Shift+N key_undoCloseWindow ['History:UndoCloseWindow', 'key_undoCloseWindow']
+OK     Adressleiste Ctrl+1 key_selectTab1 ['key_selectTab1', '1']
+OK     Adressleiste Ctrl+2 key_selectTab2 ['key_selectTab2', '2']
+OK     Adressleiste Ctrl+3 key_selectTab3 ['key_selectTab3', '3']
+OK     Adressleiste Ctrl+4 key_selectTab4 ['key_selectTab4', '4']
+OK     Adressleiste Ctrl+5 key_selectTab5 ['key_selectTab5', '5']
+OK     Adressleiste Ctrl+6 key_selectTab6 ['key_selectTab6', '6']
+OK     Adressleiste Ctrl+7 key_selectTab7 ['key_selectTab7', '7']
+OK     Adressleiste Ctrl+8 key_selectTab8 ['key_selectTab8', '8']
+OK     Adressleiste Ctrl+9 key_selectLastTab ['key_selectLastTab', '9']
+FEHLER Adressleiste Control+Shift+3 key_wrCaptureCmd []
+FEHLER Adressleiste Control+Shift+6 key_wrToggleCaptureSequenceCmd []
+auf dieser Tastatur nicht erreichbar: []
+FEHLER ⌥ schreibt Zeichen abc
+OK     Seite: Suchfeld auf 
+OK     Seite: Suchfeld zu 
+OK     Seite: Control Q bleibt frei 
+OK     Textfeld: Suchfeld auf 
+OK     Textfeld: Suchfeld zu 
+OK     Textfeld: Control Q bleibt frei 
+OK     Adressleiste: Suchfeld auf 
+OK     Adressleiste: Suchfeld zu 
+OK     Adressleiste: Control Q bleibt frei 
+OK     Seite: Vault oeffnet [3, 'http://127.0.0.1:49391/', ['customizationui-widget-panel']]
+OK     Textfeld: Vault oeffnet [3, 'http://127.0.0.1:49391/', ['customizationui-widget-panel']]
+OK     Adressleiste: Vault oeffnet [3, 'http://127.0.0.1:49391/', ['customizationui-widget-panel']]
+OK     Seite: Space Control+Ctrl+1 ['1']
+OK     Seite: Space Control+Ctrl+3 ['3']
+OK     Seite: Space Control+Ctrl+Left ['schritt-1']
+OK     Seite: Space Control+Ctrl+Right ['schritt1']
+OK     Seite: Space Control+Alt+1 []
+OK     Textfeld: Space Control+Ctrl+1 ['1']
+OK     Textfeld: Space Control+Ctrl+3 ['3']
+OK     Textfeld: Space Control+Ctrl+Left ['schritt-1']
+OK     Textfeld: Space Control+Ctrl+Right ['schritt1']
+OK     Textfeld: Space Control+Alt+1 []
+FEHLER Space-Tasten schreiben nichts 
+OK     Adressleiste: Space Control+Ctrl+1 ['1']
+OK     Adressleiste: Space Control+Ctrl+3 ['3']
+OK     Adressleiste: Space Control+Ctrl+Left ['schritt-1']
+OK     Adressleiste: Space Control+Ctrl+Right ['schritt1']
+OK     Adressleiste: Space Control+Alt+1 []
+OK     Tab Control+Tab 2
+OK     Tab Control+Shift+Tab 1
+OK     Tab Ctrl+Alt+Right 2
+OK     Tab Ctrl+Alt+Left 1
+OK     Tab verschieben 2
+OK     Befehlstaste zieht das Fenster ([60, 40], [140, 80])
+OK     Control-Klick oeffnet das Kontextmenue 
+OK     Vollbild an 
+OK     Vollbild aus 
+OK     Befehl M legt ab 
+OK     Befehl H blendet aus false
+OK     Befehl Komma oeffnet die Einstellungen 
+OK     Befehl Q beendet 
+true
+Fehler: 29 ['Seite Ctrl+Left goBackKb', 'Seite Ctrl+Right goForwardKb', 'Seite Ctrl+[ goBackKb2', 'Seite Ctrl+] goForwardKb2', 'Seite Escape key_stop', 'Seite Ctrl+Period key_stop_mac', 'Seite Ctrl+0 key_fullZoomReset', 'Seite Control+Shift+Tab key_showAllTabs', 'Seite Ctrl+Shift+X key_switchTextDirection', 'Seite Control+Shift+3 key_wrCaptureCmd', 'Seite Control+Shift+6 key_wrToggleCaptureSequenceCmd', 'Textfeld Ctrl+[ goBackKb2', 'Textfeld Ctrl+] goForwardKb2', 'Textfeld Ctrl+Period key_stop_mac', 'Textfeld Ctrl+0 key_fullZoomReset', 'Textfeld Control+Shift+Tab key_showAllTabs', 'Textfeld Ctrl+Shift+X key_switchTextDirection', 'Textfeld Control+Shift+3 key_wrCaptureCmd', 'Textfeld Control+Shift+6 key_wrToggleCaptureSequenceCmd', 'Adressleiste Ctrl+[ goBackKb2', 'Adressleiste Ctrl+] goForwardKb2', 'Adressleiste Ctrl+Period key_stop_mac', 'Adressleiste Ctrl+0 key_fullZoomReset', 'Adressleiste Control+Shift+Tab key_showAllTabs', 'Adressleiste Ctrl+Shift+X key_switchTextDirection', 'Adressleiste Control+Shift+3 key_wrCaptureCmd', 'Adressleiste Control+Shift+6 key_wrToggleCaptureSequenceCmd', '⌥ schreibt Zeichen', 'Space-Tasten schreiben nichts']
+Ende: 0
+
+== 07:09:39 Kuerzel, Tastatur de ==
+Belegung: true
+mehrfach belegt: []
+OK     kein Kuerzel auf einer Systemtaste []
+OK     eigene Kuerzel sonst frei {'spotlight': 'Ctrl+Shift+K', 'space': 'Control+Ctrl+{n}', 'spacePrev': 'Control+Ctrl+Left', 'spaceNext': 'Control+Ctrl+Right'}
+OK     Seite Ctrl+Alt+I key_toggleToolbox ['key_toggleToolbox', 'I']
+OK     Seite F12 key_toggleToolboxF12 ['key_toggleToolboxF12']
+OK     Seite Ctrl+Alt+Shift+I key_browserToolbox ['key_browserToolbox', 'I']
+OK     Seite Ctrl+Shift+J key_browserConsole ['key_browserConsole', 'J']
+OK     Seite Ctrl+Alt+M key_responsiveDesignMode ['key_responsiveDesignMode', 'M']
+OK     Seite Ctrl+Alt+C key_inspector ['key_inspector', 'C']
+OK     Seite Ctrl+Alt+K key_webconsole ['key_webconsole', 'K']
+OK     Seite Ctrl+Alt+Z key_jsdebugger ['key_jsdebugger', 'Z']
+OK     Seite Ctrl+Alt+E key_netmonitor ['key_netmonitor', 'E']
+OK     Seite Shift+F7 key_styleeditor ['key_styleeditor']
+OK     Seite Shift+F5 key_performance ['key_performance']
+OK     Seite Shift+F9 key_storage ['key_storage']
+OK     Seite Ctrl+Alt+W key_dom ['key_dom', 'W']
+OK     Seite Shift+F12 key_accessibility ['key_accessibility']
+OK     Seite Ctrl+Shift+C key_inspectorMac ['key_inspectorMac', 'C']
+OK     Seite Ctrl+N key_newNavigator ['cmd_newNavigator', 'key_newNavigator']
+OK     Seite Ctrl+T key_newNavigatorTab ['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']
+OK     Seite Ctrl+L focusURLBar ['Browser:OpenLocation', 'focusURLBar']
+OK     Seite Ctrl+K key_search ['Tools:Search', 'key_search']
+OK     Seite Ctrl+Alt+F key_search2 ['Tools:Search', 'key_search2']
+OK     Seite Ctrl+J key_openDownloads ['Tools:Downloads', 'key_openDownloads']
+OK     Seite Ctrl+Comma key_lumenSettings ['Lumen:Settings', 'key_lumenSettings']
+OK     Seite Ctrl+Shift+A key_openAddons ['Tools:Addons', 'key_openAddons']
+OK     Seite Ctrl+O openFileKb ['Browser:OpenFile', 'openFileKb']
+OK     Seite Ctrl+S key_savePage ['Browser:SavePage', 'key_savePage']
+OK     Seite Ctrl+P printKb ['cmd_print', 'printKb']
+OK     Seite Ctrl+W key_close ['cmd_close', 'key_close']
+OK     Seite Ctrl+Shift+W key_closeWindow ['cmd_closeWindow', 'key_closeWindow']
+OK     Seite Control+M key_toggleMute ['cmd_toggleMute', 'key_toggleMute']
+nicht gedrueckt: Delete key_delete
+FEHLER Seite Ctrl+Left goBackKb []
+FEHLER Seite Ctrl+Right goForwardKb []
+OK     Seite Alt+Home goHome ['goHome']
+OK     Seite F5 key_reload2 ['Browser:Reload', 'key_reload2']
+OK     Seite Ctrl+Y showAllHistoryKb ['Browser:ShowAllHistory', 'showAllHistoryKb']
+OK     Seite Ctrl+Control+F key_enterFullScreen ['View:FullScreen', 'key_enterFullScreen']
+OK     Seite Ctrl+Shift+F key_enterFullScreen_old ['View:FullScreen', 'key_enterFullScreen_old']
+nicht gedrueckt: F11 key_enterFullScreen_compat
+OK     Seite Ctrl+R key_reload ['Browser:Reload', 'key_reload']
+OK     Seite Ctrl+Shift+R key_reload_skip_cache ['Browser:ReloadSkipCache', 'key_reload_skip_cache']
+OK     Seite Shift+Escape key_aboutProcesses ['View:AboutProcesses', 'key_aboutProcesses']
+OK     Seite Ctrl+U key_viewSource ['View:PageSource', 'key_viewSource']
+OK     Seite Ctrl+Alt+U key_viewSourceSafari ['View:PageSource', 'key_viewSourceSafari']
+OK     Seite Ctrl+I key_viewInfo ['View:PageInfo', 'key_viewInfo']
+OK     Seite Ctrl+F key_find ['cmd_find', 'key_find']
+OK     Seite Ctrl+G key_findAgain ['cmd_findAgain', 'key_findAgain']
+OK     Seite Ctrl+Shift+G key_findPrevious ['cmd_findPrevious', 'key_findPrevious']
+OK     Seite Ctrl+E key_findSelection ['cmd_findSelection', 'key_findSelection']
+OK     Seite F3 key_findAgain2 ['cmd_findAgain', 'key_findAgain2']
+OK     Seite Shift+F3 key_findPrevious2 ['cmd_findPrevious', 'key_findPrevious2']
+OK     Seite Ctrl+D addBookmarkAsKb ['Browser:AddBookmarkAs', 'addBookmarkAsKb']
+OK     Seite Ctrl+Shift+D bookmarkAllTabsKb ['bookmarkAllTabsKb', 'D']
+OK     Seite Ctrl+Shift+O manBookmarkKb ['Browser:ShowAllBookmarks', 'manBookmarkKb']
+OK     Seite Ctrl+B viewBookmarksSidebarKb ['viewBookmarksSidebarKb', 'B']
+OK     Seite Ctrl+Shift+B viewBookmarksToolbarKb ['viewBookmarksToolbarKb', 'B']
+FEHLER Seite Escape key_stop []
+FEHLER Seite Ctrl+Period key_stop_mac []
+OK     Seite Control+X viewGenaiChatSidebarKb ['viewGenaiChatSidebarKb', 'X']
+OK     Seite Control+U viewOpenTabsSidebarKb ['viewOpenTabsSidebarKb', 'U']
+OK     Seite Control+Z toggleSidebarKb ['toggleSidebarKb', 'Z']
+OK     Seite Ctrl+Shift+H key_gotoHistory ['key_gotoHistory', 'H']
+OK     Seite Ctrl+Minus key_fullZoomReduce ['cmd_fullZoomReduce', 'key_fullZoomReduce']
+OK     Seite Ctrl+Plus key_fullZoomEnlarge ['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']
+FEHLER Seite Ctrl+0 key_fullZoomReset []
+FEHLER Seite Control+Shift+Tab key_showAllTabs []
+FEHLER Seite Ctrl+Shift+X key_switchTextDirection []
+OK     Seite Ctrl+Shift+P key_privatebrowsing ['Tools:PrivateBrowsing', 'key_privatebrowsing']
+OK     Seite Ctrl+Shift+S key_screenshot ['Browser:Screenshot', 'key_screenshot']
+nicht gedrueckt: Ctrl+Shift+Delete key_sanitize
+OK     Seite Ctrl+Shift+Backspace key_sanitize_mac ['Tools:Sanitize', 'key_sanitize_mac']
+OK     Seite Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession ['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']
+OK     Seite Ctrl+Shift+N key_undoCloseWindow ['History:UndoCloseWindow', 'key_undoCloseWindow']
+OK     Seite Ctrl+1 key_selectTab1 ['key_selectTab1', '1']
+OK     Seite Ctrl+2 key_selectTab2 ['key_selectTab2', '2']
+OK     Seite Ctrl+3 key_selectTab3 ['key_selectTab3', '3']
+OK     Seite Ctrl+4 key_selectTab4 ['key_selectTab4', '4']
+OK     Seite Ctrl+5 key_selectTab5 ['key_selectTab5', '5']
+OK     Seite Ctrl+6 key_selectTab6 ['key_selectTab6', '6']
+OK     Seite Ctrl+7 key_selectTab7 ['key_selectTab7', '7']
+OK     Seite Ctrl+8 key_selectTab8 ['key_selectTab8', '8']
+OK     Seite Ctrl+9 key_selectLastTab ['key_selectLastTab', '9']
+FEHLER Seite Control+Shift+3 key_wrCaptureCmd []
+FEHLER Seite Control+Shift+6 key_wrToggleCaptureSequenceCmd []
+OK     Textfeld Ctrl+Alt+I key_toggleToolbox ['key_toggleToolbox', 'I']
+OK     Textfeld F12 key_toggleToolboxF12 ['key_toggleToolboxF12']
+OK     Textfeld Ctrl+Alt+Shift+I key_browserToolbox ['key_browserToolbox', 'I']
+OK     Textfeld Ctrl+Shift+J key_browserConsole ['key_browserConsole', 'J']
+OK     Textfeld Ctrl+Alt+M key_responsiveDesignMode ['key_responsiveDesignMode', 'M']
+OK     Textfeld Ctrl+Alt+C key_inspector ['key_inspector', 'C']
+OK     Textfeld Ctrl+Alt+K key_webconsole ['key_webconsole', 'K']
+OK     Textfeld Ctrl+Alt+Z key_jsdebugger ['key_jsdebugger', 'Z']
+OK     Textfeld Ctrl+Alt+E key_netmonitor ['key_netmonitor', 'E']
+OK     Textfeld Shift+F7 key_styleeditor ['key_styleeditor']
+OK     Textfeld Shift+F5 key_performance ['key_performance']
+OK     Textfeld Shift+F9 key_storage ['key_storage']
+OK     Textfeld Ctrl+Alt+W key_dom ['key_dom', 'W']
+OK     Textfeld Shift+F12 key_accessibility ['key_accessibility']
+OK     Textfeld Ctrl+Shift+C key_inspectorMac ['key_inspectorMac', 'C']
+OK     Textfeld Ctrl+N key_newNavigator ['cmd_newNavigator', 'key_newNavigator']
+OK     Textfeld Ctrl+T key_newNavigatorTab ['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']
+OK     Textfeld Ctrl+L focusURLBar ['Browser:OpenLocation', 'focusURLBar']
+OK     Textfeld Ctrl+K key_search ['Tools:Search', 'key_search']
+OK     Textfeld Ctrl+Alt+F key_search2 ['Tools:Search', 'key_search2']
+OK     Textfeld Ctrl+J key_openDownloads ['Tools:Downloads', 'key_openDownloads']
+OK     Textfeld Ctrl+Comma key_lumenSettings ['Lumen:Settings', 'key_lumenSettings']
+OK     Textfeld Ctrl+Shift+A key_openAddons ['Tools:Addons', 'key_openAddons']
+OK     Textfeld Ctrl+O openFileKb ['Browser:OpenFile', 'openFileKb']
+OK     Textfeld Ctrl+S key_savePage ['Browser:SavePage', 'key_savePage']
+OK     Textfeld Ctrl+P printKb ['cmd_print', 'printKb']
+OK     Textfeld Ctrl+W key_close ['cmd_close', 'key_close']
+OK     Textfeld Ctrl+Shift+W key_closeWindow ['cmd_closeWindow', 'key_closeWindow']
+OK     Textfeld Control+M key_toggleMute ['cmd_toggleMute', 'key_toggleMute']
+nicht gedrueckt: Delete key_delete
+OK     Textfeld F5 key_reload2 ['Browser:Reload', 'key_reload2']
+OK     Textfeld Ctrl+Y showAllHistoryKb ['Browser:ShowAllHistory', 'showAllHistoryKb']
+OK     Textfeld Ctrl+Control+F key_enterFullScreen ['View:FullScreen', 'key_enterFullScreen']
+OK     Textfeld Ctrl+Shift+F key_enterFullScreen_old ['View:FullScreen', 'key_enterFullScreen_old']
+nicht gedrueckt: F11 key_enterFullScreen_compat
+OK     Textfeld Ctrl+R key_reload ['Browser:Reload', 'key_reload']
+OK     Textfeld Ctrl+Shift+R key_reload_skip_cache ['Browser:ReloadSkipCache', 'key_reload_skip_cache']
+OK     Textfeld Ctrl+U key_viewSource ['View:PageSource', 'key_viewSource']
+OK     Textfeld Ctrl+Alt+U key_viewSourceSafari ['View:PageSource', 'key_viewSourceSafari']
+OK     Textfeld Ctrl+I key_viewInfo ['View:PageInfo', 'key_viewInfo']
+OK     Textfeld Ctrl+F key_find ['cmd_find', 'key_find']
+OK     Textfeld Ctrl+G key_findAgain ['cmd_findAgain', 'key_findAgain']
+OK     Textfeld Ctrl+Shift+G key_findPrevious ['cmd_findPrevious', 'key_findPrevious']
+OK     Textfeld Ctrl+E key_findSelection ['cmd_findSelection', 'key_findSelection']
+OK     Textfeld F3 key_findAgain2 ['cmd_findAgain', 'key_findAgain2']
+OK     Textfeld Shift+F3 key_findPrevious2 ['cmd_findPrevious', 'key_findPrevious2']
+OK     Textfeld Ctrl+D addBookmarkAsKb ['Browser:AddBookmarkAs', 'addBookmarkAsKb']
+OK     Textfeld Ctrl+Shift+D bookmarkAllTabsKb ['bookmarkAllTabsKb', 'D']
+OK     Textfeld Ctrl+Shift+O manBookmarkKb ['Browser:ShowAllBookmarks', 'manBookmarkKb']
+OK     Textfeld Ctrl+B viewBookmarksSidebarKb ['viewBookmarksSidebarKb', 'B']
+OK     Textfeld Ctrl+Shift+B viewBookmarksToolbarKb ['viewBookmarksToolbarKb', 'B']
+FEHLER Textfeld Ctrl+Period key_stop_mac []
+OK     Textfeld Control+X viewGenaiChatSidebarKb ['viewGenaiChatSidebarKb', 'X']
+OK     Textfeld Control+U viewOpenTabsSidebarKb ['viewOpenTabsSidebarKb', 'U']
+OK     Textfeld Control+Z toggleSidebarKb ['toggleSidebarKb', 'Z']
+OK     Textfeld Ctrl+Shift+H key_gotoHistory ['key_gotoHistory', 'H']
+OK     Textfeld Ctrl+Minus key_fullZoomReduce ['cmd_fullZoomReduce', 'key_fullZoomReduce']
+OK     Textfeld Ctrl+Plus key_fullZoomEnlarge ['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']
+FEHLER Textfeld Ctrl+0 key_fullZoomReset []
+FEHLER Textfeld Control+Shift+Tab key_showAllTabs []
+FEHLER Textfeld Ctrl+Shift+X key_switchTextDirection []
+OK     Textfeld Ctrl+Shift+P key_privatebrowsing ['Tools:PrivateBrowsing', 'key_privatebrowsing']
+OK     Textfeld Ctrl+Shift+S key_screenshot ['Browser:Screenshot', 'key_screenshot']
+nicht gedrueckt: Ctrl+Shift+Delete key_sanitize
+OK     Textfeld Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession ['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']
+OK     Textfeld Ctrl+Shift+N key_undoCloseWindow ['History:UndoCloseWindow', 'key_undoCloseWindow']
+OK     Textfeld Ctrl+1 key_selectTab1 ['key_selectTab1', '1']
+OK     Textfeld Ctrl+2 key_selectTab2 ['key_selectTab2', '2']
+OK     Textfeld Ctrl+3 key_selectTab3 ['key_selectTab3', '3']
+OK     Textfeld Ctrl+4 key_selectTab4 ['key_selectTab4', '4']
+OK     Textfeld Ctrl+5 key_selectTab5 ['key_selectTab5', '5']
+OK     Textfeld Ctrl+6 key_selectTab6 ['key_selectTab6', '6']
+OK     Textfeld Ctrl+7 key_selectTab7 ['key_selectTab7', '7']
+OK     Textfeld Ctrl+8 key_selectTab8 ['key_selectTab8', '8']
+OK     Textfeld Ctrl+9 key_selectLastTab ['key_selectLastTab', '9']
+FEHLER Textfeld Control+Shift+3 key_wrCaptureCmd []
+FEHLER Textfeld Control+Shift+6 key_wrToggleCaptureSequenceCmd []
+OK     Textfeld unveraendert abc
+OK     Adressleiste Ctrl+Alt+I key_toggleToolbox ['key_toggleToolbox', 'I']
+OK     Adressleiste F12 key_toggleToolboxF12 ['key_toggleToolboxF12']
+OK     Adressleiste Ctrl+Alt+Shift+I key_browserToolbox ['key_browserToolbox', 'I']
+OK     Adressleiste Ctrl+Shift+J key_browserConsole ['key_browserConsole', 'J']
+OK     Adressleiste Ctrl+Alt+M key_responsiveDesignMode ['key_responsiveDesignMode', 'M']
+OK     Adressleiste Ctrl+Alt+C key_inspector ['key_inspector', 'C']
+OK     Adressleiste Ctrl+Alt+K key_webconsole ['key_webconsole', 'K']
+OK     Adressleiste Ctrl+Alt+Z key_jsdebugger ['key_jsdebugger', 'Z']
+OK     Adressleiste Ctrl+Alt+E key_netmonitor ['key_netmonitor', 'E']
+OK     Adressleiste Shift+F7 key_styleeditor ['key_styleeditor']
+OK     Adressleiste Shift+F5 key_performance ['key_performance']
+OK     Adressleiste Shift+F9 key_storage ['key_storage']
+OK     Adressleiste Ctrl+Alt+W key_dom ['key_dom', 'W']
+OK     Adressleiste Shift+F12 key_accessibility ['key_accessibility']
+OK     Adressleiste Ctrl+Shift+C key_inspectorMac ['key_inspectorMac', 'C']
+OK     Adressleiste Ctrl+N key_newNavigator ['cmd_newNavigator', 'key_newNavigator']
+OK     Adressleiste Ctrl+T key_newNavigatorTab ['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']
+OK     Adressleiste Ctrl+L focusURLBar ['Browser:OpenLocation', 'focusURLBar']
+OK     Adressleiste Ctrl+K key_search ['Tools:Search', 'key_search']
+OK     Adressleiste Ctrl+Alt+F key_search2 ['Tools:Search', 'key_search2']
+OK     Adressleiste Ctrl+J key_openDownloads ['Tools:Downloads', 'key_openDownloads']
+OK     Adressleiste Ctrl+Comma key_lumenSettings ['Lumen:Settings', 'key_lumenSettings']
+OK     Adressleiste Ctrl+Shift+A key_openAddons ['Tools:Addons', 'key_openAddons']
+OK     Adressleiste Ctrl+O openFileKb ['Browser:OpenFile', 'openFileKb']
+OK     Adressleiste Ctrl+S key_savePage ['Browser:SavePage', 'key_savePage']
+OK     Adressleiste Ctrl+P printKb ['cmd_print', 'printKb']
+OK     Adressleiste Ctrl+W key_close ['cmd_close', 'key_close']
+OK     Adressleiste Ctrl+Shift+W key_closeWindow ['cmd_closeWindow', 'key_closeWindow']
+OK     Adressleiste Control+M key_toggleMute ['cmd_toggleMute', 'key_toggleMute']
+nicht gedrueckt: Delete key_delete
+OK     Adressleiste F5 key_reload2 ['Browser:Reload', 'key_reload2']
+OK     Adressleiste Ctrl+Y showAllHistoryKb ['Browser:ShowAllHistory', 'showAllHistoryKb']
+OK     Adressleiste Ctrl+Control+F key_enterFullScreen ['View:FullScreen', 'key_enterFullScreen']
+OK     Adressleiste Ctrl+Shift+F key_enterFullScreen_old ['View:FullScreen', 'key_enterFullScreen_old']
+nicht gedrueckt: F11 key_enterFullScreen_compat
+OK     Adressleiste Ctrl+R key_reload ['Browser:Reload', 'key_reload']
+OK     Adressleiste Ctrl+Shift+R key_reload_skip_cache ['Browser:ReloadSkipCache', 'key_reload_skip_cache']
+OK     Adressleiste Ctrl+U key_viewSource ['View:PageSource', 'key_viewSource']
+OK     Adressleiste Ctrl+Alt+U key_viewSourceSafari ['View:PageSource', 'key_viewSourceSafari']
+OK     Adressleiste Ctrl+I key_viewInfo ['View:PageInfo', 'key_viewInfo']
+OK     Adressleiste Ctrl+F key_find ['cmd_find', 'key_find']
+OK     Adressleiste Ctrl+G key_findAgain ['cmd_findAgain', 'key_findAgain']
+OK     Adressleiste Ctrl+Shift+G key_findPrevious ['cmd_findPrevious', 'key_findPrevious']
+OK     Adressleiste Ctrl+E key_findSelection ['cmd_findSelection', 'key_findSelection']
+OK     Adressleiste F3 key_findAgain2 ['cmd_findAgain', 'key_findAgain2']
+OK     Adressleiste Shift+F3 key_findPrevious2 ['cmd_findPrevious', 'key_findPrevious2']
+OK     Adressleiste Ctrl+D addBookmarkAsKb ['Browser:AddBookmarkAs', 'addBookmarkAsKb']
+OK     Adressleiste Ctrl+Shift+D bookmarkAllTabsKb ['bookmarkAllTabsKb', 'D']
+OK     Adressleiste Ctrl+Shift+O manBookmarkKb ['Browser:ShowAllBookmarks', 'manBookmarkKb']
+OK     Adressleiste Ctrl+B viewBookmarksSidebarKb ['viewBookmarksSidebarKb', 'B']
+OK     Adressleiste Ctrl+Shift+B viewBookmarksToolbarKb ['viewBookmarksToolbarKb', 'B']
+FEHLER Adressleiste Ctrl+Period key_stop_mac []
+OK     Adressleiste Control+X viewGenaiChatSidebarKb ['viewGenaiChatSidebarKb', 'X']
+OK     Adressleiste Control+U viewOpenTabsSidebarKb ['viewOpenTabsSidebarKb', 'U']
+OK     Adressleiste Control+Z toggleSidebarKb ['toggleSidebarKb', 'Z']
+OK     Adressleiste Ctrl+Shift+H key_gotoHistory ['key_gotoHistory', 'H']
+OK     Adressleiste Ctrl+Minus key_fullZoomReduce ['cmd_fullZoomReduce', 'key_fullZoomReduce']
+OK     Adressleiste Ctrl+Plus key_fullZoomEnlarge ['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']
+FEHLER Adressleiste Ctrl+0 key_fullZoomReset []
+FEHLER Adressleiste Control+Shift+Tab key_showAllTabs []
+FEHLER Adressleiste Ctrl+Shift+X key_switchTextDirection []
+OK     Adressleiste Ctrl+Shift+P key_privatebrowsing ['Tools:PrivateBrowsing', 'key_privatebrowsing']
+OK     Adressleiste Ctrl+Shift+S key_screenshot ['Browser:Screenshot', 'key_screenshot']
+nicht gedrueckt: Ctrl+Shift+Delete key_sanitize
+OK     Adressleiste Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession ['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']
+OK     Adressleiste Ctrl+Shift+N key_undoCloseWindow ['History:UndoCloseWindow', 'key_undoCloseWindow']
+OK     Adressleiste Ctrl+1 key_selectTab1 ['key_selectTab1', '1']
+OK     Adressleiste Ctrl+2 key_selectTab2 ['key_selectTab2', '2']
+OK     Adressleiste Ctrl+3 key_selectTab3 ['key_selectTab3', '3']
+OK     Adressleiste Ctrl+4 key_selectTab4 ['key_selectTab4', '4']
+OK     Adressleiste Ctrl+5 key_selectTab5 ['key_selectTab5', '5']
+OK     Adressleiste Ctrl+6 key_selectTab6 ['key_selectTab6', '6']
+OK     Adressleiste Ctrl+7 key_selectTab7 ['key_selectTab7', '7']
+OK     Adressleiste Ctrl+8 key_selectTab8 ['key_selectTab8', '8']
+OK     Adressleiste Ctrl+9 key_selectLastTab ['key_selectLastTab', '9']
+FEHLER Adressleiste Control+Shift+3 key_wrCaptureCmd []
+FEHLER Adressleiste Control+Shift+6 key_wrToggleCaptureSequenceCmd []
+auf dieser Tastatur nicht erreichbar: ['Ctrl+Alt+Shift+]', 'Ctrl+[', 'Ctrl+]']
+FEHLER ⌥ schreibt Zeichen abc
+OK     Seite: Suchfeld auf 
+OK     Seite: Suchfeld zu 
+OK     Seite: Control Q bleibt frei 
+OK     Textfeld: Suchfeld auf 
+OK     Textfeld: Suchfeld zu 
+OK     Textfeld: Control Q bleibt frei 
+OK     Adressleiste: Suchfeld auf 
+OK     Adressleiste: Suchfeld zu 
+OK     Adressleiste: Control Q bleibt frei 
+OK     Seite: Vault oeffnet [3, 'http://127.0.0.1:49433/', ['customizationui-widget-panel']]
+OK     Textfeld: Vault oeffnet [3, 'http://127.0.0.1:49433/', ['customizationui-widget-panel']]
+OK     Adressleiste: Vault oeffnet [3, 'http://127.0.0.1:49433/', ['customizationui-widget-panel']]
+OK     Seite: Space Control+Ctrl+1 ['1']
+OK     Seite: Space Control+Ctrl+3 ['3']
+OK     Seite: Space Control+Ctrl+Left ['schritt-1']
+OK     Seite: Space Control+Ctrl+Right ['schritt1']
+OK     Seite: Space Control+Alt+1 []
+OK     Textfeld: Space Control+Ctrl+1 ['1']
+OK     Textfeld: Space Control+Ctrl+3 ['3']
+OK     Textfeld: Space Control+Ctrl+Left ['schritt-1']
+OK     Textfeld: Space Control+Ctrl+Right ['schritt1']
+OK     Textfeld: Space Control+Alt+1 []
+FEHLER Space-Tasten schreiben nichts 
+OK     Adressleiste: Space Control+Ctrl+1 ['1']
+OK     Adressleiste: Space Control+Ctrl+3 ['3']
+OK     Adressleiste: Space Control+Ctrl+Left ['schritt-1']
+OK     Adressleiste: Space Control+Ctrl+Right ['schritt1']
+OK     Adressleiste: Space Control+Alt+1 []
+OK     Tab Control+Tab 2
+OK     Tab Control+Shift+Tab 1
+OK     Tab Ctrl+Alt+Right 2
+OK     Tab Ctrl+Alt+Left 1
+OK     Tab verschieben 2
+OK     Befehlstaste zieht das Fenster ([60, 40], [140, 80])
+OK     Control-Klick oeffnet das Kontextmenue 
+OK     Vollbild an 
+OK     Vollbild aus 
+OK     Befehl M legt ab 
+OK     Befehl H blendet aus false
+OK     Befehl Komma oeffnet die Einstellungen 
+OK     Befehl Q beendet 
+true
+Fehler: 23 ['Seite Ctrl+Left goBackKb', 'Seite Ctrl+Right goForwardKb', 'Seite Escape key_stop', 'Seite Ctrl+Period key_stop_mac', 'Seite Ctrl+0 key_fullZoomReset', 'Seite Control+Shift+Tab key_showAllTabs', 'Seite Ctrl+Shift+X key_switchTextDirection', 'Seite Control+Shift+3 key_wrCaptureCmd', 'Seite Control+Shift+6 key_wrToggleCaptureSequenceCmd', 'Textfeld Ctrl+Period key_stop_mac', 'Textfeld Ctrl+0 key_fullZoomReset', 'Textfeld Control+Shift+Tab key_showAllTabs', 'Textfeld Ctrl+Shift+X key_switchTextDirection', 'Textfeld Control+Shift+3 key_wrCaptureCmd', 'Textfeld Control+Shift+6 key_wrToggleCaptureSequenceCmd', 'Adressleiste Ctrl+Period key_stop_mac', 'Adressleiste Ctrl+0 key_fullZoomReset', 'Adressleiste Control+Shift+Tab key_showAllTabs', 'Adressleiste Ctrl+Shift+X key_switchTextDirection', 'Adressleiste Control+Shift+3 key_wrCaptureCmd', 'Adressleiste Control+Shift+6 key_wrToggleCaptureSequenceCmd', '⌥ schreibt Zeichen', 'Space-Tasten schreiben nichts']
+Ende: 0
+
+== 07:14:20 Licht, Himmel, Erweiterungen, Tresor ==
+OK     Knoepfe rechts in einer Reihe, nichts ueberlappt [('#ublock0_raymondhill_net-browser-action', [1172, 78, 1094, 1130]), ('#unified-extensions-button', [1208, 78, 1130, 1166]), ('#lock_lumen_browser-browser-action', [1244, 78, 1166, 1202]), ('#lumen-account-button', [1280, 78, 1202, 1238]), ('#PanelUI-menu-button', [1319, 78, 1238, 1280])]
+OK     angeheftete Erweiterung laesst sich anklicken ['customizationui-widget-panel']
+FEHLER Himmel aktiv 
+OK     Ebene dunkel-60 {'offen': True, 'deckt': True, 'vollbild': False}
+OK     Ebene nacht {'offen': True, 'deckt': True, 'vollbild': False}
+OK     Ebene nacht-60 {'offen': True, 'deckt': True, 'vollbild': False}
+OK     Ebene im Vollbild {'offen': True, 'deckt': True, 'vollbild': True}
+OK     Ebene nach dem Vollbild {'offen': True, 'deckt': True, 'vollbild': False}
+OK     Ebene wieder weg 
+OK     Tresor angelegt und offen {'signedIn': True, 'scope': 'local', 'username': 'demo-konto', 'role': 'admin', 'twoFactor': False, 'locked': False}
+OK     Tresor nach Neustart offen {'signedIn': True, 'scope': 'local', 'username': 'demo-konto', 'role': 'admin', 'twoFactor': False, 'locked': False}
+/Applications/Lunera.app: replacing existing signature
+Fenster des Schluesselbunds: SecurityAgent
+Stand danach: {'signedIn': True, 'scope': 'local', 'username': 'demo-konto', 'role': 'admin', 'twoFactor': False, 'locked': True}
+Fehler: 1 ['Himmel aktiv']
+Ende: 0
+keine Absturzberichte
+Fehlerzeilen: 59

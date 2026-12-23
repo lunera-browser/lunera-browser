@@ -1,0 +1,608 @@
+{
+ "schritte": [
+  {
+   "texte": [
+    "Nastavit Luneru",
+    "Vzhled, vyhledávač, import a výchozí prohlížeč v několika krocích.",
+    "Přeskočit",
+    "Zpět",
+    "Nastavit"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Jak má Lunera vypadat?",
+    "Kdykoli to můžeš změnit v nastavení.",
+    "Auto",
+    "Světlý",
+    "Tmavý",
+    "Bouře",
+    "Klid",
+    "Noční modrá",
+    "Šedý",
+    "Břidlice",
+    "Oceán",
+    "Šalvěj",
+    "Les",
+    "Písek",
+    "Terakota",
+    "Švestka",
+    "Přeskočit",
+    "Zpět",
+    "Dál"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Kde mají být tvé karty?",
+    "Svislé karty ukazují dlouhé názvy a hodí se na široké obrazovky.",
+    "Postranní panel",
+    "Svislé karty vlevo",
+    "Nahoře",
+    "Klasicky jako v jiných prohlížečích",
+    "Přeskočit",
+    "Zpět",
+    "Dál"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Který vyhledávač chceš používat?",
+    "Pro vyhledávání z adresního řádku. Kdykoli to můžeš změnit v nastavení.",
+    "DuckDuckGo",
+    "Bing",
+    "Brave Search",
+    "Ecosia",
+    "Google",
+    "Kagi",
+    "Qwant",
+    "Startpage",
+    "Přeskočit",
+    "Zpět",
+    "Dál"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Vezmi si své věci s sebou",
+    "Převezmi oblíbené ze svého dosavadního prohlížeče a nastav Lunera jako výchozí.",
+    "Importovat oblíbené",
+    "Vybrat prohlížeč …",
+    "Jako výchozí prohlížeč",
+    "Odkazy se pak otevřou v Lunera",
+    "Přeskočit",
+    "Zpět",
+    "Dál"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Co Lunera umí · 1 / 5",
+    "Karty podle tvého gusta",
+    "Přetažením karty seřadíš, nebo je vytáhni z okna do samostatného okna. Pravý klik: skupiny, připnutí, ztlumení.",
+    "Přeskočit",
+    "Zpět",
+    "Dál"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Co Lunera umí · 2 / 5",
+    "Reklamy a sledovače zůstanou venku",
+    "uBlock Origin je vestavěný a blokuje od začátku, stejně jako ochrana HTTPS. Nastavení přes jeho ikonu v rozšířeních.",
+    "Přeskočit",
+    "Zpět",
+    "Dál"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Co Lunera umí · 3 / 5",
+    "Hesla jedním kliknutím",
+    "Klíčem v adresním řádku vyplníš přihlášení ze svého účtu Lunera, ⇧⌘L.",
+    "Přeskočit",
+    "Zpět",
+    "Dál"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Co Lunera umí · 4 / 5",
+    "Anonymní režim jedním kliknutím",
+    "⇧⌘P otevře okno bez historie, bez hledání a bez cookies, které by zůstaly.",
+    "Přeskočit",
+    "Zpět",
+    "Dál"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Co Lunera umí · 5 / 5",
+    "Rychle z klávesnice",
+    "⌘T nová karta, ⌘W zavřít, ⌘L adresní řádek, ⌘B postranní panel. Všechny zkratky najdeš v nastavení.",
+    "Přeskočit",
+    "Zpět",
+    "Dál"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Vše připraveno",
+    "Užij si Lunera. Úvod kdykoli najdeš znovu v nastavení.",
+    "Přeskočit",
+    "Zpět",
+    "Jdeme na to"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  }
+ ],
+ "import": [
+  "Vezmi si své věci s sebou",
+  "Převezmi oblíbené ze svého dosavadního prohlížeče a nastav Lunera jako výchozí.",
+  "Importovat oblíbené",
+  "Vybrat prohlížeč …",
+  "Jako výchozí prohlížeč",
+  "Odkazy se pak otevřou v Lunera",
+  "Safari",
+  "Soubor záložek (HTML)",
+  "Vyber, ze kterého prohlížeče chceš importovat.",
+  "Přeskočit",
+  "Zpět",
+  "Dál"
+ ],
+ "einstellungen": [
+  "Účet",
+  "Nepřihlášeno",
+  "Přihlaste se svým účtem Lunera. Prohlížeč, Lunera Vault a doplněk sdílejí přihlášení.",
+  "Přihlásit se",
+  "Vytvořit účet",
+  "Vzhled",
+  "Světlý nebo tmavý",
+  "Automaticky",
+  "Světlý",
+  "Tmavý",
+  "Odstín",
+  "Bouře",
+  "Klid",
+  "Noční modrá",
+  "Šedý",
+  "Břidlice",
+  "Oceán",
+  "Šalvěj",
+  "Les",
+  "Písek",
+  "Terakota",
+  "Švestka",
+  "Vlastní",
+  "Pozadí",
+  "Pruhy",
+  "Hvězdy",
+  "Prosté",
+  "Weby se řídí světlým nebo tmavým",
+  "Jen weby, které nabízejí obojí.",
+  "Jas",
+  "Ztlumí Luneru a všechny weby.",
+  "100 %",
+  "Noční režim",
+  "Teplejší barvy s menším podílem modré.",
+  "Vypnuto",
+  "Zapnuto",
+  "Podle času",
+  "Rozložení",
+  "Lišta karet",
+  "Na straně",
+  "Nahoře",
+  "Adresní řádek",
+  "V postranní liště sahá stránka až úplně nahoru.",
+  "Nahoře",
+  "Dole",
+  "V postranním panelu",
+  "Postranní lišta jen podle potřeby",
+  "Lišta je úzká a rozbalí se, když na ni najedete myší.",
+  "Lišta oblíbených",
+  "Pod adresním řádkem. Přepíná se pomocí ⇧⌘B.",
+  "Méně ikon",
+  "Skryté položky najdete v nabídce a pod pravým tlačítkem.",
+  "Panel nástrojů",
+  "Přizpůsobit …",
+  "Spuštění a nová karta",
+  "Při spuštění",
+  "Otevřít poslední karty",
+  "Nová karta",
+  "Nová karta zobrazí",
+  "Domovská stránka",
+  "Vyhledávač",
+  "Úvodní stránka zobrazuje",
+  "Vyhledávání",
+  "Vyhledávač",
+  "DuckDuckGo",
+  "Bing",
+  "Brave Search",
+  "Ecosia",
+  "Google",
+  "Kagi",
+  "Qwant",
+  "Startpage",
+  "Návrhy vyhledávání",
+  "Zobrazení adresy",
+  "Jen web",
+  "Celá adresa",
+  "Zabezpečení a soukromí",
+  "Jen zabezpečená připojení (HTTPS)",
+  "Nešifrované stránky se otevřou až po varování. Zařízení v domácí síti jsou vyňata.",
+  "Upozorňovat na podezřelé stránky",
+  "Kontroluje adresy podle seznamu v tomto zařízení. Nic se neodesílá.",
+  "Hesla",
+  "Přihlašovací údaje vyplníte klíčem v adresním řádku.",
+  "Lunera Vault",
+  "Oprávnění",
+  "Kamera, mikrofon, poloha, oznámení.",
+  "Žádná uložená oprávnění.",
+  "Reklamy a sledovací prvky",
+  "Blokování reklam",
+  "Blokuje reklamy a sledovací prvky (uBlock Origin).",
+  "Filtry",
+  "Upravit filtry …",
+  "Ochrana před sledováním",
+  "Karty",
+  "Náhled karet",
+  "Obraz v obraze při přepnutí karty",
+  "Přehrávaná videa pokračují v malém okně.",
+  "Nové karty z odkazů",
+  "Prostřední tlačítko nebo ⌘klik.",
+  "Spaces",
+  "Vlastní skupiny karet. Přepínání pomocí ⌃⌘1 až 9.",
+  "Žádné spaces.",
+  "Nový space …",
+  "Ovládání",
+  "Gesta myší",
+  "Podržte pravé tlačítko a táhněte: doleva zpět, doprava vpřed, nahoru a dolů přepíná karty.",
+  "Odmítat oznámení",
+  "Hledání pomocí ⇧⌘K",
+  "Otevře vyhledávací pole uprostřed okna.",
+  "Výkon",
+  "Šetřit paměť",
+  "Nepoužívané karty usnou a po kliknutí se znovu načtou. Karty se zvukem, rozepsaným textem nebo připnuté zůstávají vzhůru.",
+  "Uspat po",
+  "Rozšíření",
+  "uBlock Origin",
+  "Spravovat …",
+  "Instalovat ze souboru …",
+  "Najít rozšíření …",
+  "Klávesové zkratky",
+  "Skrýt",
+  "Přizpůsobit …",
+  "Nová karta",
+  "⌘T",
+  "Zavřít kartu",
+  "⌘W",
+  "Znovu otevřít zavřenou kartu",
+  "⇧⌘T",
+  "Nové okno",
+  "⌘N",
+  "Nové anonymní okno",
+  "⇧⌘P",
+  "Zavřít okno",
+  "⇧⌘W",
+  "Ukončit Lunera",
+  "⌘Q",
+  "Nastavení",
+  "⌘,",
+  "Načíst znovu",
+  "⌘R",
+  "Načíst znovu bez mezipaměti",
+  "⇧⌘R",
+  "Adresní řádek",
+  "⌘L",
+  "Hledat",
+  "⌘K",
+  "⌥⌘F",
+  "Další karta",
+  "⌃⇥",
+  "⌥⌘→",
+  "Předchozí karta",
+  "⌃⇧⇥",
+  "⌥⌘←",
+  "Přesunout panel doleva nebo doprava",
+  "⌃⇧⇞",
+  "⌃⇧⇟",
+  "Panel 1 až 8",
+  "⌘1",
+  "⌘8",
+  "Poslední karta",
+  "⌘9",
+  "Ztlumit panel",
+  "⌃M",
+  "Zpět",
+  "⌘←",
+  "⌘[",
+  "Vpřed",
+  "⌘→",
+  "⌘]",
+  "Domovská stránka",
+  "⌥↖",
+  "Uložit stránku do oblíbených",
+  "⌘D",
+  "Zapnout nebo vypnout lištu oblíbených",
+  "⇧⌘B",
+  "Spravovat oblíbené",
+  "⇧⌘O",
+  "Přepnout postranní lištu",
+  "⌘B",
+  "Historie v postranní liště",
+  "⇧⌘H",
+  "Stažené soubory",
+  "⌘J",
+  "Vymazat data prohlížeče",
+  "⇧⌘⌫",
+  "Hledat na stránce",
+  "⌘F",
+  "Najít další",
+  "⌘G",
+  "Najít předchozí",
+  "⇧⌘G",
+  "Uložit stránku",
+  "⌘S",
+  "Tisk",
+  "⌘P",
+  "Zobrazit zdrojový kód",
+  "⌘U",
+  "Nástroje pro vývojáře",
+  "⌥⌘I",
+  "Celá obrazovka",
+  "⌃⌘F",
+  "Přiblížit",
+  "⌘+",
+  "Oddálit",
+  "⌘-",
+  "Skutečná velikost",
+  "⌘0",
+  "Snímek obrazovky",
+  "⇧⌘S",
+  "Zobrazení pro čtení",
+  "⌥⌘R",
+  "Přepnout space",
+  "⌃⌘1",
+  "⌃⌘←",
+  "⌃⌘→",
+  "Vyhledávací pole uprostřed okna",
+  "⇧⌘K",
+  "Data",
+  "Importovat z jiného prohlížeče",
+  "Převzít oblíbené, historii a zkratky, i ze souboru.",
+  "Importovat …",
+  "Exportovat data",
+  "Uložit oblíbené a historii do souboru.",
+  "Exportovat …",
+  "Vymazat data prohlížeče",
+  "Historie, cookies a mezipaměť.",
+  "Smazat …",
+  "Lunera jako výchozí prohlížeč",
+  "Odkazy z jiných programů se pak otevřou v Lunera.",
+  "Nastavit jako výchozí",
+  "O aplikaci",
+  "Lunera Browser 0.8.9",
+  "Gecko 153.8.0",
+  "Jazyk",
+  "Platí pro Luneru a webům se sděluje jako preferovaný jazyk.",
+  "Úvod",
+  "Zobrazit",
+  "Licence",
+  "Zobrazit"
+ ],
+ "tasten": [
+  [
+   "Nová karta",
+   "⌘T"
+  ],
+  [
+   "Zavřít kartu",
+   "⌘W"
+  ],
+  [
+   "Znovu otevřít zavřenou kartu",
+   "⇧⌘T"
+  ],
+  [
+   "Nové okno",
+   "⌘N"
+  ],
+  [
+   "Nové anonymní okno",
+   "⇧⌘P"
+  ],
+  [
+   "Zavřít okno",
+   "⇧⌘W"
+  ],
+  [
+   "Ukončit Lunera",
+   "⌘Q"
+  ],
+  [
+   "Nastavení",
+   "⌘,"
+  ],
+  [
+   "Načíst znovu",
+   "⌘R"
+  ],
+  [
+   "Načíst znovu bez mezipaměti",
+   "⇧⌘R"
+  ],
+  [
+   "Adresní řádek",
+   "⌘L"
+  ],
+  [
+   "Hledat",
+   "⌘K",
+   "⌥⌘F"
+  ],
+  [
+   "Další karta",
+   "⌃⇥",
+   "⌥⌘→"
+  ],
+  [
+   "Předchozí karta",
+   "⌃⇧⇥",
+   "⌥⌘←"
+  ],
+  [
+   "Přesunout panel doleva nebo doprava",
+   "⌃⇧⇞",
+   "⌃⇧⇟"
+  ],
+  [
+   "Panel 1 až 8",
+   "⌘1",
+   "⌘8"
+  ],
+  [
+   "Poslední karta",
+   "⌘9"
+  ],
+  [
+   "Ztlumit panel",
+   "⌃M"
+  ],
+  [
+   "Zpět",
+   "⌘←",
+   "⌘["
+  ],
+  [
+   "Vpřed",
+   "⌘→",
+   "⌘]"
+  ],
+  [
+   "Domovská stránka",
+   "⌥↖"
+  ],
+  [
+   "Uložit stránku do oblíbených",
+   "⌘D"
+  ],
+  [
+   "Zapnout nebo vypnout lištu oblíbených",
+   "⇧⌘B"
+  ],
+  [
+   "Spravovat oblíbené",
+   "⇧⌘O"
+  ],
+  [
+   "Přepnout postranní lištu",
+   "⌘B"
+  ],
+  [
+   "Historie v postranní liště",
+   "⇧⌘H"
+  ],
+  [
+   "Stažené soubory",
+   "⌘J"
+  ],
+  [
+   "Vymazat data prohlížeče",
+   "⇧⌘⌫"
+  ],
+  [
+   "Hledat na stránce",
+   "⌘F"
+  ],
+  [
+   "Najít další",
+   "⌘G"
+  ],
+  [
+   "Najít předchozí",
+   "⇧⌘G"
+  ],
+  [
+   "Uložit stránku",
+   "⌘S"
+  ],
+  [
+   "Tisk",
+   "⌘P"
+  ],
+  [
+   "Zobrazit zdrojový kód",
+   "⌘U"
+  ],
+  [
+   "Nástroje pro vývojáře",
+   "⌥⌘I"
+  ],
+  [
+   "Celá obrazovka",
+   "⌃⌘F"
+  ],
+  [
+   "Přiblížit",
+   "⌘+"
+  ],
+  [
+   "Oddálit",
+   "⌘-"
+  ],
+  [
+   "Skutečná velikost",
+   "⌘0"
+  ],
+  [
+   "Snímek obrazovky",
+   "⇧⌘S"
+  ],
+  [
+   "Zobrazení pro čtení",
+   "⌥⌘R"
+  ],
+  [
+   "Přepnout space",
+   "⌃⌘1",
+   "⌃⌘←",
+   "⌃⌘→"
+  ],
+  [
+   "Vyhledávací pole uprostřed okna",
+   "⇧⌘K"
+  ]
+ ]
+}
