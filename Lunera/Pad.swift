@@ -154,7 +154,7 @@ enum Side {
   // Breite der Adresse. Sie sitzt immer in der Fenstermitte, ob die Seitenleiste offen ist oder nicht.
   static func field(_ s: BarSize, beside: Bool) -> CGFloat {
     let lead: CGFloat = beside ? list : max(88, s.corner.width + 44)
-    return min(360, s.width - 2 * lead - 16)
+    return max(0, min(360, s.width - 2 * lead - 16))
   }
 
   // Karten nehmen den Platz bis kurz vor das Feld.
@@ -220,9 +220,10 @@ struct Drop {
     guard let panel, !touch else { return d }
 
     let q = clamp(a), run = smooth(q * 1.05), past = a < 0 ? a : run
-    let squeeze = 1 - pow(1 - clamp(q * 1.25), 1.6)
-    let round = q > 0.3 ? 30 * sin(Double.pi * clamp((q - 0.3) / 0.7)) : 0
-    let k = clamp(b), swell = k > 0 && k < 1 ? CGFloat(sin(Double.pi * k) * 8) : 0
+    let squeeze: Double = 1 - pow(1 - clamp(q * 1.25), 1.6)
+    let round: Double = q > 0.3 ? 30 * sin(Double.pi * clamp((q - 0.3) / 0.7)) : 0
+    let k: Double = clamp(b), hump: Double = 8 * sin(Double.pi * k), pull: Double = 46 * sin(Double.pi * pow(k, 0.6))
+    let moving = k > 0 && k < 1, swell: CGFloat = moving ? CGFloat(hump) : 0
     let land: CGFloat = min(62, 44 + field.width)
     var x = mix(panel.minX, field.minX - 96, past), y = mix(panel.minY, field.midY - 21, run)
     var w = mix(panel.width, 42, past), h = mix(panel.height, 42, squeeze)
@@ -233,7 +234,7 @@ struct Drop {
     h = mix(h, high, k) - swell * 0.7
     r = min(mix(r, 14, k), w / 2, h / 2)
     d.panel = Box(x: x, y: y, w: w, h: h, r: r)
-    d.near = k > 0 && k < 1 ? CGFloat(46 * sin(Double.pi * pow(k, 0.6))) : 0
+    d.near = moving ? CGFloat(pull) : 0
     d.side = 1 - q
     return d
   }
@@ -670,7 +671,7 @@ struct SearchCard: View {
           .ignoresSafeArea(edges: head ? .bottom : .all)
           .allowsHitTesting(false)
         SearchScreen(tab: tab, inline: true, rows: { rows = $0 }, close: close)
-          .frame(width: min(560, room))
+          .frame(width: max(0, min(560, room)))
           .frame(height: max(46, min(46 + list, 480, g.size.height - top - 16)))
           .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
           .shadow(color: .black.opacity(0.25), radius: 24, y: 8)
