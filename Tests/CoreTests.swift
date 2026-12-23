@@ -112,7 +112,10 @@ final class CoreTests: XCTestCase {
     defer { d.removePersistentDomain(forName: name) }
     XCTAssertEqual(Settings(store: d).barLook, .curve)
     Settings(store: d).barLook = .buttons
-    XCTAssertEqual(Settings(store: d).barLook, .buttons)
+    XCTAssertEqual(Settings(store: d).barLook, Pad.on ? .curve : .buttons)
+    XCTAssertEqual(BarLook.read("buttons", pad: false), .buttons)
+    XCTAssertEqual(BarLook.read("buttons", pad: true), .curve)
+    XCTAssertEqual(BarLook.read(nil, pad: false), .curve)
     XCTAssertTrue(Settings(store: d).barField)
     Settings(store: d).barField = false
     XCTAssertFalse(Settings(store: d).barField)

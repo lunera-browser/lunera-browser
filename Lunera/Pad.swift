@@ -826,6 +826,7 @@ struct PadChoice: View {
       Segments(options: [(false, s.t("Kompakt", "Compact")), (true, s.t("Ganze Breite", "Full width"))], value: $s.topWide)
     } else {
       Segments(options: [(true, s.t("Links", "Left")), (false, s.t("Rechts", "Right"))], value: $s.cornerLeft)
+      FieldChoice()
     }
   }
 

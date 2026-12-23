@@ -6,7 +6,12 @@ enum Lang: String, CaseIterable { case auto, de, en }
 enum PageText: Int, CaseIterable {
   case small = 90, normal = 100, large = 120, larger = 140
 }
-enum BarLook: String, CaseIterable { case curve, buttons }
+enum BarLook: String, CaseIterable {
+  case curve, buttons
+
+  // Auf dem iPad gibt es unten nur die Kurve, auch wenn frueher etwas anderes gewaehlt war.
+  static func read(_ saved: String?, pad: Bool) -> BarLook { pad ? .curve : saved.flatMap(BarLook.init(rawValue:)) ?? .curve }
+}
 enum TabLook: String, CaseIterable { case list, images }
 enum Backdrop: String, CaseIterable {
   case stripes, waves, stars, plain
@@ -58,7 +63,7 @@ final class Settings: ObservableObject {
     engine = search
     Address.engine = search
     pageText = PageText(rawValue: store.integer(forKey: "pageText")) ?? .normal
-    barLook = BarLook(rawValue: store.string(forKey: "barLook") ?? "") ?? .curve
+    barLook = BarLook.read(store.string(forKey: "barLook"), pad: Pad.on)
     barField = store.object(forKey: "barField") as? Bool ?? true
     tabLook = TabLook(rawValue: store.string(forKey: "tabLook") ?? "") ?? .images
     padLook = PadLook(rawValue: store.string(forKey: "padLook") ?? "") ?? .side

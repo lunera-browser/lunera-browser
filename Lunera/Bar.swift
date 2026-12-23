@@ -726,6 +726,14 @@ struct TabsBar: View {
 
 // MARK: Vorschau in den Einstellungen
 
+struct FieldChoice: View {
+  @EnvironmentObject private var s: Settings
+
+  var body: some View {
+    Segments(options: [(true, s.t("Adresse mit Feld", "Address with field")), (false, s.t("Ohne Feld", "Without field"))], value: $s.barField)
+  }
+}
+
 struct BarChoice: View {
   @EnvironmentObject private var s: Settings
   @Environment(\.palette) private var p
@@ -735,9 +743,7 @@ struct BarChoice: View {
       choice(.curve, s.t("Kurve", "Curve"))
       choice(.buttons, s.t("Einzelne Knöpfe", "Separate buttons"))
     }
-    if s.barLook == .curve || (Pad.on && s.padLook == .corner) {
-      Segments(options: [(true, s.t("Adresse mit Feld", "Address with field")), (false, s.t("Ohne Feld", "Without field"))], value: $s.barField)
-    }
+    if s.barLook == .curve { FieldChoice() }
   }
 
   private func choice(_ look: BarLook, _ name: String) -> some View {

@@ -30,8 +30,11 @@ struct SettingsScreen: View {
             Segments(options: backdrops, value: $s.backdrop)
           }
           #if !targetEnvironment(macCatalyst)
-          if Pad.on { group(s.t("Aufteilung", "Layout")) { PadChoice() } }
-          group(Pad.on ? s.t("Leiste in schmalen Fenstern", "Bar in narrow windows") : s.t("Leiste unten", "Bottom bar")) { BarChoice() }
+          if Pad.on {
+            group(s.t("Aufteilung", "Layout")) { PadChoice() }
+          } else {
+            group(s.t("Leiste unten", "Bottom bar")) { BarChoice() }
+          }
           group(s.t("Tab-Übersicht", "Tab overview")) {
             Segments(options: [(.images, s.t("Bilder", "Images")), (.list, s.t("Liste", "List"))],
                      value: Binding<TabLook>(get: { s.tabLook }, set: { v in
