@@ -31,6 +31,13 @@ struct Press: ButtonStyle {
   }
 }
 
+// .plain blasst gesperrte Knoepfe zusaetzlich aus, dieser Stil nicht.
+struct Filled: ButtonStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label.opacity(configuration.isPressed ? 0.75 : 1)
+  }
+}
+
 struct Hairline: View {
   @Environment(\.palette) private var p
   @Environment(\.displayScale) private var scale

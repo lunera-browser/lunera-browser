@@ -180,7 +180,7 @@ struct BookmarkEditor: View {
               .frame(maxWidth: .infinity, minHeight: 48)
               .background(url == nil ? p.field : p.text, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
           }
-          .buttonStyle(.plain).disabled(url == nil).padding(.top, 8)
+          .buttonStyle(Filled()).disabled(url == nil).padding(.top, 8)
         }
         .padding(.horizontal, 16).padding(.bottom, 24)
       }

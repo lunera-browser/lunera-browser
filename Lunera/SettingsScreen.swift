@@ -35,7 +35,7 @@ struct SettingsScreen: View {
                 .typo(.body, .medium).foregroundStyle(cleared ? p.text2 : p.danger)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
             }
-            .buttonStyle(.plain).disabled(cleared)
+            .buttonStyle(Press()).disabled(cleared)
             .alert(s.t("Browserdaten löschen?", "Delete browsing data?"), isPresented: $asking) {
               Button(s.t("Abbrechen", "Cancel"), role: .cancel) {}
               Button(s.t("Löschen", "Delete"), role: .destructive) { browser.clearData { cleared = true } }

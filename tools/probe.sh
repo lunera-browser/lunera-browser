@@ -16,9 +16,13 @@ swiftc tools/fenster.swift -o dd-probe/fenster || exit 1
 python3 demo/server.py 8080 >/dev/null 2>&1 & server=$!; trap "kill $server 2>/dev/null" EXIT
 prog="$PWD/dd-probe/Build/Products/Debug-maccatalyst/$name.app/Contents/MacOS/$name"
 bild() {
-  local datei="$1"; shift
-  env LUNERA_DEMO=1 LUNERA_COUNT=6 "$@" "$prog" >>aus/log/probe-lauf.log 2>&1 & local pid=$! id=
+  local datei="$1" z0="$PWD/aus/zeiten.txt"; shift; rm -f "$z0"
+  env LUNERA_ZEITEN="$z0" LUNERA_DEMO=1 LUNERA_COUNT=6 "$@" "$prog" >>aus/log/probe-lauf.log 2>&1 & local pid=$! id=
   for _ in $(seq 20); do sleep 1; id=$(dd-probe/fenster $pid); [ -n "$id" ] && break; done
+  case "$*" in *LUNERA_OPEN=*)
+    for _ in $(seq 60); do grep -q "Inhalt da" "$z0" 2>/dev/null && break; sleep 1; done
+    echo "Ladezeit $datei: $(paste -sd '|' "$z0" 2>/dev/null)" | tee -a aus/log/probe-zeiten.txt;;
+  esac
   sleep 5
   [ -n "$id" ] && screencapture -x -o -l"$id" "$z/bilder/$datei.png" || { echo "Kein Fenster: $datei"; screencapture -x "$z/bilder/$datei-schirm.png"; }
   kill $pid; wait $pid 2>/dev/null

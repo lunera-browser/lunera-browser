@@ -225,7 +225,7 @@ struct SpaceEditor: View {
               .frame(maxWidth: .infinity, minHeight: 48)
               .background(blocked ? p.field : p.text, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
           }
-          .buttonStyle(.plain)
+          .buttonStyle(Filled())
           .disabled(blocked)
           .accessibilityIdentifier("space-sichern")
           if exists, let target = browser.neighbour(of: space) {
