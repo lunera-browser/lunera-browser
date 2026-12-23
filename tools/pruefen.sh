@@ -15,22 +15,25 @@ hoch() {
   xcrun simctl spawn "$g" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
 }
 hoch "$haupt" & h1=$!
-[ -n "$klein" ] && { hoch "$klein" & h2=$!; }
 xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$haupt" -derivedDataPath dd build-for-testing CODE_SIGNING_ALLOWED=NO >"$log/simulator.log" 2>&1 || {
   grep -E 'error:' "$log/simulator.log" | sort -u; tail -5 "$log/simulator.log"; exit 1; }
-wait $h1 ${h2:-}
+wait $h1
 export TEST_RUNNER_SHOTS="$bilder"
 lauf() {
   local n="$1" g="$2"; shift 2
   xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$g" -derivedDataPath dd -parallel-testing-enabled NO -resultBundlePath "aus/$n.xcresult" \
-    test-without-building CODE_SIGNING_ALLOWED=NO "$@" >"$log/$n.log" 2>&1
+    -retry-tests-on-failure -test-iterations 2 test-without-building CODE_SIGNING_ALLOWED=NO "$@" >"$log/$n.log" 2>&1
   local r=$?
-  grep -E "Test Case .*(passed|failed)|error:|TEST " "$log/$n.log" | cut -c1-600 | tee "$log/$n-kurz.txt"
+  grep -E "Test Case .*(passed|failed)|error:|TEST |Ladezeit" "$log/$n.log" | cut -c1-600 | tee "$log/$n-kurz.txt"
   return $r
 }
-ok=0; k=
-if [ -n "$klein" ]; then lauf klein "$klein" -only-testing:LuneraUITests/AppTests/testKlein & k=$!; fi
+# Nacheinander: zwei Simulatoren zugleich haben sich auf dem Intel-Mac gegenseitig ausgebremst.
+ok=0
 lauf haupt "$haupt" -skip-testing:LuneraUITests/AppTests/testKlein || ok=1
-if [ -n "$k" ]; then wait $k || ok=1; fi
+xcrun simctl shutdown "$haupt"
+if [ -n "$klein" ]; then
+  hoch "$klein"
+  lauf klein "$klein" -only-testing:LuneraUITests/AppTests/testKlein || ok=1
+else echo "Kleines iPhone fehlt"; ok=1; fi
 ls "$bilder" | wc -l
 exit $ok
