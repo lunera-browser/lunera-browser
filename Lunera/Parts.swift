@@ -106,6 +106,32 @@ struct Segments<T: Hashable>: View {
   }
 }
 
+// Alle Felder gleich breit. Passt der laengste Name nicht hinein, wird die Schrift fuer alle kleiner.
+private final class EvenSegments: UISegmentedControl {
+  var full: CGFloat = 14, plain = UIColor.label, chosen = UIColor.label
+  private var shown: (size: CGFloat, plain: UIColor, chosen: UIColor)?
+
+  private static func font(_ size: CGFloat) -> UIFont { .systemFont(ofSize: size, weight: .medium) }
+
+  override func layoutSubviews() {
+    super.layoutSubviews()
+    fit()
+  }
+
+  func fit() {
+    var size = full
+    if bounds.width > 0, numberOfSegments > 0 {
+      let room = bounds.width / CGFloat(numberOfSegments) - 16
+      let widest = (0..<numberOfSegments).map { ((titleForSegment(at: $0) ?? "") as NSString).size(withAttributes: [.font: Self.font(full)]).width }.max() ?? 0
+      if widest > room { size = max(12, (full * room / widest * 2).rounded(.down) / 2) }
+    }
+    if let s = shown, s.size == size, s.plain == plain, s.chosen == chosen { return }
+    shown = (size, plain, chosen)
+    setTitleTextAttributes([.font: Self.font(size), .foregroundColor: plain], for: .normal)
+    setTitleTextAttributes([.font: Self.font(size), .foregroundColor: chosen], for: .selected)
+  }
+}
+
 private struct SegmentControl: UIViewRepresentable {
   @Environment(\.palette) private var p
   @Environment(\.dynamicTypeSize) private var typeSize
@@ -121,14 +147,14 @@ private struct SegmentControl: UIViewRepresentable {
 
   func makeCoordinator() -> Coordinator { Coordinator(pick) }
 
-  func makeUIView(context: Context) -> UISegmentedControl {
-    let c = UISegmentedControl(items: titles)
-    c.apportionsSegmentWidthsByContent = true
+  func makeUIView(context: Context) -> EvenSegments {
+    let c = EvenSegments(items: titles)
+    c.apportionsSegmentWidthsByContent = false
     c.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .valueChanged)
     return c
   }
 
-  func updateUIView(_ c: UISegmentedControl, context: Context) {
+  func updateUIView(_ c: EvenSegments, context: Context) {
     _ = typeSize
     context.coordinator.pick = pick
     if c.numberOfSegments != titles.count {
@@ -137,16 +163,17 @@ private struct SegmentControl: UIViewRepresentable {
     }
     for (i, t) in titles.enumerated() where c.titleForSegment(at: i) != t { c.setTitle(t, forSegmentAt: i) }
     if c.selectedSegmentIndex != index { c.selectedSegmentIndex = index }
-    let font = UIFontMetrics.default.scaledFont(for: .systemFont(ofSize: 14, weight: .medium), maximumPointSize: 18)
-    c.setTitleTextAttributes([.font: font, .foregroundColor: UIColor(p.text2)], for: .normal)
-    c.setTitleTextAttributes([.font: font, .foregroundColor: UIColor(p.text)], for: .selected)
+    c.full = min(18, UIFontMetrics.default.scaledValue(for: 14))
+    c.plain = UIColor(p.text2)
+    c.chosen = UIColor(p.text)
+    c.fit()
     if !GlassMode.on {
       c.backgroundColor = UIColor(p.field)
       c.selectedSegmentTintColor = UIColor(p.raised)
     }
   }
 
-  func sizeThatFits(_ size: ProposedViewSize, uiView c: UISegmentedControl, context: Context) -> CGSize? {
+  func sizeThatFits(_ size: ProposedViewSize, uiView c: EvenSegments, context: Context) -> CGSize? {
     let own = c.intrinsicContentSize.width
     guard let w = size.width, w.isFinite else { return CGSize(width: own, height: 40) }
     return CGSize(width: w, height: 40)
