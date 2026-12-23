@@ -347,7 +347,8 @@ struct AddressField: View {
   @Environment(\.barSize) private var size
   @ObservedObject var tab: Tab
   let height: CGFloat
-  var centered = false, lead: CGFloat = 12
+  // trail gleicht aus, was links neben dem Feld mehr steht als rechts.
+  var centered = false, lead: CGFloat = 12, trail: CGFloat = 0
   let search: () -> Void
 
   private var secure: Bool { browser.isSecure(tab.url) }
@@ -362,7 +363,7 @@ struct AddressField: View {
             .lineLimit(1).minimumScaleFactor(0.75).truncationMode(.head)
           Spacer(minLength: 0)
         }
-        .padding(.leading, centered ? 44 : lead)
+        .padding(.leading, centered ? 0 : lead).padding(.trailing, trail)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(Rectangle())
       }

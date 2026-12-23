@@ -733,7 +733,7 @@ final class AppTests: XCTestCase {
     need(app.buttons["Tabs als Karten"]).tap()
     need(button("Polarlicht"))
     fixedField(fixed, "Suchleiste bewegt sich bei Karten")
-    XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, fixed.minX, "Karten liegen unter der Suchleiste")
+    XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, need(app.buttons["zurueck"]).frame.minX, "Karten liegen unter der Suchleiste")
     shot("pad-quer-karten")
     need(app.buttons["alle-tabs"]).tap()
     need(app.buttons["schliessen"])
@@ -777,6 +777,21 @@ final class AppTests: XCTestCase {
   }
 
   // Die Seite bleibt beim Drehen geladen.
+  func testPadPfeile() throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_COUNT": "8"])
+    type(base + "/artikel")
+    firstPage("grünes Licht")
+    XCTAssertFalse(need(app.buttons["vorwaerts"]).isEnabled, "Vor geht ohne naechste Seite")
+    type(base + "/bunt")
+    need(app.buttons["Fuss der Seite"], 60)
+    shot("pad-quer-pfeile")
+    need(app.buttons["zurueck"]).tap()
+    need(text("grünes Licht"))
+    need(app.buttons["vorwaerts"]).tap()
+    need(app.buttons["Fuss der Seite"])
+  }
+
   func testPadDrehen() throws {
     try onPad(.landscapeLeft)
     start(["LUNERA_COUNT": "8"])
