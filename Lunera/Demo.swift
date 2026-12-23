@@ -27,7 +27,7 @@ enum Demo {
     return AppState(defaults: defaults, directory: dir, caches: dir.appendingPathComponent("symbole"), dataStore: .nonPersistent()) { _, store in
       if !keep, env["LUNERA_FILM"] == "1" { return film(store) }
       guard !keep, count > 0 else { return }
-      seed(store, count, spaces: Int(env["LUNERA_SPACES"] ?? "0") ?? 0)
+      seed(store, count, spaces: Int(env["LUNERA_SPACES"] ?? "0") ?? 0, links: Int(env["LUNERA_LINKS"] ?? "8") ?? 8)
     }
   }
 
@@ -78,7 +78,7 @@ enum Demo {
     store.flush()
   }
 
-  private static func seed(_ store: Store, _ count: Int, spaces: Int) {
+  private static func seed(_ store: Store, _ count: Int, spaces: Int, links: Int) {
     var visits: [Visit] = []
     var marks: [Bookmark] = []
     let now = Date()
@@ -92,7 +92,7 @@ enum Demo {
       visits.append(Visit(url: url, title: title, date: now.addingTimeInterval(Double(-i) * 1500)))
       marks.append(Bookmark(url: url, title: title))
     }
-    store.seed(history: visits, bookmarks: marks)
+    store.seed(history: visits, bookmarks: marks, links: links)
     let space = Space(id: "arbeit", name: "Arbeit", icon: "work", color: "blue")
     let home = Space(id: Space.homeID, icon: "home")
     var list = count < 50 ? [home, space, Space(id: "reise", name: "Reise nach Lissabon", icon: "travel", color: "clay")] : [home, space]

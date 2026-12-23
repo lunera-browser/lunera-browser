@@ -274,33 +274,25 @@ struct PageBar: View {
     switch corner == nil ? s.barLook : .curve {
     case .curve:
       CurveBar(loading: tab.loading) {
-        // Auf dem iPhone steht das Feld im leeren Tab auf der Startseite.
-        if tab.url == nil, corner == nil {
-          Spacer(minLength: 0)
-        } else {
-          // Liegt die Kurve links in der Ecke, steht das Feld auf der geraden Seite.
-          let nested = corner != .left
-          AddressField(tab: tab, height: 46, lead: nested ? 18 : 12, search: search)
-            .background(s.barField ? p.field : .clear, in: NestShape(corner: nested ? Kurve(size).nest : 16))
-          if !size.narrow { plus }
-        }
+        // Liegt die Kurve links in der Ecke, steht das Feld auf der geraden Seite.
+        let nested = corner != .left
+        AddressField(tab: tab, height: 46, lead: nested ? 18 : 12, search: search)
+          .background(s.barField ? p.field : .clear, in: NestShape(corner: nested ? Kurve(size).nest : 16))
+        // Auf dem iPhone waere Plus im leeren Tab ein zweites neben dem fuer Verknuepfungen.
+        if !size.narrow, tab.url != nil || corner != nil { plus }
         overview(44)
         more(44)
       }
     case .buttons:
       ButtonsBar {
         overview(size.tall).floating()
-        if tab.url == nil {
-          Spacer(minLength: 0)
-        } else {
-          HStack(spacing: 0) {
-            AddressField(tab: tab, height: size.tall, search: search)
-            plus
-          }
-          .padding(.trailing, 6)
-          .overlay(alignment: .bottom) { progress }
-          .floating()
+        HStack(spacing: 0) {
+          AddressField(tab: tab, height: size.tall, search: search)
+          if tab.url != nil { plus }
         }
+        .padding(.trailing, 6)
+        .overlay(alignment: .bottom) { progress }
+        .floating()
         more(size.tall).floating()
       }
     }
@@ -376,7 +368,7 @@ struct AddressField: View {
           if centered { Spacer(minLength: 0) }
           Icon(empty ? "search" : secure ? "lock" : "warn", size: 16).foregroundStyle(p.text)
           Text(empty ? s.t("Suchen oder Adresse", "Search or address") : Address.display(tab.url)).typo(.body, .medium).foregroundStyle(p.text)
-            .lineLimit(1).minimumScaleFactor(0.75).truncationMode(.head)
+            .lineLimit(1).minimumScaleFactor(0.75).truncationMode(empty ? .tail : .head)
           Spacer(minLength: 0)
         }
         .padding(.leading, centered ? max(0, -shift) : lead).padding(.trailing, max(0, shift))

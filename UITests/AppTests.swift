@@ -88,8 +88,7 @@ final class AppTests: XCTestCase {
   }
 
   private func openField() {
-    let onStart = app.buttons["suchfeld"]
-    if onStart.waitForExistence(timeout: 1) { onStart.tap() } else { need(app.buttons["adressfeld"]).tap() }
+    need(app.buttons["adressfeld"]).tap()
     need(app.textFields["adresse"])
   }
 
@@ -114,7 +113,7 @@ final class AppTests: XCTestCase {
   private func tour(_ lang: String, _ look: String, prefix: String = "", count: Int = 8) {
     let de = lang == "de", tag = "-\(look == "dark" ? "dunkel" : "hell")-\(lang)"
     start(["LUNERA_LANG": lang, "LUNERA_LOOK": look, "LUNERA_COUNT": "\(count)"])
-    need(app.buttons["suchfeld"])
+    need(app.buttons["adressfeld"])
     shot(prefix + "start" + tag)
     type("wiki", go: false)
     need(app.buttons["suche-start"])
@@ -335,7 +334,7 @@ final class AppTests: XCTestCase {
     need(app.buttons["Arbeit"])
     shot("space-wechsel" + tag)
     app.buttons["Arbeit"].tap()
-    need(app.buttons["suchfeld"])
+    need(app.buttons["adressfeld"])
     app.terminate()
   }
 
@@ -377,10 +376,14 @@ final class AppTests: XCTestCase {
   private func leiste(_ look: String, bar: String = "curve") {
     start(["LUNERA_LOOK": look, "LUNERA_BAR": bar, "LUNERA_COUNT": "4"])
     let tag = "-\(bar == "curve" ? "kurve" : "knoepfe")-\(look == "dark" ? "dunkel" : "hell")"
-    need(app.buttons["suchfeld"])
+    let begin = need(app.buttons["adressfeld"]).frame
+    XCTAssertFalse(app.buttons["plus"].exists, "Zweites Plus auf der Startseite")
     shot(small + "leiste-start" + tag)
     type(base + "/bunt")
     let foot = need(app.buttons["Fuss der Seite"], 60)
+    let now = app.buttons["adressfeld"].frame
+    XCTAssertEqual(now.minX, begin.minX, accuracy: 1, "Suchfeld steht auf der Startseite woanders")
+    XCTAssertEqual(now.midY, begin.midY, accuracy: 1, "Suchfeld steht auf der Startseite woanders")
     for id in ["tabs", "menue", "plus"] {
       let f = need(app.buttons[id]).frame
       XCTAssertGreaterThanOrEqual(f.width, 43.5, id)
@@ -745,9 +748,32 @@ final class AppTests: XCTestCase {
     shot("gross-tabs")
   }
 
+  // Verknuepfungen in der Mitte: keine, fuenf mit angebrochener Reihe, sechzig zum Scrollen.
+  func testStartKacheln() {
+    for count in [0, 5, 60] {
+      start(["LUNERA_COUNT": "\(count)", "LUNERA_LINKS": "\(count)"])
+      let add = need(app.buttons["neue-verknuepfung"]), field = need(app.buttons["adressfeld"]).frame
+      let all = app.windows.firstMatch.frame
+      XCTAssertGreaterThan(field.minY, all.height * 0.75, "Suchfeld steht nicht unten")
+      shot(small + "start-kacheln-\(count)")
+      if count == 0 {
+        XCTAssertEqual(add.frame.midX, all.midX, accuracy: 2, "Plus steht nicht mittig")
+        XCTAssertEqual(add.frame.midY, all.midY, accuracy: all.height * 0.12, "Plus steht nicht in der Mitte")
+      } else if count == 5 {
+        XCTAssertLessThan(add.frame.minX, all.midX + 8, "Angebrochene Reihe steht nicht mittig")
+        XCTAssertGreaterThan(add.frame.midX, all.midX, "Angebrochene Reihe steht nicht mittig")
+      } else {
+        for _ in 0..<4 { app.swipeUp(velocity: .fast) }
+        XCTAssertLessThan(add.frame.maxY, field.minY, "Letzte Kachel liegt hinter der Leiste")
+        shot(small + "start-kacheln-ende")
+      }
+      app.terminate()
+    }
+  }
+
   func testQuer() {
     start(["LUNERA_COUNT": "8"])
-    need(app.buttons["suchfeld"])
+    need(app.buttons["adressfeld"])
     XCUIDevice.shared.orientation = .landscapeLeft
     shot("quer-start")
     type(base + "/artikel")
@@ -798,7 +824,7 @@ final class AppTests: XCTestCase {
     let begin = need(app.buttons["adressfeld"]).frame
     need(app.buttons["seitenleiste"])
     XCTAssertFalse(app.buttons["tabs"].exists, "Zweiter Knopf fuer die Tabs")
-    XCTAssertFalse(app.buttons["suchfeld"].exists, "Zweites Suchfeld auf der Startseite")
+    XCTAssertEqual(app.buttons.matching(identifier: "adressfeld").count, 1, "Zweites Suchfeld auf der Startseite")
     shot("pad-quer-start" + tag)
     type(base + "/bunt")
     need(app.buttons["Fuss der Seite"], 60)

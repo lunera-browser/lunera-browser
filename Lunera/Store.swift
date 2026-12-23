@@ -231,12 +231,12 @@ final class Store: ObservableObject {
   }
 
   #if DEBUG
-  func seed(history h: [Visit], bookmarks b: [Bookmark]) {
+  func seed(history h: [Visit], bookmarks b: [Bookmark], links: Int = 8) {
     history = h
     bookmarks = b
     historyFile.save(h)
     bookmarkFile.save(b)
-    shortcuts = Array(b.prefix(8))
+    shortcuts = Array(b.prefix(links))
     shortcutFile.save(shortcuts)
   }
   #endif

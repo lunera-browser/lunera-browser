@@ -279,7 +279,7 @@ struct TabScreen: View {
     ZStack {
       WebHost(view: tab.url == nil ? nil : tab.view, inset: inset, top: top)
       if tab.url == nil {
-        StartScreen(search: layout == .phone ? search : nil, side: side ?? 0, bottom: inset == 0 ? 16 : inset + 38)
+        StartScreen(phone: layout == .phone, side: side ?? 0, bottom: inset == 0 ? 16 : inset + 38)
           // Die Tastatur schiebt Kacheln und Hintergrund nicht hoch.
           .ignoresSafeArea(.keyboard, edges: .bottom)
       } else if let f = tab.failure {
@@ -431,13 +431,13 @@ struct FailureScreen: View {
   }
 }
 
-// Nur Verknuepfungen. Auf dem iPhone steht das Suchfeld darueber, auf dem iPad immer in der Leiste.
+// Nur Verknuepfungen, das Suchfeld steht immer in der Leiste.
 struct StartScreen: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var store: Store
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
-  let search: (() -> Void)?
+  let phone: Bool
   // Breite der Seitenleiste, die darueber schwebt.
   var side: CGFloat = 0
   let bottom: CGFloat
@@ -448,47 +448,12 @@ struct StartScreen: View {
     var mark: Bookmark?
   }
 
-  private func field(_ search: @escaping () -> Void) -> some View {
-    Button(action: search) {
-      HStack(spacing: 12) {
-        Icon("search", size: 20)
-        Text(s.t("Suchen oder Adresse eingeben", "Search or enter address")).typo(.title).lineLimit(1).minimumScaleFactor(0.75)
-        Spacer(minLength: 0)
-      }
-      .foregroundStyle(GlassMode.on ? p.text2 : p.text3)
-      .padding(.horizontal, 16)
-      .frame(minHeight: 54)
-      .contentShape(Rectangle())
-      .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), fallback: p.field)
-    }
-    .buttonStyle(.plain)
-    .accessibilityIdentifier("suchfeld")
-  }
-
   var body: some View {
     GeometryReader { g in
-      // Ohne Suchfeld ist es das iPad, dort ist Platz fuer breitere Reihen.
-      let room: CGFloat = max(200, min(search == nil ? 620 : 520, g.size.width - 32 - 2 * side))
-      let head: CGFloat = g.size.height > 420 ? 0.26 : (search == nil ? 0.2 : 0.08)
       ZStack {
         if s.backdrop == .stars { Stars() } else if s.backdrop == .waves { Waves() }
         ScrollView {
-          VStack(spacing: 24) {
-            if let search {
-              field(search)
-              if browser.isPrivate {
-                Text(s.t("Verlauf und Anmeldungen aus privaten Tabs werden beim Schließen verworfen.", "History and sign-ins from private tabs are discarded when you close them."))
-                  .typo(.body).foregroundStyle(p.text2).multilineTextAlignment(.center)
-              }
-            }
-            tiles(room)
-            if s.backdrop == .stripes { Stripes().padding(.trailing, -16) }
-          }
-          .frame(maxWidth: room)
-          .padding(.horizontal, 16)
-          .padding(.top, g.size.height * head)
-          .padding(.bottom, bottom)
-          .frame(maxWidth: .infinity, minHeight: g.size.height, alignment: .top)
+          if phone { middle(g.size) } else { wide(g.size) }
         }
         .scrollBounceBehavior(.basedOnSize)
       }
@@ -499,21 +464,78 @@ struct StartScreen: View {
     }
   }
 
+  // iPhone: Die Kacheln stehen in der Mitte, das Muster fuellt nur den Platz darunter und liegt nie hinter Namen.
+  private func middle(_ size: CGSize) -> some View {
+    let fit = size.width > size.height ? 6 : 4
+    let room: CGFloat = max(200, min(620, size.width - 32))
+    let cell: CGFloat = min(104, room / CGFloat(fit) - 4)
+    return VStack(spacing: 0) {
+      Spacer(minLength: 24)
+      centered(fit, cell)
+      if browser.isPrivate {
+        Text(s.t("Verlauf und Anmeldungen aus privaten Tabs werden beim Schließen verworfen.", "History and sign-ins from private tabs are discarded when you close them."))
+          .typo(.body).foregroundStyle(p.text2).multilineTextAlignment(.center)
+          .fixedSize(horizontal: false, vertical: true)
+          .frame(maxWidth: 520)
+          .padding(.horizontal, 24).padding(.top, 16)
+      }
+      if s.backdrop == .stripes { Stripes().padding(.top, 24) } else { Spacer(minLength: 0) }
+    }
+    .padding(.bottom, bottom)
+    .frame(maxWidth: .infinity, minHeight: size.height)
+  }
+
+  private func wide(_ size: CGSize) -> some View {
+    let room: CGFloat = max(200, min(620, size.width - 32 - 2 * side))
+    let head: CGFloat = size.height > 420 ? 0.26 : 0.2
+    return VStack(spacing: 24) {
+      tiles(room)
+      if s.backdrop == .stripes { Stripes().padding(.trailing, -16) }
+    }
+    .frame(maxWidth: room)
+    .padding(.horizontal, 16)
+    .padding(.top, size.height * head)
+    .padding(.bottom, bottom)
+    .frame(maxWidth: .infinity, minHeight: size.height, alignment: .top)
+  }
+
+  // Reihen fuer count Verknuepfungen und das Plus dahinter.
+  nonisolated static func rows(_ count: Int, _ fit: Int) -> [Range<Int>] {
+    stride(from: 0, through: count, by: fit).map { $0..<min($0 + fit, count + 1) }
+  }
+
+  // Auch die letzte, unvollstaendige Reihe steht mittig.
+  private func centered(_ fit: Int, _ cell: CGFloat) -> some View {
+    let marks = store.shortcuts
+    let rows = StartScreen.rows(marks.count, fit)
+    return VStack(spacing: 8) {
+      ForEach(rows, id: \.lowerBound) { row in
+        HStack(alignment: .top, spacing: 4) {
+          ForEach(marks[row.clamped(to: 0..<marks.count)]) { b in tile(b).frame(width: cell) }
+          if row.upperBound > marks.count { adder.frame(width: cell) }
+        }
+      }
+    }
+  }
+
   // Wenige Kacheln stehen mittig, viele fuellen die Zeilen.
   private func tiles(_ room: CGFloat) -> some View {
-    let phone = search != nil, gap: CGFloat = phone ? 4 : 8
-    let fit = phone ? 4 : max(2, min(6, Int(room / 92)))
+    let fit = max(2, min(6, Int(room / 92)))
     let count = min(fit, store.shortcuts.count + 1)
-    let cell: CGFloat = phone ? (room - 12) / 4 : min(104, room / CGFloat(fit) - 8)
-    return LazyVGrid(columns: Array(repeating: GridItem(.fixed(cell), spacing: gap, alignment: .top), count: count), spacing: 8) {
+    let cell: CGFloat = min(104, room / CGFloat(fit) - 8)
+    return LazyVGrid(columns: Array(repeating: GridItem(.fixed(cell), spacing: 8, alignment: .top), count: count), spacing: 8) {
       ForEach(store.shortcuts) { b in tile(b) }
-      Button { draft = Draft() } label: {
-        face(s.t("Hinzufügen", "Add")) { Icon("plus", size: 24).foregroundStyle(p.text2) }
-      }
-      .buttonStyle(Press())
-      .accessibilityLabel(s.t("Verknüpfung hinzufügen", "Add shortcut"))
-      .accessibilityIdentifier("neue-verknuepfung")
+      adder
     }
+  }
+
+  private var adder: some View {
+    Button { draft = Draft() } label: {
+      face(s.t("Hinzufügen", "Add")) { Icon("plus", size: 24).foregroundStyle(p.text2) }
+    }
+    .buttonStyle(Press())
+    .accessibilityLabel(s.t("Verknüpfung hinzufügen", "Add shortcut"))
+    .accessibilityIdentifier("neue-verknuepfung")
   }
 
   private func face<C: View>(_ name: String, @ViewBuilder content: () -> C) -> some View {

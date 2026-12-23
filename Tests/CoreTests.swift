@@ -367,6 +367,14 @@ final class CoreTests: XCTestCase {
   }
 
   // Wellen: auf dem iPad statt der Streifen, Namen der Kacheln bleiben auch ueber allen vier Flaechen lesbar.
+  func testStartRows() {
+    XCTAssertEqual(StartScreen.rows(0, 4), [0..<1])
+    XCTAssertEqual(StartScreen.rows(3, 4), [0..<4])
+    XCTAssertEqual(StartScreen.rows(4, 4), [0..<4, 4..<5])
+    XCTAssertEqual(StartScreen.rows(60, 4).count, 16)
+    XCTAssertEqual(StartScreen.rows(60, 6).last, 60..<61)
+  }
+
   func testWaves() {
     XCTAssertEqual(Backdrop.read(nil, pad: true), .waves)
     XCTAssertEqual(Backdrop.read("stripes", pad: true), .waves)
