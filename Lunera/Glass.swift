@@ -5,18 +5,59 @@ enum GlassMode {
   static var on: Bool { if #available(iOS 26.0, *) { return true } else { return false } }
 }
 
+extension EnvironmentValues {
+  // Nicht vor iOS 26, nicht bei "Transparenz reduzieren" und nicht bei "Kontrast erhöhen".
+  var glassy: Bool { GlassMode.on && !accessibilityReduceTransparency && colorSchemeContrast == .standard }
+}
+
 struct GlassSurface<S: Shape>: ViewModifier {
   @Environment(\.palette) private var p
-  let shape: S, fallback: Color?, interactive: Bool
+  @Environment(\.colorScheme) private var scheme
+  @Environment(\.glassy) private var glassy
+  let shape: S, tint: Color?, fallback: Color?, interactive: Bool
 
+  @ViewBuilder
   func body(content: Content) -> some View {
-    if #available(iOS 26.0, *) {
-      content.glassEffect(.regular.tint(p.surface.opacity(0.3)).interactive(interactive), in: shape)
-    } else if let fallback {
-      content.background(fallback, in: shape)
+    if #available(iOS 26.0, *), glassy {
+      if let tint {
+        // Kleines Glas schaltet die Schrift ueber dunklem Grund selbst um. Mit fester Toenung waere sie dann unlesbar.
+        content.environment(\.colorScheme, scheme).glassEffect(.regular.tint(tint).interactive(interactive), in: shape)
+      } else {
+        content.glassEffect(.regular.tint(p.surface.opacity(0.3)).interactive(interactive), in: shape)
+      }
+    } else if let fill = fallback ?? (GlassMode.on ? p.surface : nil) {
+      content.background(fill, in: shape)
     } else {
       content
     }
+  }
+}
+
+// Feld oder Auswahl auf einer Glasflaeche. Kein zweites Glas darueber, sondern eine durchscheinende Mulde.
+struct Well<S: Shape>: ViewModifier {
+  @Environment(\.palette) private var p
+  @Environment(\.glassy) private var glassy
+  let shape: S
+  var on = true, raised = false
+
+  private var fill: Color {
+    if !on { return .clear }
+    return raised ? p.raised : p.field.opacity(glassy ? GlassTint.well : 1)
+  }
+
+  func body(content: Content) -> some View { content.background(fill, in: shape) }
+}
+
+// Kraeftiger Knopf, der frei schwebt. Feste Farben, damit Schrift und Flaeche immer zusammenpassen.
+struct Strong<S: Shape>: ViewModifier {
+  @Environment(\.palette) private var p
+  @Environment(\.colorScheme) private var scheme
+  let shape: S
+
+  func body(content: Content) -> some View {
+    let dark = scheme == .dark
+    let ink = Color(uiColor: p.bgPair.value(dark: dark).ui), fill = Color(uiColor: p.textPair.value(dark: dark).ui)
+    content.foregroundStyle(ink).glass(shape, tint: fill.opacity(GlassTint.strong), fallback: fill)
   }
 }
 
@@ -24,28 +65,91 @@ struct GlassSurface<S: Shape>: ViewModifier {
 struct BarGlass<S: Shape>: ViewModifier {
   @Environment(\.palette) private var p
   @Environment(\.colorScheme) private var scheme
-  @Environment(\.colorSchemeContrast) private var contrast
-  @Environment(\.accessibilityReduceTransparency) private var solid
+  @Environment(\.glassy) private var glassy
+  @Environment(\.glassCover) private var around
   let shape: S
   // Seitenleiste auf dem iPad: Die Farben der Seite scheinen staerker durch.
   // Dazwischen, waehrend die Leiste zum Tropfen wird.
   var side = 0.0
-  // Feste Toenung fuer Flaechen mit viel Text.
-  var cover: Double?
+  // Fuer Flaechen, die nicht dunkel werden, wenn es darunter dunkel ist.
+  var cover: GlassTint?
 
-  private var tint: Double {
-    if let cover { return cover }
-    let dark = scheme == .dark, bar = BarTint.tint(dark: dark, side: false)
-    return bar + (BarTint.tint(dark: dark, side: true) - bar) * side
+  private var tint: Color {
+    let dark = scheme == .dark
+    if let cover = cover ?? around { return cover.color(p, dark: dark) }
+    let bar = BarTint.tint(dark: dark, side: false)
+    return p.surface.opacity(bar + (BarTint.tint(dark: dark, side: true) - bar) * side)
   }
 
   @ViewBuilder
   func body(content: Content) -> some View {
-    if #available(iOS 26.0, *), !solid, contrast == .standard {
-      content.glassEffect(.regular.tint(p.surface.opacity(tint)), in: shape)
+    if #available(iOS 26.0, *), glassy {
+      if cover ?? around != nil {
+        content.environment(\.colorScheme, scheme).glassEffect(.regular.tint(tint), in: shape)
+      } else {
+        content.glassEffect(.regular.tint(tint), in: shape)
+      }
     } else {
       content.background { shape.fill(p.surface).shadow(color: .black.opacity(0.12), radius: 12, y: 4) }
     }
+  }
+}
+
+// Toenung fuer Glas, das ueber allem lesbar sein muss, auch ueber einer schwarzen Seite.
+enum GlassTint {
+  // Leiste oder Menue: Schrift und Zeichen. Bogen: auch Nebentexte und Felder.
+  case bar, sheet
+
+  static let well = 0.6, tile = 0.5, strong = 0.9
+
+  func ground(_ p: Palette) -> Pair { self == .bar ? p.surfacePair : p.bgPair }
+
+  // Nur so viel eigene Farbe, wie die Schrift braucht.
+  func amount(_ p: Palette, dark: Bool) -> Double {
+    let base = ground(p).value(dark: dark), field = p.fieldPair.value(dark: dark)
+    let text = p.textPair.value(dark: dark), text2 = p.text2Pair.value(dark: dark)
+    var f = dark ? 0.38 : 0.5
+    while f < 0.96 {
+      let clear = GlassTint.bare(dark: dark).allSatisfy { b in
+        let g = BarTint.mix(b, base, f)
+        if text.contrast(g) < 4.55 { return false }
+        if self == .bar { return text2.contrast(g) >= 3.05 }
+        return text2.contrast(g) >= 4.55 && text2.contrast(BarTint.mix(g, field, GlassTint.well)) >= 4.55
+      }
+      if clear { break }
+      f += 0.02
+    }
+    return f
+  }
+
+  func color(_ p: Palette, dark: Bool) -> Color {
+    (self == .bar ? p.surface : p.bg).opacity(amount(p, dark: dark))
+  }
+
+  // Glas ohne Toenung ueber den schwierigsten Seiten.
+  static func bare(dark: Bool) -> [RGBA] { dark ? BarTint.bareDark : [BarTint.bare(gray: 0), BarTint.bare(gray: 255)] }
+
+  func grounds(_ p: Palette, dark: Bool) -> [RGBA] {
+    let f = amount(p, dark: dark), base = ground(p).value(dark: dark)
+    return GlassTint.bare(dark: dark).map { BarTint.mix($0, base, f) }
+  }
+
+  // Farbe auf dem Glas: Schrift 4,5:1, Schalter und Zeichen 3:1.
+  func ink(_ c: Pair, _ p: Palette, least: Double = 4.55) -> Pair {
+    Pair(c.light.readable(on: grounds(p, dark: false), towards: p.textPair.light, least: least),
+         c.dark.readable(on: grounds(p, dark: true), towards: p.textPair.dark, least: least))
+  }
+
+  static func danger(_ p: Palette) -> Color { GlassTint.sheet.ink(Palette.dangerPair, p).color }
+  static func accent(_ p: Palette) -> Color { GlassTint.sheet.ink(p.accentPair, p, least: 3.05).color }
+}
+
+private struct GlassCoverKey: EnvironmentKey { static let defaultValue: GlassTint? = nil }
+
+extension EnvironmentValues {
+  var glassCover: GlassTint? {
+    get { self[GlassCoverKey.self] }
+    set { self[GlassCoverKey.self] = newValue }
   }
 }
 
@@ -88,9 +192,11 @@ enum BarTint {
 }
 
 extension View {
-  func glass<S: Shape>(_ shape: S, fallback: Color? = nil, interactive: Bool = true) -> some View {
-    modifier(GlassSurface(shape: shape, fallback: fallback, interactive: interactive))
+  func glass<S: Shape>(_ shape: S, tint: Color? = nil, fallback: Color? = nil, interactive: Bool = true) -> some View {
+    modifier(GlassSurface(shape: shape, tint: tint, fallback: fallback, interactive: interactive))
   }
+
+  func well<S: Shape>(_ shape: S) -> some View { modifier(Well(shape: shape)) }
 }
 
 struct GlassGroup<Content: View>: View {
@@ -106,14 +212,29 @@ struct GlassGroup<Content: View>: View {
   }
 }
 
+// Der Bogen ist das Glas des Systems, darauf liegt nur die Toenung.
 struct SheetSurface: ViewModifier {
   @Environment(\.palette) private var p
+  @Environment(\.colorScheme) private var scheme
+  @Environment(\.verticalSizeClass) private var height
+  @Environment(\.glassy) private var glassy
+  let cover: GlassTint
+  // Fuellt fast die ganze Hoehe.
+  var tall = false
 
+  @ViewBuilder
   func body(content: Content) -> some View {
-    if #available(iOS 26.0, *) {
-      content
+    // Im Querformat fuellt ein Bogen das ganze iPhone und ist nie Glas.
+    if glassy, height != .compact {
+      let sheet = content.background(cover.color(p, dark: scheme == .dark).ignoresSafeArea())
+      if tall { sheet.presentationDetents([.top(true)]) } else { sheet }
     } else {
-      content.background(p.surface.ignoresSafeArea()).presentationCornerRadius(14)
+      content.background((cover == .bar ? p.surface : p.bg).ignoresSafeArea()).presentationCornerRadius(14)
     }
   }
+}
+
+extension PresentationDetent {
+  // In voller Hoehe macht iOS den Bogen deckend, knapp darunter bleibt er Glas.
+  static func top(_ glassy: Bool) -> PresentationDetent { glassy ? .fraction(0.97) : .large }
 }

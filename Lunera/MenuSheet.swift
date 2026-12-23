@@ -6,6 +6,7 @@ struct MenuSheet: View {
   @EnvironmentObject private var store: Store
   @Environment(\.palette) private var p
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.glassy) private var glassy
   @Environment(\.barSize) private var size
   @Environment(\.padMenu) private var padMenu
   @Environment(\.corner) private var corner
@@ -65,8 +66,8 @@ struct MenuSheet: View {
     }
     .scrollBounceBehavior(.basedOnSize)
     .modifier(MenuFrame(height: padMenu == nil ? nil : height - 12))
-    .modifier(SheetSurface())
-    .presentationDetents(browser.current?.url == nil ? [.height(height)] : [.height(height), .large])
+    .modifier(SheetSurface(cover: .bar))
+    .presentationDetents(browser.current?.url == nil ? [.height(height)] : [.height(height), .top(glassy)])
     .presentationDragIndicator(.visible)
   }
 

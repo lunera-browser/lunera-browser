@@ -281,6 +281,38 @@ final class CoreTests: XCTestCase {
     }
   }
 
+  // Menue, Boegen und Tab-Uebersicht: lesbar ueber schwarzen, weissen und bunten Seiten, auch mit eigenen Farben.
+  func testGlasBoegen() {
+    let before = Palette.own
+    defer { Palette.own = before }
+    var all = Tint.allCases.filter { $0 != .eigene }.map { Palette.of($0) } + [Palette.privat]
+    for hex: UInt32 in [0xFF0000, 0xFFFF00, 0x00FF00, 0x00FFFF, 0x0000FF, 0xFF00FF, 0xFFFFFF, 0x000000] {
+      Palette.own = RGBA(hex: hex)
+      all.append(Palette.of(.eigene))
+    }
+    for p in all {
+      for dark in [false, true] {
+        let text = p.textPair.value(dark: dark), text2 = p.text2Pair.value(dark: dark), field = p.fieldPair.value(dark: dark)
+        let red = GlassTint.sheet.ink(Palette.dangerPair, p).value(dark: dark)
+        let accent = GlassTint.sheet.ink(p.accentPair, p, least: 3.05).value(dark: dark)
+        for g in GlassTint.bar.grounds(p, dark: dark) {
+          XCTAssertGreaterThanOrEqual(text.contrast(g), 4.5)
+          XCTAssertGreaterThanOrEqual(text2.contrast(g), 3)
+          XCTAssertGreaterThanOrEqual(text.contrast(BarTint.mix(g, field, GlassTint.well)), 4.5)
+        }
+        for g in GlassTint.sheet.grounds(p, dark: dark) {
+          XCTAssertGreaterThanOrEqual(text2.contrast(g), 4.5)
+          XCTAssertGreaterThanOrEqual(text2.contrast(BarTint.mix(g, field, GlassTint.well)), 4.5)
+          XCTAssertGreaterThanOrEqual(red.contrast(g), 4.5)
+          XCTAssertGreaterThanOrEqual(accent.contrast(g), 3)
+        }
+        // Es soll noch nach Glas aussehen.
+        XCTAssertLessThanOrEqual(GlassTint.sheet.amount(p, dark: dark), dark ? 0.5 : 0.86)
+        XCTAssertLessThanOrEqual(GlassTint.bar.amount(p, dark: dark), dark ? 0.5 : 0.66)
+      }
+    }
+  }
+
   func testPadLayout() {
     func at(_ w: CGFloat, _ h: CGFloat, pad: Bool = true, compact: Bool = false, _ look: PadLook = .side) -> PadLayout {
       .of(CGSize(width: w, height: h), pad: pad, compact: compact, look: look)

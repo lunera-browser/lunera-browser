@@ -408,9 +408,9 @@ struct FailureScreen: View {
       Text(Address.display(failure.url)).typo(.body).foregroundStyle(p.text2).lineLimit(2)
       if !words.1.isEmpty { Text(words.1).typo(.body).foregroundStyle(p.text2) }
       Button { tab.reload() } label: {
-        Text(s.t("Erneut versuchen", "Try again")).typo(.body, .semibold).foregroundStyle(p.bg)
+        Text(s.t("Erneut versuchen", "Try again")).typo(.body, .semibold)
           .padding(.horizontal, 16).frame(minHeight: 44)
-          .background(p.text, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+          .modifier(Strong(shape: RoundedRectangle(cornerRadius: 10, style: .continuous)))
       }
       .buttonStyle(.plain)
       .padding(.top, 12)
@@ -437,6 +437,7 @@ struct StartScreen: View {
   @EnvironmentObject private var store: Store
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
+  @Environment(\.glassy) private var glassy
   let phone: Bool
   // Breite der Seitenleiste, die darueber schwebt.
   var side: CGFloat = 0
@@ -483,8 +484,10 @@ struct StartScreen: View {
   private func wide(_ size: CGSize) -> some View {
     let room: CGFloat = max(200, min(620, size.width - 32 - 2 * side))
     let head: CGFloat = size.height > 420 ? 0.26 : 0.2
+    let fit = max(2, min(6, Int(room / 92)))
+    let cell: CGFloat = min(104, room / CGFloat(fit) - 8)
     return VStack(spacing: 24) {
-      tiles(room)
+      centered(fit, cell, gap: 8)
       if s.backdrop == .stripes { Stripes().padding(.trailing, -16) }
     }
     .frame(maxWidth: room)
@@ -500,27 +503,18 @@ struct StartScreen: View {
   }
 
   // Auch die letzte, unvollstaendige Reihe steht mittig.
-  private func centered(_ fit: Int, _ cell: CGFloat) -> some View {
+  private func centered(_ fit: Int, _ cell: CGFloat, gap: CGFloat = 4) -> some View {
     let marks = store.shortcuts
     let rows = StartScreen.rows(marks.count, fit)
     return VStack(spacing: 8) {
       ForEach(rows, id: \.lowerBound) { row in
-        HStack(alignment: .top, spacing: 4) {
-          ForEach(marks[row.clamped(to: 0..<marks.count)]) { b in tile(b).frame(width: cell) }
-          if row.upperBound > marks.count { adder.frame(width: cell) }
+        GlassGroup(spacing: 0) {
+          HStack(alignment: .top, spacing: gap) {
+            ForEach(marks[row.clamped(to: 0..<marks.count)]) { b in tile(b).frame(width: cell) }
+            if row.upperBound > marks.count { adder.frame(width: cell) }
+          }
         }
       }
-    }
-  }
-
-  // Wenige Kacheln stehen mittig, viele fuellen die Zeilen.
-  private func tiles(_ room: CGFloat) -> some View {
-    let fit = max(2, min(6, Int(room / 92)))
-    let count = min(fit, store.shortcuts.count + 1)
-    let cell: CGFloat = min(104, room / CGFloat(fit) - 8)
-    return LazyVGrid(columns: Array(repeating: GridItem(.fixed(cell), spacing: 8, alignment: .top), count: count), spacing: 8) {
-      ForEach(store.shortcuts) { b in tile(b) }
-      adder
     }
   }
 
@@ -528,7 +522,7 @@ struct StartScreen: View {
     Button { draft = Draft() } label: {
       face(s.t("Hinzufügen", "Add")) { Icon("plus", size: 24).foregroundStyle(p.text2) }
     }
-    .buttonStyle(Press())
+    .buttonStyle(Press(quiet: glassy))
     .accessibilityLabel(s.t("Verknüpfung hinzufügen", "Add shortcut"))
     .accessibilityIdentifier("neue-verknuepfung")
   }
@@ -538,7 +532,7 @@ struct StartScreen: View {
     return VStack(spacing: 8) {
       content()
         .frame(width: side, height: side)
-        .background(p.field, in: RoundedRectangle(cornerRadius: Pad.on ? 16 : 10, style: .continuous))
+        .glass(RoundedRectangle(cornerRadius: Pad.on ? 16 : 10, style: .continuous), tint: p.field.opacity(GlassTint.tile), fallback: p.field)
       Text(name).typo(.meta).foregroundStyle(p.text2).lineLimit(1)
     }
     .padding(.vertical, 8)
@@ -551,7 +545,7 @@ struct StartScreen: View {
     return Button { browser.open(b.url) } label: {
       face(name) { SiteIcon(url: b.url, size: Pad.on ? 32 : 26) }
     }
-    .buttonStyle(Press())
+    .buttonStyle(Press(quiet: glassy))
     .accessibilityLabel(name)
     .contextMenu {
       Button(s.t("Bearbeiten …", "Edit …")) { draft = Draft(mark: b) }
@@ -565,6 +559,7 @@ struct SearchScreen: View {
   @EnvironmentObject private var store: Store
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
+  @Environment(\.glassy) private var glassy
   let tab: Tab, close: () -> Void
   let filled: (Bool) -> Void
   // Als schwebendes Feld auf dem iPad. low: Es liegt ueber der Tastatur, die Vorschlaege stehen darueber.
@@ -654,7 +649,7 @@ struct SearchScreen: View {
   private var wide: some View {
     HStack(spacing: 4) {
       HStack(spacing: 10) {
-        Icon("search", size: 18).foregroundStyle(p.text3)
+        Icon("search", size: 18).foregroundStyle(glassy ? p.text2 : p.text3)
         AddressInput(text: $text, prompt: s.t("Suchen oder Adresse", "Search or address"), palette: p) { go(Address.resolve(text)) }
         if !text.isEmpty {
           Button { text = "" } label: {
@@ -667,7 +662,7 @@ struct SearchScreen: View {
       .padding(.leading, 14)
       .padding(.trailing, 4)
       .frame(height: 50)
-      .background(p.field, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+      .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), tint: p.field.opacity(GlassTint.tile), fallback: p.field, interactive: false)
       Button(action: close) {
         Text(s.t("Abbrechen", "Cancel")).typo(.body, .medium).foregroundStyle(p.text)
           .padding(.horizontal, 8).frame(minHeight: 44).contentShape(Rectangle())

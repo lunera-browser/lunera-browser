@@ -509,6 +509,46 @@ final class AppTests: XCTestCase {
     }
   }
 
+  // Alles aus Glas: Startseite, Menue, Verlauf, Einstellungen, Tab-Uebersicht mit 60 Tabs und Space-Editor.
+  func testGlasUeberall() { glasUeberall("light") }
+  func testGlasUeberallDunkel() { glasUeberall("dark") }
+
+  private func glasUeberall(_ look: String, pad: Bool = false) {
+    start(["LUNERA_LOOK": look, "LUNERA_COUNT": "60"])
+    let dark = look == "dark", tag = dark ? "-dunkel" : "-hell", pre = (pad ? "pad-" : "") + "ueberall-"
+    // Eine leere Stelle neben der Zeile. Ueber der schwarzen Seite muss sie hell genug fuer dunkle Schrift sein.
+    func check(_ e: XCUIElement, _ least: CGFloat, _ why: String) {
+      let f = e.frame, v = light(CGPoint(x: f.maxX - 20, y: f.midY))
+      if dark { XCTAssertLessThan(v, 0.35, why) } else { XCTAssertGreaterThan(v, least, why) }
+    }
+    let add = need(app.buttons["neue-verknuepfung"]).frame
+    shot(pre + "start" + tag)
+    if pad { XCTAssertGreaterThan(add.midX, app.windows.firstMatch.frame.midX, "Angebrochene Reihe steht nicht mittig") }
+    type(base + "/schwarz")
+    firstPage("Dunkler Grund")
+    need(app.buttons["menue"]).tap()
+    let row = need(app.buttons["m-verlauf"])
+    shot(pre + "menue" + tag)
+    check(row, 0.45, "Menue ist ueber der dunklen Seite nicht lesbar")
+    row.tap()
+    need(app.buttons["schliessen"].firstMatch)
+    shot(pre + "verlauf" + tag)
+    close(); waitClosed()
+    menu("Einstellungen")
+    need(app.buttons["suchmaschine"])
+    shot(pre + "einstellungen" + tag)
+    close(); waitClosed()
+    need(app.buttons[pad ? "alle-tabs" : "tabs"]).tap()
+    let shut = need(app.buttons["schliessen"].firstMatch)
+    for _ in 0..<2 { app.swipeDown(velocity: .fast) }
+    shot(pre + "tabs" + tag)
+    XCTAssertTrue(shut.isHittable, "Kopf der Uebersicht liegt unter den Tabs")
+    need(app.buttons["neuer-space"].firstMatch).tap()
+    need(app.textFields["space-name"])
+    shot(pre + "space" + tag)
+    app.terminate()
+  }
+
   func testGlas() { glas("light") }
   func testGlasDunkel() { glas("dark") }
 
@@ -906,6 +946,16 @@ final class AppTests: XCTestCase {
     shot("pad-breit-hoch")
     app.buttons["seitenleiste"].tap()
     need(app.buttons["tabs"])
+  }
+
+  func testPadUeberall() throws {
+    try onPad(.landscapeLeft)
+    glasUeberall("light", pad: true)
+  }
+
+  func testPadUeberallDunkel() throws {
+    try onPad(.landscapeLeft)
+    glasUeberall("dark", pad: true)
   }
 
   // Mehrere leere Tabs, Verknuepfung anlegen.

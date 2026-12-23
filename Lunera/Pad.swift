@@ -131,9 +131,8 @@ struct CornerProbe: UIViewRepresentable {
 // Rueckt eine Kopfzeile neben die Fensterknoepfe.
 struct WindowCorner: ViewModifier {
   @Environment(\.barSize) private var size
-  var on = true
 
-  func body(content: Content) -> some View { content.padding(.leading, on ? size.corner.width : 0) }
+  func body(content: Content) -> some View { content.padding(.leading, size.corner.width) }
 }
 
 struct Rounded: Shape {
@@ -689,6 +688,7 @@ struct SideGrip: View {
 struct CornerPanel: View {
   static let bar: CGFloat = 474
   @Environment(\.palette) private var p
+  @Environment(\.glassy) private var glassy
   @Environment(\.corner) private var corner
   let close: () -> Void
 
@@ -702,7 +702,15 @@ struct CornerPanel: View {
           .environment(\.panelClose, close)
           .frame(width: Self.bar - 14, height: min(800, g.size.height * 0.82))
           .clipShape(shape)
-          .background { shape.fill(p.bg).shadow(color: .black.opacity(0.18), radius: 24) }
+          .background {
+            if glassy {
+              // Faengt Beruehrungen zwischen den Knoepfen ab, sonst schliessen sie die Tabs.
+              shape.fill(.clear).modifier(BarGlass(shape: shape, cover: .sheet))
+                .contentShape(shape).onTapGesture {}.accessibilityHidden(true)
+            } else {
+              shape.fill(p.bg).shadow(color: .black.opacity(0.18), radius: 24)
+            }
+          }
           .background {
             ZStack {
               CurveLine(radius: 78, width: 4, flip: left).stroke(p.bg, lineWidth: 4)
@@ -744,7 +752,7 @@ struct SearchCard: View {
         SearchScreen(tab: tab, inline: true, low: low, rows: { rows = $0 }, close: close)
           .frame(width: wide, height: high)
           .clipShape(shape)
-          .modifier(BarGlass(shape: shape, cover: 0.6))
+          .modifier(BarGlass(shape: shape, cover: .sheet))
           .offset(y: low ? g.size.height - high - 10 : top)
       }
       .frame(width: g.size.width, height: g.size.height, alignment: .top)
@@ -840,7 +848,7 @@ struct PadChoice: View {
         Text(name).typo(.body, .medium).foregroundStyle(on ? p.text : p.text2).lineLimit(1).minimumScaleFactor(0.75)
       }
       .padding(8)
-      .background(on ? p.raised : p.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+      .modifier(Well(shape: RoundedRectangle(cornerRadius: 10, style: .continuous), raised: on))
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)

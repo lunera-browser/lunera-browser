@@ -4,7 +4,7 @@ struct SettingsScreen: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
-  @Environment(\.colorScheme) private var scheme
+  @Environment(\.glassy) private var glassy
   @State private var asking = false
   @State private var cleared = false
 
@@ -72,7 +72,7 @@ struct SettingsScreen: View {
           group(s.t("Browserdaten", "Browsing data")) {
             Button { asking = true } label: {
               Text(cleared ? s.t("Gelöscht", "Deleted") : s.t("Verlauf, Cookies und Cache löschen …", "Delete history, cookies and cache …"))
-                .typo(.body, .medium).foregroundStyle(cleared ? p.text2 : p.danger)
+                .typo(.body, .medium).foregroundStyle(cleared ? p.text2 : glassy ? GlassTint.danger(p) : p.danger)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
             }
             .buttonStyle(Press()).disabled(cleared)
@@ -91,8 +91,7 @@ struct SettingsScreen: View {
         .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 32)
       }
     }
-    .background(p.bg.ignoresSafeArea())
-    .presentationCornerRadius(14)
+    .modifier(SheetSurface(cover: .sheet, tall: true))
   }
 
   private var backdrops: [(Backdrop, String)] {
@@ -142,13 +141,14 @@ private struct BlockerRows: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
+  @Environment(\.glassy) private var glassy
   @ObservedObject var blocker: Blocker
 
   var body: some View {
     toggle(s.t("Werbung blockieren", "Block ads"), $s.blockAds)
     toggle(s.t("Tracker blockieren", "Block trackers"), $s.blockTrackers)
     if blocker.failed {
-      Text(s.t("Der Werbeblocker konnte nicht geladen werden.", "The ad blocker could not be loaded.")).typo(.body).foregroundStyle(p.danger)
+      Text(s.t("Der Werbeblocker konnte nicht geladen werden.", "The ad blocker could not be loaded.")).typo(.body).foregroundStyle(glassy ? GlassTint.danger(p) : p.danger)
     }
     if !s.allowedHosts.isEmpty {
       Text(s.t("Ausgeschaltet auf", "Turned off on")).typo(.meta).foregroundStyle(p.text2).padding(.top, 8)
@@ -172,7 +172,7 @@ private struct BlockerRows: View {
     })) {
       Text(title).typo(.body).foregroundStyle(p.text)
     }
-    .tint(p.accent)
+    .tint(glassy ? GlassTint.accent(p) : p.accent)
     .padding(.trailing, 2)
     .frame(minHeight: 44)
   }

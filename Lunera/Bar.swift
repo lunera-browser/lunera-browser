@@ -227,24 +227,30 @@ struct AddButton: View {
   @Environment(\.dynamicTypeSize) private var typeSize
   let side, radius: CGFloat
   // Mit Aufschrift neben den Spaces, die ein eigenes Plus haben. Kurz, damit deren Plus im Bild bleibt.
+  // Ohne Aufschrift schwebt er frei und ist selbst aus Glas.
   var titled = false
   let done: () -> Void
 
   private var word: Bool { titled && !typeSize.isAccessibilitySize }
 
+  private var sign: some View {
+    HStack(spacing: 6) {
+      Icon("plus", size: word ? 18 : 22)
+      if word { Text("Tab").typo(.body, .semibold).lineLimit(1).fixedSize() }
+    }
+    .padding(.leading, word ? 11 : 0).padding(.trailing, word ? 14 : 0)
+    .frame(minWidth: side).frame(height: side)
+  }
+
   var body: some View {
+    let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
     Button {
       browser.addTab()
       done()
     } label: {
-      HStack(spacing: 6) {
-        Icon("plus", size: word ? 18 : 22)
-        if word { Text("Tab").typo(.body, .semibold).lineLimit(1).fixedSize() }
+      Group {
+        if titled { sign.foregroundStyle(p.bg).background(p.text, in: shape) } else { sign.modifier(Strong(shape: shape)) }
       }
-      .foregroundStyle(p.bg)
-      .padding(.leading, word ? 11 : 0).padding(.trailing, word ? 14 : 0)
-      .frame(minWidth: side).frame(height: side)
-      .background(p.text, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
       .contentShape(Rectangle())
     }
     .buttonStyle(Filled())
@@ -277,7 +283,7 @@ struct PageBar: View {
         // Liegt die Kurve links in der Ecke, steht das Feld auf der geraden Seite.
         let nested = corner != .left
         AddressField(tab: tab, height: 46, lead: nested ? 18 : 12, search: search)
-          .background(s.barField ? p.field : .clear, in: NestShape(corner: nested ? Kurve(size).nest : 16))
+          .modifier(Well(shape: NestShape(corner: nested ? Kurve(size).nest : 16), on: s.barField))
         // Auf dem iPhone waere Plus im leeren Tab ein zweites neben dem fuer Verknuepfungen.
         if !size.narrow, tab.url != nil || corner != nil { plus }
         overview(44)
@@ -523,7 +529,11 @@ struct SpaceSlider: View {
         .background(alignment: .leading) {
           if stops.count > 1, !browser.isPrivate {
             Group {
-              if Pad.on { Thumb(held: drag != 0) } else { NestShape(corner: 16 + (nest - 16) * max(0, 1 - place)).fill(p.field) }
+              if Pad.on {
+                Thumb(shape: RoundedRectangle(cornerRadius: 23, style: .continuous), held: drag != 0)
+              } else {
+                Thumb(shape: NestShape(corner: 16 + (nest - 16) * max(0, 1 - place)), held: drag != 0)
+              }
             }
             .frame(width: wide, height: 46).offset(x: place * Self.unit)
           }
@@ -597,18 +607,17 @@ struct SpaceSlider: View {
   }
 }
 
-// Markierung wie bei den Reglern von iPadOS: rund, unter dem Finger wird sie zu Glas.
-private struct Thumb: View {
+// Markierung wie bei den Reglern von iOS: Unter dem Finger wird sie zu Glas.
+private struct Thumb<S: Shape>: View {
   @Environment(\.palette) private var p
-  @Environment(\.accessibilityReduceTransparency) private var solid
-  let held: Bool
+  @Environment(\.glassy) private var glassy
+  let shape: S, held: Bool
 
   var body: some View {
-    let shape = RoundedRectangle(cornerRadius: 23, style: .continuous)
-    if #available(iOS 26.0, *), held, !solid {
+    if #available(iOS 26.0, *), held, glassy {
       shape.fill(.clear).glassEffect(.regular.tint(p.field.opacity(0.35)).interactive(), in: shape)
     } else {
-      shape.fill(p.field)
+      Color.clear.well(shape)
     }
   }
 }
@@ -662,6 +671,7 @@ struct TabsBar: View {
   @Environment(\.palette) private var p
   @Environment(\.barSize) private var size
   @Environment(\.panelClose) private var panelClose
+  @Environment(\.glassy) private var glassy
   let shift: CGFloat
   let edit: (Space) -> Void, done: () -> Void
 
@@ -670,7 +680,7 @@ struct TabsBar: View {
       HStack(spacing: 4) { slider(16) }
         .frame(height: 46)
         .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, size.home ? 24 : 12)
-        .background(p.surface)
+        .background(glassy ? .clear : p.surface)
     } else if Pad.on, size.width >= 600 {
       HStack(spacing: 4) { slider(16) }
         .padding(.horizontal, 8).frame(height: 62)
@@ -747,7 +757,7 @@ struct BarChoice: View {
         Text(name).typo(.body, .medium).foregroundStyle(on ? p.text : p.text2).lineLimit(1).minimumScaleFactor(0.75)
       }
       .padding(8)
-      .background(on ? p.raised : p.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+      .modifier(Well(shape: RoundedRectangle(cornerRadius: 10, style: .continuous), raised: on))
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)

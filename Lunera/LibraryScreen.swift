@@ -9,6 +9,7 @@ struct LibraryScreen: View {
   @EnvironmentObject private var downloads: Downloads
   @Environment(\.palette) private var p
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.glassy) private var glassy
   @State private var part: Part
   @State private var query = ""
   @State private var asking = false
@@ -69,8 +70,7 @@ struct LibraryScreen: View {
         .padding(.horizontal, 16).padding(.vertical, 12)
       content
     }
-    .background(p.bg.ignoresSafeArea())
-    .presentationCornerRadius(14)
+    .modifier(SheetSurface(cover: .sheet, tall: true))
     .onChange(of: part) { _ in query = "" }
     .confirmationDialog(s.t("Verlauf löschen", "Clear history"), isPresented: $asking, titleVisibility: .visible) {
       Button(s.t("Letzte Stunde", "Last hour"), role: .destructive) { store.clearHistory(since: Date().addingTimeInterval(-3600)) }
@@ -91,19 +91,17 @@ struct LibraryScreen: View {
       } else {
         List {
           ForEach(list) { d in
-            Section {
-              ForEach(d.visits) { v in
-                row(v.url, v.title, detail(v)) { store.removeVisit(v.id) }
-              }
-            } header: {
-              Text(d.name).typo(.meta, .semibold).foregroundStyle(p.text2).textCase(nil)
-                .frame(maxWidth: .infinity, minHeight: 32, alignment: .leading)
-                .padding(.horizontal, 20).background(p.bg)
-                .listRowInsets(EdgeInsets())
+            if glassy {
+              // Ein Streifen, der oben stehen bleibt, braeuchte auf dem Glas eine eigene Flaeche. Deshalb laeuft er mit.
+              name(d).listRowInsets(EdgeInsets()).listRowSeparator(.hidden).listRowBackground(Color.clear)
+              visits(d)
+            } else {
+              Section { visits(d) } header: { name(d).background(p.bg).listRowInsets(EdgeInsets()) }
             }
           }
         }
         .modifier(PlainList())
+        .environment(\.defaultMinListRowHeight, 32)
       }
     case .bookmarks:
       let list = marks
@@ -147,6 +145,19 @@ struct LibraryScreen: View {
         }
         .modifier(PlainList())
       }
+    }
+  }
+
+  private func name(_ d: Day) -> some View {
+    Text(d.name).typo(.meta, .semibold).foregroundStyle(p.text2).textCase(nil)
+      .frame(maxWidth: .infinity, minHeight: 32, alignment: .leading)
+      .padding(.horizontal, 20)
+      .accessibilityAddTraits(.isHeader)
+  }
+
+  private func visits(_ d: Day) -> some View {
+    ForEach(d.visits) { v in
+      row(v.url, v.title, detail(v)) { store.removeVisit(v.id) }
     }
   }
 
@@ -223,6 +234,7 @@ struct BookmarkEditor: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var store: Store
   @Environment(\.palette) private var p
+  @Environment(\.glassy) private var glassy
   @Environment(\.dismiss) private var dismiss
   // Auch fuer die Kacheln der Startseite, ohne Vorlage entsteht eine neue.
   let bookmark: Bookmark?, heading: String?, save: ((Bookmark) -> Void)?
@@ -255,24 +267,21 @@ struct BookmarkEditor: View {
             if let save { save(done) } else { store.updateBookmark(done) }
             dismiss()
           } label: {
-            Text(s.t("Speichern", "Save")).typo(.body, .semibold).foregroundStyle(url == nil ? p.text3 : p.bg)
-              .frame(maxWidth: .infinity, minHeight: 48)
-              .background(url == nil ? p.field : p.text, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            MainLabel(text: s.t("Speichern", "Save"), blocked: url == nil)
           }
           .buttonStyle(Filled()).disabled(url == nil).padding(.top, 8)
         }
         .padding(.horizontal, 16).padding(.bottom, 24)
       }
     }
-    .background(p.bg.ignoresSafeArea())
-    .presentationDetents([.medium, .large])
-    .presentationCornerRadius(14)
+    .presentationDetents([.medium, .top(glassy)])
+    .modifier(SheetSurface(cover: .sheet))
   }
 
   private func field(_ label: String, _ value: Binding<String>) -> some View {
-    TextField("", text: value, prompt: Text(label).foregroundColor(p.text3))
+    TextField("", text: value, prompt: Text(label).foregroundColor(glassy ? p.text2 : p.text3))
       .typo(.body).foregroundStyle(p.text).padding(.horizontal, 12).frame(minHeight: 46)
-      .background(p.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+      .well(RoundedRectangle(cornerRadius: 10, style: .continuous))
       .accessibilityLabel(label)
   }
 }

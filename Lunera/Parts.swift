@@ -25,9 +25,29 @@ struct IconButton: View {
 
 struct Press: ButtonStyle {
   @Environment(\.palette) private var p
+  // Glas unter dem Knopf antwortet selbst auf den Finger.
+  var quiet = false
+
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .background(configuration.isPressed ? p.text.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+      .background(configuration.isPressed && !quiet ? p.text.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+  }
+}
+
+// Der wichtigste Knopf eines Bogens.
+struct MainLabel: View {
+  @Environment(\.palette) private var p
+  @Environment(\.glassy) private var glassy
+  let text: String, blocked: Bool
+
+  var body: some View {
+    let shape = RoundedRectangle(cornerRadius: 10, style: .continuous)
+    let label = Text(text).typo(.body, .semibold).frame(maxWidth: .infinity, minHeight: 48)
+    if blocked {
+      label.foregroundStyle(glassy ? p.text2 : p.text3).well(shape)
+    } else {
+      label.foregroundStyle(p.bg).background(p.text, in: shape)
+    }
   }
 }
 
@@ -50,6 +70,7 @@ struct SheetHeader<Extra: View>: View {
   @Environment(\.dismiss) private var dismiss
   @Environment(\.panelClose) private var panelClose
   let title: String
+  var height: CGFloat = 56
   @ViewBuilder let extra: Extra
 
   var body: some View {
@@ -63,7 +84,7 @@ struct SheetHeader<Extra: View>: View {
     }
     .padding(.leading, 16)
     .padding(.trailing, 4)
-    .frame(minHeight: 56)
+    .frame(minHeight: height)
   }
 }
 
@@ -133,13 +154,14 @@ private struct SegmentControl: UIViewRepresentable {
 struct SearchField: View {
   @EnvironmentObject private var s: Settings
   @Environment(\.palette) private var p
+  @Environment(\.glassy) private var glassy
   let prompt: String
   @Binding var text: String
 
   var body: some View {
     HStack(spacing: 8) {
-      Icon("search", size: 18).foregroundStyle(p.text3)
-      TextField("", text: $text, prompt: Text(prompt).foregroundColor(p.text3))
+      Icon("search", size: 18).foregroundStyle(glassy ? p.text2 : p.text3)
+      TextField("", text: $text, prompt: Text(prompt).foregroundColor(glassy ? p.text2 : p.text3))
         .typo(.body).foregroundStyle(p.text)
         .textInputAutocapitalization(.never).autocorrectionDisabled()
         .submitLabel(.search)
@@ -153,7 +175,7 @@ struct SearchField: View {
     .padding(.leading, 12)
     .padding(.trailing, text.isEmpty ? 12 : 0)
     .frame(minHeight: 44)
-    .background(p.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    .well(RoundedRectangle(cornerRadius: 10, style: .continuous))
   }
 }
 
@@ -180,11 +202,24 @@ struct SiteRow: View {
 
 struct NoticeBar: View {
   @Environment(\.palette) private var p
+  @Environment(\.colorScheme) private var scheme
+  @Environment(\.glassy) private var glassy
+  @Environment(\.panelClose) private var panelClose
   let text: String
   var action: String?
   var run: () -> Void = {}
 
   var body: some View {
+    let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+    // In der Ecke liegt er schon auf Glas.
+    if glassy, panelClose != nil {
+      row.modifier(Well(shape: shape, raised: true))
+    } else {
+      row.glass(shape, tint: GlassTint.bar.color(p, dark: scheme == .dark), fallback: p.strong, interactive: false)
+    }
+  }
+
+  private var row: some View {
     HStack(spacing: 8) {
       Text(text).typo(.body).foregroundStyle(p.text).lineLimit(2)
       if let action {
@@ -199,7 +234,6 @@ struct NoticeBar: View {
     .padding(.leading, 16).padding(.trailing, action == nil ? 16 : 4)
     .frame(minHeight: 48)
     .frame(maxWidth: Pad.on ? 480 : nil)
-    .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), fallback: p.strong, interactive: false)
   }
 }
 
@@ -239,6 +273,7 @@ struct Empty: View {
 struct AddressInput: UIViewRepresentable {
   @Binding var text: String
   let prompt: String, palette: Palette, submit: () -> Void
+  @Environment(\.glassy) private var glassy
 
   final class Field: UITextField {
     private var started = false
@@ -295,6 +330,6 @@ struct AddressInput: UIViewRepresentable {
     f.textColor = UIColor(palette.text)
     f.tintColor = UIColor(palette.accent)
     f.accessibilityLabel = prompt
-    f.attributedPlaceholder = NSAttributedString(string: prompt, attributes: [.foregroundColor: UIColor(palette.text3)])
+    f.attributedPlaceholder = NSAttributedString(string: prompt, attributes: [.foregroundColor: UIColor(glassy ? palette.text2 : palette.text3)])
   }
 }

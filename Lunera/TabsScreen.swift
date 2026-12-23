@@ -41,6 +41,7 @@ struct TabsScreen: View {
   @Environment(\.dynamicTypeSize) private var typeSize
   @Environment(\.barSize) private var size
   @Environment(\.accessibilityReduceMotion) private var still
+  @Environment(\.glassy) private var glassy
   @State private var editing: Space?
   @State private var swipe = Swipe()
   @GestureState(resetTransaction: Transaction(animation: .spring(response: 0.32, dampingFraction: 0.86))) private var pull: CGFloat = 0
@@ -85,29 +86,66 @@ struct TabsScreen: View {
   }
 
   var body: some View {
-    VStack(spacing: 0) {
-      SheetHeader(title: title) { PrivateButton(done: finish) }
-        .padding(corner == .left ? .trailing : .leading, panelClose == nil ? 0 : 28)
-        .padding(.top, panelClose == nil ? 0 : 8)
-        .modifier(WindowCorner(on: panelClose == nil))
-      ScrollViewReader { scroll in
-        Group { if s.tabLook == .images { grid } else { list } }
+    Group {
+      if panelClose != nil {
+        // In der Ecke ist die ganze Flaeche schon Glas.
+        VStack(spacing: 0) {
+          SheetHeader(title: title) { PrivateButton(done: finish) }
+            .padding(corner == .left ? .trailing : .leading, 28)
+            .padding(.top, 8)
+          if glassy {
+            tabs
+            foot
+          } else {
+            tabs.safeAreaInset(edge: .bottom, spacing: 0) { foot }
+          }
+        }
+      } else if glassy {
+        // Kopf und Fuss schweben, die Tabs laufen darunter durch.
+        tabs
+          .safeAreaInset(edge: .top, spacing: 0) {
+            SheetHeader(title: title, height: 48) { PrivateButton(done: finish) }
+              .floating()
+              .modifier(WindowCorner())
+              .padding(.horizontal, 8).padding(.vertical, 4)
+              .background {
+                // Grund hinter der Uhrzeit. Faengt auch Beruehrungen neben den Knoepfen ab, dahinter liegen Tabs.
+                LinearGradient(stops: [.init(color: p.bg, location: 0.5), .init(color: p.bg.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
+                  .contentShape(Rectangle()).onTapGesture {}
+                  .accessibilityHidden(true)
+                  .ignoresSafeArea(edges: .top)
+              }
+          }
+          .safeAreaInset(edge: .bottom, spacing: 0) { foot }
+          .environment(\.glassCover, .bar)
+      } else {
+        VStack(spacing: 0) {
+          SheetHeader(title: title) { PrivateButton(done: finish) }.modifier(WindowCorner())
+          tabs.safeAreaInset(edge: .bottom, spacing: 0) { foot }
+        }
+      }
+    }
+    .background { if panelClose == nil || !glassy { p.bg.ignoresSafeArea() } }
+    .sheet(item: $editing) { sp in
+      SpaceEditor(space: sp).data(browser).environment(\.palette, p).environment(\.panelClose, nil).tint(p.accent)
+    }
+  }
+
+  private var tabs: some View {
+    ScrollViewReader { scroll in
+      Group { if s.tabLook == .images { grid } else { list } }
         .onAppear { if let c = browser.current { scroll.scrollTo(c.id, anchor: .center) } }
         .id(browser.spaceID)
         .offset(x: still ? 0 : pull * 0.25)
         .contentShape(Rectangle())
         .simultaneousGesture(swipeSpaces, including: browser.isPrivate ? .subviews : .all)
-      }
-      .safeAreaInset(edge: .bottom, spacing: 0) {
-        VStack(spacing: 0) {
-          if browser.closed != nil { ClosedNotice().padding(.horizontal, 16).padding(.bottom, 8) }
-          TabsBar(shift: -pull / max(size.width, 1), edit: { editing = $0 }, done: finish)
-        }
-      }
     }
-    .background(p.bg.ignoresSafeArea())
-    .sheet(item: $editing) { sp in
-      SpaceEditor(space: sp).data(browser).environment(\.palette, p).environment(\.panelClose, nil).tint(p.accent)
+  }
+
+  private var foot: some View {
+    VStack(spacing: 0) {
+      if browser.closed != nil { ClosedNotice().padding(.horizontal, 16).padding(.bottom, 8) }
+      TabsBar(shift: -pull / max(size.width, 1), edit: { editing = $0 }, done: finish)
     }
   }
 
@@ -133,7 +171,7 @@ struct TabsScreen: View {
     ScrollView {
       LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 280 : large ? 220 : 150), spacing: large ? 16 : 12)], spacing: large ? 16 : 12) {
         ForEach(browser.spaceTabs) { t in
-          TabTile(tab: t, selected: t === browser.current, ratio: large || panelClose != nil ? 1.25 : 1.03, open: { open(t) }, close: { close(t) })
+          TabTile(tab: t, selected: t === browser.current, ring: glassy && panelClose != nil ? GlassTint.accent(p) : nil, ratio: large || panelClose != nil ? 1.25 : 1.03, open: { open(t) }, close: { close(t) })
           .id(t.id)
         }
       }
@@ -144,10 +182,13 @@ struct TabsScreen: View {
 
 struct SpaceMark: View {
   @Environment(\.palette) private var p
+  @Environment(\.glassCover) private var cover
   let space: Space, name: String
 
-  static func color(_ key: String, _ p: Palette, side: Bool = false) -> Color {
-    Space.colors.first { $0.key == key }.map { pair($0.hex, p, side: side).color } ?? p.text
+  static func color(_ key: String, _ p: Palette, side: Bool = false, cover: GlassTint? = nil) -> Color {
+    guard let hex = Space.colors.first(where: { $0.key == key })?.hex else { return p.text }
+    let c = pair(hex, p, side: side)
+    return (cover?.ink(c, p, least: 3.05) ?? c).color
   }
 
   // Der farbige Teil im Zeichen, ohne eigene Farbe grau. Erkennbar ist es an den Linien in Textfarbe, deshalb bleibt er kraeftig.
@@ -172,7 +213,7 @@ struct SpaceMark: View {
       if IconData.space[space.icon] != nil {
         Icon(space: space.icon, tint: Self.tint(space.color, p)).foregroundStyle(p.text)
       } else {
-        Text(name.prefix(1).uppercased()).typo(.title, .semibold).foregroundStyle(Self.color(space.color, p, side: Pad.on))
+        Text(name.prefix(1).uppercased()).typo(.title, .semibold).foregroundStyle(Self.color(space.color, p, side: Pad.on, cover: cover))
       }
     }
   }
@@ -319,6 +360,7 @@ struct SpaceEditor: View {
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.glassy) private var glassy
   @State var space: Space
   @State private var name = ""
   @State private var doomed: Space?
@@ -336,10 +378,10 @@ struct SpaceEditor: View {
       SheetHeader(title: exists ? s.t("Space bearbeiten", "Edit space") : s.t("Neuer Space", "New space"))
       ScrollView {
         VStack(alignment: .leading, spacing: 20) {
-          TextField("", text: $name, prompt: Text(isHome ? s.t("Persönlich", "Personal") : s.t("Zum Beispiel Arbeit", "For example Work")).foregroundColor(p.text3))
+          TextField("", text: $name, prompt: Text(isHome ? s.t("Persönlich", "Personal") : s.t("Zum Beispiel Arbeit", "For example Work")).foregroundColor(glassy ? p.text2 : p.text3))
             .typo(.body).foregroundStyle(p.text)
             .padding(.horizontal, 12).frame(minHeight: 46)
-            .background(p.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .well(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .accessibilityLabel("Name").accessibilityIdentifier("space-name")
           section(s.t("Symbol", "Icon")) {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {
@@ -368,7 +410,7 @@ struct SpaceEditor: View {
                 Text(s.t("Eigene Cookies und Anmeldungen für diesen Space", "Separate cookies and sign-ins for this space")).typo(.meta).foregroundStyle(p.text2)
               }
             }
-            .tint(p.accent).padding(.trailing, 2).frame(minHeight: 44)
+            .tint(glassy ? GlassTint.accent(p) : p.accent).padding(.trailing, 2).frame(minHeight: 44)
             .accessibilityIdentifier("eigenes-profil")
           }
           Button {
@@ -376,16 +418,14 @@ struct SpaceEditor: View {
             browser.save(space)
             dismiss()
           } label: {
-            Text(exists ? s.t("Speichern", "Save") : s.t("Erstellen", "Create")).typo(.body, .semibold).foregroundStyle(blocked ? p.text3 : p.bg)
-              .frame(maxWidth: .infinity, minHeight: 48)
-              .background(blocked ? p.field : p.text, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            MainLabel(text: exists ? s.t("Speichern", "Save") : s.t("Erstellen", "Create"), blocked: blocked)
           }
           .buttonStyle(Filled())
           .disabled(blocked)
           .accessibilityIdentifier("space-sichern")
           if exists, browser.spaces.count > 1 {
             Button { doomed = space } label: {
-              Text(s.t("Space löschen …", "Delete space …")).typo(.body, .medium).foregroundStyle(p.danger)
+              Text(s.t("Space löschen …", "Delete space …")).typo(.body, .medium).foregroundStyle(glassy ? GlassTint.danger(p) : p.danger)
                 .frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -395,8 +435,7 @@ struct SpaceEditor: View {
         .padding(.horizontal, 16).padding(.bottom, 24)
       }
     }
-    .background(p.bg.ignoresSafeArea())
-    .presentationCornerRadius(14)
+    .modifier(SheetSurface(cover: .sheet, tall: true))
     .onAppear {
       name = space.name
       exists = browser.spaces.contains { $0.id == space.id }
@@ -426,7 +465,7 @@ struct SpaceEditor: View {
   private func dot(_ key: String, _ label: String) -> some View {
     let on = space.color == key
     return Button { space.color = key } label: {
-      Circle().fill(key.isEmpty ? p.accent : SpaceMark.color(key, p)).frame(width: 26, height: 26)
+      Circle().fill(key.isEmpty ? (glassy ? GlassTint.accent(p) : p.accent) : SpaceMark.color(key, p)).frame(width: 26, height: 26)
         .padding(4)
         .overlay { if on { Circle().stroke(p.text, lineWidth: 2) } }
         .frame(maxWidth: .infinity, minHeight: 44)
