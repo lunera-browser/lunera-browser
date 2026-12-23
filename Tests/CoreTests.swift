@@ -75,6 +75,18 @@ final class CoreTests: XCTestCase {
     XCTAssertNil(p.image(for: hidden))
   }
 
+  func testBar() {
+    XCTAssertEqual(BarSize().inset(.curve), 84)
+    XCTAssertEqual(BarSize(width: 375, home: false).inset(.curve), 76)
+    XCTAssertEqual(BarSize(width: 874, home: true, flat: true).inset(.curve), 56)
+    XCTAssertEqual(BarSize().inset(.buttons), 72)
+    let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
+    defer { d.removePersistentDomain(forName: name) }
+    XCTAssertEqual(Settings(store: d).barLook, .curve)
+    Settings(store: d).barLook = .buttons
+    XCTAssertEqual(Settings(store: d).barLook, .buttons)
+  }
+
   func testTabLook() {
     let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
     defer { d.removePersistentDomain(forName: name) }

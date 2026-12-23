@@ -8,10 +8,23 @@ struct MenuSheet: View {
   @Environment(\.dismiss) private var dismiss
   let go: (Panel) -> Void
 
+  // Die Kurve hat dafuer einen eigenen Knopf.
+  private var goesBack: Bool { s.barLook == .buttons && browser.current?.canGoBack == true }
+
+  private var height: CGFloat {
+    guard let tab = browser.current, tab.url != nil else { return browser.isPrivate ? 366 : 318 }
+    return 626 + 48 * CGFloat([goesBack, tab.canGoForward, browser.isPrivate].filter { $0 }.count)
+  }
+
   var body: some View {
     ScrollView {
       VStack(spacing: 0) {
-        row("plus", s.t("Neuer Tab", "New tab")) { browser.newNormalTab() }
+        if let tab = browser.current, tab.url != nil {
+          if goesBack { row("back", s.t("Zurück", "Back")) { tab.goBack() } }
+          if tab.canGoForward { row("forward", s.t("Vorwärts", "Forward")) { tab.goForward() } }
+          row("reload", s.t("Neu laden", "Reload")) { tab.reload() }
+        }
+        if browser.isPrivate { row("plus", s.t("Neuer Tab", "New tab")) { browser.newNormalTab() } }
         row("mask", s.t("Neuer privater Tab", "New private tab")) { browser.newPrivateTab() }
         if let tab = browser.current, let url = tab.url {
           let marked = store.bookmark(for: url) != nil
@@ -40,7 +53,7 @@ struct MenuSheet: View {
     }
     .scrollBounceBehavior(.basedOnSize)
     .modifier(SheetSurface())
-    .presentationDetents(browser.current?.url == nil ? [.height(366)] : [.height(626), .large])
+    .presentationDetents(browser.current?.url == nil ? [.height(height)] : [.height(height), .large])
     .presentationDragIndicator(.visible)
   }
 

@@ -121,6 +121,15 @@ final class Browser: ObservableObject {
   var palette: Palette { isPrivate ? .privat : .of(settings.tint) }
   var spaceName: String { isPrivate ? settings.t("Privat", "Private") : name(space) }
 
+  // Alle Spaces der Reihe nach, private Tabs zuletzt und nur, wenn es welche gibt.
+  var stops: [String] { spaces.map(\.id) + (tabs(in: Browser.privateID).isEmpty ? [] : [Browser.privateID]) }
+
+  func stopName(_ id: String) -> String {
+    spaces.first { $0.id == id }.map(name) ?? settings.t("Privat", "Private")
+  }
+
+  func addTab() { if isPrivate { newPrivateTab() } else { newTab() } }
+
   func newPrivateTab() {
     if let blank = tabs(in: Browser.privateID).first(where: { $0.url == nil && $0.view == nil }) { return select(blank) }
     let t = Tab(browser: self, space: Browser.privateID)

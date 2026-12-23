@@ -6,6 +6,7 @@ enum Lang: String, CaseIterable { case auto, de, en }
 enum PageText: Int, CaseIterable {
   case small = 90, normal = 100, large = 120, larger = 140
 }
+enum BarLook: String, CaseIterable { case curve, buttons }
 enum TabLook: String, CaseIterable { case list, images }
 enum Backdrop: String, CaseIterable { case stripes, stars, plain }
 
@@ -21,6 +22,7 @@ final class Settings: ObservableObject {
   @Published var lang: Lang { didSet { store.set(lang.rawValue, forKey: "lang") } }
   @Published var engine: Engine { didSet { store.set(engine.rawValue, forKey: "engine"); Address.engine = engine } }
   @Published var pageText: PageText { didSet { store.set(pageText.rawValue, forKey: "pageText") } }
+  @Published var barLook: BarLook { didSet { store.set(barLook.rawValue, forKey: "barLook") } }
   @Published var tabLook: TabLook { didSet { store.set(tabLook.rawValue, forKey: "tabLook") } }
   @Published var blockAds: Bool { didSet { store.set(blockAds, forKey: "blockAds") } }
   @Published var blockTrackers: Bool { didSet { store.set(blockTrackers, forKey: "blockTrackers") } }
@@ -39,6 +41,7 @@ final class Settings: ObservableObject {
     engine = search
     Address.engine = search
     pageText = PageText(rawValue: store.integer(forKey: "pageText")) ?? .normal
+    barLook = BarLook(rawValue: store.string(forKey: "barLook") ?? "") ?? .curve
     tabLook = TabLook(rawValue: store.string(forKey: "tabLook") ?? "") ?? .images
     blockAds = store.object(forKey: "blockAds") as? Bool ?? true
     blockTrackers = store.object(forKey: "blockTrackers") as? Bool ?? true

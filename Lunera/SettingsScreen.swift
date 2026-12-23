@@ -30,6 +30,7 @@ struct SettingsScreen: View {
             Segments(options: [(.stripes, s.t("Streifen", "Stripes")), (.stars, s.t("Sterne", "Stars")), (.plain, s.t("Schlicht", "Plain"))], value: $s.backdrop)
           }
           #if !targetEnvironment(macCatalyst)
+          group(s.t("Leiste unten", "Bottom bar")) { BarChoice() }
           group(s.t("Tab-Übersicht", "Tab overview")) {
             Segments(options: [(.images, s.t("Bilder", "Images")), (.list, s.t("Liste", "List"))],
                      value: Binding<TabLook>(get: { s.tabLook }, set: { v in

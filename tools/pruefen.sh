@@ -39,7 +39,7 @@ fi
 xcrun simctl shutdown "$haupt"
 if [ -n "$klein" ]; then
   hoch "$klein"
-  lauf klein "$klein" -only-testing:LuneraUITests/AppTests/testKlein || ok=1
+  lauf klein "$klein" -only-testing:LuneraUITests/AppTests/testKlein -only-testing:LuneraUITests/AppTests/testLeiste -only-testing:LuneraUITests/AppTests/testVieleSpaces || ok=1
 else echo "Kleines iPhone fehlt"; ok=1; fi
 ls "$bilder" | wc -l
 exit $ok

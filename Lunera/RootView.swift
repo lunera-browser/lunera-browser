@@ -30,11 +30,12 @@ struct RootView: View {
     }
     .overlay(alignment: .bottom) { if !searching { notice } }
     .modifier(PrivateCover())
+    .modifier(MeasureBar())
     .animation(.easeOut(duration: 0.15), value: searching)
     .environment(\.palette, p)
     .tint(p.accent)
     .fullScreenCover(isPresented: $showTabs) {
-      TabsScreen().modifier(PrivateCover()).environment(\.palette, p).tint(p.accent)
+      TabsScreen().modifier(PrivateCover()).modifier(MeasureBar()).environment(\.palette, p).tint(p.accent)
     }
     .sheet(item: $panel, onDismiss: {
       if let n = next {
@@ -74,7 +75,15 @@ struct RootView: View {
         }
       }
     }
-    .padding(.horizontal, 16).padding(.bottom, 68)
+    .modifier(AboveBar())
+  }
+}
+
+struct AboveBar: ViewModifier {
+  @EnvironmentObject private var s: Settings
+  @Environment(\.barSize) private var size
+  func body(content: Content) -> some View {
+    content.padding(.horizontal, 16).padding(.bottom, size.inset(s.barLook) + 8)
   }
 }
 
@@ -90,8 +99,7 @@ struct PrivateCover: ViewModifier {
 
 struct TabScreen: View {
   @EnvironmentObject private var s: Settings
-  @EnvironmentObject private var browser: Browser
-  @Environment(\.palette) private var p
+  @Environment(\.barSize) private var size
   @ObservedObject var tab: Tab
   let search: () -> Void, tabs: () -> Void, menu: () -> Void
 
@@ -99,8 +107,8 @@ struct TabScreen: View {
     Group {
       if GlassMode.on {
         ZStack(alignment: .bottom) {
-          page(inset: 60).ignoresSafeArea(.container, edges: .bottom)
-          glassBar
+          page(inset: size.inset(s.barLook)).ignoresSafeArea(.container, edges: .bottom)
+          bar
         }
       } else {
         VStack(spacing: 0) {
@@ -112,130 +120,17 @@ struct TabScreen: View {
     .ignoresSafeArea(.keyboard)
   }
 
+  private var bar: some View { PageBar(tab: tab, search: search, tabs: tabs, menu: menu) }
+
   private func page(inset: CGFloat) -> some View {
     ZStack {
       WebHost(view: tab.url == nil ? nil : tab.view, inset: inset)
       if tab.url == nil {
-        StartScreen(search: search)
+        StartScreen(search: search, bottom: inset == 0 ? 16 : inset + 38)
       } else if let f = tab.failure {
         FailureScreen(tab: tab, failure: f).id(f.url)
       }
     }
-  }
-
-  private var glassBar: some View {
-    GlassGroup {
-      HStack(spacing: 8) {
-        if tab.url == nil {
-          Spacer(minLength: 0)
-        } else {
-          HStack(spacing: 0) { arrows }.glass(Capsule())
-          address.glass(Capsule())
-        }
-        HStack(spacing: 0) { tools }.glass(Capsule())
-      }
-    }
-    .padding(.horizontal, 12)
-    .padding(.bottom, 8)
-  }
-
-  @ViewBuilder
-  private var arrows: some View {
-    IconButton("back", s.t("Zurück", "Back")) { tab.goBack() }.disabled(!tab.canGoBack)
-    if tab.canGoForward {
-      IconButton("forward", s.t("Vorwärts", "Forward")) { tab.goForward() }
-    }
-  }
-
-  @ViewBuilder
-  private var tools: some View {
-    Button(action: tabs) {
-      TabsMark(count: browser.spaceTabs.count, color: browser.isPrivate ? p.accent : SpaceMark.color(browser.space.color, p))
-        .frame(width: 44, height: 44).contentShape(Rectangle())
-    }
-    .buttonStyle(Press())
-    .accessibilityLabel(s.t("Tabs, \(browser.spaceTabs.count) offen", "Tabs, \(browser.spaceTabs.count) open"))
-    .accessibilityValue(browser.spaceName)
-    .accessibilityIdentifier("tabs")
-    .contextMenu {
-      Section("Spaces") {
-        ForEach(browser.spaces) { sp in
-          Button { browser.select(space: sp.id) } label: {
-            if sp.id == browser.spaceID { Label(browser.name(sp), systemImage: "checkmark") } else { Text(browser.name(sp)) }
-          }
-        }
-        if !browser.tabs(in: Browser.privateID).isEmpty {
-          Button { browser.select(space: Browser.privateID) } label: {
-            if browser.isPrivate { Label(s.t("Privat", "Private"), systemImage: "checkmark") } else { Text(s.t("Privat", "Private")) }
-          }
-        }
-      }
-      Button(s.t("Neuer Tab", "New tab")) { browser.newNormalTab() }
-      Button(s.t("Tab schließen", "Close tab")) { browser.close(tab) }
-    }
-    IconButton("dots", s.t("Menü", "Menu"), action: menu).accessibilityIdentifier("menue")
-  }
-
-  @ViewBuilder
-  private var progress: some View {
-    if tab.loading {
-      GeometryReader { g in
-        p.accent.frame(width: g.size.width * max(0.05, tab.progress), height: 2)
-          .animation(.linear(duration: 0.2), value: tab.progress)
-      }
-      .frame(height: 2)
-      .accessibilityHidden(true)
-    }
-  }
-
-  private var bar: some View {
-    HStack(spacing: 0) {
-      if tab.url == nil {
-        Spacer()
-      } else {
-        arrows
-        address
-          .background(p.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-          .padding(.horizontal, 4)
-      }
-      tools
-    }
-    .padding(.horizontal, 6)
-    .frame(minHeight: 52)
-    .background(alignment: .top) { Hairline() }
-    .overlay(alignment: .top) { progress }
-    .background(p.bg)
-  }
-
-  private var secure: Bool { browser.isSecure(tab.url) }
-
-  private var address: some View {
-    HStack(spacing: 0) {
-      Button(action: search) {
-        HStack(spacing: 6) {
-          Icon(secure ? "lock" : "warn", size: 16).foregroundStyle(p.text2)
-          Text(Address.display(tab.url)).typo(.body).foregroundStyle(p.text).lineLimit(1).truncationMode(.head)
-          Spacer(minLength: 0)
-        }
-        .padding(.leading, 10)
-        .frame(maxHeight: .infinity)
-        .contentShape(Rectangle())
-      }
-      .buttonStyle(.plain)
-      .accessibilityElement(children: .ignore)
-      .accessibilityAddTraits(.isButton)
-      .accessibilityLabel(s.t("Adresse", "Address"))
-      .accessibilityValue(Address.display(tab.url) + (secure ? "" : s.t(", nicht sicher", ", not secure")))
-      .accessibilityIdentifier("adressfeld")
-      Button { tab.loading ? tab.stop() : tab.reload() } label: {
-        Icon(tab.loading ? "x" : "reload", size: 18).foregroundStyle(p.text2)
-          .frame(width: 40, height: 40).contentShape(Rectangle())
-      }
-      .buttonStyle(.plain)
-      .accessibilityLabel(tab.loading ? s.t("Anhalten", "Stop") : s.t("Neu laden", "Reload"))
-    }
-    .frame(height: GlassMode.on ? 44 : 40)
-    .overlay(alignment: .bottom) { if GlassMode.on { progress.clipShape(Capsule()).padding(.horizontal, 18).padding(.bottom, 4) } }
   }
 }
 
@@ -372,6 +267,7 @@ struct StartScreen: View {
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   let search: () -> Void
+  let bottom: CGFloat
 
   var body: some View {
     GeometryReader { g in
@@ -407,7 +303,7 @@ struct StartScreen: View {
           .frame(maxWidth: 520)
           .padding(.horizontal, 16)
           .padding(.top, g.size.height * (g.size.height > 420 ? 0.26 : 0.08))
-          .padding(.bottom, GlassMode.on ? 98 : 16)
+          .padding(.bottom, bottom)
           .frame(maxWidth: .infinity, minHeight: g.size.height, alignment: .top)
         }
         .scrollBounceBehavior(.basedOnSize)

@@ -31,11 +31,11 @@ struct RGBA: Equatable {
   }
 
   // Mischt Richtung o, bis der Kontrast auf allen Gruenden reicht.
-  func readable(on grounds: [RGBA], towards o: RGBA) -> RGBA {
+  func readable(on grounds: [RGBA], towards o: RGBA, least: Double = 4.55) -> RGBA {
     for i in 0...20 {
       let f = Double(i) / 20
       let c = RGBA(r + (o.r - r) * f, g + (o.g - g) * f, b + (o.b - b) * f)
-      if grounds.allSatisfy({ c.contrast($0) >= 4.55 }) { return c }
+      if grounds.allSatisfy({ c.contrast($0) >= least }) { return c }
     }
     return o
   }

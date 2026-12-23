@@ -6,28 +6,56 @@ struct TabsScreen: View {
   @Environment(\.palette) private var p
   @Environment(\.dismiss) private var dismiss
   @Environment(\.dynamicTypeSize) private var typeSize
+  @Environment(\.barSize) private var size
+  @Environment(\.accessibilityReduceMotion) private var still
   @State private var editing: Space?
+  @State private var swipe = Swipe()
+  @GestureState(resetTransaction: Transaction(animation: .spring(response: 0.32, dampingFraction: 0.86))) private var pull: CGFloat = 0
+
+  // Merkt sich, wann zuletzt gewischt wurde, damit das Loslassen keinen Tab oeffnet.
+  private final class Swipe { var last = Date.distantPast }
+
+  private var title: String {
+    let n = browser.spaceTabs.count
+    if browser.isPrivate { return n == 1 ? s.t("1 privater Tab", "1 private tab") : s.t("\(n) private Tabs", "\(n) private tabs") }
+    return n == 1 ? "1 Tab" : s.t("\(n) Tabs", "\(n) tabs")
+  }
+
+  private static func sideways(_ v: DragGesture.Value) -> Bool { abs(v.translation.width) > abs(v.translation.height) * 1.5 }
+
+  private var swipeSpaces: some Gesture {
+    DragGesture(minimumDistance: 24)
+      .updating($pull) { v, state, _ in if state != 0 || Self.sideways(v) { state = v.translation.width } }
+      .onChanged { v in if Self.sideways(v) { swipe.last = Date() } }
+      .onEnded { v in
+        guard Self.sideways(v), abs(v.translation.width) > 70 || abs(v.predictedEndTranslation.width) > 160 else { return }
+        let at = browser.stops.firstIndex(of: browser.spaceID) ?? 0
+        Snap.go(browser, to: at + (v.translation.width < 0 ? 1 : -1), still: still)
+      }
+  }
+
+  private func open(_ t: Tab) {
+    guard Date().timeIntervalSince(swipe.last) > 0.3 else { return }
+    browser.select(t)
+    dismiss()
+  }
 
   var body: some View {
     VStack(spacing: 0) {
-      SheetHeader(title: browser.spaceName) {
-        if !browser.isPrivate {
-          IconButton("edit", s.t("Space bearbeiten", "Edit space")) { editing = browser.space }
-        }
-      }
+      SheetHeader(title: title)
       ScrollViewReader { scroll in
         Group { if s.tabLook == .images { grid } else { list } }
         .onAppear { if let c = browser.current { scroll.scrollTo(c.id, anchor: .center) } }
         .id(browser.spaceID)
+        .offset(x: still ? 0 : pull * 0.25)
+        .simultaneousGesture(swipeSpaces)
       }
       .safeAreaInset(edge: .bottom, spacing: 0) {
         VStack(spacing: 0) {
-          ClosedNotice().padding(.horizontal, 12)
-          if GlassMode.on { glassBar }
+          if browser.closed != nil { ClosedNotice().padding(.horizontal, 16).padding(.bottom, 8) }
+          TabsBar(shift: -pull / max(size.width, 1), edit: { editing = $0 }, done: { dismiss() })
         }
-        .padding(.bottom, GlassMode.on || browser.closed == nil ? 0 : 8)
       }
-      if !GlassMode.on { bottom }
     }
     .background(p.bg.ignoresSafeArea())
     .sheet(item: $editing) { sp in
@@ -38,10 +66,7 @@ struct TabsScreen: View {
   private var list: some View {
     List {
       ForEach(browser.spaceTabs) { t in
-        TabRow(tab: t, selected: t === browser.current) {
-          browser.select(t)
-          dismiss()
-        }
+        TabRow(tab: t, selected: t === browser.current) { open(t) }
         .id(t.id)
         .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
         .listRowSeparator(.hidden)
@@ -55,113 +80,14 @@ struct TabsScreen: View {
 
   private var grid: some View {
     ScrollView {
-      LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 280 : 150), spacing: 8)], spacing: 8) {
+      LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 280 : 150), spacing: 12)], spacing: 12) {
         ForEach(browser.spaceTabs) { t in
-          TabTile(tab: t, selected: t === browser.current) {
-            browser.select(t)
-            dismiss()
-          }
+          TabTile(tab: t, selected: t === browser.current) { open(t) }
           .id(t.id)
         }
       }
-      .padding(.horizontal, 8).padding(.bottom, 8)
+      .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 12)
     }
-  }
-
-  private var newLabel: String { browser.isPrivate ? s.t("Neuer privater Tab", "New private tab") : s.t("Neuer Tab", "New tab") }
-
-  private func add() {
-    if browser.isPrivate { browser.newPrivateTab() } else { browser.newTab() }
-    dismiss()
-  }
-
-  private var hasPrivate: Bool { !browser.tabs(in: Browser.privateID).isEmpty }
-
-  private var mask: some View {
-    Button {
-      if hasPrivate { browser.select(space: Browser.privateID) } else {
-        browser.newPrivateTab()
-        dismiss()
-      }
-    } label: {
-      Icon("mask").foregroundStyle(p.text).frame(width: 44, height: 44)
-        .background(browser.isPrivate ? p.text.opacity(0.12) : .clear, in: RoundedRectangle(cornerRadius: GlassMode.on ? 22 : 10, style: .continuous))
-        .contentShape(Rectangle())
-    }
-    .buttonStyle(.plain)
-    .accessibilityLabel(hasPrivate ? s.t("Private Tabs", "Private tabs") : s.t("Neuer privater Tab", "New private tab"))
-    .accessibilityAddTraits(browser.isPrivate ? .isSelected : [])
-    .accessibilityIdentifier("privat")
-    .contextMenu {
-      if hasPrivate {
-        Button(s.t("Private Tabs schließen", "Close private tabs"), role: .destructive) { browser.closePrivate() }
-      }
-    }
-  }
-
-  private var glassBar: some View {
-    GlassGroup {
-      HStack(spacing: 8) {
-        spaces.glass(Capsule(), interactive: false)
-        IconButton("plus", newLabel) { add() }
-        .accessibilityIdentifier("neuer-tab")
-        .frame(width: 52, height: 52)
-        .glass(Circle())
-      }
-    }
-    .padding(.horizontal, 12)
-    .padding(.vertical, 8)
-  }
-
-  private var bottom: some View {
-    VStack(spacing: 0) {
-      Button(action: add) {
-        HStack(spacing: 12) {
-          Icon("plus")
-          Text(newLabel).typo(.body, .medium)
-          Spacer(minLength: 0)
-        }
-        .foregroundStyle(p.text)
-        .padding(.horizontal, 20).frame(minHeight: 52).contentShape(Rectangle())
-      }
-      .buttonStyle(Press())
-      .accessibilityIdentifier("neuer-tab")
-      Hairline()
-      spaces
-    }
-  }
-
-  private var spaces: some View {
-    HStack(spacing: 0) {
-      ScrollViewReader { scroll in
-        ScrollView(.horizontal, showsIndicators: false) {
-          HStack(spacing: 4) {
-            ForEach(browser.spaces) { sp in
-              let on = sp.id == browser.spaceID
-              Button { browser.select(space: sp.id) } label: {
-                SpaceMark(space: sp, name: browser.name(sp))
-                  .frame(width: 48, height: 44)
-                  .background(on ? p.text.opacity(0.12) : .clear, in: RoundedRectangle(cornerRadius: GlassMode.on ? 22 : 10, style: .continuous))
-                  .contentShape(Rectangle())
-              }
-              .buttonStyle(.plain)
-              .accessibilityLabel(browser.name(sp))
-              .accessibilityAddTraits(on ? .isSelected : [])
-              .id(sp.id)
-              .contextMenu { Button(s.t("Bearbeiten …", "Edit …")) { editing = sp } }
-            }
-          }
-          .padding(.horizontal, GlassMode.on ? 4 : 12)
-        }
-        .onAppear { scroll.scrollTo(browser.spaceID) }
-      }
-      mask
-      IconButton("layers", s.t("Neuer Space", "New space")) { editing = Space() }
-        .accessibilityIdentifier("neuer-space")
-        .padding(.trailing, 8)
-    }
-    .frame(height: GlassMode.on ? 52 : 60)
-    .clipShape(RoundedRectangle(cornerRadius: GlassMode.on ? 26 : 0, style: .continuous))
   }
 }
 
@@ -170,7 +96,10 @@ struct SpaceMark: View {
   let space: Space, name: String
 
   static func color(_ key: String, _ p: Palette) -> Color {
-    Space.colors.first { $0.key == key }.map { Color(uiColor: RGBA(hex: $0.hex).ui) } ?? p.text
+    guard let c = Space.colors.first(where: { $0.key == key }) else { return p.text }
+    let raw = RGBA(hex: c.hex), grounds = [p.bgPair, p.surfacePair, p.strongPair, p.fieldPair]
+    return Pair(raw.readable(on: grounds.map(\.light), towards: p.textPair.light, least: 3.05),
+                raw.readable(on: grounds.map(\.dark), towards: p.textPair.dark, least: 3.05)).color
   }
 
   var body: some View {
@@ -228,41 +157,43 @@ struct TabTile: View {
   var body: some View {
     Button(action: open) {
       VStack(spacing: 0) {
+        Text(title).typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1)
+          .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+          .padding(.leading, 14).padding(.trailing, 44)
         picture
-        HStack(spacing: 8) {
-          if image != nil { SiteIcon(url: tab.url, size: 16) }
-          Text(title).typo(.body).foregroundStyle(p.text).lineLimit(1)
-          Spacer(minLength: 0)
-        }
-        .padding(.leading, 4).padding(.trailing, 40)
-        .frame(minHeight: 44)
       }
+      .background(p.surface)
+      .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
     .accessibilityLabel([title, Address.display(tab.url)].filter { !$0.isEmpty }.joined(separator: ", "))
     .accessibilityAddTraits(selected ? .isSelected : [])
-    .overlay(alignment: .bottomTrailing) {
+    .overlay(alignment: .topTrailing) {
       Button { browser.close(tab) } label: {
         Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
       }
       .buttonStyle(.plain)
       .accessibilityLabel(s.t("Tab schließen", "Close tab"))
     }
-    .padding(6)
-    .background(selected ? p.strong : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    .overlay {
+      if selected {
+        RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(p.accent, lineWidth: 2.5)
+          .padding(-1.5).allowsHitTesting(false)
+      }
+    }
     .modifier(TabActions(tab: tab))
   }
 
   private var picture: some View {
     Color.clear
-      .aspectRatio(0.85, contentMode: .fit)
+      .aspectRatio(1.03, contentMode: .fit)
       .overlay(alignment: .top) {
         if let image { Image(uiImage: image).resizable().aspectRatio(contentMode: .fill).allowsHitTesting(false) }
       }
       .overlay { if image == nil { SiteIcon(url: tab.url, size: 32) } }
-      .background(p.surface)
-      .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+      .background(p.strong)
+      .clipped()
   }
 }
 

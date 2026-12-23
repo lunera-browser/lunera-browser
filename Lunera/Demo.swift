@@ -23,7 +23,7 @@ enum Demo {
     let count = Int(env["LUNERA_COUNT"] ?? "0") ?? 0
     return AppState(defaults: defaults, directory: dir, caches: dir.appendingPathComponent("symbole"), dataStore: .nonPersistent()) { _, store in
       guard !keep, count > 0 else { return }
-      seed(store, count)
+      seed(store, count, spaces: Int(env["LUNERA_SPACES"] ?? "0") ?? 0)
     }
   }
 
@@ -36,7 +36,7 @@ enum Demo {
     ("Internet Archive", "https://archive.org/"),
   ]
 
-  private static func seed(_ store: Store, _ count: Int) {
+  private static func seed(_ store: Store, _ count: Int, spaces: Int) {
     var visits: [Visit] = []
     var marks: [Bookmark] = []
     let now = Date()
@@ -53,7 +53,12 @@ enum Demo {
     store.seed(history: visits, bookmarks: marks)
     let space = Space(id: "arbeit", name: "Arbeit", icon: "work", color: "blue")
     let home = Space(id: Space.homeID, icon: "home")
-    let list = count < 50 ? [home, space, Space(id: "reise", name: "Reise nach Lissabon", icon: "travel", color: "clay")] : [home, space]
+    var list = count < 50 ? [home, space, Space(id: "reise", name: "Reise nach Lissabon", icon: "travel", color: "clay")] : [home, space]
+    let icons = IconData.spaceOrder
+    for i in list.count..<max(list.count, spaces) {
+      let name = i == 3 ? String(long.prefix(60)) : "Space \(i + 1)"
+      list.append(Space(id: "demo\(i)", name: name, icon: icons[i % icons.count], color: Space.colors[i % Space.colors.count].key))
+    }
     let start = TabRecord(id: UUID(), url: nil, title: "", space: home.id)
     let tabs = marks.map { TabRecord(id: UUID(), url: $0.url, title: $0.title, space: home.id) } + [start]
     store.saveSession(Session(spaces: list, tabs: tabs, current: home.id, selected: [home.id: start.id]))

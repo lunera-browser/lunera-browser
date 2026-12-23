@@ -154,7 +154,7 @@ final class AppTests: XCTestCase {
     need(text("Seite zwei"))
     app.buttons["Zurück"].tap()
     need(text("grünes Licht"))
-    need(app.buttons["Vorwärts"]).tap()
+    menu("Vorwärts")
     need(text("Seite zwei"))
     app.buttons["Zurück"].tap()
     need(app.buttons["Nachfrage"]).tap()
@@ -219,10 +219,11 @@ final class AppTests: XCTestCase {
       XCTAssertFalse(button("Zweite Seite").exists, "Privates steht im Verlauf")
       close(); waitClosed()
       app.buttons["tabs"].tap()
-      need(app.staticTexts["Privat"])
+      need(app.staticTexts["1 privater Tab"])
       shot("privat-tabs" + tag)
       app.buttons["Tab schließen"].firstMatch.tap()
-      need(app.staticTexts["Persönlich"])
+      need(app.staticTexts["9 Tabs"])
+      XCTAssertTrue(app.buttons["Persönlich"].isSelected)
       XCTAssertFalse(app.buttons["Rückgängig"].exists)
       app.terminate()
     }
@@ -302,6 +303,78 @@ final class AppTests: XCTestCase {
       need(app.buttons["tabs"]).tap()
       need(button("Polarlicht"))
       shot("tabs-liste" + tag)
+      app.terminate()
+    }
+  }
+
+  private var small: String { app.windows.firstMatch.frame.width < 380 ? "klein-" : "" }
+
+  func testLeiste() {
+    for look in ["light", "dark"] {
+      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "4"])
+      need(app.buttons["suchfeld"])
+      for kind in ["kurve", "knoepfe"] {
+        let tag = "-\(kind)-\(look == "dark" ? "dunkel" : "hell")"
+        if kind == "knoepfe" {
+          menu("Einstellungen")
+          need(app.buttons["Einzelne Knöpfe"]).tap()
+          shot(small + "leiste-einstellung" + tag)
+          close(); waitClosed()
+          need(app.buttons["plus"]).tap()
+        }
+        need(app.buttons["suchfeld"])
+        shot(small + "leiste-start" + tag)
+        type("http://ein-wirklich-sehr-langer-name-fuer-eine-unterdomain.donaudampfschifffahrt.invalid/")
+        need(text("Seite nicht gefunden"), 40)
+        shot(small + "leiste-lange-adresse" + tag)
+        type(base + "/bunt")
+        let foot = need(app.buttons["Fuss der Seite"], 60)
+        for id in ["tabs", "menue", "plus"] {
+          let f = need(app.buttons[id]).frame
+          XCTAssertGreaterThanOrEqual(f.width, 44, id)
+          XCTAssertGreaterThanOrEqual(f.height, 44, id)
+        }
+        XCTAssertGreaterThan(app.buttons["adressfeld"].frame.width, 100)
+        XCTAssertLessThan(foot.frame.maxY, app.buttons["menue"].frame.minY, "Fester Fuss unter der Leiste")
+        shot(small + "leiste-bunt" + tag)
+        type(base + "/artikel")
+        need(text("grünes Licht"), 60)
+        shot(small + "leiste-seite" + tag)
+        need(app.buttons["tabs"]).tap()
+        need(app.buttons["neuer-tab"])
+        shot(small + "leiste-tabs" + tag)
+        close(); waitClosed()
+      }
+      app.terminate()
+    }
+  }
+
+  func testVieleSpaces() {
+    for look in ["light", "dark"] {
+      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "4", "LUNERA_SPACES": "12"])
+      let tag = look == "dark" ? "-dunkel" : "-hell"
+      need(app.buttons["tabs"]).tap()
+      let home = need(app.buttons["Persönlich"])
+      XCTAssertTrue(home.isSelected)
+      shot(small + "spaces-viele" + tag)
+      let grip = home.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+      grip.press(forDuration: 0.05, thenDragTo: grip.withOffset(CGVector(dx: 100, dy: 0)))
+      XCTAssertTrue(need(app.buttons["Reise nach Lissabon"]).isSelected, "Markierung laesst sich nicht ziehen")
+      shot(small + "spaces-gezogen" + tag)
+      let area = app.windows.firstMatch
+      area.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.6))
+        .press(forDuration: 0.05, thenDragTo: area.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.6)))
+      let long = need(button("Donaudampf"))
+      XCTAssertTrue(long.isSelected, "Wischen wechselt den Space nicht")
+      shot(small + "spaces-langer-name" + tag)
+      app.buttons["Space 12"].tap()
+      XCTAssertTrue(app.buttons["Space 12"].isSelected)
+      XCTAssertTrue(app.buttons["neuer-tab"].isHittable)
+      shot(small + "spaces-letzter" + tag)
+      app.buttons["neuer-tab"].press(forDuration: 1.2)
+      need(app.buttons["Neuer privater Tab"]).tap()
+      need(text("beim Schließen verworfen"))
+      shot(small + "leiste-privat" + tag)
       app.terminate()
     }
   }
@@ -422,7 +495,7 @@ final class AppTests: XCTestCase {
     app.buttons["Petrol"].tap()
     shot("space-neu")
     app.buttons["space-sichern"].tap()
-    need(app.staticTexts["Reise"])
+    XCTAssertTrue(need(app.buttons["Reise"]).isSelected)
     need(button("Startseite")).tap()
     type(base + "/zweite")
     need(text("Seite zwei"))
@@ -442,14 +515,15 @@ final class AppTests: XCTestCase {
     start(["LUNERA_KEEP": "1"])
     need(text("Seite zwei"))
     app.buttons["tabs"].tap()
-    need(app.staticTexts["Reise"])
+    XCTAssertTrue(need(app.buttons["Reise"]).isSelected)
     app.buttons["Personal"].firstMatch.tap()
     need(button("Polarlicht"))
     app.buttons["Reise"].firstMatch.tap()
-    need(app.buttons["Edit space"]).tap()
+    app.buttons["Reise"].firstMatch.press(forDuration: 1.2)
+    need(app.buttons["Edit …"]).tap()
     need(app.buttons["Delete space …"]).tap()
     need(app.alerts.buttons["Delete"]).tap()
-    need(app.staticTexts["Personal"])
+    need(app.buttons["Personal"])
     need(button("Zweite Seite"))
     need(button("Polarlicht"))
   }

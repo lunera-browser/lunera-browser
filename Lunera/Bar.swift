@@ -1,0 +1,597 @@
+import SwiftUI
+import UIKit
+
+struct BarSize: Equatable {
+  // home: unten liegt der Strich zum Wischen. flat: Querformat.
+  var width: CGFloat = 402, home = true, flat = false
+
+  // Hoehe der Leiste ueber dem sicheren Bereich, bei der Kurve mit Linie.
+  func inset(_ look: BarLook) -> CGFloat {
+    switch look {
+    case .curve: return Kurve(self).inset
+    case .buttons: return tall + bottom + 8
+    }
+  }
+
+  var tall: CGFloat { flat ? 46 : 56 }
+  var bottom: CGFloat { flat ? 4 : home ? 8 : 12 }
+  // Unter 360 Breite (vergroesserte Anzeige) wandert Plus ins lange Druecken auf Tabs.
+  var narrow: Bool { width < 360 }
+}
+
+// Masse der Kurve: Kleines iPhone ohne Strich und Querformat bekommen eine flachere.
+struct Kurve {
+  let radius, line, top, bottom, leading: CGFloat
+
+  init(_ s: BarSize) {
+    if s.flat {
+      radius = 28; line = 0; top = 5; bottom = 5; leading = 16
+    } else if s.home {
+      radius = 64; line = 14; top = 14; bottom = 10; leading = 30
+    } else {
+      radius = 44; line = 10; top = 10; bottom = 10; leading = 22
+    }
+  }
+
+  var inset: CGFloat { line + top + 46 + bottom }
+}
+
+private struct BarSizeKey: EnvironmentKey { static let defaultValue = BarSize() }
+
+extension EnvironmentValues {
+  var barSize: BarSize {
+    get { self[BarSizeKey.self] }
+    set { self[BarSizeKey.self] = newValue }
+  }
+}
+
+struct MeasureBar: ViewModifier {
+  @Environment(\.verticalSizeClass) private var vertical
+  @State private var size = BarSize()
+
+  func body(content: Content) -> some View {
+    content
+      .environment(\.barSize, BarSize(width: size.width, home: size.home, flat: vertical == .compact))
+      .background {
+        GeometryReader { g in
+          Color.clear
+            .onAppear { read(g) }
+            .onChange(of: g.size) { _ in read(g) }
+        }
+      }
+  }
+
+  private func read(_ g: GeometryProxy) {
+    var n = size
+    if g.size.width > 0 { n.width = g.size.width }
+    // Groessere Werte kommen von der Tastatur.
+    if g.safeAreaInsets.bottom < 60 { n.home = g.safeAreaInsets.bottom > 0 }
+    if n != size { size = n }
+  }
+}
+
+struct CurveShape: Shape {
+  let radius: CGFloat
+
+  func path(in r: CGRect) -> Path {
+    Path { b in
+      b.move(to: CGPoint(x: r.minX, y: r.maxY))
+      b.addLine(to: CGPoint(x: r.minX, y: r.minY + radius))
+      b.addArc(center: CGPoint(x: r.minX + radius, y: r.minY + radius), radius: radius,
+               startAngle: .degrees(180), endAngle: .degrees(270), clockwise: false)
+      b.addLine(to: CGPoint(x: r.maxX, y: r.minY))
+      b.addLine(to: CGPoint(x: r.maxX, y: r.maxY))
+      b.closeSubpath()
+    }
+  }
+}
+
+struct CurveLine: Shape {
+  let radius, width: CGFloat
+
+  func path(in r: CGRect) -> Path {
+    let i = width / 2
+    return Path { b in
+      b.move(to: CGPoint(x: r.minX + i, y: r.maxY))
+      b.addLine(to: CGPoint(x: r.minX + i, y: r.minY + radius))
+      b.addArc(center: CGPoint(x: r.minX + radius, y: r.minY + radius), radius: radius - i,
+               startAngle: .degrees(180), endAngle: .degrees(270), clockwise: false)
+      b.addLine(to: CGPoint(x: r.maxX + width, y: r.minY + i))
+    }
+  }
+}
+
+struct CurveBar<Content: View>: View {
+  @Environment(\.palette) private var p
+  @Environment(\.barSize) private var size
+  var progress: Double?
+  @ViewBuilder let content: Content
+
+  var body: some View {
+    let k = Kurve(size)
+    HStack(spacing: 4) { content }
+      .frame(maxWidth: .infinity, minHeight: 46, maxHeight: 46)
+      .padding(.leading, k.leading).padding(.trailing, 8)
+      .padding(.top, k.top).padding(.bottom, k.bottom)
+      .background {
+        CurveShape(radius: k.radius).fill(p.surface)
+          .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
+          .padding(.leading, k.line)
+          .ignoresSafeArea(.container, edges: [.horizontal, .bottom])
+      }
+      .background {
+        ZStack {
+          if k.line > 0 {
+            // Der Rand ist durchscheinend, darunter liegt deshalb der Grund.
+            CurveLine(radius: k.radius + k.line, width: 4).stroke(p.bg, lineWidth: 4)
+            CurveLine(radius: k.radius + k.line, width: 4).stroke(p.edge, lineWidth: 4)
+          }
+          if let progress {
+            CurveLine(radius: k.radius + k.line, width: 4)
+              .trim(from: 0, to: 0.2 + 0.8 * max(0.05, min(1, progress)))
+              .stroke(p.accent, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+              .animation(.linear(duration: 0.2), value: progress)
+          }
+        }
+        .padding(.top, k.line > 0 ? -k.line : -2)
+        .ignoresSafeArea(.container, edges: [.horizontal, .bottom])
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+      }
+      .padding(.top, k.line)
+  }
+}
+
+struct ButtonsBar<Content: View>: View {
+  @Environment(\.barSize) private var size
+  @ViewBuilder let content: Content
+
+  var body: some View {
+    GlassGroup { HStack(spacing: size.narrow ? 6 : 10) { content } }
+      .frame(maxWidth: 640)
+      .padding(.horizontal, size.narrow ? 10 : 16)
+      .padding(.top, 8).padding(.bottom, size.bottom)
+      .frame(maxWidth: .infinity)
+  }
+}
+
+extension View {
+  func floating() -> some View { modifier(Floating()) }
+}
+
+private struct Floating: ViewModifier {
+  @Environment(\.palette) private var p
+  func body(content: Content) -> some View {
+    content.glass(RoundedRectangle(cornerRadius: 20, style: .continuous), fallback: p.surface)
+  }
+}
+
+// Kraeftiger Knopf fuer einen neuen Tab in der Tab-Uebersicht.
+struct AddButton: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @Environment(\.palette) private var p
+  let side, radius: CGFloat
+  let done: () -> Void
+
+  var body: some View {
+    Button {
+      browser.addTab()
+      done()
+    } label: {
+      Icon("plus").foregroundStyle(p.bg).frame(width: side, height: side)
+        .background(p.text, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+        .contentShape(Rectangle())
+    }
+    .buttonStyle(Filled())
+    .accessibilityLabel(browser.isPrivate ? s.t("Neuer privater Tab", "New private tab") : s.t("Neuer Tab", "New tab"))
+    .accessibilityIdentifier("neuer-tab")
+    .contextMenu {
+      Button(s.t("Neuer privater Tab", "New private tab")) {
+        browser.newPrivateTab()
+        done()
+      }
+    }
+  }
+}
+
+// MARK: Beim Surfen
+
+struct PageBar: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @Environment(\.palette) private var p
+  @Environment(\.barSize) private var size
+  @ObservedObject var tab: Tab
+  let search: () -> Void, tabs: () -> Void, menu: () -> Void
+
+  var body: some View {
+    switch s.barLook {
+    case .curve:
+      CurveBar(progress: tab.loading ? tab.progress : nil) {
+        if tab.url == nil {
+          Spacer(minLength: 0)
+        } else {
+          back
+          address(height: 46)
+            .background(p.field, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+          if !size.narrow { plus }
+        }
+        overview(44)
+        more(44)
+      }
+    case .buttons:
+      ButtonsBar {
+        overview(size.tall).floating()
+        if tab.url == nil {
+          Spacer(minLength: 0)
+        } else {
+          HStack(spacing: 0) {
+            address(height: size.tall)
+            plus
+          }
+          .padding(.trailing, 6)
+          .overlay(alignment: .bottom) { progress }
+          .floating()
+        }
+        more(size.tall).floating()
+      }
+    }
+  }
+
+  private var back: some View {
+    IconButton("back", s.t("Zurück", "Back")) { tab.goBack() }
+      .disabled(!tab.canGoBack)
+      .contextMenu {
+        if tab.canGoForward { Button(s.t("Vorwärts", "Forward")) { tab.goForward() } }
+      }
+  }
+
+  private var plus: some View {
+    IconButton("plus", browser.isPrivate ? s.t("Neuer privater Tab", "New private tab") : s.t("Neuer Tab", "New tab")) { browser.addTab() }
+      .accessibilityIdentifier("plus")
+      .contextMenu { Button(s.t("Neuer privater Tab", "New private tab")) { browser.newPrivateTab() } }
+  }
+
+  private func more(_ side: CGFloat) -> some View {
+    Button(action: menu) {
+      Icon("dots").foregroundStyle(p.text).frame(width: side, height: max(side, 44)).contentShape(Rectangle())
+    }
+    .buttonStyle(Press())
+    .accessibilityLabel(s.t("Menü", "Menu"))
+    .accessibilityIdentifier("menue")
+  }
+
+  private func overview(_ side: CGFloat) -> some View {
+    Button(action: tabs) {
+      TabsMark(count: browser.spaceTabs.count, color: browser.isPrivate ? p.accent : SpaceMark.color(browser.space.color, p))
+        .frame(width: side, height: max(side, 44)).contentShape(Rectangle())
+    }
+    .buttonStyle(Press())
+    .accessibilityLabel(s.t("Tabs, \(browser.spaceTabs.count) offen", "Tabs, \(browser.spaceTabs.count) open"))
+    .accessibilityValue(browser.spaceName)
+    .accessibilityIdentifier("tabs")
+    .contextMenu {
+      Section("Spaces") { SpaceChoices() }
+      Button(s.t("Neuer Tab", "New tab")) { browser.newNormalTab() }
+      Button(s.t("Tab schließen", "Close tab")) { browser.close(tab) }
+    }
+  }
+
+  private var secure: Bool { browser.isSecure(tab.url) }
+
+  private func address(height: CGFloat) -> some View {
+    HStack(spacing: 0) {
+      if tab.loading {
+        Button { tab.stop() } label: {
+          Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: height).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(s.t("Anhalten", "Stop"))
+      }
+      Button(action: search) {
+        HStack(spacing: 6) {
+          if !tab.loading { Icon(secure ? "lock" : "warn", size: 16).foregroundStyle(p.text2) }
+          Text(Address.display(tab.url)).typo(.body, .medium).foregroundStyle(p.text)
+            .lineLimit(1).minimumScaleFactor(0.75).truncationMode(.head)
+        }
+        .padding(.leading, tab.loading ? 0 : 8).padding(.trailing, 8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .accessibilityElement(children: .ignore)
+      .accessibilityAddTraits(.isButton)
+      .accessibilityLabel(s.t("Adresse", "Address"))
+      .accessibilityValue(Address.display(tab.url) + (secure ? "" : s.t(", nicht sicher", ", not secure")))
+      .accessibilityIdentifier("adressfeld")
+    }
+    .frame(height: height)
+  }
+
+  @ViewBuilder
+  private var progress: some View {
+    if tab.loading {
+      GeometryReader { g in
+        p.accent.frame(width: g.size.width * max(0.05, tab.progress), height: 2)
+          .animation(.linear(duration: 0.2), value: tab.progress)
+      }
+      .frame(height: 2)
+      .padding(.horizontal, 18).padding(.bottom, 4)
+      .allowsHitTesting(false)
+      .accessibilityHidden(true)
+    }
+  }
+}
+
+struct SpaceChoices: View {
+  @EnvironmentObject private var browser: Browser
+
+  var body: some View {
+    ForEach(browser.stops, id: \.self) { id in
+      Button { browser.select(space: id) } label: {
+        if id == browser.spaceID { Label(browser.stopName(id), systemImage: "checkmark") } else { Text(browser.stopName(id)) }
+      }
+    }
+  }
+}
+
+// MARK: Spaces in der Tab-Uebersicht
+
+@MainActor
+enum Snap {
+  static func motion(_ still: Bool) -> Animation? { still ? nil : .spring(response: 0.32, dampingFraction: 0.86) }
+
+  static func go(_ browser: Browser, to index: Int, still: Bool) {
+    let stops = browser.stops
+    guard !stops.isEmpty else { return }
+    let id = stops[max(0, min(stops.count - 1, index))]
+    guard id != browser.spaceID else { return }
+    UISelectionFeedbackGenerator().selectionChanged()
+    withAnimation(motion(still)) { browser.select(space: id) }
+  }
+}
+
+// Die Markierung gleitet zum gewaehlten Space und laesst sich ziehen. Daneben schiebt man die Reihe.
+struct SpaceSlider: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @Environment(\.palette) private var p
+  @Environment(\.dynamicTypeSize) private var typeSize
+  @Environment(\.accessibilityReduceMotion) private var still
+  @GestureState(resetTransaction: Transaction(animation: .spring(response: 0.32, dampingFraction: 0.86))) private var drag: CGFloat = 0
+  // Verschiebung durch Wischen ueber die Karten, in Plaetzen.
+  let shift: CGFloat
+  let edit: (Space) -> Void, done: () -> Void
+
+  private static let unit: CGFloat = 48
+
+  private func full(_ id: String) -> CGFloat {
+    if typeSize.isAccessibilitySize { return 44 }
+    return 22 + 11 + 8 + label(id) + 14
+  }
+
+  private func label(_ id: String) -> CGFloat {
+    let f = UIFontMetrics.default.scaledFont(for: .systemFont(ofSize: 14, weight: .semibold), maximumPointSize: 22.4)
+    return min(100, ceil((browser.stopName(id) as NSString).size(withAttributes: [.font: f]).width) + 2)
+  }
+
+  var body: some View {
+    let stops = browser.stops
+    let at = stops.firstIndex(of: browser.spaceID) ?? 0
+    let last = CGFloat(max(0, stops.count - 1))
+    let place = still ? CGFloat(at) : min(max(CGFloat(at) + drag + shift, 0), last)
+    let low = Int(place), part = place - CGFloat(low)
+    let wide = full(stops[low]) * (1 - part) + full(stops[min(low + 1, stops.count - 1)]) * part
+    ScrollViewReader { scroll in
+      ScrollView(.horizontal, showsIndicators: false) {
+        HStack(spacing: 4) {
+          ForEach(Array(stops.enumerated()), id: \.element) { i, id in
+            stop(id, near: max(0, 1 - abs(place - CGFloat(i))), at: at, on: i == at, many: stops.count > 1)
+              .id(id)
+          }
+          if browser.tabs(in: Browser.privateID).isEmpty {
+            IconButton("mask", s.t("Neuer privater Tab", "New private tab")) {
+              browser.newPrivateTab()
+              done()
+            }
+            .accessibilityIdentifier("privat")
+          }
+          IconButton("layers", s.t("Neuer Space", "New space")) { edit(Space()) }
+            .accessibilityIdentifier("neuer-space")
+        }
+        .background(alignment: .leading) {
+          if stops.count > 1 {
+            RoundedRectangle(cornerRadius: 16, style: .continuous).fill(p.field)
+              .frame(width: wide, height: 46).offset(x: place * Self.unit)
+          }
+        }
+      }
+      .onAppear { scroll.scrollTo(browser.spaceID) }
+      .onChange(of: Int(place.rounded())) { i in
+        let now = browser.stops
+        if now.indices.contains(i) { withAnimation(Snap.motion(still)) { scroll.scrollTo(now[i]) } }
+      }
+    }
+  }
+
+  private func stop(_ id: String, near: CGFloat, at: Int, on: Bool, many: Bool) -> some View {
+    let secret = id == Browser.privateID
+    let space = browser.spaces.first { $0.id == id }
+    let name = browser.stopName(id)
+    return Button { Snap.go(browser, to: browser.stops.firstIndex(of: id) ?? at, still: still) } label: {
+      HStack(spacing: 8) {
+        Group {
+          if let space { SpaceMark(space: space, name: name) } else { Icon("mask").foregroundStyle(p.text) }
+        }
+        .frame(width: 22)
+        if !typeSize.isAccessibilitySize, near > 0.01 {
+          Text(name).typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1)
+            .frame(width: label(id), alignment: .leading).opacity(near)
+        }
+      }
+      .padding(.leading, 11)
+      .frame(width: 44 + (full(id) - 44) * near, height: 46, alignment: .leading)
+      .clipped()
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel(secret ? s.t("Private Tabs", "Private tabs") : name)
+    .accessibilityAddTraits(on ? .isSelected : [])
+    .accessibilityIdentifier(secret ? "privat" : "")
+    .contextMenu {
+      if let space {
+        Button(s.t("Bearbeiten …", "Edit …")) { edit(space) }
+      } else {
+        Button(s.t("Private Tabs schließen", "Close private tabs"), role: .destructive) { browser.closePrivate() }
+      }
+    }
+    .highPriorityGesture(
+      DragGesture(minimumDistance: 6, coordinateSpace: .global)
+        .updating($drag) { v, state, _ in state = v.translation.width / Self.unit }
+        .onEnded { v in Snap.go(browser, to: Int((CGFloat(at) + v.translation.width / Self.unit).rounded()), still: still) },
+      including: on && many ? .all : .subviews)
+  }
+}
+
+// Name und Punkte in einer Flaeche: Wischen oder Antippen wechselt den Space.
+struct SpacePager: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @Environment(\.palette) private var p
+  @Environment(\.accessibilityReduceMotion) private var still
+  let height: CGFloat
+
+  var body: some View {
+    let stops = browser.stops, at = stops.firstIndex(of: browser.spaceID) ?? 0
+    let count = s.t("\(at + 1) von \(stops.count)", "\(at + 1) of \(stops.count)")
+    VStack(spacing: 5) {
+      Text(browser.spaceName).typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1).minimumScaleFactor(0.75)
+      if stops.count > 7 {
+        Text(count).typo(.meta).foregroundStyle(p.text2)
+      } else if stops.count > 1 {
+        HStack(spacing: 6) {
+          ForEach(stops.indices, id: \.self) { i in
+            Capsule().fill(i == at ? p.text : p.text3).frame(width: i == at ? 14 : 6, height: 6)
+          }
+        }
+      }
+    }
+    .padding(.horizontal, 12)
+    .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
+    .contentShape(Rectangle())
+    .onTapGesture { if stops.count > 1 { Snap.go(browser, to: (at + 1) % stops.count, still: still) } }
+    .gesture(DragGesture(minimumDistance: 12).onEnded { v in
+      if abs(v.translation.width) > 24 { Snap.go(browser, to: at + (v.translation.width < 0 ? 1 : -1), still: still) }
+    })
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel(browser.spaceName)
+    .accessibilityValue(count)
+    .accessibilityAddTraits(.isButton)
+    .accessibilityAdjustableAction { d in Snap.go(browser, to: at + (d == .increment ? 1 : -1), still: still) }
+    .accessibilityIdentifier("space-wechsel")
+  }
+}
+
+struct TabsBar: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @Environment(\.palette) private var p
+  @Environment(\.barSize) private var size
+  let shift: CGFloat
+  let edit: (Space) -> Void, done: () -> Void
+
+  var body: some View {
+    switch s.barLook {
+    case .curve:
+      CurveBar {
+        SpaceSlider(shift: shift, edit: edit, done: done)
+        AddButton(side: 46, radius: 16, done: done)
+      }
+    case .buttons:
+      ButtonsBar {
+        Menu {
+          Section("Spaces") { SpaceChoices() }
+          Button(s.t("Neuer privater Tab", "New private tab")) {
+            browser.newPrivateTab()
+            done()
+          }
+          if browser.isPrivate {
+            Button(s.t("Private Tabs schließen", "Close private tabs"), role: .destructive) { browser.closePrivate() }
+          } else {
+            Button(s.t("Space bearbeiten …", "Edit space …")) { edit(browser.space) }
+          }
+          Button(s.t("Neuer Space …", "New space …")) { edit(Space()) }
+        } label: {
+          Icon("dots").foregroundStyle(p.text).frame(width: size.tall, height: size.tall).contentShape(Rectangle())
+        }
+        .accessibilityLabel(s.t("Menü", "Menu"))
+        .accessibilityIdentifier("uebersicht-menue")
+        .floating()
+        SpacePager(height: size.tall).floating()
+        AddButton(side: size.tall, radius: 20, done: done)
+      }
+    }
+  }
+}
+
+// MARK: Vorschau in den Einstellungen
+
+struct BarChoice: View {
+  @EnvironmentObject private var s: Settings
+  @Environment(\.palette) private var p
+
+  var body: some View {
+    HStack(spacing: 8) {
+      choice(.curve, s.t("Kurve", "Curve"))
+      choice(.buttons, s.t("Einzelne Knöpfe", "Separate buttons"))
+    }
+  }
+
+  private func choice(_ look: BarLook, _ name: String) -> some View {
+    let on = s.barLook == look
+    return Button { s.barLook = look } label: {
+      VStack(spacing: 8) {
+        sketch(look).frame(height: 64).frame(maxWidth: .infinity)
+          .background(p.bg).clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+        Text(name).typo(.body, .medium).foregroundStyle(on ? p.text : p.text2).lineLimit(1).minimumScaleFactor(0.75)
+      }
+      .padding(8)
+      .background(on ? p.raised : p.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel(name)
+    .accessibilityAddTraits(on ? .isSelected : [])
+  }
+
+  @ViewBuilder
+  private func sketch(_ look: BarLook) -> some View {
+    switch look {
+    case .curve:
+      ZStack(alignment: .bottom) {
+        CurveLine(radius: 26, width: 2).stroke(p.text3, lineWidth: 2).frame(height: 40)
+        CurveShape(radius: 20).fill(p.surface).frame(height: 34).padding(.leading, 6)
+        HStack(spacing: 5) {
+          dot
+          RoundedRectangle(cornerRadius: 5).fill(p.text3).frame(height: 10)
+          dot
+          dot
+        }
+        .padding(.leading, 22).padding(.trailing, 10).padding(.bottom, 14)
+      }
+    case .buttons:
+      HStack(spacing: 5) {
+        block.frame(width: 20)
+        block
+        block.frame(width: 20)
+      }
+      .padding(.horizontal, 10).padding(.bottom, 10).frame(maxHeight: .infinity, alignment: .bottom)
+    }
+  }
+
+  private var dot: some View { Circle().fill(p.text3).frame(width: 6, height: 6) }
+  private var block: some View {
+    RoundedRectangle(cornerRadius: 8, style: .continuous).fill(p.text3).frame(height: 20)
+  }
+}
