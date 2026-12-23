@@ -341,7 +341,7 @@ extension Tab: WKUIDelegate {
     let s = browser.settings, image = touchedImage
     completionHandler(UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] suggested in
       guard let self else { return nil }
-      return UIMenu(title: link.absoluteString.count > 120 ? String(link.absoluteString.prefix(120)) + "…" : link.absoluteString, children: [
+      var items: [UIMenuElement] = [
         UIAction(title: s.t("In neuem Tab öffnen", "Open in new tab")) { _ in
           self.browser.select(self.browser.insertTab(after: self, url: link))
         },
@@ -353,9 +353,12 @@ extension Tab: WKUIDelegate {
         },
         UIAction(title: s.t("Adresse kopieren", "Copy address")) { _ in UIPasteboard.general.url = link },
         UIAction(title: s.t("Teilen", "Share")) { _ in self.browser.share(link) },
-      ] + (image.map { i in [
-        UIAction(title: s.t("Bild sichern", "Save image")) { _ in self.save(i) },
-      ] } ?? []))
+      ]
+      if let image {
+        items.append(UIAction(title: s.t("Bild sichern", "Save image")) { _ in self.save(image) })
+      }
+      let name = link.absoluteString
+      return UIMenu(title: name.count > 120 ? String(name.prefix(120)) + "…" : name, children: items)
     })
   }
 }

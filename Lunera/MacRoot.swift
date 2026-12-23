@@ -53,6 +53,7 @@ struct MacRoot: View {
         switch which {
         case .history: LibraryScreen(start: .history)
         case .bookmarks: LibraryScreen(start: .bookmarks)
+        case .downloads: LibraryScreen(start: .downloads)
         default: SettingsScreen()
         }
       }
