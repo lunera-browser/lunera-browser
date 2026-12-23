@@ -47,9 +47,11 @@ final class Crown {
       },
       w.scrollView.publisher(for: \.contentOffset).dropFirst().sink { [weak self] _ in self?.reach() },
       w.publisher(for: \.underPageBackgroundColor).sink { [weak self] color in
-        self?.foot.backgroundColor = color
-        self?.ended = false
-        self?.reach()
+        guard let self else { return }
+        // Ist das Ende zu sehen, zaehlt die gemessene Farbe. Sonst flackert es.
+        if self.end == nil { self.foot.backgroundColor = color }
+        self.ended = false
+        self.reach()
       },
     ]
   }
@@ -77,6 +79,9 @@ final class Crown {
       }
     }
   }
+
+  // Nach einer Beruehrung kann eine kurze Seite ganz anders aussehen, ohne dass sich ihr Mass aendert.
+  func touched() { if end != nil { look() } }
 
   // Abstand vom oberen Rand bis zum Ende der Seite, solange es zu sehen ist.
   private var end: CGFloat? {

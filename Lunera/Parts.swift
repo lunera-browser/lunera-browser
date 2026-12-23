@@ -22,7 +22,7 @@ struct IconButton: View {
         .frame(width: 44, height: 44)
         .contentShape(Rectangle())
     }
-    .buttonStyle(Press(quiet: glass && glassy, inset: 5))
+    .buttonStyle(Press(quiet: glass && glassy, inset: glass ? 3 : 5, radius: glass ? 19 : 10))
     .accessibilityLabel(label)
   }
 }
@@ -41,12 +41,13 @@ struct Press: ButtonStyle {
   // Glas unter dem Knopf antwortet selbst auf den Finger.
   var quiet = false
   // Zeichen brauchen 44 Punkte fuer den Finger, die Markierung bleibt kleiner und damit in der Leiste.
-  var inset: CGFloat = 0
+  var inset: CGFloat = 0, radius: CGFloat = 10
 
   func makeBody(configuration: Configuration) -> some View {
-    configuration.label.background {
-      RoundedRectangle(cornerRadius: 10, style: .continuous)
-        .fill(configuration.isPressed && !quiet ? p.text.opacity(0.08) : .clear).padding(inset)
+    // Darueber, denn runde Knoepfe haben ohne Glas eine deckende Flaeche.
+    configuration.label.overlay {
+      RoundedRectangle(cornerRadius: radius, style: .continuous)
+        .fill(configuration.isPressed && !quiet ? p.text.opacity(0.08) : .clear).padding(inset).allowsHitTesting(false)
     }
   }
 }

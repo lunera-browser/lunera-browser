@@ -106,6 +106,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     #endif
     crown = Crown(w)
     crown?.painted = { [weak self] in self?.dusk.look() }
+    dusk.touched = { [weak self] in self?.crown?.touched() }
     dusk.attach(w)
     view = w
     watchers = [

@@ -50,6 +50,8 @@ final class Dusk: ObservableObject {
   @Published private(set) var on = false
   // Nach dem Laden gilt der erste Wert sofort, danach wechselt die Leiste weich.
   private(set) var soft = false
+  // Die Seite wurde beruehrt.
+  var touched: () -> Void = {}
   private weak var web: WKWebView?
   private var watchers: [AnyCancellable] = []
   private var plan = Plan()
@@ -70,7 +72,10 @@ final class Dusk: ObservableObject {
     fresh = true
     let touch = Touch()
     touch.cancelsTouchesInView = false
-    touch.begun = { [weak self] in self?.look() }
+    touch.begun = { [weak self] in
+      self?.look()
+      self?.touched()
+    }
     w.addGestureRecognizer(touch)
     watchers = [
       w.scrollView.publisher(for: \.contentOffset).dropFirst().sink { [weak self] _ in self?.ask() },
