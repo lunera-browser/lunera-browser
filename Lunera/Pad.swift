@@ -33,6 +33,11 @@ struct PadMenu {
   let open: Binding<Bool>, go: (Panel) -> Void, gone: () -> Void
 }
 
+extension PadMenu {
+  // Fuer den Knopf, der gerade verschwindet. Sonst zeigten kurz zwei Knoepfe dasselbe Menue.
+  var quiet: PadMenu { PadMenu(open: .constant(false), go: go, gone: {}) }
+}
+
 private struct CornerKey: EnvironmentKey { static let defaultValue: Corner? = nil }
 private struct PadMenuKey: EnvironmentKey { static let defaultValue: PadMenu? = nil }
 private struct PanelCloseKey: EnvironmentKey { static let defaultValue: (() -> Void)? = nil }
@@ -174,6 +179,14 @@ enum Side {
   // Oberer Rand der Seitenleiste ohne ihren Abstand.
   static func head(_ s: BarSize, full: Bool) -> CGFloat { full ? max(s.corner.height, 42) : s.corner.height }
 
+  // Ruhende Lagen: Glas der Seitenleiste, Adresse oder Leiste ueber das ganze Fenster, darin die Mitte des Knopfs links.
+  static func places(_ s: BarSize, room: CGSize, full: Bool, panel: CGFloat?) -> (panel: CGRect?, field: CGRect, knob: CGFloat?) {
+    let wide: CGFloat = field(s, beside: panel != nil), top: CGFloat = head(s, full: full)
+    let line: CGRect = full ? bar(s) : CGRect(x: (room.width - wide) / 2, y: 6, width: wide, height: 38)
+    let glass: CGRect? = panel.map { CGRect(x: gap, y: gap + top, width: $0 - 2 * gap, height: max(0, room.height - top - 2 * gap)) }
+    return (glass, line, full ? line.minX + 24 : nil)
+  }
+
   // Karten nehmen den Platz bis kurz vor das Feld.
   static func cards(_ s: BarSize) -> CGFloat { min(438, (s.width - field(s, beside: true)) / 2 - 4) }
 }
@@ -190,6 +203,8 @@ struct Drop {
   var near: CGFloat = 0
   // 1: Glas der Seitenleiste, 0: Glas des Feldes.
   var side = 1.0
+  // So deutlich ist der Inhalt der Seitenleiste auf seinem Glas zu sehen, ebenso der Knopf links am Feld.
+  var show = 0.0, grip = 0.0
 
   private static func clamp(_ v: Double) -> Double { max(0, min(1, v)) }
   private static func mix(_ a: CGFloat, _ b: CGFloat, _ k: Double) -> CGFloat { a + (b - a) * CGFloat(k) }
@@ -208,31 +223,57 @@ struct Drop {
     return 1 - fade * wave
   }
 
+  // a: Leiste 0 bis Tropfen 1. b: Tropfen 0 bis am Feld 1. e: rechtes Ende.
+  // Beim Aufklappen kaum Nachfedern, der Inhalt faehrt mit und soll nicht wackeln.
+  private static func stage(_ z: Double, closing: Bool) -> (a: Double, b: Double, e: Double) {
+    if z >= time {
+      let end = closing ? 1.0 : 0.0
+      return (end, end, end)
+    }
+    let z = max(0, z)
+    if closing { return (smooth(z / 0.32), spring(z - 0.24, 15, 0.5), spring(z - 0.44, 17, 0.42)) }
+    return (1 - spring(z - 0.2, 11, 0.85), 1 - smooth((z - 0.04) / 0.24), 1 - smooth(z / 0.16))
+  }
+
+  // Wer mitten in der Bewegung noch einmal tippt, dreht sie um. Gesucht ist die Stelle, an der es andersherum gleich aussieht.
+  static func turn(_ z: Double, closing: Bool) -> Double {
+    let old = stage(z, closing: !closing)
+    var best = 0.0, least = Double.infinity
+    for i in 0...Int(time * 100) {
+      let t = Double(i) / 100, new = stage(t, closing: closing)
+      let a: Double = clamp(old.a) - clamp(new.a), b: Double = clamp(old.b) - clamp(new.b), e: Double = clamp(old.e) - clamp(new.e)
+      let off: Double = 2 * a * a + 2 * b * b + e * e
+      if off < least - 0.000001 {
+        least = off
+        best = t
+      }
+    }
+    return best
+  }
+
   // panel: Glas der offenen Leiste. field: nur die Adresse, die Knoepfe kommen links mit 44 und rechts mit 88 dazu.
   // knob: Mitte des Knopfs in der Leiste ueber das ganze Fenster. Dort ploppt der Tropfen hinein, die Leiste bleibt stehen.
   static func at(_ z: Double, closing: Bool, panel: CGRect?, field: CGRect, knob: CGFloat? = nil) -> Drop {
-    // a: Leiste 0 bis Tropfen 1. b: Tropfen 0 bis am Feld 1. e: rechtes Ende. sway: Wackeln der Hoehe.
-    var a = closing ? 1.0 : 0.0, b = a, e = a, sway = 0.0, touch = closing
+    let (a, b, e) = stage(z, closing: closing)
+    // sway: Wackeln der Hoehe.
+    var sway = 0.0, touch = closing, grip = closing ? 1.0 : 0.0
     if z < time {
       let z = max(0, z)
       if closing {
-        a = smooth(z / 0.32)
-        b = spring(z - 0.24, 15, 0.5)
-        e = spring(z - 0.44, 17, 0.42)
         let s = z - 0.4
         if s > 0 { sway = exp(-7 * s) * sin(24 * s) }
         // Hier beruehrt der Tropfen das Feld zum ersten Mal, ab da ist es eine Flaeche.
         touch = z >= 0.4013
+        grip = smooth((z - 0.4) / 0.12)
       } else {
-        a = 1 - spring(z - 0.2, 11, 0.66)
-        b = 1 - smooth((z - 0.04) / 0.24)
-        e = 1 - smooth(z / 0.16)
         let s = z - 0.2
         if s > 0 { sway = -0.7 * exp(-8 * s) * sin(24 * s) }
         touch = z <= 0.04
+        grip = 1 - smooth(z / 0.08)
       }
     }
     var d = Drop()
+    d.grip = grip
     let soft: Double = knob == nil ? 0.16 : 0.07
     let high: CGFloat = 38 * CGFloat(1 - soft * sway), top: CGFloat = field.midY - high / 2, bulge: CGFloat = 6 * CGFloat(sway)
     let left: CGFloat = touch ? mix(field.minX - 96, field.minX - 44, b) : field.minX - bulge
@@ -262,7 +303,47 @@ struct Drop {
     d.panel = Box(x: x, y: y, w: w, h: h, r: r)
     d.near = moving ? CGFloat(pull) : 0
     d.side = 1 - q
+    d.show = 1 - smooth((q - 0.45) / 0.45)
     return d
+  }
+}
+
+// Der Inhalt der Seitenleiste faehrt mit ihrem Glas mit und ist nur darauf zu sehen. So waechst nie eine leere Flaeche.
+struct Ride: ViewModifier {
+  @EnvironmentObject private var s: Settings
+  @Environment(\.barSize) private var size
+  let drip: Drip, closing: Bool, panel: CGFloat
+
+  func body(content: Content) -> some View {
+    GeometryReader { g in
+      let rest = Side.places(size, room: g.size, full: s.topWide, panel: panel)
+      TimelineView(.animation(minimumInterval: nil, paused: drip.start == nil)) { now in
+        let d: Drop? = drip.start.map { Drop.at(now.date.timeIntervalSince($0) * Drop.pace, closing: closing, panel: rest.panel, field: rest.field, knob: rest.knob) }
+        content
+          .offset(way(d?.panel, rest.panel))
+          .mask(alignment: .topLeading) { cover(d) }
+          .transaction { if drip.start != nil { $0.animation = nil } }
+      }
+    }
+    .ignoresSafeArea(.all, edges: .bottom)
+  }
+
+  private func way(_ box: Drop.Box?, _ rest: CGRect?) -> CGSize {
+    guard let box, let rest else { return .zero }
+    return CGSize(width: box.x - rest.minX, height: box.y - rest.minY)
+  }
+
+  @ViewBuilder
+  private func cover(_ d: Drop?) -> some View {
+    if let d {
+      if let b = d.panel {
+        RoundedRectangle(cornerRadius: b.r, style: .continuous).frame(width: b.w, height: b.h).offset(x: b.x, y: b.y).opacity(d.show)
+      } else {
+        Color.clear
+      }
+    } else {
+      Rectangle().padding(-200)
+    }
   }
 }
 
@@ -353,28 +434,24 @@ private struct PageHead: View {
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   @Environment(\.barSize) private var size
-  @Environment(\.accessibilityReduceMotion) private var still
+  @Environment(\.padMenu) private var padMenu
   @ObservedObject var tab: Tab
   // open: Die feste Leiste steht. shown: Tabs sind zu sehen, auch hereingeschoben.
   let open: Bool, shown: Bool, searching: Bool, panel: CGFloat?, drip: Drip
   let search: () -> Void, sidebar: () -> Void, menu: () -> Void
 
-  private func pop(_ delay: Double) -> AnyTransition {
-    if still || panel == nil { return .identity }
-    let late: AnyTransition = drip.start == nil ? .identity : .opacity.animation(.easeOut(duration: 0.1).delay(delay / Drop.pace))
-    return .asymmetric(insertion: late, removal: .opacity.animation(.easeOut(duration: 0.1)))
-  }
-
   var body: some View {
     let full = s.topWide
     let wide: CGFloat = full ? Side.address(size) : Side.field(size, beside: panel != nil)
+    // Solange sich die Flaeche bewegt, bleiben die Knoepfe da. Zu sehen sind sie nur auf ihr.
+    let ends = !open || drip.start != nil
     GeometryReader { g in
       let left: CGFloat = (g.size.width - wide) / 2
-      let bar: CGRect = full ? Side.bar(size) : CGRect(x: left, y: 6, width: wide, height: 38)
+      let rest = Side.places(size, room: g.size, full: full, panel: panel), bar = rest.field
       ZStack(alignment: .topLeading) {
         TimelineView(.animation(minimumInterval: nil, paused: drip.start == nil)) { now in
           HeadGlass(tab: tab, z: drip.start.map { now.date.timeIntervalSince($0) * Drop.pace } ?? Drop.time, closing: !open,
-                    panel: panel.map { glass($0, g.size.height) }, field: bar, knob: full ? bar.minX + 24 : nil)
+                    panel: rest.panel, field: bar, knob: rest.knob)
         }
         // Knoepfe bleiben fuer den Finger 44 hoch und ragen unsichtbar hinaus.
         if full {
@@ -390,11 +467,15 @@ private struct PageHead: View {
           tools.offset(x: bar.maxX - 90, y: 3)
         } else {
           HStack(spacing: 0) {
-            Color.clear.frame(width: 44, height: 44).overlay { if !open { tabs.transition(pop(0.36)) } }
+            Color.clear.frame(width: 44, height: 44).overlay { if ends { tabs.transition(.identity) } }
+              .accessibilityHidden(open).allowsHitTesting(!open)
             arrows
             address(wide < 340 ? 0 : 44).frame(width: max(0, wide - 88))
-            Color.clear.frame(width: 88, height: 44).overlay { if !open { tools.transition(pop(0.5)) } }
+            Color.clear.frame(width: 88, height: 44).overlay { if ends { tools.transition(.identity) } }
+              .environment(\.padMenu, open ? padMenu?.quiet : padMenu)
+              .accessibilityHidden(open).allowsHitTesting(!open)
           }
+          .mask(alignment: .topLeading) { reach(rest.panel, bar) }
           .offset(x: left - 44, y: 3)
         }
       }
@@ -408,10 +489,22 @@ private struct PageHead: View {
       .opacity(searching ? 0 : 1)
   }
 
-  private func glass(_ width: CGFloat, _ height: CGFloat) -> CGRect {
-    let top = Side.head(size, full: s.topWide)
-    return CGRect(x: Side.gap, y: Side.gap + top, width: width - 2 * Side.gap,
-           height: max(0, height - top - 2 * Side.gap))
+  // So weit reicht das Glas gerade, links beginnt es mit dem Knopf fuer die Tabs.
+  private func reach(_ panel: CGRect?, _ field: CGRect) -> some View {
+    TimelineView(.animation(minimumInterval: nil, paused: drip.start == nil)) { now in
+      if let begin = drip.start {
+        let d = Drop.at(now.date.timeIntervalSince(begin) * Drop.pace, closing: !open, panel: panel, field: field)
+        let from: CGFloat = max(d.field?.x ?? field.minX, field.minX), to: CGFloat = d.field.map { $0.x + $0.w } ?? field.maxX
+        HStack(spacing: 0) {
+          Rectangle().frame(width: 44 + from - field.minX).opacity(d.grip)
+          Rectangle().frame(width: max(0, to - from))
+        }
+        .frame(height: 44)
+        .transaction { $0.animation = nil }
+      } else {
+        Rectangle().padding(-60)
+      }
+    }
   }
 
   private var tabs: some View {

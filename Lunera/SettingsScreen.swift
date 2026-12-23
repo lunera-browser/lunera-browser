@@ -6,6 +6,7 @@ struct SettingsScreen: View {
   @Environment(\.palette) private var p
   @Environment(\.glassy) private var glassy
   @Environment(\.glassStop) private var glassStop
+  @Environment(\.accessibilityReduceMotion) private var still
   @State private var asking = false
   @State private var cleared = false
 
@@ -93,6 +94,8 @@ struct SettingsScreen: View {
           }
         }
         .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 32)
+        // Die Zeile fuer die eigene Farbe schiebt alles darunter weich weiter.
+        .animation(still ? nil : .easeOut(duration: 0.17), value: s.tint == .eigene)
       }
     }
     .modifier(SheetSurface(cover: .sheet, tall: true))

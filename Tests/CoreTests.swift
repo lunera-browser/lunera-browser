@@ -163,6 +163,26 @@ final class CoreTests: XCTestCase {
     XCTAssertNil(Drop.at(2, closing: true, panel: nil, field: field).panel)
   }
 
+  // Eine grosse Flaeche ist nie leer, und beim Umkehren springt nichts.
+  func testTropfenInhalt() {
+    let panel = CGRect(x: 8, y: 8, width: 276, height: 780), field = CGRect(x: 410, y: 6, width: 360, height: 38)
+    for closing in [true, false] {
+      for i in 0...130 {
+        let z = Double(i) / 100, d = Drop.at(z, closing: closing, panel: panel, field: field)
+        if let b = d.panel, b.w > 200 { XCTAssertGreaterThan(d.show, 0.9, "Bild \(i)") }
+        XCTAssertTrue((0...1).contains(d.show) && (0...1).contains(d.grip))
+        guard z < Drop.time else { continue }
+        let back = Drop.at(Drop.turn(z, closing: !closing), closing: !closing, panel: panel, field: field)
+        XCTAssertEqual(d.show, back.show, accuracy: 0.2, "Bild \(i)")
+        if let a = d.panel, let b = back.panel { XCTAssertEqual(a.w, b.w, accuracy: 30, "Bild \(i)") }
+      }
+    }
+    XCTAssertEqual(Drop.at(2, closing: false, panel: panel, field: field).show, 1)
+    XCTAssertEqual(Drop.at(2, closing: true, panel: panel, field: field).grip, 1)
+    XCTAssertEqual(Drop.turn(1.19, closing: true), 0)
+    XCTAssertEqual(Drop.turn(1.19, closing: false), 0)
+  }
+
   // Ueber die ganze Breite bleibt die Leiste stehen, der Tropfen endet im Knopf links.
   func testTropfenBreit() {
     let panel = CGRect(x: 8, y: 50, width: 276, height: 738), size = BarSize(width: 1180), bar = Side.bar(size), knob = bar.minX + 24

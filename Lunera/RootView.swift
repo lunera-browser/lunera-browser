@@ -42,19 +42,15 @@ struct RootView: View {
   private func slide(_ on: Bool) {
     guard s.sideOpen != on else { return }
     let now = Date()
-    let ease: Animation = on ? Animation.easeOut(duration: 0.36 / Drop.pace).delay(0.2 / Drop.pace) : Animation.easeOut(duration: 0.34 / Drop.pace)
+    // Laeuft es noch, geht es von derselben Stelle aus zurueck.
+    let from: Double = drip.start.map { Drop.turn(now.timeIntervalSince($0) * Drop.pace, closing: !on) } ?? 0
+    let begin = now.addingTimeInterval(-from / Drop.pace)
+    let ease: Animation = on ? Animation.easeOut(duration: 0.36 / Drop.pace).delay(max(0, 0.2 - from) / Drop.pace) : Animation.easeOut(duration: 0.34 / Drop.pace)
     withAnimation(still ? nil : ease) {
       s.sideOpen = on
-      drip.start = still ? nil : now
+      drip.start = still ? nil : begin
     }
-    DispatchQueue.main.asyncAfter(deadline: .now() + Drop.time / Drop.pace + 0.05) { if drip.start == now { drip.start = nil } }
-  }
-
-  private var reveal: AnyTransition {
-    if still { return .identity }
-    // Beim Start und beim Drehen steht der Inhalt sofort da.
-    let late: AnyTransition = drip.start == nil ? .identity : .opacity.animation(.easeOut(duration: 0.12).delay(0.4 / Drop.pace))
-    return .asymmetric(insertion: late, removal: .opacity.animation(.easeOut(duration: 0.07)))
+    DispatchQueue.main.asyncAfter(deadline: .now() + (Drop.time - from) / Drop.pace + 0.05) { if drip.start == begin { drip.start = nil } }
   }
 
   private func showAll() {
@@ -138,13 +134,16 @@ struct RootView: View {
           // Bei der breiten Leiste schliesst der Knopf oben die Tabs wieder.
           .accessibilityHidden(searching || showTabs || (open && !(layout == .drawer && s.topWide)))
       }
-      if let w = sideWidth {
+      if let w = panelWidth, s.sideOpen || drip.start != nil {
         SidePanel(width: w, glass: false, full: s.topWide) { sidebar({ slide(false) }, done: {}) }
           .overlay(alignment: .trailing) { if roomy { SideGrip(cards: cards, full: s.topWide) } }
           .modifier(BarLight(dusk: panelDusk))
           .frame(maxWidth: .infinity, alignment: .leading)
-          .transition(reveal)
-          .accessibilityHidden(searching || showTabs)
+          .modifier(Ride(drip: drip, closing: !s.sideOpen, panel: w))
+          .environment(\.padMenu, s.sideOpen ? padMenu : padMenu?.quiet)
+          .transition(.identity)
+          .allowsHitTesting(s.sideOpen)
+          .accessibilityHidden(searching || showTabs || !s.sideOpen)
       }
       if open, layout == .drawer {
         DrawerShade(full: s.topWide)
