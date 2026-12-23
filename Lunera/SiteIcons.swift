@@ -24,7 +24,9 @@ final class SiteIcons: ObservableObject {
   }
 
   static func key(_ url: URL?) -> String? {
-    guard let url, let h = url.host?.lowercased() else { return nil }
+    guard let url, var h = url.host?.lowercased() else { return nil }
+    // Lesezeichen und Tabs nennen dieselbe Website mal mit, mal ohne diesen Anfang.
+    for start in ["www.", "m."] where h.hasPrefix(start) && h.dropFirst(start.count).contains(".") { h = String(h.dropFirst(start.count)) }
     return url.port.map { "\(h):\($0)" } ?? h
   }
 
@@ -45,22 +47,30 @@ final class SiteIcons: ObservableObject {
   }
 
   private static let script = """
-  JSON.stringify([...document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"],link[rel="apple-touch-icon-precomposed"]')]
+  JSON.stringify([...document.querySelectorAll('link[rel~="icon"],link[rel~="apple-touch-icon"],link[rel~="apple-touch-icon-precomposed"]')]
   .map(e => ({ h: e.href, a: e.rel.includes('apple') ? 1 : 0, s: parseInt(e.sizes && e.sizes.value) || 0 })))
   """
 
-  private struct Link: Decodable { let h: String, a: Int, s: Int }
+  struct Link: Decodable { let h: String, a: Int, s: Int }
+
+  // Grosse Symbole zuerst. Manche Seiten nennen Bilder, die es nicht mehr gibt, deshalb steht /favicon.ico immer am Ende.
+  static func candidates(_ links: [Link], page: URL) -> [URL] {
+    var urls: [URL] = []
+    let sorted = links.filter { !$0.h.lowercased().contains(".svg") && !$0.h.hasPrefix("data:image/svg") }
+      .sorted { ($0.a, min($0.s, 192)) > ($1.a, min($1.s, 192)) }
+    for l in sorted where urls.count < 5 {
+      if let u = URL(string: l.h), !urls.contains(u) { urls.append(u) }
+    }
+    if let last = URL(string: "/favicon.ico", relativeTo: page)?.absoluteURL, !urls.contains(last) { urls.append(last) }
+    return urls
+  }
 
   func fetch(from view: WKWebView) {
     guard let page = view.url, let key = Self.key(page), memory[key] == nil, !loading.contains(key) else { return }
     loading.insert(key)
     view.evaluateJavaScript(Self.script) { [weak self] result, _ in
       let links = (result as? String).flatMap { try? JSONDecoder().decode([Link].self, from: Data($0.utf8)) } ?? []
-      var urls = links.filter { !$0.h.lowercased().contains(".svg") && !$0.h.hasPrefix("data:image/svg") }
-        .sorted { ($0.a, min($0.s, 192)) > ($1.a, min($1.s, 192)) }
-        .compactMap { URL(string: $0.h) }
-      if let fallback = URL(string: "/favicon.ico", relativeTo: page)?.absoluteURL { urls.append(fallback) }
-      Task { @MainActor [weak self] in await self?.load(Array(urls.prefix(3)), key: key) }
+      Task { @MainActor [weak self] in await self?.load(Self.candidates(links, page: page), key: key) }
     }
   }
 
