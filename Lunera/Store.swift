@@ -20,6 +20,8 @@ struct Space: Codable, Identifiable, Equatable {
   var name = ""
   var icon = ""
   var color = ""
+  // Eigene Anmeldungen, wenn gesetzt.
+  var profile: UUID?
 
   static let colors: [(key: String, hex: UInt32, de: String, en: String)] = [
     ("blue", 0x6A88B0, "Blau", "Blue"),

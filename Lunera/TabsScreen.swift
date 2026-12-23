@@ -250,6 +250,16 @@ struct SpaceEditor: View {
               }
             }
           }
+          if !exists, Browser.canSplit {
+            Toggle(isOn: Binding(get: { space.profile != nil }, set: { space.profile = $0 ? UUID() : nil })) {
+              VStack(alignment: .leading, spacing: 2) {
+                Text(s.t("Eigenes Profil", "Own profile")).typo(.body).foregroundStyle(p.text)
+                Text(s.t("Eigene Cookies und Anmeldungen für diesen Space", "Separate cookies and sign-ins for this space")).typo(.meta).foregroundStyle(p.text2)
+              }
+            }
+            .tint(p.accent).padding(.trailing, 2).frame(minHeight: 44)
+            .accessibilityIdentifier("eigenes-profil")
+          }
           Button {
             space.name = trimmed
             browser.save(space)
@@ -275,7 +285,8 @@ struct SpaceEditor: View {
                 dismiss()
               }
             } message: {
-              Text(s.t("Seine Tabs bleiben offen und wandern nach „\(browser.name(target))“.", "Its tabs stay open and move to “\(browser.name(target))”."))
+              Text(s.t("Seine Tabs bleiben offen und wandern nach „\(browser.name(target))“.", "Its tabs stay open and move to “\(browser.name(target))”.")
+                + (space.profile == nil ? "" : s.t(" Seine Anmeldungen und Cookies werden gelöscht.", " Its sign-ins and cookies are deleted.")))
             }
           }
         }

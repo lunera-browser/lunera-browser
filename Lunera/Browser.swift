@@ -17,6 +17,7 @@ final class Browser: ObservableObject {
   // Lebt nur, solange private Tabs offen sind, und wird nie gespeichert.
   private var privateStore: WKWebsiteDataStore?
   private var lastSpace: String
+  private var profiles: [UUID: WKWebsiteDataStore] = [:]
   private var warm: WKWebView?
   private let watcher = PageWatcher()
 
@@ -203,6 +204,7 @@ final class Browser: ObservableObject {
     let old = tab.space
     if selected[old] == tab.id { selected[old] = nil }
     objectWillChange.send()
+    if cookies(for: old) !== cookies(for: space) { tab.sleep() }
     tab.space = space
     ensureTab()
     persist()
@@ -249,9 +251,14 @@ final class Browser: ObservableObject {
 
   func delete(_ s: Space) {
     guard let target = neighbour(of: s) else { return }
-    tabs.filter { $0.space == s.id }.forEach { $0.space = target.id }
+    let foreign = cookies(for: s.id) !== cookies(for: target.id)
+    tabs.filter { $0.space == s.id }.forEach {
+      if foreign { $0.sleep() }
+      $0.space = target.id
+    }
     selected[s.id] = nil
     spaces.removeAll { $0.id == s.id }
+    if let key = s.profile { discard(key) }
     if lastSpace == s.id { lastSpace = target.id }
     if spaceID == s.id { spaceID = target.id }
     ensureTab()
@@ -283,10 +290,34 @@ final class Browser: ObservableObject {
   // MARK: Web
 
   private func cookies(for space: String) -> WKWebsiteDataStore {
-    guard space == Browser.privateID else { return dataStore }
-    let s = privateStore ?? .nonPersistent()
-    privateStore = s
+    if space == Browser.privateID {
+      let s = privateStore ?? .nonPersistent()
+      privateStore = s
+      return s
+    }
+    guard let key = spaces.first(where: { $0.id == space })?.profile else { return dataStore }
+    if let s = profiles[key] { return s }
+    var s = dataStore
+    if !dataStore.isPersistent {
+      s = .nonPersistent()
+    } else if #available(iOS 17.0, *) {
+      s = WKWebsiteDataStore(forIdentifier: key)
+    }
+    profiles[key] = s
     return s
+  }
+
+  static var canSplit: Bool { if #available(iOS 17.0, *) { return true } else { return false } }
+
+  // Anmeldungen eines geloeschten Space entfernen, sobald keine Seite sie mehr benutzt.
+  private func discard(_ key: UUID) {
+    let old = profiles.removeValue(forKey: key)
+    old?.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast) {}
+    guard dataStore.isPersistent, #available(iOS 17.0, *) else { return }
+    Task {
+      try? await Task.sleep(nanoseconds: 3_000_000_000)
+      WKWebsiteDataStore.remove(forIdentifier: key) { _ in }
+    }
   }
 
   func makeConfiguration(for space: String) -> WKWebViewConfiguration {
@@ -308,9 +339,13 @@ final class Browser: ObservableObject {
   func clearData(done: @escaping () -> Void) {
     store.clearHistory(since: nil)
     icons.clear()
-    dataStore.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast) {
-      MainActor.assumeIsolated { done() }
+    let all = [dataStore] + spaces.filter { $0.profile != nil }.map { cookies(for: $0.id) } + (privateStore.map { [$0] } ?? [])
+    let group = DispatchGroup()
+    for d in all {
+      group.enter()
+      d.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast) { group.leave() }
     }
+    group.notify(queue: .main) { MainActor.assumeIsolated { done() } }
   }
 
   // MARK: Sitzung

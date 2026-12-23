@@ -116,6 +116,24 @@ final class CoreTests: XCTestCase {
     XCTAssertNil(b.current?.url)
   }
 
+  func testProfiles() throws {
+    let suite = UserDefaults(suiteName: "lunera-test")!
+    suite.removePersistentDomain(forName: "lunera-test")
+    let app = AppState(defaults: suite, directory: dir, caches: dir.appendingPathComponent("i"), dataStore: .nonPersistent())
+    let b = app.browser, home = b.spaceID
+    let plain = Space(name: "Reise"), own = Space(name: "Arbeit", profile: UUID())
+    b.save(plain)
+    b.save(own)
+    func jar(_ id: String) -> WKWebsiteDataStore { b.makeConfiguration(for: id).websiteDataStore }
+    XCTAssertTrue(jar(home) === jar(plain.id))
+    XCTAssertFalse(jar(home) === jar(own.id))
+    XCTAssertTrue(jar(own.id) === jar(own.id))
+    b.delete(own)
+    XCTAssertEqual(b.spaces.count, 2)
+    let old = Data(#"{"id":"x","name":"Alt","icon":"","color":""}"#.utf8)
+    XCTAssertNil(try JSONDecoder().decode(Space.self, from: old).profile, "Alte Spaces muessen weiter lesbar sein")
+  }
+
   func testPrivate() {
     let suite = UserDefaults(suiteName: "lunera-test")!
     suite.removePersistentDomain(forName: "lunera-test")
