@@ -740,6 +740,20 @@ final class CoreTests: XCTestCase {
     XCTAssertTrue(SiteIcons.links(in: "", page: page).isEmpty)
   }
 
+  // Symbole der Verknuepfungen fragen nichts im eigenen Netz ab.
+  func testIconsStayOutside() throws {
+    for h in ["localhost", "a.localhost", "router", "nas.local", "NAS.Local.", "x.internal", "a.home.arpa", "a.lan", "0.0.0.0", "10.1.2.3", "100.64.0.1", "100.127.9.9",
+              "127.0.0.1", "127.1", "169.254.1.1", "172.16.0.1", "172.31.255.1", "192.168.178.1", "[::1]", "[::]", "[fc00::1]", "[fd12::1]", "[fe80::1]", "[::ffff:192.168.0.1]"] {
+      let u = try XCTUnwrap(URL(string: "https://\(h)/a"), h)
+      XCTAssertTrue(SiteIcons.near(u), h)
+    }
+    for h in ["example.org", "local.example", "lan.example.org", "9.9.9.9", "100.63.0.1", "100.128.0.1", "172.15.0.1", "172.32.0.1", "192.169.0.1", "[2001:db8::1]", "[::ffff:9.9.9.9]"] {
+      let u = try XCTUnwrap(URL(string: "https://\(h)/a"), h)
+      XCTAssertFalse(SiteIcons.near(u), h)
+    }
+    XCTAssertTrue(SiteIcons.near(nil))
+  }
+
   func testIcons() {
     for d in [IconData.ui, IconData.space] {
       for (k, v) in d {

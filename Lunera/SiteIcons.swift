@@ -18,6 +18,7 @@ final class SiteIcons: ObservableObject {
     c.httpCookieStorage = nil
     c.httpShouldSetCookies = false
     c.timeoutIntervalForRequest = 15
+    c.timeoutIntervalForResource = 20
     return URLSession(configuration: c)
   }()
 
@@ -74,7 +75,7 @@ final class SiteIcons: ObservableObject {
     view.evaluateJavaScript(Self.script) { [weak self] result, _ in
       let links = (result as? String).flatMap { try? JSONDecoder().decode([Link].self, from: Data($0.utf8)) } ?? []
       Task { @MainActor [weak self] in
-        await self?.load(Self.candidates(links, page: page), key: key)
+        await self?.load(Self.candidates(links, page: page), key: key, near: Self.near(page))
         self?.loading.remove(key)
       }
     }
@@ -86,7 +87,7 @@ final class SiteIcons: ObservableObject {
     // Bilder aus den Tests sollen nicht vom Netz abhaengen.
     if ProcessInfo.processInfo.environment["LUNERA_DEMO"] != nil { return }
     #endif
-    for url in urls where url.scheme == "https" || url.scheme == "http" {
+    for url in urls where (url.scheme == "https" || url.scheme == "http") && !Self.near(url) {
       guard let key = Self.key(url), image(for: url) == nil, !loading.contains(key),
             Date().timeIntervalSince(asked[key] ?? .distantPast) > 600 else { continue }
       asked[key] = Date()
@@ -115,22 +116,74 @@ final class SiteIcons: ObservableObject {
     request.setValue(Browser.desktopAgent, forHTTPHeaderField: "User-Agent")
     let found = await Self.read(request, session)
     guard memory[key] == nil, !loading.contains(key) else { return }
-    await load(Self.candidates(found.links, page: found.page ?? url), key: key)
+    await load(Self.candidates(found.links, page: found.page ?? url), key: key, near: false)
   }
 
-  // Liest nur den Anfang und nur Webseiten, abseits der Oberflaeche.
+  // Liest nur den Anfang und nur Webseiten.
   private nonisolated static func read(_ request: URLRequest, _ session: URLSession) async -> (page: URL?, links: [Link]) {
-    guard let (bytes, answer) = try? await session.bytes(for: request) else { return (nil, []) }
+    guard let (data, answer) = await pull(request, session, limit: 400_000, page: true, near: false) else { return (nil, []) }
+    guard let page = answer.url else { return (nil, []) }
+    return (page, links(in: String(decoding: data, as: UTF8.self), page: page))
+  }
+
+  // Laedt abseits der Oberflaeche. page: nur Webseiten, bei limit ist Schluss. Sonst zaehlt nur, was ganz hineinpasst.
+  private nonisolated static func pull(_ request: URLRequest, _ session: URLSession, limit: Int, page: Bool, near ok: Bool) async -> (Data, URLResponse)? {
+    guard ok || !near(request.url), let (bytes, answer) = try? await session.bytes(for: request, delegate: ok ? nil : Outside()) else { return nil }
     defer { bytes.task.cancel() }
-    guard let page = answer.url, answer.mimeType?.lowercased().contains("html") == true else { return (answer.url, []) }
+    if page, answer.mimeType?.lowercased().contains("html") != true { return (Data(), answer) }
+    if !page, answer.expectedContentLength > Int64(limit) { return nil }
     var data = Data()
     do {
       for try await b in bytes {
+        if data.count == limit {
+          if page { break }
+          return nil
+        }
         data.append(b)
-        if data.count >= 400_000 { break }
       }
-    } catch {}
-    return (page, links(in: String(decoding: data, as: UTF8.self), page: page))
+    } catch { if !page { return nil } }
+    return (data, answer)
+  }
+
+  private nonisolated static func picture(_ u: URL, _ session: URLSession, near ok: Bool) async -> Data? {
+    if u.scheme == "data" { return try? Data(contentsOf: u) }
+    return await pull(URLRequest(url: u), session, limit: 1_000_000, page: false, near: ok)?.0
+  }
+
+  // Folgt keiner Weiterleitung ins eigene Netz.
+  private final class Outside: NSObject, URLSessionTaskDelegate {
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+      completionHandler(SiteIcons.near(request.url) ? nil : request)
+    }
+  }
+
+  // Dieses Geraet oder das eigene Netz. Ohne Namen gilt es auch als nah.
+  nonisolated static func near(_ url: URL?) -> Bool {
+    guard var h = url?.host?.lowercased() else { return true }
+    h = h.trimmingCharacters(in: CharacterSet(charactersIn: "[]"))
+    if let zone = h.firstIndex(of: "%") { h = String(h[..<zone]) }
+    while h.hasSuffix(".") { h.removeLast() }
+    var six = in6_addr(), four = in_addr()
+    if inet_pton(AF_INET6, h, &six) == 1 {
+      let b = withUnsafeBytes(of: &six) { Array($0) }
+      if b[..<10].allSatisfy({ $0 == 0 }) {
+        // Leer, dieses Geraet oder eine IPv4-Adresse in IPv6.
+        return b[10] == 0xFF && b[11] == 0xFF ? near(Array(b[12...])) : true
+      }
+      return b[0] & 0xFE == 0xFC || (b[0] == 0xFE && b[1] & 0xC0 == 0x80)
+    }
+    // Versteht auch Kurzformen wie 127.1.
+    if inet_aton(h, &four) != 0 { return near(withUnsafeBytes(of: &four) { Array($0) }) }
+    if !h.contains(".") { return true }
+    return [".localhost", ".local", ".internal", ".home.arpa", ".lan"].contains { h.hasSuffix($0) }
+  }
+
+  private nonisolated static func near(_ v: [UInt8]) -> Bool {
+    switch (v[0], v[1]) {
+    case (0, _), (10, _), (127, _), (169, 254), (192, 168), (172, 16...31), (100, 64...127): return true
+    default: return false
+    }
   }
 
   // Dasselbe wie das Skript oben, aber aus dem Quelltext gelesen.
@@ -153,10 +206,11 @@ final class SiteIcons: ObservableObject {
     }
   }
 
-  private func load(_ urls: [URL], key: String) async {
+  // near: Die Seite selbst liegt im eigenen Netz, dann darf es ihr Symbol auch.
+  private func load(_ urls: [URL], key: String, near: Bool) async {
     for u in urls {
       guard let scheme = u.scheme, ["https", "http", "data"].contains(scheme),
-            let (data, _) = try? await session.data(from: u), data.count < 1_000_000,
+            let data = await Self.picture(u, session, near: near),
             let img = UIImage(data: data), img.size.width > 0, img.size.height > 0,
             let small = await img.byPreparingThumbnail(ofSize: CGSize(width: 96, height: 96 * img.size.height / img.size.width)),
             let png = small.pngData() else { continue }
