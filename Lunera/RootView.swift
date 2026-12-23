@@ -468,9 +468,9 @@ struct StartScreen: View {
   private func middle(_ size: CGSize) -> some View {
     let fit = size.width > size.height ? 6 : 4
     let room: CGFloat = max(200, min(620, size.width - 32))
-    let cell: CGFloat = min(104, room / CGFloat(fit) - 4)
+    let cell: CGFloat = min(88, room / CGFloat(fit) - 4)
     return VStack(spacing: 0) {
-      Spacer(minLength: 24)
+      Spacer(minLength: size.height * 0.08)
       centered(fit, cell)
       if browser.isPrivate {
         Text(s.t("Verlauf und Anmeldungen aus privaten Tabs werden beim Schließen verworfen.", "History and sign-ins from private tabs are discarded when you close them."))
@@ -479,7 +479,9 @@ struct StartScreen: View {
           .frame(maxWidth: 520)
           .padding(.horizontal, 24).padding(.top, 16)
       }
-      if s.backdrop == .stripes { Stripes().padding(.top, 24) } else { Spacer(minLength: 0) }
+      // Fester Abstand, damit stehen die Kacheln etwas ueber der Mitte.
+      Color.clear.frame(height: 24)
+      if s.backdrop == .stripes { Stripes() } else { Spacer(minLength: 0) }
     }
     .padding(.bottom, bottom)
     .frame(maxWidth: .infinity, minHeight: size.height)
@@ -539,11 +541,11 @@ struct StartScreen: View {
   }
 
   private func face<C: View>(_ name: String, @ViewBuilder content: () -> C) -> some View {
-    let side: CGFloat = Pad.on ? 60 : 48
+    let side: CGFloat = Pad.on ? 60 : 56
     return VStack(spacing: 8) {
       content()
         .frame(width: side, height: side)
-        .background(p.field, in: RoundedRectangle(cornerRadius: Pad.on ? 16 : 10, style: .continuous))
+        .background(p.field, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
       Text(name).typo(.meta).foregroundStyle(p.text2).lineLimit(1)
     }
     .padding(.vertical, 8)
