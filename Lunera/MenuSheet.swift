@@ -8,6 +8,7 @@ struct MenuSheet: View {
   @Environment(\.dismiss) private var dismiss
   @Environment(\.barSize) private var size
   @Environment(\.padMenu) private var padMenu
+  @Environment(\.corner) private var corner
   let go: (Panel) -> Void
 
   // Sonst steht Plus in der Leiste.
@@ -15,17 +16,20 @@ struct MenuSheet: View {
     browser.isPrivate || (size.narrow && s.barLook == .curve && browser.current?.url != nil)
   }
 
+  // Auf dem iPad stehen die Pfeile oben in der Suchleiste, ausser bei der Kurve in der Ecke.
+  private var steps: Bool { padMenu == nil || corner != nil }
+
   private var height: CGFloat {
     guard let tab = browser.current, tab.url != nil else { return browser.isPrivate ? 366 : 318 }
-    return 578 + 48 * CGFloat([size.narrow, tab.canGoBack, tab.canGoForward, offersTab].filter { $0 }.count)
+    return 578 + 48 * CGFloat([size.narrow, steps && tab.canGoBack, steps && tab.canGoForward, offersTab].filter { $0 }.count)
   }
 
   var body: some View {
     ScrollView {
       VStack(spacing: 0) {
         if let tab = browser.current, tab.url != nil {
-          if tab.canGoBack { row("back", s.t("Zurück", "Back")) { tab.goBack() } }
-          if tab.canGoForward { row("forward", s.t("Vorwärts", "Forward")) { tab.goForward() } }
+          if steps, tab.canGoBack { row("back", s.t("Zurück", "Back")) { tab.goBack() } }
+          if steps, tab.canGoForward { row("forward", s.t("Vorwärts", "Forward")) { tab.goForward() } }
           if size.narrow { row("reload", s.t("Neu laden", "Reload")) { tab.reload() } }
         }
         if offersTab { row("plus", s.t("Neuer Tab", "New tab")) { browser.newNormalTab() } }

@@ -4,6 +4,6 @@ iphone_zuerst=(testLeiste testTabUebersicht)
 iphone_dann=(testLeisteDunkel testLeisteWahl testKnoepfe testVieleSpaces testGlas testTourDeHell testSurfen testKnoepfeDunkel testGlasDunkel testTabUebersichtDunkel)
 klein_alle=(testKlein testLeiste testLeisteWahl testKnoepfe testVieleSpaces)
 ipad_zuerst=(testPadLeiste testPadEcke)
-ipad_dann=(testPadKarten testPadLeisteDunkel testPadSeite testPadDrehen testPadEckeHoch testPadEckeDunkel testPadVoll testPadTastatur)
+ipad_dann=(testPadKarten testPadPfeile testPadLeisteDunkel testPadSeite testPadDrehen testPadEckeHoch testPadEckeDunkel testPadVoll testPadTastatur)
 # nur <Test>...: Argumente fuer xcodebuild, eines je Zeile
 nur() { printf -- '-only-testing:LuneraUITests/AppTests/%s\n' "$@"; }

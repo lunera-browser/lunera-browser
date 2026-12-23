@@ -151,7 +151,7 @@ enum Side {
   // So viel Platz haelt die Seite ganz oben fuer das schwebende Feld frei.
   static let top: CGFloat = 50
 
-  // Breite der Adresse. Sie sitzt immer in der Fenstermitte, ob die Seitenleiste offen ist oder nicht.
+  // Breite der Adresse samt Pfeilen und Neu laden. Sie sitzt immer in der Fenstermitte, ob die Seitenleiste offen ist oder nicht.
   static func field(_ s: BarSize, beside: Bool) -> CGFloat {
     let lead: CGFloat = beside ? list : max(88, s.corner.width + 44)
     return max(0, min(360, s.width - 2 * lead - 16))
@@ -371,7 +371,11 @@ private struct PageHead: View {
         // Knoepfe bleiben fuer den Finger 44 hoch und ragen unsichtbar hinaus.
         HStack(spacing: 0) {
           Color.clear.frame(width: 44, height: 44).overlay { if !open { tabs.transition(pop(0.36)) } }
-          if page { AddressField(tab: tab, height: 44, centered: true, search: search).frame(width: wide) }
+          if page {
+            arrows
+            AddressField(tab: tab, height: 44, centered: true, trail: wide < 340 ? 0 : 44, search: search)
+              .frame(width: max(0, wide - 88))
+          }
           Color.clear.frame(width: 88, height: 44).overlay { if !open { tools.transition(pop(0.5)) } }
         }
         .offset(x: left - 44, y: 3)
@@ -389,6 +393,17 @@ private struct PageHead: View {
     IconButton("sidebar", s.t("Tabs zeigen", "Show tabs"), action: sidebar)
       .accessibilityIdentifier("tabs")
       .accessibilityValue(s.t("\(browser.spaceTabs.count) offen", "\(browser.spaceTabs.count) open"))
+  }
+
+  private var arrows: some View {
+    HStack(spacing: 0) {
+      IconButton("back", s.t("Zurück", "Back")) { tab.goBack() }
+        .disabled(!tab.canGoBack)
+        .accessibilityIdentifier("zurueck")
+      IconButton("forward", s.t("Vorwärts", "Forward")) { tab.goForward() }
+        .disabled(!tab.canGoForward)
+        .accessibilityIdentifier("vorwaerts")
+    }
   }
 
   private var tools: some View {
