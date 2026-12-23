@@ -34,6 +34,13 @@ lim "$(($(rest) > fuer_ipa + 60 ? $(rest) - fuer_ipa : 60))" xcodebuild -project
 grep -E "Test Case .*(passed|failed)|error:|Ladezeit" "$ziel/log/tests.log" | cut -c1-500 | tee -a "$ziel/log/kurz.txt"
 [ -n "$(ls "$ziel/bilder")" ] || xcrun xcresulttool export attachments --path "$arbeit/tests.xcresult" --output-path "$ziel/anhang" >/dev/null 2>&1
 n=$(grep -cE "Test Case .* passed" "$ziel/log/tests.log"); [ "$n" = 7 ] || ok=1; echo "Bestanden: $n von 7" | tee -a "$ziel/log/kurz.txt"
+# Video vom Glas, nur wenn danach noch Zeit fuer die .ipa bleibt. Es entscheidet nicht ueber das Ergebnis.
+if [ "$(rest)" -gt $((fuer_ipa + 130)) ]; then
+  xcrun simctl io "$geraet" recordVideo --codec h264 --force "$ziel/bilder/glas-film.mp4" >"$ziel/log/film.log" 2>&1 & film=$!
+  lim 120 xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$geraet" -derivedDataPath dd -parallel-testing-enabled NO \
+    -only-testing:LuneraUITests/AppTests/testGlasFilm CODE_SIGNING_ALLOWED=NO test-without-building >>"$ziel/log/film.log" 2>&1 && echo "Video fertig" || echo "Video unvollstaendig"
+  kill -INT $film; wait $film
+else echo "Video ausgelassen, Zeit zu knapp"; fi | tee -a "$ziel/log/kurz.txt"
 echo "Bilder: $(ls "$ziel/bilder" | wc -l | tr -d ' '), Dauer: $SECONDS s" | tee -a "$ziel/log/kurz.txt"
 if lim "$(rest)" xcodebuild -project Lunera.xcodeproj -scheme Lunera -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
   -derivedDataPath dd-ipa CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build >"$ziel/log/ipa.log" 2>&1 &&
