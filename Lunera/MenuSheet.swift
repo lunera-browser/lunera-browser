@@ -9,9 +9,6 @@ struct MenuSheet: View {
   @Environment(\.barSize) private var size
   let go: (Panel) -> Void
 
-  // Die Kurve hat dafuer einen eigenen Knopf.
-  private var goesBack: Bool { s.barLook == .buttons && browser.current?.canGoBack == true }
-
   // Sonst steht Plus in der Leiste.
   private var offersTab: Bool {
     browser.isPrivate || (size.narrow && s.barLook == .curve && browser.current?.url != nil)
@@ -19,16 +16,16 @@ struct MenuSheet: View {
 
   private var height: CGFloat {
     guard let tab = browser.current, tab.url != nil else { return browser.isPrivate ? 366 : 318 }
-    return 626 + 48 * CGFloat([goesBack, tab.canGoForward, offersTab].filter { $0 }.count)
+    return 578 + 48 * CGFloat([size.narrow, tab.canGoBack, tab.canGoForward, offersTab].filter { $0 }.count)
   }
 
   var body: some View {
     ScrollView {
       VStack(spacing: 0) {
         if let tab = browser.current, tab.url != nil {
-          if goesBack { row("back", s.t("Zurück", "Back")) { tab.goBack() } }
+          if tab.canGoBack { row("back", s.t("Zurück", "Back")) { tab.goBack() } }
           if tab.canGoForward { row("forward", s.t("Vorwärts", "Forward")) { tab.goForward() } }
-          row("reload", s.t("Neu laden", "Reload")) { tab.reload() }
+          if size.narrow { row("reload", s.t("Neu laden", "Reload")) { tab.reload() } }
         }
         if offersTab { row("plus", s.t("Neuer Tab", "New tab")) { browser.newNormalTab() } }
         row("mask", s.t("Neuer privater Tab", "New private tab")) { browser.newPrivateTab() }

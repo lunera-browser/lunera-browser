@@ -215,7 +215,6 @@ struct PageBar: View {
         if tab.url == nil {
           Spacer(minLength: 0)
         } else {
-          back
           address(height: 46)
             .background(p.field, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
           if !size.narrow { plus }
@@ -240,14 +239,6 @@ struct PageBar: View {
         more(size.tall).floating()
       }
     }
-  }
-
-  private var back: some View {
-    IconButton("back", s.t("Zurück", "Back")) { tab.goBack() }
-      .disabled(!tab.canGoBack)
-      .contextMenu {
-        if tab.canGoForward { Button(s.t("Vorwärts", "Forward")) { tab.goForward() } }
-      }
   }
 
   private var plus: some View {
@@ -283,22 +274,17 @@ struct PageBar: View {
 
   private var secure: Bool { browser.isSecure(tab.url) }
 
+  // Rechts Neu laden, beim Laden Anhalten. Bei schmaler Anzeige steht Neu laden im Menue.
   private func address(height: CGFloat) -> some View {
     HStack(spacing: 0) {
-      if tab.loading {
-        Button { tab.stop() } label: {
-          Icon("x", size: 18).foregroundStyle(p.text).frame(width: 44, height: height).contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(s.t("Anhalten", "Stop"))
-      }
       Button(action: search) {
         HStack(spacing: 6) {
-          if !tab.loading { Icon(secure ? "lock" : "warn", size: 16).foregroundStyle(p.text) }
+          Icon(secure ? "lock" : "warn", size: 16).foregroundStyle(p.text)
           Text(Address.display(tab.url)).typo(.body, .medium).foregroundStyle(p.text)
             .lineLimit(1).minimumScaleFactor(0.75).truncationMode(.head)
+          Spacer(minLength: 0)
         }
-        .padding(.leading, tab.loading ? 0 : 8).padding(.trailing, 8)
+        .padding(.leading, 12)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(Rectangle())
       }
@@ -308,8 +294,17 @@ struct PageBar: View {
       .accessibilityLabel(s.t("Adresse", "Address"))
       .accessibilityValue(Address.display(tab.url) + (secure ? "" : s.t(", nicht sicher", ", not secure")))
       .accessibilityIdentifier("adressfeld")
+      if tab.loading || !size.narrow {
+        Button { tab.loading ? tab.stop() : tab.reload() } label: {
+          Icon(tab.loading ? "x" : "reload", size: 18).foregroundStyle(p.text)
+            .frame(width: 44, height: height).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(tab.loading ? s.t("Anhalten", "Stop") : s.t("Neu laden", "Reload"))
+      }
     }
     .frame(height: height)
+    .modifier(AddressSwipe(tab: tab))
   }
 
   @ViewBuilder
@@ -324,6 +319,51 @@ struct PageBar: View {
       .allowsHitTesting(false)
       .accessibilityHidden(true)
     }
+  }
+}
+
+// Auf der Adresse nach rechts wischen geht zurueck, nach links vorwaerts.
+struct AddressSwipe: ViewModifier {
+  @EnvironmentObject private var s: Settings
+  @Environment(\.palette) private var p
+  @Environment(\.accessibilityReduceMotion) private var still
+  @GestureState(resetTransaction: Transaction(animation: .spring(response: 0.32, dampingFraction: 0.86))) private var pull: CGFloat = 0
+  @ObservedObject var tab: Tab
+
+  private static let enough: CGFloat = 56
+
+  private func allowed(_ x: CGFloat) -> Bool { x > 0 ? tab.canGoBack : tab.canGoForward }
+
+  func body(content: Content) -> some View {
+    let open = pull != 0 && allowed(pull)
+    let ready = open && abs(pull) >= Self.enough
+    content
+      .opacity(open ? 1 - 0.7 * Double(min(1, abs(pull) / Self.enough)) : 1)
+      .offset(x: still ? 0 : max(-40, min(40, pull * (open ? 0.5 : 0.1))))
+      .overlay {
+        if open {
+          Text(pull > 0 ? s.t("Zurück", "Back") : s.t("Vorwärts", "Forward"))
+            .typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1)
+            .opacity(ready ? 1 : 0.6 * Double(min(1, abs(pull) / Self.enough)))
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+      }
+      .clipped()
+      .contentShape(Rectangle())
+      .highPriorityGesture(
+        DragGesture(minimumDistance: 12, coordinateSpace: .global)
+          .updating($pull) { v, state, _ in
+            if state != 0 || abs(v.translation.width) > abs(v.translation.height) { state = v.translation.width }
+          }
+          .onEnded { v in
+            let x = v.translation.width
+            guard abs(x) >= Self.enough, abs(x) > abs(v.translation.height), allowed(x) else { return }
+            UISelectionFeedbackGenerator().selectionChanged()
+            if x > 0 { tab.goBack() } else { tab.goForward() }
+          })
+      .accessibilityAction(named: s.t("Zurück", "Back")) { if tab.canGoBack { tab.goBack() } }
+      .accessibilityAction(named: s.t("Vorwärts", "Forward")) { if tab.canGoForward { tab.goForward() } }
   }
 }
 

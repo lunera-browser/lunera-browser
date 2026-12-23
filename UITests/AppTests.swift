@@ -72,6 +72,11 @@ final class AppTests: XCTestCase {
     return e
   }
 
+  private func swipeAddress(_ x: CGFloat) {
+    let from = need(app.buttons["adressfeld"]).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+    from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: x, dy: 0)))
+  }
+
   private func openField() {
     let onStart = app.buttons["suchfeld"]
     if onStart.waitForExistence(timeout: 2) { onStart.tap() } else { need(app.buttons["adressfeld"]).tap() }
@@ -159,11 +164,18 @@ final class AppTests: XCTestCase {
     firstPage("grünes Licht")
     need(app.links["Zweite Seite"]).tap()
     need(text("Seite zwei"))
-    app.buttons["Zurück"].tap()
+    XCTAssertFalse(app.buttons["Zurück"].exists, "Pfeil steht noch in der Leiste")
+    menu("Zurück")
+    need(text("grünes Licht"))
+    need(app.buttons["Neu laden"])
+    swipeAddress(-90)
+    need(text("Seite zwei"))
+    swipeAddress(90)
     need(text("grünes Licht"))
     menu("Vorwärts")
     need(text("Seite zwei"))
-    app.buttons["Zurück"].tap()
+    swipeAddress(90)
+    need(text("grünes Licht"))
     need(app.buttons["Nachfrage"]).tap()
     need(app.alerts.buttons["OK"]).tap()
     need(text("Antwort ja"))
@@ -340,7 +352,7 @@ final class AppTests: XCTestCase {
           XCTAssertGreaterThanOrEqual(f.width, 43.5, id)
           XCTAssertGreaterThanOrEqual(f.height, 43.5, id)
         }
-        XCTAssertGreaterThan(app.buttons["adressfeld"].frame.width, 100)
+        XCTAssertGreaterThan(app.buttons["adressfeld"].frame.width, 110)
         XCTAssertLessThan(foot.frame.maxY, app.buttons["menue"].frame.minY, "Fester Fuss unter der Leiste")
         shot(small + "leiste-bunt" + tag)
         for (path, sign) in [("/schwarz", "Dunkler Grund"), ("/weiss", "Heller Grund")] {
@@ -351,6 +363,8 @@ final class AppTests: XCTestCase {
         type(base + "/artikel")
         need(text("grünes Licht"), 60)
         shot(small + "leiste-seite" + tag)
+        swipeAddress(90)
+        need(text("Heller Grund"))
         need(app.buttons["tabs"]).tap()
         need(app.buttons["neuer-tab"])
         shot(small + "leiste-tabs" + tag)
