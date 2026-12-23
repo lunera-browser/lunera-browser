@@ -22,7 +22,8 @@ curl -fsSL --retry 3 --max-time 120 -o "$xg/xg.zip" https://github.com/yonaskolb
 lim "$(rest)" xcodebuild -project Lunera.xcodeproj -scheme Lunera -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
   -derivedDataPath dd-ipa CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build >"$L/ipa.log" 2>&1 &&
   bash tools/ipa.sh dd-ipa/Build/Products/Release-iphoneos/Lunera.app "$ziel/ipa" >"$L/ipa-inhalt.txt" 2>&1 || {
-  rm -f "$ziel/ipa/"*; sag ".ipa fehlt"; grep -E 'error:' "$L/ipa.log" | sort -u | tee -a "$L/kurz.txt"; tail -5 "$L/ipa.log"; exit 1; }
+  rm -f "$ziel/ipa/"*; sag ".ipa fehlt"; grep -E 'error:' "$L/ipa.log" | sort -u | tee -a "$L/kurz.txt"; tail -5 "$L/ipa.log"
+  [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ] && bash tools/ablegen.sh ios-log "$L"; exit 1; }
 sag ".ipa gebaut"
 if [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ]; then
   if bash tools/ablegen.sh ios-ipa "$ziel/ipa"; then sag ".ipa auf ios-ipa"; else sag "Nicht abgelegt"; exit 1; fi
