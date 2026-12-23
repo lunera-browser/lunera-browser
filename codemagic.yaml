@@ -82,7 +82,7 @@ workflows:
       xcode: "26.6"
     scripts:
       - name: iPhone, iPad und .ipa
-        script: bash codemagic/mobil.sh "$PWD/ergebnis/mobil" 1020
+        script: bash codemagic/mobil.sh "$PWD/ergebnis/mobil" 1050
     artifacts:
       - ergebnis/mobil-alles.zip
       - ergebnis/mobil/bilder/iphone/*.png

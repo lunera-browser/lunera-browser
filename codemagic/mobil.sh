@@ -2,7 +2,7 @@
 # mobil.sh <ergebnisordner> [sekunden]: einmal bauen, dann iPhone, iPad und unsignierte .ipa. Das Wichtigste zuerst, der Rest nur bei uebriger Zeit.
 # Bilder schreibt der Test selbst sofort in den Ergebnisordner. Bei einem Baufehler ist sofort Schluss.
 set -uo pipefail
-mkdir -p "$1"; ziel="$(cd "$1" && pwd)"; grenze="${2:-1020}"; fuer_ipa=110; fuer_ipad=170; SECONDS=0
+mkdir -p "$1"; ziel="$(cd "$1" && pwd)"; grenze="${2:-1050}"; fuer_ipa=140; fuer_ipad=170; SECONDS=0
 B="$ziel/bilder"; L="$ziel/log"; mkdir -p "$B/iphone" "$B/ipad" "$L" "$ziel/ipa"
 arbeit="$(mktemp -d "${TMPDIR:-/tmp}/lunera-mobil.XXXXXX")"; server= iphone= ipad= ok=0
 sag() { echo "$SECONDS s: $*" | tee -a "$L/kurz.txt"; }
