@@ -41,10 +41,8 @@ struct MacRoot: View {
     .animation(.easeOut(duration: 0.18), value: sidebar)
     .overlay(alignment: .bottom) {
       if case .saved(let name) = downloads.notice {
-        Text(s.t("Geladen: \(name)", "Downloaded: \(name)")).typo(.body).foregroundStyle(p.text)
-          .padding(.horizontal, 16).padding(.vertical, 10)
-          .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), fallback: p.strong, interactive: false)
-          .padding(24)
+        NoticeBar(text: s.t("Geladen: \(name)", "Downloaded: \(name)"), action: s.t("Öffnen", "Open")) { downloads.open(name) }
+          .fixedSize().padding(24)
       }
     }
     .background { shortcuts }
@@ -221,6 +219,7 @@ private struct MacPage: View {
     out.append(UIMenu(options: .displayInline, children: [
       UIAction(title: s.t("Lesezeichen", "Bookmarks")) { _ in panel = .bookmarks },
       UIAction(title: s.t("Verlauf", "History")) { _ in panel = .history },
+      UIAction(title: "Downloads") { _ in panel = .downloads },
       UIAction(title: s.t("Einstellungen", "Settings")) { _ in panel = .settings },
     ]))
     return out

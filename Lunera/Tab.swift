@@ -36,6 +36,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
 
   var lastUsed = Date.distantPast
   var typed = false
+  var touchedImage: URL?
   private(set) var view: WKWebView?
   private var interaction: Any?
   private var watchers: [AnyCancellable] = []
@@ -202,6 +203,13 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     view?.reload()
   }
 
+  func save(_ image: URL) {
+    view?.startDownload(using: URLRequest(url: image)) { [weak self] d in
+      guard let self else { return }
+      self.browser.downloads.take(d, secret: self.isPrivate)
+    }
+  }
+
   func find() { view?.findInteraction?.presentFindNavigator(showingReplace: false) }
 
   private func failed(_ error: Error) {
@@ -245,11 +253,11 @@ extension Tab: WKNavigationDelegate {
   }
 
   func webView(_ w: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
-    browser.downloads.take(download)
+    browser.downloads.take(download, secret: isPrivate)
   }
 
   func webView(_ w: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
-    browser.downloads.take(download)
+    browser.downloads.take(download, secret: isPrivate)
   }
 
   func webView(_ w: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
@@ -330,7 +338,7 @@ extension Tab: WKUIDelegate {
   func webView(_ w: WKWebView, contextMenuConfigurationForElement element: WKContextMenuElementInfo,
                completionHandler: @escaping @MainActor @Sendable (UIContextMenuConfiguration?) -> Void) {
     guard let link = element.linkURL, ["http", "https"].contains(link.scheme?.lowercased() ?? "") else { return completionHandler(nil) }
-    let s = browser.settings
+    let s = browser.settings, image = touchedImage
     completionHandler(UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] suggested in
       guard let self else { return nil }
       return UIMenu(title: link.absoluteString.count > 120 ? String(link.absoluteString.prefix(120)) + "…" : link.absoluteString, children: [
@@ -345,7 +353,9 @@ extension Tab: WKUIDelegate {
         },
         UIAction(title: s.t("Adresse kopieren", "Copy address")) { _ in UIPasteboard.general.url = link },
         UIAction(title: s.t("Teilen", "Share")) { _ in self.browser.share(link) },
-      ])
+      ] + (image.map { i in [
+        UIAction(title: s.t("Bild sichern", "Save image")) { _ in self.save(i) },
+      ] } ?? []))
     })
   }
 }

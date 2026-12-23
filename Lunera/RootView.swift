@@ -2,7 +2,7 @@ import SwiftUI
 import WebKit
 
 enum Panel: String, Identifiable {
-  case menu, history, bookmarks, settings
+  case menu, history, bookmarks, downloads, settings
   var id: String { rawValue }
 }
 
@@ -45,6 +45,7 @@ struct RootView: View {
         case .menu: MenuSheet(go: { next = $0; panel = nil })
         case .history: LibraryScreen(start: .history)
         case .bookmarks: LibraryScreen(start: .bookmarks)
+        case .downloads: LibraryScreen(start: .downloads)
         case .settings: SettingsScreen()
         }
       }
@@ -60,7 +61,13 @@ struct RootView: View {
         ClosedNotice()
       } else if let n = downloads.notice {
         switch n {
-        case .saved(let name): NoticeBar(text: s.t("Gespeichert in Dateien: \(name)", "Saved to Files: \(name)"))
+        case .started(let name):
+          NoticeBar(text: s.t("\(name) wird geladen", "Downloading \(name)"), action: s.t("Anzeigen", "Show")) {
+            downloads.hideNotice()
+            panel = .downloads
+          }
+        case .saved(let name):
+          NoticeBar(text: s.t("Gespeichert in Dateien: \(name)", "Saved to Files: \(name)"), action: s.t("Öffnen", "Open")) { downloads.open(name) }
         case .failed: NoticeBar(text: s.t("Der Download ist fehlgeschlagen.", "The download failed."))
         }
       }

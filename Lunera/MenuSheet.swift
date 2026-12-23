@@ -33,13 +33,14 @@ struct MenuSheet: View {
         Hairline().padding(.horizontal, 12).padding(.vertical, 8)
         row("bookmark", s.t("Lesezeichen", "Bookmarks"), id: "m-lesezeichen") { go(.bookmarks) }
         row("history", s.t("Verlauf", "History"), id: "m-verlauf") { go(.history) }
+        row("download", "Downloads", id: "m-downloads") { go(.downloads) }
         row("settings", s.t("Einstellungen", "Settings"), id: "m-einstellungen") { go(.settings) }
       }
       .padding(.horizontal, 8).padding(.top, 20).padding(.bottom, 8)
     }
     .scrollBounceBehavior(.basedOnSize)
     .modifier(SheetSurface())
-    .presentationDetents(browser.current?.url == nil ? [.height(318)] : [.height(578), .large])
+    .presentationDetents(browser.current?.url == nil ? [.height(366)] : [.height(626), .large])
     .presentationDragIndicator(.visible)
   }
 

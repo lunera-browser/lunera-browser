@@ -42,7 +42,7 @@ final class Browser: ObservableObject {
     self.store = store
     self.icons = icons
     self.dataStore = dataStore
-    downloads = Downloads()
+    downloads = Downloads(store: store, settings: settings)
     let s = store.loadSession()
     var list = s?.spaces ?? []
     if list.isEmpty { list = [Space(id: Space.homeID, icon: "home")] }
@@ -391,6 +391,10 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
   private static let script = """
   (() => {
     let last = 0;
+    document.addEventListener('touchstart', e => {
+      const i = e.target.closest && e.target.closest('img');
+      webkit.messageHandlers.lunera.postMessage({ image: i ? i.currentSrc || i.src : '' });
+    }, { capture: true, passive: true });
     addEventListener('input', e => {
       if (!e.isTrusted || Date.now() - last < 1000) return;
       last = Date.now();
@@ -409,62 +413,6 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     guard let body = message.body as? [String: Any], let w = message.webView,
           let tab = browser?.tabs.first(where: { $0.view === w }) else { return }
     if body["typed"] != nil { tab.typed = true }
-  }
-}
-
-@MainActor
-final class Downloads: NSObject, ObservableObject, WKDownloadDelegate {
-  enum Notice: Equatable { case saved(String), failed }
-  @Published var notice: Notice?
-  private var running: [ObjectIdentifier: (WKDownload, URL?)] = [:]
-
-  func take(_ d: WKDownload) {
-    running[ObjectIdentifier(d)] = (d, nil)
-    d.delegate = self
-  }
-
-  static func target(_ suggested: String, in dir: URL) -> URL {
-    let clean = suggested.replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: ":", with: "_")
-      .trimmingCharacters(in: CharacterSet(charactersIn: ". "))
-    let name = clean.isEmpty ? "Download" : clean
-    let ext = String((name as NSString).pathExtension.prefix(16))
-    let base = String((name as NSString).deletingPathExtension.prefix(80))
-    func make(_ n: Int) -> URL {
-      let stem = n == 0 ? base : "\(base) \(n + 1)"
-      return dir.appendingPathComponent(ext.isEmpty ? stem : stem + "." + ext)
-    }
-    var n = 0
-    while FileManager.default.fileExists(atPath: make(n).path) { n += 1 }
-    return make(n)
-  }
-
-  func download(_ d: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String,
-                completionHandler: @escaping @MainActor @Sendable (URL?) -> Void) {
-    #if targetEnvironment(macCatalyst)
-    let dir = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0]
-    #else
-    let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-    #endif
-    let u = Downloads.target(suggestedFilename, in: dir)
-    running[ObjectIdentifier(d)] = (d, u)
-    completionHandler(u)
-  }
-
-  func downloadDidFinish(_ d: WKDownload) {
-    let u = running.removeValue(forKey: ObjectIdentifier(d))?.1
-    show(.saved(u?.lastPathComponent ?? ""))
-  }
-
-  func download(_ d: WKDownload, didFailWithError error: Error, resumeData: Data?) {
-    running.removeValue(forKey: ObjectIdentifier(d))
-    show(.failed)
-  }
-
-  private func show(_ n: Notice) {
-    notice = n
-    Task { [weak self] in
-      try? await Task.sleep(nanoseconds: 4_000_000_000)
-      if self?.notice == n { self?.notice = nil }
-    }
+    if let i = body["image"] as? String { tab.touchedImage = i.count < 100_000 ? URL(string: i) : nil }
   }
 }

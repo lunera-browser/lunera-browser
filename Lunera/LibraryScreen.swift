@@ -1,11 +1,12 @@
 import SwiftUI
 
 struct LibraryScreen: View {
-  enum Part: Hashable { case history, bookmarks }
+  enum Part: Hashable { case history, bookmarks, downloads }
 
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var store: Store
   @EnvironmentObject private var browser: Browser
+  @EnvironmentObject private var downloads: Downloads
   @Environment(\.palette) private var p
   @Environment(\.dismiss) private var dismiss
   @State private var part: Part
@@ -36,6 +37,19 @@ struct LibraryScreen: View {
     return out
   }
 
+  private var prompt: String {
+    switch part {
+    case .history: return s.t("Verlauf durchsuchen", "Search history")
+    case .bookmarks: return s.t("Lesezeichen durchsuchen", "Search bookmarks")
+    case .downloads: return s.t("Downloads durchsuchen", "Search downloads")
+    }
+  }
+
+  private var files: [DownloadRecord] {
+    let q = query.trimmingCharacters(in: .whitespaces)
+    return q.isEmpty ? downloads.records : downloads.records.filter { $0.name.range(of: q, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
+  }
+
   private var marks: [Bookmark] {
     let q = query.trimmingCharacters(in: .whitespaces)
     return q.isEmpty ? store.bookmarks : store.bookmarks.filter { Store.matches(q, $0.title, $0.url) }
@@ -44,14 +58,14 @@ struct LibraryScreen: View {
   var body: some View {
     VStack(spacing: 0) {
       HStack(spacing: 0) {
-        Segments(options: [(.history, s.t("Verlauf", "History")), (.bookmarks, s.t("Lesezeichen", "Bookmarks"))], value: $part)
+        Segments(options: [(.history, s.t("Verlauf", "History")), (.bookmarks, s.t("Lesezeichen", "Bookmarks")), (.downloads, "Downloads")], value: $part)
         if part == .history, !store.history.isEmpty {
           IconButton("trash", s.t("Verlauf löschen", "Clear history")) { asking = true }
         }
         IconButton("x", s.t("Schließen", "Close")) { dismiss() }.accessibilityIdentifier("schliessen")
       }
       .padding(.leading, 16).padding(.trailing, 4).padding(.top, 12)
-      SearchField(prompt: part == .history ? s.t("Verlauf durchsuchen", "Search history") : s.t("Lesezeichen durchsuchen", "Search bookmarks"), text: $query)
+      SearchField(prompt: prompt, text: $query)
         .padding(.horizontal, 16).padding(.vertical, 12)
       content
     }
@@ -108,7 +122,36 @@ struct LibraryScreen: View {
         }
         .modifier(PlainList())
       }
+    case .downloads:
+      let list = files, jobs = query.isEmpty ? downloads.jobs : []
+      if list.isEmpty, jobs.isEmpty {
+        Empty(query.isEmpty ? s.t("Keine Downloads.", "No downloads.") : s.t("Nichts gefunden.", "Nothing found."))
+      } else {
+        List {
+          ForEach(jobs) { j in
+            JobRow(job: j).listRowInsets(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8)).listRowSeparator(.hidden).listRowBackground(Color.clear)
+          }
+          ForEach(list) { f in
+            let there = downloads.exists(f.name)
+            Button { downloads.open(f.name) } label: {
+              FileRow(name: f.name, detail: there ? downloads.size(f.size) + "  " + day(f.date) : s.t("Datei nicht mehr vorhanden", "File no longer there"))
+            }
+            .buttonStyle(Press()).disabled(!there)
+            .listRowInsets(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
+            .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
+            .swipeActions(edge: .trailing) {
+              Button(s.t("Aus Liste entfernen", "Remove from list")) { downloads.forget(f.id) }.tint(p.accent)
+            }
+          }
+        }
+        .modifier(PlainList())
+      }
     }
+  }
+
+  private func day(_ d: Date) -> String {
+    d.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, locale: s.locale))
   }
 
   private func detail(_ v: Visit) -> String {
@@ -133,6 +176,38 @@ struct LibraryScreen: View {
     .listRowBackground(Color.clear)
     .swipeActions(edge: .trailing) {
       Button(s.t("Löschen", "Delete"), role: .destructive, action: delete)
+    }
+  }
+}
+
+private struct FileRow: View {
+  @Environment(\.palette) private var p
+  let name: String, detail: String
+
+  var body: some View {
+    HStack(spacing: 12) {
+      Icon("download").foregroundStyle(p.text2)
+      VStack(alignment: .leading, spacing: 2) {
+        Text(name).typo(.body).foregroundStyle(p.text).lineLimit(1).truncationMode(.middle)
+        Text(detail).typo(.meta).foregroundStyle(p.text2).lineLimit(1)
+      }
+      Spacer(minLength: 0)
+    }
+    .padding(.horizontal, 12).padding(.vertical, 6)
+    .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+    .contentShape(Rectangle())
+  }
+}
+
+private struct JobRow: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var downloads: Downloads
+  @ObservedObject var job: Downloads.Job
+
+  var body: some View {
+    HStack(spacing: 0) {
+      FileRow(name: job.name, detail: job.percent.map { s.t("Lädt, \($0) %", "Downloading, \($0)%") } ?? s.t("Lädt", "Downloading"))
+      IconButton("x", s.t("Download abbrechen", "Cancel download")) { downloads.cancel(job) }
     }
   }
 }

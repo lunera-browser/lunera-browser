@@ -14,6 +14,13 @@ struct Bookmark: Codable, Identifiable, Equatable {
   var title: String
 }
 
+struct DownloadRecord: Codable, Identifiable, Equatable {
+  var id = UUID()
+  var name: String
+  var size: Int64
+  var date: Date
+}
+
 struct Space: Codable, Identifiable, Equatable {
   static let homeID = "privat"
   var id = UUID().uuidString
@@ -93,6 +100,7 @@ final class Store: ObservableObject {
   private let historyFile: JSONFile<[Visit]>
   private let bookmarkFile: JSONFile<[Bookmark]>
   private let sessionFile: JSONFile<Session>
+  private let downloadFile: JSONFile<[DownloadRecord]>
 
   init(directory: URL) {
     let queue = DispatchQueue(label: "lu.lunera.store", qos: .utility)
@@ -104,12 +112,15 @@ final class Store: ObservableObject {
     historyFile = visits
     bookmarkFile = marks
     sessionFile = JSONFile("sitzung", in: directory, queue: queue)
+    downloadFile = JSONFile("downloads", in: directory, queue: queue)
     history = visits.load() ?? []
     bookmarks = marks.load() ?? []
   }
 
   func loadSession() -> Session? { sessionFile.load() }
   func saveSession(_ s: Session) { sessionFile.save(s) }
+  func loadDownloads() -> [DownloadRecord] { downloadFile.load() ?? [] }
+  func saveDownloads(_ d: [DownloadRecord]) { downloadFile.save(d) }
   func flush() { queue.sync {} }
 
   // MARK: Verlauf (neueste zuerst)
