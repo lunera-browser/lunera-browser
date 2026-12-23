@@ -534,11 +534,11 @@ struct StartScreen: View {
   }
 
   private func face<C: View>(_ name: String, @ViewBuilder content: () -> C) -> some View {
-    let side: CGFloat = Pad.on ? 60 : 56
+    let side: CGFloat = Pad.on ? 60 : 48
     return VStack(spacing: 8) {
       content()
         .frame(width: side, height: side)
-        .background(p.field, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(p.field, in: RoundedRectangle(cornerRadius: Pad.on ? 16 : 10, style: .continuous))
       Text(name).typo(.meta).foregroundStyle(p.text2).lineLimit(1)
     }
     .padding(.vertical, 8)
