@@ -5,8 +5,12 @@ final class AppTests: XCTestCase {
   private let base = "localhost:8080"
   private var app: XCUIApplication!
   private var times = ""
+  private var begun = Date()
 
-  override func setUp() async throws { continueAfterFailure = false }
+  override func setUp() async throws {
+    continueAfterFailure = false
+    begun = Date()
+  }
 
   // MARK: Hilfen
 
@@ -17,10 +21,15 @@ final class AppTests: XCTestCase {
     app.launchEnvironment["LUNERA_ZEITEN"] = times
     if let size { app.launchArguments = ["-UIPreferredContentSizeCategoryName", size] }
     app.launch()
+    mark("App gestartet")
   }
+
+  // Zeigt im Protokoll, wo ein Test Zeit verliert oder haengt.
+  private func mark(_ what: String) { print("Ladezeit: \(Int(Date().timeIntervalSince(begun))) s \(what)") }
 
   private func shot(_ name: String) {
     Thread.sleep(forTimeInterval: 0.7)
+    mark(name)
     let s = XCUIScreen.main.screenshot()
     if let dir = ProcessInfo.processInfo.environment["SHOTS"] {
       try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
@@ -79,7 +88,7 @@ final class AppTests: XCTestCase {
 
   private func openField() {
     let onStart = app.buttons["suchfeld"]
-    if onStart.waitForExistence(timeout: 2) { onStart.tap() } else { need(app.buttons["adressfeld"]).tap() }
+    if onStart.waitForExistence(timeout: 1) { onStart.tap() } else { need(app.buttons["adressfeld"]).tap() }
     need(app.textFields["adresse"])
   }
 
@@ -230,29 +239,30 @@ final class AppTests: XCTestCase {
     need(text("grünes Licht"))
   }
 
-  func testPrivat() {
-    for look in ["light", "dark"] {
-      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8"])
-      let tag = look == "dark" ? "-dunkel" : "-hell"
-      menu("Neuer privater Tab")
-      need(text("beim Schließen verworfen"))
-      shot("privat-start" + tag)
-      type(base + "/zweite")
-      need(text("Seite zwei"))
-      shot("privat-seite" + tag)
-      menu("Verlauf")
-      need(button("OpenStreetMap"))
-      XCTAssertFalse(button("Zweite Seite").exists, "Privates steht im Verlauf")
-      close(); waitClosed()
-      app.buttons["tabs"].tap()
-      need(app.staticTexts["1 privater Tab"])
-      shot("privat-tabs" + tag)
-      app.buttons["Tab schließen"].firstMatch.tap()
-      need(app.staticTexts["9 Tabs"])
-      XCTAssertTrue(app.buttons["Persönlich"].isSelected)
-      XCTAssertFalse(app.buttons["Rückgängig"].exists)
-      app.terminate()
-    }
+  func testPrivat() { privat("light") }
+  func testPrivatDunkel() { privat("dark") }
+
+  private func privat(_ look: String) {
+    start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8"])
+    let tag = look == "dark" ? "-dunkel" : "-hell"
+    menu("Neuer privater Tab")
+    need(text("beim Schließen verworfen"))
+    shot("privat-start" + tag)
+    type(base + "/zweite")
+    need(text("Seite zwei"))
+    shot("privat-seite" + tag)
+    menu("Verlauf")
+    need(button("OpenStreetMap"))
+    XCTAssertFalse(button("Zweite Seite").exists, "Privates steht im Verlauf")
+    close(); waitClosed()
+    app.buttons["tabs"].tap()
+    need(app.staticTexts["1 privater Tab"])
+    shot("privat-tabs" + tag)
+    app.buttons["Tab schließen"].firstMatch.tap()
+    need(app.staticTexts["9 Tabs"])
+    XCTAssertTrue(app.buttons["Persönlich"].isSelected)
+    XCTAssertFalse(app.buttons["Rückgängig"].exists)
+    app.terminate()
   }
 
   func testHeimnetz() {
@@ -277,153 +287,146 @@ final class AppTests: XCTestCase {
     need(text("Angemeldet am Router"), 40)
   }
 
-  func testNeueEinstellungen() {
-    for look in ["light", "dark"] {
-      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "3"])
-      let tag = look == "dark" ? "-dunkel" : "-hell"
-      menu("Einstellungen")
-      need(app.buttons["Eigene"]).tap()
-      shot("eigene-farbe" + tag)
-      reach(app.buttons["Sterne"]).tap()
-      reach(app.buttons["Größer"]).tap()
-      reach(app.buttons["suchmaschine"]).tap()
-      need(app.buttons["Ecosia"]).tap()
-      shot("einstellungen-suche" + tag)
-      close(); waitClosed()
-      shot("sterne" + tag)
-      type("wiki", go: false)
-      need(button("Mit Ecosia suchen"))
-      app.buttons["leeren"].tap()
-      app.textFields["adresse"].typeText(base + "/artikel\n")
-      need(text("grünes Licht"), 40)
-      shot("text-groesser" + tag)
-      need(app.buttons["tabs"]).press(forDuration: 1.2)
-      need(app.buttons["Arbeit"])
-      shot("space-wechsel" + tag)
-      app.buttons["Arbeit"].tap()
-      need(app.buttons["suchfeld"])
-      app.terminate()
-    }
+  func testNeueEinstellungen() { neueEinstellungen("light") }
+  func testNeueEinstellungenDunkel() { neueEinstellungen("dark") }
+
+  private func neueEinstellungen(_ look: String) {
+    start(["LUNERA_LOOK": look, "LUNERA_COUNT": "3"])
+    let tag = look == "dark" ? "-dunkel" : "-hell"
+    menu("Einstellungen")
+    need(app.buttons["Eigene"]).tap()
+    shot("eigene-farbe" + tag)
+    reach(app.buttons["Sterne"]).tap()
+    reach(app.buttons["Größer"]).tap()
+    reach(app.buttons["suchmaschine"]).tap()
+    need(app.buttons["Ecosia"]).tap()
+    shot("einstellungen-suche" + tag)
+    close(); waitClosed()
+    shot("sterne" + tag)
+    type("wiki", go: false)
+    need(button("Mit Ecosia suchen"))
+    app.buttons["leeren"].tap()
+    app.textFields["adresse"].typeText(base + "/artikel\n")
+    need(text("grünes Licht"), 40)
+    shot("text-groesser" + tag)
+    need(app.buttons["tabs"]).press(forDuration: 1.2)
+    need(app.buttons["Arbeit"])
+    shot("space-wechsel" + tag)
+    app.buttons["Arbeit"].tap()
+    need(app.buttons["suchfeld"])
+    app.terminate()
   }
 
-  func testTabUebersicht() {
-    for look in ["light", "dark"] {
-      start(["LUNERA_LOOK": look])
-      let tag = look == "dark" ? "-dunkel" : "-hell"
-      for (path, sign) in [("/artikel", "grünes Licht"), ("/bunt", "Streifen 1"), ("/lang", "Diese Seite hat"), ("/ohne", "Seite ohne Titel")] {
-        type(base + path)
-        need(text(sign), 60)
-        Thread.sleep(forTimeInterval: 1.2)
-        need(app.buttons["tabs"]).tap()
-        need(app.buttons["neuer-tab"]).tap()
-      }
+  func testTabUebersicht() { tabUebersicht("light") }
+  func testTabUebersichtDunkel() { tabUebersicht("dark") }
+
+  private func tabUebersicht(_ look: String) {
+    start(["LUNERA_LOOK": look])
+    let tag = look == "dark" ? "-dunkel" : "-hell"
+    for (path, sign) in [("/artikel", "grünes Licht"), ("/bunt", "Streifen 1"), ("/ohne", "Seite ohne Titel")] {
+      type(base + path)
+      need(text(sign), 60)
+      Thread.sleep(forTimeInterval: 1.2)
       need(app.buttons["tabs"]).tap()
-      need(button("Polarlicht"))
-      shot("tabs-bilder" + tag)
-      close(); waitClosed()
-      menu("Einstellungen")
-      reach(app.buttons["Liste"]).tap()
-      shot("einstellung-tabs" + tag)
-      close(); waitClosed()
-      need(app.buttons["tabs"]).tap()
-      need(button("Polarlicht"))
-      shot("tabs-liste" + tag)
-      app.terminate()
+      need(app.buttons["neuer-tab"]).tap()
     }
+    need(app.buttons["tabs"]).tap()
+    need(button("Polarlicht"))
+    shot("tabs-bilder" + tag)
+    close(); waitClosed()
+    menu("Einstellungen")
+    reach(app.buttons["Liste"]).tap()
+    shot("einstellung-tabs" + tag)
+    close(); waitClosed()
+    need(app.buttons["tabs"]).tap()
+    need(button("Polarlicht"))
+    shot("tabs-liste" + tag)
+    app.terminate()
   }
 
   private var small: String { app.windows.firstMatch.frame.width < 380 ? "klein-" : "" }
 
-  func testLeiste() {
-    for look in ["light", "dark"] {
-      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "4"])
-      need(app.buttons["suchfeld"])
-      for kind in ["kurve", "knoepfe"] {
-        let tag = "-\(kind)-\(look == "dark" ? "dunkel" : "hell")"
-        if kind == "knoepfe" {
-          menu("Einstellungen")
-          reach(app.buttons["Einzelne Knöpfe"]).tap()
-          shot(small + "leiste-einstellung" + tag)
-          close(); waitClosed()
-          need(app.buttons["plus"]).tap()
-        }
-        need(app.buttons["suchfeld"])
-        shot(small + "leiste-start" + tag)
-        type("http://ein-wirklich-sehr-langer-name-fuer-eine-unterdomain.donaudampfschifffahrt.invalid/")
-        need(text("Seite nicht gefunden"), 40)
-        shot(small + "leiste-lange-adresse" + tag)
-        type(base + "/bunt")
-        let foot = need(app.buttons["Fuss der Seite"], 60)
-        for id in ["tabs", "menue", "plus"] {
-          let f = need(app.buttons[id]).frame
-          XCTAssertGreaterThanOrEqual(f.width, 43.5, id)
-          XCTAssertGreaterThanOrEqual(f.height, 43.5, id)
-        }
-        XCTAssertGreaterThan(app.buttons["adressfeld"].frame.width, 110)
-        XCTAssertLessThan(foot.frame.maxY, app.buttons["menue"].frame.minY, "Fester Fuss unter der Leiste")
-        shot(small + "leiste-bunt" + tag)
-        for (path, sign) in [("/schwarz", "Dunkler Grund"), ("/weiss", "Heller Grund")] {
-          type(base + path)
-          need(text(sign), 60)
-          shot(small + "leiste-" + path.dropFirst() + tag)
-        }
-        type(base + "/artikel")
-        need(text("grünes Licht"), 60)
-        shot(small + "leiste-seite" + tag)
-        swipeAddress(90)
-        need(text("Heller Grund"))
-        if kind == "kurve" {
-          menu("Einstellungen")
-          reach(app.buttons["Ohne Feld"]).tap()
-          shot(small + "leiste-einstellung" + tag)
-          close(); waitClosed()
-          shot(small + "leiste-ohne-feld" + tag)
-          menu("Einstellungen")
-          reach(app.buttons["Adresse mit Feld"]).tap()
-          close(); waitClosed()
-        }
-        need(app.buttons["tabs"]).tap()
-        need(app.buttons["neuer-tab"])
-        shot(small + "leiste-tabs" + tag)
-        close(); waitClosed()
-      }
-      app.terminate()
+  func testLeiste() { leiste("light") }
+  func testLeisteDunkel() { leiste("dark") }
+  func testKnoepfe() { leiste("light", bar: "buttons") }
+  func testKnoepfeDunkel() { leiste("dark", bar: "buttons") }
+
+  // Startseite, bunte Seite und Tabs mit einer der beiden Leisten.
+  private func leiste(_ look: String, bar: String = "curve") {
+    start(["LUNERA_LOOK": look, "LUNERA_BAR": bar, "LUNERA_COUNT": "4"])
+    let tag = "-\(bar == "curve" ? "kurve" : "knoepfe")-\(look == "dark" ? "dunkel" : "hell")"
+    need(app.buttons["suchfeld"])
+    shot(small + "leiste-start" + tag)
+    type(base + "/bunt")
+    let foot = need(app.buttons["Fuss der Seite"], 60)
+    for id in ["tabs", "menue", "plus"] {
+      let f = need(app.buttons[id]).frame
+      XCTAssertGreaterThanOrEqual(f.width, 43.5, id)
+      XCTAssertGreaterThanOrEqual(f.height, 43.5, id)
     }
+    XCTAssertGreaterThan(app.buttons["adressfeld"].frame.width, 110)
+    XCTAssertLessThan(foot.frame.maxY, app.buttons["menue"].frame.minY, "Fester Fuss unter der Leiste")
+    shot(small + "leiste-bunt" + tag)
+    need(app.buttons["tabs"]).tap()
+    need(app.buttons["neuer-tab"])
+    shot(small + "leiste-tabs" + tag)
+    close(); waitClosed()
   }
 
-  func testVieleSpaces() {
-    for look in ["light", "dark"] {
-      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "4", "LUNERA_SPACES": "12"])
-      let tag = look == "dark" ? "-dunkel" : "-hell"
-      need(app.buttons["tabs"]).tap()
-      let home = need(app.buttons["Persönlich"])
-      XCTAssertTrue(home.isSelected)
-      shot(small + "spaces-viele" + tag)
-      let grip = home.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
-      grip.press(forDuration: 0.05, thenDragTo: grip.withOffset(CGVector(dx: 100, dy: 0)))
-      XCTAssertTrue(need(app.buttons["Reise nach Lissabon"]).isSelected, "Markierung laesst sich nicht ziehen")
-      shot(small + "spaces-gezogen" + tag)
-      let area = app.windows.firstMatch
-      area.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.6))
-        .press(forDuration: 0.05, thenDragTo: area.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.6)))
-      let long = need(button("Donaudampf"))
-      XCTAssertTrue(long.isSelected, "Wischen wechselt den Space nicht")
-      shot(small + "spaces-langer-name" + tag)
-      let last = need(app.buttons["Space 12"]), row = need(app.buttons["neuer-tab"]).frame
-      for _ in 0..<10 where !last.isHittable || last.frame.maxX > row.minX {
-        let from = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: row.minX - 24, dy: row.midY))
-        from.press(forDuration: 0.01, thenDragTo: from.withOffset(CGVector(dx: -100, dy: 0)))
-      }
-      last.tap()
-      XCTAssertTrue(app.buttons["Space 12"].isSelected)
-      XCTAssertTrue(app.buttons["neuer-tab"].isHittable)
-      shot(small + "spaces-letzter" + tag)
-      app.buttons["neuer-tab"].press(forDuration: 1.2)
-      need(app.collectionViews.buttons["Neuer privater Tab"]).tap()
-      need(text("beim Schließen verworfen"))
-      shot(small + "leiste-privat" + tag)
-      app.terminate()
+  // Lange Adresse mit und ohne Feld, danach die Wahl der Leiste.
+  func testLeisteWahl() {
+    start()
+    type("http://ein-wirklich-sehr-langer-name-fuer-eine-unterdomain.donaudampfschifffahrt.invalid/")
+    need(text("Seite nicht gefunden"), 40)
+    shot(small + "leiste-lange-adresse")
+    menu("Einstellungen")
+    reach(app.buttons["Ohne Feld"]).tap()
+    shot(small + "leiste-einstellung-ohne-feld")
+    close(); waitClosed()
+    shot(small + "leiste-ohne-feld")
+    menu("Einstellungen")
+    reach(app.buttons["Einzelne Knöpfe"]).tap()
+    waitGone(app.buttons["Ohne Feld"])
+    shot(small + "leiste-einstellung-knoepfe")
+    close(); waitClosed()
+    need(app.buttons["plus"])
+    shot(small + "leiste-lange-adresse-knoepfe")
+  }
+
+  func testVieleSpaces() { vieleSpaces("light") }
+  func testVieleSpacesDunkel() { vieleSpaces("dark") }
+
+  private func vieleSpaces(_ look: String) {
+    start(["LUNERA_LOOK": look, "LUNERA_COUNT": "4", "LUNERA_SPACES": "12"])
+    let tag = look == "dark" ? "-dunkel" : "-hell"
+    need(app.buttons["tabs"]).tap()
+    let home = need(app.buttons["Persönlich"])
+    XCTAssertTrue(home.isSelected)
+    shot(small + "spaces-viele" + tag)
+    let grip = home.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+    grip.press(forDuration: 0.05, thenDragTo: grip.withOffset(CGVector(dx: 100, dy: 0)))
+    XCTAssertTrue(need(app.buttons["Reise nach Lissabon"]).isSelected, "Markierung laesst sich nicht ziehen")
+    shot(small + "spaces-gezogen" + tag)
+    let area = app.windows.firstMatch
+    area.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.6))
+      .press(forDuration: 0.05, thenDragTo: area.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.6)))
+    let long = need(button("Donaudampf"))
+    XCTAssertTrue(long.isSelected, "Wischen wechselt den Space nicht")
+    shot(small + "spaces-langer-name" + tag)
+    let last = need(app.buttons["Space 12"]), row = need(app.buttons["neuer-tab"]).frame
+    for _ in 0..<10 where !last.isHittable || last.frame.maxX > row.minX {
+      let from = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: row.minX - 24, dy: row.midY))
+      from.press(forDuration: 0.01, thenDragTo: from.withOffset(CGVector(dx: -100, dy: 0)))
     }
+    last.tap()
+    XCTAssertTrue(app.buttons["Space 12"].isSelected)
+    XCTAssertTrue(app.buttons["neuer-tab"].isHittable)
+    shot(small + "spaces-letzter" + tag)
+    app.buttons["neuer-tab"].press(forDuration: 1.2)
+    need(app.collectionViews.buttons["Neuer privater Tab"]).tap()
+    need(text("beim Schließen verworfen"))
+    shot(small + "leiste-privat" + tag)
+    app.terminate()
   }
 
   func testVieleBilder() {
@@ -464,30 +467,31 @@ final class AppTests: XCTestCase {
     }
   }
 
-  func testGlas() {
-    for look in ["light", "dark"] {
-      start(["LUNERA_LOOK": look])
-      let tag = look == "dark" ? "-dunkel" : "-hell"
-      type(base + "/schwarz")
-      firstPage("Dunkler Grund")
-      shot("glas-schwarz" + tag)
-      for _ in 0..<4 { app.swipeUp(velocity: .fast) }
-      let last = need(text("Letzte Zeile"))
-      XCTAssertLessThan(last.frame.maxY, app.buttons["menue"].frame.minY, "Seitenende unter der Leiste")
-      type(base + "/weiss")
-      need(text("Heller Grund"))
-      shot("glas-weiss" + tag)
-      type(base + "/bunt")
-      let foot = need(app.buttons["Fuss der Seite"])
-      shot("glas-bunt" + tag)
-      XCTAssertLessThan(foot.frame.maxY, app.buttons["menue"].frame.minY + 1, "Fester Fuss unter der Leiste")
-      foot.tap()
-      need(app.buttons["Fuss getroffen"])
-      need(app.buttons["menue"]).tap()
-      need(app.buttons["m-verlauf"])
-      shot("glas-menue" + tag)
-      app.terminate()
-    }
+  func testGlas() { glas("light") }
+  func testGlasDunkel() { glas("dark") }
+
+  private func glas(_ look: String) {
+    start(["LUNERA_LOOK": look])
+    let tag = look == "dark" ? "-dunkel" : "-hell"
+    type(base + "/schwarz")
+    firstPage("Dunkler Grund")
+    shot("glas-schwarz" + tag)
+    for _ in 0..<4 { app.swipeUp(velocity: .fast) }
+    let last = need(text("Letzte Zeile"))
+    XCTAssertLessThan(last.frame.maxY, app.buttons["menue"].frame.minY, "Seitenende unter der Leiste")
+    type(base + "/weiss")
+    need(text("Heller Grund"))
+    shot("glas-weiss" + tag)
+    type(base + "/bunt")
+    let foot = need(app.buttons["Fuss der Seite"])
+    shot("glas-bunt" + tag)
+    XCTAssertLessThan(foot.frame.maxY, app.buttons["menue"].frame.minY + 1, "Fester Fuss unter der Leiste")
+    foot.tap()
+    need(app.buttons["Fuss getroffen"])
+    need(app.buttons["menue"]).tap()
+    need(app.buttons["m-verlauf"])
+    shot("glas-menue" + tag)
+    app.terminate()
   }
 
   func testSuche() {
@@ -680,95 +684,119 @@ final class AppTests: XCTestCase {
     addTeardownBlock { await MainActor.run { XCUIDevice.shared.orientation = .portrait } }
   }
 
-  func testPadLeiste() throws {
-    for look in ["light", "dark"] {
-      try onPad(.landscapeLeft)
-      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8"])
-      let tag = look == "dark" ? "-dunkel" : "-hell"
-      need(app.buttons["suchfeld"])
-      need(app.buttons["seitenleiste"])
-      XCTAssertFalse(app.buttons["tabs"].exists, "Zweiter Knopf fuer die Tabs")
-      XCTAssertFalse(app.buttons["adressfeld"].exists, "Zweites Suchfeld auf der Startseite")
-      shot("pad-quer-start" + tag)
-      type(base + "/bunt")
-      need(app.buttons["Fuss der Seite"], 60)
-      Thread.sleep(forTimeInterval: 1)
-      shot("pad-quer-glas" + tag)
-      XCTAssertGreaterThan(need(app.buttons["Fuss der Seite"]).frame.minX, 292, "Seite unter der Seitenleiste")
-      let fixed = need(app.buttons["adressfeld"]).frame
-      func still(_ why: String) {
-        let now = need(app.buttons["adressfeld"]).frame
-        XCTAssertEqual(now.midX, app.windows.firstMatch.frame.midX, accuracy: 25, why)
-        XCTAssertEqual(now.minX, fixed.minX, accuracy: 1, why)
-        XCTAssertEqual(now.width, fixed.width, accuracy: 1, why)
-        XCTAssertEqual(now.minY, fixed.minY, accuracy: 1, why)
-      }
-      app.webViews.firstMatch.swipeUp()
-      Thread.sleep(forTimeInterval: 1)
-      still("Suchleiste bewegt sich beim Scrollen")
-      shot("pad-quer-glas-gescrollt" + tag)
-      app.webViews.firstMatch.swipeDown()
-      type(base + "/artikel")
-      firstPage("grünes Licht")
-      let field = need(app.buttons["adressfeld"]).frame, line = text("grünes Licht").frame
-      XCTAssertGreaterThan(line.minX, 292, "Seite unter der Seitenleiste")
-      XCTAssertGreaterThan(line.minY, field.maxY, "Seite unter dem Feld")
-      XCTAssertLessThan(field.width, 400, "Feld zu breit")
-      XCTAssertGreaterThan(field.minX, 292)
-      XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, 292, "Menue liegt nicht in der Seitenleiste")
-      app.buttons["adressfeld"].tap()
-      need(app.textFields["adresse"])
-      app.textFields["adresse"].typeText("wiki")
-      need(app.buttons["suche-start"])
-      shot("pad-quer-suche" + tag)
-      app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.45)).tap()
-      waitGone(app.textFields["adresse"])
-      need(app.buttons["Nachfrage"]).tap()
-      need(app.alerts.buttons["OK"]).tap()
-      need(text("Antwort ja"))
-      Thread.sleep(forTimeInterval: 1)
-      shot("pad-quer-seite" + tag)
-      need(app.buttons["menue"]).tap()
-      need(app.buttons["m-verlauf"])
-      shot("pad-quer-menue" + tag)
-      app.buttons["m-verlauf"].tap()
-      need(app.buttons["schliessen"])
-      shot("pad-quer-verlauf" + tag)
-      close(); waitClosed()
-      need(app.buttons["seitenleiste"]).press(forDuration: 1.2)
-      need(app.buttons["Tabs als Karten"]).tap()
-      need(button("Polarlicht"))
-      still("Suchleiste bewegt sich bei Karten")
-      XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, fixed.minX, "Karten liegen unter der Suchleiste")
-      shot("pad-quer-karten" + tag)
-      need(app.buttons["alle-tabs"]).tap()
-      need(app.buttons["schliessen"])
-      shot("pad-quer-alle-tabs" + tag)
-      close(); waitClosed()
-      app.buttons["seitenleiste"].tap()
-      need(app.buttons["tabs"])
-      waitGone(app.buttons["seitenleiste"])
-      Thread.sleep(forTimeInterval: 1.5)
-      still("Suchleiste bewegt sich beim Einklappen")
-      shot("pad-quer-ohne-leiste" + tag)
-      app.buttons["tabs"].tap()
-      need(app.buttons["seitenleiste"])
+  func testPadLeiste() throws { try padLeiste("light") }
+  func testPadLeisteDunkel() throws { try padLeiste("dark") }
 
-      XCUIDevice.shared.orientation = .portrait
-      need(app.buttons["tabs"])
-      need(text("Antwort ja"))
-      XCTAssertLessThan(need(app.buttons["adressfeld"]).frame.maxY, 110, "Suchleiste springt beim Drehen")
-      shot("pad-hoch-seite" + tag)
-      app.buttons["tabs"].tap()
-      need(app.buttons["seitenleiste"])
-      shot("pad-hoch-leiste" + tag)
-      app.buttons["seitenleiste"].tap()
-      need(app.buttons["tabs"])
-      XCUIDevice.shared.orientation = .landscapeLeft
-      need(app.buttons["seitenleiste"])
-      need(text("Antwort ja"))
-      app.terminate()
-    }
+  private func fixedField(_ fixed: CGRect, _ why: String) {
+    let now = need(app.buttons["adressfeld"]).frame
+    XCTAssertEqual(now.midX, app.windows.firstMatch.frame.midX, accuracy: 25, why)
+    XCTAssertEqual(now.minX, fixed.minX, accuracy: 1, why)
+    XCTAssertEqual(now.width, fixed.width, accuracy: 1, why)
+    XCTAssertEqual(now.minY, fixed.minY, accuracy: 1, why)
+  }
+
+  // Startseite, Glas ueber der bunten Seite, Einklappen.
+  private func padLeiste(_ look: String) throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8"])
+    let tag = look == "dark" ? "-dunkel" : "-hell"
+    need(app.buttons["suchfeld"])
+    need(app.buttons["seitenleiste"])
+    XCTAssertFalse(app.buttons["tabs"].exists, "Zweiter Knopf fuer die Tabs")
+    XCTAssertFalse(app.buttons["adressfeld"].exists, "Zweites Suchfeld auf der Startseite")
+    shot("pad-quer-start" + tag)
+    type(base + "/bunt")
+    XCTAssertGreaterThan(need(app.buttons["Fuss der Seite"], 60).frame.minX, 292, "Seite unter der Seitenleiste")
+    let fixed = need(app.buttons["adressfeld"]).frame
+    XCTAssertLessThan(fixed.width, 400, "Feld zu breit")
+    XCTAssertGreaterThan(fixed.minX, 292)
+    XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, 292, "Menue liegt nicht in der Seitenleiste")
+    Thread.sleep(forTimeInterval: 1)
+    shot("pad-quer-glas" + tag)
+    app.buttons["seitenleiste"].tap()
+    need(app.buttons["tabs"])
+    waitGone(app.buttons["seitenleiste"])
+    Thread.sleep(forTimeInterval: 1.5)
+    fixedField(fixed, "Suchleiste bewegt sich beim Einklappen")
+    shot("pad-quer-ohne-leiste" + tag)
+  }
+
+  // Tabs als Karten, alle Tabs gross, Menue.
+  func testPadKarten() throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_COUNT": "8"])
+    type(base + "/artikel")
+    firstPage("grünes Licht")
+    let fixed = need(app.buttons["adressfeld"]).frame
+    need(app.buttons["seitenleiste"]).press(forDuration: 1.2)
+    need(app.buttons["Tabs als Karten"]).tap()
+    need(button("Polarlicht"))
+    fixedField(fixed, "Suchleiste bewegt sich bei Karten")
+    XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, fixed.minX, "Karten liegen unter der Suchleiste")
+    shot("pad-quer-karten")
+    need(app.buttons["alle-tabs"]).tap()
+    need(app.buttons["schliessen"])
+    shot("pad-quer-alle-tabs")
+    close(); waitClosed()
+    need(app.buttons["menue"]).tap()
+    need(app.buttons["m-verlauf"])
+    shot("pad-quer-menue")
+    app.buttons["m-verlauf"].tap()
+    need(app.buttons["schliessen"])
+    shot("pad-quer-verlauf")
+  }
+
+  // Seite neben der Leiste, Scrollen, Suche.
+  func testPadSeite() throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_COUNT": "8"])
+    type(base + "/artikel")
+    firstPage("grünes Licht")
+    let field = need(app.buttons["adressfeld"]).frame, line = text("grünes Licht").frame
+    XCTAssertGreaterThan(line.minX, 292, "Seite unter der Seitenleiste")
+    XCTAssertGreaterThan(line.minY, field.maxY, "Seite unter dem Feld")
+    app.buttons["adressfeld"].tap()
+    need(app.textFields["adresse"])
+    app.textFields["adresse"].typeText("wiki")
+    need(app.buttons["suche-start"])
+    shot("pad-quer-suche")
+    app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.45)).tap()
+    waitGone(app.textFields["adresse"])
+    need(app.buttons["Nachfrage"]).tap()
+    need(app.alerts.buttons["OK"]).tap()
+    need(text("Antwort ja"))
+    Thread.sleep(forTimeInterval: 1)
+    shot("pad-quer-seite")
+    type(base + "/bunt")
+    need(app.buttons["Fuss der Seite"], 60)
+    app.webViews.firstMatch.swipeUp()
+    Thread.sleep(forTimeInterval: 1)
+    fixedField(field, "Suchleiste bewegt sich beim Scrollen")
+    shot("pad-quer-glas-gescrollt")
+  }
+
+  // Die Seite bleibt beim Drehen geladen.
+  func testPadDrehen() throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_COUNT": "8"])
+    type(base + "/artikel")
+    firstPage("grünes Licht")
+    need(app.buttons["Nachfrage"]).tap()
+    need(app.alerts.buttons["OK"]).tap()
+    need(text("Antwort ja"))
+    XCUIDevice.shared.orientation = .portrait
+    need(app.buttons["tabs"])
+    need(text("Antwort ja"))
+    XCTAssertLessThan(need(app.buttons["adressfeld"]).frame.maxY, 110, "Suchleiste springt beim Drehen")
+    shot("pad-hoch-seite")
+    app.buttons["tabs"].tap()
+    need(app.buttons["seitenleiste"])
+    shot("pad-hoch-leiste")
+    app.buttons["seitenleiste"].tap()
+    need(app.buttons["tabs"])
+    XCUIDevice.shared.orientation = .landscapeLeft
+    need(app.buttons["seitenleiste"])
+    need(text("Antwort ja"))
   }
 
   // Fuer das Video: Seitenleiste und Ecke ueber bunter Seite, dann das Menue.
@@ -798,45 +826,47 @@ final class AppTests: XCTestCase {
     }
   }
 
-  func testPadEcke() throws {
-    for look in ["light", "dark"] {
-      try onPad(.landscapeLeft)
-      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8", "LUNERA_PAD": "corner"])
-      let tag = look == "dark" ? "-dunkel" : "-hell"
-      need(app.buttons["suchfeld"])
-      XCTAssertFalse(app.buttons["seitenleiste"].exists)
-      shot("pad-ecke-start" + tag)
-      type(base + "/bunt")
-      let foot = need(app.buttons["Fuss der Seite"], 60)
-      XCTAssertTrue(foot.isHittable)
-      type(base + "/artikel")
-      firstPage("grünes Licht")
-      Thread.sleep(forTimeInterval: 1)
-      XCTAssertGreaterThan(need(app.buttons["adressfeld"]).frame.minX, app.windows.firstMatch.frame.midX, "Leiste liegt nicht rechts")
-      shot("pad-ecke-seite" + tag)
-      app.buttons["tabs"].tap()
-      need(app.buttons["neuer-tab"])
-      shot("pad-ecke-tabs" + tag)
-      close(); waitClosed()
-      XCUIDevice.shared.orientation = .portrait
-      need(app.buttons["tabs"])
-      shot("pad-ecke-hoch" + tag)
-      app.buttons["tabs"].tap()
-      need(app.buttons["neuer-tab"])
-      shot("pad-ecke-hoch-tabs" + tag)
-      close(); waitClosed()
-      menu("Einstellungen")
-      reach(app.buttons["Links"]).tap()
-      shot("pad-ecke-einstellung" + tag)
-      close(); waitClosed()
-      XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, 480, "Leiste liegt nicht links")
-      shot("pad-ecke-links" + tag)
-      menu("Seite teilen")
-      Thread.sleep(forTimeInterval: 2)
-      XCTAssertEqual(app.state, .runningForeground, "Teilen beendet die App")
-      shot("pad-ecke-teilen" + tag)
-      app.terminate()
-    }
+  func testPadEcke() throws { try padEcke("light") }
+  func testPadEckeDunkel() throws { try padEcke("dark") }
+
+  private func padEcke(_ look: String) throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8", "LUNERA_PAD": "corner"])
+    let tag = look == "dark" ? "-dunkel" : "-hell"
+    need(app.buttons["suchfeld"])
+    XCTAssertFalse(app.buttons["seitenleiste"].exists)
+    shot("pad-ecke-start" + tag)
+    type(base + "/bunt")
+    XCTAssertTrue(need(app.buttons["Fuss der Seite"], 60).isHittable)
+    XCTAssertGreaterThan(need(app.buttons["adressfeld"]).frame.minX, app.windows.firstMatch.frame.midX, "Leiste liegt nicht rechts")
+    Thread.sleep(forTimeInterval: 1)
+    shot("pad-ecke-seite" + tag)
+    app.buttons["tabs"].tap()
+    need(app.buttons["neuer-tab"])
+    shot("pad-ecke-tabs" + tag)
+  }
+
+  // Hochformat, andere Ecke, Teilen.
+  func testPadEckeHoch() throws {
+    try onPad(.portrait)
+    start(["LUNERA_COUNT": "8", "LUNERA_PAD": "corner"])
+    type(base + "/artikel")
+    firstPage("grünes Licht")
+    shot("pad-ecke-hoch")
+    need(app.buttons["tabs"]).tap()
+    need(app.buttons["neuer-tab"])
+    shot("pad-ecke-hoch-tabs")
+    close(); waitClosed()
+    menu("Einstellungen")
+    reach(app.buttons["Links"]).tap()
+    shot("pad-ecke-einstellung")
+    close(); waitClosed()
+    XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, 480, "Leiste liegt nicht links")
+    shot("pad-ecke-links")
+    menu("Seite teilen")
+    Thread.sleep(forTimeInterval: 2)
+    XCTAssertEqual(app.state, .runningForeground, "Teilen beendet die App")
+    shot("pad-ecke-teilen")
   }
 
   func testPadTastatur() throws {

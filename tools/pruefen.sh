@@ -1,7 +1,7 @@
 #!/bin/bash
 # Baut fuer den Simulator, startet den Demo-Server und laesst alle Tests laufen.
 set -uo pipefail
-log=aus/log; bilder="$PWD/aus/bilder"
+log=aus/log; bilder="$PWD/aus/bilder"; . tools/tests.sh
 rt=$(bash tools/laufzeit.sh)
 neu() { xcrun simctl create "$1" "$2" "$rt"; }
 haupt=$(neu Lunera-Test com.apple.CoreSimulator.SimDeviceType.iPhone-17)
@@ -44,13 +44,12 @@ kill -INT $film 2>/dev/null; for _ in $(seq 20); do kill -0 $film 2>/dev/null ||
 xcrun simctl shutdown "$haupt"
 if [ -n "$klein" ]; then
   hoch "$klein"
-  lauf klein "$klein" -only-testing:LuneraUITests/AppTests/testKlein -only-testing:LuneraUITests/AppTests/testLeiste -only-testing:LuneraUITests/AppTests/testVieleSpaces || ok=1
+  lauf klein "$klein" $(nur "${klein_alle[@]}") || ok=1
   xcrun simctl shutdown "$klein"
 else echo "Kleines iPhone fehlt"; ok=1; fi
 if [ -n "$ipad" ]; then
   hoch "$ipad"
-  p=LuneraUITests/AppTests
-  lauf ipad "$ipad" -only-testing:LuneraTests -only-testing:$p/testPadLeiste -only-testing:$p/testPadEcke -only-testing:$p/testPadTastatur -only-testing:$p/testPadVoll || ok=1
+  lauf ipad "$ipad" -only-testing:LuneraTests $(nur "${ipad_zuerst[@]}" "${ipad_dann[@]}") || ok=1
 else echo "iPad fehlt"; ok=1; fi
 ls "$bilder" | wc -l
 exit $ok
