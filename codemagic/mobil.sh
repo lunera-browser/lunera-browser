@@ -48,7 +48,8 @@ tests() {
 film() {
   local art=$1 g=$2 pid s=100; [ "$(rest)" -gt 210 ] && s=${4:-100}
   [ "$(rest)" -gt 130 ] || { sag "Video $art ausgelassen, Zeit zu knapp"; return; }
-  xcrun simctl io "$g" recordVideo --codec h264 --force "$B/$art/glas-film.mp4" >"$L/film-$art.log" 2>&1 & pid=$!
+  # Im Hintergrund wird INT sonst ignoriert, dann bliebe das Video unvollstaendig
+  perl -e '$SIG{INT} = "DEFAULT"; exec @ARGV' xcrun simctl io "$g" recordVideo --codec h264 --force "$B/$art/glas-film.mp4" >"$L/film-$art.log" 2>&1 & pid=$!
   tests "$art" "$g" $s "$3" && sag "Video $art fertig" || sag "Video $art unvollstaendig"
   # simctl schliesst die Datei bei INT sauber ab, darf aber nicht den Lauf aufhalten
   kill -INT $pid; for a in $(seq 20); do kill -0 $pid 2>/dev/null || break; sleep 1; done; kill -9 $pid 2>/dev/null; wait $pid 2>/dev/null
