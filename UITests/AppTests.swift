@@ -494,6 +494,9 @@ final class AppTests: XCTestCase {
     type(base + "/weiss")
     need(text("Heller Grund"))
     shot("glas-weiss" + tag)
+    // Die Seite ist kurz. Neben der Kurve steht trotzdem ihr Hintergrund und nicht die Farbe des Browsers.
+    let ground = colour(CGPoint(x: 6, y: app.buttons["menue"].frame.minY - 18))
+    XCTAssertGreaterThan(ground.min() ?? 0, 0.85, "Streifen unter dem Ende der Seite")
     type(base + "/bunt")
     let foot = need(app.buttons["Fuss der Seite"])
     shot("glas-bunt" + tag)

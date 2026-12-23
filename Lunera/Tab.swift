@@ -102,7 +102,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     }, for: .valueChanged)
     w.scrollView.refreshControl = refresh
     #endif
-    if Pad.on { crown = Crown(w) }
+    crown = Crown(w)
     view = w
     watchers = [
       w.publisher(for: \.isLoading).sink { [weak self] in self?.loading = $0 },

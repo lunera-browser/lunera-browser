@@ -1,8 +1,10 @@
+import Combine
 import UIKit
 import WebKit
 
 // Auf dem iPad haelt die Seite ganz oben Platz fuer das schwebende Feld frei.
 // Diese Flaeche nimmt die Farbe an, mit der die Seite beginnt, sonst stuende dort ein leerer Streifen.
+// Ebenso unter dem Ende der Seite, wo die Leiste liegt: Dort steht der Hintergrund der Seite.
 @MainActor
 final class Crown {
   private final class Sheet: UIView {
@@ -15,7 +17,8 @@ final class Crown {
   }
 
   private weak var web: WKWebView?
-  private let sheet = Sheet()
+  private let sheet = Sheet(), foot = UIView()
+  private var watchers: [AnyCancellable] = []
   private var round = 0
   private var host: String?
 
@@ -28,6 +31,15 @@ final class Crown {
     sheet.autoresizingMask = .flexibleWidth
     w.scrollView.insertSubview(sheet, at: 0)
     sheet.changed = { [weak self] in self?.look() }
+    foot.isUserInteractionEnabled = false
+    foot.layer.zPosition = -1
+    w.scrollView.insertSubview(foot, at: 0)
+    watchers = [
+      w.scrollView.publisher(for: \.contentSize).sink { [weak self] size in
+        self?.foot.frame = CGRect(x: -2000, y: size.height, width: size.width + 4000, height: 2000)
+      },
+      w.publisher(for: \.underPageBackgroundColor).sink { [weak self] color in self?.foot.backgroundColor = color },
+    ]
   }
 
   // Eine andere Website beginnt ohne die Farbe der alten.
