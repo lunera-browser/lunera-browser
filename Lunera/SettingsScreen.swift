@@ -93,9 +93,9 @@ struct SettingsScreen: View {
   }
 
   private var backdrops: [(Backdrop, String)] {
-    let waves: (Backdrop, String) = (.waves, s.t("Wellen", "Waves"))
-    let rest: [(Backdrop, String)] = [(.stars, s.t("Sterne", "Stars")), (.plain, s.t("Schlicht", "Plain"))]
-    return (Pad.on ? [waves] : [(.stripes, s.t("Streifen", "Stripes")), waves]) + rest
+    var all: [(Backdrop, String)] = [(.waves, s.t("Wellen", "Waves")), (.stars, s.t("Sterne", "Stars")), (.plain, s.t("Schlicht", "Plain"))]
+    if !Pad.on { all.insert((.stripes, s.t("Streifen", "Stripes")), at: 0) }
+    return all
   }
 
   private var own: Binding<Color> {
