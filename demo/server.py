@@ -19,6 +19,7 @@ PAGES = {
     "/lang": (LONG, "<h1>Langer Titel</h1><p>Diese Seite hat einen sehr langen Titel.</p>"),
     "/schwarz": ("Schwarz", "<style>html{background:#000;color:#fff}</style><h1>Schwarz</h1><p>Dunkler Grund</p><div style='height:1500px'></div><p>Letzte Zeile</p>"),
     "/weiss": ("Weiß", "<style>html{background:#fff;color:#000}</style><h1>Hell</h1><p>Heller Grund</p>"),
+    "/voll": ("Voll", "<style>html{background:#fff}body{margin:0}main{position:absolute;inset:0;background:#0f0f0f;color:#fff}</style><main>Dunkle Fläche</main>"),
     "/bunt": ("Bunt", "<style>body{margin:0}div{height:60px}</style>" + "".join(f"<div style='background:hsl({i*37%360} 80% 50%)'>Streifen {i}</div>" for i in range(30)) + "<button style='position:fixed;left:20px;bottom:0;margin:0;font-size:20px' onclick=\"this.textContent='Fuss getroffen'\">Fuss der Seite</button>"),
     "/fenster": ("Fenster", """<h1>Fensterprobe</h1><button onclick="const w=open('/zweite');setTimeout(()=>{w.location='about:blank';setTimeout(()=>w.document.write('<h1>Selbst gefuellt</h1>'),800)},2500)">Fenster oeffnen</button>"""),
     "/ohne": ("", "<p>Seite ohne Titel</p>"),

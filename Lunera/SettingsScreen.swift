@@ -5,7 +5,7 @@ struct SettingsScreen: View {
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   @Environment(\.glassy) private var glassy
-  @Environment(\.glassReady) private var glassReady
+  @Environment(\.glassStop) private var glassStop
   @State private var asking = false
   @State private var cleared = false
 
@@ -29,7 +29,9 @@ struct SettingsScreen: View {
             }
             label(s.t("Hintergrund der Startseite", "Start page background")).padding(.top, 8)
             Segments(options: backdrops, value: $s.backdrop)
-            if glassReady { GlassSlider().padding(.top, 8) }
+            if GlassMode.on {
+              if let glassStop { GlassHint(stop: glassStop).padding(.top, 8) } else { GlassSlider().padding(.top, 8) }
+            }
           }
           #if !targetEnvironment(macCatalyst)
           if Pad.on {
@@ -171,6 +173,40 @@ private struct GlassSlider: View {
         .accessibilityValue(value)
         .accessibilityIdentifier("glas")
     }
+  }
+}
+
+// Das Geraet zeigt mit diesen Schaltern in keiner App Glas. Ein Regler taete hier nichts.
+private struct GlassHint: View {
+  @EnvironmentObject private var s: Settings
+  @Environment(\.palette) private var p
+  let stop: GlassMode.Stop
+
+  private var cause: String {
+    stop == .clear ? s.t("„Transparenz reduzieren“", "Reduce Transparency") : s.t("„Kontrast erhöhen“", "Increase Contrast")
+  }
+
+  private var path: String {
+    #if targetEnvironment(macCatalyst)
+    return s.t("Systemeinstellungen › Bedienungshilfen › Anzeige", "System Settings › Accessibility › Display")
+    #else
+    return s.t("Einstellungen › Bedienungshilfen › Anzeige & Textgröße", "Settings › Accessibility › Display & Text Size")
+    #endif
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      HStack {
+        Text("Liquid Glass")
+        Spacer(minLength: 8)
+        Text(s.t("Aus", "Off"))
+      }
+      .typo(.meta).foregroundStyle(p.text2)
+      Text(s.t("\(cause) ist auf diesem Gerät an. Ausschalten unter \(path).", "\(cause) is on for this device. Turn it off in \(path)."))
+        .typo(.body).foregroundStyle(p.text).fixedSize(horizontal: false, vertical: true)
+    }
+    .accessibilityElement(children: .combine)
+    .accessibilityIdentifier("glas-hinweis")
   }
 }
 

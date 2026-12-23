@@ -360,7 +360,7 @@ struct WebHost: UIViewRepresentable {
   let inset: CGFloat
   var top: CGFloat = 0
 
-  // Verdeckt sind die Leiste und darunter der sichere Bereich des Bildschirms.
+  // Verdeckt sind die Leiste und darunter der sichere Bereich des Bildschirms. Ohne Leiste unten reicht die Seite bis zum Rand.
   final class Container: UIView {
     weak var web: WKWebView?
     var top: CGFloat = 0, bar: CGFloat = 0
@@ -391,7 +391,7 @@ struct WebHost: UIViewRepresentable {
         }
       }
       guard #available(iOS 26.0, *), GlassMode.on, let web, let window else { return }
-      let edges = UIEdgeInsets(top: top, left: 0, bottom: bar > 0 || Pad.on ? bar + window.safeAreaInsets.bottom : 0, right: 0)
+      let edges = UIEdgeInsets(top: top, left: 0, bottom: bar > 0 ? bar + window.safeAreaInsets.bottom : 0, right: 0)
       let old = web.obscuredContentInsets
       guard old != edges else { return }
       let scroll = web.scrollView, start = scroll.contentOffset.y <= 1 - old.top

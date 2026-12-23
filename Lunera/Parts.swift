@@ -22,7 +22,7 @@ struct IconButton: View {
         .frame(width: 44, height: 44)
         .contentShape(Rectangle())
     }
-    .buttonStyle(Press(quiet: glass && glassy))
+    .buttonStyle(Press(quiet: glass && glassy, inset: 5))
     .accessibilityLabel(label)
   }
 }
@@ -40,10 +40,14 @@ struct Press: ButtonStyle {
   @Environment(\.palette) private var p
   // Glas unter dem Knopf antwortet selbst auf den Finger.
   var quiet = false
+  // Zeichen brauchen 44 Punkte fuer den Finger, die Markierung bleibt kleiner und damit in der Leiste.
+  var inset: CGFloat = 0
 
   func makeBody(configuration: Configuration) -> some View {
-    configuration.label
-      .background(configuration.isPressed && !quiet ? p.text.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    configuration.label.background {
+      RoundedRectangle(cornerRadius: 10, style: .continuous)
+        .fill(configuration.isPressed && !quiet ? p.text.opacity(0.08) : .clear).padding(inset)
+    }
   }
 }
 

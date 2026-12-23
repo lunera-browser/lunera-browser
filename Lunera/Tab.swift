@@ -105,6 +105,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     w.scrollView.refreshControl = refresh
     #endif
     crown = Crown(w)
+    crown?.painted = { [weak self] in self?.dusk.look() }
     dusk.attach(w)
     view = w
     watchers = [

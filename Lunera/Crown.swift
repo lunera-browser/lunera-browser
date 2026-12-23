@@ -21,6 +21,11 @@ final class Crown {
   private var watchers: [AnyCancellable] = []
   private var round = 0
   private var host: String?
+  // Das Ende der Seite ist gerade zu sehen.
+  private var ended = false
+  private var waiting: Task<Void, Never>?
+  // Der Grund unter der Seite hat eine andere Farbe bekommen.
+  var painted: () -> Void = {}
 
   init(_ w: WKWebView) {
     web = w
@@ -37,14 +42,24 @@ final class Crown {
     watchers = [
       w.scrollView.publisher(for: \.contentSize).sink { [weak self] size in
         self?.foot.frame = CGRect(x: -2000, y: size.height, width: size.width + 4000, height: 2000)
+        self?.ended = false
+        self?.reach()
       },
-      w.publisher(for: \.underPageBackgroundColor).sink { [weak self] color in self?.foot.backgroundColor = color },
+      w.scrollView.publisher(for: \.contentOffset).dropFirst().sink { [weak self] _ in self?.reach() },
+      w.publisher(for: \.underPageBackgroundColor).sink { [weak self] color in
+        self?.foot.backgroundColor = color
+        self?.ended = false
+        self?.reach()
+      },
     ]
   }
 
   // Eine andere Website beginnt ohne die Farbe der alten.
   func begin(_ url: URL?) {
-    if url?.host != host { sheet.backgroundColor = nil }
+    if url?.host != host {
+      sheet.backgroundColor = nil
+      foot.backgroundColor = web?.underPageBackgroundColor
+    }
     host = url?.host
     look()
   }
@@ -58,6 +73,45 @@ final class Crown {
         try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
         guard let self, self.round == mine else { return }
         self.sample()
+        self.sampleFoot()
+      }
+    }
+  }
+
+  // Abstand vom oberen Rand bis zum Ende der Seite, solange es zu sehen ist.
+  private var end: CGFloat? {
+    guard let w = web, w.window != nil, !w.isHidden, w.bounds.width > 0 else { return nil }
+    let scroll = w.scrollView, y: CGFloat = scroll.contentSize.height - scroll.contentOffset.y
+    return y > scroll.contentInset.top + 4 && y < w.bounds.height - 1 ? y : nil
+  }
+
+  private func reach() {
+    let now = end != nil
+    guard now != ended else { return }
+    ended = now
+    guard now, waiting == nil else { return }
+    waiting = Task { [weak self] in
+      try? await Task.sleep(nanoseconds: 150_000_000)
+      guard !Task.isCancelled, let self else { return }
+      self.waiting = nil
+      self.sampleFoot()
+    }
+  }
+
+  // Unter dem Ende geht die Farbe der letzten Zeile weiter. Was die Seite selbst angibt, stimmt nicht immer.
+  private func sampleFoot() {
+    guard let w = web, let y = end else { return }
+    let c = WKSnapshotConfiguration()
+    c.rect = CGRect(x: 0, y: y - 3, width: w.bounds.width, height: 1)
+    c.afterScreenUpdates = false
+    let mine = round
+    w.takeSnapshot(with: c) { [weak self] image, _ in
+      MainActor.assumeIsolated {
+        guard let self, self.round == mine, self.end != nil, let image = image?.cgImage else { return }
+        let color: UIColor? = Crown.color(Crown.pixels(image)) ?? self.web?.underPageBackgroundColor
+        guard color != self.foot.backgroundColor else { return }
+        self.foot.backgroundColor = color
+        self.painted()
       }
     }
   }

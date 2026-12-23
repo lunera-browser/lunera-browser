@@ -3,11 +3,17 @@ import SwiftUI
 // Liquid Glass von Apple ab iOS 26, nur auf schwebenden Bedienelementen. Davor deckende Flächen.
 enum GlassMode {
   static var on: Bool { if #available(iOS 26.0, *) { return true } else { return false } }
+
+  // Schalter des Geraets, die Glas abstellen.
+  enum Stop: Equatable { case clear, contrast }
+
+  static func stop(solid: Bool, contrast: Bool) -> Stop? { solid ? .clear : contrast ? .contrast : nil }
 }
 
 extension EnvironmentValues {
   // Nicht vor iOS 26, nicht bei "Transparenz reduzieren" und nicht bei "Kontrast erhöhen".
-  var glassReady: Bool { GlassMode.on && !accessibilityReduceTransparency && colorSchemeContrast == .standard }
+  var glassReady: Bool { GlassMode.on && glassStop == nil }
+  var glassStop: GlassMode.Stop? { GlassMode.stop(solid: accessibilityReduceTransparency, contrast: colorSchemeContrast != .standard) }
   // Dazu darf der Regler in den Einstellungen nicht auf Aus stehen.
   var glassy: Bool { glassReady && palette.glass > 0 }
 }

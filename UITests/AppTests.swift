@@ -1265,6 +1265,23 @@ final class AppTests: XCTestCase {
     }
   }
 
+  // Seite so hoch wie das Fenster, dunkel auf weissem Grund. Unten bleibt in keiner Aufteilung ein weisser Streifen.
+  func testPadBisUnten() throws {
+    try onPad(.landscapeLeft)
+    for look in ["side", "corner"] {
+      start(["LUNERA_COUNT": "2", "LUNERA_PAD": look, "LUNERA_LOOK": "light"])
+      type(base + "/voll")
+      need(text("Dunkle Fläche"))
+      Thread.sleep(forTimeInterval: 3)
+      shot("pad-bis-unten-" + look)
+      let all = app.windows.firstMatch.frame
+      for y in [all.maxY - 3, all.maxY - 60] {
+        XCTAssertLessThan(colour(CGPoint(x: all.midX - 80, y: y)).max() ?? 1, 0.2, "Weisser Streifen unten, \(look), \(y)")
+      }
+      app.terminate()
+    }
+  }
+
   func testPadEcke() throws { try padEcke("light") }
   func testPadEckeDunkel() throws { try padEcke("dark") }
 

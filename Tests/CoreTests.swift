@@ -33,6 +33,12 @@ final class CoreTests: XCTestCase {
     for (i, o) in cases { XCTAssertEqual(Address.resolve(i)?.absoluteString, o, i) }
   }
 
+  func testGlassStop() {
+    XCTAssertNil(GlassMode.stop(solid: false, contrast: false))
+    XCTAssertEqual(GlassMode.stop(solid: true, contrast: true), .clear)
+    XCTAssertEqual(GlassMode.stop(solid: false, contrast: true), .contrast)
+  }
+
   func testCrown() {
     func row(_ parts: [(Int, [UInt8])]) -> [UInt8] { parts.flatMap { p in (0..<p.0).flatMap { _ in p.1 } } }
     func parts(_ c: UIColor?) -> [CGFloat]? {
