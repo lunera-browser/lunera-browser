@@ -232,7 +232,8 @@ struct Drop {
       }
     }
     var d = Drop()
-    let high: CGFloat = 38 * CGFloat(1 - (knob == nil ? 0.16 : 0.07) * sway), top: CGFloat = field.midY - high / 2, bulge: CGFloat = 6 * CGFloat(sway)
+    let soft: Double = knob == nil ? 0.16 : 0.07
+    let high: CGFloat = 38 * CGFloat(1 - soft * sway), top: CGFloat = field.midY - high / 2, bulge: CGFloat = 6 * CGFloat(sway)
     let left: CGFloat = touch ? mix(field.minX - 96, field.minX - 44, b) : field.minX - bulge
     let wide: CGFloat = field.maxX + 88 * CGFloat(e) + bulge - left
     if knob != nil {

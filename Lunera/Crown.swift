@@ -100,12 +100,21 @@ final class Crown {
     var clear = 0
     for i in stride(from: 0, to: data.count - 3, by: 4) {
       if data[i + 3] < 250 { clear += 1; continue }
-      let key: Int = Int(data[i] >> 4) << 8 | Int(data[i + 1] >> 4) << 4 | Int(data[i + 2] >> 4)
+      let r = Int(data[i] >> 4), g = Int(data[i + 1] >> 4), b = Int(data[i + 2] >> 4)
+      let key: Int = r * 256 + g * 16 + b
       groups[key, default: []].append(i)
     }
-    guard let most = groups.max(by: { $0.value.count < $1.value.count || ($0.value.count == $1.value.count && $0.key < $1.key) })?.value,
-          most.count >= clear else { return nil }
-    func mean(_ part: Int) -> CGFloat { CGFloat(most.reduce(0) { $0 + Int(data[$1 + part]) }) / CGFloat(most.count) / 255 }
+    var most: [Int] = [], best = -1
+    for (key, list) in groups where list.count > most.count || (list.count == most.count && key > best) {
+      most = list
+      best = key
+    }
+    guard !most.isEmpty, most.count >= clear else { return nil }
+    func mean(_ part: Int) -> CGFloat {
+      var sum = 0
+      for i in most { sum += Int(data[i + part]) }
+      return CGFloat(sum) / CGFloat(most.count) / 255
+    }
     return UIColor(red: mean(0), green: mean(1), blue: mean(2), alpha: 1)
   }
 }

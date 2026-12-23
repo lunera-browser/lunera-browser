@@ -194,7 +194,8 @@ final class Dusk: ObservableObject {
     for y in 0..<h {
       for x in 0..<w {
         let i = (y * w + x) * 4
-        cells[y / fine * cols + x / fine] += gray(Double(data[i]), Double(data[i + 1]), Double(data[i + 2])) / Double(fine * fine)
+        let v: Double = gray(Double(data[i]), Double(data[i + 1]), Double(data[i + 2]))
+        cells[(y / fine) * cols + x / fine] += v / Double(fine * fine)
       }
     }
     return darkest(cells, cols: cols, rows: rows)
