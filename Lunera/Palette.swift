@@ -111,6 +111,17 @@ struct Palette {
 
   let bg, surface, strong, field, raised, edge, text, text2, text3, accent, mark, danger: Color
 
+  // So durchsichtig sind die Glasflaechen, aus den Einstellungen: 0 deckend, 1 ohne eigene Farbe.
+  static let glassStart = 0.7
+  var glass = Palette.glassStart
+
+  // base gilt bei der Vorgabe, clear ganz rechts am Regler.
+  func cover(_ base: Double, clear: Double) -> Double {
+    let from = Palette.glassStart
+    if glass <= from { return 1 - (1 - base) * max(0, glass) / from }
+    return base + (clear - base) * (min(1, glass) - from) / (1 - from)
+  }
+
   static let markPair = Pair(0x3F4A52, 0xB9C3CA)
   static let privat = Palette(nil)
   static let dangerPair = Pair(0xA3231A, 0xFFA59C)

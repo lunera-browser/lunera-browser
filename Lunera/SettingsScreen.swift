@@ -5,6 +5,7 @@ struct SettingsScreen: View {
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   @Environment(\.glassy) private var glassy
+  @Environment(\.glassReady) private var glassReady
   @State private var asking = false
   @State private var cleared = false
 
@@ -28,6 +29,7 @@ struct SettingsScreen: View {
             }
             label(s.t("Hintergrund der Startseite", "Start page background")).padding(.top, 8)
             Segments(options: backdrops, value: $s.backdrop)
+            if glassReady { GlassSlider().padding(.top, 8) }
           }
           #if !targetEnvironment(macCatalyst)
           if Pad.on {
@@ -134,6 +136,41 @@ struct SettingsScreen: View {
     .buttonStyle(.plain)
     .accessibilityLabel(name)
     .accessibilityAddTraits(on ? .isSelected : [])
+  }
+}
+
+// Leisten werden bis ganz rechts klarer. Boegen, Menue und Tab-Uebersicht nur bis zur Vorgabe, sonst waere die Schrift nicht mehr sicher lesbar.
+private struct GlassSlider: View {
+  @EnvironmentObject private var s: Settings
+  @Environment(\.palette) private var p
+  @Environment(\.glassy) private var glassy
+
+  private var value: String { s.glass > 0 ? "\(Int((s.glass * 100).rounded())) %" : s.t("Aus", "Off") }
+
+  // Fuenferschritte. Mit step zeichnet iOS 26 Striche unter den Regler.
+  private var place: Binding<Double> {
+    Binding(get: { s.glass }, set: { v in
+      let next = (v * 20).rounded() / 20
+      if next != s.glass { s.glass = next }
+    })
+  }
+
+  var body: some View {
+    VStack(spacing: 0) {
+      HStack {
+        Text("Liquid Glass")
+        Spacer(minLength: 8)
+        Text(value)
+      }
+      .typo(.meta).foregroundStyle(p.text2)
+      .accessibilityHidden(true)
+      Slider(value: place, in: 0...1)
+        .tint(glassy ? GlassTint.accent(p) : p.accent)
+        .frame(minHeight: 44)
+        .accessibilityLabel("Liquid Glass")
+        .accessibilityValue(value)
+        .accessibilityIdentifier("glas")
+    }
   }
 }
 

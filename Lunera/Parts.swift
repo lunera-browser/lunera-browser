@@ -71,6 +71,8 @@ struct SheetHeader<Extra: View>: View {
   @Environment(\.panelClose) private var panelClose
   let title: String
   var height: CGFloat = 56
+  // Schliesst anders als das System, wenn gesetzt.
+  var leave: (() -> Void)?
   @ViewBuilder let extra: Extra
 
   var body: some View {
@@ -79,7 +81,7 @@ struct SheetHeader<Extra: View>: View {
         .accessibilityAddTraits(.isHeader)
       Spacer(minLength: 8)
       extra
-      IconButton("x", s.t("Schließen", "Close")) { if let panelClose { panelClose() } else { dismiss() } }
+      IconButton("x", s.t("Schließen", "Close")) { if let c = panelClose ?? leave { c() } else { dismiss() } }
         .accessibilityIdentifier("schliessen")
     }
     .padding(.leading, 16)

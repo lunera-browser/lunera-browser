@@ -21,6 +21,7 @@ enum Demo {
       if let l = env["LUNERA_TINT"] { defaults.set(l, forKey: "tint") }
       if let l = env["LUNERA_BAR"] { defaults.set(l, forKey: "barLook") }
       if let l = env["LUNERA_PAD"] { defaults.set(l, forKey: "padLook") }
+      if let l = env["LUNERA_GLASS"].flatMap(Double.init) { defaults.set(l, forKey: "glass") }
       if env["LUNERA_TOP"] == "wide" { defaults.set(true, forKey: "topWide") }
     }
     let count = Int(env["LUNERA_COUNT"] ?? "0") ?? 0

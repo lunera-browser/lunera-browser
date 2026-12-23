@@ -183,6 +183,8 @@ struct Drop {
   struct Box: Equatable { var x: CGFloat, y: CGFloat, w: CGFloat, h: CGFloat, r: CGFloat }
 
   static let time = 1.2
+  // So viel schneller als gerechnet laeuft es ab. Der Weg bleibt gleich.
+  static let pace = 1.6
   var panel: Box?, field: Box?
   // Ab diesem Abstand fliessen die Glasflaechen zusammen.
   var near: CGFloat = 0
@@ -359,7 +361,7 @@ private struct PageHead: View {
 
   private func pop(_ delay: Double) -> AnyTransition {
     if still || panel == nil { return .identity }
-    let late: AnyTransition = drip.start == nil ? .identity : .opacity.animation(.easeOut(duration: 0.12).delay(delay))
+    let late: AnyTransition = drip.start == nil ? .identity : .opacity.animation(.easeOut(duration: 0.1).delay(delay / Drop.pace))
     return .asymmetric(insertion: late, removal: .opacity.animation(.easeOut(duration: 0.1)))
   }
 
@@ -371,7 +373,7 @@ private struct PageHead: View {
       let bar: CGRect = full ? Side.bar(size) : CGRect(x: left, y: 6, width: wide, height: 38)
       ZStack(alignment: .topLeading) {
         TimelineView(.animation(minimumInterval: nil, paused: drip.start == nil)) { now in
-          HeadGlass(tab: tab, z: drip.start.map { now.date.timeIntervalSince($0) } ?? Drop.time, closing: !open,
+          HeadGlass(tab: tab, z: drip.start.map { now.date.timeIntervalSince($0) * Drop.pace } ?? Drop.time, closing: !open,
                     panel: panel.map { glass($0, g.size.height) }, field: bar, knob: full ? bar.minX + 24 : nil)
         }
         // Knoepfe bleiben fuer den Finger 44 hoch und ragen unsichtbar hinaus.
@@ -496,10 +498,11 @@ struct SideBar: View {
   let menu: (() -> Void)?
   // Alle Tabs gross ueber das ganze Fenster.
   let all: () -> Void
+  let history: () -> Void
   let edit: (Space) -> Void
 
   private func open(_ t: Tab) {
-    browser.select(t)
+    browser.show(t)
     done()
   }
 
@@ -510,10 +513,10 @@ struct SideBar: View {
           IconButton("sidebar", s.t("Seitenleiste ausblenden", "Hide sidebar"), action: hide)
             .accessibilityIdentifier("seitenleiste")
             .contextMenu { switcher }
-          Spacer(minLength: 0)
-        } else {
-          NewTabRow(short: true, done: done)
         }
+        Spacer(minLength: 0)
+        IconButton("history", s.t("Verlauf zeigen", "Show history"), action: history)
+          .accessibilityIdentifier("verlauf")
         PrivateButton(done: done)
         IconButton("sheets", s.t("Alle Tabs zeigen", "Show all tabs"), action: all)
           .accessibilityIdentifier("alle-tabs")
@@ -526,14 +529,14 @@ struct SideBar: View {
       }
       .frame(height: 46)
       .padding(.top, 6).padding(.bottom, 4)
-      if hide != nil { NewTabRow(done: done).padding(.bottom, 2) }
+      NewTabRow(done: done).padding(.bottom, 2)
       ScrollViewReader { scroll in
         Group { if cards { grid } else { list } }
           .onAppear { if let c = browser.current { scroll.scrollTo(c.id, anchor: .center) } }
           .onChange(of: browser.current?.id) { id in if let id { scroll.scrollTo(id) } }
           .id(browser.spaceID)
       }
-      SpaceSlider(shift: 0, edit: edit)
+      SpaceSlider(edit: edit)
         .frame(height: 46)
         .padding(.top, 10)
     }
@@ -557,13 +560,11 @@ struct SideBar: View {
           .listRowInsets(EdgeInsets(top: 1, leading: 0, bottom: 1, trailing: 0))
           .listRowSeparator(.hidden)
           .listRowBackground(Color.clear)
-          .swipeActions(edge: .trailing) {
-            Button(s.t("Schließen", "Close"), role: .destructive) { browser.close(t) }
-          }
       }
     }
     .listStyle(.plain)
     .scrollContentBackground(.hidden)
+    .scrollBounceBehavior(.basedOnSize)
     .environment(\.defaultMinListRowHeight, 44)
   }
 
@@ -577,6 +578,7 @@ struct SideBar: View {
       }
       .padding(3)
     }
+    .scrollBounceBehavior(.basedOnSize)
     .padding(.horizontal, -3)
   }
 }
@@ -586,20 +588,17 @@ private struct NewTabRow: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
-  // Neben zwei Knoepfen ist fuer den langen Namen kein Platz.
-  var short = false
   let done: () -> Void
 
   var body: some View {
     let name = browser.isPrivate ? s.t("Neuer privater Tab", "New private tab") : s.t("Neuer Tab", "New tab")
-    let word = short && browser.isPrivate ? s.t("Privater Tab", "Private tab") : name
     Button {
       browser.addTab()
       done()
     } label: {
       HStack(spacing: 12) {
         Icon("plus", size: 20).frame(width: 24)
-        Text(word).typo(.body).lineLimit(1)
+        Text(name).typo(.body).lineLimit(1)
         Spacer(minLength: 0)
       }
       .foregroundStyle(p.text)
@@ -626,12 +625,13 @@ private struct SideRow: View {
   let selected: Bool
   let open: () -> Void, close: () -> Void
   @State private var hover = false
+  @State private var swipe = Swipe()
 
   private var title: String { tab.url == nil ? s.t("Startseite", "Start page") : Address.title(tab.title, tab.url) }
 
   var body: some View {
     HStack(spacing: 0) {
-      Button(action: open) {
+      Button { if !swipe.busy { open() } } label: {
         HStack(spacing: 12) {
           SiteIcon(url: tab.url, size: 24)
           Text(title).typo(.body, selected ? .semibold : .regular).foregroundStyle(p.text).lineLimit(1)
@@ -644,8 +644,9 @@ private struct SideRow: View {
       .buttonStyle(.plain)
       .accessibilityLabel(title)
       .accessibilityAddTraits(selected ? .isSelected : [])
+      .accessibilityAction(named: s.t("Tab schließen", "Close tab"), close)
       if selected || hover {
-        Button(action: close) {
+        Button { if !swipe.busy { close() } } label: {
           Icon("x", size: 16).foregroundStyle(p.text).frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -655,6 +656,7 @@ private struct SideRow: View {
     .background(selected ? p.field : hover ? p.text.opacity(0.06) : .clear, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     .onHover { hover = $0 }
     .modifier(TabActions(tab: tab, close: close))
+    .modifier(SwipeAway(swipe: swipe, close: close))
   }
 }
 
@@ -756,7 +758,7 @@ struct SearchCard: View {
           .offset(y: low ? g.size.height - high - 10 : top)
       }
       .frame(width: g.size.width, height: g.size.height, alignment: .top)
-      .animation(still ? nil : .spring(response: 0.45, dampingFraction: 0.76), value: keys)
+      .animation(still ? nil : .spring(response: 0.34, dampingFraction: 0.78), value: keys)
     }
   }
 }

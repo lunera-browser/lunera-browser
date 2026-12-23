@@ -16,6 +16,7 @@ struct RootView: View {
   @State private var panel: Panel?
   @State private var next: Panel?
   @State private var showTabs = false
+  @State private var tabsSeen = false
   @State private var searching = false
   // Nur iPad: Fenster, geoeffnete Tabs, Menue am Knopf, Space aus der Seitenleiste.
   @State private var area = CGSize.zero
@@ -32,24 +33,24 @@ struct RootView: View {
   private var roomy: Bool { layout == .side && area.width >= 1000 && s.tabLook == .images }
   private var cards: Bool { roomy && s.sideWide }
 
-  private func move(_ change: () -> Void) { withAnimation(still ? nil : .easeOut(duration: 0.22), change) }
+  private func move(_ change: () -> Void) { withAnimation(still ? nil : .easeOut(duration: 0.17), change) }
 
   // Startseite und Hinweise ruecken nach, sobald der Tropfen unterwegs ist. Webseiten bleiben stehen.
   private func slide(_ on: Bool) {
     guard s.sideOpen != on else { return }
     let now = Date()
-    let ease: Animation = on ? Animation.easeOut(duration: 0.36).delay(0.2) : Animation.easeOut(duration: 0.34)
+    let ease: Animation = on ? Animation.easeOut(duration: 0.36 / Drop.pace).delay(0.2 / Drop.pace) : Animation.easeOut(duration: 0.34 / Drop.pace)
     withAnimation(still ? nil : ease) {
       s.sideOpen = on
       drip.start = still ? nil : now
     }
-    DispatchQueue.main.asyncAfter(deadline: .now() + Drop.time + 0.05) { if drip.start == now { drip.start = nil } }
+    DispatchQueue.main.asyncAfter(deadline: .now() + Drop.time / Drop.pace + 0.05) { if drip.start == now { drip.start = nil } }
   }
 
   private var reveal: AnyTransition {
     if still { return .identity }
     // Beim Start und beim Drehen steht der Inhalt sofort da.
-    let late: AnyTransition = drip.start == nil ? .identity : .opacity.animation(.easeOut(duration: 0.16).delay(0.4))
+    let late: AnyTransition = drip.start == nil ? .identity : .opacity.animation(.easeOut(duration: 0.12).delay(0.4 / Drop.pace))
     return .asymmetric(insertion: late, removal: .opacity.animation(.easeOut(duration: 0.07)))
   }
 
@@ -57,13 +58,29 @@ struct RootView: View {
     if let tab = browser.current { browser.previews.capture(tab) }
     menuOpen = false
     if open { move { open = false } }
-    showTabs = true
+    tabs(true)
+  }
+
+  // iOS schiebt eine volle Ansicht eine halbe Sekunde lang herein. Hier blendet sie nur kurz ein und aus.
+  private func tabs(_ on: Bool) {
+    if on {
+      if showTabs { tabsSeen = true } else { atOnce { showTabs = true } }
+      return
+    }
+    tabsSeen = false
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { if !tabsSeen { atOnce { showTabs = false } } }
+  }
+
+  private func showHistory() {
+    menuOpen = false
+    if open { move { open = false } }
+    panel = .history
   }
 
   private func overview() {
     if let tab = browser.current { browser.previews.capture(tab) }
     switch layout {
-    case .phone: showTabs = true
+    case .phone: tabs(true)
     case .side: slide(true)
     case .drawer, .corner: move { open = true }
     }
@@ -90,21 +107,21 @@ struct RootView: View {
   }
 
   private func sidebar(_ hide: @escaping () -> Void, done: @escaping () -> Void) -> some View {
-    SideBar(cards: cards, switchable: roomy, hide: s.topWide ? nil : hide, done: done, menu: layout == .side && !s.topWide ? menu : nil, all: showAll, edit: { editing = $0 })
+    SideBar(cards: cards, switchable: roomy, hide: s.topWide ? nil : hide, done: done, menu: layout == .side && !s.topWide ? menu : nil, all: showAll, history: showHistory, edit: { editing = $0 })
   }
 
   var body: some View {
     let p = browser.palette, layout = self.layout
     let corner: Corner? = layout == .corner ? (s.cornerLeft ? .left : .right) : nil
     let padMenu: PadMenu? = layout == .phone ? nil
-      : PadMenu(open: $menuOpen, go: { next = $0; menuOpen = false }, gone: menuGone)
+      : PadMenu(open: $menuOpen, go: { n in next = n; atOnce { menuOpen = false } }, gone: menuGone)
     ZStack {
       p.bg.ignoresSafeArea()
       if let tab = browser.current {
         TabScreen(tab: tab, layout: layout, side: sideWidth, panel: panelWidth, drip: drip, covered: open || (layout == .corner && searching), searching: searching,
                   search: { searching = true }, tabs: layout.header ? toggle : overview, menu: menu)
           // Bei der breiten Leiste schliesst der Knopf oben die Tabs wieder.
-          .accessibilityHidden(searching || (open && !(layout == .drawer && s.topWide)))
+          .accessibilityHidden(searching || showTabs || (open && !(layout == .drawer && s.topWide)))
       }
       if let w = sideWidth {
         SidePanel(width: w, glass: false, full: s.topWide) { sidebar({ slide(false) }, done: {}) }
@@ -112,7 +129,7 @@ struct RootView: View {
           .modifier(BarLight(dusk: panelDusk))
           .frame(maxWidth: .infinity, alignment: .leading)
           .transition(reveal)
-          .accessibilityHidden(searching)
+          .accessibilityHidden(searching || showTabs)
       }
       if open, layout == .drawer {
         DrawerShade(full: s.topWide)
@@ -136,7 +153,7 @@ struct RootView: View {
         }
       }
     }
-    .overlay(alignment: .bottom) { if !searching, !(open && layout == .corner) { notice } }
+    .overlay(alignment: .bottom) { if !searching, !(open && layout == .corner) { notice.accessibilityHidden(showTabs) } }
     .modifier(PrivateCover())
     .animation(.easeOut(duration: 0.15), value: searching)
     .background {
@@ -158,7 +175,13 @@ struct RootView: View {
     .environment(\.palette, p)
     .tint(p.accent)
     .fullScreenCover(isPresented: $showTabs) {
-      TabsScreen().modifier(PrivateCover()).modifier(MeasureBar()).environment(\.palette, p).tint(p.accent)
+      TabsScreen(leave: { tabs(false) })
+        .opacity(tabsSeen ? 1 : 0)
+        .animation(.easeOut(duration: 0.13), value: tabsSeen)
+        .allowsHitTesting(tabsSeen)
+        .onAppear { tabsSeen = true }
+        .presentationBackground(.clear)
+        .modifier(PrivateCover()).modifier(MeasureBar()).environment(\.palette, p).tint(p.accent)
     }
     .sheet(item: $panel, onDismiss: {
       if let n = next {
@@ -168,7 +191,7 @@ struct RootView: View {
     }) { which in
       Group {
         switch which {
-        case .menu: MenuSheet(go: { next = $0; panel = nil })
+        case .menu: MenuSheet(go: { n in next = n; atOnce { panel = nil } })
         case .history: LibraryScreen(start: .history)
         case .bookmarks: LibraryScreen(start: .bookmarks)
         case .downloads: LibraryScreen(start: .downloads)
@@ -206,6 +229,13 @@ struct RootView: View {
     }
     .modifier(AboveBar(layout: layout, side: sideWidth))
   }
+}
+
+// Ohne die Bewegung, mit der iOS Boegen und volle Ansichten schiebt.
+func atOnce(_ change: () -> Void) {
+  var t = Transaction()
+  t.disablesAnimations = true
+  withTransaction(t, change)
 }
 
 struct AboveBar: ViewModifier {
@@ -459,6 +489,9 @@ struct StartScreen: View {
         .scrollBounceBehavior(.basedOnSize)
       }
     }
+    .task(id: browser.isPrivate ? [] : store.shortcuts.map(\.url)) {
+      if !browser.isPrivate { browser.icons.want(store.shortcuts.map(\.url)) }
+    }
     .sheet(item: $draft) { d in
       BookmarkEditor(bookmark: d.mark, heading: d.mark == nil ? s.t("Neue Verknüpfung", "New shortcut") : s.t("Verknüpfung bearbeiten", "Edit shortcut")) { store.saveShortcut($0) }
         .data(browser).environment(\.palette, p).tint(p.accent)
@@ -540,7 +573,7 @@ struct StartScreen: View {
     return VStack(spacing: 8) {
       content()
         .frame(width: side, height: side)
-        .glass(RoundedRectangle(cornerRadius: Pad.on ? 16 : 10, style: .continuous), tint: p.field.opacity(GlassTint.tile), fallback: p.field)
+        .glass(RoundedRectangle(cornerRadius: Pad.on ? 16 : 10, style: .continuous), tint: p.field.opacity(GlassTint.tile(p)), fallback: p.field)
       Text(name).typo(.meta).foregroundStyle(p.text2).lineLimit(1)
     }
     .padding(.vertical, 8)
@@ -670,7 +703,7 @@ struct SearchScreen: View {
       .padding(.leading, 14)
       .padding(.trailing, 4)
       .frame(height: 50)
-      .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), tint: p.field.opacity(GlassTint.tile), fallback: p.field, interactive: false)
+      .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), tint: p.field.opacity(GlassTint.tile(p)), fallback: p.field, interactive: false)
       Button(action: close) {
         Text(s.t("Abbrechen", "Cancel")).typo(.body, .medium).foregroundStyle(p.text)
           .padding(.horizontal, 8).frame(minHeight: 44).contentShape(Rectangle())

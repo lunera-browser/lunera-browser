@@ -281,6 +281,30 @@ final class CoreTests: XCTestCase {
     }
   }
 
+  // Der Regler fuer das Glas: links deckend, rechts klar, in jeder Stellung lesbar.
+  func testGlasRegler() {
+    var p = Palette.of(.sturm)
+    XCTAssertEqual(BarTint.tint(p, dark: false, side: true), 0.22, accuracy: 0.001)
+    p.glass = 0
+    XCTAssertEqual(BarTint.tint(p, dark: false, side: true), 1, accuracy: 0.001)
+    p.glass = 1
+    XCTAssertEqual(BarTint.tint(p, dark: false, side: true), 0, accuracy: 0.001)
+    for base in Tint.allCases.map({ Palette.of($0) }) + [Palette.privat] {
+      var q = base
+      for step in 0...10 {
+        q.glass = Double(step) / 10
+        XCTAssertLessThan(BarTint.level(q, side: true), 160, "Schaltet zu frueh um")
+        for dark in [false, true] {
+          let text = q.textPair.value(dark: dark)
+          for side in [false, true] {
+            for g in BarTint.grounds(q, dark: dark, side: side) { XCTAssertGreaterThanOrEqual(text.contrast(g), 4.5) }
+          }
+          for g in GlassTint.bar.grounds(q, dark: dark) + GlassTint.sheet.grounds(q, dark: dark) { XCTAssertGreaterThanOrEqual(text.contrast(g), 4.5) }
+        }
+      }
+    }
+  }
+
   // Menue, Boegen und Tab-Uebersicht: lesbar ueber schwarzen, weissen und bunten Seiten, auch mit eigenen Farben.
   func testGlasBoegen() {
     let before = Palette.own
@@ -677,6 +701,20 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(b.tabs.map(\.id), [all[2].id])
   }
 
+  // Der Wechsel steht sofort, die schlafende Seite wacht kurz danach auf.
+  func testShowWakesLater() async throws {
+    let suite = UserDefaults(suiteName: "lunera-test")!
+    suite.removePersistentDomain(forName: "lunera-test")
+    let app = AppState(defaults: suite, directory: dir, caches: dir.appendingPathComponent("i"), dataStore: .nonPersistent())
+    let b = app.browser
+    let page = b.insertTab(after: b.current!, url: URL(string: "https://a.example/")!)
+    b.show(page)
+    XCTAssertTrue(b.current === page)
+    XCTAssertNil(page.view)
+    try await Task.sleep(nanoseconds: 500_000_000)
+    XCTAssertNotNil(page.view)
+  }
+
   func testRulesCompile() async throws {
     for (ads, trackers) in [(true, true), (true, false), (false, true)] {
       let json = try XCTUnwrap(BlockRules.json(ads: ads, trackers: trackers, allowed: ["example.org", "bücher.example", "localhost"]))
@@ -685,6 +723,21 @@ final class CoreTests: XCTestCase {
     }
     XCTAssertNil(BlockRules.json(ads: false, trackers: false, allowed: []))
     XCTAssertNil(BlockRules.cleanHost("bücher.example"))
+  }
+
+  // Symbole aus dem Quelltext einer Seite, die noch nie offen war.
+  func testIconLinks() throws {
+    let html = """
+    <LINK rel="stylesheet" href="a.css"><link href='/klein.png' rel='shortcut icon' sizes="32x32">
+    <link rel=icon href=bild.ico><link rel="apple-touch-icon" sizes="180x180" href="//cdn.example/gross.png?a=1&amp;b=2">
+    <link rel="icon" type="image/svg+xml" href="/zeichen.svg"><link rel="icon">
+    """
+    let page = try XCTUnwrap(URL(string: "https://www.a.example/start/"))
+    let links = SiteIcons.links(in: html, page: page)
+    XCTAssertEqual(links.map(\.h), ["https://www.a.example/klein.png", "https://www.a.example/start/bild.ico", "https://cdn.example/gross.png?a=1&b=2", "https://www.a.example/zeichen.svg"])
+    XCTAssertEqual(SiteIcons.candidates(links, page: page).map(\.absoluteString),
+                   ["https://cdn.example/gross.png?a=1&b=2", "https://www.a.example/klein.png", "https://www.a.example/start/bild.ico", "https://www.a.example/favicon.ico"])
+    XCTAssertTrue(SiteIcons.links(in: "", page: page).isEmpty)
   }
 
   func testIcons() {

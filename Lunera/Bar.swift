@@ -214,8 +214,11 @@ extension View {
 }
 
 private struct Floating: ViewModifier {
+  @Environment(\.palette) private var p
+
+  // Mit viel eigener Farbe schaltet das Glas die Schrift nicht mehr selbst um.
   func body(content: Content) -> some View {
-    content.modifier(BarGlass(shape: RoundedRectangle(cornerRadius: 20, style: .continuous)))
+    content.modifier(BarGlass(shape: RoundedRectangle(cornerRadius: 20, style: .continuous), cover: p.glass < Palette.glassStart ? .bar : nil))
   }
 }
 
@@ -322,7 +325,7 @@ struct PageBar: View {
 
   private func overview(_ side: CGFloat) -> some View {
     Button(action: tabs) {
-      TabsMark(count: browser.spaceTabs.count, color: browser.isPrivate ? p.accent : SpaceMark.color(browser.space.color, p))
+      TabsMark(count: browser.spaceTabs.count, color: browser.isPrivate ? BarTint.accent(p) : SpaceMark.color(browser.space.color, p))
         .frame(width: side, height: max(side, 44)).contentShape(Rectangle())
     }
     .buttonStyle(Press())
@@ -468,7 +471,7 @@ struct SpaceChoices: View {
 
 @MainActor
 enum Snap {
-  static func motion(_ still: Bool) -> Animation? { still ? nil : .spring(response: 0.32, dampingFraction: 0.86) }
+  static func motion(_ still: Bool) -> Animation? { still ? nil : .spring(response: 0.26, dampingFraction: 0.86) }
 
   static func go(_ browser: Browser, to index: Int, still: Bool) {
     let stops = browser.stops
@@ -476,7 +479,7 @@ enum Snap {
     let id = stops[max(0, min(stops.count - 1, index))]
     guard id != browser.spaceID else { return }
     UISelectionFeedbackGenerator().selectionChanged()
-    withAnimation(motion(still)) { browser.select(space: id) }
+    withAnimation(motion(still)) { browser.show(space: id) }
   }
 }
 
@@ -489,8 +492,6 @@ struct SpaceSlider: View {
   @Environment(\.accessibilityReduceMotion) private var still
   @GestureState(resetTransaction: Transaction(animation: .spring(response: 0.32, dampingFraction: 0.86))) private var drag: CGFloat = 0
   @State private var doomed: Space?
-  // Verschiebung durch Wischen ueber die Karten, in Plaetzen.
-  let shift: CGFloat
   // Rundung links oben, solange die Markierung ganz links liegt.
   var nest: CGFloat = 16
   let edit: (Space) -> Void
@@ -511,7 +512,7 @@ struct SpaceSlider: View {
     let stops = browser.stops
     let at = stops.firstIndex(of: browser.spaceID) ?? 0
     let last = CGFloat(max(0, stops.count - 1))
-    let place = still ? CGFloat(at) : min(max(CGFloat(at) + drag + shift, 0), last)
+    let place = still ? CGFloat(at) : min(max(CGFloat(at) + drag, 0), last)
     let low = Int(place), part = place - CGFloat(low)
     let wide = full(stops[low]) * (1 - part) + full(stops[min(low + 1, stops.count - 1)]) * part
     ScrollViewReader { scroll in
@@ -539,6 +540,7 @@ struct SpaceSlider: View {
           }
         }
       }
+      .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
       .clipShape(Pad.on ? AnyShape(RoundedRectangle(cornerRadius: 23, style: .continuous)) : AnyShape(NestShape(corner: nest)))
       .modifier(DeleteSpace(space: $doomed))
       .onAppear { scroll.scrollTo(browser.spaceID) }
@@ -672,7 +674,6 @@ struct TabsBar: View {
   @Environment(\.barSize) private var size
   @Environment(\.panelClose) private var panelClose
   @Environment(\.glassy) private var glassy
-  let shift: CGFloat
   let edit: (Space) -> Void, done: () -> Void
 
   var body: some View {
@@ -694,7 +695,7 @@ struct TabsBar: View {
 
   @ViewBuilder
   private func slider(_ nest: CGFloat) -> some View {
-    SpaceSlider(shift: shift, nest: nest, edit: edit)
+    SpaceSlider(nest: nest, edit: edit)
     AddButton(side: 46, radius: 16, titled: true, done: done)
   }
 

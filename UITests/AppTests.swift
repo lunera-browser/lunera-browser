@@ -437,13 +437,13 @@ final class AppTests: XCTestCase {
     shot(small + "spaces-viele" + tag)
     let grip = home.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
     grip.press(forDuration: 0.05, thenDragTo: grip.withOffset(CGVector(dx: 100, dy: 0)))
-    XCTAssertTrue(need(app.buttons["Reise nach Lissabon"]).isSelected, "Markierung laesst sich nicht ziehen")
+    let trip = need(app.buttons["Reise nach Lissabon"])
+    XCTAssertTrue(trip.isSelected, "Markierung laesst sich nicht ziehen")
     shot(small + "spaces-gezogen" + tag)
-    let area = app.windows.firstMatch
-    area.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.6))
-      .press(forDuration: 0.05, thenDragTo: area.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.6)))
+    let next = trip.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+    next.press(forDuration: 0.05, thenDragTo: next.withOffset(CGVector(dx: 50, dy: 0)))
     let long = need(button("Donaudampf"))
-    XCTAssertTrue(long.isSelected, "Wischen wechselt den Space nicht")
+    XCTAssertTrue(long.isSelected, "Markierung laesst sich nicht zum naechsten Space ziehen")
     shot(small + "spaces-langer-name" + tag)
     let last = need(app.buttons["Space 12"]), row = need(app.buttons["neuer-tab"]).frame
     for _ in 0..<10 where !last.isHittable || last.frame.maxX > row.minX {
@@ -460,6 +460,50 @@ final class AppTests: XCTestCase {
     needPrivate()
     shot(small + "leiste-privat" + tag)
     app.terminate()
+  }
+
+  // In der Uebersicht schliesst Wischen nach links den Tab. Kurz oder nach rechts gewischt bleibt er offen.
+  func testTabWischen() {
+    start(["LUNERA_COUNT": "4"])
+    need(app.buttons["tabs"]).tap()
+    need(text("5 Tabs"))
+    let tile = need(button("OpenStreetMap"))
+    func drag(_ x: CGFloat) {
+      let from = tile.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.6))
+      from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: x, dy: 0)), withVelocity: XCUIGestureVelocity(200), thenHoldForDuration: 0.2)
+    }
+    for x: CGFloat in [-25, 40] {
+      drag(x)
+      need(text("5 Tabs"))
+      XCTAssertTrue(tile.isHittable, "Kurzes Wischen schliesst oder oeffnet den Tab")
+    }
+    drag(-70)
+    need(text("4 Tabs"))
+    // Der Hinweis steht nur sieben Sekunden.
+    need(app.buttons["Rückgängig"]).tap()
+    need(text("5 Tabs"))
+    need(button("OpenStreetMap"))
+    shot("tabs-gewischt-zurueck")
+  }
+
+  // Verlauf aus der Tab-Uebersicht: Eine gewaehlte Seite schliesst beides, Schliessen fuehrt zu den Tabs zurueck.
+  func testTabVerlauf() {
+    start()
+    type(base + "/artikel")
+    firstPage("grünes Licht")
+    type(base + "/ohne")
+    need(text("Seite ohne Titel"))
+    need(app.buttons["tabs"]).tap()
+    need(app.buttons["verlauf"]).tap()
+    need(app.buttons["Verlauf löschen"])
+    shot("tabs-verlauf")
+    app.buttons["schliessen"].firstMatch.tap()
+    waitGone(app.buttons["Verlauf löschen"])
+    need(app.buttons["verlauf"]).tap()
+    need(app.buttons["Verlauf löschen"])
+    need(button("Polarlicht")).tap()
+    waitClosed()
+    need(text("grünes Licht"))
   }
 
   func testVieleBilder() {
@@ -508,6 +552,31 @@ final class AppTests: XCTestCase {
       Thread.sleep(forTimeInterval: 1)
       app.terminate()
     }
+  }
+
+  // Regler "Liquid Glass": ganz klar ueber einer bunten Seite, danach aus.
+  func testGlasRegler() { glasRegler() }
+
+  private func glasRegler(pad: Bool = false) {
+    start(["LUNERA_COUNT": "8", "LUNERA_GLASS": "1"])
+    let pre = (pad ? "pad-" : "") + "regler-"
+    type(base + "/bunt")
+    firstPage("Streifen 1")
+    shot(pre + "klar")
+    menu("Einstellungen")
+    let slider = app.sliders["glas"]
+    need(slider)
+    for _ in 0..<4 where !slider.isHittable { app.swipeUp(velocity: .slow) }
+    XCTAssertEqual(slider.value as? String, "100 %")
+    let end = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.96, dy: 0.5))
+    end.press(forDuration: 0.2, thenDragTo: slider.coordinate(withNormalizedOffset: CGVector(dx: -0.15, dy: 0.5)))
+    XCTAssertEqual(slider.value as? String, "Aus")
+    shot(pre + "einstellungen-aus")
+    close(); waitClosed()
+    shot(pre + "aus")
+    need(app.buttons[pad ? "alle-tabs" : "tabs"]).tap()
+    need(app.buttons["schliessen"].firstMatch)
+    shot(pre + "tabs-aus")
   }
 
   // Alles aus Glas: Startseite, Menue, Verlauf, Einstellungen, Tab-Uebersicht mit 60 Tabs und Space-Editor.
@@ -947,6 +1016,37 @@ final class AppTests: XCTestCase {
     shot("pad-breit-hoch")
     app.buttons["seitenleiste"].tap()
     need(app.buttons["tabs"])
+  }
+
+  // Der Verlauf steht auch in der Seitenleiste, bei der breiten Leiste oben ebenso.
+  func testPadVerlauf() throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_COUNT": "8", "LUNERA_TOP": "wide"])
+    need(app.buttons["neuer-tab"])
+    need(app.buttons["verlauf"]).tap()
+    need(app.buttons["Verlauf löschen"])
+    shot("pad-verlauf-seitenleiste")
+    close(); waitClosed()
+    need(app.buttons["alle-tabs"]).tap()
+    need(app.buttons["schliessen"])
+    shot("pad-tabs-verlauf-knopf")
+  }
+
+  // In der Seitenleiste reicht ein kurzer Wisch nach links.
+  func testPadWischen() throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_COUNT": "4"])
+    let row = need(button("OpenStreetMap"))
+    let from = row.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.5))
+    from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: -70, dy: 0)), withVelocity: XCUIGestureVelocity(200), thenHoldForDuration: 0.2)
+    need(app.buttons["Rückgängig"]).tap()
+    need(button("OpenStreetMap"))
+    shot("pad-gewischt-zurueck")
+  }
+
+  func testPadRegler() throws {
+    try onPad(.landscapeLeft)
+    glasRegler(pad: true)
   }
 
   func testPadUeberall() throws {

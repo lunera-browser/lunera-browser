@@ -9,6 +9,7 @@ final class SiteIcons: ObservableObject {
   private var memory: [String: UIImage] = [:]
   private var missing = Set<String>()
   private var loading = Set<String>()
+  private var asked: [String: Date] = [:]
   private let directory: URL
   private let session: URLSession = {
     let c = URLSessionConfiguration.ephemeral
@@ -74,6 +75,49 @@ final class SiteIcons: ObservableObject {
     }
   }
 
+  // Verknuepfungen, die noch nie geoeffnet wurden: Das Symbol kommt direkt von der Website, ohne Cookies und ohne fremden Dienst.
+  func want(_ urls: [URL]) {
+    for url in urls where url.scheme == "https" || url.scheme == "http" {
+      guard let key = Self.key(url), image(for: url) == nil, !loading.contains(key),
+            Date().timeIntervalSince(asked[key] ?? .distantPast) > 600 else { continue }
+      asked[key] = Date()
+      loading.insert(key)
+      Task { await find(url, key: key) }
+    }
+  }
+
+  private func find(_ url: URL, key: String) async {
+    var page = url, links: [Link] = []
+    var request = URLRequest(url: url)
+    // Manche Seiten antworten nur einem Browser.
+    request.setValue(Browser.desktopAgent, forHTTPHeaderField: "User-Agent")
+    if let (data, answer) = try? await session.data(for: request) {
+      page = answer.url ?? url
+      links = Self.links(in: String(decoding: data.prefix(400_000), as: UTF8.self), page: page)
+    }
+    await load(Self.candidates(links, page: page), key: key)
+  }
+
+  // Dasselbe wie das Skript oben, aber aus dem Quelltext gelesen.
+  static func links(in html: String, page: URL) -> [Link] {
+    func all(_ pattern: String, _ text: String) -> [[String]] {
+      guard let r = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return [] }
+      let t = text as NSString
+      return r.matches(in: text, range: NSRange(location: 0, length: t.length)).map { m in
+        (0..<m.numberOfRanges).map { m.range(at: $0).location == NSNotFound ? "" : t.substring(with: m.range(at: $0)) }
+      }
+    }
+    return all("<link\\b[^>]*>", html).compactMap { tag in
+      var found: [String: String] = [:]
+      for a in all("([a-z-]+)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'>]+))", tag[0]) { found[a[1].lowercased()] = a[2] + a[3] + a[4] }
+      let rel = (found["rel"] ?? "").lowercased().split(separator: " ")
+      let touch = rel.contains { $0.hasPrefix("apple-touch-icon") }
+      guard touch || rel.contains("icon"), let h = found["href"]?.replacingOccurrences(of: "&amp;", with: "&"),
+            let u = URL(string: h, relativeTo: page)?.absoluteURL else { return nil }
+      return Link(h: u.absoluteString, a: touch ? 1 : 0, s: Int((found["sizes"] ?? "").prefix { $0.isNumber }) ?? 0)
+    }
+  }
+
   private func load(_ urls: [URL], key: String) async {
     defer { loading.remove(key) }
     for u in urls {
@@ -93,6 +137,7 @@ final class SiteIcons: ObservableObject {
   func clear() {
     memory = [:]
     missing = []
+    asked = [:]
     try? FileManager.default.removeItem(at: directory)
     try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     version += 1

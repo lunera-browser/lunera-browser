@@ -40,14 +40,11 @@ struct TabsScreen: View {
   @Environment(\.corner) private var corner
   @Environment(\.dynamicTypeSize) private var typeSize
   @Environment(\.barSize) private var size
-  @Environment(\.accessibilityReduceMotion) private var still
   @Environment(\.glassy) private var glassy
   @State private var editing: Space?
-  @State private var swipe = Swipe()
-  @GestureState(resetTransaction: Transaction(animation: .spring(response: 0.32, dampingFraction: 0.86))) private var pull: CGFloat = 0
-
-  // Merkt sich, wann zuletzt gewischt wurde, damit das Loslassen keinen Tab oeffnet.
-  private final class Swipe { var last = Date.distantPast }
+  @State private var history = false
+  @State private var picked = false
+  var leave: (() -> Void)?
 
   private var title: String {
     let n = browser.spaceTabs.count
@@ -55,34 +52,13 @@ struct TabsScreen: View {
     return n == 1 ? "1 Tab" : s.t("\(n) Tabs", "\(n) tabs")
   }
 
-  private static func sideways(_ v: DragGesture.Value) -> Bool { abs(v.translation.width) > abs(v.translation.height) * 1.5 }
-
-  private var swipeSpaces: some Gesture {
-    DragGesture(minimumDistance: 24)
-      .updating($pull) { v, state, _ in if state != 0 || Self.sideways(v) { state = v.translation.width } }
-      .onChanged { v in if Self.sideways(v) { swipe.last = Date() } }
-      .onEnded { v in
-        if Self.sideways(v) || pull != 0 { swipe.last = Date() }
-        guard Self.sideways(v), abs(v.translation.width) > 70 || abs(v.predictedEndTranslation.width) > 160 else { return }
-        let at = browser.stops.firstIndex(of: browser.spaceID) ?? 0
-        Snap.go(browser, to: at + (v.translation.width < 0 ? 1 : -1), still: still)
-      }
-  }
-
-  private var swiping: Bool { pull != 0 || Date().timeIntervalSince(swipe.last) < 0.3 }
-
   private func finish() {
-    if let panelClose { panelClose() } else { dismiss() }
+    if let c = panelClose ?? leave { c() } else { dismiss() }
   }
 
   private func open(_ t: Tab) {
-    if swiping { return }
-    browser.select(t)
+    browser.show(t)
     finish()
-  }
-
-  private func close(_ t: Tab) {
-    if !swiping { browser.close(t) }
   }
 
   var body: some View {
@@ -90,7 +66,7 @@ struct TabsScreen: View {
       if panelClose != nil {
         // In der Ecke ist die ganze Flaeche schon Glas.
         VStack(spacing: 0) {
-          SheetHeader(title: title) { PrivateButton(done: finish) }
+          SheetHeader(title: title, leave: leave) { actions }
             .padding(corner == .left ? .trailing : .leading, 28)
             .padding(.top, 8)
           if glassy {
@@ -104,7 +80,7 @@ struct TabsScreen: View {
         // Kopf und Fuss schweben, die Tabs laufen darunter durch.
         tabs
           .safeAreaInset(edge: .top, spacing: 0) {
-            SheetHeader(title: title, height: 48) { PrivateButton(done: finish) }
+            SheetHeader(title: title, height: 48, leave: leave) { actions }
               .floating()
               .modifier(WindowCorner())
               .padding(.horizontal, 8).padding(.vertical, 4)
@@ -114,15 +90,33 @@ struct TabsScreen: View {
           .environment(\.glassCover, .bar)
       } else {
         VStack(spacing: 0) {
-          SheetHeader(title: title) { PrivateButton(done: finish) }.modifier(WindowCorner())
+          SheetHeader(title: title, leave: leave) { actions }.modifier(WindowCorner())
           tabs.safeAreaInset(edge: .bottom, spacing: 0) { foot }
         }
       }
     }
     .background { if panelClose == nil || !glassy { p.bg.ignoresSafeArea() } }
+    .background {
+      Color.clear.sheet(isPresented: $history, onDismiss: {
+        if picked {
+          picked = false
+          finish()
+        }
+      }) {
+        LibraryScreen(start: .history, opened: { picked = true })
+          .data(browser).environment(\.palette, p).environment(\.panelClose, nil).tint(p.accent)
+      }
+    }
     .sheet(item: $editing) { sp in
       SpaceEditor(space: sp).data(browser).environment(\.palette, p).environment(\.panelClose, nil).tint(p.accent)
     }
+  }
+
+  @ViewBuilder
+  private var actions: some View {
+    IconButton("history", s.t("Verlauf zeigen", "Show history")) { history = true }
+      .accessibilityIdentifier("verlauf")
+    PrivateButton(done: finish)
   }
 
   // Grund hinter der Uhrzeit. Faengt auch Beruehrungen neben den Knoepfen ab, dahinter liegen Tabs.
@@ -139,23 +133,20 @@ struct TabsScreen: View {
       Group { if s.tabLook == .images { grid } else { list } }
         .onAppear { if let c = browser.current { scroll.scrollTo(c.id, anchor: .center) } }
         .id(browser.spaceID)
-        .offset(x: still ? 0 : pull * 0.25)
-        .contentShape(Rectangle())
-        .simultaneousGesture(swipeSpaces, including: browser.isPrivate ? .subviews : .all)
     }
   }
 
   private var foot: some View {
     VStack(spacing: 0) {
       if browser.closed != nil { ClosedNotice().padding(.horizontal, 16).padding(.bottom, 8) }
-      TabsBar(shift: -pull / max(size.width, 1), edit: { editing = $0 }, done: finish)
+      TabsBar(edit: { editing = $0 }, done: finish)
     }
   }
 
   private var list: some View {
     List {
       ForEach(browser.spaceTabs) { t in
-        TabRow(tab: t, selected: t === browser.current, open: { open(t) }, close: { close(t) })
+        TabRow(tab: t, selected: t === browser.current, open: { open(t) }, close: { browser.close(t) })
         .id(t.id)
         .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
         .listRowSeparator(.hidden)
@@ -164,6 +155,7 @@ struct TabsScreen: View {
     }
     .listStyle(.plain)
     .scrollContentBackground(.hidden)
+    .scrollBounceBehavior(.basedOnSize)
     .environment(\.defaultMinListRowHeight, 44)
   }
 
@@ -175,12 +167,14 @@ struct TabsScreen: View {
     return ScrollView {
       LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 280 : large ? 220 : 150), spacing: large ? 16 : 12)], spacing: large ? 16 : 12) {
         ForEach(browser.spaceTabs) { t in
-          TabTile(tab: t, selected: t === browser.current, ring: ring, ratio: large || panelClose != nil ? 1.25 : 1.03, open: { open(t) }, close: { close(t) })
+          TabTile(tab: t, selected: t === browser.current, ring: ring, ratio: large || panelClose != nil ? 1.25 : 1.03, open: { open(t) }, close: { browser.close(t) })
           .id(t.id)
         }
       }
       .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 12)
     }
+    // Passt alles hinein, steht die Uebersicht fest.
+    .scrollBounceBehavior(.basedOnSize)
   }
 }
 
@@ -223,6 +217,54 @@ struct SpaceMark: View {
   }
 }
 
+// Merkt sich, ob gerade gewischt wird, damit das Loslassen keinen Tab oeffnet.
+final class Swipe {
+  var on = false, last = Date.distantPast
+  var busy: Bool { on || Date().timeIntervalSince(last) < 0.3 }
+}
+
+// Nach links wischen schliesst den Tab, ein kurzer Wisch reicht. Karte oder Zeile folgt dem Finger und fliegt hinaus.
+struct SwipeAway: ViewModifier {
+  @Environment(\.accessibilityReduceMotion) private var still
+  @GestureState(resetTransaction: Transaction(animation: .spring(response: 0.28, dampingFraction: 0.86))) private var pull: CGFloat = 0
+  @State private var thrown: CGFloat = 0
+  let swipe: Swipe, close: () -> Void
+
+  private static let enough: CGFloat = 44, flick: CGFloat = 110
+
+  private static func flat(_ v: DragGesture.Value) -> Bool { abs(v.translation.width) > abs(v.translation.height) }
+  // Nur nach links und deutlich waagerecht, sonst wird gescrollt.
+  private static func left(_ v: DragGesture.Value) -> Bool { v.translation.width < 0 && abs(v.translation.width) > abs(v.translation.height) * 1.5 }
+
+  func body(content: Content) -> some View {
+    let shift: CGFloat = pull + thrown
+    content
+      .opacity(max(0, 1 + Double(shift) / 260))
+      .offset(x: still ? 0 : shift)
+      .simultaneousGesture(away)
+      .onChange(of: pull) { v in
+        swipe.on = v != 0
+        swipe.last = Date()
+      }
+      .onAppear { thrown = 0 }
+      .zIndex(shift == 0 ? 0 : 1)
+  }
+
+  private var away: some Gesture {
+    // Auf dem Bildschirm gemessen, denn beim Scrollen wandert die Karte mit dem Finger mit.
+    DragGesture(minimumDistance: 12, coordinateSpace: .global)
+      .updating($pull) { v, state, _ in if state != 0 || Self.left(v) { state = min(-0.1, v.translation.width) } }
+      .onChanged { v in if Self.flat(v) { swipe.last = Date() } }
+      .onEnded { v in
+        if Self.flat(v) { swipe.last = Date() }
+        guard thrown == 0, Self.left(v), v.translation.width < -Self.enough || v.predictedEndTranslation.width < -Self.flick else { return }
+        if still { return close() }
+        withAnimation(.easeOut(duration: 0.14)) { thrown = -260 }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { withAnimation(.easeOut(duration: 0.18)) { close() } }
+      }
+  }
+}
+
 struct TabRow: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
@@ -230,17 +272,18 @@ struct TabRow: View {
   @ObservedObject var tab: Tab
   let selected: Bool
   let open: () -> Void, close: () -> Void
+  @State private var swipe = Swipe()
 
   private var title: String { tab.url == nil ? s.t("Startseite", "Start page") : Address.title(tab.title, tab.url) }
 
   var body: some View {
     HStack(spacing: 0) {
-      Button(action: open) {
+      Button { if !swipe.busy { open() } } label: {
         SiteRow(url: tab.url, title: title, detail: Address.display(tab.url))
       }
       .buttonStyle(.plain)
       .accessibilityAddTraits(selected ? .isSelected : [])
-      Button(action: close) {
+      Button { if !swipe.busy { close() } } label: {
         Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
       }
       .buttonStyle(.plain)
@@ -248,6 +291,7 @@ struct TabRow: View {
     }
     .background(selected ? p.strong : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     .modifier(TabActions(tab: tab))
+    .modifier(SwipeAway(swipe: swipe, close: close))
   }
 }
 
@@ -256,6 +300,7 @@ struct TabTile: View {
   @EnvironmentObject private var browser: Browser
   @EnvironmentObject private var previews: Previews
   @Environment(\.palette) private var p
+  @State private var swipe = Swipe()
   @ObservedObject var tab: Tab
   let selected: Bool
   var head: Color?, ring: Color?
@@ -263,10 +308,11 @@ struct TabTile: View {
   let open: () -> Void, close: () -> Void
 
   private var title: String { tab.url == nil ? s.t("Startseite", "Start page") : Address.title(tab.title, tab.url) }
+
   private var image: UIImage? { tab.url == nil || tab.failure != nil ? nil : previews.image(for: tab.id) }
 
   var body: some View {
-    Button(action: open) {
+    Button { if !swipe.busy { open() } } label: {
       VStack(spacing: 0) {
         Text(title).typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1)
           .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -281,7 +327,7 @@ struct TabTile: View {
     .accessibilityLabel([title, Address.display(tab.url)].filter { !$0.isEmpty }.joined(separator: ", "))
     .accessibilityAddTraits(selected ? .isSelected : [])
     .overlay(alignment: .topTrailing) {
-      Button(action: close) {
+      Button { if !swipe.busy { close() } } label: {
         Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
       }
       .buttonStyle(.plain)
@@ -294,6 +340,7 @@ struct TabTile: View {
       }
     }
     .modifier(TabActions(tab: tab))
+    .modifier(SwipeAway(swipe: swipe, close: close))
   }
 
   private var picture: some View {

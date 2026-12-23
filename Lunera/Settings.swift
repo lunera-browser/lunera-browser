@@ -38,6 +38,8 @@ final class Settings: ObservableObject {
   @Published var barLook: BarLook { didSet { store.set(barLook.rawValue, forKey: "barLook") } }
   // Flaeche hinter der Adresse in der Kurve.
   @Published var barField: Bool { didSet { store.set(barField, forKey: "barField") } }
+  // Regler fuer das Glas der Leisten, Menues und Boegen.
+  @Published var glass: Double { didSet { store.set(glass, forKey: "glass") } }
   @Published var tabLook: TabLook { didSet { store.set(tabLook.rawValue, forKey: "tabLook") } }
   // iPad: Aufteilung, Ecke der Kurve, Seitenleiste sichtbar und mit Karten.
   @Published var padLook: PadLook { didSet { store.set(padLook.rawValue, forKey: "padLook") } }
@@ -65,6 +67,7 @@ final class Settings: ObservableObject {
     pageText = PageText(rawValue: store.integer(forKey: "pageText")) ?? .normal
     barLook = BarLook.read(store.string(forKey: "barLook"), pad: Pad.on)
     barField = store.object(forKey: "barField") as? Bool ?? true
+    glass = max(0, min(1, store.object(forKey: "glass") as? Double ?? Palette.glassStart))
     tabLook = TabLook(rawValue: store.string(forKey: "tabLook") ?? "") ?? .images
     padLook = PadLook(rawValue: store.string(forKey: "padLook") ?? "") ?? .side
     cornerLeft = store.bool(forKey: "cornerLeft")

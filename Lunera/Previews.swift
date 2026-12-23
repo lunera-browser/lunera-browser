@@ -9,6 +9,8 @@ final class Previews: ObservableObject {
   private let cache = NSCache<NSString, UIImage>()
   private var secret: [UUID: UIImage] = [:]
   private var cached = Set<UUID>()
+  // Hier liegt nichts auf der Platte, dann wird nicht bei jedem Zeichnen wieder gesucht.
+  private var none = Set<UUID>()
   private let directory: URL
   private let queue = DispatchQueue(label: "lu.lunera.vorschau", qos: .utility)
 
@@ -23,7 +25,11 @@ final class Previews: ObservableObject {
     if let i = secret[id] { return i }
     let key = id.uuidString as NSString
     if let i = cache.object(forKey: key) { return i }
-    guard let i = UIImage(contentsOfFile: file(id).path) else { return nil }
+    if none.contains(id) { return nil }
+    guard let i = UIImage(contentsOfFile: file(id).path) else {
+      none.insert(id)
+      return nil
+    }
     cache.setObject(i, forKey: key)
     cached.insert(id)
     return i
@@ -31,6 +37,7 @@ final class Previews: ObservableObject {
 
   func put(_ image: UIImage, for id: UUID, secret isSecret: Bool) {
     version += 1
+    none.remove(id)
     if isSecret {
       secret[id] = image
       return
@@ -49,6 +56,7 @@ final class Previews: ObservableObject {
     secret = secret.filter { ids.contains($0.key) }
     for id in cached.subtracting(ids) { cache.removeObject(forKey: id.uuidString as NSString) }
     cached.formIntersection(ids)
+    none.formIntersection(ids)
     let names = Set(ids.map { $0.uuidString + ".jpg" }), folder = directory
     queue.async {
       let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []

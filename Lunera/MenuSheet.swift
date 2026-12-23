@@ -74,8 +74,12 @@ struct MenuSheet: View {
   private func row(_ icon: String, _ label: String, id: String? = nil, after: Bool = false, action: @escaping () -> Void) -> some View {
     Button {
       if after {
-        dismiss()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: action)
+        atOnce { dismiss() }
+        // Erst wenn das Menue weg ist, nimmt iOS das naechste Blatt an.
+        Task { @MainActor in
+          try? await Task.sleep(nanoseconds: 150_000_000)
+          if await Browser.freeController() != nil { action() }
+        }
       } else {
         action()
         if id == nil { dismiss() }

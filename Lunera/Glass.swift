@@ -7,7 +7,9 @@ enum GlassMode {
 
 extension EnvironmentValues {
   // Nicht vor iOS 26, nicht bei "Transparenz reduzieren" und nicht bei "Kontrast erhöhen".
-  var glassy: Bool { GlassMode.on && !accessibilityReduceTransparency && colorSchemeContrast == .standard }
+  var glassReady: Bool { GlassMode.on && !accessibilityReduceTransparency && colorSchemeContrast == .standard }
+  // Dazu darf der Regler in den Einstellungen nicht auf Aus stehen.
+  var glassy: Bool { glassReady && palette.glass > 0 }
 }
 
 struct GlassSurface<S: Shape>: ViewModifier {
@@ -19,11 +21,11 @@ struct GlassSurface<S: Shape>: ViewModifier {
   @ViewBuilder
   func body(content: Content) -> some View {
     if #available(iOS 26.0, *), glassy {
-      if let tint {
+      if let tint = tint ?? GlassTint.fixed(p, dark: scheme == .dark) {
         // Kleines Glas schaltet die Schrift ueber dunklem Grund selbst um. Mit fester Toenung waere sie dann unlesbar.
         content.environment(\.colorScheme, scheme).glassEffect(.regular.tint(tint).interactive(interactive), in: shape)
       } else {
-        content.glassEffect(.regular.tint(p.surface.opacity(0.3)).interactive(interactive), in: shape)
+        content.glassEffect(.regular.tint(p.surface.opacity(p.cover(0.3, clear: 0))).interactive(interactive), in: shape)
       }
     } else if let fill = fallback ?? (GlassMode.on ? p.surface : nil) {
       content.background(fill, in: shape)
@@ -77,8 +79,8 @@ struct BarGlass<S: Shape>: ViewModifier {
   private var tint: Color {
     let dark = scheme == .dark
     if let cover = cover ?? around { return cover.color(p, dark: dark) }
-    let bar = BarTint.tint(dark: dark, side: false)
-    return p.surface.opacity(bar + (BarTint.tint(dark: dark, side: true) - bar) * side)
+    let bar = BarTint.tint(p, dark: dark, side: false)
+    return p.surface.opacity(bar + (BarTint.tint(p, dark: dark, side: true) - bar) * side)
   }
 
   @ViewBuilder
@@ -100,12 +102,22 @@ enum GlassTint {
   // Leiste oder Menue: Schrift und Zeichen. Bogen: auch Nebentexte und Felder.
   case bar, sheet
 
-  static let well = 0.6, tile = 0.5, strong = 0.9
+  static let well = 0.6, strong = 0.9
+
+  static func tile(_ p: Palette) -> Double { p.cover(0.5, clear: 0.5) }
+
+  // Mit viel eigener Farbe darf kleines Glas die Schrift nicht mehr selbst umschalten.
+  static func fixed(_ p: Palette, dark: Bool) -> Color? { p.glass < Palette.glassStart ? GlassTint.bar.color(p, dark: dark) : nil }
 
   func ground(_ p: Palette) -> Pair { self == .bar ? p.surfacePair : p.bgPair }
 
-  // Nur so viel eigene Farbe, wie die Schrift braucht.
+  // Nur so viel eigene Farbe, wie die Schrift braucht. Der Regler kann mehr daraus machen, nie weniger.
   func amount(_ p: Palette, dark: Bool) -> Double {
+    let least = self.least(p, dark: dark)
+    return p.cover(least, clear: least)
+  }
+
+  private func least(_ p: Palette, dark: Bool) -> Double {
     let base = ground(p).value(dark: dark), field = p.fieldPair.value(dark: dark)
     let text = p.textPair.value(dark: dark), text2 = p.text2Pair.value(dark: dark)
     var f = dark ? 0.38 : 0.5
@@ -155,9 +167,10 @@ extension EnvironmentValues {
 
 enum BarTint {
   // Eigene Farbe auf dem Glas. Mehr deckt es zu, dann sieht es nicht mehr nach Glas aus.
-  static func tint(dark: Bool, side: Bool) -> Double {
-    if side { return dark ? 0.3 : 0.22 }
-    return dark ? 0.38 : 0.3
+  // Ohne eigene Farbe bleibt es lesbar, weil die Leiste dann frueher dunkel wird.
+  static func tint(_ p: Palette, dark: Bool, side: Bool) -> Double {
+    let base = side ? (dark ? 0.3 : 0.22) : (dark ? 0.38 : 0.3)
+    return p.cover(base, clear: 0)
   }
 
   // Glas ohne Toenung, gemessen an Bildern aus dem Simulator (iOS 26). Hell ueber schwarzer und weisser Seite, dazwischen gerechnet.
@@ -171,7 +184,9 @@ enum BarTint {
 
   // Dunkelstes Grau einer Seite, ueber dem dunkle Schrift auf dem hellen Glas sicher lesbar ist. Darunter wird die Leiste dunkel.
   static func level(_ p: Palette, side: Bool) -> Double {
-    let s = p.surfacePair.light, t = p.textPair.light, f = tint(dark: false, side: side)
+    let s = p.surfacePair.light, t = p.textPair.light, f = tint(p, dark: false, side: side)
+    // Mit genug eigener Farbe ist die Schrift auch ueber Schwarz lesbar, dann bleibt die Leiste hell.
+    if t.contrast(mix(bare(gray: 0), s, f)) >= 4.55 { return 0 }
     var v = Dusk.least
     while v < 255, t.contrast(mix(bare(gray: v), s, f)) < 4.55 { v += 1 }
     return v
@@ -179,7 +194,7 @@ enum BarTint {
 
   // Was hinter einem Zeichen der Leiste zu sehen ist: Glas ueber jeder Seite, bei der dieses Aussehen gilt, Flaeche, Feld.
   static func grounds(_ p: Palette, dark isDark: Bool, side: Bool = false) -> [RGBA] {
-    let s = p.surfacePair.value(dark: isDark), f = tint(dark: isDark, side: side)
+    let s = p.surfacePair.value(dark: isDark), f = tint(p, dark: isDark, side: side)
     let bases = isDark ? bareDark : [bare(gray: level(p, side: side)), bare(gray: 255)]
     return bases.map { mix($0, s, f) } + [s, p.fieldPair.value(dark: isDark)]
   }

@@ -15,7 +15,13 @@ struct LibraryScreen: View {
   @State private var asking = false
   @State private var editing: Bookmark?
 
-  init(start: Part) { _part = State(initialValue: start) }
+  // Meldet, dass eine Seite gewaehlt ist, damit auch die Tab-Uebersicht darunter zugeht.
+  private let opened: () -> Void
+
+  init(start: Part, opened: @escaping () -> Void = {}) {
+    _part = State(initialValue: start)
+    self.opened = opened
+  }
 
   private struct Day: Identifiable {
     let id: Date, name: String
@@ -30,6 +36,8 @@ struct LibraryScreen: View {
     f.setLocalizedDateFormatFromTemplate("EEEEdMMMMyyyy")
     var out: [Day] = []
     for v in store.history where q.isEmpty || Store.matches(q, v.title, v.url) {
+      // Meist gehoert der Eintrag zum selben Tag wie der davor, das spart den Kalender.
+      if let start = out.last?.id, v.date >= start, v.date < start.addingTimeInterval(82800) { out[out.count - 1].visits.append(v); continue }
       let d = cal.startOfDay(for: v.date)
       if out.last?.id == d { out[out.count - 1].visits.append(v); continue }
       let name = cal.isDateInToday(d) ? s.t("Heute", "Today") : cal.isDateInYesterday(d) ? s.t("Gestern", "Yesterday") : f.string(from: d)
@@ -177,6 +185,7 @@ struct LibraryScreen: View {
   private func row(_ url: URL, _ title: String, _ detail: String, delete: @escaping () -> Void) -> some View {
     Button {
       browser.open(url)
+      opened()
       dismiss()
     } label: {
       SiteRow(url: url, title: Address.title(title, url), detail: detail)

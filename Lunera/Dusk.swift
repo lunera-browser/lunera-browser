@@ -247,17 +247,17 @@ struct DuskWatch: ViewModifier {
   @Environment(\.palette) private var p
   @Environment(\.barSize) private var size
   @Environment(\.colorScheme) private var scheme
-  @Environment(\.colorSchemeContrast) private var contrast
-  @Environment(\.accessibilityReduceTransparency) private var solid
+  @Environment(\.glassy) private var glassy
   @ObservedObject var tab: Tab
   let layout: PadLayout, side: CGFloat?, covered: Bool
 
   private struct Key: Equatable { let tab: UUID, plan: Dusk.Plan }
 
   private var plan: Dusk.Plan {
-    guard GlassMode.on, scheme == .light, contrast == .standard, !solid, tab.url != nil, tab.failure == nil else { return Dusk.Plan() }
+    guard glassy, scheme == .light, tab.url != nil, tab.failure == nil else { return Dusk.Plan() }
     let zones = DuskWatch.zones(layout, size: size, look: s.barLook, full: s.topWide, left: s.cornerLeft, side: side, covered: covered)
-    return zones.isEmpty ? Dusk.Plan() : Dusk.Plan(zones: zones, level: BarTint.level(p, side: layout.header))
+    let level = BarTint.level(p, side: layout.header)
+    return zones.isEmpty || level == 0 ? Dusk.Plan() : Dusk.Plan(zones: zones, level: level)
   }
 
   func body(content: Content) -> some View {

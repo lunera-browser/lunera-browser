@@ -110,6 +110,33 @@ final class Browser: ObservableObject {
     persist()
   }
 
+  // Fuer Knoepfe: Zuerst wechselt die Ansicht, eine schlafende Seite wacht einen Moment spaeter auf. Das haelt sonst alles kurz an.
+  func show(_ tab: Tab) {
+    spaceID = tab.space
+    selected[tab.space] = tab.id
+    settle()
+  }
+
+  func show(space id: String) {
+    guard spaces.contains(where: { $0.id == id }) else { return }
+    spaceID = id
+    settle()
+  }
+
+  private func settle() {
+    guard let t = current, t.view == nil, t.url != nil else {
+      ensureTab()
+      persist()
+      return
+    }
+    Task { [weak self, weak t] in
+      try? await Task.sleep(nanoseconds: 160_000_000)
+      guard let self, let t, self.current === t else { return }
+      self.ensureTab()
+      self.persist()
+    }
+  }
+
   func newTab(_ url: URL? = nil) {
     let t = Tab(browser: self, url: url, space: spaceID)
     tabs.append(t)
@@ -117,7 +144,11 @@ final class Browser: ObservableObject {
   }
 
   var isPrivate: Bool { spaceID == Browser.privateID }
-  var palette: Palette { isPrivate ? .privat : .of(settings.tint) }
+  var palette: Palette {
+    var p: Palette = isPrivate ? .privat : .of(settings.tint)
+    p.glass = settings.glass
+    return p
+  }
   var spaceName: String { isPrivate ? settings.t("Privat", "Private") : name(space) }
 
   // Noch kein eigener Space angelegt: nichts zum Umschalten.
