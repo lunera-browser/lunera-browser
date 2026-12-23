@@ -64,6 +64,16 @@ enum Demo {
     let tabs = pages.map { TabRecord(id: UUID(), url: URL(string: $0.2), title: $0.1, space: $0.0) }
     var chosen: [String: UUID] = [home.id: start.id]
     for space in [trip.id, media.id] { chosen[space] = tabs.first { $0.space == space }?.id }
+    // Kurze Namen, damit die Filmtests sie nicht mit den Tabs verwechseln.
+    let tiles: [(String, String)] = [
+      ("Mars", "https://science.nasa.gov/mars/"),
+      ("Nat Geo", "https://www.nationalgeographic.com/"),
+      ("Maps", "https://www.google.com/maps/@38.7101,-9.1390,13z?hl=en"),
+      ("Spotify", "https://open.spotify.com/"),
+      ("YouTube", "https://www.youtube.com/@NASA/videos"),
+      ("GitHub", "https://github.com/lunera-browser/lunera-browser"),
+    ]
+    store.seed(history: [], bookmarks: tiles.compactMap { t in URL(string: t.1).map { Bookmark(url: $0, title: t.0) } })
     store.saveSession(Session(spaces: [home, trip, media], tabs: tabs + [start], current: home.id, selected: chosen))
     store.flush()
   }

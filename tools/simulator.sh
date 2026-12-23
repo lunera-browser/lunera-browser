@@ -20,6 +20,8 @@ rt=$(bash tools/laufzeit.sh); echo "Simulator: $rt"; [ -n "$rt" ] || { xcrun sim
 typ=com.apple.CoreSimulator.SimDeviceType.iPhone-17
 . tools/tests.sh; zuerst=("${iphone_zuerst[@]}"); dann=("${iphone_dann[@]}"); film_test=testGlasFilm
 if [ "$art" = ipad ]; then typ=$(bash tools/ipad.sh); zuerst=("${ipad_zuerst[@]}"); dann=("${ipad_dann[@]}"); film_test=testPadGlasFilm; fi
+# Sonst gilt die Tastatur des Macs als angeschlossen und die Bildschirmtastatur bleibt weg.
+defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 geraet=$(xcrun simctl create Lunera-Bilder "$typ" "$rt") || exit 1
 python3 demo/server.py 8080 >"$ziel/log/server.log" 2>&1 & server=$!
 { xcrun simctl boot "$geraet"; lim 400 xcrun simctl bootstatus "$geraet" -b >/dev/null

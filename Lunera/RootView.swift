@@ -450,7 +450,8 @@ struct StartScreen: View {
 
   var body: some View {
     GeometryReader { g in
-      let room: CGFloat = max(200, min(620, g.size.width - 32 - 2 * side))
+      // Ohne Suchfeld ist es das iPad, dort ist Platz fuer breitere Reihen.
+      let room: CGFloat = max(200, min(search == nil ? 620 : 520, g.size.width - 32 - 2 * side))
       let head: CGFloat = g.size.height > 420 ? 0.26 : (search == nil ? 0.2 : 0.08)
       ZStack {
         if s.backdrop == .stars { Stars() }
@@ -483,10 +484,11 @@ struct StartScreen: View {
 
   // Wenige Kacheln stehen mittig, viele fuellen die Zeilen.
   private func tiles(_ room: CGFloat) -> some View {
-    let fit = max(2, min(6, Int(room / 92)))
+    let phone = search != nil, gap: CGFloat = phone ? 4 : 8
+    let fit = phone ? 4 : max(2, min(6, Int(room / 92)))
     let count = min(fit, store.shortcuts.count + 1)
-    let cell: CGFloat = min(104, room / CGFloat(fit) - 8)
-    return LazyVGrid(columns: Array(repeating: GridItem(.fixed(cell), spacing: 8, alignment: .top), count: count), spacing: 8) {
+    let cell: CGFloat = phone ? (room - 12) / 4 : min(104, room / CGFloat(fit) - 8)
+    return LazyVGrid(columns: Array(repeating: GridItem(.fixed(cell), spacing: gap, alignment: .top), count: count), spacing: 8) {
       ForEach(store.shortcuts) { b in tile(b) }
       Button { draft = Draft() } label: {
         face(s.t("Hinzufügen", "Add")) { Icon("plus", size: 24).foregroundStyle(p.text2) }

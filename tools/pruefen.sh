@@ -3,6 +3,8 @@
 set -uo pipefail
 log=aus/log; bilder="$PWD/aus/bilder"; . tools/tests.sh
 rt=$(bash tools/laufzeit.sh)
+# Sonst gilt die Tastatur des Macs als angeschlossen und die Bildschirmtastatur bleibt weg.
+defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 neu() { xcrun simctl create "$1" "$2" "$rt"; }
 haupt=$(neu Lunera-Test com.apple.CoreSimulator.SimDeviceType.iPhone-17)
 klein=$(neu Lunera-Klein com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation) || klein=
