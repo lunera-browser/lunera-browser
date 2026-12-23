@@ -13,7 +13,7 @@ struct SettingsScreen: View {
       SheetHeader(title: s.t("Einstellungen", "Settings"))
       ScrollView {
         VStack(alignment: .leading, spacing: 32) {
-          group(s.t("Aussehen", "Appearance")) {
+          group(s.t("Design", "Design")) {
             label(s.t("Hell oder dunkel", "Light or dark"))
             Segments(options: [(.auto, s.t("Automatisch", "Automatic")), (.light, s.t("Hell", "Light")), (.dark, s.t("Dunkel", "Dark"))], value: $s.look)
             label(s.t("Farbton", "Color")).padding(.top, 8)

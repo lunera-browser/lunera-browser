@@ -20,7 +20,7 @@ struct MenuSheet: View {
           }
           row("upload", s.t("Seite teilen", "Share page"), after: true) { browser.share(url) }
           row("search", s.t("Auf der Seite suchen", "Find on page"), after: true) { tab.find() }
-          row("monitor", tab.desktop ? s.t("Mobile Website", "Mobile website") : s.t("Desktop-Website", "Desktop website")) {
+          row("monitor", tab.desktop ? s.t("Mobile Ansicht", "Mobile site") : s.t("Computer-Ansicht", "Desktop site")) {
             tab.setDesktop(!tab.desktop)
           }
           if s.blockAds || s.blockTrackers, BlockRules.cleanHost(url.host) != nil {
