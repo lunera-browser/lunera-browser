@@ -57,6 +57,17 @@ enum Address {
     return c.url
   }
 
+  // Erste Webadresse aus einem kopierten Text.
+  static func pick(from text: String) -> URL? {
+    let s = String(text.prefix(5000)).trimmingCharacters(in: .whitespacesAndNewlines)
+    if !s.contains(where: \.isWhitespace), let u = resolve(s), !isSearch(u, for: s) { return u }
+    let find = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue)
+    let hits = find?.matches(in: s, range: NSRange(s.startIndex..., in: s)) ?? []
+    return hits.lazy.compactMap(\.url).first { ["http", "https"].contains($0.scheme?.lowercased() ?? "") }
+  }
+
+  private static func isSearch(_ u: URL, for s: String) -> Bool { u == search(s) }
+
   private static func hostPart(_ s: String) -> String? {
     let end = s.firstIndex { "/?#".contains($0) } ?? s.endIndex
     var host = String(s[..<end])

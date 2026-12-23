@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import WebKit
 
 enum Panel: String, Identifiable {
@@ -426,6 +427,7 @@ struct SearchScreen: View {
   @State private var text = ""
   @State private var original = ""
   @State private var hits: [Store.Hit] = []
+  @State private var copied = false
 
   init(tab: Tab, filled: @escaping (Bool) -> Void = { _ in }, close: @escaping () -> Void) {
     self.tab = tab
@@ -437,6 +439,15 @@ struct SearchScreen: View {
   }
 
   private var query: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+  // Erkennt nur, dass eine Adresse kopiert ist. Gelesen wird sie erst beim Antippen.
+  private func lookForCopied() {
+    let wanted: Set<UIPasteboard.DetectionPattern> = [.probableWebURL]
+    UIPasteboard.general.detectPatterns(for: wanted) { result in
+      let found = ((try? result.get()) ?? []).contains(.probableWebURL)
+      DispatchQueue.main.async { copied = found }
+    }
+  }
 
   private func go(_ url: URL?) {
     guard let url else { return }
@@ -471,6 +482,17 @@ struct SearchScreen: View {
       .padding(.leading, 12).padding(.trailing, 4).padding(.vertical, 8)
       ScrollView {
         LazyVStack(spacing: 0) {
+          if copied, query.isEmpty || text == original {
+            Button { go(Address.pick(from: UIPasteboard.general.string ?? UIPasteboard.general.url?.absoluteString ?? "")) } label: {
+              HStack(spacing: 12) {
+                Icon("copy", size: 20).foregroundStyle(p.text2).frame(width: 22)
+                Text(s.t("Kopierte Adresse öffnen", "Open copied address")).typo(.body).foregroundStyle(p.text)
+                Spacer(minLength: 0)
+              }
+              .padding(.horizontal, 12).frame(minHeight: 52).contentShape(Rectangle())
+            }
+            .buttonStyle(Press())
+          }
           if !query.isEmpty, text != original {
             Button { go(Address.search(query)) } label: {
               HStack(spacing: 12) {
@@ -498,6 +520,7 @@ struct SearchScreen: View {
       .scrollDismissesKeyboard(.interactively)
     }
     .background(p.bg.ignoresSafeArea())
+    .onAppear(perform: lookForCopied)
     .onChange(of: text) { t in
       hits = t == original ? [] : store.suggestions(t)
       filled(!query.isEmpty && t != original)

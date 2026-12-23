@@ -42,6 +42,14 @@ final class CoreTests: XCTestCase {
     }
   }
 
+  func testCopied() {
+    XCTAssertEqual(Address.pick(from: "Schau mal: https://lunera.lu/download bis dann")?.absoluteString, "https://lunera.lu/download")
+    XCTAssertEqual(Address.pick(from: " lunera.lu \n")?.absoluteString, "https://lunera.lu")
+    XCTAssertNil(Address.pick(from: "nur ein Satz"))
+    XCTAssertNil(Address.pick(from: "wort"))
+    XCTAssertNil(Address.pick(from: ""))
+  }
+
   func testTitles() {
     XCTAssertEqual(Address.title("", URL(string: "https://www.example.org/x")), "example.org")
     XCTAssertEqual(Address.title(nil, URL(string: "http://localhost:8080/")), "localhost:8080")
