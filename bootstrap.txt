@@ -1,0 +1,151 @@
+ERROR: Cannot install pyyaml==6.0.3 because these package versions have conflicting dependencies.
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+
+ERROR: Cannot install pyyaml==6.0.3 because these package versions have conflicting dependencies.
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+
+Creating the 'build' site at /Users/runner/mozbuild/srcdirs/lunera-browser-3019f4c834bc/_virtualenvs/build
+Setting up artifact clang.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/2a7af7c8583d2c2e-public%2Fbuild%2Fclang.tar.zst
+Downloading... 0.0 %
+Downloading... 7.4 %
+Downloading... 11.1 %
+Downloading... 18.6 %
+Downloading... 22.3 %
+Downloading... 26.0 %
+Downloading... 33.4 %
+Downloading... 37.1 %
+Downloading... 40.9 %
+Downloading... 48.3 %
+Downloading... 52.0 %
+Downloading... 55.7 %
+Downloading... 63.1 %
+Downloading... 66.9 %
+Downloading... 70.6 %
+Downloading... 78.0 %
+Downloading... 81.7 %
+Downloading... 85.4 %
+Downloading... 92.9 %
+Downloading... 96.6 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/clang.tar.zst"
+Setting up artifact sccache.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/6122e462001fc73e-public%2Fbuild%2Fsccache.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/sccache.tar.zst"
+Setting up artifact cbindgen.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/ae704180cfa2b078-public%2Fbuild%2Fcbindgen.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/cbindgen.tar.zst"
+Setting up artifact node.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/9e32a6b4599adcce-public%2Fbuild%2Fnode.tar.zst
+Downloading... 0.0 %
+Downloading... 42.7 %
+Downloading... 85.4 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/node.tar.zst"
+Setting up artifact nasm.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/d23da33db20474dd-public%2Fbuild%2Fnasm.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/nasm.tar.zst"
+Setting up artifact sysroot-wasm32-wasi.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/06b2a0b21167c36b-public%2Fbuild%2Fsysroot-wasm32-wasi.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/sysroot-wasm32-wasi.tar.zst"
+Setting up artifact dump_syms.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/1e479bd7f2431a34-public%2Fbuild%2Fdump_syms.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/dump_syms.tar.zst"
+Setting up artifact onnxruntime-x86_64-apple-darwin.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/fa38c57efb230b78-public%2Fbuild%2Fonnxruntime-x86_64-apple-darwin.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/onnxruntime-x86_64-apple-darwin.tar.zst"
+Setting up artifact fix-stacks.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/658176f908be4fa0-public%2Fbuild%2Ffix-stacks.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/fix-stacks.tar.zst"
+Setting up artifact minidump-stackwalk.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/74727f22756c0958-public%2Fbuild%2Fminidump-stackwalk.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/minidump-stackwalk.tar.zst"
+Setting up artifact samply.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/86e0347a79a74520-public%2Fbuild%2Fsamply.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/samply.tar.zst"
+Setting up artifact profiler-node-tools.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/25d1d816585460e9-public%2Fbuild%2Fprofiler-node-tools.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/profiler-node-tools.tar.zst"
+Setting up artifact clang-tidy.tar.zst
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/ebe654a7306edd4d-public%2Fbuild%2Fclang-tidy.tar.zst
+Downloading... 0.0 %
+Downloading... 27.5 %
+Downloading... 55.1 %
+Downloading... 82.6 %
+Downloading... 100.0 %
+untarring "/Users/runner/mozbuild/clang-tools/clang-tidy.tar.zst"
+Setting up artifact rustc-dist-toolchain.tar.xz
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/bcc8d0613fd8c910-public%2Fbuild%2Frustc-dist-toolchain.tar.xz
+Downloading... 0.0 %
+Downloading... 7.3 %
+Downloading... 12.2 %
+Downloading... 17.1 %
+Downloading... 22.0 %
+Downloading... 26.9 %
+Downloading... 31.8 %
+Downloading... 36.7 %
+Downloading... 41.6 %
+Downloading... 46.5 %
+Downloading... 51.4 %
+Downloading... 56.3 %
+Downloading... 61.2 %
+Downloading... 66.0 %
+Downloading... 70.9 %
+Downloading... 75.8 %
+Downloading... 80.7 %
+Downloading... 85.6 %
+Downloading... 90.5 %
+Downloading... 95.4 %
+Downloading... 100.0 %
+Setting up artifact clang-dist-toolchain.tar.xz
+Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/c5cc43de16e9a399-public%2Fbuild%2Fclang-dist-toolchain.tar.xz
+Downloading... 0.0 %
+Downloading... 27.0 %
+Downloading... 53.9 %
+Downloading... 80.9 %
+Downloading... 100.0 %
+Creating local state directory: /Users/runner/mozbuild/srcdirs/lunera-browser-3019f4c834bc
+Creating the 'mach' site at /Users/runner/mozbuild/srcdirs/lunera-browser-3019f4c834bc/_virtualenvs/mach
+
+The conflict is caused by:
+    The user requested pyyaml==6.0.3
+    The user requested (constraint) pyyaml==6.0.5
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+
+Could not install pyyaml, so faster native loading is disabled. Continuing.
+Creating the 'common' site at /Users/runner/mozbuild/srcdirs/lunera-browser-3019f4c834bc/_virtualenvs/common
+
+The conflict is caused by:
+    The user requested pyyaml==6.0.3
+    The user requested (constraint) pyyaml==6.0.5
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+
+Could not install pyyaml, so faster native loading is disabled. Continuing.
