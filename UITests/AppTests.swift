@@ -943,8 +943,9 @@ final class AppTests: XCTestCase {
 
   private func fixedField(_ fixed: CGRect, _ why: String) {
     let now = need(app.buttons["adressfeld"]).frame
-    // Der Text steht mittig. Die Flaeche zum Antippen reicht auf der leeren Seite 88 Punkte weiter nach rechts, ihre Mitte also 44.
-    XCTAssertEqual(now.midX, app.windows.firstMatch.frame.midX, accuracy: 46, why)
+    // Das Feld reicht von Zurueck bis Neu laden. Die Adresse allein liegt darin nicht mittig.
+    let first = need(app.buttons["zurueck"]).frame, last = need(app.buttons["Neu laden"]).frame
+    XCTAssertEqual((first.minX + last.maxX) / 2, app.windows.firstMatch.frame.midX, accuracy: 2, why + ", Adresse \(now), vorher \(fixed)")
     XCTAssertEqual(now.minX, fixed.minX, accuracy: 1, why)
     XCTAssertEqual(now.width, fixed.width, accuracy: 1, why)
     XCTAssertEqual(now.minY, fixed.minY, accuracy: 1, why)
@@ -995,9 +996,9 @@ final class AppTests: XCTestCase {
     need(app.buttons["tabs"])
     waitGone(app.buttons["seitenleiste"])
     Thread.sleep(forTimeInterval: 1.5)
+    shot("pad-quer-ohne-leiste" + tag)
     fixedField(fixed, "Suchleiste bewegt sich beim Einklappen")
     XCTAssertEqual(app.webViews.firstMatch.frame, page, "Seite verschiebt sich beim Einklappen")
-    shot("pad-quer-ohne-leiste" + tag)
   }
 
   // Tabs als Karten, alle Tabs gross, Menue.
