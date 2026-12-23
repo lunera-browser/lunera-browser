@@ -48,7 +48,7 @@ struct RootView: View {
     if still { return .identity }
     // Beim Start und beim Drehen steht der Inhalt sofort da.
     let late: AnyTransition = drip.start == nil ? .identity : .opacity.animation(.easeOut(duration: 0.16).delay(0.4))
-    return .asymmetric(insertion: late, removal: .opacity.animation(.easeOut(duration: 0.12)))
+    return .asymmetric(insertion: late, removal: .opacity.animation(.easeOut(duration: 0.07)))
   }
 
   private func showAll() {
