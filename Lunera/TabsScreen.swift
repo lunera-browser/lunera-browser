@@ -1,17 +1,33 @@
 import SwiftUI
 
-// Steht immer oben neben dem Schliessen, auch wenn es schon private Tabs gibt.
+// Steht immer oben neben dem Schliessen. Schaltet Inkognito ein und aus, offene private Tabs warten solange.
 struct PrivateButton: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
+  @Environment(\.accessibilityReduceMotion) private var still
   let done: () -> Void
 
+  private var label: String {
+    if browser.isPrivate { return s.t("Private Tabs verlassen", "Leave private tabs") }
+    return browser.hasPrivate ? s.t("Private Tabs zeigen", "Show private tabs") : s.t("Neuer privater Tab", "New private tab")
+  }
+
   var body: some View {
-    IconButton("mask", s.t("Neuer privater Tab", "New private tab")) {
-      browser.newPrivateTab()
-      done()
+    IconButton("mask", label) {
+      if browser.isPrivate || browser.hasPrivate {
+        withAnimation(Snap.motion(still)) { browser.togglePrivate() }
+      } else {
+        browser.newPrivateTab()
+        done()
+      }
     }
+    .accessibilityAddTraits(browser.isPrivate ? .isSelected : [])
     .accessibilityIdentifier("neuer-privater-tab")
+    .contextMenu {
+      if browser.hasPrivate {
+        Button(s.t("Private Tabs schließen", "Close private tabs"), role: .destructive) { browser.closePrivate() }
+      }
+    }
   }
 }
 
@@ -80,7 +96,7 @@ struct TabsScreen: View {
         .id(browser.spaceID)
         .offset(x: still ? 0 : pull * 0.25)
         .contentShape(Rectangle())
-        .simultaneousGesture(swipeSpaces)
+        .simultaneousGesture(swipeSpaces, including: browser.isPrivate ? .subviews : .all)
       }
       .safeAreaInset(edge: .bottom, spacing: 0) {
         VStack(spacing: 0) {
@@ -134,8 +150,13 @@ struct SpaceMark: View {
     Space.colors.first { $0.key == key }.map { pair($0.hex, p, side: side).color } ?? p.text
   }
 
-  // Der farbige Teil im Zeichen, ohne eigene Farbe grau.
-  static func tint(_ key: String, _ p: Palette) -> Color { key.isEmpty ? p.text2 : color(key, p, side: Pad.on) }
+  // Der farbige Teil im Zeichen, ohne eigene Farbe grau. Erkennbar ist es an den Linien in Textfarbe, deshalb bleibt er kraeftig.
+  static func tint(_ key: String, _ p: Palette) -> Color {
+    guard let hex = Space.colors.first(where: { $0.key == key })?.hex else { return p.text2 }
+    let raw = RGBA(hex: hex), flat = [p.bgPair, p.strongPair, p.surfacePair, p.fieldPair]
+    return Pair(raw.readable(on: flat.map(\.light), towards: p.textPair.light, least: 3.05),
+                raw.readable(on: flat.map(\.dark), towards: p.textPair.dark, least: 3.05)).color
+  }
 
   // Lesbar auf allen Flaechen und auf dem Glas der Leiste.
   static func pair(_ hex: UInt32, _ p: Palette, side: Bool = false) -> Pair {

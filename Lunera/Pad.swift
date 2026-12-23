@@ -58,12 +58,14 @@ extension EnvironmentValues {
 struct MenuPopover: ViewModifier {
   @Environment(\.padMenu) private var menu
   @Environment(\.palette) private var p
+  @Environment(\.colorScheme) private var scheme
+  @Environment(\.outerScheme) private var outer
 
   @ViewBuilder
   func body(content: Content) -> some View {
     if let menu {
       content.popover(isPresented: menu.open) {
-        MenuSheet(go: menu.go).environment(\.palette, p).tint(p.accent).onDisappear(perform: menu.gone)
+        MenuSheet(go: menu.go).environment(\.palette, p).tint(p.accent).environment(\.colorScheme, outer ?? scheme).onDisappear(perform: menu.gone)
       }
     } else {
       content
@@ -287,6 +289,7 @@ struct PadPage<Page: View, Bar: View>: View {
         .ignoresSafeArea(.container, edges: ends ? [] : .bottom)
       if head {
         PageHead(tab: tab, open: side != nil, shown: side != nil || covered, searching: searching, panel: panel, drip: drip, search: search, sidebar: sidebar, menu: menu)
+          .modifier(BarLight(dusk: tab.dusk))
       } else if layout == .corner {
         if !covered {
           bar
@@ -643,7 +646,7 @@ private struct SideRow: View {
       .accessibilityAddTraits(selected ? .isSelected : [])
       if selected || hover {
         Button(action: close) {
-          Icon("x", size: 16).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
+          Icon("x", size: 16).foregroundStyle(p.text).frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(s.t("Tab schließen", "Close tab"))

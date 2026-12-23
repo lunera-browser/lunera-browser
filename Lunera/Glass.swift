@@ -56,17 +56,28 @@ enum BarTint {
     return dark ? 0.38 : 0.3
   }
 
-  // Geschaetzt, wie viel Glas und Toenung zusammen decken. Danach richten sich die Farben der Zeichen.
-  static func strength(dark: Bool, side: Bool) -> Double {
-    if side { return dark ? 0.77 : 0.68 }
-    return dark ? 0.85 : 0.8
+  // Glas ohne Toenung, gemessen an Bildern aus dem Simulator (iOS 26). Hell ueber schwarzer und weisser Seite, dazwischen gerechnet.
+  static func bare(gray v: Double) -> RGBA { mix(RGBA(hex: 0x0C0C0C), RGBA(hex: 0xF2F2F2), v / 255) }
+  // Dunkel ueber schwarzer, weisser und gruener Seite.
+  static let bareDark = [RGBA(hex: 0x181616), RGBA(hex: 0x1F242A), RGBA(hex: 0x2C6D02)]
+
+  static func mix(_ g: RGBA, _ s: RGBA, _ f: Double) -> RGBA {
+    RGBA(g.r + (s.r - g.r) * f, g.g + (s.g - g.g) * f, g.b + (s.b - g.b) * f)
   }
 
-  // Was hinter einem Zeichen der Leiste hoechstens zu sehen ist: ganz schwarze oder ganz weisse Seite, Feld, Flaeche.
+  // Dunkelstes Grau einer Seite, ueber dem dunkle Schrift auf dem hellen Glas sicher lesbar ist. Darunter wird die Leiste dunkel.
+  static func level(_ p: Palette, side: Bool) -> Double {
+    let s = p.surfacePair.light, t = p.textPair.light, f = tint(dark: false, side: side)
+    var v = Dusk.least
+    while v < 255, t.contrast(mix(bare(gray: v), s, f)) < 4.55 { v += 1 }
+    return v
+  }
+
+  // Was hinter einem Zeichen der Leiste zu sehen ist: Glas ueber jeder Seite, bei der dieses Aussehen gilt, Flaeche, Feld.
   static func grounds(_ p: Palette, dark isDark: Bool, side: Bool = false) -> [RGBA] {
-    let f = strength(dark: isDark, side: side), s = p.surfacePair.value(dark: isDark)
-    func over(_ v: Double) -> RGBA { RGBA(s.r * f + v * (1 - f), s.g * f + v * (1 - f), s.b * f + v * (1 - f)) }
-    return [over(0), over(1), s, p.fieldPair.value(dark: isDark)]
+    let s = p.surfacePair.value(dark: isDark), f = tint(dark: isDark, side: side)
+    let bases = isDark ? bareDark : [bare(gray: level(p, side: side)), bare(gray: 255)]
+    return bases.map { mix($0, s, f) } + [s, p.fieldPair.value(dark: isDark)]
   }
 
   // Akzent fuer Raender und Balken direkt auf dem Glas.

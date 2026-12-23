@@ -521,14 +521,15 @@ struct SpaceSlider: View {
         HStack(spacing: 4) {
           if !browser.bare {
             ForEach(Array(stops.enumerated()), id: \.element) { i, id in
-              stop(id, near: max(0, 1 - abs(place - CGFloat(i))), at: at, on: i == at, many: stops.count > 1)
+              // In privaten Tabs ist kein Space gewaehlt.
+              stop(id, near: browser.isPrivate ? 0 : max(0, 1 - abs(place - CGFloat(i))), at: at, on: i == at && !browser.isPrivate, many: stops.count > 1)
                 .id(id)
             }
           }
           plus
         }
         .background(alignment: .leading) {
-          if stops.count > 1 {
+          if stops.count > 1, !browser.isPrivate {
             Group {
               if Pad.on { Thumb(held: drag != 0) } else { NestShape(corner: 16 + (nest - 16) * max(0, 1 - place)).fill(p.field) }
             }
@@ -567,13 +568,12 @@ struct SpaceSlider: View {
   }
 
   private func stop(_ id: String, near: CGFloat, at: Int, on: Bool, many: Bool) -> some View {
-    let secret = id == Browser.privateID
     let space = browser.spaces.first { $0.id == id }
     let name = browser.stopName(id)
     return Button { Snap.go(browser, to: browser.stops.firstIndex(of: id) ?? at, still: still) } label: {
       HStack(spacing: 8) {
         Group {
-          if let space { SpaceMark(space: space, name: name) } else { Icon("mask").foregroundStyle(p.text) }
+          if let space { SpaceMark(space: space, name: name) }
         }
         .frame(width: 22)
         if !typeSize.isAccessibilitySize, near > 0.01 {
@@ -587,17 +587,14 @@ struct SpaceSlider: View {
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
-    .accessibilityLabel(secret ? s.t("Private Tabs", "Private tabs") : name)
+    .accessibilityLabel(name)
     .accessibilityAddTraits(on ? .isSelected : [])
-    .accessibilityIdentifier(secret ? "privat" : "")
     .contextMenu {
       if let space {
         Button(s.t("Bearbeiten …", "Edit …")) { edit(space) }
         if browser.spaces.count > 1 {
           Button(s.t("Löschen …", "Delete …"), role: .destructive) { doomed = space }
         }
-      } else {
-        Button(s.t("Private Tabs schließen", "Close private tabs"), role: .destructive) { browser.closePrivate() }
       }
     }
     .highPriorityGesture(
@@ -634,17 +631,19 @@ struct SpacePager: View {
 
   var body: some View {
     let stops = browser.stops, at = stops.firstIndex(of: browser.spaceID) ?? 0
-    let n = browser.spaceTabs.count
-    let name = browser.bare ? (n == 1 ? "1 Tab" : s.t("\(n) Tabs", "\(n) tabs")) : browser.spaceName
+    let n = browser.spaceTabs.count, secret = browser.isPrivate, fixed = secret || browser.bare
+    let name = browser.bare && !secret ? (n == 1 ? "1 Tab" : s.t("\(n) Tabs", "\(n) tabs")) : browser.spaceName
     let count = s.t("\(at + 1) von \(stops.count)", "\(at + 1) of \(stops.count)")
     VStack(spacing: 5) {
       Text(name).typo(.body, .semibold).monospacedDigit().foregroundStyle(p.text).lineLimit(1).minimumScaleFactor(0.75)
-      if stops.count > 7 {
+      if secret {
+        EmptyView()
+      } else if stops.count > 7 {
         Text(count).typo(.meta).foregroundStyle(p.text)
       } else if stops.count > 1 {
         HStack(spacing: 6) {
           ForEach(stops.indices, id: \.self) { i in
-            Capsule().fill(i == at ? p.text : p.text2).frame(width: i == at ? 14 : 6, height: 6)
+            Capsule().fill(p.text).frame(width: i == at ? 14 : 6, height: 6)
           }
         }
       }
@@ -652,15 +651,15 @@ struct SpacePager: View {
     .padding(.horizontal, 12)
     .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
     .contentShape(Rectangle())
-    .onTapGesture { if stops.count > 1 { Snap.go(browser, to: (at + 1) % stops.count, still: still) } }
+    .onTapGesture { if stops.count > 1, !secret { Snap.go(browser, to: (at + 1) % stops.count, still: still) } }
     .gesture(DragGesture(minimumDistance: 12).onEnded { v in
-      if abs(v.translation.width) > 24 { Snap.go(browser, to: at + (v.translation.width < 0 ? 1 : -1), still: still) }
+      if abs(v.translation.width) > 24, !secret { Snap.go(browser, to: at + (v.translation.width < 0 ? 1 : -1), still: still) }
     })
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(name)
-    .accessibilityValue(browser.bare ? "" : count)
-    .accessibilityAddTraits(browser.bare ? [] : .isButton)
-    .accessibilityAdjustableAction { d in Snap.go(browser, to: at + (d == .increment ? 1 : -1), still: still) }
+    .accessibilityValue(fixed ? "" : count)
+    .accessibilityAddTraits(fixed ? [] : .isButton)
+    .accessibilityAdjustableAction { d in if !secret { Snap.go(browser, to: at + (d == .increment ? 1 : -1), still: still) } }
     .accessibilityIdentifier("space-wechsel")
   }
 }

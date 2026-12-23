@@ -122,12 +122,11 @@ final class Browser: ObservableObject {
 
   // Noch kein eigener Space angelegt: nichts zum Umschalten.
   var bare: Bool { spaces == [Space(id: Space.homeID, icon: "home")] && stops.count == 1 }
-  // Alle Spaces der Reihe nach, private Tabs zuletzt und nur, wenn es welche gibt.
-  var stops: [String] { spaces.map(\.id) + (tabs(in: Browser.privateID).isEmpty ? [] : [Browser.privateID]) }
+  // Alle Spaces der Reihe nach. Private Tabs gehoeren nicht dazu.
+  var stops: [String] { spaces.map(\.id) }
+  var hasPrivate: Bool { !tabs(in: Browser.privateID).isEmpty }
 
-  func stopName(_ id: String) -> String {
-    spaces.first { $0.id == id }.map(name) ?? settings.t("Privat", "Private")
-  }
+  func stopName(_ id: String) -> String { spaces.first { $0.id == id }.map(name) ?? "" }
 
   func addTab() { if isPrivate { newPrivateTab() } else { newTab() } }
 
@@ -136,6 +135,8 @@ final class Browser: ObservableObject {
     tabs.append(t)
     select(t)
   }
+
+  func togglePrivate() { select(space: isPrivate ? lastSpace : Browser.privateID) }
 
   func closePrivate() {
     let gone = tabs(in: Browser.privateID)
@@ -250,7 +251,7 @@ final class Browser: ObservableObject {
   }
 
   func select(space id: String) {
-    guard spaces.contains(where: { $0.id == id }) || (id == Browser.privateID && !tabs(in: id).isEmpty) else { return }
+    guard spaces.contains(where: { $0.id == id }) || (id == Browser.privateID && hasPrivate) else { return }
     spaceID = id
     ensureTab()
     persist()

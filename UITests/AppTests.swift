@@ -240,6 +240,27 @@ final class AppTests: XCTestCase {
     need(text("grünes Licht"))
   }
 
+  // Das Zeichen neben dem Schliessen schaltet Inkognito aus und wieder ein, bei den Spaces steht es nicht.
+  func testPrivatSchalter() {
+    start(["LUNERA_COUNT": "8"])
+    need(app.buttons["tabs"]).tap()
+    need(app.buttons["neuer-privater-tab"]).tap()
+    need(text("beim Schließen verworfen"))
+    need(app.buttons["tabs"]).tap()
+    need(app.staticTexts["1 privater Tab"])
+    let home = need(app.buttons["Persönlich"]), mask = need(app.buttons["neuer-privater-tab"])
+    XCTAssertFalse(home.isSelected)
+    XCTAssertTrue(mask.isSelected)
+    XCTAssertFalse(app.buttons["Private Tabs"].exists, "Inkognito steht noch bei den Spaces")
+    shot(small + "privat-an")
+    mask.tap()
+    need(app.staticTexts["9 Tabs"])
+    XCTAssertTrue(home.isSelected)
+    shot(small + "privat-aus")
+    mask.tap()
+    need(app.staticTexts["1 privater Tab"])
+  }
+
   func testPrivat() { privat("light") }
   func testPrivatDunkel() { privat("dark") }
 
@@ -507,6 +528,50 @@ final class AppTests: XCTestCase {
     need(app.buttons["m-verlauf"])
     shot("glas-menue" + tag)
     app.terminate()
+  }
+
+  // Helles Geraet: Ueber einer dunklen Seite wird die Kurve dunkel, ueber einer hellen wieder hell.
+  func testLeisteWechsel() {
+    start()
+    type(base + "/schwarz")
+    firstPage("Dunkler Grund")
+    settle("wechsel-schwarz", dark: true)
+    type(base + "/weiss")
+    need(text("Heller Grund"))
+    settle("wechsel-weiss", dark: false)
+    type(base + "/bunt")
+    need(app.buttons["Fuss der Seite"])
+    settle("wechsel-bunt", dark: nil)
+  }
+
+  // Dunkles Aussehen erzwungen: So sieht die Leiste ueber jeder Seite aus, wenn nur sie dunkel ist.
+  func testLeisteErzwungen() {
+    start(["LUNERA_DUSK": "1"])
+    type(base + "/weiss")
+    firstPage("Heller Grund")
+    settle("erzwungen-weiss", dark: true)
+    type(base + "/bunt")
+    need(app.buttons["Fuss der Seite"])
+    settle("erzwungen-bunt", dark: true)
+  }
+
+  private func light(_ at: CGPoint) -> CGFloat {
+    let c = colour(at)
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+  }
+
+  // Freie Stelle der Leiste unter dem Menueknopf. Ohne Vorgabe darf sie nur nicht dazwischen haengen.
+  private func settle(_ name: String, dark: Bool?, line: UInt = #line) {
+    Thread.sleep(forTimeInterval: 3.5)
+    let b = need(app.buttons["menue"]).frame
+    shot(name)
+    let v = light(CGPoint(x: b.midX, y: b.maxY + 6))
+    print("Helligkeit \(name): \(v)")
+    if let dark {
+      XCTAssertTrue(dark ? v < 0.35 : v > 0.75, "\(name): \(v)", line: line)
+    } else {
+      XCTAssertTrue(v < 0.35 || v > 0.45, "\(name): \(v)", line: line)
+    }
   }
 
   func testSuche() {
@@ -894,6 +959,39 @@ final class AppTests: XCTestCase {
     need(text("grünes Licht"))
     need(app.buttons["vorwaerts"]).tap()
     need(app.buttons["Fuss der Seite"])
+  }
+
+  // Dunkles Aussehen erzwungen: Das Menue aus der Leiste erbt es nicht.
+  func testPadErzwungen() throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_COUNT": "8", "LUNERA_DUSK": "1"])
+    type(base + "/weiss")
+    firstPage("Heller Grund")
+    Thread.sleep(forTimeInterval: 1.5)
+    let b = need(app.buttons["seitenleiste"]).frame
+    shot("pad-erzwungen-weiss")
+    XCTAssertLessThan(light(CGPoint(x: b.maxX + 12, y: b.midY)), 0.35, "Seitenleiste bleibt hell")
+    need(app.buttons["menue"]).tap()
+    let row = need(app.buttons["m-verlauf"]).frame
+    shot("pad-erzwungen-menue")
+    XCTAssertGreaterThan(light(CGPoint(x: row.maxX - 20, y: row.midY)), 0.6, "Menue ist mit dunkel geworden")
+  }
+
+  // Helles iPad: Seitenleiste und Feld werden ueber einer dunklen Seite dunkel und danach wieder hell.
+  func testPadWechsel() throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_COUNT": "8"])
+    type(base + "/schwarz")
+    firstPage("Dunkler Grund")
+    Thread.sleep(forTimeInterval: 3.5)
+    let b = need(app.buttons["seitenleiste"]).frame, spot = CGPoint(x: b.maxX + 12, y: b.midY)
+    shot("pad-wechsel-schwarz")
+    XCTAssertLessThan(light(spot), 0.35, "Seitenleiste bleibt hell")
+    type(base + "/weiss")
+    need(text("Heller Grund"))
+    Thread.sleep(forTimeInterval: 3.5)
+    shot("pad-wechsel-weiss")
+    XCTAssertGreaterThan(light(spot), 0.75, "Seitenleiste bleibt dunkel")
   }
 
   func testPadDrehen() throws {
