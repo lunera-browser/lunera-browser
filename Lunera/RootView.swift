@@ -115,8 +115,12 @@ struct TabScreen: View {
   private var glassBar: some View {
     GlassGroup {
       HStack(spacing: 8) {
-        HStack(spacing: 0) { arrows }.glass(Capsule())
-        if tab.url == nil { Spacer(minLength: 0) } else { address.glass(Capsule()) }
+        if tab.url == nil {
+          Spacer(minLength: 0)
+        } else {
+          HStack(spacing: 0) { arrows }.glass(Capsule())
+          address.glass(Capsule())
+        }
         HStack(spacing: 0) { tools }.glass(Capsule())
       }
     }
@@ -127,8 +131,8 @@ struct TabScreen: View {
   @ViewBuilder
   private var arrows: some View {
     IconButton("back", s.t("Zurück", "Back")) { tab.goBack() }.disabled(!tab.canGoBack)
-    if tab.canGoForward || tab.url == nil {
-      IconButton("forward", s.t("Vorwärts", "Forward")) { tab.goForward() }.disabled(!tab.canGoForward)
+    if tab.canGoForward {
+      IconButton("forward", s.t("Vorwärts", "Forward")) { tab.goForward() }
     }
   }
 
@@ -175,10 +179,10 @@ struct TabScreen: View {
 
   private var bar: some View {
     HStack(spacing: 0) {
-      arrows
       if tab.url == nil {
         Spacer()
       } else {
+        arrows
         address
           .background(p.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
           .padding(.horizontal, 4)
