@@ -945,6 +945,8 @@ final class AppTests: XCTestCase {
     let now = need(app.buttons["adressfeld"]).frame
     // Das Feld reicht von Zurueck bis Neu laden. Die Adresse allein liegt darin nicht mittig.
     let first = need(app.buttons["zurueck"]).frame, last = need(app.buttons["Neu laden"]).frame
+    // Reicht die Adresse bis unter Neu laden, hat XCUITest einen alten Rahmen geliefert.
+    print("Ladezeit: Rahmen vorher \(fixed), jetzt \(now), Neu laden \(last)")
     XCTAssertEqual((first.minX + last.maxX) / 2, app.windows.firstMatch.frame.midX, accuracy: 2, why + ", Adresse \(now), vorher \(fixed)")
     XCTAssertEqual(now.minX, fixed.minX, accuracy: 1, why)
     XCTAssertEqual(now.width, fixed.width, accuracy: 1, why)
