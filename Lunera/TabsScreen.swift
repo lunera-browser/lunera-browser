@@ -28,16 +28,23 @@ struct TabsScreen: View {
       .updating($pull) { v, state, _ in if state != 0 || Self.sideways(v) { state = v.translation.width } }
       .onChanged { v in if Self.sideways(v) { swipe.last = Date() } }
       .onEnded { v in
+        if Self.sideways(v) || pull != 0 { swipe.last = Date() }
         guard Self.sideways(v), abs(v.translation.width) > 70 || abs(v.predictedEndTranslation.width) > 160 else { return }
         let at = browser.stops.firstIndex(of: browser.spaceID) ?? 0
         Snap.go(browser, to: at + (v.translation.width < 0 ? 1 : -1), still: still)
       }
   }
 
+  private var swiping: Bool { pull != 0 || Date().timeIntervalSince(swipe.last) < 0.3 }
+
   private func open(_ t: Tab) {
-    guard Date().timeIntervalSince(swipe.last) > 0.3 else { return }
+    if swiping { return }
     browser.select(t)
     dismiss()
+  }
+
+  private func close(_ t: Tab) {
+    if !swiping { browser.close(t) }
   }
 
   var body: some View {
@@ -48,6 +55,7 @@ struct TabsScreen: View {
         .onAppear { if let c = browser.current { scroll.scrollTo(c.id, anchor: .center) } }
         .id(browser.spaceID)
         .offset(x: still ? 0 : pull * 0.25)
+        .contentShape(Rectangle())
         .simultaneousGesture(swipeSpaces)
       }
       .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -66,7 +74,7 @@ struct TabsScreen: View {
   private var list: some View {
     List {
       ForEach(browser.spaceTabs) { t in
-        TabRow(tab: t, selected: t === browser.current) { open(t) }
+        TabRow(tab: t, selected: t === browser.current, open: { open(t) }, close: { close(t) })
         .id(t.id)
         .listRowInsets(EdgeInsets(top: 1, leading: 8, bottom: 1, trailing: 8))
         .listRowSeparator(.hidden)
@@ -82,7 +90,7 @@ struct TabsScreen: View {
     ScrollView {
       LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 280 : 150), spacing: 12)], spacing: 12) {
         ForEach(browser.spaceTabs) { t in
-          TabTile(tab: t, selected: t === browser.current) { open(t) }
+          TabTile(tab: t, selected: t === browser.current, open: { open(t) }, close: { close(t) })
           .id(t.id)
         }
       }
@@ -126,7 +134,7 @@ struct TabRow: View {
   @Environment(\.palette) private var p
   @ObservedObject var tab: Tab
   let selected: Bool
-  let open: () -> Void
+  let open: () -> Void, close: () -> Void
 
   private var title: String { tab.url == nil ? s.t("Startseite", "Start page") : Address.title(tab.title, tab.url) }
 
@@ -137,7 +145,7 @@ struct TabRow: View {
       }
       .buttonStyle(.plain)
       .accessibilityAddTraits(selected ? .isSelected : [])
-      Button { browser.close(tab) } label: {
+      Button(action: close) {
         Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
       }
       .buttonStyle(.plain)
@@ -155,7 +163,7 @@ struct TabTile: View {
   @Environment(\.palette) private var p
   @ObservedObject var tab: Tab
   let selected: Bool
-  let open: () -> Void
+  let open: () -> Void, close: () -> Void
 
   private var title: String { tab.url == nil ? s.t("Startseite", "Start page") : Address.title(tab.title, tab.url) }
   private var image: UIImage? { tab.url == nil || tab.failure != nil ? nil : previews.image(for: tab.id) }
@@ -176,7 +184,7 @@ struct TabTile: View {
     .accessibilityLabel([title, Address.display(tab.url)].filter { !$0.isEmpty }.joined(separator: ", "))
     .accessibilityAddTraits(selected ? .isSelected : [])
     .overlay(alignment: .topTrailing) {
-      Button { browser.close(tab) } label: {
+      Button(action: close) {
         Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
       }
       .buttonStyle(.plain)

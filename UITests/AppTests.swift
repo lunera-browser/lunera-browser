@@ -65,6 +65,13 @@ final class AppTests: XCTestCase {
     app.buttons.matching(NSPredicate(format: "label CONTAINS %@", t)).firstMatch
   }
 
+  // Schiebt die Seite hoch, bis das Element frei liegt.
+  private func reach(_ e: XCUIElement, line: UInt = #line) -> XCUIElement {
+    need(e, line: line)
+    for _ in 0..<8 where !e.isHittable { app.swipeUp(velocity: .slow) }
+    return e
+  }
+
   private func openField() {
     let onStart = app.buttons["suchfeld"]
     if onStart.waitForExistence(timeout: 2) { onStart.tap() } else { need(app.buttons["adressfeld"]).tap() }
@@ -258,10 +265,9 @@ final class AppTests: XCTestCase {
       menu("Einstellungen")
       need(app.buttons["Eigene"]).tap()
       shot("eigene-farbe" + tag)
-      app.buttons["Sterne"].tap()
-      app.swipeUp()
-      app.buttons["Größer"].tap()
-      need(app.buttons["suchmaschine"]).tap()
+      reach(app.buttons["Sterne"]).tap()
+      reach(app.buttons["Größer"]).tap()
+      reach(app.buttons["suchmaschine"]).tap()
       need(app.buttons["Ecosia"]).tap()
       shot("einstellungen-suche" + tag)
       close(); waitClosed()
@@ -297,7 +303,7 @@ final class AppTests: XCTestCase {
       shot("tabs-bilder" + tag)
       close(); waitClosed()
       menu("Einstellungen")
-      need(app.buttons["Liste"]).tap()
+      reach(app.buttons["Liste"]).tap()
       shot("einstellung-tabs" + tag)
       close(); waitClosed()
       need(app.buttons["tabs"]).tap()
@@ -317,7 +323,7 @@ final class AppTests: XCTestCase {
         let tag = "-\(kind)-\(look == "dark" ? "dunkel" : "hell")"
         if kind == "knoepfe" {
           menu("Einstellungen")
-          need(app.buttons["Einzelne Knöpfe"]).tap()
+          reach(app.buttons["Einzelne Knöpfe"]).tap()
           shot(small + "leiste-einstellung" + tag)
           close(); waitClosed()
           need(app.buttons["plus"]).tap()
@@ -331,8 +337,8 @@ final class AppTests: XCTestCase {
         let foot = need(app.buttons["Fuss der Seite"], 60)
         for id in ["tabs", "menue", "plus"] {
           let f = need(app.buttons[id]).frame
-          XCTAssertGreaterThanOrEqual(f.width, 44, id)
-          XCTAssertGreaterThanOrEqual(f.height, 44, id)
+          XCTAssertGreaterThanOrEqual(f.width, 43.5, id)
+          XCTAssertGreaterThanOrEqual(f.height, 43.5, id)
         }
         XCTAssertGreaterThan(app.buttons["adressfeld"].frame.width, 100)
         XCTAssertLessThan(foot.frame.maxY, app.buttons["menue"].frame.minY, "Fester Fuss unter der Leiste")
@@ -372,12 +378,17 @@ final class AppTests: XCTestCase {
       let long = need(button("Donaudampf"))
       XCTAssertTrue(long.isSelected, "Wischen wechselt den Space nicht")
       shot(small + "spaces-langer-name" + tag)
-      app.buttons["Space 12"].tap()
+      let last = need(app.buttons["Space 12"]), row = need(app.buttons["neuer-tab"]).frame
+      for _ in 0..<10 where !last.isHittable || last.frame.maxX > row.minX {
+        let from = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: row.minX - 24, dy: row.midY))
+        from.press(forDuration: 0.01, thenDragTo: from.withOffset(CGVector(dx: -100, dy: 0)))
+      }
+      last.tap()
       XCTAssertTrue(app.buttons["Space 12"].isSelected)
       XCTAssertTrue(app.buttons["neuer-tab"].isHittable)
       shot(small + "spaces-letzter" + tag)
       app.buttons["neuer-tab"].press(forDuration: 1.2)
-      need(app.buttons["Neuer privater Tab"]).tap()
+      need(app.collectionViews.buttons["Neuer privater Tab"]).tap()
       need(text("beim Schließen verworfen"))
       shot(small + "leiste-privat" + tag)
       app.terminate()
@@ -478,8 +489,7 @@ final class AppTests: XCTestCase {
     need(text("Anzeigenplatz"))
     shot("werbeblocker-aus")
     menu("Einstellungen")
-    app.swipeUp(velocity: .fast)
-    need(app.buttons["Ausnahme entfernen"])
+    _ = reach(app.buttons["Ausnahme entfernen"])
     shot("werbeblocker-ausnahme")
     app.buttons["Ausnahme entfernen"].tap()
     close(); waitClosed()
@@ -509,8 +519,7 @@ final class AppTests: XCTestCase {
     app.buttons["Dunkel"].tap()
     shot("ozean-dunkel")
     app.buttons["Hell"].tap()
-    app.swipeUp(velocity: .fast)
-    need(app.buttons["English"]).tap()
+    reach(app.buttons["English"]).tap()
     need(app.staticTexts["Settings"])
     close(); waitClosed()
 

@@ -411,6 +411,8 @@ struct SpaceSlider: View {
         }
       }
       .onAppear { scroll.scrollTo(browser.spaceID) }
+      .scrollDisabled(drag != 0)
+      .onChange(of: browser.spaceID) { id in withAnimation(Snap.motion(still)) { scroll.scrollTo(id) } }
       .onChange(of: Int(place.rounded())) { i in
         let now = browser.stops
         if now.indices.contains(i) { withAnimation(Snap.motion(still)) { scroll.scrollTo(now[i]) } }

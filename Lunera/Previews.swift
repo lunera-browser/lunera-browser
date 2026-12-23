@@ -8,6 +8,7 @@ final class Previews: ObservableObject {
   @Published private var version = 0
   private let cache = NSCache<NSString, UIImage>()
   private var secret: [UUID: UIImage] = [:]
+  private var cached = Set<UUID>()
   private let directory: URL
   private let queue = DispatchQueue(label: "lu.lunera.vorschau", qos: .utility)
 
@@ -24,6 +25,7 @@ final class Previews: ObservableObject {
     if let i = cache.object(forKey: key) { return i }
     guard let i = UIImage(contentsOfFile: file(id).path) else { return nil }
     cache.setObject(i, forKey: key)
+    cached.insert(id)
     return i
   }
 
@@ -34,6 +36,7 @@ final class Previews: ObservableObject {
       return
     }
     cache.setObject(image, forKey: id.uuidString as NSString)
+    cached.insert(id)
     let target = file(id), folder = directory
     queue.async {
       try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -44,7 +47,8 @@ final class Previews: ObservableObject {
   // Behaelt nur die Bilder dieser Tabs.
   func keep(_ ids: Set<UUID>) {
     secret = secret.filter { ids.contains($0.key) }
-    cache.removeAllObjects()
+    for id in cached.subtracting(ids) { cache.removeObject(forKey: id.uuidString as NSString) }
+    cached.formIntersection(ids)
     let names = Set(ids.map { $0.uuidString + ".jpg" }), folder = directory
     queue.async {
       let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
@@ -54,6 +58,7 @@ final class Previews: ObservableObject {
 
   func clear() {
     cache.removeAllObjects()
+    cached = []
     secret = [:]
     version += 1
     let folder = directory
@@ -64,7 +69,7 @@ final class Previews: ObservableObject {
 
   func capture(_ tab: Tab) {
     guard tab.browser.settings.tabLook == .images, tab.failure == nil, let page = tab.url,
-          let w = tab.view, w.window != nil, w.url != nil, w.bounds.width > 0 else { return }
+          let w = tab.view, w.window != nil, !w.isHidden, w.url != nil, w.bounds.width > 0 else { return }
     let c = WKSnapshotConfiguration()
     c.snapshotWidth = 200
     c.afterScreenUpdates = false
