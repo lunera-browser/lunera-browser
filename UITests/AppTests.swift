@@ -128,7 +128,14 @@ final class AppTests: XCTestCase {
     need(app.buttons["tabs"]).tap()
     need(app.buttons["neuer-tab"])
     shot(prefix + "tabs" + tag)
-    app.buttons["neuer-space"].tap()
+    // Auf dem kleinen iPhone liegt das Plus der Spaces hinter dem Rand der Zeile.
+    let plus = need(app.buttons["neuer-space"])
+    if !plus.isHittable {
+      let edge = app.buttons["neuer-tab"].frame
+      let from = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: edge.minX - 24, dy: edge.midY))
+      from.press(forDuration: 0.01, thenDragTo: from.withOffset(CGVector(dx: -100, dy: 0)))
+    }
+    plus.tap()
     need(app.textFields["space-name"])
     shot(prefix + "space" + tag)
     close()
