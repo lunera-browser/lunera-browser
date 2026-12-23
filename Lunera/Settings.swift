@@ -8,7 +8,15 @@ enum PageText: Int, CaseIterable {
 }
 enum BarLook: String, CaseIterable { case curve, buttons }
 enum TabLook: String, CaseIterable { case list, images }
-enum Backdrop: String, CaseIterable { case stripes, stars, plain }
+enum Backdrop: String, CaseIterable {
+  case stripes, waves, stars, plain
+
+  // Auf dem iPad stehen die Wellen an der Stelle der Streifen.
+  static func read(_ saved: String?, pad: Bool) -> Backdrop {
+    let v = saved.flatMap(Backdrop.init(rawValue:)) ?? .stripes
+    return pad && v == .stripes ? .waves : v
+  }
+}
 
 @MainActor
 final class Settings: ObservableObject {
@@ -44,7 +52,7 @@ final class Settings: ObservableObject {
     let own = store.object(forKey: "ownColor") as? Int ?? 0x3F6E8C
     ownColor = own
     Palette.own = RGBA(hex: UInt32(clamping: own))
-    backdrop = Backdrop(rawValue: store.string(forKey: "backdrop") ?? "") ?? .stripes
+    backdrop = Backdrop.read(store.string(forKey: "backdrop"), pad: Pad.on)
     lang = Lang(rawValue: store.string(forKey: "lang") ?? "") ?? .auto
     let search = Engine(rawValue: store.string(forKey: "engine") ?? "") ?? .duckduckgo
     engine = search

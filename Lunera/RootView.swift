@@ -265,6 +265,8 @@ struct TabScreen: View {
       WebHost(view: tab.url == nil ? nil : tab.view, inset: inset, top: top)
       if tab.url == nil {
         StartScreen(search: layout == .phone ? search : nil, side: side ?? 0, bottom: inset == 0 ? 16 : inset + 38)
+          // Die Tastatur schiebt Kacheln und Hintergrund nicht hoch.
+          .ignoresSafeArea(.keyboard, edges: .bottom)
       } else if let f = tab.failure {
         FailureScreen(tab: tab, failure: f, side: side ?? 0).id(f.url)
       }
@@ -454,7 +456,7 @@ struct StartScreen: View {
       let room: CGFloat = max(200, min(search == nil ? 620 : 520, g.size.width - 32 - 2 * side))
       let head: CGFloat = g.size.height > 420 ? 0.26 : (search == nil ? 0.2 : 0.08)
       ZStack {
-        if s.backdrop == .stars { Stars() }
+        if s.backdrop == .stars { Stars() } else if s.backdrop == .waves { Waves() }
         ScrollView {
           VStack(spacing: 24) {
             if let search {

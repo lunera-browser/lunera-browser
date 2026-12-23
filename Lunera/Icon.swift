@@ -118,6 +118,40 @@ struct Stars: View {
   }
 }
 
+// Ruhige Wellen am unteren Rand, ueber die ganze Breite. Vier Flaechen liegen uebereinander.
+struct Waves: View {
+  @Environment(\.palette) private var p
+  static let count = 4
+
+  var body: some View {
+    GeometryReader { g in
+      ForEach(0..<Waves.count, id: \.self) { i in
+        Waves.path(i, in: g.size).fill(p.mark.opacity(Palette.waveCover))
+      }
+    }
+    .clipped()
+    .allowsHitTesting(false)
+    .accessibilityHidden(true)
+  }
+
+  // Niedrige Fenster bekommen niedrigere, schmale flachere Wellen.
+  static func path(_ i: Int, in size: CGSize) -> Path {
+    let n = CGFloat(i), w = size.width, h = size.height
+    let k: CGFloat = min(1, h / 820), a: CGFloat = (70 - 8 * n) * k * min(1, w / 900)
+    let y: CGFloat = h - (300 - 72 * n) * k
+    return Path { b in
+      b.move(to: CGPoint(x: -20, y: y + a))
+      b.addCurve(to: CGPoint(x: w * 0.55, y: y - a * 0.2),
+                 control1: CGPoint(x: w * 0.22, y: y + a * 1.5), control2: CGPoint(x: w * 0.3, y: y - a))
+      b.addCurve(to: CGPoint(x: w + 20, y: y - a * 0.9),
+                 control1: CGPoint(x: w * 0.8, y: y + a * 0.6), control2: CGPoint(x: w * 0.85, y: y + a))
+      b.addLine(to: CGPoint(x: w + 20, y: h + 20))
+      b.addLine(to: CGPoint(x: -20, y: h + 20))
+      b.closeSubpath()
+    }
+  }
+}
+
 struct Stripes: View {
   @Environment(\.palette) private var p
   // Ohne festen Wert passt sich das Zeichen in die freie Flaeche ein.

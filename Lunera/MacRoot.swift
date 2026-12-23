@@ -116,7 +116,7 @@ private struct MacPage: View {
       .padding(.leading, lead)
       .padding(.top, GlassMode.on ? 0 : 60)
       if tab.url == nil {
-        if s.backdrop == .stripes { Stripes(scale: 1) } else if s.backdrop == .stars { Stars() }
+        if s.backdrop == .stripes { Stripes(scale: 1) } else if s.backdrop == .waves { Waves() } else if s.backdrop == .stars { Stars() }
         start.padding(.leading, lead)
       }
       bar.padding(.leading, lead)

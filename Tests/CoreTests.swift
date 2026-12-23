@@ -290,6 +290,36 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(Address.title(nil, URL(string: "http://localhost:8080/")), "localhost:8080")
   }
 
+  // Wellen: auf dem iPad statt der Streifen, Namen der Kacheln bleiben auch ueber allen vier Flaechen lesbar.
+  func testWaves() {
+    XCTAssertEqual(Backdrop.read(nil, pad: true), .waves)
+    XCTAssertEqual(Backdrop.read("stripes", pad: true), .waves)
+    XCTAssertEqual(Backdrop.read("stars", pad: true), .stars)
+    XCTAssertEqual(Backdrop.read(nil, pad: false), .stripes)
+    XCTAssertEqual(Backdrop.read("waves", pad: false), .waves)
+    for size in [CGSize(width: 1180, height: 820), CGSize(width: 820, height: 1180), CGSize(width: 402, height: 874), CGSize(width: 874, height: 402)] {
+      for i in 0..<Waves.count {
+        let r = Waves.path(i, in: size).boundingRect
+        XCTAssertGreaterThan(r.minY, size.height * 0.5, "Welle zu hoch")
+        XCTAssertLessThanOrEqual(r.minX, 0)
+        XCTAssertGreaterThanOrEqual(r.maxX, size.width)
+        XCTAssertGreaterThanOrEqual(r.maxY, size.height)
+      }
+    }
+    let own = Palette.own
+    defer { Palette.own = own }
+    let bold: [Palette] = ([0xFFFF00, 0x00FF00, 0x0000FF, 0xFF0000] as [UInt32]).map { (hex: UInt32) -> Palette in
+      Palette.own = RGBA(hex: hex)
+      return Palette.of(.eigene)
+    }
+    for q in Tint.allCases.map({ Palette.of($0) }) + [Palette.privat] + bold {
+      for dark in [false, true] {
+        let g = Palette.waved(q.bgPair.value(dark: dark), Palette.markPair.value(dark: dark))
+        XCTAssertGreaterThanOrEqual(q.text2Pair.value(dark: dark).contrast(g), 4.5)
+      }
+    }
+  }
+
   func testContrast() {
     for (t, p) in Tint.allCases.map({ ($0.rawValue, Palette.of($0)) }) + [("privat", Palette.privat)] {
       for dark in [false, true] {

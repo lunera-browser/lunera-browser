@@ -27,7 +27,7 @@ struct SettingsScreen: View {
               .frame(minHeight: 44)
             }
             label(s.t("Hintergrund der Startseite", "Start page background")).padding(.top, 8)
-            Segments(options: [(.stripes, s.t("Streifen", "Stripes")), (.stars, s.t("Sterne", "Stars")), (.plain, s.t("Schlicht", "Plain"))], value: $s.backdrop)
+            Segments(options: backdrops, value: $s.backdrop)
           }
           #if !targetEnvironment(macCatalyst)
           if Pad.on { group(s.t("Aufteilung", "Layout")) { PadChoice() } }
@@ -90,6 +90,12 @@ struct SettingsScreen: View {
     }
     .background(p.bg.ignoresSafeArea())
     .presentationCornerRadius(14)
+  }
+
+  private var backdrops: [(Backdrop, String)] {
+    let waves: (Backdrop, String) = (.waves, s.t("Wellen", "Waves"))
+    let rest: [(Backdrop, String)] = [(.stars, s.t("Sterne", "Stars")), (.plain, s.t("Schlicht", "Plain"))]
+    return (Pad.on ? [waves] : [(.stripes, s.t("Streifen", "Stripes")), waves]) + rest
   }
 
   private var own: Binding<Color> {

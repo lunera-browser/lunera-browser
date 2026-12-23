@@ -124,6 +124,14 @@ struct Palette {
     return p
   }
 
+  // Wellen der Startseite: vier Flaechen uebereinander, jede deckt so viel.
+  static let waveCover = 0.055
+
+  static func waved(_ g: RGBA, _ m: RGBA) -> RGBA {
+    let k = pow(1 - waveCover, 4), f = 1 - k
+    return RGBA(g.r * k + m.r * f, g.g * k + m.g * f, g.b * k + m.b * f)
+  }
+
   // Ohne Farbton: das Violett der privaten Tabs.
   init(_ tint: Tint?) {
     let (h, s, sl) = tint?.values ?? (h: 270, s: 30, sl: 45)
@@ -170,7 +178,8 @@ struct Palette {
       edgePair = Pair(RGBA(0, 0, 0, 0.12), RGBA(1, 1, 1, 0.10))
       textPair = Pair(c(12, 10), c(8, 93))
       if tint == .eigene {
-        let low = [bgPair, surfacePair, strongPair, fieldPair]
+        let mark = Palette.markPair, waves = Pair(Palette.waved(bgPair.light, mark.light), Palette.waved(bgPair.dark, mark.dark))
+        let low = [bgPair, surfacePair, strongPair, fieldPair, waves]
         func clear(_ x: Pair) -> Pair {
           Pair(x.light.readable(on: low.map(\.light), towards: c(12, 10)), x.dark.readable(on: low.map(\.dark), towards: c(8, 93)))
         }
