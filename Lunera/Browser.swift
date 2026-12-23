@@ -111,7 +111,6 @@ final class Browser: ObservableObject {
   }
 
   func newTab(_ url: URL? = nil) {
-    if url == nil, let blank = spaceTabs.first(where: { $0.url == nil && $0.view == nil }) { return select(blank) }
     let t = Tab(browser: self, url: url, space: spaceID)
     tabs.append(t)
     select(t)
@@ -133,7 +132,6 @@ final class Browser: ObservableObject {
   func addTab() { if isPrivate { newPrivateTab() } else { newTab() } }
 
   func newPrivateTab() {
-    if let blank = tabs(in: Browser.privateID).first(where: { $0.url == nil && $0.view == nil }) { return select(blank) }
     let t = Tab(browser: self, space: Browser.privateID)
     tabs.append(t)
     select(t)

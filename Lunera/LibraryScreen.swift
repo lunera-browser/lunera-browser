@@ -224,14 +224,17 @@ struct BookmarkEditor: View {
   @EnvironmentObject private var store: Store
   @Environment(\.palette) private var p
   @Environment(\.dismiss) private var dismiss
-  let bookmark: Bookmark
+  // Auch fuer die Kacheln der Startseite, ohne Vorlage entsteht eine neue.
+  let bookmark: Bookmark?, heading: String?, save: ((Bookmark) -> Void)?
   @State private var title: String
   @State private var address: String
 
-  init(bookmark: Bookmark) {
+  init(bookmark: Bookmark?, heading: String? = nil, save: ((Bookmark) -> Void)? = nil) {
     self.bookmark = bookmark
-    _title = State(initialValue: bookmark.title)
-    _address = State(initialValue: bookmark.url.absoluteString)
+    self.heading = heading
+    self.save = save
+    _title = State(initialValue: bookmark?.title ?? "")
+    _address = State(initialValue: bookmark?.url.absoluteString ?? "")
   }
 
   private var url: URL? {
@@ -241,14 +244,15 @@ struct BookmarkEditor: View {
 
   var body: some View {
     VStack(spacing: 0) {
-      SheetHeader(title: s.t("Lesezeichen bearbeiten", "Edit bookmark"))
+      SheetHeader(title: heading ?? s.t("Lesezeichen bearbeiten", "Edit bookmark"))
       ScrollView {
         VStack(spacing: 12) {
-          field(s.t("Titel", "Title"), $title)
+          field(save == nil ? s.t("Titel", "Title") : "Name", $title)
           field(s.t("Adresse", "Address"), $address).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
           Button {
             guard let url else { return }
-            store.updateBookmark(Bookmark(id: bookmark.id, url: url, title: title.trimmingCharacters(in: .whitespacesAndNewlines)))
+            let done = Bookmark(id: bookmark?.id ?? UUID(), url: url, title: title.trimmingCharacters(in: .whitespacesAndNewlines))
+            if let save { save(done) } else { store.updateBookmark(done) }
             dismiss()
           } label: {
             Text(s.t("Speichern", "Save")).typo(.body, .semibold).foregroundStyle(url == nil ? p.text3 : p.bg)

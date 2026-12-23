@@ -31,6 +31,8 @@ final class Settings: ObservableObject {
   @Published var cornerLeft: Bool { didSet { store.set(cornerLeft, forKey: "cornerLeft") } }
   @Published var sideOpen: Bool { didSet { store.set(sideOpen, forKey: "sideOpen") } }
   @Published var sideWide: Bool { didSet { store.set(sideWide, forKey: "sideWide") } }
+  // Leiste oben ueber das ganze Fenster, der Knopf der Seitenleiste bleibt dann links stehen.
+  @Published var topWide: Bool { didSet { store.set(topWide, forKey: "topWide") } }
   @Published var blockAds: Bool { didSet { store.set(blockAds, forKey: "blockAds") } }
   @Published var blockTrackers: Bool { didSet { store.set(blockTrackers, forKey: "blockTrackers") } }
   @Published var allowedHosts: [String] { didSet { store.set(allowedHosts, forKey: "allowedHosts") } }
@@ -55,6 +57,7 @@ final class Settings: ObservableObject {
     cornerLeft = store.bool(forKey: "cornerLeft")
     sideOpen = store.object(forKey: "sideOpen") as? Bool ?? true
     sideWide = store.bool(forKey: "sideWide")
+    topWide = store.bool(forKey: "topWide")
     blockAds = store.object(forKey: "blockAds") as? Bool ?? true
     blockTrackers = store.object(forKey: "blockTrackers") as? Bool ?? true
     allowedHosts = store.stringArray(forKey: "allowedHosts") ?? []

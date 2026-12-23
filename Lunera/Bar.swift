@@ -261,7 +261,8 @@ struct PageBar: View {
     switch corner == nil ? s.barLook : .curve {
     case .curve:
       CurveBar(progress: tab.loading ? tab.progress : nil) {
-        if tab.url == nil {
+        // Auf dem iPhone steht das Feld im leeren Tab auf der Startseite.
+        if tab.url == nil, corner == nil {
           Spacer(minLength: 0)
         } else {
           // Liegt die Kurve links in der Ecke, steht das Feld auf der geraden Seite.
@@ -354,16 +355,18 @@ struct AddressField: View {
   private var secure: Bool { browser.isSecure(tab.url) }
 
   var body: some View {
+    // Ohne Seite gibt es rechts kein Neu laden, die Mitte bleibt trotzdem die Mitte.
+    let empty = tab.url == nil, shift = centered && empty ? trail + 44 : trail
     HStack(spacing: 0) {
       Button(action: search) {
         HStack(spacing: 6) {
           if centered { Spacer(minLength: 0) }
-          Icon(secure ? "lock" : "warn", size: 16).foregroundStyle(p.text)
-          Text(Address.display(tab.url)).typo(.body, .medium).foregroundStyle(p.text)
+          Icon(empty ? "search" : secure ? "lock" : "warn", size: 16).foregroundStyle(p.text)
+          Text(empty ? s.t("Suchen oder Adresse", "Search or address") : Address.display(tab.url)).typo(.body, .medium).foregroundStyle(p.text)
             .lineLimit(1).minimumScaleFactor(0.75).truncationMode(.head)
           Spacer(minLength: 0)
         }
-        .padding(.leading, centered ? 0 : lead).padding(.trailing, trail)
+        .padding(.leading, centered ? max(0, -shift) : lead).padding(.trailing, max(0, shift))
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(Rectangle())
       }
@@ -371,9 +374,9 @@ struct AddressField: View {
       .accessibilityElement(children: .ignore)
       .accessibilityAddTraits(.isButton)
       .accessibilityLabel(s.t("Adresse", "Address"))
-      .accessibilityValue(Address.display(tab.url) + (secure ? "" : s.t(", nicht sicher", ", not secure")))
+      .accessibilityValue(empty ? "" : Address.display(tab.url) + (secure ? "" : s.t(", nicht sicher", ", not secure")))
       .accessibilityIdentifier("adressfeld")
-      if tab.loading || !size.narrow {
+      if !empty, tab.loading || !size.narrow {
         Button { tab.loading ? tab.stop() : tab.reload() } label: {
           Icon(tab.loading ? "x" : "reload", size: 18).foregroundStyle(p.text)
             .frame(width: 44, height: height).contentShape(Rectangle())
@@ -513,12 +516,14 @@ struct SpaceSlider: View {
         }
         .background(alignment: .leading) {
           if stops.count > 1 {
-            NestShape(corner: 16 + (nest - 16) * max(0, 1 - place)).fill(p.field)
-              .frame(width: wide, height: 46).offset(x: place * Self.unit)
+            Group {
+              if Pad.on { Thumb(held: drag != 0) } else { NestShape(corner: 16 + (nest - 16) * max(0, 1 - place)).fill(p.field) }
+            }
+            .frame(width: wide, height: 46).offset(x: place * Self.unit)
           }
         }
       }
-      .clipShape(NestShape(corner: nest))
+      .clipShape(Pad.on ? AnyShape(RoundedRectangle(cornerRadius: 23, style: .continuous)) : AnyShape(NestShape(corner: nest)))
       .modifier(DeleteSpace(space: $doomed))
       .onAppear { scroll.scrollTo(browser.spaceID) }
       .scrollDisabled(drag != 0)
@@ -587,6 +592,22 @@ struct SpaceSlider: View {
         .updating($drag) { v, state, _ in state = v.translation.width / Self.unit }
         .onEnded { v in Snap.go(browser, to: Int((CGFloat(at) + v.translation.width / Self.unit).rounded()), still: still) },
       including: on && many ? .all : .subviews)
+  }
+}
+
+// Markierung wie bei den Reglern von iPadOS: rund, unter dem Finger wird sie zu Glas.
+private struct Thumb: View {
+  @Environment(\.palette) private var p
+  @Environment(\.accessibilityReduceTransparency) private var solid
+  let held: Bool
+
+  var body: some View {
+    let shape = RoundedRectangle(cornerRadius: 23, style: .continuous)
+    if #available(iOS 26.0, *), held, !solid {
+      shape.fill(.clear).glassEffect(.regular.tint(p.field.opacity(0.35)).interactive(), in: shape)
+    } else {
+      shape.fill(p.field)
+    }
   }
 }
 

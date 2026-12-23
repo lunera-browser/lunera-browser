@@ -32,7 +32,7 @@ struct RootView: View {
 
   private func move(_ change: () -> Void) { withAnimation(still ? nil : .easeOut(duration: 0.22), change) }
 
-  // Die Seite rueckt nach, sobald der Tropfen unterwegs ist.
+  // Startseite und Hinweise ruecken nach, sobald der Tropfen unterwegs ist. Webseiten bleiben stehen.
   private func slide(_ on: Bool) {
     guard s.sideOpen != on else { return }
     let now = Date()
@@ -88,7 +88,7 @@ struct RootView: View {
   }
 
   private func sidebar(_ hide: @escaping () -> Void, done: @escaping () -> Void) -> some View {
-    SideBar(cards: cards, switchable: roomy, hide: hide, done: done, menu: layout == .side ? menu : nil, all: showAll, edit: { editing = $0 })
+    SideBar(cards: cards, switchable: roomy, hide: s.topWide ? nil : hide, done: done, menu: layout == .side && !s.topWide ? menu : nil, all: showAll, edit: { editing = $0 })
   }
 
   var body: some View {
@@ -99,22 +99,24 @@ struct RootView: View {
     ZStack {
       p.bg.ignoresSafeArea()
       if let tab = browser.current {
-        TabScreen(tab: tab, layout: layout, side: sideWidth, panel: panelWidth, drip: drip, covered: open, search: { searching = true }, tabs: overview, menu: menu)
-          .accessibilityHidden(searching || open)
+        TabScreen(tab: tab, layout: layout, side: sideWidth, panel: panelWidth, drip: drip, covered: open || (layout == .corner && searching), searching: searching,
+                  search: { searching = true }, tabs: layout.header ? toggle : overview, menu: menu)
+          // Bei der breiten Leiste schliesst der Knopf oben die Tabs wieder.
+          .accessibilityHidden(searching || (open && !(layout == .drawer && s.topWide)))
       }
       if let w = sideWidth {
-        SidePanel(width: w, glass: false) { sidebar({ slide(false) }, done: {}) }
-          .overlay(alignment: .trailing) { if roomy { SideGrip(cards: cards) } }
+        SidePanel(width: w, glass: false, full: s.topWide) { sidebar({ slide(false) }, done: {}) }
+          .overlay(alignment: .trailing) { if roomy { SideGrip(cards: cards, full: s.topWide) } }
           .frame(maxWidth: .infinity, alignment: .leading)
           .transition(reveal)
           .accessibilityHidden(searching)
       }
       if open, layout == .drawer {
-        Color.black.opacity(0.3).ignoresSafeArea()
+        DrawerShade(full: s.topWide)
           .onTapGesture { move { open = false } }
           .accessibilityHidden(true)
           .transition(.opacity)
-        SidePanel(width: Side.drawer) { sidebar({ move { open = false } }, done: { move { open = false } }) }
+        SidePanel(width: Side.drawer, full: s.topWide) { sidebar({ move { open = false } }, done: { move { open = false } }) }
           .frame(maxWidth: .infinity, alignment: .leading)
           .accessibilityAction(.escape) { move { open = false } }
           .transition(.move(edge: .leading))
@@ -126,7 +128,7 @@ struct RootView: View {
         if layout == .phone {
           SearchScreen(tab: tab, close: { searching = false }).id(tab.id).transition(.opacity)
         } else {
-          SearchCard(tab: tab, layout: layout, side: sideWidth, close: { searching = false }).id(tab.id).transition(.opacity)
+          SearchCard(tab: tab, layout: layout, close: { searching = false }).id(tab.id).transition(.opacity)
         }
       }
     }
@@ -194,6 +196,8 @@ struct RootView: View {
           NoticeBar(text: s.t("Gespeichert in Dateien: \(name)", "Saved to Files: \(name)"), action: s.t("Öffnen", "Open")) { downloads.open(name) }
         case .failed: NoticeBar(text: s.t("Der Download ist fehlgeschlagen.", "The download failed."))
         }
+      } else {
+        DroppedNotice()
       }
     }
     .modifier(AboveBar(layout: layout, side: sideWidth))
@@ -232,13 +236,13 @@ struct TabScreen: View {
   var side: CGFloat?
   var panel: CGFloat?, drip = Drip()
   // Die Tab-Uebersicht waechst aus der Ecke, darunter faellt die Leiste weg.
-  var covered = false
+  var covered = false, searching = false
   let search: () -> Void, tabs: () -> Void, menu: () -> Void
 
   var body: some View {
     Group {
       if Pad.on {
-        PadPage(tab: tab, layout: layout, side: side, covered: covered, panel: panel, drip: drip, search: search, sidebar: tabs, menu: menu) { inset, top, mirror in page(inset: inset, top: top, mirror: mirror) } bar: { bar }
+        PadPage(tab: tab, layout: layout, side: side, covered: covered, searching: searching, panel: panel, drip: drip, search: search, sidebar: tabs, menu: menu) { inset, top in page(inset: inset, top: top) } bar: { bar }
       } else if GlassMode.on {
         ZStack(alignment: .bottom) {
           page(inset: size.inset(s.barLook)).ignoresSafeArea(.container, edges: .bottom)
@@ -256,13 +260,13 @@ struct TabScreen: View {
 
   private var bar: some View { PageBar(tab: tab, search: search, tabs: tabs, menu: menu) }
 
-  private func page(inset: CGFloat, top: CGFloat = 0, mirror: Bool = false) -> some View {
+  private func page(inset: CGFloat, top: CGFloat = 0) -> some View {
     ZStack {
-      WebHost(view: tab.url == nil ? nil : tab.view, inset: inset, top: top, mirror: mirror && tab.failure == nil)
+      WebHost(view: tab.url == nil ? nil : tab.view, inset: inset, top: top)
       if tab.url == nil {
-        StartScreen(search: search, bottom: inset == 0 ? 16 : inset + 38)
+        StartScreen(search: layout == .phone ? search : nil, side: side ?? 0, bottom: inset == 0 ? 16 : inset + 38)
       } else if let f = tab.failure {
-        FailureScreen(tab: tab, failure: f).id(f.url)
+        FailureScreen(tab: tab, failure: f, side: side ?? 0).id(f.url)
       }
     }
   }
@@ -288,27 +292,10 @@ struct WebHost: UIViewRepresentable {
   let view: WKWebView?
   let inset: CGFloat
   var top: CGFloat = 0
-  // iPad: Die laufende Seite spiegelt sich nach links unter die Seitenleiste, damit das Glas etwas zu brechen hat.
-  var mirror = false
-
-  final class Mirror: UIView {
-    override class var layerClass: AnyClass { CAReplicatorLayer.self }
-    var on = false { didSet { if on != oldValue { setNeedsLayout() } } }
-
-    override func layoutSubviews() {
-      super.layoutSubviews()
-      guard let l = layer as? CAReplicatorLayer else { return }
-      l.instanceCount = on ? 2 : 1
-      // Gerechnet wird ab der Mitte: umklappen und um die eigene Breite nach links.
-      l.instanceTransform = CATransform3DScale(CATransform3DMakeTranslation(-bounds.width, 0, 0), -1, 1, 1)
-    }
-  }
 
   // Verdeckt sind die Leiste und darunter der sichere Bereich des Bildschirms.
   final class Container: UIView {
     weak var web: WKWebView?
-    let mirror: Mirror? = Pad.on ? Mirror() : nil
-    var hold: UIView { mirror ?? self }
     var top: CGFloat = 0, bar: CGFloat = 0
     private let applied = NSMapTable<WKWebView, NSNumber>.weakToStrongObjects()
 
@@ -352,12 +339,7 @@ struct WebHost: UIViewRepresentable {
 
   func makeUIView(context: Context) -> Container {
     let c = Container()
-    c.clipsToBounds = c.mirror == nil
-    if let m = c.mirror {
-      m.frame = c.bounds
-      m.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-      c.addSubview(m)
-    }
+    c.clipsToBounds = true
     return c
   }
 
@@ -365,14 +347,12 @@ struct WebHost: UIViewRepresentable {
     c.top = top
     c.bar = inset
     c.web = view
-    c.mirror?.on = mirror
-    let hold = c.hold
-    if let view, view.superview !== hold {
-      view.frame = hold.bounds
+    if let view, view.superview !== c {
+      view.frame = c.bounds
       view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-      hold.addSubview(view)
+      c.addSubview(view)
     }
-    for v in hold.subviews where v.isHidden != (v !== view) { v.isHidden = v !== view }
+    for v in c.subviews where v.isHidden != (v !== view) { v.isHidden = v !== view }
     c.fit()
   }
 }
@@ -381,6 +361,8 @@ struct FailureScreen: View {
   @EnvironmentObject private var s: Settings
   @Environment(\.palette) private var p
   let tab: Tab, failure: LoadFailure
+  // Breite der Seitenleiste, die darueber schwebt.
+  var side: CGFloat = 0
   @State private var more = false
 
   private func plain(_ title: String, _ run: @escaping () -> Void) -> some View {
@@ -426,77 +408,119 @@ struct FailureScreen: View {
         }
       }
     }
-    .padding(24)
+    .padding(24).padding(.leading, side)
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     .background(p.bg)
   }
 }
 
+// Nur Verknuepfungen. Auf dem iPhone steht das Suchfeld darueber, auf dem iPad immer in der Leiste.
 struct StartScreen: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var store: Store
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
-  let search: () -> Void
+  let search: (() -> Void)?
+  // Breite der Seitenleiste, die darueber schwebt.
+  var side: CGFloat = 0
   let bottom: CGFloat
+  @State private var draft: Draft?
+
+  private struct Draft: Identifiable {
+    let id = UUID()
+    var mark: Bookmark?
+  }
+
+  private func field(_ search: @escaping () -> Void) -> some View {
+    Button(action: search) {
+      HStack(spacing: 12) {
+        Icon("search", size: 20)
+        Text(s.t("Suchen oder Adresse eingeben", "Search or enter address")).typo(.title).lineLimit(1).minimumScaleFactor(0.75)
+        Spacer(minLength: 0)
+      }
+      .foregroundStyle(GlassMode.on ? p.text2 : p.text3)
+      .padding(.horizontal, 16)
+      .frame(minHeight: 54)
+      .contentShape(Rectangle())
+      .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), fallback: p.field)
+    }
+    .buttonStyle(.plain)
+    .accessibilityIdentifier("suchfeld")
+  }
 
   var body: some View {
     GeometryReader { g in
+      let room: CGFloat = max(200, min(620, g.size.width - 32 - 2 * side))
+      let head: CGFloat = g.size.height > 420 ? 0.26 : (search == nil ? 0.2 : 0.08)
       ZStack {
         if s.backdrop == .stars { Stars() }
         ScrollView {
           VStack(spacing: 24) {
-            Button(action: search) {
-              HStack(spacing: 12) {
-                Icon("search", size: 20)
-                Text(s.t("Suchen oder Adresse eingeben", "Search or enter address")).typo(.title).lineLimit(1).minimumScaleFactor(0.75)
-                Spacer(minLength: 0)
-              }
-              .foregroundStyle(GlassMode.on ? p.text2 : p.text3)
-              .padding(.horizontal, 16)
-              .frame(minHeight: 54)
-              .contentShape(Rectangle())
-              .glass(RoundedRectangle(cornerRadius: 14, style: .continuous), fallback: p.field)
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("suchfeld")
-            if browser.isPrivate {
-              Text(s.t("Verlauf und Anmeldungen aus privaten Tabs werden beim Schließen verworfen.", "History and sign-ins from private tabs are discarded when you close them."))
-                .typo(.body).foregroundStyle(p.text2).multilineTextAlignment(.center)
-            }
-            if !store.bookmarks.isEmpty {
-              LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4, alignment: .top), count: 4), spacing: 8) {
-                ForEach(store.bookmarks.prefix(8)) { b in tile(b) }
+            if let search {
+              field(search)
+              if browser.isPrivate {
+                Text(s.t("Verlauf und Anmeldungen aus privaten Tabs werden beim Schließen verworfen.", "History and sign-ins from private tabs are discarded when you close them."))
+                  .typo(.body).foregroundStyle(p.text2).multilineTextAlignment(.center)
               }
             }
+            tiles(room)
             if s.backdrop == .stripes { Stripes().padding(.trailing, -16) }
           }
-          .frame(maxWidth: 520)
+          .frame(maxWidth: room)
           .padding(.horizontal, 16)
-          .padding(.top, g.size.height * (g.size.height > 420 ? 0.26 : 0.08))
+          .padding(.top, g.size.height * head)
           .padding(.bottom, bottom)
           .frame(maxWidth: .infinity, minHeight: g.size.height, alignment: .top)
         }
         .scrollBounceBehavior(.basedOnSize)
       }
     }
+    .sheet(item: $draft) { d in
+      BookmarkEditor(bookmark: d.mark, heading: d.mark == nil ? s.t("Neue Verknüpfung", "New shortcut") : s.t("Verknüpfung bearbeiten", "Edit shortcut")) { store.saveShortcut($0) }
+        .data(browser).environment(\.palette, p).tint(p.accent)
+    }
+  }
+
+  // Wenige Kacheln stehen mittig, viele fuellen die Zeilen.
+  private func tiles(_ room: CGFloat) -> some View {
+    let fit = max(2, min(6, Int(room / 92)))
+    let count = min(fit, store.shortcuts.count + 1)
+    let cell: CGFloat = min(104, room / CGFloat(fit) - 8)
+    return LazyVGrid(columns: Array(repeating: GridItem(.fixed(cell), spacing: 8, alignment: .top), count: count), spacing: 8) {
+      ForEach(store.shortcuts) { b in tile(b) }
+      Button { draft = Draft() } label: {
+        face(s.t("Hinzufügen", "Add")) { Icon("plus", size: 24).foregroundStyle(p.text2) }
+      }
+      .buttonStyle(Press())
+      .accessibilityLabel(s.t("Verknüpfung hinzufügen", "Add shortcut"))
+      .accessibilityIdentifier("neue-verknuepfung")
+    }
+  }
+
+  private func face<C: View>(_ name: String, @ViewBuilder content: () -> C) -> some View {
+    let side: CGFloat = Pad.on ? 60 : 48
+    return VStack(spacing: 8) {
+      content()
+        .frame(width: side, height: side)
+        .background(p.field, in: RoundedRectangle(cornerRadius: Pad.on ? 16 : 10, style: .continuous))
+      Text(name).typo(.meta).foregroundStyle(p.text2).lineLimit(1)
+    }
+    .padding(.vertical, 8)
+    .frame(maxWidth: .infinity)
+    .contentShape(Rectangle())
   }
 
   private func tile(_ b: Bookmark) -> some View {
     let name = Address.title(b.title, b.url)
     return Button { browser.open(b.url) } label: {
-      VStack(spacing: 8) {
-        SiteIcon(url: b.url, size: 26)
-          .frame(width: 48, height: 48)
-          .background(p.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        Text(name).typo(.meta).foregroundStyle(p.text2).lineLimit(1)
-      }
-      .padding(.vertical, 8)
-      .frame(maxWidth: .infinity)
-      .contentShape(Rectangle())
+      face(name) { SiteIcon(url: b.url, size: Pad.on ? 32 : 26) }
     }
     .buttonStyle(Press())
     .accessibilityLabel(name)
+    .contextMenu {
+      Button(s.t("Bearbeiten …", "Edit …")) { draft = Draft(mark: b) }
+      Button(s.t("Entfernen", "Remove"), role: .destructive) { store.removeShortcut(b.id) }
+    }
   }
 }
 
@@ -507,18 +531,19 @@ struct SearchScreen: View {
   @Environment(\.palette) private var p
   let tab: Tab, close: () -> Void
   let filled: (Bool) -> Void
-  // Als Feld in der Kopfzeile auf dem iPad, mit der Zahl der Zeilen darunter.
-  let inline: Bool
+  // Als schwebendes Feld auf dem iPad. low: Es liegt ueber der Tastatur, die Vorschlaege stehen darueber.
+  let inline: Bool, low: Bool
   let rows: (Int) -> Void
   @State private var text = ""
   @State private var original = ""
   @State private var hits: [Store.Hit] = []
   @State private var copied = false
 
-  init(tab: Tab, filled: @escaping (Bool) -> Void = { _ in }, inline: Bool = false, rows: @escaping (Int) -> Void = { _ in }, close: @escaping () -> Void) {
+  init(tab: Tab, filled: @escaping (Bool) -> Void = { _ in }, inline: Bool = false, low: Bool = false, rows: @escaping (Int) -> Void = { _ in }, close: @escaping () -> Void) {
     self.tab = tab
     self.filled = filled
     self.inline = inline
+    self.low = low
     self.rows = rows
     self.close = close
     let u = tab.url?.absoluteString ?? ""
@@ -561,11 +586,20 @@ struct SearchScreen: View {
   }
 
   var body: some View {
-    VStack(spacing: 0) {
-      if inline { slim } else { wide }
-      results
+    Group {
+      if inline {
+        ZStack(alignment: low ? .bottom : .top) {
+          results.padding(low ? .bottom : .top, 46)
+          slim
+        }
+      } else {
+        VStack(spacing: 0) {
+          wide
+          results
+        }
+        .background(p.bg.ignoresSafeArea())
+      }
     }
-    .background((inline ? p.strong : p.bg).ignoresSafeArea())
     .onAppear(perform: lookForCopied)
     .onChange(of: text) { t in
       hits = t == original ? [] : store.suggestions(t)
@@ -646,6 +680,7 @@ struct SearchScreen: View {
       }
       .padding(.horizontal, 8).padding(.top, inline ? 4 : 0)
     }
-    .scrollDismissesKeyboard(.interactively)
+    // Ueber der Tastatur wuerde das Schieben der Liste sie sonst zuklappen.
+    .scrollDismissesKeyboard(inline ? .never : .interactively)
   }
 }

@@ -143,6 +143,37 @@ final class CoreTests: XCTestCase {
     XCTAssertNil(Drop.at(2, closing: true, panel: nil, field: field).panel)
   }
 
+  // Ueber die ganze Breite bleibt die Leiste stehen, der Tropfen endet im Knopf links.
+  func testTropfenBreit() {
+    let panel = CGRect(x: 8, y: 50, width: 276, height: 738), size = BarSize(width: 1180), bar = Side.bar(size), knob = bar.minX + 24
+    XCTAssertEqual(bar, CGRect(x: 8, y: 6, width: 1164, height: 38))
+    for closing in [true, false] {
+      for i in 0...130 {
+        let d = Drop.at(Double(i) / 100, closing: closing, panel: panel, field: bar, knob: knob)
+        XCTAssertEqual(d.field?.x, bar.minX)
+        XCTAssertEqual(d.field?.w, bar.width)
+        XCTAssertGreaterThan(d.field?.h ?? 0, 34)
+        XCTAssertLessThan(d.field?.h ?? 99, 42)
+        if let b = d.panel {
+          XCTAssertGreaterThan(min(b.w, b.h), 20, "Bild \(i)")
+          XCTAssertLessThanOrEqual(b.r, min(b.w, b.h) / 2 + 0.01)
+        }
+      }
+    }
+    let begin = Drop.at(0, closing: true, panel: panel, field: bar, knob: knob).panel
+    XCTAssertEqual(begin, Drop.Box(x: 8, y: 50, w: 276, h: 738, r: 26))
+    let last = Drop.at(0.4, closing: true, panel: panel, field: bar, knob: knob).panel
+    XCTAssertEqual((last?.x ?? 0) + (last?.w ?? 0) / 2, knob, accuracy: 6)
+    XCTAssertNil(Drop.at(2, closing: true, panel: panel, field: bar, knob: knob).panel)
+    // Adresse mittig und frei von den Knoepfen, auch neben den Fensterknoepfen.
+    for z in [size, BarSize(width: 820), BarSize(width: 600), BarSize(width: 600, corner: CGSize(width: 70, height: 20))] {
+      let b = Side.bar(z), w = Side.address(z)
+      XCTAssertGreaterThan(w, 120)
+      XCTAssertGreaterThanOrEqual((z.width - w) / 2, b.minX + 134)
+      XCTAssertLessThanOrEqual((z.width + w) / 2, b.maxX - 90)
+    }
+  }
+
   // Schrift, Akzent und Spaces auf dem Glas ueber ganz schwarzen und ganz weissen Seiten.
   func testGlasKontrast() {
     for p in Tint.allCases.map({ Palette.of($0) }) + [Palette.privat] {
@@ -197,6 +228,9 @@ final class CoreTests: XCTestCase {
     XCTAssertTrue(s.sideOpen)
     XCTAssertFalse(s.sideWide)
     XCTAssertFalse(s.cornerLeft)
+    XCTAssertFalse(s.topWide)
+    s.topWide = true
+    XCTAssertTrue(Settings(store: d).topWide)
     s.padLook = .corner
     s.sideOpen = false
     XCTAssertEqual(Settings(store: d).padLook, .corner)
@@ -386,7 +420,52 @@ final class CoreTests: XCTestCase {
     b.newPrivateTab()
     XCTAssertFalse(jar === b.makeConfiguration(for: Browser.privateID).websiteDataStore, "Anmeldungen muessen weg sein")
     b.closePrivate()
-    XCTAssertEqual(b.tabs.count, 1)
+    XCTAssertEqual(b.tabs.count, 2)
+  }
+
+  // Jeder Druck auf Plus oeffnet einen weiteren Tab, auch wenn schon leere da sind.
+  func testNeueTabs() {
+    let suite = UserDefaults(suiteName: "lunera-test")!
+    suite.removePersistentDomain(forName: "lunera-test")
+    let app = AppState(defaults: suite, directory: dir, caches: dir.appendingPathComponent("i"), dataStore: .nonPersistent())
+    let b = app.browser
+    for _ in 0..<3 { b.addTab() }
+    XCTAssertEqual(b.spaceTabs.count, 4)
+    XCTAssertTrue(b.current === b.spaceTabs.last)
+    b.newPrivateTab()
+    b.addTab()
+    XCTAssertTrue(b.isPrivate)
+    XCTAssertEqual(b.spaceTabs.count, 2)
+    app.store.flush()
+    XCTAssertEqual(app.store.loadSession()?.tabs.count, 4)
+  }
+
+  // Beim ersten Start werden die ersten Lesezeichen uebernommen, danach sind beide Listen getrennt.
+  func testShortcuts() {
+    let old = Store(directory: dir)
+    for i in 0..<10 { old.toggleBookmark(URL(string: "https://a.example/\(i)")!, title: "Seite \(i)") }
+    XCTAssertTrue(old.shortcuts.isEmpty)
+    old.flush()
+    try? FileManager.default.removeItem(at: dir.appendingPathComponent("verknuepfungen.json"))
+    let s = Store(directory: dir)
+    XCTAssertEqual(s.shortcuts, Array(s.bookmarks.prefix(8)))
+    s.removeShortcut(s.shortcuts[0].id)
+    XCTAssertEqual(s.bookmarks.count, 10)
+    s.restoreShortcut()
+    XCTAssertEqual(s.shortcuts, Array(s.bookmarks.prefix(8)))
+    XCTAssertNil(s.dropped)
+    s.removeShortcut(s.shortcuts[0].id)
+    var one = s.shortcuts[0]
+    one.title = String(repeating: "lang ", count: 40)
+    s.saveShortcut(one)
+    s.saveShortcut(Bookmark(url: URL(string: "https://b.example/")!, title: ""))
+    XCTAssertEqual(s.shortcuts.count, 8)
+    XCTAssertEqual(s.shortcuts[0].title, one.title)
+    s.flush()
+    XCTAssertEqual(Store(directory: dir).shortcuts, s.shortcuts)
+    s.shortcuts.forEach { s.removeShortcut($0.id) }
+    s.flush()
+    XCTAssertTrue(Store(directory: dir).shortcuts.isEmpty, "Geloeschte Verknuepfungen kommen zurueck")
   }
 
   func testPopupBack() {

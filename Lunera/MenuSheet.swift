@@ -21,7 +21,7 @@ struct MenuSheet: View {
 
   private var height: CGFloat {
     guard let tab = browser.current, tab.url != nil else { return browser.isPrivate ? 366 : 318 }
-    return 578 + 48 * CGFloat([size.narrow, steps && tab.canGoBack, steps && tab.canGoForward, offersTab].filter { $0 }.count)
+    return 626 + 48 * CGFloat([size.narrow, steps && tab.canGoBack, steps && tab.canGoForward, offersTab].filter { $0 }.count)
   }
 
   var body: some View {
@@ -38,6 +38,10 @@ struct MenuSheet: View {
           let marked = store.bookmark(for: url) != nil
           row("bookmark", marked ? s.t("Lesezeichen entfernen", "Remove bookmark") : s.t("Lesezeichen hinzufügen", "Add bookmark")) {
             store.toggleBookmark(url, title: tab.title)
+          }
+          let tile = store.shortcut(for: url)
+          row("home", tile == nil ? s.t("Zur Startseite hinzufügen", "Add to start page") : s.t("Von der Startseite entfernen", "Remove from start page")) {
+            if let tile { store.removeShortcut(tile.id) } else { store.saveShortcut(Bookmark(url: url, title: tab.title)) }
           }
           row("upload", s.t("Seite teilen", "Share page"), after: true) { browser.share(url) }
           row("search", s.t("Auf der Seite suchen", "Find on page"), after: true) { tab.find() }

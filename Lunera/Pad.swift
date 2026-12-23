@@ -145,7 +145,7 @@ struct Rounded: Shape {
 // MARK: Seitenleiste
 
 enum Side {
-  // Breiten mit dem Abstand rundherum, die Seite beginnt direkt daneben.
+  // Breiten mit dem Abstand rundherum. Die Leiste liegt ueber der Seite.
   static let list: CGFloat = 292, drawer: CGFloat = 332
   static let radius: CGFloat = 26, gap: CGFloat = 8
   // So viel Platz haelt die Seite ganz oben fuer das schwebende Feld frei.
@@ -156,6 +156,22 @@ enum Side {
     let lead: CGFloat = beside ? list : max(88, s.corner.width + 44)
     return max(0, min(360, s.width - 2 * lead - 16))
   }
+
+  // Leiste ueber das ganze Fenster, neben den Fensterknoepfen.
+  static func bar(_ s: BarSize) -> CGRect {
+    let left: CGFloat = max(gap, s.corner.width + 4)
+    return CGRect(x: left, y: 6, width: max(0, s.width - gap - left), height: 38)
+  }
+
+  // Adresse darin: mittig im Fenster, zwischen den Knoepfen links (132) und rechts (88).
+  static func address(_ s: BarSize) -> CGFloat {
+    let b = bar(s), mid: CGFloat = s.width / 2
+    let half: CGFloat = min(mid - b.minX - 134, b.maxX - 90 - mid)
+    return max(0, min(560, 2 * half - 16))
+  }
+
+  // Oberer Rand der Seitenleiste ohne ihren Abstand.
+  static func head(_ s: BarSize, full: Bool) -> CGFloat { full ? max(s.corner.height, 42) : s.corner.height }
 
   // Karten nehmen den Platz bis kurz vor das Feld.
   static func cards(_ s: BarSize) -> CGFloat { min(438, (s.width - field(s, beside: true)) / 2 - 4) }
@@ -190,7 +206,8 @@ struct Drop {
   }
 
   // panel: Glas der offenen Leiste. field: nur die Adresse, die Knoepfe kommen links mit 44 und rechts mit 88 dazu.
-  static func at(_ z: Double, closing: Bool, panel: CGRect?, field: CGRect) -> Drop {
+  // knob: Mitte des Knopfs in der Leiste ueber das ganze Fenster. Dort ploppt der Tropfen hinein, die Leiste bleibt stehen.
+  static func at(_ z: Double, closing: Bool, panel: CGRect?, field: CGRect, knob: CGFloat? = nil) -> Drop {
     // a: Leiste 0 bis Tropfen 1. b: Tropfen 0 bis am Feld 1. e: rechtes Ende. sway: Wackeln der Hoehe.
     var a = closing ? 1.0 : 0.0, b = a, e = a, sway = 0.0, touch = closing
     if z < time {
@@ -213,10 +230,12 @@ struct Drop {
       }
     }
     var d = Drop()
-    let high: CGFloat = 38 * CGFloat(1 - 0.16 * sway), top: CGFloat = field.midY - high / 2, bulge: CGFloat = 6 * CGFloat(sway)
+    let high: CGFloat = 38 * CGFloat(1 - (knob == nil ? 0.16 : 0.07) * sway), top: CGFloat = field.midY - high / 2, bulge: CGFloat = 6 * CGFloat(sway)
     let left: CGFloat = touch ? mix(field.minX - 96, field.minX - 44, b) : field.minX - bulge
     let wide: CGFloat = field.maxX + 88 * CGFloat(e) + bulge - left
-    if field.width > 0 || wide >= 28 { d.field = Box(x: left, y: top, w: wide, h: high, r: max(0, min(14, wide / 2, high / 2))) }
+    if knob != nil {
+      d.field = Box(x: field.minX, y: top, w: field.width, h: high, r: 14)
+    } else if field.width > 0 || wide >= 28 { d.field = Box(x: left, y: top, w: wide, h: high, r: max(0, min(14, wide / 2, high / 2))) }
     guard let panel, !touch else { return d }
 
     let q = clamp(a), run = smooth(q * 1.05), past = a < 0 ? a : run
@@ -224,11 +243,14 @@ struct Drop {
     let round: Double = q > 0.3 ? 30 * sin(Double.pi * clamp((q - 0.3) / 0.7)) : 0
     let k: Double = clamp(b), hump: Double = 8 * sin(Double.pi * k), pull: Double = 46 * sin(Double.pi * pow(k, 0.6))
     let moving = k > 0 && k < 1, swell: CGFloat = moving ? CGFloat(hump) : 0
-    let land: CGFloat = min(62, 44 + field.width)
-    var x = mix(panel.minX, field.minX - 96, past), y = mix(panel.minY, field.midY - 21, run)
+    let land: CGFloat = knob == nil ? min(62, 44 + field.width) : 44
+    // Zuerst schwebt der Tropfen neben dem Feld, bei der breiten Leiste unter dem Knopf.
+    let waitX: CGFloat = knob.map { $0 - 21 } ?? (field.minX - 96), waitY: CGFloat = knob == nil ? field.midY - 21 : field.maxY + 16
+    let landX: CGFloat = knob.map { $0 - 22 } ?? (field.minX - 44)
+    var x = mix(panel.minX, waitX, past), y = mix(panel.minY, waitY, run)
     var w = mix(panel.width, 42, past), h = mix(panel.height, 42, squeeze)
     var r = min(w / 2, h / 2, mix(Side.radius, 21, q) + CGFloat(round))
-    x = mix(x, field.minX - 44, b) - swell
+    x = mix(x, landX, b) - swell
     y = mix(y, top, k) + swell * 0.35
     w = mix(w, land, k) + swell * 1.6
     h = mix(h, high, k) - swell * 0.7
@@ -244,15 +266,13 @@ struct Drop {
 struct PadPage<Page: View, Bar: View>: View {
   @EnvironmentObject private var s: Settings
   @Environment(\.barSize) private var size
-  @Environment(\.accessibilityReduceTransparency) private var solid
-  @Environment(\.colorSchemeContrast) private var contrast
   @ObservedObject var tab: Tab
-  let layout: PadLayout, side: CGFloat?, covered: Bool
+  let layout: PadLayout, side: CGFloat?, covered: Bool, searching: Bool
   // Breite der Seitenleiste, auch wenn sie gerade eingeklappt ist.
   let panel: CGFloat?, drip: Drip
   let search: () -> Void, sidebar: () -> Void, menu: () -> Void
-  // Verdeckt unten, verdeckt oben, unter der Seitenleiste gespiegelt.
-  @ViewBuilder let page: (CGFloat, CGFloat, Bool) -> Page
+  // Verdeckt unten, verdeckt oben. Die Seitenleiste schwebt darueber, die Seite behaelt ihre volle Breite.
+  @ViewBuilder let page: (CGFloat, CGFloat) -> Page
   @ViewBuilder let bar: Bar
 
   var body: some View {
@@ -260,45 +280,23 @@ struct PadPage<Page: View, Bar: View>: View {
     let under = head ? 0 : size.inset(layout == .corner ? .curve : s.barLook)
     // Ohne Glas endet die Seite ueber der Leiste. Die Ecke verdeckt nur ein Stueck, dort laeuft sie durch.
     let ends = layout == .phone && !glass
-    // Auch bei zugeklappter Leiste gespiegelt, sonst springt die Farbe beim Zuklappen.
-    let mirror = layout == .side && glass && !solid && contrast == .standard
     ZStack(alignment: .bottom) {
-      page(ends ? 0 : under, head && glass ? Side.top : 0, mirror)
-        .padding(.leading, side ?? 0)
+      page(ends ? 0 : under, head && glass ? Side.top : 0)
         .padding(.top, head ? (glass ? 0 : Side.top) : size.corner.height)
         .padding(.bottom, ends ? under : 0)
         .ignoresSafeArea(.container, edges: ends ? [] : .bottom)
-      if mirror, tab.url != nil, tab.failure == nil, let side { SideVeil(width: side).transition(AnyTransition.offset(x: -side)) }
       if head {
-        PageHead(tab: tab, open: side != nil, panel: panel, drip: drip, search: search, sidebar: sidebar, menu: menu)
+        PageHead(tab: tab, open: side != nil, shown: side != nil || covered, searching: searching, panel: panel, drip: drip, search: search, sidebar: sidebar, menu: menu)
       } else if layout == .corner {
         if !covered {
           bar
-            .frame(width: tab.url == nil ? 200 : CornerPanel.bar)
+            .frame(width: CornerPanel.bar)
             .frame(maxWidth: .infinity, alignment: s.cornerLeft ? .leading : .trailing)
         }
       } else {
         bar
       }
     }
-  }
-}
-
-// Macht die gespiegelte Seite nach links hin weich. An der Kante zur echten Seite bleibt sie scharf, so gibt es keine Naht.
-private struct SideVeil: View {
-  let width: CGFloat
-
-  var body: some View {
-    // Weich bis zum Rand der Leiste, sonst stehen dort gespiegelte Buchstaben.
-    let end: CGFloat = 1 - Side.gap / max(width, 1)
-    let fade = Gradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: end), .init(color: .clear, location: 1)])
-    Rectangle().fill(.ultraThinMaterial)
-      .mask(LinearGradient(gradient: fade, startPoint: .leading, endPoint: .trailing))
-      .frame(width: width)
-      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-      .ignoresSafeArea(.container, edges: .bottom)
-      .allowsHitTesting(false)
-      .accessibilityHidden(true)
   }
 }
 
@@ -311,10 +309,10 @@ private struct HeadGlass: View {
   @ObservedObject var tab: Tab
   // Sekunden seit dem Umschalten.
   let z: Double, closing: Bool
-  let panel: CGRect?, field: CGRect
+  let panel: CGRect?, field: CGRect, knob: CGFloat?
 
   var body: some View {
-    let d = Drop.at(z, closing: closing, panel: panel, field: field)
+    let d = Drop.at(z, closing: closing, panel: panel, field: field, knob: knob)
     GlassGroup(spacing: d.near) {
       ZStack(alignment: .topLeading) {
         Color.clear
@@ -344,14 +342,16 @@ private struct HeadGlass: View {
   }
 }
 
-// Schwebt fest ueber der Seite. Auf der Startseite steht das Suchfeld in der Mitte.
+// Schwebt fest ueber der Seite, auch im leeren Tab.
 private struct PageHead: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
+  @Environment(\.palette) private var p
   @Environment(\.barSize) private var size
   @Environment(\.accessibilityReduceMotion) private var still
   @ObservedObject var tab: Tab
-  let open: Bool, panel: CGFloat?, drip: Drip
+  // open: Die feste Leiste steht. shown: Tabs sind zu sehen, auch hereingeschoben.
+  let open: Bool, shown: Bool, searching: Bool, panel: CGFloat?, drip: Drip
   let search: () -> Void, sidebar: () -> Void, menu: () -> Void
 
   private func pop(_ delay: Double) -> AnyTransition {
@@ -361,39 +361,57 @@ private struct PageHead: View {
   }
 
   var body: some View {
-    let page = tab.url != nil, wide: CGFloat = page ? Side.field(size, beside: panel != nil) : 0
+    let full = s.topWide
+    let wide: CGFloat = full ? Side.address(size) : Side.field(size, beside: panel != nil)
     GeometryReader { g in
-      // Ohne Adresse stehen die drei Knoepfe allein in der Mitte.
-      let left: CGFloat = (g.size.width - wide) / 2 - (page ? 0 : 22)
+      let left: CGFloat = (g.size.width - wide) / 2
+      let bar: CGRect = full ? Side.bar(size) : CGRect(x: left, y: 6, width: wide, height: 38)
       ZStack(alignment: .topLeading) {
         TimelineView(.animation(minimumInterval: nil, paused: drip.start == nil)) { now in
           HeadGlass(tab: tab, z: drip.start.map { now.date.timeIntervalSince($0) } ?? Drop.time, closing: !open,
-                    panel: panel.map { glass($0, g.size.height) }, field: CGRect(x: left, y: 6, width: wide, height: 38))
+                    panel: panel.map { glass($0, g.size.height) }, field: bar, knob: full ? bar.minX + 24 : nil)
         }
         // Knoepfe bleiben fuer den Finger 44 hoch und ragen unsichtbar hinaus.
-        HStack(spacing: 0) {
-          Color.clear.frame(width: 44, height: 44).overlay { if !open { tabs.transition(pop(0.36)) } }
-          if page {
+        if full {
+          // Der Knopf der Seitenleiste steht offen wie zu an derselben Stelle.
+          HStack(spacing: 0) {
+            tabs
             arrows
-            AddressField(tab: tab, height: 44, centered: true, trail: wide < 340 ? 0 : 44, search: search)
-              .frame(width: max(0, wide - 88))
           }
-          Color.clear.frame(width: 88, height: 44).overlay { if !open { tools.transition(pop(0.5)) } }
+          .offset(x: bar.minX + 2, y: 3)
+          address(-44)
+            .background { RoundedRectangle(cornerRadius: 10, style: .continuous).fill(p.field.opacity(0.6)).padding(.vertical, 7) }
+            .frame(width: wide).offset(x: left, y: 3)
+          tools.offset(x: bar.maxX - 90, y: 3)
+        } else {
+          HStack(spacing: 0) {
+            Color.clear.frame(width: 44, height: 44).overlay { if !open { tabs.transition(pop(0.36)) } }
+            arrows
+            address(wide < 340 ? 0 : 44).frame(width: max(0, wide - 88))
+            Color.clear.frame(width: 88, height: 44).overlay { if !open { tools.transition(pop(0.5)) } }
+          }
+          .offset(x: left - 44, y: 3)
         }
-        .offset(x: left - 44, y: 3)
       }
     }
     .ignoresSafeArea(.container, edges: .bottom)
   }
 
+  // Beim Suchen steht der Text im Suchfeld, nicht zweimal.
+  private func address(_ trail: CGFloat) -> some View {
+    AddressField(tab: tab, height: 44, centered: true, trail: trail, search: search)
+      .opacity(searching ? 0 : 1)
+  }
+
   private func glass(_ width: CGFloat, _ height: CGFloat) -> CGRect {
-    CGRect(x: Side.gap, y: Side.gap + size.corner.height, width: width - 2 * Side.gap,
-           height: max(0, height - size.corner.height - 2 * Side.gap))
+    let top = Side.head(size, full: s.topWide)
+    return CGRect(x: Side.gap, y: Side.gap + top, width: width - 2 * Side.gap,
+           height: max(0, height - top - 2 * Side.gap))
   }
 
   private var tabs: some View {
-    IconButton("sidebar", s.t("Tabs zeigen", "Show tabs"), action: sidebar)
-      .accessibilityIdentifier("tabs")
+    IconButton("sidebar", shown ? s.t("Seitenleiste ausblenden", "Hide sidebar") : s.t("Tabs zeigen", "Show tabs"), action: sidebar)
+      .accessibilityIdentifier(shown ? "seitenleiste" : "tabs")
       .accessibilityValue(s.t("\(browser.spaceTabs.count) offen", "\(browser.spaceTabs.count) open"))
   }
 
@@ -426,6 +444,8 @@ struct SidePanel<Content: View>: View {
   let width: CGFloat
   // Fest neben der Seite zeichnet HeadGlass das Glas, damit es zum Tropfen werden kann.
   var glass = true
+  // Unter der Leiste ueber das ganze Fenster.
+  var full = false
   @ViewBuilder let content: Content
 
   var body: some View {
@@ -443,8 +463,20 @@ struct SidePanel<Content: View>: View {
       .padding(Side.gap)
       .frame(width: width)
       // Unter den Fensterknoepfen von iPadOS 26.
-      .padding(.top, size.corner.height)
+      .padding(.top, Side.head(size, full: full))
       .ignoresSafeArea(.all, edges: .bottom)
+  }
+}
+
+// Dunkelt die Seite neben den hereingeschobenen Tabs ab. Die breite Leiste oben bleibt frei und bedienbar.
+struct DrawerShade: View {
+  @Environment(\.barSize) private var size
+  let full: Bool
+
+  var body: some View {
+    Color.black.opacity(0.3)
+      .padding(.top, full ? Side.head(size, full: true) + 6 : 0)
+      .ignoresSafeArea(edges: full ? [.horizontal, .bottom] : .all)
   }
 }
 
@@ -455,7 +487,8 @@ struct SideBar: View {
   var cards = false
   // Umschalten zwischen Liste und Karten, wenn das Fenster dafuer breit genug ist.
   var switchable = false
-  let hide: () -> Void, done: () -> Void
+  // Leer, wenn der Knopf dafuer oben in der Leiste steht.
+  let hide: (() -> Void)?, done: () -> Void
   // Nur wenn die Leiste fest steht, sonst liegt das Menue am Feld oben.
   let menu: (() -> Void)?
   // Alle Tabs gross ueber das ganze Fenster.
@@ -470,17 +503,18 @@ struct SideBar: View {
   var body: some View {
     VStack(spacing: 0) {
       HStack(spacing: 0) {
-        IconButton("sidebar", s.t("Seitenleiste ausblenden", "Hide sidebar"), action: hide)
-          .accessibilityIdentifier("seitenleiste")
-          .contextMenu {
-            if switchable {
-              Button(cards ? s.t("Tabs als Liste", "Tabs as list") : s.t("Tabs als Karten", "Tabs as cards")) { s.sideWide = !cards }
-            }
-          }
-        Spacer(minLength: 0)
+        if let hide {
+          IconButton("sidebar", s.t("Seitenleiste ausblenden", "Hide sidebar"), action: hide)
+            .accessibilityIdentifier("seitenleiste")
+            .contextMenu { switcher }
+          Spacer(minLength: 0)
+        } else {
+          NewTabRow(short: true, done: done)
+        }
         PrivateButton(done: done)
         IconButton("sheets", s.t("Alle Tabs zeigen", "Show all tabs"), action: all)
           .accessibilityIdentifier("alle-tabs")
+          .contextMenu { switcher }
         if let menu {
           IconButton("dots", s.t("Menü", "Menu"), action: menu)
             .accessibilityIdentifier("menue")
@@ -489,7 +523,7 @@ struct SideBar: View {
       }
       .frame(height: 46)
       .padding(.top, 6).padding(.bottom, 4)
-      NewTabRow(done: done).padding(.bottom, 2)
+      if hide != nil { NewTabRow(done: done).padding(.bottom, 2) }
       ScrollViewReader { scroll in
         Group { if cards { grid } else { list } }
           .onAppear { if let c = browser.current { scroll.scrollTo(c.id, anchor: .center) } }
@@ -503,6 +537,13 @@ struct SideBar: View {
     .padding(.horizontal, 10)
     .padding(.bottom, 10)
     .ignoresSafeArea(.keyboard)
+  }
+
+  @ViewBuilder
+  private var switcher: some View {
+    if switchable {
+      Button(cards ? s.t("Tabs als Liste", "Tabs as list") : s.t("Tabs als Karten", "Tabs as cards")) { s.sideWide = !cards }
+    }
   }
 
   private var list: some View {
@@ -542,17 +583,20 @@ private struct NewTabRow: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
+  // Neben zwei Knoepfen ist fuer den langen Namen kein Platz.
+  var short = false
   let done: () -> Void
 
   var body: some View {
     let name = browser.isPrivate ? s.t("Neuer privater Tab", "New private tab") : s.t("Neuer Tab", "New tab")
+    let word = short && browser.isPrivate ? s.t("Privater Tab", "Private tab") : name
     Button {
       browser.addTab()
       done()
     } label: {
       HStack(spacing: 12) {
         Icon("plus", size: 20).frame(width: 24)
-        Text(name).typo(.body).lineLimit(1)
+        Text(word).typo(.body).lineLimit(1)
         Spacer(minLength: 0)
       }
       .foregroundStyle(p.text)
@@ -614,7 +658,9 @@ private struct SideRow: View {
 // Unsichtbarer Griff an der rechten Kante: nach rechts ziehen zeigt Karten, nach links die Liste.
 struct SideGrip: View {
   @EnvironmentObject private var s: Settings
+  @Environment(\.barSize) private var size
   let cards: Bool
+  var full = false
 
   var body: some View {
     Color.clear
@@ -628,6 +674,8 @@ struct SideGrip: View {
       .accessibilityLabel(s.t("Breite der Seitenleiste", "Sidebar width"))
       .accessibilityValue(cards ? s.t("Karten", "Cards") : s.t("Liste", "List"))
       .accessibilityAdjustableAction { d in s.sideWide = d == .increment }
+      // Nur neben der Seitenleiste, sonst laege der Griff ueber der Adresse.
+      .padding(.top, Side.head(size, full: full))
   }
 }
 
@@ -669,33 +717,34 @@ struct CornerPanel: View {
 
 // MARK: Suche
 
-// Steht dort, wo die Suchleiste war, die Vorschlaege klappen darunter auf.
+// Beginnt dort, wo die Suchleiste steht, und gleitet mit der Bildschirmtastatur direkt darueber.
+// Mit angeschlossener Tastatur bleibt sie oben.
 struct SearchCard: View {
-  @Environment(\.palette) private var p
   @Environment(\.barSize) private var size
-  let tab: Tab, layout: PadLayout, side: CGFloat?, close: () -> Void
+  @Environment(\.accessibilityReduceMotion) private var still
+  let tab: Tab, layout: PadLayout, close: () -> Void
   @State private var rows = 0
 
   var body: some View {
-    let head = layout.header, lead = side ?? 0
-    let list = rows == 0 ? 0 : CGFloat(rows) * 52 + 12
-    let top = head ? 4 : 16 + size.corner.height
+    let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+    let list: CGFloat = rows == 0 ? 0 : CGFloat(rows) * 52 + 12
+    let top: CGFloat = layout.header ? 4 : 16 + size.corner.height
     GeometryReader { g in
-      let room: CGFloat = side == nil ? g.size.width - 2 * size.corner.width - 32 : g.size.width - 2 * lead - 8
+      // Die Leiste mit den Kuerzeln einer angeschlossenen Tastatur ist viel niedriger.
+      let keys = g.safeAreaInsets.bottom > 150, low = layout == .corner || keys
+      let high: CGFloat = max(46, min(46 + list, 480, g.size.height - top - 16))
+      let wide: CGFloat = max(0, min(560, g.size.width - 2 * size.corner.width - 32))
       ZStack(alignment: .top) {
+        Color.black.opacity(0.2).ignoresSafeArea().allowsHitTesting(false)
         Color.clear.contentShape(Rectangle()).ignoresSafeArea().onTapGesture(perform: close).accessibilityHidden(true)
-        Color.black.opacity(0.2)
-          .padding(.leading, lead)
-          .ignoresSafeArea(edges: head ? .bottom : .all)
-          .allowsHitTesting(false)
-        SearchScreen(tab: tab, inline: true, rows: { rows = $0 }, close: close)
-          .frame(width: max(0, min(560, room)))
-          .frame(height: max(46, min(46 + list, 480, g.size.height - top - 16)))
-          .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-          .shadow(color: .black.opacity(0.25), radius: 24, y: 8)
-          .padding(.top, top)
+        SearchScreen(tab: tab, inline: true, low: low, rows: { rows = $0 }, close: close)
+          .frame(width: wide, height: high)
+          .clipShape(shape)
+          .modifier(BarGlass(shape: shape, cover: 0.6))
+          .offset(y: low ? g.size.height - high - 10 : top)
       }
       .frame(width: g.size.width, height: g.size.height, alignment: .top)
+      .animation(still ? nil : .spring(response: 0.45, dampingFraction: 0.76), value: keys)
     }
   }
 }
@@ -769,7 +818,10 @@ struct PadChoice: View {
       choice(.side, s.t("Seitenleiste", "Sidebar"))
       choice(.corner, s.t("Kurve in der Ecke", "Curve in the corner"))
     }
-    if s.padLook == .corner {
+    if s.padLook == .side {
+      Text(s.t("Leiste oben", "Top bar")).typo(.meta).foregroundStyle(p.text2).padding(.top, 8)
+      Segments(options: [(false, s.t("Kompakt", "Compact")), (true, s.t("Ganze Breite", "Full width"))], value: $s.topWide)
+    } else {
       Segments(options: [(true, s.t("Links", "Left")), (false, s.t("Rechts", "Right"))], value: $s.cornerLeft)
     }
   }
@@ -797,13 +849,13 @@ struct PadChoice: View {
     case .side:
       ZStack(alignment: .topLeading) {
         p.bg
-        RoundedRectangle(cornerRadius: 8, style: .continuous).fill(p.surface).frame(width: 40).padding(5)
+        RoundedRectangle(cornerRadius: 8, style: .continuous).fill(p.surface).frame(width: 40).padding(5).padding(.top, s.topWide ? 14 : 0)
         VStack(spacing: 6) {
           ForEach(0..<4, id: \.self) { _ in RoundedRectangle(cornerRadius: 3).fill(p.text3).frame(width: 26, height: 6) }
         }
-        .padding(.leading, 12).padding(.top, 16)
-        RoundedRectangle(cornerRadius: 4).fill(p.text3).frame(width: 34, height: 8)
-          .frame(maxWidth: .infinity).padding(.top, 7)
+        .padding(.leading, 12).padding(.top, s.topWide ? 28 : 16)
+        RoundedRectangle(cornerRadius: 4).fill(p.text3).frame(maxWidth: s.topWide ? .infinity : 34).frame(height: 8)
+          .frame(maxWidth: .infinity).padding(.top, 7).padding(.horizontal, 5)
       }
     case .corner:
       let left = s.cornerLeft

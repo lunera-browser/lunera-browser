@@ -94,11 +94,17 @@ final class Store: ObservableObject {
 
   @Published private(set) var history: [Visit]
   @Published private(set) var bookmarks: [Bookmark]
+  // Kacheln der Startseite.
+  @Published private(set) var shortcuts: [Bookmark]
+  // Zuletzt entfernte Kachel, solange sie sich zurueckholen laesst.
+  @Published private(set) var dropped: Dropped?
+  struct Dropped { let id = UUID(), mark: Bookmark, at: Int }
 
   let directory: URL
   private let queue: DispatchQueue
   private let historyFile: JSONFile<[Visit]>
   private let bookmarkFile: JSONFile<[Bookmark]>
+  private let shortcutFile: JSONFile<[Bookmark]>
   private let sessionFile: JSONFile<Session>
   private let downloadFile: JSONFile<[DownloadRecord]>
 
@@ -109,12 +115,19 @@ final class Store: ObservableObject {
     try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     let visits = JSONFile<[Visit]>("verlauf", in: directory, queue: queue)
     let marks = JSONFile<[Bookmark]>("lesezeichen", in: directory, queue: queue)
+    let tiles = JSONFile<[Bookmark]>("verknuepfungen", in: directory, queue: queue)
     historyFile = visits
     bookmarkFile = marks
+    shortcutFile = tiles
     sessionFile = JSONFile("sitzung", in: directory, queue: queue)
     downloadFile = JSONFile("downloads", in: directory, queue: queue)
     history = visits.load() ?? []
-    bookmarks = marks.load() ?? []
+    let saved = marks.load() ?? []
+    bookmarks = saved
+    // Frueher zeigte die Startseite die ersten Lesezeichen, sie bleiben als Verknuepfungen stehen.
+    let known = tiles.load()
+    shortcuts = known ?? Array(saved.prefix(8))
+    if known == nil { tiles.save(Array(saved.prefix(8))) }
   }
 
   func loadSession() -> Session? { sessionFile.load() }
@@ -183,12 +196,44 @@ final class Store: ObservableObject {
     bookmarkFile.save(bookmarks)
   }
 
+  // MARK: Verknuepfungen
+
+  func shortcut(for url: URL?) -> Bookmark? {
+    guard let url else { return nil }
+    return shortcuts.first { $0.url == url }
+  }
+
+  func saveShortcut(_ b: Bookmark) {
+    if let i = shortcuts.firstIndex(where: { $0.id == b.id }) { shortcuts[i] = b } else { shortcuts.append(b) }
+    shortcutFile.save(shortcuts)
+  }
+
+  func removeShortcut(_ id: UUID) {
+    guard let i = shortcuts.firstIndex(where: { $0.id == id }) else { return }
+    let d = Dropped(mark: shortcuts.remove(at: i), at: i)
+    shortcutFile.save(shortcuts)
+    dropped = d
+    Task { [weak self] in
+      try? await Task.sleep(nanoseconds: 7_000_000_000)
+      if self?.dropped?.id == d.id { self?.dropped = nil }
+    }
+  }
+
+  func restoreShortcut() {
+    guard let d = dropped else { return }
+    dropped = nil
+    shortcuts.insert(d.mark, at: min(d.at, shortcuts.count))
+    shortcutFile.save(shortcuts)
+  }
+
   #if DEBUG
   func seed(history h: [Visit], bookmarks b: [Bookmark]) {
     history = h
     bookmarks = b
     historyFile.save(h)
     bookmarkFile.save(b)
+    shortcuts = Array(b.prefix(8))
+    shortcutFile.save(shortcuts)
   }
   #endif
 

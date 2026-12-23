@@ -71,29 +71,62 @@ extension SheetHeader where Extra == EmptyView {
   init(title: String) { self.init(title: title) { EmptyView() } }
 }
 
+// Das Bedienelement von iOS: rund, die Markierung laesst sich ziehen, ab iOS 26 mit Glas.
 struct Segments<T: Hashable>: View {
-  @Environment(\.palette) private var p
   let options: [(T, String)]
   @Binding var value: T
 
   var body: some View {
-    HStack(spacing: 2) {
-      ForEach(options.indices, id: \.self) { i in
-        let o = options[i]
-        Button { value = o.0 } label: {
-          Text(o.1).typo(.body, .medium).lineLimit(1).minimumScaleFactor(0.8)
-            .foregroundStyle(value == o.0 ? p.text : p.text2)
-            .padding(.horizontal, 6)
-            .frame(maxWidth: .infinity, minHeight: 40)
-            .background(value == o.0 ? p.raised : .clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(value == o.0 ? .isSelected : [])
-      }
+    SegmentControl(titles: options.map { $0.1 }, index: options.firstIndex { $0.0 == value } ?? UISegmentedControl.noSegment) { i in
+      if options.indices.contains(i) { value = options[i].0 }
     }
-    .padding(2)
-    .background(p.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+  }
+}
+
+private struct SegmentControl: UIViewRepresentable {
+  @Environment(\.palette) private var p
+  @Environment(\.dynamicTypeSize) private var typeSize
+  let titles: [String], index: Int
+  let pick: (Int) -> Void
+
+  @MainActor
+  final class Coordinator: NSObject {
+    var pick: (Int) -> Void
+    init(_ pick: @escaping (Int) -> Void) { self.pick = pick }
+    @objc func changed(_ c: UISegmentedControl) { pick(c.selectedSegmentIndex) }
+  }
+
+  func makeCoordinator() -> Coordinator { Coordinator(pick) }
+
+  func makeUIView(context: Context) -> UISegmentedControl {
+    let c = UISegmentedControl(items: titles)
+    c.apportionsSegmentWidthsByContent = true
+    c.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .valueChanged)
+    return c
+  }
+
+  func updateUIView(_ c: UISegmentedControl, context: Context) {
+    _ = typeSize
+    context.coordinator.pick = pick
+    if c.numberOfSegments != titles.count {
+      c.removeAllSegments()
+      for (i, t) in titles.enumerated() { c.insertSegment(withTitle: t, at: i, animated: false) }
+    }
+    for (i, t) in titles.enumerated() where c.titleForSegment(at: i) != t { c.setTitle(t, forSegmentAt: i) }
+    if c.selectedSegmentIndex != index { c.selectedSegmentIndex = index }
+    let font = UIFontMetrics.default.scaledFont(for: .systemFont(ofSize: 14, weight: .medium), maximumPointSize: 18)
+    c.setTitleTextAttributes([.font: font, .foregroundColor: UIColor(p.text2)], for: .normal)
+    c.setTitleTextAttributes([.font: font, .foregroundColor: UIColor(p.text)], for: .selected)
+    if !GlassMode.on {
+      c.backgroundColor = UIColor(p.field)
+      c.selectedSegmentTintColor = UIColor(p.raised)
+    }
+  }
+
+  func sizeThatFits(_ size: ProposedViewSize, uiView c: UISegmentedControl, context: Context) -> CGSize? {
+    let own = c.intrinsicContentSize.width
+    guard let w = size.width, w.isFinite else { return CGSize(width: own, height: 40) }
+    return CGSize(width: w, height: 40)
   }
 }
 
@@ -178,6 +211,17 @@ struct ClosedNotice: View {
     if let c = browser.closed {
       NoticeBar(text: c.items.count == 1 ? s.t("Tab geschlossen", "Tab closed") : s.t("\(c.items.count) Tabs geschlossen", "\(c.items.count) tabs closed"),
                 action: s.t("Rückgängig", "Undo")) { browser.undoClose() }
+    }
+  }
+}
+
+struct DroppedNotice: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var store: Store
+
+  var body: some View {
+    if store.dropped != nil {
+      NoticeBar(text: s.t("Verknüpfung entfernt", "Shortcut removed"), action: s.t("Rückgängig", "Undo")) { store.restoreShortcut() }
     }
   }
 }

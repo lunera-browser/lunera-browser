@@ -711,13 +711,17 @@ final class AppTests: XCTestCase {
     try onPad(.landscapeLeft)
     start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8"])
     let tag = look == "dark" ? "-dunkel" : "-hell"
-    need(app.buttons["suchfeld"])
+    let begin = need(app.buttons["adressfeld"]).frame
     need(app.buttons["seitenleiste"])
     XCTAssertFalse(app.buttons["tabs"].exists, "Zweiter Knopf fuer die Tabs")
-    XCTAssertFalse(app.buttons["adressfeld"].exists, "Zweites Suchfeld auf der Startseite")
+    XCTAssertFalse(app.buttons["suchfeld"].exists, "Zweites Suchfeld auf der Startseite")
     shot("pad-quer-start" + tag)
     type(base + "/bunt")
-    XCTAssertGreaterThan(need(app.buttons["Fuss der Seite"], 60).frame.minX, 292, "Seite unter der Seitenleiste")
+    need(app.buttons["Fuss der Seite"], 60)
+    let page = app.webViews.firstMatch.frame
+    XCTAssertEqual(page.width, app.windows.firstMatch.frame.width, accuracy: 1, "Seite laeuft nicht unter der Leiste durch")
+    XCTAssertEqual(app.buttons["adressfeld"].frame.minX, begin.minX, accuracy: 1, "Suchleiste steht im leeren Tab woanders")
+    XCTAssertEqual(app.buttons["adressfeld"].frame.minY, begin.minY, accuracy: 1, "Suchleiste steht im leeren Tab woanders")
     let fixed = need(app.buttons["adressfeld"]).frame
     XCTAssertLessThan(fixed.width, 400, "Feld zu breit")
     XCTAssertGreaterThan(fixed.minX, 292)
@@ -729,6 +733,7 @@ final class AppTests: XCTestCase {
     waitGone(app.buttons["seitenleiste"])
     Thread.sleep(forTimeInterval: 1.5)
     fixedField(fixed, "Suchleiste bewegt sich beim Einklappen")
+    XCTAssertEqual(app.webViews.firstMatch.frame, page, "Seite verschiebt sich beim Einklappen")
     shot("pad-quer-ohne-leiste" + tag)
   }
 
@@ -757,21 +762,87 @@ final class AppTests: XCTestCase {
     shot("pad-quer-verlauf")
   }
 
-  // Seite neben der Leiste, Scrollen, Suche.
+  // Leiste ueber die ganze Breite: Der Knopf der Seitenleiste bleibt an seinem Platz.
+  func testPadBreit() throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_COUNT": "8", "LUNERA_TOP": "wide"])
+    let open = need(app.buttons["seitenleiste"]).frame
+    shot("pad-breit-start")
+    type(base + "/bunt")
+    need(app.buttons["Fuss der Seite"], 60)
+    let field = need(app.buttons["adressfeld"]).frame
+    shot("pad-breit-offen")
+    app.buttons["seitenleiste"].tap()
+    let shut = need(app.buttons["tabs"]).frame
+    XCTAssertEqual(open.minX, shut.minX, accuracy: 1, "Knopf wandert")
+    XCTAssertEqual(open.minY, shut.minY, accuracy: 1, "Knopf wandert")
+    Thread.sleep(forTimeInterval: 1.5)
+    XCTAssertEqual(app.buttons["adressfeld"].frame.minX, field.minX, accuracy: 1, "Adresse wandert")
+    shot("pad-breit-zu")
+    XCUIDevice.shared.orientation = .portrait
+    let high = need(app.buttons["tabs"]).frame
+    app.buttons["tabs"].tap()
+    XCTAssertEqual(need(app.buttons["seitenleiste"]).frame.minX, high.minX, accuracy: 1, "Knopf wandert im Hochformat")
+    shot("pad-breit-hoch")
+    app.buttons["seitenleiste"].tap()
+    need(app.buttons["tabs"])
+  }
+
+  // Mehrere leere Tabs, Verknuepfung anlegen.
+  func testPadStart() throws {
+    try onPad(.landscapeLeft)
+    start()
+    need(app.buttons["neue-verknuepfung"])
+    shot("pad-start-leer")
+    for _ in 0..<2 { need(app.buttons["neuer-tab"]).tap() }
+    let rows = app.buttons.matching(NSPredicate(format: "label == 'Startseite'"))
+    XCTAssertEqual(rows.count, 3, "Neuer Tab oeffnet keinen weiteren")
+    app.buttons["neue-verknuepfung"].tap()
+    let name = need(app.textFields["Name"])
+    name.tap()
+    name.typeText("Polarlicht")
+    app.textFields["Adresse"].tap()
+    app.textFields["Adresse"].typeText(base + "/artikel")
+    app.buttons["Speichern"].tap()
+    need(button("Polarlicht"))
+    shot("pad-start-verknuepfung")
+    button("Polarlicht").tap()
+    need(text("grünes Licht"), 60)
+  }
+
+  // Die Bildschirmtastatur hebt das Suchfeld direkt ueber sich.
+  func testPadSuchfeld() throws {
+    try onPad(.landscapeLeft)
+    start(["LUNERA_COUNT": "8"])
+    need(app.buttons["adressfeld"]).tap()
+    let field = need(app.textFields["adresse"])
+    Thread.sleep(forTimeInterval: 1.5)
+    shot("pad-tastatur")
+    let keys = app.keyboards.firstMatch
+    guard keys.exists, keys.frame.height > 200 else { throw XCTSkip("Keine Bildschirmtastatur im Simulator") }
+    XCTAssertLessThan(field.frame.maxY, keys.frame.minY + 1, "Suchfeld unter der Tastatur")
+    XCTAssertLessThan(keys.frame.minY - field.frame.maxY, 90, "Suchfeld nicht direkt ueber der Tastatur")
+    field.typeText("wiki")
+    XCTAssertLessThan(need(app.buttons["suche-start"]).frame.minY, field.frame.minY, "Vorschlaege stehen nicht darueber")
+    shot("pad-tastatur-vorschlaege")
+  }
+
+  // Seite unter der Leiste, Scrollen, Suche.
   func testPadSeite() throws {
     try onPad(.landscapeLeft)
     start(["LUNERA_COUNT": "8"])
     type(base + "/artikel")
     firstPage("grünes Licht")
+    need(app.buttons["seitenleiste"]).tap()
+    need(app.buttons["tabs"])
     let field = need(app.buttons["adressfeld"]).frame, line = text("grünes Licht").frame
-    XCTAssertGreaterThan(line.minX, 292, "Seite unter der Seitenleiste")
     XCTAssertGreaterThan(line.minY, field.maxY, "Seite unter dem Feld")
     app.buttons["adressfeld"].tap()
     need(app.textFields["adresse"])
     app.textFields["adresse"].typeText("wiki")
     need(app.buttons["suche-start"])
     shot("pad-quer-suche")
-    app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.45)).tap()
+    app.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.2)).tap()
     waitGone(app.textFields["adresse"])
     need(app.buttons["Nachfrage"]).tap()
     need(app.alerts.buttons["OK"]).tap()
@@ -807,6 +878,8 @@ final class AppTests: XCTestCase {
     start(["LUNERA_COUNT": "8"])
     type(base + "/artikel")
     firstPage("grünes Licht")
+    need(app.buttons["seitenleiste"]).tap()
+    need(app.buttons["tabs"])
     need(app.buttons["Nachfrage"]).tap()
     need(app.alerts.buttons["OK"]).tap()
     need(text("Antwort ja"))
@@ -821,7 +894,7 @@ final class AppTests: XCTestCase {
     app.buttons["seitenleiste"].tap()
     need(app.buttons["tabs"])
     XCUIDevice.shared.orientation = .landscapeLeft
-    need(app.buttons["seitenleiste"])
+    need(app.buttons["tabs"])
     need(text("Antwort ja"))
   }
 
@@ -859,7 +932,7 @@ final class AppTests: XCTestCase {
     try onPad(.landscapeLeft)
     start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8", "LUNERA_PAD": "corner"])
     let tag = look == "dark" ? "-dunkel" : "-hell"
-    need(app.buttons["suchfeld"])
+    need(app.buttons["adressfeld"])
     XCTAssertFalse(app.buttons["seitenleiste"].exists)
     shot("pad-ecke-start" + tag)
     type(base + "/bunt")
@@ -898,7 +971,7 @@ final class AppTests: XCTestCase {
   func testPadTastatur() throws {
     try onPad(.landscapeLeft)
     start(["LUNERA_COUNT": "3"])
-    need(app.buttons["suchfeld"])
+    need(app.buttons["adressfeld"])
     app.typeKey("l", modifierFlags: .command)
     need(app.textFields["adresse"])
     shot("pad-suche")
@@ -919,7 +992,7 @@ final class AppTests: XCTestCase {
     app.typeKey("n", modifierFlags: [.command, .shift])
     need(app.textFields["adresse"])
     app.typeKey("\u{1B}", modifierFlags: [])
-    need(text("beim Schließen verworfen"))
+    need(app.buttons["neue-verknuepfung"])
     shot("pad-privat")
     app.typeKey("w", modifierFlags: .command)
     need(text("Seite zwei"))

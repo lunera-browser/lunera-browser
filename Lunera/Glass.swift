@@ -11,7 +11,7 @@ struct GlassSurface<S: Shape>: ViewModifier {
 
   func body(content: Content) -> some View {
     if #available(iOS 26.0, *) {
-      content.glassEffect(.regular.tint(p.surface.opacity(0.6)).interactive(interactive), in: shape)
+      content.glassEffect(.regular.tint(p.surface.opacity(0.3)).interactive(interactive), in: shape)
     } else if let fallback {
       content.background(fallback, in: shape)
     } else {
@@ -20,7 +20,7 @@ struct GlassSurface<S: Shape>: ViewModifier {
   }
 }
 
-// Glas nur fuer die Leiste unten. Staerker getoent, damit Text und Zeichen ueber jeder Seite lesbar bleiben.
+// Glas der Leisten. Leicht getoent, die Farben der Seite scheinen durch.
 struct BarGlass<S: Shape>: ViewModifier {
   @Environment(\.palette) private var p
   @Environment(\.colorScheme) private var scheme
@@ -30,16 +30,19 @@ struct BarGlass<S: Shape>: ViewModifier {
   // Seitenleiste auf dem iPad: Die Farben der Seite scheinen staerker durch.
   // Dazwischen, waehrend die Leiste zum Tropfen wird.
   var side = 0.0
+  // Feste Toenung fuer Flaechen mit viel Text.
+  var cover: Double?
 
-  private var strength: Double {
-    let dark = scheme == .dark, bar = BarTint.strength(dark: dark, side: false)
-    return bar + (BarTint.strength(dark: dark, side: true) - bar) * side
+  private var tint: Double {
+    if let cover { return cover }
+    let dark = scheme == .dark, bar = BarTint.tint(dark: dark, side: false)
+    return bar + (BarTint.tint(dark: dark, side: true) - bar) * side
   }
 
   @ViewBuilder
   func body(content: Content) -> some View {
     if #available(iOS 26.0, *), !solid, contrast == .standard {
-      content.glassEffect(.regular.tint(p.surface.opacity(strength)), in: shape)
+      content.glassEffect(.regular.tint(p.surface.opacity(tint)), in: shape)
     } else {
       content.background { shape.fill(p.surface).shadow(color: .black.opacity(0.12), radius: 12, y: 4) }
     }
@@ -47,6 +50,13 @@ struct BarGlass<S: Shape>: ViewModifier {
 }
 
 enum BarTint {
+  // Eigene Farbe auf dem Glas. Mehr deckt es zu, dann sieht es nicht mehr nach Glas aus.
+  static func tint(dark: Bool, side: Bool) -> Double {
+    if side { return dark ? 0.3 : 0.22 }
+    return dark ? 0.38 : 0.3
+  }
+
+  // Geschaetzt, wie viel Glas und Toenung zusammen decken. Danach richten sich die Farben der Zeichen.
   static func strength(dark: Bool, side: Bool) -> Double {
     if side { return dark ? 0.77 : 0.68 }
     return dark ? 0.85 : 0.8
