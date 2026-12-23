@@ -39,7 +39,7 @@ bild() {
     ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build >"$L/bild.log" 2>&1 &&
     lim "$(rest)" xcrun simctl bootstatus "$g" -b >>"$L/bild.log" 2>&1 &&
     app=dd/Build/Products/Debug-iphonesimulator/Lunera.app && xcrun simctl install "$g" "$app" &&
-    SIMCTL_CHILD_LUNERA_DEMO=1 SIMCTL_CHILD_LUNERA_LANG=de SIMCTL_CHILD_LUNERA_COUNT=8 xcrun simctl launch "$g" lu.lunera.browser >>"$L/bild.log" 2>&1 &&
+    SIMCTL_CHILD_LUNERA_DEMO=1 SIMCTL_CHILD_LUNERA_LANG=de SIMCTL_CHILD_LUNERA_COUNT=8 SIMCTL_CHILD_LUNERA_ICONS=1 xcrun simctl launch "$g" lu.lunera.browser >>"$L/bild.log" 2>&1 &&
     sleep 12 && xcrun simctl io "$g" screenshot "$ziel/bilder/ipad-start.png" >>"$L/bild.log" 2>&1
   local r=$?
   # Laeuft die App nach dem Start noch?

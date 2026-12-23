@@ -84,8 +84,9 @@ final class SiteIcons: ObservableObject {
   // Verknuepfungen, die noch nie geoeffnet wurden: Das Symbol kommt direkt von der Website, ohne Cookies und ohne fremden Dienst.
   func want(_ urls: [URL]) {
     #if DEBUG
-    // Bilder aus den Tests sollen nicht vom Netz abhaengen.
-    if ProcessInfo.processInfo.environment["LUNERA_DEMO"] != nil { return }
+    // Bilder aus den Tests sollen nicht vom Netz abhaengen, nur das Startbild zeigt echte Symbole.
+    let env = ProcessInfo.processInfo.environment
+    if env["LUNERA_DEMO"] != nil, env["LUNERA_ICONS"] != "1" { return }
     #endif
     for url in urls where (url.scheme == "https" || url.scheme == "http") && !Self.near(url) {
       guard let key = Self.key(url), image(for: url) == nil, !loading.contains(key),
