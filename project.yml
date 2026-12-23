@@ -8,7 +8,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "0.9.0"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1,2"
     CODE_SIGN_STYLE: Automatic
@@ -58,6 +58,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: lu.lunera.webkitprobe
+        MARKETING_VERSION: "0.1.0"
         PRODUCT_NAME: Lunera WebKit-Probe
         PRODUCT_MODULE_NAME: LuneraProbe
         SUPPORTS_MACCATALYST: YES

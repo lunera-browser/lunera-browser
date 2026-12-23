@@ -2,6 +2,8 @@
 # Verpackt die App ohne Signatur: ipa.sh <Lunera.app> <zielordner>
 set -euo pipefail
 app="$1"; ziel="$(cd "$2" && pwd)"
+# Jeder Bau bekommt eine hoehere Nummer (Datum und Uhrzeit, UTC), damit er sich ueber die vorhandene App installieren laesst.
+/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $(date -u +%y%m%d.1%H%M)" "$app/Info.plist"
 v=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Info.plist")
 t=$(mktemp -d); mkdir "$t/Payload"
 cp -R "$app" "$t/Payload/"
