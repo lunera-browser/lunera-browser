@@ -644,7 +644,7 @@ struct SpacePager: View {
       } else if stops.count > 1 {
         HStack(spacing: 6) {
           ForEach(stops.indices, id: \.self) { i in
-            Capsule().fill(i == at ? p.text : p.text2).frame(width: i == at ? 14 : 6, height: 6)
+            Capsule().fill(p.text).frame(width: i == at ? 14 : 6, height: 6)
           }
         }
       }

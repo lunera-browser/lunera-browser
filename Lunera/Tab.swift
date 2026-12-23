@@ -45,6 +45,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private var interaction: Any?
   private var watchers: [AnyCancellable] = []
   private var crown: Crown?
+  let dusk = Dusk()
   private var pending: URL?
   unowned let browser: Browser
   // Die Seite, die diesen Tab als Fenster geoeffnet hat. Beim Schliessen geht es dorthin zurueck.
@@ -67,6 +68,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   func activate() {
     lastUsed = Date()
     crown?.look()
+    dusk.look()
     guard view == nil, let url else { return }
     let w = attach(WKWebView(frame: .zero, configuration: browser.makeConfiguration(for: space)))
     if let interaction {
@@ -103,6 +105,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     w.scrollView.refreshControl = refresh
     #endif
     crown = Crown(w)
+    dusk.attach(w)
     view = w
     watchers = [
       w.publisher(for: \.isLoading).sink { [weak self] in self?.loading = $0 },
@@ -136,6 +139,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     w.removeFromSuperview()
     watchers = []
     crown = nil
+    dusk.detach()
     view = nil
     typed = false
     loading = false
@@ -152,7 +156,10 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     guard let u, u != url, u.absoluteString != "about:blank", failure == nil else { return }
     let inPage = view?.isLoading == false
     url = u
-    if inPage { crown?.look() }
+    if inPage {
+      crown?.look()
+      dusk.look()
+    }
     if inPage, !isPrivate { browser.store.visited(u, title: title) }
     browser.persist()
   }
@@ -293,6 +300,7 @@ extension Tab: WKNavigationDelegate {
     typed = false
     certificates = [:]
     crown?.begin(w.url)
+    dusk.begin()
     guard let u = w.url else { return }
     // Eine andere Seite kann dieses Fenster leeren und selbst fuellen. Dann darf die alte Adresse nicht stehen bleiben.
     if u == Tab.blank {
@@ -308,6 +316,7 @@ extension Tab: WKNavigationDelegate {
 
   func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
     crown?.look()
+    dusk.look()
     if !isPrivate { browser.icons.fetch(from: w) }
     #if !targetEnvironment(macCatalyst)
     Task { [weak self] in

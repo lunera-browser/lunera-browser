@@ -134,8 +134,13 @@ struct SpaceMark: View {
     Space.colors.first { $0.key == key }.map { pair($0.hex, p, side: side).color } ?? p.text
   }
 
-  // Der farbige Teil im Zeichen, ohne eigene Farbe grau.
-  static func tint(_ key: String, _ p: Palette) -> Color { key.isEmpty ? p.text2 : color(key, p, side: Pad.on) }
+  // Der farbige Teil im Zeichen, ohne eigene Farbe grau. Erkennbar ist es an den Linien in Textfarbe, deshalb bleibt er kraeftig.
+  static func tint(_ key: String, _ p: Palette) -> Color {
+    guard let hex = Space.colors.first(where: { $0.key == key })?.hex else { return p.text2 }
+    let raw = RGBA(hex: hex), flat = [p.bgPair, p.strongPair, p.surfacePair, p.fieldPair]
+    return Pair(raw.readable(on: flat.map(\.light), towards: p.textPair.light, least: 3.05),
+                raw.readable(on: flat.map(\.dark), towards: p.textPair.dark, least: 3.05)).color
+  }
 
   // Lesbar auf allen Flaechen und auf dem Glas der Leiste.
   static func pair(_ hex: UInt32, _ p: Palette, side: Bool = false) -> Pair {

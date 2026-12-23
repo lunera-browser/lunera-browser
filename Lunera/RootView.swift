@@ -23,7 +23,9 @@ struct RootView: View {
   @State private var menuOpen = false
   @State private var editing: Space?
   @State private var drip = Drip()
+  @State private var calm = Dusk()
 
+  private var panelDusk: Dusk { Dusk.panels ? browser.current?.dusk ?? calm : calm }
   private var layout: PadLayout { .of(area, pad: Pad.on, compact: width == .compact, look: s.padLook) }
   private var panelWidth: CGFloat? { layout == .side ? (cards ? Side.cards(BarSize(width: area.width)) : Side.list) : nil }
   private var sideWidth: CGFloat? { s.sideOpen ? panelWidth : nil }
@@ -107,6 +109,7 @@ struct RootView: View {
       if let w = sideWidth {
         SidePanel(width: w, glass: false, full: s.topWide) { sidebar({ slide(false) }, done: {}) }
           .overlay(alignment: .trailing) { if roomy { SideGrip(cards: cards, full: s.topWide) } }
+          .modifier(BarLight(dusk: panelDusk))
           .frame(maxWidth: .infinity, alignment: .leading)
           .transition(reveal)
           .accessibilityHidden(searching)
@@ -117,6 +120,7 @@ struct RootView: View {
           .accessibilityHidden(true)
           .transition(.opacity)
         SidePanel(width: Side.drawer, full: s.topWide) { sidebar({ move { open = false } }, done: { move { open = false } }) }
+          .modifier(BarLight(dusk: panelDusk))
           .frame(maxWidth: .infinity, alignment: .leading)
           .accessibilityAction(.escape) { move { open = false } }
           .transition(.move(edge: .leading))
@@ -256,9 +260,10 @@ struct TabScreen: View {
       }
     }
     .ignoresSafeArea(.keyboard)
+    .modifier(DuskWatch(tab: tab, layout: layout, side: side, covered: covered))
   }
 
-  private var bar: some View { PageBar(tab: tab, search: search, tabs: tabs, menu: menu) }
+  private var bar: some View { PageBar(tab: tab, search: search, tabs: tabs, menu: menu).modifier(BarLight(dusk: tab.dusk)) }
 
   private func page(inset: CGFloat, top: CGFloat = 0) -> some View {
     ZStack {

@@ -95,7 +95,6 @@ final class CoreTests: XCTestCase {
       for dark in [false, true] {
         for g in BarTint.grounds(p, dark: dark) {
           XCTAssertGreaterThanOrEqual(p.textPair.value(dark: dark).contrast(g), 4.5, "Text \(t) dark=\(dark)")
-          XCTAssertGreaterThanOrEqual(p.text2Pair.value(dark: dark).contrast(g), 3, "Punkte \(t) dark=\(dark)")
           for c in Space.colors {
             XCTAssertGreaterThanOrEqual(SpaceMark.pair(c.hex, p).value(dark: dark).contrast(g), 3, "\(c.key) \(t) dark=\(dark)")
           }
@@ -189,7 +188,81 @@ final class CoreTests: XCTestCase {
     }
   }
 
-  // Schrift, Akzent und Spaces auf dem Glas ueber ganz schwarzen und ganz weissen Seiten.
+  // Hin und zurueck liegen auseinander, damit die Leiste an der Grenze nicht flackert.
+  func testDuskNext() {
+    XCTAssertFalse(Dusk.next(false, gray: 80, level: 80))
+    XCTAssertTrue(Dusk.next(false, gray: 79, level: 80))
+    XCTAssertTrue(Dusk.next(true, gray: 105, level: 80))
+    XCTAssertFalse(Dusk.next(true, gray: 106, level: 80))
+    var on = false, turns = 0
+    for v in [120.0, 78, 84, 76, 95, 81, 104, 79, 140, 90, 84] {
+      let now = Dusk.next(on, gray: v, level: 80)
+      if now != on { turns += 1 }
+      on = now
+    }
+    XCTAssertEqual(turns, 2)
+    for p in Tint.allCases.map({ Palette.of($0) }) + [Palette.privat] {
+      for side in [false, true] {
+        let v = BarTint.level(p, side: side)
+        XCTAssertGreaterThanOrEqual(v, Dusk.least, "Dunkle Seiten bleiben hell")
+        XCTAssertLessThan(v, 130, "Schaltet zu frueh um")
+      }
+    }
+  }
+
+  func testDuskDarkest() throws {
+    // Zeichnet in Punkten, oben links ist null.
+    func image(_ size: CGSize, _ draw: (CGContext) -> Void) throws -> CGImage {
+      let f = UIGraphicsImageRendererFormat()
+      f.scale = 1
+      return try XCTUnwrap(UIGraphicsImageRenderer(size: size, format: f).image { draw($0.cgContext) }.cgImage)
+    }
+    func fill(_ c: CGContext, _ gray: CGFloat, _ r: CGRect) {
+      c.setFillColor(UIColor(white: gray, alpha: 1).cgColor)
+      c.fill(r)
+    }
+    let size = CGSize(width: 384, height: 120), all = CGRect(origin: .zero, size: size)
+    func value(_ draw: (CGContext) -> Void) throws -> Double { Dusk.darkest(try image(size, draw), size: size) }
+    XCTAssertGreaterThan(try value { _ in }, 250, "Ohne Hintergrund gilt Weiss")
+    XCTAssertGreaterThan(try value { fill($0, 1, all) }, 250)
+    XCTAssertLessThan(try value { fill($0, 0, all) }, 5)
+    // Zeilen aus schwarzem Text decken etwa ein Viertel der Flaeche.
+    XCTAssertGreaterThan(try value { c in
+      fill(c, 1, all)
+      for y in stride(from: 6, to: 120, by: 24) { for x in stride(from: 0, to: 384, by: 8) { fill(c, 0, CGRect(x: x, y: y, width: 5, height: 9)) } }
+    }, 150, "Schwarzer Text schaltet um")
+    XCTAssertLessThan(try value { c in
+      fill(c, 1, all)
+      fill(c, 0, CGRect(x: 0, y: 0, width: 192, height: 120))
+    }, 5, "Halb schwarze Seite bleibt hell")
+    // Ein dunkles Bild auf weisser Seite reicht.
+    XCTAssertLessThan(try value { c in
+      fill(c, 1, all)
+      fill(c, 0, CGRect(x: 240, y: 0, width: 96, height: 120))
+    }, 40, "Dunkles Bild wird uebersehen")
+  }
+
+  func testDuskZones() {
+    let page = CGSize(width: 402, height: 812), phone = BarSize()
+    func zones(_ l: PadLayout, _ z: BarSize, look: BarLook = .curve, full: Bool = false, left: Bool = false, side: CGFloat? = nil, covered: Bool = false) -> [Dusk.Zone] {
+      DuskWatch.zones(l, size: z, look: look, full: full, left: left, side: side, covered: covered)
+    }
+    XCTAssertEqual(zones(.phone, phone).map { $0.rect(in: page, safe: 34) }, [CGRect(x: 0, y: 694, width: 402, height: 118)])
+    XCTAssertTrue(zones(.phone, phone, look: .buttons).isEmpty)
+    let wide = BarSize(width: 1180), pad = CGSize(width: 1180, height: 796)
+    XCTAssertEqual(zones(.corner, wide, covered: true), zones(.corner, wide), "Nach der Suche waere die Leiste kurz hell")
+    XCTAssertEqual(zones(.corner, wide).map { $0.rect(in: pad, safe: 20).maxX }, [1180])
+    XCTAssertEqual(zones(.corner, wide, left: true).map { $0.rect(in: pad, safe: 20).minX }, [0])
+    // Eingeklappt mit den Knoepfen am Feld, offen dazu die Seitenleiste.
+    XCTAssertEqual(zones(.side, wide).map { $0.rect(in: pad, safe: 20) }, [CGRect(x: 366, y: 6, width: 492, height: 38)])
+    XCTAssertEqual(zones(.side, wide, side: 292).map { $0.rect(in: pad, safe: 20) },
+                   [CGRect(x: 410, y: 6, width: 360, height: 38), CGRect(x: 8, y: 8, width: 276, height: 788)])
+    XCTAssertEqual(zones(.side, wide, full: true).map { $0.rect(in: pad, safe: 20) }, [Side.bar(wide)])
+    XCTAssertEqual(zones(.drawer, BarSize(width: 820)).count, 1)
+    XCTAssertEqual(zones(.drawer, BarSize(width: 820), covered: true).count, 2)
+  }
+
+  // Schrift, Akzent und Spaces auf dem Glas ueber jeder Seite, bei der dieses Aussehen gilt.
   func testGlasKontrast() {
     for p in Tint.allCases.map({ Palette.of($0) }) + [Palette.privat] {
       for dark in [false, true] {
