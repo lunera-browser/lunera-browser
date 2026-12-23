@@ -39,7 +39,7 @@ final class CoreTests: XCTestCase {
   }
 
   func testContrast() {
-    for (t, p) in Tint.allCases.map({ ($0.rawValue, Palette.of($0)) }) + [("privat", .privat)] {
+    for (t, p) in Tint.allCases.map({ ($0.rawValue, Palette.of($0)) }) + [("privat", Palette.privat)] {
       for dark in [false, true] {
         let grounds = [p.bgPair, p.surfacePair, p.strongPair, p.fieldPair].map { $0.value(dark: dark) }
         for (n, c) in [("text", p.textPair), ("text2", p.text2Pair)] {

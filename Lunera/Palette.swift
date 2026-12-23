@@ -102,7 +102,7 @@ struct Palette {
 
   // Ohne Farbton: das Violett der privaten Tabs.
   init(_ tint: Tint?) {
-    let (h, s, sl) = tint?.values ?? (270, 30, 45)
+    let (h, s, sl) = tint?.values ?? (h: 270, s: 30, sl: 45)
     func c(_ s: Double, _ l: Double) -> RGBA { RGBA(h: h, s: s, l: l) }
     switch tint {
     case nil:

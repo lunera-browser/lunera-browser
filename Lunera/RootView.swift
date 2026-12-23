@@ -127,13 +127,27 @@ struct TabScreen: View {
   @ViewBuilder
   private var tools: some View {
     Button(action: tabs) {
-      Icon("tabs").foregroundStyle(p.text).frame(width: 44, height: 44).contentShape(Rectangle())
+      TabsMark(count: browser.spaceTabs.count, color: browser.isPrivate ? p.accent : SpaceMark.color(browser.space.color, p))
+        .frame(width: 44, height: 44).contentShape(Rectangle())
     }
     .buttonStyle(Press())
     .accessibilityLabel(s.t("Tabs, \(browser.spaceTabs.count) offen", "Tabs, \(browser.spaceTabs.count) open"))
+    .accessibilityValue(browser.spaceName)
     .accessibilityIdentifier("tabs")
     .contextMenu {
-      Button(s.t("Neuer Tab", "New tab")) { browser.newTab() }
+      Section("Spaces") {
+        ForEach(browser.spaces) { sp in
+          Button { browser.select(space: sp.id) } label: {
+            if sp.id == browser.spaceID { Label(browser.name(sp), systemImage: "checkmark") } else { Text(browser.name(sp)) }
+          }
+        }
+        if !browser.tabs(in: Browser.privateID).isEmpty {
+          Button { browser.select(space: Browser.privateID) } label: {
+            if browser.isPrivate { Label(s.t("Privat", "Private"), systemImage: "checkmark") } else { Text(s.t("Privat", "Private")) }
+          }
+        }
+      }
+      Button(s.t("Neuer Tab", "New tab")) { browser.newNormalTab() }
       Button(s.t("Tab schließen", "Close tab")) { browser.close(tab) }
     }
     IconButton("dots", s.t("Menü", "Menu"), action: menu).accessibilityIdentifier("menue")
@@ -199,6 +213,21 @@ struct TabScreen: View {
     }
     .frame(height: GlassMode.on ? 44 : 40)
     .overlay(alignment: .bottom) { if GlassMode.on { progress.clipShape(Capsule()).padding(.horizontal, 18).padding(.bottom, 4) } }
+  }
+}
+
+// Die Farbe zeigt den Space, die Zahl die offenen Tabs.
+struct TabsMark: View {
+  @Environment(\.palette) private var p
+  let count: Int, color: Color
+
+  var body: some View {
+    Icon("tabs", size: 26).foregroundStyle(color)
+      .overlay {
+        Text(count > 99 ? "∞" : "\(count)").font(.system(size: 12, weight: .semibold).monospacedDigit())
+          .foregroundStyle(p.text).fixedSize().offset(y: 2)
+      }
+      .accessibilityHidden(true)
   }
 }
 
