@@ -168,7 +168,7 @@ final class Browser: ObservableObject {
     let list = tabs(in: tab.space)
     let at = tabs.firstIndex { $0 === tab } ?? 0, chosen = selected[tab.space]
     if selected[tab.space] == tab.id, let i = list.firstIndex(where: { $0 === tab }) {
-      let next = i + 1 < list.count ? list[i + 1] : i > 0 ? list[i - 1] : nil
+      let next: Tab? = list.first { $0 === tab.opener } ?? (i + 1 < list.count ? list[i + 1] : i > 0 ? list[i - 1] : nil)
       selected[tab.space] = next?.id
     }
     tab.sleep()
