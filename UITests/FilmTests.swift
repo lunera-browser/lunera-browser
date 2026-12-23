@@ -1,7 +1,7 @@
 import XCTest
 
 // Ruhige Ablaeufe fuer das gemeinsame Video von iPhone und iPad. Aufgezeichnet wird von aussen mit simctl recordVideo.
-// BBC News liegt nur als nie geladener Tab in der Liste und wird nicht geoeffnet.
+// BBC News, Netflix, Amazon und Reddit liegen nur als nie geladene Tabs in der Liste und werden nicht geoeffnet.
 // Jede Szene hat eine eigene Zeitgrenze. Klappt sie nicht, geht es mit der naechsten weiter.
 @MainActor
 final class FilmTests: XCTestCase {
@@ -39,6 +39,8 @@ final class FilmTests: XCTestCase {
     } catch {
       missed.append(name)
       mark("Szene \(name) abgebrochen: \((error as? Late)?.what ?? "Fehler")")
+      let shut = app.buttons["schliessen"].firstMatch
+      if shut.exists { shut.tap() }
     }
   }
 
@@ -76,80 +78,134 @@ final class FilmTests: XCTestCase {
     at(x, from).press(forDuration: 0.05, thenDragTo: at(x, to), withVelocity: XCUIGestureVelocity(260), thenHoldForDuration: 0.1)
   }
 
-  private func zoom() throws {
-    try need(app.webViews.firstMatch, "Karte").pinch(withScale: 2.2, velocity: 1.2)
-    try rest(1.5)
-    mark("Karte herangezoomt")
+  // Eine Abfrage zu Cookies wird abgelehnt. Geht das nicht mit einem Tipp, faellt die Szene weg.
+  private func decline() throws {
+    func button(_ names: [String]) -> XCUIElement {
+      app.webViews.buttons.matching(NSPredicate(format: "label IN %@", names)).firstMatch
+    }
+    let no = button(["Reject all", "Reject All", "Decline all", "Decline All", "Decline"])
+    if no.exists {
+      no.tap()
+      try rest(2)
+    } else if button(["Accept all", "Accept All", "I accept"]).exists {
+      throw Late(what: "Abfrage ohne Ablehnen")
+    }
+  }
+
+  private func down() throws { try drag(0.7, 0.3, x: middle) }
+  private func up() throws { try drag(0.3, 0.7, x: middle) }
+  // Auf dem iPad steht links die Seitenleiste.
+  private var middle: CGFloat { pad ? 0.65 : 0.5 }
+  private var pad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
+
+  private func site(_ name: String) throws {
+    if pad {
+      if !missed.isEmpty, !app.buttons["seitenleiste"].firstMatch.exists { try press("tabs") }
+    } else {
+      try press("tabs")
+      try rest(1.2)
+    }
+    try tab(name)
+    try rest(6)
+    mark("\(name) offen")
+  }
+
+  // MARK: Szenen nach Nummern der Szenenliste
+
+  private func nasa() {
+    scene("3 NASA", 35) {
+      if pad || !missed.isEmpty { try site("NASA") } else {
+        // Die Uebersicht ist noch offen.
+        try tab("NASA")
+        try rest(6)
+        mark("NASA offen")
+      }
+      try down()
+      try down()
+      try up()
+      try rest(1)
+    }
+  }
+
+  private func sites() {
+    scene("5 National Geographic", 35) {
+      try site("National Geographic")
+      try decline()
+      try down()
+      try rest(1.2)
+    }
+    scene("6 Karte", 40) {
+      try site("Google Maps")
+      try decline()
+      try need(app.webViews.firstMatch, "Karte").pinch(withScale: 2.2, velocity: 1.0)
+      try rest(1.5)
+      mark("Karte herangezoomt")
+    }
+  }
+
+  private func spaces() {
+    scene("8 Spaces", 45) {
+      if !pad {
+        try press("tabs")
+        try rest(1.2)
+      }
+      for name in ["Travel", "Media", "Personal"] {
+        try need(app.buttons[name].firstMatch, name).tap()
+        try rest(1.5)
+        mark("Space \(name)")
+      }
+    }
   }
 
   // MARK: iPhone
 
-  func testFilmIPhone() { iPhone("light") }
-  func testFilmIPhoneDunkel() { iPhone("dark") }
+  func testFilmIPhone() { iPhone("light", all: true) }
+  func testFilmIPhoneDunkel() { iPhone("dark", all: false) }
 
-  private func iPhone(_ look: String) {
+  private func iPhone(_ look: String, all: Bool) {
     start(["LUNERA_LOOK": look])
-    scene("NASA", 60) {
+    scene("1 Startseite, 2 Tabs", 35) {
       let tabs = try need(app.buttons["tabs"].firstMatch, "tabs")
-      try rest(1.5)
+      try rest(2.5)
       tabs.tap()
-      try rest(1.5)
+      try rest(2.5)
       mark("Tabs")
-      try tab("NASA")
-      try rest(6)
-      mark("NASA offen")
-      try drag(0.7, 0.3, x: 0.5)
-      try drag(0.7, 0.3, x: 0.5)
-      try drag(0.3, 0.7, x: 0.5)
     }
-    scene("Karte", 45) {
-      try press("tabs")
-      try rest(1.2)
-      try tab("Google Maps")
-      try rest(6)
-      mark("Karte offen")
-      try zoom()
-    }
-    scene("Menue", 25) {
-      try press("menue")
-      try rest(2)
-      mark("Menue offen")
-      at(0.5, 0.12).tap()
-      try rest(1)
-    }
-    scene("Spaces", 35) {
-      try press("tabs")
-      try rest(1.2)
-      try need(app.buttons["Travel"].firstMatch, "Travel").tap()
-      try rest(1.5)
-      mark("Space Travel")
-      try need(app.buttons["Personal"].firstMatch, "Personal").tap()
-      try rest(1.5)
-      mark("Space Personal")
+    nasa()
+    if all {
+      sites()
+      scene("7 Menue", 25) {
+        try press("menue")
+        try rest(2)
+        mark("Menue offen")
+        at(0.5, 0.12).tap()
+        try rest(1.2)
+      }
+      spaces()
     }
     finish()
   }
 
   // MARK: iPad
 
-  func testFilmIPad() throws { try iPad("light") }
-  func testFilmIPadDunkel() throws { try iPad("dark") }
+  func testFilmIPad() throws { try iPad("light", all: true) }
+  func testFilmIPadDunkel() throws { try iPad("dark", all: false) }
 
-  private func iPad(_ look: String) throws {
-    try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "Nur iPad")
+  private func iPad(_ look: String, all: Bool) throws {
+    try XCTSkipUnless(pad, "Nur iPad")
     XCUIDevice.shared.orientation = .landscapeLeft
     start(["LUNERA_LOOK": look, "LUNERA_PAD": "side"])
-    scene("NASA", 60) {
-      _ = try need(app.buttons["seitenleiste"].firstMatch, "seitenleiste")
-      try rest(1.5)
-      try tab("NASA")
-      try rest(6)
-      mark("NASA offen")
-      try drag(0.7, 0.3, x: 0.65)
-      try drag(0.7, 0.3, x: 0.65)
-      try drag(0.3, 0.7, x: 0.65)
+    scene("1 Startseite, 2 Alle Tabs", 35) {
+      let every = try need(app.buttons["alle-tabs"].firstMatch, "alle-tabs")
+      try rest(2.5)
+      every.tap()
+      try rest(2.5)
+      mark("Alle Tabs")
+      try need(app.buttons["schliessen"].firstMatch, "schliessen").tap()
+      try rest(1.2)
     }
-    scene("Leiste", 40) {
+    nasa()
+    scene("4 Leiste", 45) {
       for _ in 0..<2 {
         try press("seitenleiste")
         try rest(1.8)
@@ -159,16 +215,9 @@ final class FilmTests: XCTestCase {
         mark("Leiste offen")
       }
     }
-    scene("Karte", 45) {
-      try tab("Google Maps")
-      try rest(6)
-      mark("Karte offen")
-      try zoom()
-    }
-    scene("Alle Tabs", 25) {
-      try press("alle-tabs")
-      try rest(2)
-      mark("Alle Tabs")
+    if all {
+      sites()
+      spaces()
     }
     finish()
   }

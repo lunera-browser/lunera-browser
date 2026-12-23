@@ -40,19 +40,30 @@ enum Demo {
   ]
 
   // Tabs fuer das Video, alle ungeladen. Ausgewaehlt ist die leere Startseite.
+  // In den anderen Spaces ist der erste Tab gewaehlt, sonst wuerde beim Wechsel der letzte laden.
   private static func film(_ store: Store) {
     let home = Space(id: Space.homeID, name: "Personal", icon: "home")
     let trip = Space(id: "travel", name: "Travel", icon: "travel", color: "clay")
-    let pages: [(Space, String, String)] = [
-      (home, "NASA Mars", "https://science.nasa.gov/mars/"),
-      (home, "BBC News", "https://www.bbc.com/news"),
-      (home, "Google Maps", "https://www.google.com/maps/@38.7101,-9.1390,13z?hl=en"),
-      (home, "GitHub", "https://github.com/lunera-browser/lunera-browser"),
-      (trip, "Google Maps", "https://www.google.com/maps/@48.8584,2.2945,14z?hl=en"),
+    let media = Space(id: "media", name: "Media", icon: "music", color: "plum")
+    let pages: [(String, String, String)] = [
+      (home.id, "NASA Mars", "https://science.nasa.gov/mars/"),
+      (home.id, "BBC News", "https://www.bbc.com/news"),
+      (home.id, "National Geographic", "https://www.nationalgeographic.com/"),
+      (home.id, "Google Maps", "https://www.google.com/maps/@38.7101,-9.1390,13z?hl=en"),
+      (home.id, "Amazon", "https://www.amazon.com/"),
+      (home.id, "GitHub", "https://github.com/lunera-browser/lunera-browser"),
+      (trip.id, "National Geographic", "https://www.nationalgeographic.com/"),
+      (trip.id, "Google Maps", "https://www.google.com/maps/@48.8584,2.2945,14z?hl=en"),
+      (media.id, "Spotify", "https://open.spotify.com/"),
+      (media.id, "YouTube", "https://www.youtube.com/@NASA/videos"),
+      (media.id, "Netflix", "https://www.netflix.com/"),
+      (media.id, "Reddit", "https://www.reddit.com/"),
     ]
     let start = TabRecord(id: UUID(), url: nil, title: "", space: home.id)
-    let tabs = pages.map { TabRecord(id: UUID(), url: URL(string: $0.2), title: $0.1, space: $0.0.id) } + [start]
-    store.saveSession(Session(spaces: [home, trip], tabs: tabs, current: home.id, selected: [home.id: start.id]))
+    let tabs = pages.map { TabRecord(id: UUID(), url: URL(string: $0.2), title: $0.1, space: $0.0) }
+    var chosen: [String: UUID] = [home.id: start.id]
+    for space in [trip.id, media.id] { chosen[space] = tabs.first { $0.space == space }?.id }
+    store.saveSession(Session(spaces: [home, trip, media], tabs: tabs + [start], current: home.id, selected: chosen))
     store.flush()
   }
 
