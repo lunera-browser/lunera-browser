@@ -213,9 +213,11 @@ struct AddButton: View {
   @Environment(\.palette) private var p
   @Environment(\.dynamicTypeSize) private var typeSize
   let side, radius: CGFloat
-  // Mit Aufschrift neben den Spaces, die ein eigenes Plus haben.
+  // Mit Aufschrift neben den Spaces, die ein eigenes Plus haben. Kurz, damit deren Plus im Bild bleibt.
   var titled = false
   let done: () -> Void
+
+  private var word: Bool { titled && !typeSize.isAccessibilitySize }
 
   var body: some View {
     Button {
@@ -223,11 +225,11 @@ struct AddButton: View {
       done()
     } label: {
       HStack(spacing: 6) {
-        Icon("plus", size: titled ? 18 : 22)
-        if titled, !typeSize.isAccessibilitySize { Text(s.t("Neuer Tab", "New tab")).typo(.body, .semibold).lineLimit(1).fixedSize() }
+        Icon("plus", size: word ? 18 : 22)
+        if word { Text("Tab").typo(.body, .semibold).lineLimit(1).fixedSize() }
       }
       .foregroundStyle(p.bg)
-      .padding(.leading, titled ? 11 : 0).padding(.trailing, titled ? 14 : 0)
+      .padding(.leading, word ? 11 : 0).padding(.trailing, word ? 14 : 0)
       .frame(minWidth: side).frame(height: side)
       .background(p.text, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
       .contentShape(Rectangle())
@@ -316,7 +318,7 @@ struct PageBar: View {
     .accessibilityValue(browser.spaceName)
     .accessibilityIdentifier("tabs")
     .contextMenu {
-      Section("Spaces") { SpaceChoices() }
+      SpaceChoices()
       Button(s.t("Neuer Tab", "New tab")) { browser.newNormalTab() }
       Button(s.t("Tab schließen", "Close tab")) { browser.close(tab) }
     }
@@ -346,8 +348,6 @@ struct AddressField: View {
   @ObservedObject var tab: Tab
   let height: CGFloat
   var centered = false, lead: CGFloat = 12
-  // Beim Scrollen auf dem iPad bleibt nur die Adresse.
-  var small = false
   let search: () -> Void
 
   private var secure: Bool { browser.isSecure(tab.url) }
@@ -357,12 +357,12 @@ struct AddressField: View {
       Button(action: search) {
         HStack(spacing: 6) {
           if centered { Spacer(minLength: 0) }
-          Icon(secure ? "lock" : "warn", size: small ? 14 : 16).foregroundStyle(p.text)
-          Text(Address.display(tab.url)).typo(small ? .meta : .body, .medium).foregroundStyle(p.text)
+          Icon(secure ? "lock" : "warn", size: 16).foregroundStyle(p.text)
+          Text(Address.display(tab.url)).typo(.body, .medium).foregroundStyle(p.text)
             .lineLimit(1).minimumScaleFactor(0.75).truncationMode(.head)
           Spacer(minLength: 0)
         }
-        .padding(.leading, small ? 10 : centered ? 44 : lead).padding(.trailing, small ? 10 : 0)
+        .padding(.leading, centered ? 44 : lead)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(Rectangle())
       }
@@ -372,7 +372,7 @@ struct AddressField: View {
       .accessibilityLabel(s.t("Adresse", "Address"))
       .accessibilityValue(Address.display(tab.url) + (secure ? "" : s.t(", nicht sicher", ", not secure")))
       .accessibilityIdentifier("adressfeld")
-      if !small, tab.loading || !size.narrow {
+      if tab.loading || !size.narrow {
         Button { tab.loading ? tab.stop() : tab.reload() } label: {
           Icon(tab.loading ? "x" : "reload", size: 18).foregroundStyle(p.text)
             .frame(width: 44, height: height).contentShape(Rectangle())
@@ -437,9 +437,13 @@ struct SpaceChoices: View {
   @EnvironmentObject private var browser: Browser
 
   var body: some View {
-    ForEach(browser.stops, id: \.self) { id in
-      Button { browser.select(space: id) } label: {
-        if id == browser.spaceID { Label(browser.stopName(id), systemImage: "checkmark") } else { Text(browser.stopName(id)) }
+    if !browser.bare {
+      Section("Spaces") {
+        ForEach(browser.stops, id: \.self) { id in
+          Button { browser.select(space: id) } label: {
+            if id == browser.spaceID { Label(browser.stopName(id), systemImage: "checkmark") } else { Text(browser.stopName(id)) }
+          }
+        }
       }
     }
   }
@@ -537,7 +541,7 @@ struct SpaceSlider: View {
     let word = browser.bare && !typeSize.isAccessibilitySize
     return Button { edit(Space()) } label: {
       HStack(spacing: 6) {
-        Icon("plus", size: 18).frame(width: 22)
+        Icon(typeSize.isAccessibilitySize ? "layers" : "plus", size: 18).frame(width: 22)
         if word { Text("Space").typo(.body, .medium).lineLimit(1).fixedSize() }
       }
       .foregroundStyle(p.text)
@@ -602,9 +606,11 @@ struct SpacePager: View {
 
   var body: some View {
     let stops = browser.stops, at = stops.firstIndex(of: browser.spaceID) ?? 0
+    let n = browser.spaceTabs.count
+    let name = browser.bare ? (n == 1 ? "1 Tab" : s.t("\(n) Tabs", "\(n) tabs")) : browser.spaceName
     let count = s.t("\(at + 1) von \(stops.count)", "\(at + 1) of \(stops.count)")
     VStack(spacing: 5) {
-      Text(browser.spaceName).typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1).minimumScaleFactor(0.75)
+      Text(name).typo(.body, .semibold).monospacedDigit().foregroundStyle(p.text).lineLimit(1).minimumScaleFactor(0.75)
       if stops.count > 7 {
         Text(count).typo(.meta).foregroundStyle(p.text)
       } else if stops.count > 1 {
@@ -623,9 +629,9 @@ struct SpacePager: View {
       if abs(v.translation.width) > 24 { Snap.go(browser, to: at + (v.translation.width < 0 ? 1 : -1), still: still) }
     })
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel(browser.spaceName)
-    .accessibilityValue(count)
-    .accessibilityAddTraits(.isButton)
+    .accessibilityLabel(name)
+    .accessibilityValue(browser.bare ? "" : count)
+    .accessibilityAddTraits(browser.bare ? [] : .isButton)
     .accessibilityAdjustableAction { d in Snap.go(browser, to: at + (d == .increment ? 1 : -1), still: still) }
     .accessibilityIdentifier("space-wechsel")
   }
@@ -646,6 +652,12 @@ struct TabsBar: View {
         .frame(height: 46)
         .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, size.home ? 24 : 12)
         .background(p.surface)
+    } else if Pad.on, size.width >= 600 {
+      HStack(spacing: 4) { slider(16) }
+        .padding(.horizontal, 8).frame(height: 62)
+        .floating()
+        .frame(maxWidth: 560)
+        .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, size.home ? 4 : 12)
     } else {
       bar
     }
@@ -665,14 +677,14 @@ struct TabsBar: View {
     case .buttons:
       ButtonsBar {
         Menu {
-          Section("Spaces") { SpaceChoices() }
+          SpaceChoices()
           Button(s.t("Neuer privater Tab", "New private tab")) {
             browser.newPrivateTab()
             done()
           }
           if browser.isPrivate {
             Button(s.t("Private Tabs schließen", "Close private tabs"), role: .destructive) { browser.closePrivate() }
-          } else {
+          } else if !browser.bare {
             Button(s.t("Space bearbeiten …", "Edit space …")) { edit(browser.space) }
           }
           Button(s.t("Neuer Space …", "New space …")) { edit(Space()) }

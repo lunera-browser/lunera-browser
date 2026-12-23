@@ -35,9 +35,6 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   @Published private(set) var failure: LoadFailure?
   // Auf dem iPad kommen Seiten wie am Computer.
   @Published private(set) var desktop = Pad.on
-  // iPad: beim Scrollen schrumpft das Feld ueber der Seite.
-  @Published private(set) var small = false
-  private var shrink = Shrink()
 
   var lastUsed = Date.distantPast
   var typed = false
@@ -100,8 +97,6 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     w.scrollView.refreshControl = refresh
     #endif
     view = w
-    shrink = Shrink()
-    small = false
     watchers = [
       w.publisher(for: \.isLoading).sink { [weak self] in self?.loading = $0 },
       w.publisher(for: \.estimatedProgress).sink { [weak self] in self?.progress = $0 },
@@ -110,14 +105,6 @@ final class Tab: NSObject, ObservableObject, Identifiable {
       w.publisher(for: \.title).dropFirst().sink { [weak self] in self?.retitled($0) },
       w.publisher(for: \.url).dropFirst().sink { [weak self] in self?.moved(to: $0) },
     ]
-    if Pad.on {
-      watchers.append(w.scrollView.publisher(for: \.contentOffset).sink { [weak self, weak w] in
-        guard let self, let v = w?.scrollView else { return }
-        self.shrink.move($0.y + v.contentInset.top, end: v.contentSize.height + v.contentInset.top + v.contentInset.bottom - v.bounds.height)
-        // Der Anstoss kann mitten aus dem Aufbau der Ansicht kommen.
-        if self.small != self.shrink.small { DispatchQueue.main.async { self.small = self.shrink.small } }
-      })
-    }
     return w
   }
 

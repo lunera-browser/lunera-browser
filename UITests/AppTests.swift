@@ -695,11 +695,19 @@ final class AppTests: XCTestCase {
       Thread.sleep(forTimeInterval: 1)
       shot("pad-quer-glas" + tag)
       XCTAssertGreaterThan(need(app.buttons["Fuss der Seite"]).frame.minX, 292, "Seite unter der Seitenleiste")
+      let fixed = need(app.buttons["adressfeld"]).frame
+      func still(_ why: String) {
+        let now = need(app.buttons["adressfeld"]).frame
+        XCTAssertEqual(now.midX, app.windows.firstMatch.frame.midX, accuracy: 25, why)
+        XCTAssertEqual(now.minX, fixed.minX, accuracy: 1, why)
+        XCTAssertEqual(now.width, fixed.width, accuracy: 1, why)
+        XCTAssertEqual(now.minY, fixed.minY, accuracy: 1, why)
+      }
       app.webViews.firstMatch.swipeUp()
-      XCTAssertTrue(waitWidth(app.buttons["adressfeld"]) { $0 < 230 }, "Feld wird beim Scrollen nicht klein")
-      shot("pad-quer-glas-klein" + tag)
+      Thread.sleep(forTimeInterval: 1)
+      still("Suchleiste bewegt sich beim Scrollen")
+      shot("pad-quer-glas-gescrollt" + tag)
       app.webViews.firstMatch.swipeDown()
-      XCTAssertTrue(waitWidth(app.buttons["adressfeld"]) { $0 > 280 }, "Feld bleibt klein")
       type(base + "/artikel")
       firstPage("grünes Licht")
       let field = need(app.buttons["adressfeld"]).frame, line = text("grünes Licht").frame
@@ -730,10 +738,18 @@ final class AppTests: XCTestCase {
       need(app.buttons["seitenleiste"]).press(forDuration: 1.2)
       need(app.buttons["Tabs als Karten"]).tap()
       need(button("Polarlicht"))
+      still("Suchleiste bewegt sich bei Karten")
+      XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, fixed.minX, "Karten liegen unter der Suchleiste")
       shot("pad-quer-karten" + tag)
+      need(app.buttons["alle-tabs"]).tap()
+      need(app.buttons["schliessen"])
+      shot("pad-quer-alle-tabs" + tag)
+      close(); waitClosed()
       app.buttons["seitenleiste"].tap()
       need(app.buttons["tabs"])
       waitGone(app.buttons["seitenleiste"])
+      Thread.sleep(forTimeInterval: 1.5)
+      still("Suchleiste bewegt sich beim Einklappen")
       shot("pad-quer-ohne-leiste" + tag)
       app.buttons["tabs"].tap()
       need(app.buttons["seitenleiste"])
@@ -755,14 +771,6 @@ final class AppTests: XCTestCase {
     }
   }
 
-  private func waitWidth(_ e: XCUIElement, _ fits: (CGFloat) -> Bool) -> Bool {
-    for _ in 0..<20 {
-      if e.exists, fits(e.frame.width) { return true }
-      Thread.sleep(forTimeInterval: 0.25)
-    }
-    return false
-  }
-
   // Fuer das Video: Seitenleiste und Ecke ueber bunter Seite, dann das Menue.
   func testPadGlasFilm() throws {
     for (look, pad) in [("light", "side"), ("dark", "side"), ("light", "corner")] {
@@ -775,6 +783,14 @@ final class AppTests: XCTestCase {
       let high = area.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.3))
       for _ in 0..<2 { low.press(forDuration: 0.05, thenDragTo: high, withVelocity: XCUIGestureVelocity(180), thenHoldForDuration: 0.2) }
       high.press(forDuration: 0.05, thenDragTo: low, withVelocity: XCUIGestureVelocity(180), thenHoldForDuration: 0.2)
+      if pad == "side" {
+        for _ in 0..<2 {
+          need(app.buttons["seitenleiste"]).tap()
+          Thread.sleep(forTimeInterval: 1.6)
+          need(app.buttons["tabs"]).tap()
+          Thread.sleep(forTimeInterval: 1.6)
+        }
+      }
       need(app.buttons["menue"]).tap()
       need(app.buttons["m-verlauf"])
       Thread.sleep(forTimeInterval: 1)

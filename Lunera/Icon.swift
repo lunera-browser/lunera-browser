@@ -31,26 +31,31 @@ struct IconShape: Shape {
 }
 
 struct Icon: View {
-  private let parts: [(fill: Bool, ops: String)]
+  private let parts: [(kind: Character, ops: String)]
   private let size: CGFloat
+  // Farbe der Teile mit C, sonst gilt die Schriftfarbe.
+  private let tint: Color?
 
   init(_ name: String, size: CGFloat = 22) {
     self.init(data: IconData.ui[name] ?? "", size: size)
   }
 
-  init(space name: String, size: CGFloat = 22) {
-    self.init(data: IconData.space[name] ?? "", size: size)
+  init(space name: String, tint: Color? = nil, size: CGFloat = 22) {
+    self.init(data: IconData.space[name] ?? "", size: size, tint: tint)
   }
 
-  private init(data: String, size: CGFloat) {
+  private init(data: String, size: CGFloat, tint: Color? = nil) {
     self.size = size
-    parts = data.split(separator: "|").map { ($0.hasPrefix("F"), String($0.dropFirst(2))) }
+    self.tint = tint
+    parts = data.split(separator: "|").map { ($0.first ?? "S", String($0.dropFirst(2))) }
   }
 
   var body: some View {
     ZStack {
       ForEach(parts.indices, id: \.self) { i in
-        if parts[i].fill {
+        if parts[i].kind == "C", let tint {
+          IconShape(ops: parts[i].ops).fill(tint)
+        } else if parts[i].kind != "S" {
           IconShape(ops: parts[i].ops).fill()
         } else {
           IconShape(ops: parts[i].ops)

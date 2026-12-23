@@ -22,19 +22,47 @@ struct RootView: View {
   @State private var open = false
   @State private var menuOpen = false
   @State private var editing: Space?
+  @State private var drip = Drip()
 
   private var layout: PadLayout { .of(area, pad: Pad.on, compact: width == .compact, look: s.padLook) }
-  private var sideWidth: CGFloat? { layout == .side && s.sideOpen ? (cards ? Side.cards : Side.list) : nil }
+  private var panelWidth: CGFloat? { layout == .side ? (cards ? Side.cards(BarSize(width: area.width)) : Side.list) : nil }
+  private var sideWidth: CGFloat? { s.sideOpen ? panelWidth : nil }
   private var roomy: Bool { layout == .side && area.width >= 1000 && s.tabLook == .images }
   private var cards: Bool { roomy && s.sideWide }
 
   private func move(_ change: () -> Void) { withAnimation(still ? nil : .easeOut(duration: 0.22), change) }
 
+  // Die Seite rueckt nach, sobald der Tropfen unterwegs ist.
+  private func slide(_ on: Bool) {
+    guard s.sideOpen != on else { return }
+    let now = Date()
+    let ease: Animation = on ? Animation.easeOut(duration: 0.36).delay(0.2) : Animation.easeOut(duration: 0.34)
+    withAnimation(still ? nil : ease) {
+      s.sideOpen = on
+      drip.start = still ? nil : now
+    }
+    DispatchQueue.main.asyncAfter(deadline: .now() + Drop.time + 0.05) { if drip.start == now { drip.start = nil } }
+  }
+
+  private var reveal: AnyTransition {
+    if still { return .identity }
+    // Beim Start und beim Drehen steht der Inhalt sofort da.
+    let late: AnyTransition = drip.start == nil ? .identity : .opacity.animation(.easeOut(duration: 0.16).delay(0.4))
+    return .asymmetric(insertion: late, removal: .opacity.animation(.easeOut(duration: 0.12)))
+  }
+
+  private func showAll() {
+    if let tab = browser.current { browser.previews.capture(tab) }
+    menuOpen = false
+    if open { move { open = false } }
+    showTabs = true
+  }
+
   private func overview() {
     if let tab = browser.current { browser.previews.capture(tab) }
     switch layout {
     case .phone: showTabs = true
-    case .side: move { s.sideOpen = true }
+    case .side: slide(true)
     case .drawer, .corner: move { open = true }
     }
   }
@@ -42,7 +70,7 @@ struct RootView: View {
   private func toggle() {
     searching = false
     menuOpen = false
-    if layout == .side, s.sideOpen { move { s.sideOpen = false } } else if open { move { open = false } } else { overview() }
+    if layout == .side, s.sideOpen { slide(false) } else if open { move { open = false } } else { overview() }
   }
 
   private func menu() {
@@ -60,7 +88,7 @@ struct RootView: View {
   }
 
   private func sidebar(_ hide: @escaping () -> Void, done: @escaping () -> Void) -> some View {
-    SideBar(cards: cards, switchable: roomy, hide: hide, done: done, menu: layout == .side ? menu : nil, edit: { editing = $0 })
+    SideBar(cards: cards, switchable: roomy, hide: hide, done: done, menu: layout == .side ? menu : nil, all: showAll, edit: { editing = $0 })
   }
 
   var body: some View {
@@ -71,14 +99,14 @@ struct RootView: View {
     ZStack {
       p.bg.ignoresSafeArea()
       if let tab = browser.current {
-        TabScreen(tab: tab, layout: layout, side: sideWidth, covered: open, search: { searching = true }, tabs: overview, menu: menu)
+        TabScreen(tab: tab, layout: layout, side: sideWidth, panel: panelWidth, drip: drip, covered: open, search: { searching = true }, tabs: overview, menu: menu)
           .accessibilityHidden(searching || open)
       }
       if let w = sideWidth {
-        SidePanel(width: w, tab: browser.current, fixed: true) { sidebar({ move { s.sideOpen = false } }, done: {}) }
+        SidePanel(width: w, glass: false) { sidebar({ slide(false) }, done: {}) }
           .overlay(alignment: .trailing) { if roomy { SideGrip(cards: cards) } }
           .frame(maxWidth: .infinity, alignment: .leading)
-          .transition(.move(edge: .leading))
+          .transition(reveal)
           .accessibilityHidden(searching)
       }
       if open, layout == .drawer {
@@ -86,7 +114,7 @@ struct RootView: View {
           .onTapGesture { move { open = false } }
           .accessibilityHidden(true)
           .transition(.opacity)
-        SidePanel(width: Side.drawer, tab: browser.current) { sidebar({ move { open = false } }, done: { move { open = false } }) }
+        SidePanel(width: Side.drawer) { sidebar({ move { open = false } }, done: { move { open = false } }) }
           .frame(maxWidth: .infinity, alignment: .leading)
           .accessibilityAction(.escape) { move { open = false } }
           .transition(.move(edge: .leading))
@@ -114,10 +142,9 @@ struct RootView: View {
         Shortcuts(searching: $searching, tabs: toggle)
       }
     }
-    .onChange(of: layout) { l in
+    .onChange(of: layout) { _ in
       open = false
       menuOpen = false
-      if l != .phone { showTabs = false }
     }
     .onChange(of: searching) { if $0 { open = false } }
     .environment(\.corner, corner)
@@ -203,6 +230,7 @@ struct TabScreen: View {
   var layout = PadLayout.phone
   // Breite der festen Seitenleiste, wenn sie steht.
   var side: CGFloat?
+  var panel: CGFloat?, drip = Drip()
   // Die Tab-Uebersicht waechst aus der Ecke, darunter faellt die Leiste weg.
   var covered = false
   let search: () -> Void, tabs: () -> Void, menu: () -> Void
@@ -210,7 +238,7 @@ struct TabScreen: View {
   var body: some View {
     Group {
       if Pad.on {
-        PadPage(tab: tab, layout: layout, side: side, covered: covered, search: search, sidebar: tabs, menu: menu) { inset, top, mirror in page(inset: inset, top: top, mirror: mirror) } bar: { bar }
+        PadPage(tab: tab, layout: layout, side: side, covered: covered, panel: panel, drip: drip, search: search, sidebar: tabs, menu: menu) { inset, top, mirror in page(inset: inset, top: top, mirror: mirror) } bar: { bar }
       } else if GlassMode.on {
         ZStack(alignment: .bottom) {
           page(inset: size.inset(s.barLook)).ignoresSafeArea(.container, edges: .bottom)
@@ -246,10 +274,10 @@ struct TabsMark: View {
   let count: Int, color: Color
 
   var body: some View {
-    Icon("tabs", size: 26).foregroundStyle(color)
+    Icon("tabs", size: 28).foregroundStyle(color)
       .overlay {
         Text(count > 99 ? "∞" : "\(count)").font(.system(size: 12, weight: .semibold).monospacedDigit())
-          .foregroundStyle(p.text).fixedSize().offset(y: 2)
+          .foregroundStyle(p.text).fixedSize().offset(x: -2.6, y: 2.3)
       }
       .accessibilityHidden(true)
   }

@@ -109,20 +109,38 @@ final class CoreTests: XCTestCase {
     }
   }
 
-  // Das Feld wird erst nach einem Stueck klein, am Ende der Seite wackelt es nicht.
-  func testShrink() {
-    var f = Shrink()
-    f.move(30, end: 2000); XCTAssertFalse(f.small)
-    f.move(50, end: 2000); XCTAssertFalse(f.small)
-    f.move(90, end: 2000); XCTAssertTrue(f.small)
-    f.move(500, end: 2000); f.move(480, end: 2000); XCTAssertTrue(f.small)
-    f.move(470, end: 2000); XCTAssertFalse(f.small)
-    f.move(1990, end: 2000); XCTAssertTrue(f.small)
-    f.move(2100, end: 2000); f.move(2000, end: 2000); XCTAssertTrue(f.small)
-    f.move(0, end: 2000); XCTAssertFalse(f.small)
-    f.move(-80, end: 2000); XCTAssertFalse(f.small)
-    // Kurze Seite, die gar nicht scrollt.
-    f.move(120, end: 0); XCTAssertFalse(f.small)
+  // Der Tropfen beginnt und endet an den ruhenden Lagen, die Adresse liegt dabei immer auf Glas.
+  func testTropfen() {
+    let panel = CGRect(x: 8, y: 8, width: 276, height: 780), field = CGRect(x: 410, y: 6, width: 360, height: 38)
+    for closing in [true, false] {
+      for page in [true, false] {
+        let f = page ? field : CGRect(x: 568, y: 6, width: 0, height: 38)
+        for i in 0...130 {
+          let d = Drop.at(Double(i) / 100, closing: closing, panel: panel, field: f)
+          for b in [d.panel, d.field].compactMap({ $0 }) {
+            XCTAssertGreaterThan(min(b.w, b.h), 20, "Bild \(i)")
+            XCTAssertGreaterThanOrEqual(b.r, 0)
+            XCTAssertLessThanOrEqual(b.r, min(b.w, b.h) / 2 + 0.01)
+          }
+          XCTAssertTrue((0...1).contains(d.side) && d.near >= 0)
+          if page, let b = d.field {
+            XCTAssertLessThan(b.x, f.minX + 5, "Adresse liegt immer auf Glas")
+            XCTAssertGreaterThan(b.x + b.w, f.maxX - 5)
+          }
+        }
+      }
+    }
+    let shut = Drop.at(2, closing: true, panel: panel, field: field), open = Drop.at(2, closing: false, panel: panel, field: field)
+    XCTAssertNil(shut.panel)
+    XCTAssertEqual(shut.field, Drop.Box(x: 366, y: 6, w: 492, h: 38, r: 14))
+    XCTAssertEqual(open.panel, Drop.Box(x: 8, y: 8, w: 276, h: 780, r: 26))
+    XCTAssertEqual(open.field, Drop.Box(x: 410, y: 6, w: 360, h: 38, r: 14))
+    // Beginn und Ende passen ohne Sprung an die ruhenden Lagen.
+    XCTAssertEqual(Drop.at(0, closing: true, panel: panel, field: field).panel, open.panel)
+    XCTAssertEqual(Drop.at(0, closing: false, panel: panel, field: field).field, shut.field)
+    XCTAssertEqual(Drop.at(1.199, closing: true, panel: panel, field: field).field?.w ?? 0, 492, accuracy: 1)
+    XCTAssertEqual(Drop.at(1.199, closing: false, panel: panel, field: field).panel?.w ?? 0, 276, accuracy: 1)
+    XCTAssertNil(Drop.at(2, closing: true, panel: nil, field: field).panel)
   }
 
   // Schrift, Akzent und Spaces auf dem Glas ueber ganz schwarzen und ganz weissen Seiten.
@@ -133,6 +151,10 @@ final class CoreTests: XCTestCase {
         for g in grounds { XCTAssertGreaterThanOrEqual(p.textPair.value(dark: dark).contrast(g), 4.5) }
         let a = p.accentPair.value(dark: dark).readable(on: grounds, towards: p.textPair.value(dark: dark), least: 3.05)
         for g in grounds { XCTAssertGreaterThanOrEqual(a.contrast(g), 3) }
+        for g in BarTint.grounds(p, dark: dark, side: true) {
+          XCTAssertGreaterThanOrEqual(p.textPair.value(dark: dark).contrast(g), 4.5)
+          for c in Space.colors { XCTAssertGreaterThanOrEqual(SpaceMark.pair(c.hex, p, side: true).value(dark: dark).contrast(g), 3) }
+        }
       }
     }
   }
@@ -155,11 +177,19 @@ final class CoreTests: XCTestCase {
     XCTAssertTrue(at(1180, 820).header && at(820, 1180).header)
     XCTAssertFalse(at(400, 800).header || at(1180, 820, .corner).header)
     // Suchleiste zwischen den Knoepfen, auch in schmalen Fenstern antippbar.
-    XCTAssertEqual(Side.field(BarSize(width: 1180), 292), 360)
-    XCTAssertEqual(Side.field(BarSize(width: 1000), 438), 360)
-    XCTAssertEqual(Side.field(BarSize(width: 820), nil), 480)
-    XCTAssertEqual(Side.field(BarSize(width: 600), nil), 480)
-    XCTAssertEqual(Side.field(BarSize(width: 600, corner: CGSize(width: 70, height: 20)), nil), 428)
+    XCTAssertEqual(Side.field(BarSize(width: 1180), beside: true), 360)
+    XCTAssertEqual(Side.field(BarSize(width: 900), beside: true), 300)
+    XCTAssertEqual(Side.field(BarSize(width: 820), beside: false), 360)
+    XCTAssertEqual(Side.field(BarSize(width: 600, corner: CGSize(width: 70, height: 20)), beside: false), 356)
+    // Die Adresse sitzt in der Fenstermitte, keine Leiste darf darunter ragen.
+    for w in stride(from: CGFloat(900), through: 1400, by: 20) {
+      let z = BarSize(width: w), left = (w - Side.field(z, beside: true)) / 2
+      XCTAssertLessThan(Side.list, left, "Liste bei \(w)")
+      if w >= 1000 {
+        XCTAssertLessThan(Side.cards(z), left, "Karten bei \(w)")
+        XCTAssertGreaterThan(Side.cards(z), Side.list, "Karten bei \(w)")
+      }
+    }
     let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
     defer { d.removePersistentDomain(forName: name) }
     let s = Settings(store: d)
@@ -300,6 +330,14 @@ final class CoreTests: XCTestCase {
     b.close(b.current!)
     XCTAssertEqual(b.spaceTabs.count, 1)
     XCTAssertNil(b.current?.url)
+    let own = Space(name: "Reise"), before = b.tabs.count
+    b.save(own)
+    b.delete(b.spaces[0])
+    XCTAssertEqual(b.spaces, [own])
+    XCTAssertFalse(b.bare)
+    XCTAssertEqual(b.spaceID, own.id)
+    XCTAssertGreaterThanOrEqual(b.tabs.count, before)
+    XCTAssertTrue(b.tabs.allSatisfy { $0.space == own.id })
   }
 
   func testProfiles() throws {

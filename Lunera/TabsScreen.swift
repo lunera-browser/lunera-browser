@@ -95,11 +95,14 @@ struct TabsScreen: View {
     .environment(\.defaultMinListRowHeight, 44)
   }
 
+  // iPad ueber das ganze Fenster: groessere Karten.
+  private var large: Bool { Pad.on && panelClose == nil && size.width >= 600 }
+
   private var grid: some View {
     ScrollView {
-      LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 280 : 150), spacing: 12)], spacing: 12) {
+      LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 280 : large ? 220 : 150), spacing: large ? 16 : 12)], spacing: large ? 16 : 12) {
         ForEach(browser.spaceTabs) { t in
-          TabTile(tab: t, selected: t === browser.current, ratio: panelClose == nil ? 1.03 : 1.25, open: { open(t) }, close: { close(t) })
+          TabTile(tab: t, selected: t === browser.current, ratio: large || panelClose != nil ? 1.25 : 1.03, open: { open(t) }, close: { close(t) })
           .id(t.id)
         }
       }
@@ -112,15 +115,18 @@ struct SpaceMark: View {
   @Environment(\.palette) private var p
   let space: Space, name: String
 
-  static func color(_ key: String, _ p: Palette) -> Color {
-    Space.colors.first { $0.key == key }.map { pair($0.hex, p).color } ?? p.text
+  static func color(_ key: String, _ p: Palette, side: Bool = false) -> Color {
+    Space.colors.first { $0.key == key }.map { pair($0.hex, p, side: side).color } ?? p.text
   }
 
+  // Der farbige Teil im Zeichen, ohne eigene Farbe grau.
+  static func tint(_ key: String, _ p: Palette) -> Color { key.isEmpty ? p.text2 : color(key, p, side: Pad.on) }
+
   // Lesbar auf allen Flaechen und auf dem Glas der Leiste.
-  static func pair(_ hex: UInt32, _ p: Palette) -> Pair {
+  static func pair(_ hex: UInt32, _ p: Palette, side: Bool = false) -> Pair {
     let raw = RGBA(hex: hex)
-    let light = [p.bgPair.light, p.strongPair.light] + BarTint.grounds(p, dark: false)
-    let dark = [p.bgPair.dark, p.strongPair.dark] + BarTint.grounds(p, dark: true)
+    let light = [p.bgPair.light, p.strongPair.light] + BarTint.grounds(p, dark: false, side: side)
+    let dark = [p.bgPair.dark, p.strongPair.dark] + BarTint.grounds(p, dark: true, side: side)
     return Pair(raw.readable(on: light, towards: p.textPair.light, least: 3.05),
                 raw.readable(on: dark, towards: p.textPair.dark, least: 3.05))
   }
@@ -128,12 +134,11 @@ struct SpaceMark: View {
   var body: some View {
     Group {
       if IconData.space[space.icon] != nil {
-        Icon(space: space.icon)
+        Icon(space: space.icon, tint: Self.tint(space.color, p)).foregroundStyle(p.text)
       } else {
-        Text(name.prefix(1).uppercased()).typo(.title, .semibold)
+        Text(name.prefix(1).uppercased()).typo(.title, .semibold).foregroundStyle(Self.color(space.color, p, side: Pad.on))
       }
     }
-    .foregroundStyle(Self.color(space.color, p))
   }
 }
 
@@ -281,10 +286,11 @@ struct SpaceEditor: View {
   @State var space: Space
   @State private var name = ""
   @State private var doomed: Space?
+  // Beim Oeffnen gemerkt, sonst springt der Titel beim Sichern und Loeschen.
+  @State private var exists = false
 
   init(space: Space) { _space = State(initialValue: space) }
 
-  private var exists: Bool { browser.spaces.contains { $0.id == space.id } }
   private var trimmed: String { String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(60)) }
   private var isHome: Bool { space.id == Space.homeID }
   private var blocked: Bool { trimmed.isEmpty && !isHome }
@@ -306,7 +312,7 @@ struct SpaceEditor: View {
               }
               ForEach(IconData.spaceOrder, id: \.self) { k in
                 let n = Space.iconNames[k] ?? (k, k)
-                choice(on: space.icon == k, s.t(n.0, n.1)) { space.icon = k } content: { Icon(space: k) }
+                choice(on: space.icon == k, s.t(n.0, n.1)) { space.icon = k } content: { Icon(space: k, tint: SpaceMark.tint(space.color, p)) }
               }
             }
           }
@@ -355,7 +361,10 @@ struct SpaceEditor: View {
     }
     .background(p.bg.ignoresSafeArea())
     .presentationCornerRadius(14)
-    .onAppear { name = space.name }
+    .onAppear {
+      name = space.name
+      exists = browser.spaces.contains { $0.id == space.id }
+    }
   }
 
   private func section<C: View>(_ title: String, @ViewBuilder content: () -> C) -> some View {
