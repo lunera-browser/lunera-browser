@@ -337,6 +337,11 @@ final class AppTests: XCTestCase {
         XCTAssertGreaterThan(app.buttons["adressfeld"].frame.width, 100)
         XCTAssertLessThan(foot.frame.maxY, app.buttons["menue"].frame.minY, "Fester Fuss unter der Leiste")
         shot(small + "leiste-bunt" + tag)
+        for (path, sign) in [("/schwarz", "Dunkler Grund"), ("/weiss", "Heller Grund")] {
+          type(base + path)
+          need(text(sign), 60)
+          shot(small + "leiste-" + path.dropFirst() + tag)
+        }
         type(base + "/artikel")
         need(text("grünes Licht"), 60)
         shot(small + "leiste-seite" + tag)

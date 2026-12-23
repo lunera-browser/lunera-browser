@@ -6,14 +6,20 @@ struct MenuSheet: View {
   @EnvironmentObject private var store: Store
   @Environment(\.palette) private var p
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.barSize) private var size
   let go: (Panel) -> Void
 
   // Die Kurve hat dafuer einen eigenen Knopf.
   private var goesBack: Bool { s.barLook == .buttons && browser.current?.canGoBack == true }
 
+  // Sonst steht Plus in der Leiste.
+  private var offersTab: Bool {
+    browser.isPrivate || (size.narrow && s.barLook == .curve && browser.current?.url != nil)
+  }
+
   private var height: CGFloat {
     guard let tab = browser.current, tab.url != nil else { return browser.isPrivate ? 366 : 318 }
-    return 626 + 48 * CGFloat([goesBack, tab.canGoForward, browser.isPrivate].filter { $0 }.count)
+    return 626 + 48 * CGFloat([goesBack, tab.canGoForward, offersTab].filter { $0 }.count)
   }
 
   var body: some View {
@@ -24,7 +30,7 @@ struct MenuSheet: View {
           if tab.canGoForward { row("forward", s.t("Vorwärts", "Forward")) { tab.goForward() } }
           row("reload", s.t("Neu laden", "Reload")) { tab.reload() }
         }
-        if browser.isPrivate { row("plus", s.t("Neuer Tab", "New tab")) { browser.newNormalTab() } }
+        if offersTab { row("plus", s.t("Neuer Tab", "New tab")) { browser.newNormalTab() } }
         row("mask", s.t("Neuer privater Tab", "New private tab")) { browser.newPrivateTab() }
         if let tab = browser.current, let url = tab.url {
           let marked = store.bookmark(for: url) != nil

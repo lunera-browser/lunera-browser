@@ -96,10 +96,16 @@ struct SpaceMark: View {
   let space: Space, name: String
 
   static func color(_ key: String, _ p: Palette) -> Color {
-    guard let c = Space.colors.first(where: { $0.key == key }) else { return p.text }
-    let raw = RGBA(hex: c.hex), grounds = [p.bgPair, p.surfacePair, p.strongPair, p.fieldPair]
-    return Pair(raw.readable(on: grounds.map(\.light), towards: p.textPair.light, least: 3.05),
-                raw.readable(on: grounds.map(\.dark), towards: p.textPair.dark, least: 3.05)).color
+    Space.colors.first { $0.key == key }.map { pair($0.hex, p).color } ?? p.text
+  }
+
+  // Lesbar auf allen Flaechen und auf dem Glas der Leiste.
+  static func pair(_ hex: UInt32, _ p: Palette) -> Pair {
+    let raw = RGBA(hex: hex)
+    let light = [p.bgPair.light, p.strongPair.light] + BarTint.grounds(p, dark: false)
+    let dark = [p.bgPair.dark, p.strongPair.dark] + BarTint.grounds(p, dark: true)
+    return Pair(raw.readable(on: light, towards: p.textPair.light, least: 3.05),
+                raw.readable(on: dark, towards: p.textPair.dark, least: 3.05))
   }
 
   var body: some View {

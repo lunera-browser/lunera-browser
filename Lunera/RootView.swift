@@ -30,7 +30,6 @@ struct RootView: View {
     }
     .overlay(alignment: .bottom) { if !searching { notice } }
     .modifier(PrivateCover())
-    .modifier(MeasureBar())
     .animation(.easeOut(duration: 0.15), value: searching)
     .environment(\.palette, p)
     .tint(p.accent)
@@ -55,6 +54,7 @@ struct RootView: View {
       .environment(\.palette, p)
       .tint(p.accent)
     }
+    .modifier(MeasureBar())
   }
 
   @ViewBuilder

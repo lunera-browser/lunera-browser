@@ -75,6 +75,20 @@ final class CoreTests: XCTestCase {
     XCTAssertNil(p.image(for: hidden))
   }
 
+  func testBarContrast() {
+    for (t, p) in Tint.allCases.map({ ($0.rawValue, Palette.of($0)) }) + [("privat", Palette.privat)] {
+      for dark in [false, true] {
+        for g in BarTint.grounds(p, dark: dark) {
+          XCTAssertGreaterThanOrEqual(p.textPair.value(dark: dark).contrast(g), 4.5, "Text \(t) dark=\(dark)")
+          XCTAssertGreaterThanOrEqual(p.text2Pair.value(dark: dark).contrast(g), 3, "Punkte \(t) dark=\(dark)")
+          for c in Space.colors {
+            XCTAssertGreaterThanOrEqual(SpaceMark.pair(c.hex, p).value(dark: dark).contrast(g), 3, "\(c.key) \(t) dark=\(dark)")
+          }
+        }
+      }
+    }
+  }
+
   func testBar() {
     XCTAssertEqual(BarSize().inset(.curve), 84)
     XCTAssertEqual(BarSize(width: 375, home: false).inset(.curve), 76)

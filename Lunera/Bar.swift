@@ -114,8 +114,12 @@ struct CurveBar<Content: View>: View {
       .padding(.leading, k.leading).padding(.trailing, 8)
       .padding(.top, k.top).padding(.bottom, k.bottom)
       .background {
-        CurveShape(radius: k.radius).fill(p.surface)
-          .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
+        // Faengt Beruehrungen zwischen den Knoepfen ab, die Ecke links davon bleibt frei.
+        CurveShape(radius: k.radius).fill(.clear)
+          .contentShape(CurveShape(radius: k.radius))
+          .onTapGesture {}
+          .accessibilityHidden(true)
+          .modifier(BarGlass(shape: CurveShape(radius: k.radius)))
           .padding(.leading, k.line)
           .ignoresSafeArea(.container, edges: [.horizontal, .bottom])
       }
@@ -160,9 +164,8 @@ extension View {
 }
 
 private struct Floating: ViewModifier {
-  @Environment(\.palette) private var p
   func body(content: Content) -> some View {
-    content.glass(RoundedRectangle(cornerRadius: 20, style: .continuous), fallback: p.surface)
+    content.modifier(BarGlass(shape: RoundedRectangle(cornerRadius: 20, style: .continuous)))
   }
 }
 
@@ -284,14 +287,14 @@ struct PageBar: View {
     HStack(spacing: 0) {
       if tab.loading {
         Button { tab.stop() } label: {
-          Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: height).contentShape(Rectangle())
+          Icon("x", size: 18).foregroundStyle(p.text).frame(width: 44, height: height).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(s.t("Anhalten", "Stop"))
       }
       Button(action: search) {
         HStack(spacing: 6) {
-          if !tab.loading { Icon(secure ? "lock" : "warn", size: 16).foregroundStyle(p.text2) }
+          if !tab.loading { Icon(secure ? "lock" : "warn", size: 16).foregroundStyle(p.text) }
           Text(Address.display(tab.url)).typo(.body, .medium).foregroundStyle(p.text)
             .lineLimit(1).minimumScaleFactor(0.75).truncationMode(.head)
         }
@@ -468,11 +471,11 @@ struct SpacePager: View {
     VStack(spacing: 5) {
       Text(browser.spaceName).typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1).minimumScaleFactor(0.75)
       if stops.count > 7 {
-        Text(count).typo(.meta).foregroundStyle(p.text2)
+        Text(count).typo(.meta).foregroundStyle(p.text)
       } else if stops.count > 1 {
         HStack(spacing: 6) {
           ForEach(stops.indices, id: \.self) { i in
-            Capsule().fill(i == at ? p.text : p.text3).frame(width: i == at ? 14 : 6, height: 6)
+            Capsule().fill(i == at ? p.text : p.text2).frame(width: i == at ? 14 : 6, height: 6)
           }
         }
       }
