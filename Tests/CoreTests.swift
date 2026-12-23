@@ -99,6 +99,14 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(Settings(store: d).barLook, .curve)
     Settings(store: d).barLook = .buttons
     XCTAssertEqual(Settings(store: d).barLook, .buttons)
+    XCTAssertTrue(Settings(store: d).barField)
+    Settings(store: d).barField = false
+    XCTAssertFalse(Settings(store: d).barField)
+    // Das Feld bleibt in jeder Groesse mindestens 5 Punkte innerhalb der Kurve.
+    for size in [BarSize(), BarSize(width: 375, home: false), BarSize(width: 874, flat: true)] {
+      let k = Kurve(size), x = max(0, k.radius - (k.leading - k.line) - k.nest), y = max(0, k.radius - k.top - k.nest)
+      XCTAssertGreaterThan(k.radius - k.nest - (x * x + y * y).squareRoot(), 4.9)
+    }
   }
 
   // Das Feld wird erst nach einem Stueck klein, am Ende der Seite wackelt es nicht.
@@ -274,8 +282,10 @@ final class CoreTests: XCTestCase {
     let b = app.browser
     XCTAssertEqual(b.tabs.count, 1)
     b.insertTab(after: b.current!, url: URL(string: "https://a.example/")!)
+    XCTAssertTrue(b.bare)
     let work = Space(name: "Arbeit", icon: "work")
     b.save(work)
+    XCTAssertFalse(b.bare)
     XCTAssertEqual(b.spaceID, work.id)
     XCTAssertEqual(b.spaceTabs.count, 1)
     b.move(b.tabs[1], to: work.id)
@@ -283,6 +293,7 @@ final class CoreTests: XCTestCase {
     b.delete(work)
     XCTAssertEqual(b.spaces.count, 1)
     XCTAssertEqual(b.spaceTabs.count, 3)
+    XCTAssertTrue(b.bare)
     b.delete(b.space)
     XCTAssertEqual(b.spaces.count, 1)
     while b.spaceTabs.count > 1 { b.close(b.spaceTabs[0]) }

@@ -247,6 +247,32 @@ struct TabActions: ViewModifier {
   }
 }
 
+// Rueckfrage vor dem Loeschen, im Editor und nach langem Halten.
+struct DeleteSpace: ViewModifier {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @Binding var space: Space?
+  var gone: () -> Void = {}
+
+  func body(content: Content) -> some View {
+    content.alert(s.t("Space löschen?", "Delete space?"), isPresented: Binding(get: { space != nil }, set: { if !$0 { space = nil } }), presenting: space) { sp in
+      Button(s.t("Abbrechen", "Cancel"), role: .cancel) {}
+      Button(s.t("Löschen", "Delete"), role: .destructive) {
+        browser.delete(sp)
+        gone()
+      }
+    } message: { sp in
+      Text(note(sp))
+    }
+  }
+
+  private func note(_ sp: Space) -> String {
+    let from = browser.spaces.first { $0.id == sp.id }.map { browser.name($0) } ?? "", to = browser.neighbour(of: sp).map { browser.name($0) } ?? ""
+    return s.t("Die Tabs aus „\(from)“ bleiben offen und wandern nach „\(to)“.", "The tabs in “\(from)” stay open and move to “\(to)”.")
+      + (sp.profile == nil ? "" : s.t(" Anmeldungen und Cookies dieses Space werden gelöscht.", " Sign-ins and cookies of this space are deleted."))
+  }
+}
+
 struct SpaceEditor: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
@@ -254,7 +280,7 @@ struct SpaceEditor: View {
   @Environment(\.dismiss) private var dismiss
   @State var space: Space
   @State private var name = ""
-  @State private var asking = false
+  @State private var doomed: Space?
 
   init(space: Space) { _space = State(initialValue: space) }
 
@@ -315,22 +341,13 @@ struct SpaceEditor: View {
           .buttonStyle(Filled())
           .disabled(blocked)
           .accessibilityIdentifier("space-sichern")
-          if exists, let target = browser.neighbour(of: space) {
-            Button { asking = true } label: {
+          if exists, browser.spaces.count > 1 {
+            Button { doomed = space } label: {
               Text(s.t("Space löschen …", "Delete space …")).typo(.body, .medium).foregroundStyle(p.danger)
                 .frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .alert(s.t("Space löschen?", "Delete space?"), isPresented: $asking) {
-              Button(s.t("Abbrechen", "Cancel"), role: .cancel) {}
-              Button(s.t("Löschen", "Delete"), role: .destructive) {
-                browser.delete(space)
-                dismiss()
-              }
-            } message: {
-              Text(s.t("Seine Tabs bleiben offen und wandern nach „\(browser.name(target))“.", "Its tabs stay open and move to “\(browser.name(target))”.")
-                + (space.profile == nil ? "" : s.t(" Seine Anmeldungen und Cookies werden gelöscht.", " Its sign-ins and cookies are deleted.")))
-            }
+            .modifier(DeleteSpace(space: $doomed, gone: { dismiss() }))
           }
         }
         .padding(.horizontal, 16).padding(.bottom, 24)

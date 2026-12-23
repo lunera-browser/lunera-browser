@@ -365,6 +365,16 @@ final class AppTests: XCTestCase {
         shot(small + "leiste-seite" + tag)
         swipeAddress(90)
         need(text("Heller Grund"))
+        if kind == "kurve" {
+          menu("Einstellungen")
+          reach(app.buttons["Ohne Feld"]).tap()
+          shot(small + "leiste-einstellung" + tag)
+          close(); waitClosed()
+          shot(small + "leiste-ohne-feld" + tag)
+          menu("Einstellungen")
+          reach(app.buttons["Adresse mit Feld"]).tap()
+          close(); waitClosed()
+        }
         need(app.buttons["tabs"]).tap()
         need(app.buttons["neuer-tab"])
         shot(small + "leiste-tabs" + tag)
@@ -426,7 +436,7 @@ final class AppTests: XCTestCase {
   // Ruhiger Ablauf fuer das Video: bunte Seite unter der Leiste, Menue, Space-Regler.
   func testGlasFilm() {
     for look in ["light", "dark"] {
-      start(["LUNERA_LOOK": look])
+      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8"])
       type(base + "/bunt")
       need(app.buttons["Fuss der Seite"], 60)
       let area = app.windows.firstMatch
@@ -540,7 +550,10 @@ final class AppTests: XCTestCase {
     need(text("grünes Licht"))
     menu("Lesezeichen hinzufügen")
     app.buttons["tabs"].tap()
-    need(app.buttons["neuer-space"]).tap()
+    need(app.buttons["neuer-space"])
+    XCTAssertFalse(app.buttons["Persönlich"].exists, "Space ab Werk sichtbar")
+    shot("tabs-ohne-spaces")
+    app.buttons["neuer-space"].tap()
     let name = need(app.textFields["space-name"])
     name.tap()
     name.typeText("Reise")
@@ -572,10 +585,11 @@ final class AppTests: XCTestCase {
     need(button("Polarlicht"))
     app.buttons["Reise"].firstMatch.tap()
     app.buttons["Reise"].firstMatch.press(forDuration: 1.2)
-    need(app.buttons["Edit …"]).tap()
-    need(app.buttons["Delete space …"]).tap()
+    need(app.buttons["Edit …"])
+    shot("space-optionen")
+    app.buttons["Delete …"].tap()
     need(app.alerts.buttons["Delete"]).tap()
-    need(app.buttons["Personal"])
+    waitGone(app.buttons["Personal"])
     need(button("Zweite Seite"))
     need(button("Polarlicht"))
   }

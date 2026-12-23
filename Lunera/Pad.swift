@@ -372,18 +372,16 @@ struct SideBar: View {
       }
       .frame(height: 46)
       .padding(.top, 6).padding(.bottom, 4)
+      NewTabRow(done: done).padding(.bottom, 2)
       ScrollViewReader { scroll in
         Group { if cards { grid } else { list } }
           .onAppear { if let c = browser.current { scroll.scrollTo(c.id, anchor: .center) } }
           .onChange(of: browser.current?.id) { id in if let id { scroll.scrollTo(id) } }
           .id(browser.spaceID)
       }
-      HStack(spacing: 4) {
-        SpaceSlider(shift: 0, edit: edit, done: done)
-        AddButton(side: 46, radius: 16, done: done)
-      }
-      .frame(height: 46)
-      .padding(.top, 10)
+      SpaceSlider(shift: 0, edit: edit, done: done)
+        .frame(height: 46)
+        .padding(.top, 10)
     }
     .padding(.horizontal, 12)
     .padding(.bottom, size.home ? 4 : 10)
@@ -419,6 +417,41 @@ struct SideBar: View {
       .padding(3)
     }
     .padding(.horizontal, -3)
+  }
+}
+
+// Erste Zeile ueber den Tabs, weit weg vom Plus der Spaces.
+private struct NewTabRow: View {
+  @EnvironmentObject private var s: Settings
+  @EnvironmentObject private var browser: Browser
+  @Environment(\.palette) private var p
+  let done: () -> Void
+
+  var body: some View {
+    let name = browser.isPrivate ? s.t("Neuer privater Tab", "New private tab") : s.t("Neuer Tab", "New tab")
+    Button {
+      browser.addTab()
+      done()
+    } label: {
+      HStack(spacing: 12) {
+        Icon("plus", size: 20).frame(width: 24)
+        Text(name).typo(.body).lineLimit(1)
+        Spacer(minLength: 0)
+      }
+      .foregroundStyle(p.text)
+      .padding(.horizontal, 12)
+      .frame(minHeight: 48)
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(Press())
+    .accessibilityLabel(name)
+    .accessibilityIdentifier("neuer-tab")
+    .contextMenu {
+      Button(s.t("Neuer privater Tab", "New private tab")) {
+        browser.newPrivateTab()
+        done()
+      }
+    }
   }
 }
 
