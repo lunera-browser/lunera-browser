@@ -46,6 +46,9 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private var watchers: [AnyCancellable] = []
   private var pending: URL?
   unowned let browser: Browser
+  // Die Seite, die diesen Tab als Fenster geoeffnet hat. Beim Schliessen geht es dorthin zurueck.
+  weak var opener: Tab?
+  static let blank = URL(string: "about:blank")!
 
   init(browser: Browser, id: UUID = UUID(), url: URL? = nil, title: String = "", space: String) {
     self.browser = browser
@@ -56,7 +59,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   }
 
   var isPrivate: Bool { space == Browser.privateID }
-  var record: TabRecord { TabRecord(id: id, url: url, title: title, space: space) }
+  var record: TabRecord { TabRecord(id: id, url: url == Tab.blank ? nil : url, title: title, space: space) }
 
   // MARK: Ansicht
 
@@ -74,6 +77,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
 
   func adopt(_ configuration: WKWebViewConfiguration) -> WKWebView {
     lastUsed = Date()
+    url = Tab.blank
     return attach(WKWebView(frame: .zero, configuration: configuration))
   }
 
@@ -283,7 +287,13 @@ extension Tab: WKNavigationDelegate {
     Marks.add("Inhalt da")
     typed = false
     certificates = [:]
-    guard let u = w.url, u.absoluteString != "about:blank" else { return }
+    guard let u = w.url else { return }
+    // Eine andere Seite kann dieses Fenster leeren und selbst fuellen. Dann darf die alte Adresse nicht stehen bleiben.
+    if u == Tab.blank {
+      url = u
+      title = w.title ?? ""
+      return browser.persist()
+    }
     if url != u { url = u }
     if let t = w.title, !t.isEmpty { title = t }
     if !isPrivate { browser.store.visited(u, title: title) }
@@ -368,8 +378,9 @@ extension Tab: WKUIDelegate {
       return nil
     }
     let tab = browser.insertTab(after: self)
+    tab.opener = self
     let view = tab.adopt(configuration)
-    browser.select(tab)
+    if browser.current === self { browser.select(tab) }
     return view
   }
 

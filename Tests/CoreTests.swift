@@ -389,6 +389,21 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(b.tabs.count, 1)
   }
 
+  func testPopupBack() {
+    let suite = UserDefaults(suiteName: "lunera-test")!
+    suite.removePersistentDomain(forName: "lunera-test")
+    let app = AppState(defaults: suite, directory: dir, caches: dir.appendingPathComponent("i"), dataStore: .nonPersistent())
+    let b = app.browser
+    let u = URL(string: "https://a.example/")!
+    let first = b.insertTab(after: b.current!, url: u), second = b.insertTab(after: first, url: u), pop = b.insertTab(after: first, url: u)
+    pop.opener = first
+    b.select(pop)
+    b.close(pop, undo: false)
+    XCTAssertTrue(b.current === first, "Nach dem Fenster steht nicht die Seite davor")
+    b.close(first, undo: false)
+    XCTAssertTrue(b.current === second)
+  }
+
   func testUndoClose() {
     let suite = UserDefaults(suiteName: "lunera-test")!
     suite.removePersistentDomain(forName: "lunera-test")

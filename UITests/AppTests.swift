@@ -444,6 +444,16 @@ final class AppTests: XCTestCase {
     shot("gross-tabs-bilder")
   }
 
+  // Eine Seite leert ihr Fenster und fuellt es selbst: Oben darf nicht mehr die alte Adresse stehen.
+  func testFenster() {
+    start()
+    type(base + "/fenster")
+    need(app.buttons["Fenster oeffnen"], 60).tap()
+    need(text("Selbst gefuellt"), 30)
+    XCTAssertTrue((need(app.buttons["adressfeld"]).value as? String ?? "").contains("about:blank"), "Fremde Adresse ueber selbst gefuelltem Fenster")
+    shot("fenster-leer")
+  }
+
   // Ruhiger Ablauf fuer das Video: bunte Seite unter der Leiste, Menue, Space-Regler.
   func testGlasFilm() {
     for look in ["light", "dark"] {

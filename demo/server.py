@@ -20,6 +20,7 @@ PAGES = {
     "/schwarz": ("Schwarz", "<style>html{background:#000;color:#fff}</style><h1>Schwarz</h1><p>Dunkler Grund</p><div style='height:1500px'></div><p>Letzte Zeile</p>"),
     "/weiss": ("Weiß", "<style>html{background:#fff;color:#000}</style><h1>Hell</h1><p>Heller Grund</p>"),
     "/bunt": ("Bunt", "<style>body{margin:0}div{height:60px}</style>" + "".join(f"<div style='background:hsl({i*37%360} 80% 50%)'>Streifen {i}</div>" for i in range(30)) + "<button style='position:fixed;left:20px;bottom:0;margin:0;font-size:20px' onclick=\"this.textContent='Fuss getroffen'\">Fuss der Seite</button>"),
+    "/fenster": ("Fenster", """<h1>Fensterprobe</h1><button onclick="const w=open('/zweite');setTimeout(()=>{w.location='about:blank';setTimeout(()=>w.document.write('<h1>Selbst gefuellt</h1>'),800)},2500)">Fenster oeffnen</button>"""),
     "/ohne": ("", "<p>Seite ohne Titel</p>"),
     "/werbung": ("Werbetest", """<h1>Werbetest</h1><p id=w>Werbung wartet</p><p id=t>Tracker wartet</p><p id=e>Eigenes wartet</p><ins class="adsbygoogle" style="display:block">Anzeigenplatz</ins>
 <script>function l(u,i,n){const s=document.createElement('script');s.onload=()=>document.getElementById(i).textContent=n+' geladen';s.onerror=()=>document.getElementById(i).textContent=n+' blockiert';s.src=u;document.body.append(s)}
