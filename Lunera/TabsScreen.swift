@@ -80,7 +80,7 @@ struct TabsScreen: View {
         // Kopf und Fuss schweben, die Tabs laufen darunter durch.
         tabs
           .safeAreaInset(edge: .top, spacing: 0) {
-            SheetHeader(title: title, height: 48, leave: leave) { actions }
+            SheetHeader(title: title, height: 48, round: false, leave: leave) { actions }
               .floating()
               .modifier(WindowCorner())
               .padding(.horizontal, 8).padding(.vertical, 4)
@@ -90,7 +90,7 @@ struct TabsScreen: View {
           .environment(\.glassCover, .bar)
       } else {
         VStack(spacing: 0) {
-          SheetHeader(title: title, leave: leave) { actions }.modifier(WindowCorner())
+          SheetHeader(title: title, round: false, leave: leave) { actions }.modifier(WindowCorner())
           tabs.safeAreaInset(edge: .bottom, spacing: 0) { foot }
         }
       }

@@ -433,10 +433,12 @@ final class Browser: ObservableObject {
   // MARK: Systemdialoge
 
   // Freier Rand unten am Bildschirm, unabhaengig von der Tastatur.
-  static var edge: CGFloat {
+  static var edge: CGFloat { window?.safeAreaInsets.bottom ?? 0 }
+
+  static var window: UIWindow? {
     let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
     let windows = scenes.flatMap(\.windows)
-    return (windows.first { $0.isKeyWindow } ?? windows.first)?.safeAreaInsets.bottom ?? 0
+    return windows.first { $0.isKeyWindow } ?? windows.first
   }
 
   static func topController() -> UIViewController? {

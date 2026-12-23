@@ -292,7 +292,7 @@ struct TabScreen: View {
   var body: some View {
     Group {
       if Pad.on {
-        PadPage(tab: tab, layout: layout, side: side, covered: covered, searching: searching, panel: panel, drip: drip, search: search, sidebar: tabs, menu: menu) { inset, top in page(inset: inset, top: top) } bar: { bar }
+        PadPage(tab: tab, layout: layout, side: side, covered: covered, searching: searching, panel: panel, drip: drip, search: search, sidebar: tabs, menu: menu) { inset, top in page(inset: inset, top: top) } bar: { foot }
       } else if GlassMode.on {
         ZStack(alignment: .bottom) {
           // Auch die Tastatur zaehlt hier nicht, sonst wird die Seite beim Tippen niedriger und springt.
@@ -329,7 +329,7 @@ struct TabScreen: View {
     ZStack {
       WebHost(view: tab.url == nil ? nil : tab.view, inset: inset, top: top)
       if tab.url == nil {
-        StartScreen(phone: layout == .phone, side: side ?? 0, bottom: inset == 0 ? 16 : inset + 38)
+        StartScreen(phone: layout == .phone, side: side ?? 0, bottom: inset == 0 ? 16 : inset + 38, searching: searching)
           // Die Tastatur schiebt Kacheln und Hintergrund nicht hoch.
           .ignoresSafeArea(.keyboard, edges: .bottom)
       } else if let f = tab.failure {
@@ -492,7 +492,10 @@ struct StartScreen: View {
   // Breite der Seitenleiste, die darueber schwebt.
   var side: CGFloat = 0
   let bottom: CGFloat
+  var searching = false
   @State private var draft: Draft?
+  // Von der Tastatur bis sie ganz weg ist.
+  @State private var typing = false
   @State private var still = Still()
 
   // iOS nimmt der Seite mit der Tastatur unten kurz ein Stueck weg. Dann bleibt das alte Mass, sonst springen die Kacheln.
@@ -511,7 +514,8 @@ struct StartScreen: View {
 
   var body: some View {
     GeometryReader { g in
-      let size = still.holds(g.size, bottom) ? still.size : g.size
+      let hold = searching || typing
+      let size = hold && still.holds(g.size, bottom) ? still.size : g.size
       ZStack {
         if s.backdrop == .stars { Stars() } else if s.backdrop == .waves { Waves() }
         ScrollView {
@@ -521,8 +525,13 @@ struct StartScreen: View {
       }
       .frame(width: size.width, height: size.height)
       .onAppear { still = Still(size: g.size, bottom: bottom) }
-      .onChange(of: g.size) { if !still.holds($0, bottom) { still = Still(size: $0, bottom: bottom) } }
+      .onChange(of: g.size) { if !(hold && still.holds($0, bottom)) { still = Still(size: $0, bottom: bottom) } }
       .onChange(of: bottom) { still = Still(size: g.size, bottom: $0) }
+      .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in typing = true }
+      .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidHideNotification)) { _ in
+        typing = false
+        still = Still(size: g.size, bottom: bottom)
+      }
     }
     .task(id: browser.isPrivate ? [] : store.shortcuts.map(\.url)) {
       if !browser.isPrivate { browser.icons.want(store.shortcuts.map(\.url)) }
@@ -638,35 +647,39 @@ struct SearchLift: View {
   let tab: Tab, on: Bool, close: () -> Void
   @State private var up = false
   @State private var rows = 0
-  // Oberkante der Tastatur auf dem Bildschirm.
+  // Oberkante der Tastatur im Fenster.
   @State private var keys: CGFloat?
 
   // Dieselbe Feder, mit der iOS die Tastatur bewegt.
-  private static let glide = Animation.interpolatingSpring(mass: 3, stiffness: 1000, damping: 500, initialVelocity: 0)
+  private static let glide = Animation.interpolatingSpring(mass: 3, stiffness: 1000, damping: 110, initialVelocity: 0)
 
   // Platz links und rechts neben dem Feld in der Leiste und sein Abstand vom Rand des Bildschirms.
-  private var home: (left: CGFloat, right: CGFloat, below: CGFloat) {
+  private func home(_ width: CGFloat) -> (left: CGFloat, right: CGFloat, below: CGFloat) {
     let plus = tab.url != nil && !size.narrow
     let edge = Browser.edge
     if s.barLook == .curve {
       let k = Kurve(size)
       return (k.leading, plus ? 152 : 104, edge + k.bottom)
     }
-    let gap: CGFloat = size.narrow ? 6 : 10, side: CGFloat = size.narrow ? 10 : 16
+    let gap: CGFloat = size.narrow ? 6 : 10, rim: CGFloat = size.narrow ? 10 : 16
+    // Die Leiste ist hoechstens 640 breit und steht mittig.
+    let side: CGFloat = max(rim, (width - 640) / 2)
     return (side + size.tall + gap, side + size.tall + gap + (plus ? 50 : 0), edge + size.bottom + (size.tall - 46) / 2)
   }
 
   private func top(_ note: Notification) -> CGFloat? {
-    guard let f = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return nil }
-    return f.height > 0 && f.minY < UIScreen.main.bounds.height - 1 ? f.minY : nil
+    guard let f = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect,
+          let window = Browser.window else { return nil }
+    let r = window.convert(f, from: window.screen.coordinateSpace)
+    return r.height > 0 && r.minY < window.bounds.height - 1 ? r.minY : nil
   }
 
   var body: some View {
-    let open = up && on, rest = home
+    let open = up && on
     let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
     let list: CGFloat = rows == 0 ? 0 : CGFloat(rows) * 52 + 12
     GeometryReader { g in
-      let all = g.frame(in: .global)
+      let all = g.frame(in: .global), rest = home(g.size.width)
       let below: CGFloat = keys.map { max(all.maxY - $0 + 8, 8) } ?? rest.below
       let high: CGFloat = open ? max(46, min(46 + list, all.height - below - 8)) : 46
       ZStack(alignment: .bottom) {
@@ -678,7 +691,7 @@ struct SearchLift: View {
           .modifier(BarGlass(shape: shape, cover: .sheet))
           .opacity(open ? 1 : 0)
           .animation(.easeOut(duration: open ? 0.12 : 0.3), value: open)
-          .frame(maxWidth: 640)
+          .frame(maxWidth: open ? 640 : max(640, g.size.width))
           .padding(.leading, open ? 12 : rest.left).padding(.trailing, open ? 12 : rest.right)
           .padding(.bottom, below)
       }

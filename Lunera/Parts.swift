@@ -4,6 +4,7 @@ import UIKit
 struct IconButton: View {
   @Environment(\.palette) private var p
   @Environment(\.isEnabled) private var enabled
+  @Environment(\.glassy) private var glassy
   let icon: String, label: String
   // Eigenes Glas, nur wo der Knopf nicht schon auf einer Leiste aus Glas liegt.
   let glass: Bool
@@ -21,7 +22,7 @@ struct IconButton: View {
         .frame(width: 44, height: 44)
         .contentShape(Rectangle())
     }
-    .buttonStyle(Press(quiet: glass))
+    .buttonStyle(Press(quiet: glass && glassy))
     .accessibilityLabel(label)
   }
 }
@@ -83,6 +84,8 @@ struct SheetHeader<Extra: View>: View {
   @Environment(\.panelClose) private var panelClose
   let title: String
   var height: CGFloat = 56
+  // Das X als eigenes Stueck Glas. Neben anderen Knoepfen saehe es allein so aus.
+  var round = true
   // Schliesst anders als das System, wenn gesetzt.
   var leave: (() -> Void)?
   @ViewBuilder let extra: Extra
@@ -93,7 +96,7 @@ struct SheetHeader<Extra: View>: View {
         .accessibilityAddTraits(.isHeader)
       Spacer(minLength: 8)
       extra
-      IconButton("x", s.t("Schließen", "Close"), glass: panelClose == nil && height == 56) { if let c = panelClose ?? leave { c() } else { dismiss() } }
+      IconButton("x", s.t("Schließen", "Close"), glass: round && panelClose == nil) { if let c = panelClose ?? leave { c() } else { dismiss() } }
         .accessibilityIdentifier("schliessen")
     }
     .padding(.leading, 16)
