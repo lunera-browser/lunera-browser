@@ -10,6 +10,8 @@ final class SiteIcons: ObservableObject {
   private var missing = Set<String>()
   private var loading = Set<String>()
   private var asked: [String: Date] = [:]
+  private var waiting: [(url: URL, key: String)] = []
+  private var busy = 0
   private let directory: URL
   private let session: URLSession = {
     let c = URLSessionConfiguration.ephemeral
@@ -71,35 +73,68 @@ final class SiteIcons: ObservableObject {
     loading.insert(key)
     view.evaluateJavaScript(Self.script) { [weak self] result, _ in
       let links = (result as? String).flatMap { try? JSONDecoder().decode([Link].self, from: Data($0.utf8)) } ?? []
-      Task { @MainActor [weak self] in await self?.load(Self.candidates(links, page: page), key: key) }
+      Task { @MainActor [weak self] in
+        await self?.load(Self.candidates(links, page: page), key: key)
+        self?.loading.remove(key)
+      }
     }
   }
 
   // Verknuepfungen, die noch nie geoeffnet wurden: Das Symbol kommt direkt von der Website, ohne Cookies und ohne fremden Dienst.
   func want(_ urls: [URL]) {
+    #if DEBUG
+    // Bilder aus den Tests sollen nicht vom Netz abhaengen.
+    if ProcessInfo.processInfo.environment["LUNERA_DEMO"] != nil { return }
+    #endif
     for url in urls where url.scheme == "https" || url.scheme == "http" {
       guard let key = Self.key(url), image(for: url) == nil, !loading.contains(key),
             Date().timeIntervalSince(asked[key] ?? .distantPast) > 600 else { continue }
       asked[key] = Date()
-      loading.insert(key)
-      Task { await find(url, key: key) }
+      waiting.append((url, key))
+    }
+    next()
+  }
+
+  // Hoechstens drei Seiten zugleich.
+  private func next() {
+    while busy < 3, !waiting.isEmpty {
+      let one = waiting.removeFirst()
+      busy += 1
+      Task {
+        await find(one.url, key: one.key)
+        busy -= 1
+        next()
+      }
     }
   }
 
+  // Ist die Seite inzwischen offen, hat ihr eigenes Symbol Vorrang.
   private func find(_ url: URL, key: String) async {
-    var page = url, links: [Link] = []
     var request = URLRequest(url: url)
     // Manche Seiten antworten nur einem Browser.
     request.setValue(Browser.desktopAgent, forHTTPHeaderField: "User-Agent")
-    if let (data, answer) = try? await session.data(for: request) {
-      page = answer.url ?? url
-      links = Self.links(in: String(decoding: data.prefix(400_000), as: UTF8.self), page: page)
-    }
-    await load(Self.candidates(links, page: page), key: key)
+    let found = await Self.read(request, session)
+    guard memory[key] == nil, !loading.contains(key) else { return }
+    await load(Self.candidates(found.links, page: found.page ?? url), key: key)
+  }
+
+  // Liest nur den Anfang und nur Webseiten, abseits der Oberflaeche.
+  private nonisolated static func read(_ request: URLRequest, _ session: URLSession) async -> (page: URL?, links: [Link]) {
+    guard let (bytes, answer) = try? await session.bytes(for: request) else { return (nil, []) }
+    defer { bytes.task.cancel() }
+    guard let page = answer.url, answer.mimeType?.lowercased().contains("html") == true else { return (answer.url, []) }
+    var data = Data()
+    do {
+      for try await b in bytes {
+        data.append(b)
+        if data.count >= 400_000 { break }
+      }
+    } catch {}
+    return (page, links(in: String(decoding: data, as: UTF8.self), page: page))
   }
 
   // Dasselbe wie das Skript oben, aber aus dem Quelltext gelesen.
-  static func links(in html: String, page: URL) -> [Link] {
+  nonisolated static func links(in html: String, page: URL) -> [Link] {
     func all(_ pattern: String, _ text: String) -> [[String]] {
       guard let r = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return [] }
       let t = text as NSString
@@ -119,7 +154,6 @@ final class SiteIcons: ObservableObject {
   }
 
   private func load(_ urls: [URL], key: String) async {
-    defer { loading.remove(key) }
     for u in urls {
       guard let scheme = u.scheme, ["https", "http", "data"].contains(scheme),
             let (data, _) = try? await session.data(from: u), data.count < 1_000_000,
@@ -138,6 +172,7 @@ final class SiteIcons: ObservableObject {
     memory = [:]
     missing = []
     asked = [:]
+    waiting = []
     try? FileManager.default.removeItem(at: directory)
     try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     version += 1
