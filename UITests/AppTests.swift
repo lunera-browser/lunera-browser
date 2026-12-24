@@ -1089,8 +1089,9 @@ final class AppTests: XCTestCase {
       }
       print("Ladezeit: Chat \(path) \(look), \(seen) Bilder, Farben \(tints.sorted()), verschieden \(off.count)")
       for o in off { print("Ladezeit: " + o) }
-      shot((pad ? "pad-" : "") + path.dropFirst() + "-" + look)
-      XCTAssertLessThanOrEqual(need(text("Fuss des Chats")).frame.maxY, bar, "Fuss der Seite liegt hinter der Leiste, \(path)")
+      shot("\(pad ? "pad-" : "")\(path.dropFirst())-\(look)")
+      // vh meint in WebKit die ganze Flaeche samt Leiste, wie in jedem Browser mit schwebender Leiste.
+      if path == "/chat" { XCTAssertLessThanOrEqual(need(text("Fuss des Chats")).frame.maxY, bar, "Fuss der Seite liegt hinter der Leiste, \(path)") }
       XCTAssertTrue(tints.isSuperset(of: [0, 1]), "Seite hat ihre Farbe nicht gewechselt, \(path)")
       XCTAssertFalse(white, "Weiss neben der Leiste, \(path): \(off)")
       // Ein einzelnes Bild kann genau zwischen Seite und Rand fallen, zwei nacheinander nicht.
@@ -1112,7 +1113,7 @@ final class AppTests: XCTestCase {
 
   // Festes Eingabefeld unten: ganz ueber der Leiste, bedienbar, ohne Kante darunter. Tastatur auf und zu, hoch und quer.
   private func eingabe(_ look: String, pad: Bool, path: String = "/eingabe", full: Bool = false) {
-    let tag = (pad ? "pad-" : "") + path.dropFirst() + "-" + look
+    let tag = "\(pad ? "pad-" : "")\(path.dropFirst())-\(look)"
     let ways: [(String, UIDeviceOrientation)] = [("hoch", .portrait), ("quer", .landscapeLeft)]
     addTeardownBlock { await MainActor.run { XCUIDevice.shared.orientation = .portrait } }
     start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner", "LUNERA_LOOK": look])

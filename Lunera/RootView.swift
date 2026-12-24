@@ -432,7 +432,7 @@ struct WebHost: UIViewRepresentable {
       let full = page?.cover == true && low > 0
       let edges = UIEdgeInsets(top: top, left: 0, bottom: full ? 0 : low, right: 0)
       page?.reserve(full ? low : 0)
-      // Die Leiste ist immer gleich hoch. So ist eine Seite mit 100vh genau so hoch wie der freie Platz, ihr Fuss liegt nicht dahinter.
+      // Die Leiste ist immer gleich hoch: svh und lvh meinen beide den freien Platz. vh bleibt bei WebKit die ganze Flaeche.
       if web.bounds.height > edges.top + edges.bottom + 60, web.bounds.width > 60,
          web.minimumViewportInset != edges || web.maximumViewportInset != edges {
         web.setMinimumViewportInset(edges, maximumViewportInset: edges)

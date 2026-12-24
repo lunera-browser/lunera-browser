@@ -31,6 +31,13 @@ final class Crown {
   // Hier endet der Inhalt, obwohl das Dokument hoeher ist. Der Grund liegt dann davor und deckt den leeren Rest zu.
   private var bare: CGFloat?
   private var typing = false
+  // Zuletzt gemeldete Farbe, und ob ein Bild sie bestaetigt hat. Nur dann gilt die naechste Meldung sofort.
+  private var said: UIColor?
+  private var trusted = false
+  // Zaehlt sofort gesetzte Farben. Ein vorher bestelltes Bild darf sie nicht zuruecksetzen.
+  private var order = 0
+  // Die Farbe stammt noch von der Website davor.
+  private var borrowed = false
   // Der Grund unter der Seite hat eine andere Farbe bekommen.
   var painted: () -> Void = {}
 
@@ -102,8 +109,11 @@ final class Crown {
     if url?.host != host {
       sheet.backgroundColor = nil
       // Ist das Ende zu sehen, bleibt die letzte Farbe bis zur ersten Messung. Der Grund neuer Seiten ist oft erst weiss.
-      if end == nil { foot.backgroundColor = web?.underPageBackgroundColor }
+      borrowed = end != nil
+      if !borrowed { foot.backgroundColor = web?.underPageBackgroundColor }
     }
+    said = nil
+    trusted = false
     host = url?.host
     look()
   }
@@ -135,7 +145,9 @@ final class Crown {
         reach()
       }
     }
-    if let color = css.flatMap(Crown.parse), end != nil, color != foot.backgroundColor {
+    said = css.flatMap(Crown.parse)
+    if trusted, let color = said, end != nil, !Crown.near(color, foot.backgroundColor) {
+      order += 1
       foot.backgroundColor = color
       painted()
     }
@@ -149,6 +161,16 @@ final class Crown {
         self.sampleFoot()
       }
     }
+  }
+
+  nonisolated static func near(_ a: UIColor?, _ b: UIColor?) -> Bool {
+    func parts(_ c: UIColor?) -> [CGFloat]? {
+      var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+      guard let c, c.getRed(&r, green: &g, blue: &b, alpha: &a) else { return nil }
+      return [r, g, b, a]
+    }
+    guard let x = parts(a), let y = parts(b) else { return false }
+    return zip(x, y).allSatisfy { abs($0 - $1) < 0.03 }
   }
 
   // Nur deckende Farben: rgb(17, 17, 17).
@@ -179,6 +201,10 @@ final class Crown {
 
   private func reach() {
     let now = end != nil
+    if borrowed, !now {
+      borrowed = false
+      foot.backgroundColor = web?.underPageBackgroundColor
+    }
     guard now != ended else { return }
     ended = now
     guard now, waiting == nil else { return }
@@ -196,11 +222,13 @@ final class Crown {
     let c = WKSnapshotConfiguration()
     c.rect = CGRect(x: 0, y: y - 3, width: w.bounds.width, height: 1)
     c.afterScreenUpdates = false
-    let mine = round
+    let mine = round, turn = order
     w.takeSnapshot(with: c) { [weak self] image, _ in
       MainActor.assumeIsolated {
-        guard let self, self.round == mine, self.end != nil, let image = image?.cgImage else { return }
+        guard let self, self.round == mine, self.order == turn, self.end != nil, let image = image?.cgImage else { return }
         let color: UIColor? = Crown.color(Crown.pixels(image)) ?? self.web?.underPageBackgroundColor
+        self.trusted = self.said != nil && Crown.near(self.said, color)
+        self.borrowed = false
         guard color != self.foot.backgroundColor else { return }
         self.foot.backgroundColor = color
         self.painted()

@@ -53,6 +53,9 @@ final class CoreTests: XCTestCase {
     XCTAssertNil(Crown.color(row([(20, blue), (44, none)])))
     XCTAssertNil(Crown.color([]))
     XCTAssertEqual(parts(Crown.parse("rgb(0, 0, 255)")), [0, 0, 1])
+    XCTAssertTrue(Crown.near(Crown.parse("rgb(17, 17, 17)"), Crown.parse("rgb(18, 16, 17)")))
+    XCTAssertFalse(Crown.near(Crown.parse("rgb(17, 17, 17)"), Crown.parse("rgb(255, 255, 255)")))
+    XCTAssertFalse(Crown.near(nil, nil))
     for bad in ["rgba(0, 0, 0, 0)", "", "rgb(1, 2)", "rgb(1, 2, 999)", "color(srgb 0 0 0)"] { XCTAssertNil(Crown.parse(bad)) }
   }
 

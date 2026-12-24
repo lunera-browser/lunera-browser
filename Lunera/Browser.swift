@@ -528,18 +528,21 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     }, true);
     if (window !== window.top) return;
     // Meldet, wenn die Seite oben oder unten eine andere Farbe bekommt.
-    let key = '', kept = -1, timer = 0, seen = 0, until = 0;
+    let key = '', kept = -1, looked = 0, busy = 0, timer = 0, seen = 0, until = 0;
+    // Die Farbe gilt nur, wenn sie sicher ist: deckend, ohne Bild, Verlauf oder Durchsicht darueber. Sonst entscheidet allein das Bild.
     const row = y => {
       let all = '', plain = true, first = null;
       for (const x of [0.02, 0.25, 0.5, 0.75, 0.98]) {
         let ground = '', e = document.elementFromPoint(innerWidth * x, y);
         for (; e; e = e.parentElement) {
-          const c = getComputedStyle(e);
-          all += c.backgroundColor + c.opacity;
+          const c = getComputedStyle(e), b = c.backgroundColor;
+          all += b + c.opacity;
+          if (c.opacity !== '1' || c.filter !== 'none' || c.mixBlendMode !== 'normal') plain = false;
+          if (ground) continue;
           if (c.backgroundImage !== 'none') { all += c.backgroundImage.slice(0, 80); plain = false; }
-          if (c.opacity !== '1') plain = false;
-          if (!ground && c.backgroundColor.startsWith('rgb(')) ground = c.backgroundColor;
-          if (ground && plain) break;
+          if (/^(img|video|canvas|iframe|svg|object|embed)$/i.test(e.tagName) || e.shadowRoot) plain = false;
+          if (b.startsWith('rgb(')) ground = b;
+          else if (b !== 'rgba(0, 0, 0, 0)') plain = false;
         }
         if (first === null) first = ground;
         if (ground !== first) plain = false;
@@ -556,6 +559,10 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       if (more < 1 || more > 200) return -1;
       // Verschoben ist die Seite nur bei offener Tastatur. Danach gilt wieder, was vorher galt.
       if (scrollY > 1) return kept;
+      // Viele Elemente anzusehen kostet Zeit, deshalb hoechstens zweimal je Sekunde.
+      const now = Date.now();
+      if (now - looked < 500) { until = Math.max(until, now + 300); return kept; }
+      looked = now;
       let left = 3000, low = 0;
       const seen = e => {
         for (const n of e.children) {
@@ -642,20 +649,29 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       zone = 0;
       webkit.messageHandlers.lunera.postMessage({ tight: true });
     };
+    // Nur wenn die Seite ganz unten steht, ist die unterste sichtbare Zeile auch ihre letzte.
+    const atEnd = end => {
+      const zoomed = window.visualViewport && visualViewport.scale > 1.01;
+      if (zoomed) return false;
+      return end > 0 ? scrollY <= 1 : document.scrollingElement.scrollHeight - innerHeight - scrollY <= 1;
+    };
     const check = () => {
       timer = 0;
+      if (document.hidden) return;
+      const before = seen;
       seen = Date.now();
+      busy = seen - before < 700 ? busy + 1 : 0;
       fits();
       if (innerHeight > 20) {
         const foot = row(innerHeight - 3), end = kept = rest(), now = row(1).all + '/' + foot.all + '/' + end;
         if (now !== key) {
           key = now;
-          webkit.messageHandlers.lunera.postMessage({ painted: end > 0 && scrollY > 1 ? '' : foot.color, end });
+          webkit.messageHandlers.lunera.postMessage({ painted: document.scrollingElement && atEnd(end) ? foot.color : '', end });
         }
       }
       if (seen < until) kick();
     };
-    const kick = () => { if (!timer) timer = setTimeout(check, Math.max(0, 150 - (Date.now() - seen))); };
+    const kick = () => { if (!timer) timer = setTimeout(check, Math.max(0, (busy > 10 ? 500 : 150) - (Date.now() - seen))); };
     // Uebergaenge aendern die Farbe, ohne dass sich an der Seite etwas aendert.
     const ride = () => { until = Date.now() + 1000; kick(); };
     new MutationObserver(kick).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open', 'data-theme', 'data-mode', 'data-color-mode', 'data-color-scheme', 'data-bs-theme'] });
@@ -665,6 +681,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     document.addEventListener('touchend', ride, { capture: true, passive: true });
     document.addEventListener('focusout', () => { born = Date.now(); ride(); }, true);
     addEventListener('pageshow', e => { if (e.persisted) { key = ''; said = null; zone = 0; ride(); } });
+    document.addEventListener('visibilitychange', ride);
     ride();
   })();
   """
