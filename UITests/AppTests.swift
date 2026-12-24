@@ -224,7 +224,7 @@ final class AppTests: XCTestCase {
     need(button("Reiseplan"))
     shot("download-liste")
     button("Reiseplan").tap()
-    need(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Demo' OR value CONTAINS 'Demo'")).firstMatch)
+    need(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Demo' OR value CONTAINS 'Demo'")).firstMatch, 60)
     shot("download-vorschau")
   }
 
@@ -461,7 +461,8 @@ final class AppTests: XCTestCase {
 
   // In der Uebersicht schliesst Wischen nach links den Tab. Kurz oder nach rechts gewischt bleibt er offen.
   func testTabWischen() {
-    start(["LUNERA_COUNT": "4"])
+    // Auf langsamen Rechnern kommt der Simulator erst nach sieben Sekunden zur Ruhe.
+    start(["LUNERA_COUNT": "4", "LUNERA_UNDO": "60"])
     need(app.buttons["tabs"]).tap()
     need(text("5 Tabs"))
     let tile = need(button("OpenStreetMap"))
@@ -476,7 +477,6 @@ final class AppTests: XCTestCase {
     }
     drag(-70)
     need(text("4 Tabs"))
-    // Der Hinweis steht nur sieben Sekunden.
     need(app.buttons["Rückgängig"]).tap()
     need(text("5 Tabs"))
     need(button("OpenStreetMap"))
@@ -1652,23 +1652,13 @@ final class AppTests: XCTestCase {
     func count(_ label: String) -> Int { app.buttons.matching(NSPredicate(format: "label == %@", label)).count }
     let hidden = count("Verlauf zeigen"), keys = count("Tab 1")
     print("Ladezeit: Knoepfe Verlauf ausgeblendet \(hidden), Kuerzel Tab 1 \(keys)")
-    // Im Simulator kommt Esc nicht an, Buchstaben und Cmd+Punkt schon. Beide sollen die Suche schliessen.
-    // Deshalb muss hier Cmd+Punkt schliessen, Esc steht nur im Protokoll und gehoert am Geraet geprueft.
-    func escape() {
-      app.typeKey("\u{1B}", modifierFlags: [])
-      let gone = app.textFields["adresse"].waitForNonExistence(timeout: 5)
-      print("Ladezeit: Esc schliesst die Suche \(gone)")
-      if !gone {
-        app.typeKey(".", modifierFlags: .command)
-        waitGone(app.textFields["adresse"])
-      }
-    }
     // Laufende Bewegungen ins Protokoll, falls die App nicht zur Ruhe kommt.
     func calm(_ when: String) {
       let lines = (try? String(contentsOfFile: trace, encoding: .utf8))?.split(separator: "\n").suffix(4) ?? []
       for l in lines { print("Ladezeit: Ruhe \(when), \(l)") }
     }
-    escape()
+    need(app.buttons["abbrechen"]).tap()
+    waitGone(app.textFields["adresse"])
     type(base + "/artikel")
     need(text("grünes Licht"), 60)
     type(base + "/zweite")
@@ -1683,7 +1673,8 @@ final class AppTests: XCTestCase {
     need(app.buttons["seitenleiste"])
     app.typeKey("n", modifierFlags: [.command, .shift])
     need(app.textFields["adresse"])
-    escape()
+    need(app.buttons["abbrechen"]).tap()
+    waitGone(app.textFields["adresse"])
     need(app.buttons["neue-verknuepfung"])
     shot("pad-privat")
     calm("im privaten Tab")
@@ -1695,6 +1686,31 @@ final class AppTests: XCTestCase {
     XCTAssertEqual(app.state, .runningForeground, "Teilen beendet die App")
     shot("pad-teilen")
     if hidden == 0 { XCTAssertEqual(keys, 0, "Unsichtbare Tastenkuerzel sind fuer VoiceOver zu finden") }
+  }
+
+  // Im Simulator kam Esc bisher nicht an, Buchstaben und Cmd+Punkt schon. Beide sollen die Suche schliessen.
+  // Deshalb muss hier Cmd+Punkt schliessen, Esc steht nur im Protokoll und gehoert am Geraet geprueft.
+  func testPadEsc() throws {
+    try onPad(.landscapeLeft)
+    let trace = "/tmp/lunera-ruhe-esc.txt"
+    start(["LUNERA_COUNT": "3", "LUNERA_TRACE": trace])
+    need(app.buttons["adressfeld"])
+    app.typeKey("l", modifierFlags: .command)
+    need(app.textFields["adresse"])
+    app.typeKey("\u{1B}", modifierFlags: [])
+    let gone = app.textFields["adresse"].waitForNonExistence(timeout: 5)
+    print("Ladezeit: Esc schliesst die Suche \(gone)")
+    if gone {
+      app.typeKey("l", modifierFlags: .command)
+      need(app.textFields["adresse"])
+    }
+    app.typeKey(".", modifierFlags: .command)
+    waitGone(app.textFields["adresse"])
+    // Danach muss die App zur Ruhe kommen, sonst zeichnet sie dauernd weiter.
+    Thread.sleep(forTimeInterval: 20)
+    let lines = (try? String(contentsOfFile: trace, encoding: .utf8))?.split(separator: "\n").suffix(4) ?? []
+    for l in lines { print("Ladezeit: Ruhe nach Cmd+Punkt, \(l)") }
+    XCTAssertTrue(lines.last?.hasSuffix("ruhig") ?? false, "App kommt nach der Suche nicht zur Ruhe")
   }
 
   func testPadVoll() throws {

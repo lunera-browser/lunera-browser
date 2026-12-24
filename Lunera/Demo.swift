@@ -27,6 +27,7 @@ enum Demo {
       if env["LUNERA_TOP"] == "wide" { defaults.set(true, forKey: "topWide") }
     }
     if let path = env["LUNERA_TRACE"] { trace(path) }
+    if let n = env["LUNERA_UNDO"].flatMap(Double.init) { Browser.undoTime = n }
     let count = Int(env["LUNERA_COUNT"] ?? "0") ?? 0
     return AppState(defaults: defaults, directory: dir, caches: dir.appendingPathComponent("symbole"), dataStore: .nonPersistent()) { _, store in
       if !keep, env["LUNERA_FILM"] == "1" { return film(store) }

@@ -224,13 +224,16 @@ final class Browser: ObservableObject {
     persist()
   }
 
+  // So lange laesst sich ein geschlossener Tab zurueckholen, in Sekunden.
+  static var undoTime: Double = 7
+
   private func remember(_ items: [(tab: Tab, at: Int)], space: String, selected: UUID?, emptied: Bool) {
     guard space != Browser.privateID, items.contains(where: { $0.tab.url != nil }) else { return }
     let left = tabs(in: space)
     let c = Closed(items: items, space: space, selected: selected, blank: emptied && left.count == 1 ? left[0].id : nil)
     closed = c
     Task { [weak self] in
-      try? await Task.sleep(nanoseconds: 7_000_000_000)
+      try? await Task.sleep(nanoseconds: UInt64(Browser.undoTime * 1_000_000_000))
       guard let self, self.closed?.id == c.id else { return }
       self.closed = nil
       self.tidy()
