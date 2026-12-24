@@ -885,21 +885,25 @@ final class AppTests: XCTestCase {
   }
 
   // Das Suchfeld steht direkt ueber der Tastatur. Danach steht die Startseite genau wie vorher.
-  func testSucheTastatur() {
+  func testSucheTastatur() { sucheTastatur("light") }
+  func testSucheTastaturDunkel() { sucheTastatur("dark") }
+
+  private func sucheTastatur(_ look: String) {
+    let tag = look == "dark" ? "-dunkel" : ""
     for bar in ["curve", "buttons"] {
-      start(["LUNERA_BAR": bar])
+      start(["LUNERA_BAR": bar, "LUNERA_LOOK": look])
       let add = need(app.buttons["neue-verknuepfung"]).frame
       need(app.buttons["adressfeld"]).tap()
       let field = need(app.textFields["adresse"]), keys = app.keyboards.firstMatch
       Thread.sleep(forTimeInterval: 1.5)
-      shot(small + "suche-tastatur-\(bar)")
+      shot(small + "suche-tastatur-\(bar)" + tag)
       if keys.exists, keys.frame.height > 200 {
         XCTAssertLessThan(field.frame.maxY, keys.frame.minY + 1, "Suchfeld unter der Tastatur")
         XCTAssertLessThan(keys.frame.minY - field.frame.maxY, 90, "Suchfeld nicht direkt ueber der Tastatur")
       }
       field.typeText("wiki")
       XCTAssertLessThan(need(app.buttons["suche-start"]).frame.minY, field.frame.minY, "Vorschlaege stehen nicht darueber")
-      shot(small + "suche-tastatur-vorschlaege-\(bar)")
+      shot(small + "suche-tastatur-vorschlaege-\(bar)" + tag)
       app.buttons["leeren"].tap()
       need(app.buttons["abbrechen"]).tap()
       waitGone(app.textFields["adresse"])
@@ -909,14 +913,18 @@ final class AppTests: XCTestCase {
   }
 
   // Der Bogen fuer eine neue Verknuepfung.
-  func testNeueVerknuepfung() {
-    start()
+  func testNeueVerknuepfung() { neueVerknuepfung("light") }
+  func testNeueVerknuepfungDunkel() { neueVerknuepfung("dark") }
+
+  private func neueVerknuepfung(_ look: String) {
+    let tag = look == "dark" ? "-dunkel" : ""
+    start(["LUNERA_LOOK": look])
     need(app.buttons["neue-verknuepfung"]).tap()
     need(app.buttons["Speichern"])
-    shot(small + "verknuepfung-neu")
+    shot(small + "verknuepfung-neu" + tag)
     app.textFields["Name"].tap()
     app.textFields["Name"].typeText("Beispiel")
-    shot(small + "verknuepfung-neu-tastatur")
+    shot(small + "verknuepfung-neu-tastatur" + tag)
   }
 
   func testQuer() {
@@ -1018,7 +1026,9 @@ final class AppTests: XCTestCase {
     // Erst hier, damit das Einklappen auch gemessen ist, wenn die Seite nicht gezeichnet wurde.
     XCTAssertGreaterThan(strip[0], 0.7, "Leerer Streifen ueber der Seite")
     XCTAssertLessThan(max(strip[1], strip[2]), 0.4, "Leerer Streifen ueber der Seite")
-    XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == %@", "Neu laden")).count, 1, "Unsichtbare Tastenkuerzel sind fuer VoiceOver zu finden")
+    func count(_ label: String) -> Int { app.buttons.matching(NSPredicate(format: "label == %@", label)).count }
+    print("Ladezeit: Knoepfe Neu laden \(count("Neu laden")), Vorwaerts \(count("Vorwärts")), Tab 1 \(count("Tab 1"))")
+    XCTAssertEqual(count("Neu laden"), 1, "Unsichtbare Tastenkuerzel sind fuer VoiceOver zu finden")
   }
 
   // Tabs als Karten, alle Tabs gross, Menue.
