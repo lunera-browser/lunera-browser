@@ -169,7 +169,7 @@ workflows:
     environment:
       xcode: "26.6"
       vars:
-        STAND: "3c72aff6f98c7a92c6e3eff2c81bf88ff5463792"
+        STAND: "888cc2c941a69418477a3cec8e1e08326bc6c31b"
     scripts:
       - name: Nur die .ipa
         script: |
