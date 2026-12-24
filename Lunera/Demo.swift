@@ -46,6 +46,9 @@ enum Demo {
     return app
   }
 
+  // Zum Vergleich im Test: ohne Bewegung an die Stelle springen.
+  static var glides: Bool { ProcessInfo.processInfo.environment["LUNERA_GLIDE"] != "0" }
+
   // Eine Zeile fuer das Protokoll des Tests.
   static func note(_ line: String) {
     guard let path = ProcessInfo.processInfo.environment["LUNERA_LIFT"] else { return }

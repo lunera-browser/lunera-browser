@@ -784,10 +784,12 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
       if (!v || !e || v.scale > 1.01 || !(e.isContentEditable || /^(input|textarea)$/i.test(e.tagName))) return;
       const r = e.getBoundingClientRect();
-      if (r.width > 1) webkit.messageHandlers.lunera.postMessage({ lift: turn, high: r.top - v.offsetTop, low: r.bottom - v.offsetTop });
+      // Von der Seite aus gemessen. visualViewport hinkt beim Schieben hinterher und passt dann nicht zu r.
+      const root = document.documentElement, zero = root.getBoundingClientRect().top - (parseFloat(getComputedStyle(root).marginTop) || 0);
+      if (r.width > 1) webkit.messageHandlers.lunera.postMessage({ lift: turn, high: r.top - zero, low: r.bottom - zero, seen: [r.bottom, zero, v.offsetTop, v.height, innerHeight].map(Math.round).join(' ') });
     };
     let lifts = [];
-    const raise = () => { lifts.forEach(clearTimeout); lifts = [350, 900, 1500].map(t => setTimeout(lift, t)); };
+    const raise = () => { lifts.forEach(clearTimeout); lifts = [350, 900, 1500, 2300].map(t => setTimeout(lift, t)); };
     document.addEventListener('focusin', () => { turn++; raise(); }, true);
     document.addEventListener('input', raise, true);
     if (window.visualViewport) visualViewport.addEventListener('resize', raise);
@@ -836,6 +838,9 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     if message.frameInfo.isMainFrame, let on = body["cover"] as? Bool { tab.cover(on, host: message.frameInfo.securityOrigin.host) }
     if message.frameInfo.isMainFrame, body["tight"] != nil { tab.uncover(message.frameInfo.securityOrigin.host) }
     if message.frameInfo.isMainFrame, let turn = body["lift"] as? Int, let high = body["high"] as? Double, let low = body["low"] as? Double {
+      #if DEBUG
+      Demo.note("Seite \(body["seen"] as? String ?? "")")
+      #endif
       tab.lift(turn, high: high, low: low)
     }
     if let i = body["image"] as? String { tab.touchedImage = i.count < 100_000 ? URL(string: i) : nil }

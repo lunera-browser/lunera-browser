@@ -1,6 +1,6 @@
 import XCTest
 
-// Kurzer Pflichttest fuer iPhone und iPad, siehe tools/kurztest.sh. XCTest sortiert nach Namen: erst Eins, dann Zwei.
+// Kurzer Pflichttest fuer iPhone und iPad, siehe tools/kurztest.sh. Eins und Zwei sind Pflicht, Drei und Vier messen nur.
 @MainActor
 final class KurzTest: XCTestCase {
   private struct Missing: Error {}
@@ -64,26 +64,60 @@ final class KurzTest: XCTestCase {
     mark("Seite \(path) geladen")
   }
 
-  // Tippt in das Feld am unteren Rand der Seite. Es muss frei ueber der Tastatur stehen.
-  private func keyboard(_ name: String) throws {
-    let input = try need(app.webViews.textFields.firstMatch)
-    input.tap()
-    input.typeText("Hallo")
-    let keys = try need(app.keyboards.firstMatch)
-    var field = input.frame, top = keys.frame.minY
-    let until = Date().addingTimeInterval(5)
-    while field.maxY > top + 1, Date() < until {
+  // Der Rahmen steht erst fest, wenn die Seite ihre Hoehe gefunden hat. Vorher liegt das Feld kurz hinter der Leiste.
+  private func settle(_ e: XCUIElement) {
+    let bar = app.buttons["adressfeld"].frame, half = app.windows.firstMatch.frame.midY
+    var old = CGRect.zero, same = 0
+    for _ in 0..<24 where same < 4 {
       Thread.sleep(forTimeInterval: 0.5)
-      field = input.frame
-      top = keys.frame.minY
+      let now = e.frame
+      // Auf dem iPad steht die Adresse oben und verdeckt unten nichts.
+      let clear = bar.midY < half || now.maxY <= bar.minY
+      same = now == old && clear ? same + 1 : 0
+      old = now
     }
-    print("Ladezeit: \(name), Feld \(field), Tastatur ab \(top)")
-    // Was die App selbst gemessen hat.
-    let notes = (try? String(contentsOfFile: way, encoding: .utf8)) ?? "App hat nichts gemessen"
-    for line in notes.split(separator: "\n").suffix(8) { print("Ladezeit: \(name), \(line)") }
+    mark("Feld steht bei \(old)")
+  }
+
+  private func notes() -> [String] {
+    ((try? String(contentsOfFile: way, encoding: .utf8)) ?? "").split(separator: "\n").map(String.init)
+  }
+
+  // Oberkante der ganzen Tastatur samt Vorschlagszeile, wie iOS sie der App meldet.
+  private func edge() -> CGFloat? {
+    guard let line = notes().last(where: { $0.contains("Kante ") }), let part = line.components(separatedBy: "Kante ").last, let y = Double(part) else { return nil }
+    return CGFloat(y)
+  }
+
+  // Tippt in das Feld am unteren Rand der Seite. Es muss frei ueber der Tastatur stehen.
+  // Ohne strict wird nur gemessen und fotografiert.
+  private func keyboard(_ name: String, area: Bool = false, strict: Bool = true) throws {
+    let all = area ? app.webViews.textViews : app.webViews.textFields
+    let input = try need(all.firstMatch)
+    settle(input)
+    input.tap()
+    let keys = app.keyboards.firstMatch
+    if !keys.waitForExistence(timeout: 8) {
+      shot(name + "-ohne-tastatur")
+      XCTFail("Antippen oeffnet keine Tastatur, Feld \(input.frame)")
+      throw Missing()
+    }
+    input.typeText("Hallo")
+    var way: [String] = []
+    for _ in 0..<8 {
+      way.append("\(Int(input.frame.maxY))")
+      Thread.sleep(forTimeInterval: 0.5)
+    }
+    let field = input.frame, limit = min(edge() ?? keys.frame.minY, keys.frame.minY)
+    print("Ladezeit: \(name), Feld \(field), Tasten ab \(keys.frame.minY), Tastatur ab \(limit), Verlauf \(way.joined(separator: " "))")
+    let lines = notes()
+    if lines.isEmpty { print("Ladezeit: \(name), App hat nichts gemessen") }
+    for line in lines.prefix(4) + lines.dropFirst(4).suffix(8) { print("Ladezeit: \(name), \(line)") }
     shot(name)
-    XCTAssertLessThanOrEqual(field.maxY, top + 1, "Tastatur verdeckt das Feld")
-    XCTAssertGreaterThanOrEqual(field.minY, 0, "Feld liegt ueber dem Bildschirm")
+    let free = field.maxY <= limit + 1 && field.minY >= 0
+    print("Ladezeit: \(name), \(free ? "FREI" : "VERDECKT")")
+    guard strict else { return }
+    XCTAssertTrue(free, "Tastatur verdeckt das Feld")
     XCTAssertTrue(input.isHittable, "Auf dem Feld liegt etwas")
     XCTAssertTrue(text("Text Hallo").exists, "Eingabe kommt nicht an")
     input.typeText("\n")
@@ -133,5 +167,18 @@ final class KurzTest: XCTestCase {
     try keyboard("dunkel-tastatur")
     shot("dunkel-seite")
     XCTAssertEqual(app.state, .runningForeground, "App laeuft nicht mehr")
+  }
+
+  // Zugabe, entscheidet nicht: springen statt gleiten, und eine Chatseite, die ihr Feld selbst ueber die Tastatur setzt.
+  func testDreiSprung() throws {
+    start(["LUNERA_LOOK": "light", "LUNERA_GLIDE": "0"])
+    try load("/eingabe", "Eingabeprobe")
+    try keyboard("sprung-tastatur", strict: false)
+  }
+
+  func testVierChat() throws {
+    start(["LUNERA_LOOK": "dark"])
+    try load("/chatfeld", "Noch nichts")
+    try keyboard("chat-tastatur", area: true, strict: false)
   }
 }

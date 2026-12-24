@@ -71,7 +71,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private var asked = false
   private var loads = 0
   // Zuletzt fuer die Tastatur geschoben, und das Feld, bei dem es nichts bringt.
-  private struct Lifted { let turn: Int, top: CGFloat, from: CGFloat, to: CGFloat }
+  private struct Lifted { let turn: Int, at: Date, top: CGFloat, from: CGFloat, to: CGFloat }
   private var lifted: Lifted?
   private var stays: Int?
   // Zusaetzlicher Platz unter der Seite und der Rand, der damit gesetzt wurde.
@@ -173,6 +173,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   }
 
   // Holt das Feld, in das getippt wird, ueber die Tastatur. Der Finger geht vor. turn zaehlt, wie oft ein Feld gewaehlt wurde.
+  // high und low zaehlen ab dem Anfang der Seite, contentOffset sagt, wie viel davon oben hinausgeschoben ist.
   func lift(_ turn: Int, high: Double, low: Double) {
     guard let w = view, browser.current === self, let keys = Keys.shared.top(in: w) else { return }
     let scroll = w.scrollView
@@ -180,22 +181,23 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     let zoom: CGFloat = scroll.zoomScale, now: CGFloat = scroll.contentOffset.y
     var above: CGFloat = scroll.adjustedContentInset.top
     if #available(iOS 26.0, *), GlassMode.on { above = w.obscuredContentInsets.top }
-    let top: CGFloat = CGFloat(high) * zoom
-    let bottom: CGFloat = above + CGFloat(low) * zoom
-    let by: CGFloat = min(bottom + 8 - keys, top - 8)
+    let top: CGFloat = CGFloat(high) * zoom - now
+    let bottom: CGFloat = CGFloat(low) * zoom - now
+    let by: CGFloat = min(bottom + 8 - keys, top - above - 8)
     let end: CGFloat = scroll.contentSize.height + scroll.adjustedContentInset.bottom - scroll.bounds.height
-    #if DEBUG
-    Demo.note("Feld \(Int(bottom)), Tastatur \(Int(keys)), fehlt \(Int(by)), Stand \(Int(now)), Ende \(Int(end))")
-    #endif
     let hidden: Bool = bottom > keys + 1
-    // Steht die Seite noch nicht dort, laeuft die letzte Bewegung noch.
-    if let last = lifted, last.turn == turn, abs(now - last.to) < 2 {
+    var animated = true
+    #if DEBUG
+    let edge: CGFloat = w.convert(CGPoint(x: 0, y: keys), to: nil).y
+    Demo.note("Feld \(Int(bottom)), Tastatur \(Int(keys)), fehlt \(Int(by)), Stand \(Int(now)), Ende \(Int(end)), Kante \(Int(edge))")
+    animated = Demo.glides
+    #endif
+    if let last = lifted, last.turn == turn {
+      // So lange kann die letzte Bewegung noch laufen.
+      if Date().timeIntervalSince(last.at) < 0.7 { return }
       lifted = nil
-      if hidden, last.top - top < (last.to - last.from) / 2 {
-        // Die Seite haelt ihr Feld selbst fest, Schieben hilft nicht. Zurueck, und fuer dieses Feld nicht noch einmal.
-        stays = turn
-        return scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: last.from), animated: true)
-      }
+      // Die Seite haelt ihr Feld selbst fest. Weiter zu schieben hilft nicht.
+      if hidden, abs(now - last.to) < 2, last.top - top < (last.to - last.from) / 2 { stays = turn }
     }
     guard hidden, stays != turn, by > 4, by < w.bounds.height else { return }
     let to: CGFloat = now + by
@@ -205,8 +207,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
       scroll.contentInset.bottom += to - end
       padded = scroll.contentInset.bottom
     }
-    lifted = Lifted(turn: turn, top: top, from: now, to: to)
-    scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: to), animated: true)
+    lifted = Lifted(turn: turn, at: Date(), top: top, from: now, to: to)
+    scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: to), animated: animated)
   }
 
   // Die Tastatur geht zu: Der zusaetzliche Platz unter der Seite verschwindet mit ihr.
