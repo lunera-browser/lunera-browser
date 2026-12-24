@@ -306,6 +306,22 @@ struct Drop {
     d.show = 1 - smooth((q - 0.45) / 0.45)
     return d
   }
+
+  // Weicher Uebergang beim Umkehren, k von 0 bis 1. Fehlt der Tropfen auf einer Seite, steckt er dort im linken Ende des Feldes.
+  static func blend(_ old: Drop, _ new: Drop, _ k: Double) -> Drop {
+    func mid(_ a: Box, _ b: Box) -> Box {
+      Box(x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), w: mix(a.w, b.w, k), h: mix(a.h, b.h, k), r: mix(a.r, b.r, k))
+    }
+    func tip(_ d: Drop) -> Box? { d.panel ?? d.field.map { Box(x: $0.x, y: $0.y, w: min(44, $0.w), h: $0.h, r: min(14, $0.r)) } }
+    var d = new
+    if let a = old.field, let b = new.field { d.field = mid(a, b) }
+    if old.panel != nil || new.panel != nil, let a = tip(old), let b = tip(new) { d.panel = mid(a, b) }
+    d.near = mix(old.near, new.near, k)
+    d.side = old.side + (new.side - old.side) * k
+    d.show = old.show + (new.show - old.show) * k
+    d.grip = old.grip + (new.grip - old.grip) * k
+    return d
+  }
 }
 
 // Der Inhalt der Seitenleiste faehrt mit ihrem Glas mit und ist nur darauf zu sehen. So waechst nie eine leere Flaeche.
@@ -313,37 +329,50 @@ struct Ride: ViewModifier {
   @EnvironmentObject private var s: Settings
   @Environment(\.barSize) private var size
   let drip: Drip, closing: Bool, panel: CGFloat
+  // Dreht die Bewegung um.
+  let back: () -> Void
 
   func body(content: Content) -> some View {
     GeometryReader { g in
       let rest = Side.places(size, room: g.size, full: s.topWide, panel: panel)
-      TimelineView(.animation(minimumInterval: nil, paused: drip.start == nil)) { now in
-        let d: Drop? = drip.start.map { Drop.at(now.date.timeIntervalSince($0) * Drop.pace, closing: closing, panel: rest.panel, field: rest.field, knob: rest.knob) }
-        content
-          .offset(way(d?.panel, rest.panel))
-          .mask(alignment: .topLeading) { cover(d) }
-          .transaction { if drip.start != nil { $0.animation = nil } }
+      ZStack(alignment: .topLeading) {
+        TimelineView(.animation(minimumInterval: nil, paused: drip.start == nil)) { now in
+          let d: Drop? = drip.start == nil ? nil : drip.drop(now.date, closing: closing, panel: rest.panel, field: rest.field, knob: rest.knob)
+          content
+            .offset(way(d?.panel, rest.panel))
+            .clipShape(Cutout(box: d?.panel))
+            .opacity(d?.show ?? 1)
+            .transaction { if drip.start != nil { $0.animation = nil } }
+        }
+        .allowsHitTesting(!closing)
+        // Der Knopf wechselt zwischen Leiste und Feld. Wer noch einmal auf dieselbe Stelle tippt, trifft ihn trotzdem.
+        if drip.start != nil, !s.topWide {
+          spot(x: rest.field.minX - 44, y: 3)
+          spot(x: Side.gap + 10, y: Side.gap + Side.head(size, full: false) + 7)
+        }
       }
     }
     .ignoresSafeArea(.all, edges: .bottom)
   }
 
+  private func spot(x: CGFloat, y: CGFloat) -> some View {
+    Color.clear.frame(width: 44, height: 44).contentShape(Rectangle()).onTapGesture(perform: back)
+      .accessibilityHidden(true).offset(x: x, y: y)
+  }
+
+  // Ohne box ist alles zu sehen. Ein Ausschnitt statt einer Maske, damit Glas darin Glas bleibt.
+  private struct Cutout: Shape {
+    let box: Drop.Box?
+
+    func path(in r: CGRect) -> Path {
+      guard let b = box else { return Path(r.insetBy(dx: -200, dy: -200)) }
+      return Path(roundedRect: CGRect(x: b.x, y: b.y, width: b.w, height: b.h), cornerRadius: b.r, style: .continuous)
+    }
+  }
+
   private func way(_ box: Drop.Box?, _ rest: CGRect?) -> CGSize {
     guard let box, let rest else { return .zero }
     return CGSize(width: box.x - rest.minX, height: box.y - rest.minY)
-  }
-
-  @ViewBuilder
-  private func cover(_ d: Drop?) -> some View {
-    if let d {
-      if let b = d.panel {
-        RoundedRectangle(cornerRadius: b.r, style: .continuous).frame(width: b.w, height: b.h).offset(x: b.x, y: b.y).opacity(d.show)
-      } else {
-        Color.clear
-      }
-    } else {
-      Rectangle().padding(-200)
-    }
   }
 }
 
@@ -387,18 +416,31 @@ struct PadPage<Page: View, Bar: View>: View {
 }
 
 // Beginn des letzten Ein- oder Ausklappens, leer sobald der Tropfen zur Ruhe gekommen ist.
-struct Drip: Equatable { var start: Date? }
+struct Drip: Equatable {
+  // Dauer des Uebergangs beim Umkehren in Sekunden.
+  static let soft = 0.1
+  var start: Date?
+  // Umgekehrt: Stelle in der alten Bewegung und Zeitpunkt.
+  var old = 0.0
+  var turned: Date?
+
+  func drop(_ now: Date, closing: Bool, panel: CGRect?, field: CGRect, knob: CGFloat?) -> Drop {
+    let z: Double = start.map { now.timeIntervalSince($0) * Drop.pace } ?? Drop.time
+    let new = Drop.at(z, closing: closing, panel: panel, field: field, knob: knob)
+    guard start != nil, let turned else { return new }
+    let k: Double = now.timeIntervalSince(turned) / Drip.soft
+    if k >= 1 { return new }
+    return Drop.blend(Drop.at(old, closing: !closing, panel: panel, field: field, knob: knob), new, max(0, k))
+  }
+}
 
 // Glas der Seitenleiste und des Suchfelds. Beide liegen in einer Gruppe, damit sie ineinanderfliessen.
 private struct HeadGlass: View {
   @Environment(\.palette) private var p
   @ObservedObject var tab: Tab
-  // Sekunden seit dem Umschalten.
-  let z: Double, closing: Bool
-  let panel: CGRect?, field: CGRect, knob: CGFloat?
+  let d: Drop, moving: Bool
 
   var body: some View {
-    let d = Drop.at(z, closing: closing, panel: panel, field: field, knob: knob)
     GlassGroup(spacing: d.near) {
       ZStack(alignment: .topLeading) {
         Color.clear
@@ -407,7 +449,7 @@ private struct HeadGlass: View {
       }
     }
     // Jedes Bild ist fertig gerechnet und soll nicht noch einmal nachlaufen.
-    .transaction { if z < Drop.time { $0.animation = nil } }
+    .transaction { if moving { $0.animation = nil } }
     .allowsHitTesting(false)
     .accessibilityHidden(true)
   }
@@ -450,8 +492,7 @@ private struct PageHead: View {
       let rest = Side.places(size, room: g.size, full: full, panel: panel), bar = rest.field
       ZStack(alignment: .topLeading) {
         TimelineView(.animation(minimumInterval: nil, paused: drip.start == nil)) { now in
-          HeadGlass(tab: tab, z: drip.start.map { now.date.timeIntervalSince($0) * Drop.pace } ?? Drop.time, closing: !open,
-                    panel: rest.panel, field: bar, knob: rest.knob)
+          HeadGlass(tab: tab, d: drip.drop(now.date, closing: !open, panel: rest.panel, field: bar, knob: rest.knob), moving: drip.start != nil)
         }
         // Knoepfe bleiben fuer den Finger 44 hoch und ragen unsichtbar hinaus.
         if full {
@@ -492,8 +533,8 @@ private struct PageHead: View {
   // So weit reicht das Glas gerade, links beginnt es mit dem Knopf fuer die Tabs.
   private func reach(_ panel: CGRect?, _ field: CGRect) -> some View {
     TimelineView(.animation(minimumInterval: nil, paused: drip.start == nil)) { now in
-      if let begin = drip.start {
-        let d = Drop.at(now.date.timeIntervalSince(begin) * Drop.pace, closing: !open, panel: panel, field: field)
+      if drip.start != nil {
+        let d = drip.drop(now.date, closing: !open, panel: panel, field: field, knob: nil)
         let from: CGFloat = max(d.field?.x ?? field.minX, field.minX), to: CGFloat = d.field.map { $0.x + $0.w } ?? field.maxX
         HStack(spacing: 0) {
           Rectangle().frame(width: 44 + from - field.minX).opacity(d.grip)

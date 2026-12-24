@@ -43,14 +43,15 @@ struct RootView: View {
     guard s.sideOpen != on else { return }
     let now = Date()
     // Laeuft es noch, geht es von derselben Stelle aus zurueck.
-    let from: Double = drip.start.map { Drop.turn(now.timeIntervalSince($0) * Drop.pace, closing: !on) } ?? 0
+    let old: Double? = drip.start.map { now.timeIntervalSince($0) * Drop.pace }
+    let from: Double = old.map { Drop.turn($0, closing: !on) } ?? 0
     let begin = now.addingTimeInterval(-from / Drop.pace)
     let ease: Animation = on ? Animation.easeOut(duration: 0.36 / Drop.pace).delay(max(0, 0.2 - from) / Drop.pace) : Animation.easeOut(duration: 0.34 / Drop.pace)
     withAnimation(still ? nil : ease) {
       s.sideOpen = on
-      drip.start = still ? nil : begin
+      drip = still ? Drip() : Drip(start: begin, old: old ?? 0, turned: old == nil ? nil : now)
     }
-    DispatchQueue.main.asyncAfter(deadline: .now() + (Drop.time - from) / Drop.pace + 0.05) { if drip.start == begin { drip.start = nil } }
+    DispatchQueue.main.asyncAfter(deadline: .now() + (Drop.time - from) / Drop.pace + 0.05) { if drip.start == begin { drip = Drip() } }
   }
 
   private func showAll() {
@@ -139,10 +140,9 @@ struct RootView: View {
           .overlay(alignment: .trailing) { if roomy { SideGrip(cards: cards, full: s.topWide) } }
           .modifier(BarLight(dusk: panelDusk))
           .frame(maxWidth: .infinity, alignment: .leading)
-          .modifier(Ride(drip: drip, closing: !s.sideOpen, panel: w))
+          .modifier(Ride(drip: drip, closing: !s.sideOpen, panel: w, back: toggle))
           .environment(\.padMenu, s.sideOpen ? padMenu : padMenu?.quiet)
           .transition(.identity)
-          .allowsHitTesting(s.sideOpen)
           .accessibilityHidden(searching || showTabs || !s.sideOpen)
       }
       if open, layout == .drawer {

@@ -172,9 +172,19 @@ final class CoreTests: XCTestCase {
         if let b = d.panel, b.w > 200 { XCTAssertGreaterThan(d.show, 0.9, "Bild \(i)") }
         XCTAssertTrue((0...1).contains(d.show) && (0...1).contains(d.grip))
         guard z < Drop.time else { continue }
-        let back = Drop.at(Drop.turn(z, closing: !closing), closing: !closing, panel: panel, field: field)
-        XCTAssertEqual(d.show, back.show, accuracy: 0.2, "Bild \(i)")
-        if let a = d.panel, let b = back.panel { XCTAssertEqual(a.w, b.w, accuracy: 30, "Bild \(i)") }
+        // Im Augenblick des Umkehrens sieht alles aus wie davor, danach gilt die neue Bewegung.
+        let from = Drop.turn(z, closing: !closing), now = Date(timeIntervalSinceReferenceDate: 1000)
+        let drip = Drip(start: now.addingTimeInterval(-from / Drop.pace), old: z, turned: now)
+        let first = drip.drop(now, closing: !closing, panel: panel, field: field, knob: nil)
+        XCTAssertEqual(first.field?.x ?? 0, d.field?.x ?? 0, accuracy: 0.01, "Bild \(i)")
+        XCTAssertEqual(first.field?.w ?? 0, d.field?.w ?? 0, accuracy: 0.01, "Bild \(i)")
+        XCTAssertEqual(first.grip, d.grip, accuracy: 0.001)
+        XCTAssertEqual(first.show, d.show, accuracy: 0.001)
+        if let b = d.panel { XCTAssertEqual(first.panel?.w ?? 0, b.w, accuracy: 0.01, "Bild \(i)") }
+        let after = Drip.soft + 0.001, later = drip.drop(now.addingTimeInterval(after), closing: !closing, panel: panel, field: field, knob: nil)
+        let plain = Drop.at(from + after * Drop.pace, closing: !closing, panel: panel, field: field)
+        XCTAssertEqual(later.field?.x ?? 0, plain.field?.x ?? 1, accuracy: 0.1, "Bild \(i)")
+        XCTAssertEqual(later.panel?.w ?? 0, plain.panel?.w ?? 0, accuracy: 0.1, "Bild \(i)")
       }
     }
     XCTAssertEqual(Drop.at(2, closing: false, panel: panel, field: field).show, 1)
