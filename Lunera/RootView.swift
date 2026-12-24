@@ -391,6 +391,11 @@ struct WebHost: UIViewRepresentable {
       }
       guard #available(iOS 26.0, *), GlassMode.on, let web, let window else { return }
       let edges = UIEdgeInsets(top: top, left: 0, bottom: bar > 0 ? bar + window.safeAreaInsets.bottom : 0, right: 0)
+      // Die Leiste ist immer gleich hoch. So ist eine Seite mit 100vh genau so hoch wie der freie Platz, ihr Fuss liegt nicht dahinter.
+      if web.bounds.height > edges.top + edges.bottom + 60, web.bounds.width > 60,
+         web.minimumViewportInset != edges || web.maximumViewportInset != edges {
+        web.setMinimumViewportInset(edges, maximumViewportInset: edges)
+      }
       let old = web.obscuredContentInsets
       guard old != edges else { return }
       let scroll = web.scrollView, start = scroll.contentOffset.y <= 1 - old.top

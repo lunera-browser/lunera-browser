@@ -1034,6 +1034,101 @@ final class AppTests: XCTestCase {
     return c
   }
 
+  // Farben mehrerer Punkte aus demselben Bild, Werte von 0 bis 1.
+  private func colours(_ at: [CGPoint]) -> [[CGFloat]] {
+    let image = app.windows.firstMatch.screenshot().image
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    return at.map { p in
+      let dot = UIGraphicsImageRenderer(size: CGSize(width: 1, height: 1), format: format).image { _ in image.draw(at: CGPoint(x: -p.x, y: -p.y)) }
+      var data = [UInt8](repeating: 0, count: 4)
+      data.withUnsafeMutableBytes { raw in
+        let x = CGContext(data: raw.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
+                          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        if let c = dot.cgImage { x?.draw(c, in: CGRect(x: 0, y: 0, width: 1, height: 1)) }
+      }
+      return data.prefix(3).map { CGFloat($0) / 255 }
+    }
+  }
+
+  // Letzte Zeile der Seite und die Ecke neben der Kurve. Beide muessen immer gleich aussehen.
+  private func rim() -> [CGPoint] {
+    waitGone(app.textFields["adresse"])
+    _ = app.keyboards.firstMatch.waitForNonExistence(timeout: 5)
+    let field = need(app.buttons["adressfeld"]).frame, all = app.windows.firstMatch.frame
+    // Auf dem iPad steht die Kurve in der Ecke, links davon reicht die Seite frei bis zum Rand.
+    let x: CGFloat = all.width > 600 ? 10 : 3
+    let low: CGFloat = all.width > 600 ? all.maxY - 30 : field.minY - 18
+    return [CGPoint(x: x, y: field.minY - 60), CGPoint(x: x, y: low)]
+  }
+
+  private func apart(_ c: [[CGFloat]]) -> CGFloat { zip(c[0], c[1]).map { abs($0 - $1) }.max() ?? 1 }
+
+  // Seiten, die genau in den freien Platz passen: Neben und hinter der Leiste geht ihre Farbe weiter, auch waehrend sie sich aendert.
+  private func chat(_ look: String, pad: Bool) {
+    for path in ["/chat", "/chat-vh"] {
+      start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner", "LUNERA_LOOK": look])
+      type(base + path)
+      let points = rim()
+      let bar = need(app.buttons["adressfeld"]).frame.minY - 18
+      var off: [String] = [], tints = Set<Int>(), seen = 0, last = -9, stuck = false, white = false
+      let begin = Date()
+      // Vom ersten Bild an, auch solange die Seite noch leer ist.
+      while seen < 24, Date().timeIntervalSince(begin) < 60 {
+        let c = colours(points)
+        let sum: CGFloat = c[0].reduce(0, +)
+        tints.insert(sum < 0.6 ? 0 : sum > 2.9 ? 2 : 1)
+        seen += 1
+        if apart(c) > 0.06 {
+          off.append("Bild \(seen): Seite \(c[0]), Rand \(c[1])")
+          if last == seen - 1 { stuck = true }
+          if (c[1].min() ?? 0) > 0.97 { white = true }
+          last = seen
+        }
+      }
+      print("Ladezeit: Chat \(path) \(look), \(seen) Bilder, Farben \(tints.sorted()), verschieden \(off.count)")
+      for o in off { print("Ladezeit: " + o) }
+      shot((pad ? "pad-" : "") + path.dropFirst() + "-" + look)
+      XCTAssertLessThanOrEqual(need(text("Fuss des Chats")).frame.maxY, bar, "Fuss der Seite liegt hinter der Leiste, \(path)")
+      XCTAssertTrue(tints.isSuperset(of: [0, 1]), "Seite hat ihre Farbe nicht gewechselt, \(path)")
+      XCTAssertFalse(white, "Weiss neben der Leiste, \(path): \(off)")
+      // Ein einzelnes Bild kann genau zwischen Seite und Rand fallen, zwei nacheinander nicht.
+      XCTAssertFalse(stuck || off.count > 4, "Rand hat eine andere Farbe als die Seite, \(path): \(off)")
+      app.terminate()
+    }
+  }
+
+  func testChatseite() { chat("light", pad: false) }
+  func testChatseiteDunkel() { chat("dark", pad: false) }
+  func testPadChatseite() throws {
+    try onPad(.landscapeLeft)
+    chat("light", pad: true)
+  }
+  func testPadChatseiteDunkel() throws {
+    try onPad(.landscapeLeft)
+    chat("dark", pad: true)
+  }
+
+  // Echte Seite aus dem Netz, deshalb nur auf Wunsch und nicht in den Listen.
+  func testDuck() {
+    let pad = UIDevice.current.userInterfaceIdiom == .pad
+    if pad { XCUIDevice.shared.orientation = .landscapeLeft }
+    start(["LUNERA_LOOK": "dark", "LUNERA_PAD": "corner"])
+    type("https://duck.ai")
+    let points = rim()
+    var off = 0
+    for i in 1...20 {
+      let c = colours(points)
+      if apart(c) > 0.06 { off += 1 }
+      if i % 5 == 0 || apart(c) > 0.06 { print("Ladezeit: duck.ai Bild \(i): Seite \(c[0]), Rand \(c[1])") }
+      Thread.sleep(forTimeInterval: 1)
+    }
+    shot(pad ? "pad-duck" : "duck")
+    let last = colours(points)
+    XCTAssertLessThanOrEqual(apart(last), 0.06, "Rand hat eine andere Farbe als die Seite")
+    XCTAssertLessThanOrEqual(off, 1, "Rand war beim Laden zu sehen")
+  }
+
   // Startseite, Glas ueber der bunten Seite, Einklappen.
   private func padLeiste(_ look: String) throws {
     try onPad(.landscapeLeft)

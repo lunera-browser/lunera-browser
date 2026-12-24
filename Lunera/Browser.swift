@@ -526,6 +526,46 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       last = Date.now();
       webkit.messageHandlers.lunera.postMessage({ typed: true });
     }, true);
+    if (window !== window.top) return;
+    // Meldet, wenn die Seite oben oder unten eine andere Farbe bekommt.
+    let key = '', timer = 0, seen = 0, until = 0;
+    const row = y => {
+      let all = '', plain = true, first = null;
+      for (const x of [0.02, 0.25, 0.5, 0.75, 0.98]) {
+        let ground = '', e = document.elementFromPoint(innerWidth * x, y);
+        for (; e; e = e.parentElement) {
+          const c = getComputedStyle(e);
+          all += c.backgroundColor + c.opacity;
+          if (c.backgroundImage !== 'none') { all += c.backgroundImage.slice(0, 80); plain = false; }
+          if (c.opacity !== '1') plain = false;
+          if (!ground && c.backgroundColor.startsWith('rgb(')) ground = c.backgroundColor;
+          if (ground && plain) break;
+        }
+        if (first === null) first = ground;
+        if (ground !== first) plain = false;
+        all += '|';
+      }
+      return { all, color: plain && first ? first : '' };
+    };
+    const check = () => {
+      timer = 0;
+      seen = Date.now();
+      if (innerHeight > 20) {
+        const foot = row(innerHeight - 3), now = row(1).all + '/' + foot.all;
+        if (now !== key) {
+          key = now;
+          webkit.messageHandlers.lunera.postMessage({ painted: foot.color });
+        }
+      }
+      if (seen < until) kick();
+    };
+    const kick = () => { if (!timer) timer = setTimeout(check, Math.max(0, 150 - (Date.now() - seen))); };
+    // Uebergaenge aendern die Farbe, ohne dass sich an der Seite etwas aendert.
+    const ride = () => { until = Date.now() + 1000; kick(); };
+    new MutationObserver(kick).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open', 'data-theme', 'data-mode', 'data-color-mode', 'data-color-scheme', 'data-bs-theme'] });
+    for (const n of ['load', 'transitionrun', 'transitionend', 'animationstart', 'animationend']) document.addEventListener(n, ride, { capture: true, passive: true });
+    for (const n of ['load', 'pageshow', 'popstate', 'resize']) addEventListener(n, ride, { passive: true });
+    ride();
   })();
   """
   weak var browser: Browser?
@@ -559,6 +599,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     guard let body = message.body as? [String: Any], let w = message.webView,
           let tab = browser?.tabs.first(where: { $0.view === w }) else { return }
     if body["typed"] != nil { tab.typed = true }
+    if message.frameInfo.isMainFrame, let c = body["painted"] as? String { tab.repainted(c) }
     if let i = body["image"] as? String { tab.touchedImage = i.count < 100_000 ? URL(string: i) : nil }
   }
 }

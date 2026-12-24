@@ -21,6 +21,7 @@ final class Crown {
   private var watchers: [AnyCancellable] = []
   private var round = 0
   private var looking: Task<Void, Never>?
+  private var chasing: Task<Void, Never>?
   // Die Seite steht ganz oben, nur dort ist die Farbe oben zu messen.
   private var topped = false
   private var host: String?
@@ -66,7 +67,8 @@ final class Crown {
   func begin(_ url: URL?) {
     if url?.host != host {
       sheet.backgroundColor = nil
-      foot.backgroundColor = web?.underPageBackgroundColor
+      // Ist das Ende zu sehen, bleibt die letzte Farbe bis zur ersten Messung. Der Grund neuer Seiten ist oft erst weiss.
+      if end == nil { foot.backgroundColor = web?.underPageBackgroundColor }
     }
     host = url?.host
     look()
@@ -86,6 +88,32 @@ final class Crown {
         self.sampleFoot()
       }
     }
+  }
+
+  // Die Seite meldet, dass sich ihr Rand oben oder unten geaendert hat. Eine eindeutige Farbe gilt sofort, das Bild prueft sie nach.
+  func follow(_ css: String?) {
+    if let color = css.flatMap(Crown.parse), end != nil, color != foot.backgroundColor {
+      foot.backgroundColor = color
+      painted()
+    }
+    chasing?.cancel()
+    chasing = Task { [weak self] in
+      // Gezeichnet wird erst kurz nach der Meldung.
+      for wait in [0.05, 0.1, 0.25, 0.6] {
+        try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
+        guard !Task.isCancelled, let self else { return }
+        self.sample()
+        self.sampleFoot()
+      }
+    }
+  }
+
+  // Nur deckende Farben: rgb(17, 17, 17).
+  nonisolated static func parse(_ css: String) -> UIColor? {
+    guard css.hasPrefix("rgb("), css.hasSuffix(")") else { return nil }
+    let parts = css.dropFirst(4).dropLast().split(separator: ",").compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
+    guard parts.count == 3, parts.allSatisfy({ (0...255).contains($0) }) else { return nil }
+    return UIColor(red: parts[0] / 255, green: parts[1] / 255, blue: parts[2] / 255, alpha: 1)
   }
 
   // War die Seite beim Laden schon weitergescrollt, fehlt die Farbe oben noch.

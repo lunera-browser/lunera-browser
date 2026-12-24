@@ -52,6 +52,8 @@ final class CoreTests: XCTestCase {
     XCTAssertNil(Crown.color(row([(64, none)])))
     XCTAssertNil(Crown.color(row([(20, blue), (44, none)])))
     XCTAssertNil(Crown.color([]))
+    XCTAssertEqual(parts(Crown.parse("rgb(0, 0, 255)")), [0, 0, 1])
+    for bad in ["rgba(0, 0, 0, 0)", "", "rgb(1, 2)", "rgb(1, 2, 999)", "color(srgb 0 0 0)"] { XCTAssertNil(Crown.parse(bad)) }
   }
 
   func testEngines() {

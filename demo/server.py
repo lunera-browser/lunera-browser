@@ -10,6 +10,11 @@ ICON = png()
 STYLE = """<meta name=viewport content="width=device-width"><meta name=color-scheme content="light dark"><link rel="apple-touch-icon" href="/icon.png">
 <style>body{font:17px/1.55 -apple-system;margin:24px 20px;max-width:640px}h1{font-size:28px;line-height:1.2}a,button{display:block;margin:14px 0;font:inherit}</style>"""
 LONG = "Donaudampfschifffahrtsgesellschaftskapitänsmütze und andere sehr lange Wörter: " + "Wie zusammengesetzte Hauptwörter entstehen, " * 3
+CHAT = """<style>html,body{background:#fff;margin:0;padding:0;max-width:none;height:100%;overflow:hidden}
+main{display:none;flex-direction:column;height:HOCH;background:#111;color:#eee}main.da{display:flex}main.hell{background:#f2dfb8;color:#111}
+section{flex:1;overflow:auto;padding:0 20px}footer{padding:0 20px 12px}</style>
+<main><section><h1>Chatprobe</h1><p>Der Inhalt scrollt nur innen.</p><div style='height:1500px'></div><p>Letzte Nachricht</p></section><footer>Fuss des Chats</footer></main>
+<script>const m=document.querySelector('main');setTimeout(()=>{m.className='da';let n=0;setInterval(()=>{n++;m.className=n%2?'da hell':'da';history.pushState(0,'','?n='+n)},2000)},6000)</script>"""
 PAGES = {
     "/artikel": ("Polarlicht über Tromsø", """<h1>Polarlicht über Tromsø</h1><p>Polarlichter entstehen, wenn geladene Teilchen des Sonnenwinds auf die obere Atmosphäre treffen. In Nordnorwegen sind sie von September bis März zu sehen.</p>
 <p>Am häufigsten ist grünes Licht. Es stammt von Sauerstoff in rund hundert Kilometern Höhe.</p>
@@ -20,6 +25,10 @@ PAGES = {
     "/schwarz": ("Schwarz", "<style>html{background:#000;color:#fff}</style><h1>Schwarz</h1><p>Dunkler Grund</p><div style='height:1500px'></div><p>Letzte Zeile</p>"),
     "/weiss": ("Weiß", "<style>html{background:#fff;color:#000}</style><h1>Hell</h1><p>Heller Grund</p>"),
     "/voll": ("Voll", "<style>html{background:#fff}body{margin:0}main{position:absolute;inset:0;background:#0f0f0f;color:#fff}</style><main>Dunkle Fläche</main>"),
+    # Wie viele Chat-Seiten: so hoch wie der freie Platz, innen scrollend. Der Grund ist weiss, der Behaelter wird erst nach 6 Sekunden dunkel.
+    # Danach wechselt die Farbe alle 2 Sekunden, die Adresse aendert sich ohne neues Laden.
+    "/chat": ("Chat", CHAT.replace("HOCH", "100dvh")),
+    "/chat-vh": ("Chat", CHAT.replace("HOCH", "100vh")),
     "/bunt": ("Bunt", "<style>body{margin:0;max-width:none}div{height:60px}</style>" + "".join(f"<div style='background:hsl({i*37%360} 80% 50%)'>Streifen {i}</div>" for i in range(30)) + "<button style='position:fixed;left:20px;bottom:0;margin:0;font-size:20px' onclick=\"this.textContent='Fuss getroffen'\">Fuss der Seite</button>"),
     "/fenster": ("Fenster", """<h1>Fensterprobe</h1><button onclick="const w=open('/zweite');setTimeout(()=>{w.location='about:blank';setTimeout(()=>w.document.write('<h1>Selbst gefuellt</h1>'),800)},2500)">Fenster oeffnen</button>"""),
     "/nebenan": ("Nebenan", """<h1>Ursprungsseite</h1><a href="http://127.0.0.1:8080/werbung" target="_blank">Anderer Name</a><button onclick="n()">Nachladen</button><p id=n>Nachtrag wartet</p>
