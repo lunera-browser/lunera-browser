@@ -1,4 +1,4 @@
 "NSCameraUsageDescription" = "Websites kunnen de camera alleen gebruiken als je dat toestaat, bijvoorbeeld voor foto’s of videogesprekken.";
 "NSMicrophoneUsageDescription" = "Websites kunnen de microfoon alleen gebruiken als je dat toestaat, bijvoorbeeld voor gesprekken.";
 "NSLocationWhenInUseUsageDescription" = "Websites kunnen je locatie alleen gebruiken als je dat toestaat, bijvoorbeeld voor kaarten.";
-"NSPhotoLibraryAddUsageDescription" = "Zodat Lunera afbeeldingen van websites in je foto’s kan bewaren.";
+"NSPhotoLibraryAddUsageDescription" = "Zodat Lunera afbeeldingen van websites in je foto’s kan opslaan.";
