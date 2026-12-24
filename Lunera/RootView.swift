@@ -670,8 +670,9 @@ struct StartScreen: View {
     let fit = size.width > size.height ? 6 : 4
     let room: CGFloat = max(200, min(620, size.width - 32))
     let cell: CGFloat = min(88, room / CGFloat(fit) - 4)
+    let begin: CGFloat = top == 0 ? 0 : top + 8
     return VStack(spacing: 0) {
-      Color.clear.frame(minHeight: max(size.height * 0.08, top == 0 ? 0 : top + 8))
+      Color.clear.frame(minHeight: max(size.height * 0.08, begin))
       centered(fit, cell)
       if browser.isPrivate { secret.padding(.horizontal, 24).padding(.top, 16) }
       // Fester Abstand, damit stehen die Kacheln etwas ueber der Mitte.
@@ -805,6 +806,19 @@ struct SearchLift: View {
     return r.height > 0 && r.minY < window.bounds.height - 1 ? r.minY : nil
   }
 
+  // Platz unter dem Feld. Steht die Adresse oben, bleibt es dort.
+  private func foot(_ all: CGRect, _ rest: CGFloat) -> CGFloat {
+    if s.fieldTop { return 0 }
+    guard let keys else { return rest }
+    return max(all.maxY - keys + 8, 8)
+  }
+
+  private func room(_ all: CGRect, _ below: CGFloat) -> CGFloat {
+    guard s.fieldTop else { return all.height - below - 8 }
+    let end: CGFloat = keys ?? all.maxY
+    return end - all.minY - 14
+  }
+
   var body: some View {
     let open = up && on
     let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
@@ -813,9 +827,8 @@ struct SearchLift: View {
       let all = g.frame(in: .global), rest = home(g.size.width)
       // Steht die Adresse oben, bleibt das Feld dort und die Vorschlaege klappen nach unten auf.
       let above = s.fieldTop
-      let below: CGFloat = above ? 0 : keys.map { max(all.maxY - $0 + 8, 8) } ?? rest.below
-      let room: CGFloat = above ? (keys ?? all.maxY) - all.minY - 14 : all.height - below - 8
-      let high: CGFloat = open ? max(46, min(46 + list, room)) : 46
+      let below: CGFloat = foot(all, rest.below)
+      let high: CGFloat = open ? max(46, min(46 + list, room(all, below))) : 46
       ZStack(alignment: above ? .top : .bottom) {
         Color.black.opacity(open ? 0.2 : 0).ignoresSafeArea().allowsHitTesting(false)
         Color.clear.contentShape(Rectangle()).ignoresSafeArea().onTapGesture(perform: close).accessibilityHidden(true)

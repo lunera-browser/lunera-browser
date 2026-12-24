@@ -185,7 +185,8 @@ final class Dusk: ObservableObject {
       guard !r.isNull, r.width >= 1, r.height >= 1 else { continue }
       guard let image = await shot(w, r) else { return }
       if used.clear != nil {
-        seen += Dusk.cells(image, size: r.size).values.map { RGBA($0.r * z.shade, $0.g * z.shade, $0.b * z.shade) }
+        let k: Double = z.shade
+        for c in Dusk.cells(image, size: r.size).values { seen.append(RGBA(c.r * k, c.g * k, c.b * k)) }
       } else {
         low = min(low, Dusk.darkest(image, size: r.size) * z.shade)
       }
@@ -224,7 +225,11 @@ final class Dusk: ObservableObject {
     // Ohne eigenen Hintergrund ist eine Seite weiss.
     let full = Double(a)
     if let clear = plan.clear {
-      return show(clear, [RGBA(Double(r) * full + 1 - full, Double(g) * full + 1 - full, Double(b) * full + 1 - full)])
+      let rest: Double = 1 - full
+      let red: Double = Double(r) * full + rest
+      let green: Double = Double(g) * full + rest
+      let blue: Double = Double(b) * full + rest
+      return show(clear, [RGBA(red, green, blue)])
     }
     turn((Dusk.gray(Double(r), Double(g), Double(b)) * full + 1 - full) * 255 < plan.level)
   }
@@ -264,7 +269,12 @@ final class Dusk: ObservableObject {
 
   nonisolated static func differs(_ a: [RGBA]?, _ b: [RGBA]) -> Bool {
     guard let a else { return false }
-    return a.count != b.count || zip(a, b).contains { abs($0.r - $1.r) + abs($0.g - $1.g) + abs($0.b - $1.b) > 0.15 }
+    if a.count != b.count { return true }
+    for (x, y) in zip(a, b) {
+      let r: Double = abs(x.r - y.r), g: Double = abs(x.g - y.g), u: Double = abs(x.b - y.b)
+      if r + g + u > 0.15 { return true }
+    }
+    return false
   }
 
   nonisolated static func next(_ on: Bool, gray: Double, level: Double) -> Bool { gray < (on ? level + gap : level) }
@@ -334,10 +344,16 @@ struct BarLight: ViewModifier {
   // Aus: Hinter dieser Leiste misst gerade niemand.
   var live = true
 
+  private var shown: ColorScheme {
+    guard live else { return scheme }
+    if dusk.on { return .dark }
+    return dusk.lit ? .light : scheme
+  }
+
   func body(content: Content) -> some View {
     let ease: Animation? = dusk.soft && !still ? .easeInOut(duration: 0.25) : nil
     content
-      .environment(\.colorScheme, !live ? scheme : dusk.on ? .dark : dusk.lit ? .light : scheme)
+      .environment(\.colorScheme, shown)
       .environment(\.outerScheme, scheme)
       .environment(\.glassVeil, live ? dusk.veil : nil)
       .animation(ease, value: dusk.on)
@@ -360,7 +376,8 @@ struct DuskWatch: ViewModifier {
 
   private var plan: Dusk.Plan {
     let clear = p.clarity > 0
-    let rest = glassy && clear ? Veil.rest(p, night: scheme == .dark, shade: layout == .drawer && covered ? 0.7 : 1) : 0
+    let shade: Double = layout == .drawer && covered ? 0.7 : 1
+    let rest: Double = glassy && clear ? Veil.rest(p, night: scheme == .dark, shade: shade) : 0
     guard glassy, clear || scheme == .light, tab.url != nil, tab.failure == nil else { return Dusk.Plan(rest: rest) }
     var zones = DuskWatch.zones(layout, size: size, look: s.barLook, full: s.topWide, left: s.cornerLeft, side: side, covered: covered)
     if clear {

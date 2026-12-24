@@ -233,7 +233,8 @@ struct Veil: Equatable {
   func choose(dark now: Bool, _ cells: [RGBA]) -> (dark: Bool, veil: Double) {
     let day = Veil.need(light, cells), dusk = Veil.need(dark, cells)
     let own = night ? dusk : day, other = night ? day : dusk
-    let turn = other + (now == night ? 0.1 : 0.02) < own
+    let gain: Double = now == night ? 0.1 : 0.02
+    let turn: Bool = other + gain < own
     return (turn ? !night : night, turn ? other : own)
   }
 }
@@ -267,7 +268,8 @@ enum BarTint {
   // Dunkelstes oder hellstes Grau, auf dem die Schrift ohne Schleier lesbar ist.
   static func edge(_ p: Palette, dark: Bool) -> RGBA {
     let t = p.textPair.value(dark: dark).luminance + 0.05
-    let l = max(0, min(1, dark ? t / 4.55 - 0.05 : t * 4.55 - 0.05))
+    let raw: Double = dark ? t / 4.55 - 0.05 : t * 4.55 - 0.05
+    let l: Double = max(0, min(1, raw))
     return Veil.gray(255 * RGBA.level(l))
   }
 
@@ -293,7 +295,10 @@ enum BarTint {
   // Was hinter einem Zeichen der Leiste zu sehen ist: Glas ueber jeder Seite, bei der dieses Aussehen gilt, Flaeche, Feld.
   static func grounds(_ p: Palette, dark isDark: Bool, side: Bool = false) -> [RGBA] {
     let s = p.surfacePair.value(dark: isDark), f = tint(p, dark: isDark, side: side)
-    if p.clarity > 0 { return [edge(p, dark: isDark), Veil.gray(isDark ? 0 : 255), s, p.fieldPair.value(dark: isDark)] }
+    if p.clarity > 0 {
+      let far: RGBA = Veil.gray(isDark ? 0 : 255)
+      return [edge(p, dark: isDark), far, s, p.fieldPair.value(dark: isDark)]
+    }
     let bases = isDark ? bareDark : [bare(gray: level(p, side: side)), bare(gray: 255)]
     return bases.map { mix($0, s, f) } + [s, p.fieldPair.value(dark: isDark)]
   }

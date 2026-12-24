@@ -73,18 +73,19 @@ struct Curve: View {
   let size: CGFloat
 
   var body: some View {
+    let k: CGFloat = size * 0.0072
+    let o: CGFloat = size * 0.14
     RoundedRectangle(cornerRadius: max(8, size * 0.22), style: .continuous)
       .fill(RGBA(hex: 0x1C59D6).color)
       .overlay {
         Path { b in
-          let k = size * 0.72 / 100, o = size * 0.14
           func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: o + x * k, y: o + y * k) }
           b.move(to: at(30, 15))
           b.addLine(to: at(30, 48))
           b.addArc(center: at(64, 48), radius: 34 * k, startAngle: .degrees(180), endAngle: .degrees(90), clockwise: true)
           b.addLine(to: at(84, 82))
         }
-        .stroke(.white, style: StrokeStyle(lineWidth: 17 * size * 0.72 / 100, lineCap: .round, lineJoin: .round))
+        .stroke(.white, style: StrokeStyle(lineWidth: 17 * k, lineCap: .round, lineJoin: .round))
       }
       .frame(width: size, height: size)
       .accessibilityHidden(true)
@@ -99,48 +100,67 @@ struct Stars: View {
   struct Layer { let edge: CGFloat, dots: [Dot] }
 
   static let night = read(PatternData.night), day = read(PatternData.day)
-  private static let nightInk = [0xFFFFFF, 0xDBE7FF, 0xBCD3FF, 0xFFF0DC].map { RGBA(hex: $0).color }
-  private static let dayInk = [0x1D3F7D, 0x2B5299, 0x41619C].map { RGBA(hex: $0).color }
-  private static let nightGlow = [glow(0x8FBCFF, 0.42), glow(0xC4B8FF, 0.42)]
-  private static let dayGlow = [glow(0x3D78E0, 0.2), glow(0x6B7FE0, 0.2)]
+  private static let nightInk: [Color] = inks([0xFFFFFF, 0xDBE7FF, 0xBCD3FF, 0xFFF0DC])
+  private static let dayInk: [Color] = inks([0x1D3F7D, 0x2B5299, 0x41619C])
+  private static let nightGlow: [Gradient] = [glow(0x8FBCFF, 0.42), glow(0xC4B8FF, 0.42)]
+  private static let dayGlow: [Gradient] = [glow(0x3D78E0, 0.2), glow(0x6B7FE0, 0.2)]
+
+  private static func inks(_ all: [UInt32]) -> [Color] { all.map { (hex: UInt32) -> Color in RGBA(hex: hex).color } }
 
   private static func read(_ all: [(edge: Int, dots: String)]) -> [Layer] {
-    all.map { one in
-      let n = one.dots.split(separator: " ").compactMap { Int($0) }
-      let dots = stride(from: 0, to: n.count - 4, by: 5).map { i in
-        Dot(x: CGFloat(n[i]) / 10, y: CGFloat(n[i + 1]) / 10, r: CGFloat(n[i + 2]) / 100, kind: n[i + 3], alpha: Double(n[i + 4]) / 100)
+    var layers: [Layer] = []
+    for one in all {
+      let n: [Int] = one.dots.split(separator: " ").compactMap { Int($0) }
+      var dots: [Dot] = []
+      for i in stride(from: 0, to: n.count - 4, by: 5) {
+        let x: CGFloat = CGFloat(n[i]) / 10
+        let y: CGFloat = CGFloat(n[i + 1]) / 10
+        let r: CGFloat = CGFloat(n[i + 2]) / 100
+        let alpha: Double = Double(n[i + 4]) / 100
+        dots.append(Dot(x: x, y: y, r: r, kind: n[i + 3], alpha: alpha))
       }
-      return Layer(edge: CGFloat(one.edge), dots: dots)
+      layers.append(Layer(edge: CGFloat(one.edge), dots: dots))
     }
+    return layers
   }
 
   private static func glow(_ hex: UInt32, _ a: Double) -> Gradient {
-    let c = RGBA(hex: hex).color
-    return Gradient(stops: [.init(color: c.opacity(a), location: 0), .init(color: c.opacity(a * 0.5), location: 0.18),
-                            .init(color: c.opacity(a * 0.14), location: 0.5), .init(color: c.opacity(0), location: 1)])
+    let c: Color = RGBA(hex: hex).color
+    let steps: [(Double, CGFloat)] = [(1, 0), (0.5, 0.18), (0.14, 0.5), (0, 1)]
+    var stops: [Gradient.Stop] = []
+    for (part, at) in steps { stops.append(Gradient.Stop(color: c.opacity(a * part), location: at)) }
+    return Gradient(stops: stops)
   }
 
   var body: some View {
     let dark = scheme == .dark
-    let sky = dark ? Stars.night : Stars.day, ink = dark ? Stars.nightInk : Stars.dayInk, glow = dark ? Stars.nightGlow : Stars.dayGlow
-    Canvas { c, size in
+    let sky: [Layer] = dark ? Stars.night : Stars.day
+    let ink: [Color] = dark ? Stars.nightInk : Stars.dayInk
+    let glow: [Gradient] = dark ? Stars.nightGlow : Stars.dayGlow
+    Canvas { (c: inout GraphicsContext, size: CGSize) in
       for layer in sky {
-        for d in layer.dots {
-          for x in stride(from: d.x - layer.edge, to: size.width + d.r, by: layer.edge) where x > -d.r {
-            for y in stride(from: d.y - layer.edge, to: size.height + d.r, by: layer.edge) where y > -d.r {
-              let spot = Path(ellipseIn: CGRect(x: x - d.r, y: y - d.r, width: d.r * 2, height: d.r * 2))
-              if d.kind >= 8 {
-                c.fill(spot, with: .radialGradient(glow[d.kind - 8], center: CGPoint(x: x, y: y), startRadius: 0, endRadius: d.r))
-              } else {
-                c.fill(spot, with: .color(ink[d.kind].opacity(d.alpha)))
-              }
-            }
-          }
-        }
+        for d in layer.dots { Stars.draw(d, edge: layer.edge, size: size, ink: ink, glow: glow, in: &c) }
       }
     }
     .allowsHitTesting(false)
     .accessibilityHidden(true)
+  }
+
+  nonisolated private static func draw(_ d: Dot, edge: CGFloat, size: CGSize, ink: [Color], glow: [Gradient], in c: inout GraphicsContext) {
+    let wide: CGFloat = size.width + d.r
+    let high: CGFloat = size.height + d.r
+    let side: CGFloat = d.r * 2
+    for x in stride(from: d.x - edge, to: wide, by: edge) where x > -d.r {
+      for y in stride(from: d.y - edge, to: high, by: edge) where y > -d.r {
+        let spot = Path(ellipseIn: CGRect(x: x - d.r, y: y - d.r, width: side, height: side))
+        if d.kind >= 8 {
+          let middle = CGPoint(x: x, y: y)
+          c.fill(spot, with: .radialGradient(glow[d.kind - 8], center: middle, startRadius: 0, endRadius: d.r))
+        } else {
+          c.fill(spot, with: .color(ink[d.kind].opacity(d.alpha)))
+        }
+      }
+    }
   }
 }
 
@@ -210,15 +230,20 @@ struct Mosaic {
   let origin: CGPoint
 
   init(size: CGSize, bar: CGFloat?, scale: CGFloat) {
-    let room = size.height - (bar ?? 0)
-    let fit = min(1, size.width / 640, room / 760)
+    let room: CGFloat = size.height - (bar ?? 0)
+    let fit: CGFloat = min(1, min(size.width / 640, room / 760))
     guard fit > 0, scale > 0 else { cell = 0; origin = .zero; return }
-    let c = max(4, Int((10 * fit * scale).rounded(.down))), k = CGFloat(c) / scale / 10
+    let pixels: CGFloat = (10 * fit * scale).rounded(.down)
+    let c: Int = max(4, Int(pixels))
+    let k: CGFloat = CGFloat(c) / scale / 10
     // Mit Leiste endet der Bogen knapp darueber.
-    let low: CGFloat = bar.map { size.height - $0 - 8 - Mosaic.foot * k } ?? (size.height - 870 * k)
+    var low: CGFloat = size.height - 870 * k
+    if let bar { low = size.height - bar - 8 - Mosaic.foot * k }
+    let span: CGFloat = 1360 - CGFloat(Mosaic.first * 10)
+    let left: CGFloat = size.width - span * k
     func whole(_ v: CGFloat) -> CGFloat { (v * scale).rounded() / scale }
     cell = c
-    origin = CGPoint(x: whole(size.width - (1360 - CGFloat(Mosaic.first * 10)) * k), y: whole(low))
+    origin = CGPoint(x: whole(left), y: whole(low))
   }
 
   @MainActor private static var kept: (cell: Int, scale: CGFloat, image: UIImage)?
@@ -229,17 +254,26 @@ struct Mosaic {
     f.scale = scale
     f.opaque = false
     f.preferredRange = .standard
-    let size = CGSize(width: CGFloat((columns - first) * cell) / scale, height: CGFloat(rows * cell) / scale)
+    let wide: CGFloat = CGFloat((columns - first) * cell) / scale
+    let high: CGFloat = CGFloat(rows * cell) / scale
+    let size = CGSize(width: wide, height: high)
     let image = UIGraphicsImageRenderer(size: size, format: f).image { r in
       let c = r.cgContext
       c.scaleBy(x: 1 / scale, y: 1 / scale)
       for (i, level) in PatternData.mosaic.enumerated() {
-        let n = level.split(separator: " ").compactMap { Int($0) }
-        c.setFillColor(UIColor(white: 0, alpha: CGFloat(Double(i + 1) * step)).cgColor)
-        c.fill(stride(from: 0, to: n.count - 2, by: 3).map { j -> CGRect in
-          let side = max(1, Int((Double(n[j + 2] * cell) / 100).rounded())), gap = (cell - side) / 2
-          return CGRect(x: (n[j] - first) * cell + gap, y: n[j + 1] * cell + gap, width: side, height: side)
-        })
+        let n: [Int] = level.split(separator: " ").compactMap { Int($0) }
+        let alpha: CGFloat = CGFloat(Double(i + 1) * step)
+        c.setFillColor(UIColor(white: 0, alpha: alpha).cgColor)
+        var tiles: [CGRect] = []
+        for j in stride(from: 0, to: n.count - 2, by: 3) {
+          let part: Double = Double(n[j + 2] * cell) / 100
+          let side: Int = max(1, Int(part.rounded()))
+          let gap: Int = (cell - side) / 2
+          let x: Int = (n[j] - first) * cell + gap
+          let y: Int = n[j + 1] * cell + gap
+          tiles.append(CGRect(x: x, y: y, width: side, height: side))
+        }
+        c.fill(tiles)
       }
     }
     kept = (cell, scale, image)

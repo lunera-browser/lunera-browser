@@ -547,12 +547,18 @@ final class CoreTests: XCTestCase {
       let n = level.split(separator: " ").compactMap { Int($0) }
       XCTAssertTrue(!n.isEmpty && n.count % 3 == 0)
       for i in stride(from: 0, to: n.count - 2, by: 3) {
-        XCTAssertTrue((Mosaic.first..<Mosaic.columns).contains(n[i]) && (0..<Mosaic.rows).contains(n[i + 1]) && (40...90).contains(n[i + 2]))
+        XCTAssertTrue((Mosaic.first..<Mosaic.columns).contains(n[i]))
+        XCTAssertTrue((0..<Mosaic.rows).contains(n[i + 1]))
+        XCTAssertTrue((40...90).contains(n[i + 2]))
       }
     }
-    for (size, bar, scale) in [(CGSize(width: 402, height: 874), 122, 3), (CGSize(width: 320, height: 568), 100, 2), (CGSize(width: 874, height: 402), 94, 3),
-                               (CGSize(width: 1180, height: 820), nil, 2), (CGSize(width: 820, height: 1180), nil, 2)] as [(CGSize, CGFloat?, CGFloat)] {
-      let m = Mosaic(size: size, bar: bar, scale: scale), k = CGFloat(m.cell) / scale / 10
+    let cases: [(w: CGFloat, h: CGFloat, bar: CGFloat?, scale: CGFloat)] = [
+      (w: 402, h: 874, bar: 122, scale: 3), (w: 320, h: 568, bar: 100, scale: 2), (w: 874, h: 402, bar: 94, scale: 3),
+      (w: 1180, h: 820, bar: nil, scale: 2), (w: 820, h: 1180, bar: nil, scale: 2),
+    ]
+    for one in cases {
+      let size = CGSize(width: one.w, height: one.h), bar = one.bar, scale = one.scale
+      let m = Mosaic(size: size, bar: bar, scale: scale), k: CGFloat = CGFloat(m.cell) / scale / 10
       XCTAssertGreaterThan(m.cell, 0)
       XCTAssertGreaterThan(m.origin.x, size.width * 0.15, "Bogen links abgeschnitten")
       XCTAssertLessThan(m.origin.x + 300 * k, size.width, "Bogen rechts abgeschnitten")
@@ -580,7 +586,11 @@ final class CoreTests: XCTestCase {
       XCTAssertEqual(sky.map(\.dots.count), [330, 198])
       XCTAssertEqual(sky[1].dots.filter { $0.kind >= 8 }.count, 24)
       for l in sky {
-        XCTAssertTrue(l.dots.allSatisfy { (0...l.edge).contains($0.x) && (0...l.edge).contains($0.y) && $0.r > 0 && $0.alpha > 0 })
+        for d in l.dots {
+          XCTAssertTrue(d.x >= 0 && d.x <= l.edge)
+          XCTAssertTrue(d.y >= 0 && d.y <= l.edge)
+          XCTAssertTrue(d.r > 0 && d.alpha > 0)
+        }
       }
     }
   }
@@ -748,9 +758,14 @@ final class CoreTests: XCTestCase {
     let s = Palette.of(.kobalt).seamPair.light, want = RGBA(hex: 0x98B5E8)
     for (a, b) in [(s.r, want.r), (s.g, want.g), (s.b, want.b)] { XCTAssertEqual(a, b, accuracy: 0.003) }
     for size in [CGSize(width: 393, height: 852), CGSize(width: 1180, height: 820)] {
-      let way = Ground.line(size), x = (way.to.x - way.from.x) * size.width, y = (way.to.y - way.from.y) * size.height
-      XCTAssertEqual(atan2(x, -y) * 180 / .pi, 165, accuracy: 0.01)
-      XCTAssertEqual(hypot(x, y), size.width * 0.258819 + size.height * 0.965926, accuracy: 0.1)
+      let way = Ground.line(size)
+      let x: Double = Double((way.to.x - way.from.x) * size.width)
+      let y: Double = Double((way.to.y - way.from.y) * size.height)
+      let angle: Double = atan2(x, -y) * 180 / Double.pi
+      let long: Double = Double(size.width) * 0.258819 + Double(size.height) * 0.965926
+      let got: Double = hypot(x, y)
+      XCTAssertEqual(angle, 165, accuracy: 0.01)
+      XCTAssertEqual(got, long, accuracy: 0.1)
     }
   }
 
@@ -787,7 +802,8 @@ final class CoreTests: XCTestCase {
   }
 
   func testNeueFassung() {
-    for (a, b, new) in [("0.9.5", "0.9.4", true), ("0.10.0", "0.9.9", true), ("1.0", "0.9.9", true), ("0.9.4", "0.9.4", false), ("0.9.3", "0.9.4", false), ("1.0.0", "1.0", false), ("1.0", "1.0.0", false)] {
+    let pairs: [(String, String, Bool)] = [("0.9.5", "0.9.4", true), ("0.10.0", "0.9.9", true), ("1.0", "0.9.9", true), ("0.9.4", "0.9.4", false), ("0.9.3", "0.9.4", false), ("1.0.0", "1.0", false), ("1.0", "1.0.0", false)]
+    for (a, b, new) in pairs {
       XCTAssertEqual(News.newer(a, than: b), new, "\(a) \(b)")
     }
     XCTAssertEqual(News.read(Data(#"{"version":"0.9.5"}"#.utf8)), "0.9.5")

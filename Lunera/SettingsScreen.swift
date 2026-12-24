@@ -53,7 +53,7 @@ struct SettingsScreen: View {
           }
           #endif
           group(s.t("Sprache", "Language")) {
-            ChoiceRow(title: s.t("Sprache", "Language"), options: Lang.allCases.map { ($0, $0 == .auto ? s.t("Automatisch", "Automatic") : $0.name) }, value: $s.lang)
+            ChoiceRow(title: s.t("Sprache", "Language"), options: langs, value: $s.lang)
               .accessibilityIdentifier("sprache")
           }
           group(s.t("Textgröße auf Webseiten", "Text size on web pages")) {
@@ -61,7 +61,7 @@ struct SettingsScreen: View {
                      value: Binding<PageText>(get: { s.pageText }, set: { s.pageText = $0; browser.applyPageText() }))
           }
           group(s.t("Suche", "Search")) {
-            ChoiceRow(title: s.t("Suchmaschine", "Search engine"), options: Engine.offered(s.engine).map { ($0, $0.name) }, value: $s.engine)
+            ChoiceRow(title: s.t("Suchmaschine", "Search engine"), options: engines, value: $s.engine)
               .accessibilityIdentifier("suchmaschine")
             if s.engine.tips("") != nil {
               SwitchRow(title: s.t("Suchvorschläge", "Search suggestions"),
@@ -129,6 +129,18 @@ struct SettingsScreen: View {
       SwitchRow(title: s.t("Einmal am Tag nach einer neuen Version sehen", "Check for a new version once a day"), on: $s.news)
         .padding(.top, 4)
     }
+  }
+
+  private var langs: [(Lang, String)] {
+    var all: [(Lang, String)] = []
+    for l in Lang.allCases { all.append((l, l == .auto ? s.t("Automatisch", "Automatic") : l.name)) }
+    return all
+  }
+
+  private var engines: [(Engine, String)] {
+    var all: [(Engine, String)] = []
+    for e in Engine.offered(s.engine) { all.append((e, e.name)) }
+    return all
   }
 
   private var backdrops: [(Backdrop, String)] {
@@ -356,7 +368,10 @@ private struct OwnColors: View {
   @Environment(\.palette) private var p
 
   private func color(_ i: Int) -> Binding<Color> {
-    Binding(get: { Color(uiColor: RGBA(hex: UInt32(clamping: s.ownColors.indices.contains(i) ? s.ownColors[i] : Settings.ownStart)).ui) }, set: { v in
+    Binding(get: {
+      let hex: Int = s.ownColors.indices.contains(i) ? s.ownColors[i] : Settings.ownStart
+      return RGBA(hex: UInt32(clamping: hex)).color
+    }, set: { v in
       var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
       guard s.ownColors.indices.contains(i), UIColor(v).getRed(&r, green: &g, blue: &b, alpha: &a) else { return }
       func n(_ x: CGFloat) -> Int { Int((max(0, min(1, x)) * 255).rounded()) }

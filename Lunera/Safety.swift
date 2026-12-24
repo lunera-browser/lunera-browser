@@ -112,11 +112,15 @@ final class Safety {
       a = (a ^ UInt32(c)) &* 2654435761
       b = (b ^ UInt32(c)) &* 1597334677
     }
-    let a1: UInt32 = (a ^ (a >> 16)) &* 2246822507, a2: UInt32 = (b ^ (b >> 13)) &* 3266489909
-    a = a1 ^ a2
-    let b1: UInt32 = (b ^ (b >> 16)) &* 2246822507, b2: UInt32 = (a ^ (a >> 13)) &* 3266489909
-    b = b1 ^ b2
-    return UInt64(b & 2097151) << 32 | UInt64(a)
+    func blend(_ x: UInt32, _ y: UInt32) -> UInt32 {
+      let u: UInt32 = x ^ (x >> 16)
+      let v: UInt32 = y ^ (y >> 13)
+      return (u &* 2246822507) ^ (v &* 3266489909)
+    }
+    a = blend(a, b)
+    b = blend(b, a)
+    let high: UInt64 = UInt64(b & 2097151) << 32
+    return high | UInt64(a)
   }
 
   nonisolated static func pack(_ marks: [UInt64]) -> Data { marks.sorted().withUnsafeBytes { Data($0) } }

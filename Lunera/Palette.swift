@@ -131,7 +131,10 @@ struct Palette {
   }
 
   // 0: milchiges Glas, 1: ganz klares. Beginnt rechts von der Vorgabe.
-  var clarity: Double { max(0, min(1, (glass - Palette.glassStart) / (1 - Palette.glassStart))) }
+  var clarity: Double {
+    let part: Double = (glass - Palette.glassStart) / (1 - Palette.glassStart)
+    return max(0, min(1, part))
+  }
   // So deckend ist ein Feld auf dem Glas.
   var well: Double { GlassTint.well - 0.35 * clarity }
   // Unter einem Bogen liegt nur die Startseite, deren Farben bekannt sind.
@@ -175,10 +178,23 @@ struct Palette {
   // Der Verlauf in Schritten, auch zwischen zwei Farben muss Schrift lesbar sein.
   static func steps(_ g: [Pair]) -> [Pair] {
     guard g.count > 1 else { return g }
-    func mid(_ a: RGBA, _ b: RGBA, _ f: Double) -> RGBA { RGBA(a.r + (b.r - a.r) * f, a.g + (b.g - a.g) * f, a.b + (b.b - a.b) * f) }
-    return (0..<(g.count - 1)).flatMap { i in
-      [0, 0.25, 0.5, 0.75, 1].map { Pair(mid(g[i].light, g[i + 1].light, $0), mid(g[i].dark, g[i + 1].dark, $0)) }
+    func mid(_ a: RGBA, _ b: RGBA, _ f: Double) -> RGBA {
+      let r: Double = a.r + (b.r - a.r) * f
+      let g: Double = a.g + (b.g - a.g) * f
+      let u: Double = a.b + (b.b - a.b) * f
+      return RGBA(r, g, u)
     }
+    let parts: [Double] = [0, 0.25, 0.5, 0.75, 1]
+    var out: [Pair] = []
+    for i in 0..<(g.count - 1) {
+      let a: Pair = g[i], b: Pair = g[i + 1]
+      for f in parts {
+        let light: RGBA = mid(a.light, b.light, f)
+        let dark: RGBA = mid(a.dark, b.dark, f)
+        out.append(Pair(light, dark))
+      }
+    }
+    return out
   }
   private static var cache: [Tint: Palette] = [:]
 
@@ -201,45 +217,65 @@ struct Palette {
 
   // Mischt auch durchsichtige Farben, wie color-mix am Computer.
   static func mixed(_ x: RGBA, _ y: RGBA, _ f: Double) -> RGBA {
-    let k = x.a * (1 - f), m = y.a * f, a = k + m
+    let k: Double = x.a * (1 - f), m: Double = y.a * f, a: Double = k + m
     guard a > 0 else { return x }
-    return RGBA((x.r * k + y.r * m) / a, (x.g * k + y.g * m) / a, (x.b * k + y.b * m) / a, a)
+    let r: Double = (x.r * k + y.r * m) / a
+    let g: Double = (x.g * k + y.g * m) / a
+    let b: Double = (x.b * k + y.b * m) / a
+    return RGBA(r, g, b, a)
   }
 
   // Dieselben Werte wie auf allen Geraeten: Grund, Flaeche, hervorgehoben, Feld, Feld aktiv, Kante, Ende des Verlaufs, Text, Text 2, Text 3, Akzent.
   // Nur das aktive Feld ist dunkel heller, sonst hebt sich die Auswahl im Schieber nicht vom Feld ab.
-  private static let tones: [Tint: (light: [UInt32], dark: [UInt32])] = [
-    .kobalt: (light: [0xDFECFE, 0xF1F7FF, 0xFAFCFF, 0xCFE0FA, 0xFAFCFF, 0xB4CDF2, 0xBDD6FB, 0x0B1F55, 0x2B4176, 0x41568A, 0x1746B8],
-      dark: [0x08173C, 0x0E2355, 0x132C68, 0x17316F, 0x2F529F, 0x24407F, 0x143C88, 0xF2F7FF, 0xC3D3F0, 0x9DB3DD, 0x6FB0FF]),
-    .ozean: (light: [0xE1F6FA, 0xF2FBFD, 0xFBFEFE, 0xD0EEF3, 0xFBFEFE, 0xB7E0E6, 0xD5F2F6, 0x0A3238, 0x205760, 0x316E77, 0x19707D],
-      dark: [0x073036, 0x0A3E46, 0x0D444D, 0x114B54, 0x356D76, 0x23707B, 0x0B3C44, 0xF3FBFC, 0xCFE9ED, 0x9ECCD4, 0x71E2F4]),
-    .wald: (light: [0xE3F8EF, 0xF3FCF8, 0xFBFEFD, 0xD3F0E4, 0xFBFEFD, 0xBBE2D1, 0xD7F4E7, 0x0E3424, 0x1F5C41, 0x2F7255, 0x21734F],
-      dark: [0x0C3221, 0x11402B, 0x144630, 0x184D36, 0x386D55, 0x2C7254, 0x113E2B, 0xF3FCF8, 0xCFEDE0, 0x97D0B8, 0x77EEBA]),
-    .salbei: (light: [0xEEF6E4, 0xF8FBF3, 0xFDFEFB, 0xE3EFD5, 0xFDFEFB, 0xD0E0BD, 0xE6F2D9, 0x223210, 0x3D581D, 0x51702E, 0x4E7026],
-      dark: [0x202D11, 0x293A17, 0x2E401A, 0x34461F, 0x53653E, 0x516935, 0x293817, 0xF8FBF4, 0xD7E9C4, 0xB4D095, 0xB5DE87]),
-    .sand: (light: [0xFCF3DE, 0xFEFAF1, 0xFFFDFA, 0xF7EACD, 0xFFFDFA, 0xEBDAB2, 0xFAEED1, 0x382A0A, 0x635021, 0x796432, 0x846213],
-      dark: [0x33270A, 0x42320F, 0x483812, 0x4F3E16, 0x6D5D36, 0x755E29, 0x403110, 0xFCF9F3, 0xE9DEC4, 0xD0BE95, 0xF2CC73]),
-    .terrakotta: (light: [0xFDE7DE, 0xFEF5F1, 0xFFFCFA, 0xF7D9CC, 0xFFFCFA, 0xECC3B1, 0xFADDD1, 0x38180A, 0x6F3B25, 0x8A5138, 0xA34117],
-      dark: [0x33170A, 0x472010, 0x532815, 0x5C2D1A, 0x7B4D39, 0x754029, 0x401E10, 0xFCF6F3, 0xE9CFC4, 0xD3AD9C, 0xF29E7A]),
-    .rubin: (light: [0xFCDEE3, 0xFEF1F3, 0xFFFAFB, 0xF7CDD4, 0xFFFAFB, 0xEBB2BC, 0xFAD1D8, 0x380A12, 0x732633, 0x963D4C, 0xAA1830],
-      dark: [0x320C12, 0x45121A, 0x511721, 0x5A1C26, 0x7C404A, 0x722C38, 0x3E1118, 0xFCF3F4, 0xE9C4CA, 0xD199A2, 0xF08799]),
-    .pflaume: (light: [0xFAE0F3, 0xFDF2FA, 0xFEFBFD, 0xF4D0EA, 0xFEFBFD, 0xE7B6DA, 0xF7D4EE, 0x380A2C, 0x73265E, 0x933C7C, 0xA31F80],
-      dark: [0x2F0F26, 0x411635, 0x4D1C40, 0x552147, 0x774469, 0x6D315D, 0x3A1530, 0xFBF3F9, 0xE9C4DF, 0xD29BC3, 0xE68BCE]),
-    .violett: (light: [0xECDEFC, 0xF7F1FE, 0xFCFAFF, 0xE0CDF7, 0xFCFAFF, 0xCDB2EB, 0xE4D1FA, 0x200A38, 0x4A2673, 0x683E98, 0x5C18AA],
-      dark: [0x1D0D30, 0x2A1343, 0x321950, 0x391E58, 0x5C427A, 0x4D2E70, 0x26123D, 0xF7F3FC, 0xD5C4E9, 0xB195D0, 0xB88AEC]),
-    .nacht: (light: [0xE0DFFB, 0xF2F1FD, 0xFBFAFE, 0xD0CEF5, 0xFBFAFE, 0xB6B4E9, 0xD4D3F8, 0x0B0A38, 0x292673, 0x413E98, 0x1E19A9],
-      dark: [0x11112D, 0x1A183E, 0x201F4A, 0x252452, 0x494874, 0x373569, 0x181738, 0xF4F4FB, 0xC5C4E9, 0x9997D0, 0x9593E2]),
-    .sturm: (light: [0xE8EEF3, 0xF5F8FA, 0xFCFDFD, 0xDAE2E9, 0xFCFDFD, 0xC4CFD9, 0xDEE6ED, 0x17222B, 0x364E63, 0x456480, 0x45637D],
-      dark: [0x181F25, 0x232C34, 0x2B353E, 0x313B45, 0x515B64, 0x44505A, 0x20282F, 0xF6F7F9, 0xCED7DE, 0xA8B7C5, 0xA3B6C8]),
-    .grau: (light: [0xEDEDED, 0xF7F7F7, 0xFCFCFC, 0xE2E2E2, 0xFCFCFC, 0xCFCFCF, 0xE6E6E6, 0x212121, 0x4C4C4C, 0x626262, 0x616161],
-      dark: [0x1F1F1F, 0x2B2B2B, 0x343434, 0x3B3B3B, 0x5A5A5A, 0x4F4F4F, 0x282828, 0xF7F7F7, 0xD6D6D6, 0xB6B6B6, 0xB4B4B4]),
-  ]
+  private static func tones(_ t: Tint) -> (light: [UInt32], dark: [UInt32])? {
+    let light: [UInt32], dark: [UInt32]
+    switch t {
+    case .kobalt:
+      light = [0xDFECFE, 0xF1F7FF, 0xFAFCFF, 0xCFE0FA, 0xFAFCFF, 0xB4CDF2, 0xBDD6FB, 0x0B1F55, 0x2B4176, 0x41568A, 0x1746B8]
+      dark = [0x08173C, 0x0E2355, 0x132C68, 0x17316F, 0x2F529F, 0x24407F, 0x143C88, 0xF2F7FF, 0xC3D3F0, 0x9DB3DD, 0x6FB0FF]
+    case .ozean:
+      light = [0xE1F6FA, 0xF2FBFD, 0xFBFEFE, 0xD0EEF3, 0xFBFEFE, 0xB7E0E6, 0xD5F2F6, 0x0A3238, 0x205760, 0x316E77, 0x19707D]
+      dark = [0x073036, 0x0A3E46, 0x0D444D, 0x114B54, 0x356D76, 0x23707B, 0x0B3C44, 0xF3FBFC, 0xCFE9ED, 0x9ECCD4, 0x71E2F4]
+    case .wald:
+      light = [0xE3F8EF, 0xF3FCF8, 0xFBFEFD, 0xD3F0E4, 0xFBFEFD, 0xBBE2D1, 0xD7F4E7, 0x0E3424, 0x1F5C41, 0x2F7255, 0x21734F]
+      dark = [0x0C3221, 0x11402B, 0x144630, 0x184D36, 0x386D55, 0x2C7254, 0x113E2B, 0xF3FCF8, 0xCFEDE0, 0x97D0B8, 0x77EEBA]
+    case .salbei:
+      light = [0xEEF6E4, 0xF8FBF3, 0xFDFEFB, 0xE3EFD5, 0xFDFEFB, 0xD0E0BD, 0xE6F2D9, 0x223210, 0x3D581D, 0x51702E, 0x4E7026]
+      dark = [0x202D11, 0x293A17, 0x2E401A, 0x34461F, 0x53653E, 0x516935, 0x293817, 0xF8FBF4, 0xD7E9C4, 0xB4D095, 0xB5DE87]
+    case .sand:
+      light = [0xFCF3DE, 0xFEFAF1, 0xFFFDFA, 0xF7EACD, 0xFFFDFA, 0xEBDAB2, 0xFAEED1, 0x382A0A, 0x635021, 0x796432, 0x846213]
+      dark = [0x33270A, 0x42320F, 0x483812, 0x4F3E16, 0x6D5D36, 0x755E29, 0x403110, 0xFCF9F3, 0xE9DEC4, 0xD0BE95, 0xF2CC73]
+    case .terrakotta:
+      light = [0xFDE7DE, 0xFEF5F1, 0xFFFCFA, 0xF7D9CC, 0xFFFCFA, 0xECC3B1, 0xFADDD1, 0x38180A, 0x6F3B25, 0x8A5138, 0xA34117]
+      dark = [0x33170A, 0x472010, 0x532815, 0x5C2D1A, 0x7B4D39, 0x754029, 0x401E10, 0xFCF6F3, 0xE9CFC4, 0xD3AD9C, 0xF29E7A]
+    case .rubin:
+      light = [0xFCDEE3, 0xFEF1F3, 0xFFFAFB, 0xF7CDD4, 0xFFFAFB, 0xEBB2BC, 0xFAD1D8, 0x380A12, 0x732633, 0x963D4C, 0xAA1830]
+      dark = [0x320C12, 0x45121A, 0x511721, 0x5A1C26, 0x7C404A, 0x722C38, 0x3E1118, 0xFCF3F4, 0xE9C4CA, 0xD199A2, 0xF08799]
+    case .pflaume:
+      light = [0xFAE0F3, 0xFDF2FA, 0xFEFBFD, 0xF4D0EA, 0xFEFBFD, 0xE7B6DA, 0xF7D4EE, 0x380A2C, 0x73265E, 0x933C7C, 0xA31F80]
+      dark = [0x2F0F26, 0x411635, 0x4D1C40, 0x552147, 0x774469, 0x6D315D, 0x3A1530, 0xFBF3F9, 0xE9C4DF, 0xD29BC3, 0xE68BCE]
+    case .violett:
+      light = [0xECDEFC, 0xF7F1FE, 0xFCFAFF, 0xE0CDF7, 0xFCFAFF, 0xCDB2EB, 0xE4D1FA, 0x200A38, 0x4A2673, 0x683E98, 0x5C18AA]
+      dark = [0x1D0D30, 0x2A1343, 0x321950, 0x391E58, 0x5C427A, 0x4D2E70, 0x26123D, 0xF7F3FC, 0xD5C4E9, 0xB195D0, 0xB88AEC]
+    case .nacht:
+      light = [0xE0DFFB, 0xF2F1FD, 0xFBFAFE, 0xD0CEF5, 0xFBFAFE, 0xB6B4E9, 0xD4D3F8, 0x0B0A38, 0x292673, 0x413E98, 0x1E19A9]
+      dark = [0x11112D, 0x1A183E, 0x201F4A, 0x252452, 0x494874, 0x373569, 0x181738, 0xF4F4FB, 0xC5C4E9, 0x9997D0, 0x9593E2]
+    case .sturm:
+      light = [0xE8EEF3, 0xF5F8FA, 0xFCFDFD, 0xDAE2E9, 0xFCFDFD, 0xC4CFD9, 0xDEE6ED, 0x17222B, 0x364E63, 0x456480, 0x45637D]
+      dark = [0x181F25, 0x232C34, 0x2B353E, 0x313B45, 0x515B64, 0x44505A, 0x20282F, 0xF6F7F9, 0xCED7DE, 0xA8B7C5, 0xA3B6C8]
+    case .grau:
+      light = [0xEDEDED, 0xF7F7F7, 0xFCFCFC, 0xE2E2E2, 0xFCFCFC, 0xCFCFCF, 0xE6E6E6, 0x212121, 0x4C4C4C, 0x626262, 0x616161]
+      dark = [0x1F1F1F, 0x2B2B2B, 0x343434, 0x3B3B3B, 0x5A5A5A, 0x4F4F4F, 0x282828, 0xF7F7F7, 0xD6D6D6, 0xB6B6B6, 0xB4B4B4]
+    case .eigene: return nil
+    }
+    return (light: light, dark: dark)
+  }
 
   // Ohne Farbton: das Violett der privaten Tabs.
   init(_ tint: Tint?) {
-    let all = tint == .eigene ? [Palette.own] + Palette.more : []
+    let all: [RGBA] = tint == .eigene ? [Palette.own] + Palette.more : []
     grounds = all.count > 1 ? all.map(Palette.ground) : []
-    if let t = tint.flatMap({ Palette.tones[$0] }) {
+    if let tint, let t = Palette.tones(tint) {
       func pair(_ i: Int) -> Pair { Pair(t.light[i], t.dark[i]) }
       bgPair = pair(0)
       surfacePair = pair(1)
@@ -267,7 +303,10 @@ struct Palette {
     } else {
       let (h, s, sl) = Tint.values(of: Palette.own)
       func c(_ s: Double, _ l: Double) -> RGBA { RGBA(h: h, s: s, l: l) }
-      let ground = Pair(c(sl, 89), c(s, 12)), face = Pair(c(sl, 96), c(s, 15)), strong = Pair(c(sl, 98), c(s, 19)), field = Pair(c(sl, 82), c(s, 19))
+      let ground: Pair = Pair(c(sl, 89), c(s, 12))
+      let face: Pair = Pair(c(sl, 96), c(s, 15))
+      let strong: Pair = Pair(c(sl, 98), c(s, 19))
+      let field: Pair = Pair(c(sl, 82), c(s, 19))
       bgPair = ground
       surfacePair = face
       strongPair = strong
@@ -280,13 +319,20 @@ struct Palette {
       let waves: [Pair] = floors.map { Pair(Palette.waved($0.light, mark.light), Palette.waved($0.dark, mark.dark)) }
       let low: [Pair] = floors + waves + [face, strong, field]
       func clear(_ x: Pair) -> Pair {
-        Pair(x.light.readable(on: low.map(\.light), towards: c(12, 10)), x.dark.readable(on: low.map(\.dark), towards: c(8, 93)))
+        let light: RGBA = x.light.readable(on: low.map(\.light), towards: c(12, 10))
+        let dark: RGBA = x.dark.readable(on: low.map(\.dark), towards: c(8, 93))
+        return Pair(light, dark)
       }
       text2Pair = clear(Pair(c(8, 28), c(6, 71)))
       text3Pair = clear(Pair(c(6, 31), c(5, 63)))
       // Der Akzent kommt von der kraeftigsten eigenen Farbe.
-      let vivid = all.map { Tint.values(of: $0) }.max { $0.s < $1.s } ?? (h: h, s: s, sl: sl)
-      accentPair = Pair(RGBA(h: vivid.h, s: min(vivid.sl * 1.2, 72), l: 36), RGBA(h: vivid.h, s: min(vivid.s * 2.3, 60), l: 74))
+      var vivid: (h: Double, s: Double, sl: Double) = (h: h, s: s, sl: sl)
+      for one in all {
+        let v = Tint.values(of: one)
+        if v.s > vivid.s { vivid = v }
+      }
+      let deep: Double = min(vivid.sl * 1.2, 72), pale: Double = min(vivid.s * 2.3, 60)
+      accentPair = Pair(RGBA(h: vivid.h, s: deep, l: 36), RGBA(h: vivid.h, s: pale, l: 74))
     }
     seamPair = Pair(Palette.mixed(edgePair.light, accentPair.light, 0.18), Palette.mixed(edgePair.dark, accentPair.dark, 0.18))
     bg = bgPair.color
@@ -312,9 +358,12 @@ struct Ground: View {
 
   // Farbverlauf mit 165 Grad wie am Computer, von oben links leicht schraeg nach unten rechts.
   nonisolated static func line(_ size: CGSize) -> (from: UnitPoint, to: UnitPoint) {
-    let w = max(1, size.width), h = max(1, size.height), turn = 165 * CGFloat.pi / 180
-    let x = sin(turn), y = -cos(turn), half = (w * abs(x) + h * abs(y)) / 2
-    let dx = x * half / w, dy = y * half / h
+    let w: CGFloat = max(1, size.width), h: CGFloat = max(1, size.height)
+    let turn: CGFloat = 165 * CGFloat.pi / 180
+    let x: CGFloat = sin(turn), y: CGFloat = -cos(turn)
+    let across: CGFloat = w * abs(x), down: CGFloat = h * abs(y)
+    let half: CGFloat = (across + down) / 2
+    let dx: CGFloat = x * half / w, dy: CGFloat = y * half / h
     return (UnitPoint(x: 0.5 - dx, y: 0.5 - dy), UnitPoint(x: 0.5 + dx, y: 0.5 + dy))
   }
 
