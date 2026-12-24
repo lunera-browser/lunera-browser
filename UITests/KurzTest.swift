@@ -222,8 +222,9 @@ final class KurzTest: XCTestCase {
       start(["LUNERA_LOOK": look, "LUNERA_TINT": "kobalt", "LUNERA_BAR": "curve", "LUNERA_PAD": "side", "LUNERA_COUNT": "3"])
       try need(app.buttons["tabs"]).tap()
       shot("auswahl-tabs-" + tag)
-      // Auf dem iPad bleibt die Liste daneben stehen.
-      if !pad { try need(app.buttons["schliessen"].firstMatch).tap() }
+      // Hochkant liegt die Liste auf dem iPad ueber der Seite, derselbe Knopf schiebt sie wieder weg.
+      try need(app.buttons[pad ? "seitenleiste" : "schliessen"].firstMatch).tap()
+      if pad { try need(app.buttons["tabs"]) }
       try need(app.buttons["menue"].firstMatch).tap()
       try need(button("Einstellungen")).tap()
       try need(app.buttons["Automatisch"].firstMatch)

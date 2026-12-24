@@ -531,7 +531,10 @@ final class AppTests: XCTestCase {
   }
 
   // Auswahl in den Einstellungen: Gewaehltes traegt den Farbton, alles andere ist hell und ruhig. Laeuft auf iPhone und iPad.
-  func testAuswahl() {
+  func testAuswahl() { auswahl("kobalt") }
+  func testAuswahlGrau() { auswahl("grau") }
+
+  private func auswahl(_ tint: String) {
     let pad = UIDevice.current.userInterfaceIdiom == .pad
     let on = pad ? "Seitenleiste" : "Kurve", off = pad ? "Kurve in der Ecke" : "Einzelne Knöpfe"
     func light(_ c: [CGFloat]) -> CGFloat {
@@ -542,7 +545,7 @@ final class AppTests: XCTestCase {
       let x = light(a), y = light(b)
       return (max(x, y) + 0.05) / (min(x, y) + 0.05)
     }
-    for (look, name, tint) in [("light", "Hell", "kobalt"), ("dark", "Dunkel", "kobalt"), ("light", "Hell", "grau"), ("dark", "Dunkel", "grau")] {
+    for (look, name) in [("light", "Hell"), ("dark", "Dunkel")] {
       start(["LUNERA_LOOK": look, "LUNERA_TINT": tint, "LUNERA_BAR": "curve", "LUNERA_PAD": "side", "LUNERA_LINKS": "8"])
       let tag = "\(tint == "grau" ? "-grau" : "")-\(look == "dark" ? "dunkel" : "hell")"
       menu("Einstellungen")
@@ -551,20 +554,31 @@ final class AppTests: XCTestCase {
       shot("auswahl-oben" + tag)
       // Links neben der Schrift, innerhalb der Rundung.
       func side(_ e: XCUIElement) -> CGPoint { CGPoint(x: e.frame.minX + 9, y: e.frame.midY) }
-      let ink: [CGFloat] = look == "light" ? [1, 1, 1] : tint == "grau" ? [0.122, 0.122, 0.122] : [0.031, 0.09, 0.235]
-      func judge(_ what: String, _ a: CGPoint, _ b: CGPoint) {
+      func judge(_ what: String, _ a: CGPoint, _ b: CGPoint, light bright: Bool) {
+        let night: [CGFloat] = tint == "grau" ? [0.122, 0.122, 0.122] : [0.031, 0.09, 0.235]
+        let ink: [CGFloat] = bright ? [1, 1, 1] : night
         let c = colours([a, b])
         print("Ladezeit: Auswahl \(what)\(tag), gewaehlt \(c[0]), sonst \(c[1]), Schrift \(contrast(c[0], ink)), Abstand \(contrast(c[0], c[1]))")
         XCTAssertGreaterThanOrEqual(contrast(c[0], ink), 4.5, "Schrift auf der Auswahl, \(what)\(tag)")
         XCTAssertGreaterThanOrEqual(contrast(c[0], c[1]), 2.5, "Auswahl hebt sich nicht ab, \(what)\(tag)")
-        if look == "light" { XCTAssertGreaterThan(light(c[1]), light(c[0]), "Nicht gewaehltes ist dunkler, \(what)\(tag)") }
+        if bright { XCTAssertGreaterThan(light(c[1]), light(c[0]), "Nicht gewaehltes ist dunkler, \(what)\(tag)") }
       }
-      judge("Feld", side(part), side(rest))
+      judge("Feld", side(part), side(rest), light: look == "light")
+      if look == "light" {
+        // Umschalten, waehrend die Einstellungen offen sind.
+        let other = need(app.buttons["Dunkel"].firstMatch)
+        other.tap()
+        Thread.sleep(forTimeInterval: 1.5)
+        shot("auswahl-umgeschaltet" + tag)
+        judge("umgeschaltet", side(other), side(rest), light: false)
+        part.tap()
+        Thread.sleep(forTimeInterval: 1.5)
+      }
       let a = reach(app.buttons[on]), b = need(app.buttons[off])
       Thread.sleep(forTimeInterval: 1)
       shot("auswahl-leiste" + tag)
       // Zwischen Rand und Vorschau.
-      judge("Kachel", CGPoint(x: a.frame.midX, y: a.frame.minY + 4), CGPoint(x: b.frame.midX, y: b.frame.minY + 4))
+      judge("Kachel", CGPoint(x: a.frame.midX, y: a.frame.minY + 4), CGPoint(x: b.frame.midX, y: b.frame.minY + 4), light: look == "light")
       app.terminate()
     }
   }
