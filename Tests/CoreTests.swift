@@ -372,6 +372,11 @@ final class CoreTests: XCTestCase {
           let got = v.choose(dark: night, page), look = got.dark ? v.dark : v.light
           for c in page { XCTAssertGreaterThanOrEqual(look.text.contrast(BarTint.mix(c, look.surface, got.veil)), 4.5) }
           XCTAssertLessThan(got.veil, 0.8, "Kaum noch Glas")
+          // Vor einem Wechsel bleibt das bisherige Aussehen kurz stehen und muss auch lesbar sein.
+          for dark in [false, true] {
+            let same = dark ? v.dark : v.light, veil = v.need(dark: dark, page)
+            for c in page { XCTAssertGreaterThanOrEqual(same.text.contrast(BarTint.mix(c, same.surface, veil)), 4.5) }
+          }
         }
         for shade in [1.0, 0.7] {
           let f = Veil.rest(q, night: night, shade: shade), look = night ? v.dark : v.light

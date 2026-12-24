@@ -9,6 +9,8 @@ import WebKit
 final class Dusk: ObservableObject {
   // Dunkel unter 0,46, wieder hell ab 0,56, in Graustufen. Sekunden zwischen zwei Messungen, Groesse eines Messfelds.
   nonisolated static let least = 0.46 * 255, gap = 0.1 * 255, pause = 0.5, cell: CGFloat = 24
+  // So lange muss das andere Aussehen durchgehend besser passen, sonst springt die Leiste beim Scrollen ueber Bilder hin und her.
+  nonisolated static let hold = 0.9
   // Aus: Die Seitenleiste behaelt ihr helles Aussehen, das Feld oben daneben ebenso.
   nonisolated static let panels = true
 
@@ -69,6 +71,8 @@ final class Dusk: ObservableObject {
   private var round = 0
   // Neue Seite, noch kein Bild gemessen: Bis dahin zaehlt ihr Hintergrund.
   private var fresh = true
+  // Seit wann das andere Aussehen besser passt.
+  private var wish: Date?
 
   #if DEBUG
   private static let forced = ProcessInfo.processInfo.environment["LUNERA_DUSK"] == "1"
@@ -106,6 +110,7 @@ final class Dusk: ObservableObject {
 
   func set(_ p: Plan) {
     plan = p
+    wish = nil
     if p.zones.isEmpty {
       round += 1
       fresh = true
@@ -208,7 +213,21 @@ final class Dusk: ObservableObject {
   }
 
   private func show(_ clear: Veil, _ seen: [RGBA]) {
-    let now = clear.night ? !lit : on, next = clear.choose(dark: now, seen)
+    let now = clear.night ? !lit : on
+    var next = clear.choose(dark: now, seen)
+    if fresh || next.dark == now {
+      wish = nil
+    } else {
+      let since = wish ?? Date()
+      if Date().timeIntervalSince(since) < Dusk.hold {
+        // Bis dahin haelt mehr Schleier die Schrift lesbar.
+        wish = since
+        next = (dark: now, veil: clear.need(dark: now, seen))
+        ask()
+      } else {
+        wish = nil
+      }
+    }
     // Mehr Schleier gilt sofort, etwas weniger lohnt keinen Wechsel. Sonst flackert es beim Scrollen.
     let keep = !fresh && next.dark == now && next.veil < veil && next.veil > max(0, veil - 0.06)
     show(next.dark && !clear.night, lit: !next.dark && clear.night, veil: keep ? veil : next.veil)

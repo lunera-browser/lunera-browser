@@ -108,7 +108,8 @@ struct BarGlass<S: Shape>: ViewModifier {
   func body(content: Content) -> some View {
     if #available(iOS 26.0, *), glassy {
       if let thin {
-        content.glassEffect(.clear.tint(p.surface.opacity(BarTint.thin(p, veil: thin))), in: shape)
+        // Die Schrift richtet sich nach der Messung, das Glas darf sie nicht selbst umschalten.
+        content.environment(\.colorScheme, scheme).glassEffect(.clear.tint(p.surface.opacity(BarTint.thin(p, veil: thin))), in: shape)
       } else if cover ?? around != nil {
         content.environment(\.colorScheme, scheme).glassEffect(.regular.tint(tint), in: shape)
       } else {
@@ -225,6 +226,8 @@ struct Veil: Equatable {
     let dim: [RGBA] = floors.map { RGBA($0.r * shade, $0.g * shade, $0.b * shade) }
     return need(night ? v.dark : v.light, floors + dim, slack: 0)
   }
+
+  func need(dark: Bool, _ cells: [RGBA]) -> Double { Veil.need(dark ? self.dark : light, cells) }
 
   // Das Aussehen mit weniger Schleier gewinnt. Bei wenig Unterschied bleibt es beim Geraet, und wer gewechselt hat, bleibt etwas laenger.
   func choose(dark now: Bool, _ cells: [RGBA]) -> (dark: Bool, veil: Double) {
