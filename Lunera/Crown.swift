@@ -211,6 +211,8 @@ final class Crown {
 
   // Unter dem Ende geht die Farbe der letzten Zeile weiter. Was die Seite selbst angibt, stimmt nicht immer.
   private func sampleFoot() {
+    // Verschoben steht ueber der Leiste der leere Rest, nicht die letzte Zeile. Dann bleibt die Farbe.
+    if strip != nil, let s = web?.scrollView, s.contentOffset.y + s.contentInset.top > 1 { return }
     guard let w = web, let y = end else { return }
     let c = WKSnapshotConfiguration()
     c.rect = CGRect(x: 0, y: y - 3, width: w.bounds.width, height: 1)

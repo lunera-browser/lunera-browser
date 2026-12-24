@@ -564,12 +564,12 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       if (now - looked < 500) { until = Math.max(until, now + 300); return kept; }
       looked = now;
       let left = 3000, low = 0;
-      const words = n => {
+      const words = (n, cut) => {
         for (const t of n.childNodes) {
           if (t.nodeType !== 3 || !t.data.trim()) continue;
           const r = document.createRange();
           r.selectNodeContents(t);
-          for (const b of r.getClientRects()) low = Math.max(low, b.bottom);
+          for (const b of r.getClientRects()) low = Math.max(low, Math.min(b.bottom, cut));
         }
       };
       const free = e => {
@@ -582,7 +582,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
             const paints = r.width >= 1 && r.height >= 1 && (!/^rgba\\(.*, 0\\)$|^transparent$/.test(c.backgroundColor) || c.backgroundImage !== 'none' || c.boxShadow !== 'none' || parseFloat(c.borderBottomWidth) > 0
               || /^(img|svg|canvas|video|iframe|input|textarea|select|button|object|embed)$/i.test(n.tagName) || n.shadowRoot);
             if (paints) low = Math.max(low, r.bottom);
-            words(n);
+            words(n, c.overflowY === 'visible' ? Infinity : r.bottom);
             if (low > edge + 2) return false;
           }
           // Was ein Behaelter abschneidet, ist darunter nicht zu sehen.
@@ -591,7 +591,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
         }
         return true;
       };
-      words(body);
+      words(body, Infinity);
       return low <= edge + 2 && free(body) && low >= edge - 2;
     };
     // Seiten mit viewport-fit=cover reichen bis zum Bildschirmrand, die Leiste ist ihre sichere Zone.
