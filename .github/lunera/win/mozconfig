@@ -15,7 +15,6 @@ pgo)
   ac_add_options --enable-lto=thin,cross
   ac_add_options --enable-profile-use=cross
   ac_add_options --with-pgo-profile-path=$LUNERA_ARBEIT/profil/merged.profdata
-  ac_add_options --with-pgo-jarlog=$LUNERA_ARBEIT/profil/en-US.log
   ;;
 *)
   echo "LUNERA_ART fehlt" >&2

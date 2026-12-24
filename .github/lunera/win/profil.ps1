@@ -2,7 +2,6 @@
 $ErrorActionPreference = 'Stop'
 $arbeit = $env:LUNERA_ARBEIT; $obj = $env:LUNERA_OBJ
 $env:LLVM_PROFDATA = (Get-ChildItem "$env:MOZBUILD_STATE_PATH/clang/bin/llvm-profdata.exe").FullName
-$env:JARLOG_FILE = "$arbeit/profil/en-US.log"
 $env:LUMEN_DATA_ROOT = "$arbeit/daten"
 Push-Location $obj
 try {
@@ -15,4 +14,4 @@ try {
 } finally { Pop-Location }
 Move-Item "$obj/merged.profdata" "$arbeit/profil/merged.profdata"
 '::notice title=Profil::' + ((Get-ChildItem "$arbeit/profil" | ForEach-Object { '{0} {1:n1} MB' -f $_.Name, ($_.Length / 1MB) }) -join ' | ')
-foreach ($f in 'merged.profdata', 'en-US.log') { if ((Get-Item "$arbeit/profil/$f").Length -lt 100KB) { throw "$f ist zu klein" } }
+if ((Get-Item "$arbeit/profil/merged.profdata").Length -lt 50MB) { throw 'merged.profdata ist zu klein' }
