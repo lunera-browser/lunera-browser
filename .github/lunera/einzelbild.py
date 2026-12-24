@@ -112,6 +112,11 @@ class Uhr:
         return r[1]
 
 
+# Mauszeiger auf die leere Leiste, damit keine Linkadresse und keine Hervorhebung im Bild ist
+ZEIGER = """const w = W(), u = w.windowUtils, x = w.innerWidth - 4, y = 18; try { if (u.sendMouseEvent) u.sendMouseEvent("mousemove", x, y, 0, 0, 0); else w.synthesizeMouseEvent("mousemove", x, y, { button: 0 }); } catch (e) { return String(e); }
+          w.XULBrowserWindow.setOverLink("");"""
+
+
 def aufnehmen(s, win, name, sekunden, handlung):
     if not ffmpeg():
         print("      ohne ffmpeg, Aufnahme in Echtzeit", flush=True)
@@ -119,6 +124,7 @@ def aufnehmen(s, win, name, sekunden, handlung):
     ordner = os.path.join(s.work, "..", "bilder-" + name); shutil.rmtree(ordner, ignore_errors=True); os.makedirs(ordner)
     m, t0 = s.m, time.time(); u = Uhr(m, win, ordner)
     m.run(SETUP)
+    m.run(ZEIGER + " await sleep(400); return 1;")
     try:
         _schlaf(.5); u.foto(); u.bilder[0][1] = 1
         s.m, time.sleep = u, u.schlaf

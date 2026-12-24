@@ -3,13 +3,13 @@
 # Jeder Teil legt sein Ergebnis sofort als zip nach ergebnis/. Ein Fehler steht in ergebnis/kurz.txt und haelt die anderen Teile nicht auf.
 set -uo pipefail
 L=$PWD/.github/lunera; E=$PWD/ergebnis; W=$PWD/pruefung; mkdir -p "$E" "$W"
-NEU=${NEU:-0.9.2}; ALT=0.8.9
-SHA=ad038ab89de462c5c4f7279b890e814d564825c99fc346751de4d33b8482a8f2; VON=https://download.lunera.lu/Lunera-$NEU-macos-universal.dmg
-SHA_ALT=6a8fc40a3dc67bbbe1a44edbeb3155c1e7b34589cd4979de18fcfeef02dce62a; VON_ALT=https://download.lunera.lu/Lunera-$ALT-macos-universal.dmg
+NEU=${NEU:-0.9.4}; ALT=0.9.2
+SHA=0f07f1883980d92a03edd1f9977603b2ce76895c8e92a8568535686f4bddb488; VON=https://download.lunera.lu/Lunera-$NEU-macos-universal.dmg
+SHA_ALT=ad038ab89de462c5c4f7279b890e814d564825c99fc346751de4d33b8482a8f2; VON_ALT=https://download.lunera.lu/Lunera-$ALT-macos-universal.dmg
 APP=$W/neu/Lunera.app; APP_ALT=$W/alt/Lunera.app
 [ -f "$W/beginn" ] || date +%s > "$W/beginn"
 # Selbst gesetztes Ende vor der Grenze von Codemagic, damit alles noch abgelegt wird
-rest() { echo $(( $(cat "$W/beginn") + 22 * 60 - $(date +%s) )); }
+rest() { echo $(( $(cat "$W/beginn") + ${ENDE:-22} * 60 - $(date +%s) )); }
 # Eigene Prozessgruppe: Nach Ablauf enden auch Kindprozesse, sonst wartet tee ewig. Ende 142 = Zeitgrenze
 lim() { perl -e '$s = shift; $p = fork; if (!$p) { setpgrp(0, 0); exec @ARGV; exit 127 } $SIG{ALRM} = sub { $n++ ? kill("KILL", -$p) : kill("TERM", -$p); alarm 5 }; alarm $s; 1 while waitpid($p, 0) != $p; $c = $?; kill("KILL", -$p) if $n; exit($n ? 142 : $c >> 8 || ($c ? 1 : 0))' "$@"; }
 # teil <name> <hoechstens s> <befehl>: Protokoll, Ergebniszeile, zip
@@ -91,8 +91,12 @@ case "$1" in
   start) teil start 120 bash codemagic/pruef.sh _start ;;
   funktion)
     teil funktion 660 python3 -u "$L/verify.py" --bin "$(bin "$APP")" --lang en --out "$W/funktion" --work "$W/work-funktion/p" \
-      --only "Echte Websites,Einstellungen,Updates,uBlock,Lunera Lock,Vault verdeckt,Neustart,Lock,Fehlerkonsole"
-    for x in "Echte Websites" Einstellungen Updates uBlock "Lunera Lock" "Vault verdeckt" Neustart "Lock aendern" "Lock Absturz" Fehlerkonsole; do grep -qE "^(ok|NEIN) +$x" "$W/funktion/protokoll.txt" || echo "NICHT GEPRUEFT $x" | tee -a "$E/kurz.txt"; done ;;
+      --only "Echte Websites,Einstellungen,Updates,uBlock,Lunera Lock,Vault verdeckt,Neustart,Lock,Kobalt,Fehlerkonsole"
+    for x in "Echte Websites" Einstellungen Updates uBlock "Lunera Lock" "Vault verdeckt" Neustart Kobalt "Lock aendern" "Lock Absturz" Fehlerkonsole; do grep -qE "^(ok|NEIN) +$x" "$W/funktion/protokoll.txt" || echo "NICHT GEPRUEFT $x" | tee -a "$E/kurz.txt"; done ;;
+  # Kurzfassung ohne das, was die Aufnahmen schon zeigen
+  knapp)
+    teil funktion 330 python3 -u "$L/verify.py" --bin "$(bin "$APP")" --lang en --out "$W/funktion" --work "$W/work-funktion/p" --only "Echte Websites,uBlock,Lunera Lock,Neustart"
+    for x in "Echte Websites" uBlock "Lunera Lock" Neustart; do grep -qE "^(ok|NEIN) +$x" "$W/funktion/protokoll.txt" || echo "NICHT GEPRUEFT $x" | tee -a "$E/kurz.txt"; done ;;
   update)
     [ -d "$APP_ALT" ] && teil update 330 python3 -u "$L/mac_update.py" --alt "$(bin "$APP_ALT")" --bin "$(bin "$APP")" --von $ALT --auf $NEU --out "$W/update" --work "$W/work-update/p" || true ;;
   menue) teil menue 150 python3 -u codemagic/menue.py --bin "$(bin "$APP")" --out "$W/menue" --work "$W/work-menue/p" ;;
