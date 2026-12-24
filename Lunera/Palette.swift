@@ -54,11 +54,11 @@ struct RGBA: Equatable {
 }
 
 enum Tint: String, CaseIterable, Codable {
-  case fjord, sturm, ruhe, nacht, grau, schiefer, ozean, salbei, wald, sand, terrakotta, pflaume, eigene
+  case kobalt, sturm, ruhe, nacht, grau, schiefer, ozean, salbei, wald, sand, terrakotta, pflaume, eigene
 
   var names: (String, String) {
     switch self {
-    case .fjord: return ("Fjord", "Fjord")
+    case .kobalt: return ("Kobalt", "Cobalt")
     case .sturm: return ("Sturm", "Storm")
     case .ruhe: return ("Ruhe", "Calm")
     case .nacht: return ("Nachtblau", "Night blue")
@@ -76,7 +76,7 @@ enum Tint: String, CaseIterable, Codable {
 
   var values: (h: Double, s: Double, sl: Double) {
     switch self {
-    case .fjord: return (222, 55, 62)
+    case .kobalt: return (222, 55, 62)
     case .sturm: return (210, 20, 16)
     case .ruhe: return (70, 12, 24)
     case .nacht: return (232, 20, 55)
@@ -195,7 +195,7 @@ struct Palette {
       text2Pair = Pair(0x3F3152, 0xCDBFE0)
       text3Pair = Pair(0x56466B, 0xB09FC6)
       accentPair = Pair(0x6A3FA0, 0xC9AAF2)
-    case .fjord:
+    case .kobalt:
       bgPair = Pair(0xDFECFE, 0x08173C)
       surfacePair = Pair(0xF1F7FF, 0x0E2355)
       strongPair = Pair(0xFAFCFF, 0x132C68)
@@ -285,7 +285,7 @@ struct Ground: View {
 }
 
 private struct PaletteKey: EnvironmentKey {
-  static let defaultValue = Palette.of(.fjord)
+  static let defaultValue = Palette.of(.kobalt)
 }
 
 extension EnvironmentValues {

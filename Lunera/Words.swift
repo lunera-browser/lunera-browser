@@ -204,7 +204,7 @@ enum Words {
     "Sand": ["Zand", "Sable", "Arena", "サンド", "Piaskowy", "沙色", "Písková"],
     "Clay": ["Klei", "Argile", "Arcilla", "クレイ", "Gliniany", "陶土色", "Hliněná"],
     "Plum": ["Pruim", "Prune", "Ciruela", "プラム", "Śliwkowy", "李子色", "Švestková"],
-    "Fjord": ["Fjord", "Fjord", "Fiordo", "フィヨルド", "Fiord", "峡湾", "Fjord"],
+    "Cobalt": ["Kobalt", "Cobalt", "Cobalto", "コバルト", "Kobalt", "钴蓝", "Kobalt"],
     "Storm": ["Storm", "Tempête", "Tormenta", "ストーム", "Burzowy", "风暴", "Bouřková"],
     "Calm": ["Rust", "Calme", "Calma", "カーム", "Spokojny", "宁静", "Klidná"],
     "Night blue": ["Nachtblauw", "Bleu nuit", "Azul noche", "ナイトブルー", "Granatowy", "夜蓝色", "Noční modrá"],

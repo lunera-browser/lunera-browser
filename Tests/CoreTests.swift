@@ -595,20 +595,20 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(Engine.offered(.mojeek).last, .mojeek)
   }
 
-  // Fjord bekommt nur, wer Lunera neu hat. Alle anderen behalten Sturm oder ihre Wahl.
+  // Kobalt bekommt nur, wer Lunera neu hat. Alle anderen behalten Sturm oder ihre Wahl.
   func testNeuerFarbton() {
     let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
     defer { d.removePersistentDomain(forName: name) }
     XCTAssertEqual(Settings(store: d).tint, .sturm)
     XCTAssertEqual(Settings(store: d, fresh: true).tint, .sturm, "Ein schon gemerkter Ton aendert sich")
     d.removePersistentDomain(forName: name)
-    XCTAssertEqual(Settings(store: d, fresh: true).tint, .fjord)
-    XCTAssertEqual(Settings(store: d).tint, .fjord, "Der neue Ton haelt nur bis zum naechsten Start")
+    XCTAssertEqual(Settings(store: d, fresh: true).tint, .kobalt)
+    XCTAssertEqual(Settings(store: d).tint, .kobalt, "Der neue Ton haelt nur bis zum naechsten Start")
     d.removePersistentDomain(forName: name)
     let new = dir.appendingPathComponent("neu", isDirectory: true)
     func open() -> Tint { AppState(defaults: d, directory: new, caches: dir.appendingPathComponent("i"), dataStore: .nonPersistent()).settings.tint }
-    XCTAssertEqual(open(), .fjord)
-    XCTAssertEqual(open(), .fjord)
+    XCTAssertEqual(open(), .kobalt)
+    XCTAssertEqual(open(), .kobalt)
     d.removePersistentDomain(forName: name)
     XCTAssertEqual(open(), .sturm, "Aelteres Lunera ohne gemerkten Ton")
   }

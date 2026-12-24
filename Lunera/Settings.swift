@@ -149,7 +149,7 @@ final class Settings: ObservableObject {
     self.store = store
     look = Look(rawValue: store.string(forKey: "look") ?? "") ?? .auto
     // Der fruehere Standard wurde nie gespeichert. Wer Lunera schon hat, behaelt ihn deshalb.
-    let tone = Tint(rawValue: store.string(forKey: "tint") ?? "") ?? (fresh ? .fjord : .sturm)
+    let tone = Tint(rawValue: store.string(forKey: "tint") ?? "") ?? (fresh ? .kobalt : .sturm)
     tint = tone
     store.set(tone.rawValue, forKey: "tint")
     // Frueher gab es nur eine eigene Farbe, sie bleibt die erste.
