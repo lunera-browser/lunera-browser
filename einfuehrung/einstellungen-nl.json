@@ -1,0 +1,637 @@
+{
+ "schritte": [
+  {
+   "texte": [
+    "Lunera instellen",
+    "Uiterlijk, zoekmachine, import, standaardbrowser en andere opties.",
+    "Overslaan",
+    "Terug",
+    "Instellen"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Hoe moet Lunera eruitzien?",
+    "Je kunt dit altijd wijzigen in de instellingen.",
+    "Auto",
+    "Licht",
+    "Donker",
+    "Storm",
+    "Kalm",
+    "Nachtblauw",
+    "Grijs",
+    "Leisteen",
+    "Oceaan",
+    "Salie",
+    "Bos",
+    "Zand",
+    "Terracotta",
+    "Pruim",
+    "Eigen",
+    "Overslaan",
+    "Terug",
+    "Volgende"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Waar wil je je tabbladen?",
+    "Verticale tabbladen tonen lange titels en passen goed bij brede schermen.",
+    "Zijbalk",
+    "Verticale tabbladen links",
+    "Boven",
+    "Klassiek zoals in andere browsers",
+    "Overslaan",
+    "Terug",
+    "Volgende"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Welke zoekmachine wil je gebruiken?",
+    "Voor zoekopdrachten in de adresbalk. Je kunt dit altijd wijzigen in de instellingen.",
+    "DuckDuckGo",
+    "Bing",
+    "Brave Search",
+    "Ecosia",
+    "Google",
+    "Kagi",
+    "Qwant",
+    "Startpage",
+    "Overslaan",
+    "Terug",
+    "Volgende"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Neem je spullen mee",
+    "Neem favorieten, geschiedenis en snelkoppelingen over uit je vorige browser en maak Lunera je standaard.",
+    "Gegevens importeren",
+    "Favorieten, geschiedenis, snelkoppelingen",
+    "Als standaardbrowser",
+    "Links openen dan in Lunera",
+    "Overslaan",
+    "Terug",
+    "Volgende"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Goed om te weten",
+    "Advertenties en trackers worden vanaf het begin geblokkeerd.",
+    "Lunera Vault vult aanmeldingen in: via het slotje in het invoerveld of met ⇧⌘L.",
+    "⇧⌘P opent een privévenster.",
+    "Overslaan",
+    "Terug",
+    "Volgende"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Alles klaar",
+    "Veel plezier met Lunera. De introductie vind je altijd terug in de instellingen.",
+    "Overslaan",
+    "Terug",
+    "Aan de slag"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  }
+ ],
+ "import": [
+  "Neem je spullen mee",
+  "Neem favorieten, geschiedenis en snelkoppelingen over uit je vorige browser en maak Lunera je standaard.",
+  "Gegevens importeren",
+  "Favorieten, geschiedenis, snelkoppelingen",
+  "Als standaardbrowser",
+  "Links openen dan in Lunera",
+  "Favorieten",
+  "Geschiedenis",
+  "Snelkoppelingen startpagina",
+  "Safari",
+  "Bladwijzerbestand (HTML)",
+  "Kies uit welke browser je wilt importeren.",
+  "Overslaan",
+  "Terug",
+  "Volgende"
+ ],
+ "einstellungen": [
+  "Account",
+  "Niet aangemeld",
+  "Meld je aan met je Lunera account. Browser en Lunera Vault delen de aanmelding.",
+  "Gebruikersnaam",
+  "Hoofdwachtwoord",
+  "Inloggen",
+  "Account aanmaken",
+  "Uiterlijk",
+  "Licht of donker",
+  "Automatisch",
+  "Licht",
+  "Donker",
+  "Tint",
+  "Storm",
+  "Kalm",
+  "Nachtblauw",
+  "Grijs",
+  "Leisteen",
+  "Oceaan",
+  "Salie",
+  "Bos",
+  "Zand",
+  "Terracotta",
+  "Pruim",
+  "Eigen",
+  "Achtergrond",
+  "Strepen",
+  "Golven",
+  "Sterren",
+  "Effen",
+  "Websites licht of donker",
+  "Alleen sites die beide aanbieden.",
+  "Pagina’s vertalen",
+  "Via ‘Pagina vertalen’ in het menu. De tekst blijft op dit apparaat; per taal wordt bij de eerste vertaling een taalpakket gedownload.",
+  "Helderheid",
+  "Dimt Lunera en alle websites.",
+  "100%",
+  "Nachtmodus",
+  "Warmere kleuren met minder blauw.",
+  "Uit",
+  "Aan",
+  "Op tijd",
+  "Indeling",
+  "Tabbalk",
+  "Opzij",
+  "Boven",
+  "Adresbalk",
+  "In de zijbalk loopt de pagina door tot helemaal bovenaan.",
+  "Boven",
+  "Onder",
+  "In de zijbalk",
+  "Zijbalk alleen wanneer nodig",
+  "De balk is verborgen en opent met het pictogram bovenaan.",
+  "Favorietenbalk",
+  "Onder de adresbalk. ⇧⌘B schakelt om.",
+  "Minder pictogrammen",
+  "Wat verborgen is, staat in het menu en onder de rechtermuisknop.",
+  "Werkbalk",
+  "Aanpassen …",
+  "Startpagina",
+  "Nieuw tabblad toont",
+  "Startpagina",
+  "Zoekmachine",
+  "Startpagina toont",
+  "Zoeken",
+  "Zoekmachine",
+  "DuckDuckGo",
+  "Bing",
+  "Brave Search",
+  "Ecosia",
+  "Google",
+  "Kagi",
+  "Qwant",
+  "Startpage",
+  "Eigen",
+  "Zoeksuggesties",
+  "Adres tonen",
+  "Alleen website",
+  "Volledig adres",
+  "Beveiliging en privacy",
+  "Alleen veilige verbindingen (HTTPS)",
+  "Onversleutelde pagina’s openen pas na een waarschuwing. Apparaten in je thuisnetwerk zijn uitgezonderd.",
+  "Waarschuwen voor gevaarlijke sites",
+  "Adressen worden alleen op dit apparaat gecontroleerd.",
+  "Wachtwoorden",
+  "Aanmeldingen vul je in via het slotje in het invoerveld.",
+  "Lunera Vault",
+  "Machtigingen",
+  "Camera, microfoon, locatie, meldingen.",
+  "Geen opgeslagen machtigingen.",
+  "Advertenties en trackers",
+  "Advertentieblokker",
+  "Blokkeert advertenties en trackers (uBlock Origin).",
+  "Trackingbescherming",
+  "Tabbladen",
+  "Bij het opstarten",
+  "Laatste tabbladen openen",
+  "Nieuw tabblad",
+  "Tabvoorbeeld",
+  "Nieuwe tabbladen vanuit links",
+  "Middelklik of ⌘klik.",
+  "Spaces",
+  "Gescheiden gebieden met eigen tabbladen. Wisselen met ⌃⌘1 tot 9.",
+  "Geen spaces.",
+  "Nieuwe space …",
+  "Bediening",
+  "Standaardgrootte voor websites",
+  "Losse sites wijzig je met ⌘+ en ⌘Min.",
+  "Downloadmap",
+  "/Users/runner/Downloads",
+  "Wijzigen …",
+  "Vóór elke download vragen",
+  "Je kiest dan telkens map en naam.",
+  "Verzoeken om meldingen blokkeren",
+  "Websites die al toestemming hebben, houden die.",
+  "Zoeken met ⇧⌘K",
+  "Opent een zoekveld midden in het venster.",
+  "Geheugen besparen",
+  "Ongebruikte tabbladen slapen en laden opnieuw als je erop klikt. Tabbladen met geluid, invoer of een pin blijven wakker.",
+  "Slapen na",
+  "Sneltoetsen",
+  "Verbergen",
+  "Aanpassen …",
+  "Nieuw tabblad",
+  "⌘T",
+  "Tabblad sluiten",
+  "⌘W",
+  "Gesloten tabblad heropenen",
+  "⇧⌘T",
+  "Nieuw venster",
+  "⌘N",
+  "Nieuw privévenster",
+  "⇧⌘P",
+  "Venster sluiten",
+  "⇧⌘W",
+  "Lunera afsluiten",
+  "⌘Q",
+  "Instellingen",
+  "⌘,",
+  "Opnieuw laden",
+  "⌘R",
+  "Opnieuw laden zonder cache",
+  "⇧⌘R",
+  "Adresbalk",
+  "⌘L",
+  "Adres van de pagina kopiëren",
+  "⌥⇧C",
+  "Zoeken",
+  "⌘K",
+  "⌥⌘F",
+  "Volgend tabblad",
+  "⌃⇥",
+  "⌥⌘→",
+  "Vorig tabblad",
+  "⌃⇧⇥",
+  "⌥⌘←",
+  "Tabblad naar links of rechts verplaatsen",
+  "⌃⇧⇞",
+  "⌃⇧⇟",
+  "Tabblad 1 tot 8",
+  "⌘1",
+  "⌘8",
+  "Laatste tabblad",
+  "⌘9",
+  "Tabblad dempen",
+  "⌃M",
+  "Terug",
+  "⌘←",
+  "⌘[",
+  "Vooruit",
+  "⌘→",
+  "⌘]",
+  "Startpagina",
+  "⌥↖",
+  "Pagina als favoriet opslaan",
+  "⌘D",
+  "Favorietenbalk aan of uit",
+  "⇧⌘B",
+  "Favorieten beheren",
+  "⇧⌘O",
+  "Zijbalk in of uitschakelen",
+  "⌘B",
+  "Geschiedenis",
+  "⇧⌘H",
+  "Downloads",
+  "⌘J",
+  "Browsegegevens wissen",
+  "⇧⌘⌫",
+  "Zoeken op pagina",
+  "⌘F",
+  "Volgende zoeken",
+  "⌘G",
+  "Vorige zoeken",
+  "⇧⌘G",
+  "Pagina opslaan",
+  "⌘S",
+  "Afdrukken",
+  "⌘P",
+  "Paginabron weergeven",
+  "⌘U",
+  "Ontwikkelaarshulpmiddelen",
+  "⌥⌘I",
+  "Volledig scherm",
+  "⌃⌘F",
+  "Inzoomen",
+  "⌘+",
+  "Uitzoomen",
+  "⌘-",
+  "Ware grootte",
+  "⌘0",
+  "Schermafbeelding",
+  "⇧⌘S",
+  "Leesweergave",
+  "⌥⌘R",
+  "Van space wisselen",
+  "⌃⌘1",
+  "⌃⌘←",
+  "⌃⌘→",
+  "Zoekveld midden in het venster",
+  "⇧⌘K",
+  "Lunera Vault openen",
+  "⇧⌘L",
+  "Extensies",
+  "uBlock Origin",
+  "Beheren …",
+  "Installeren uit bestand …",
+  "Extensies zoeken …",
+  "Gegevens",
+  "Importeren uit andere browser",
+  "Favorieten, geschiedenis en snelkoppelingen overnemen, ook uit een bestand.",
+  "Importeren …",
+  "Gegevens exporteren",
+  "Favorieten en geschiedenis als bestand opslaan.",
+  "Exporteren …",
+  "Browsegegevens wissen",
+  "Geschiedenis, cookies en cache.",
+  "Wissen …",
+  "Wissen bij afsluiten",
+  "Wist de gekozen gegevens telkens wanneer je Lunera afsluit.",
+  "Lunera als standaardbrowser",
+  "Links uit andere programma's openen dan in Lunera.",
+  "Als standaard instellen",
+  "Geavanceerd",
+  "Muisbewegingen",
+  "Rechtermuisknop ingedrukt houden en slepen: naar links terug, naar rechts vooruit, omhoog en omlaag wisselt van tabblad.",
+  "⌘⇥ toont laatst gebruikte tabbladen",
+  "Anders gaat het op volgorde door de tabbladen.",
+  "Beeld in beeld bij wisselen van tab",
+  "Lopende video’s spelen verder in een klein venster.",
+  "Filters",
+  "Filters aanpassen …",
+  "Adressen versleuteld opzoeken",
+  "De opvraging gaat versleuteld naar een aanbieder. Die aanbieder ziet dan welke adressen je opent.",
+  "Over",
+  "Lunera Browser 0.9.1",
+  "Gecko 153.8.0",
+  "Nieuw",
+  "Taal",
+  "Geldt voor Lunera en wordt aan websites als voorkeurstaal doorgegeven.",
+  "Updates",
+  "Zoeken",
+  "Introductie",
+  "Tonen",
+  "Probleem melden",
+  "Bereidt een email aan support@lunera.lu voor, met versie en systeem. Verzenden doe je zelf.",
+  "Voorbereiden …",
+  "Software",
+  "Gecko",
+  "MPL 2.0",
+  "uBlock Origin",
+  "GPL 3.0",
+  "Hunspell",
+  "MPL 1.1",
+  "Comfortaa",
+  "SIL OFL 1.1",
+  "Waarschuwingslijsten",
+  "HaGeZi Threat Intelligence Feeds",
+  "GPL 3.0",
+  "Online Malicious URL Blocklist (URLhaus)",
+  "CC0 1.0",
+  "uBlock filters – Badware risks",
+  "GPL 3.0",
+  "Filterlijsten",
+  "uBlock filters",
+  "GPL 3.0",
+  "EasyList, EasyPrivacy",
+  "GPL 3.0 / CC BY-SA 3.0",
+  "Peter Lowe’s Ad and tracking server list",
+  "McRae GPL 4.r53",
+  "Woordenboeken",
+  "Duits (igerman98, frami)",
+  "GPL 2.0 / 3.0",
+  "Engels (SCOWL)",
+  "SCOWL License",
+  "Nederlands (OpenTaal)",
+  "BSD",
+  "Frans (Grammalecte)",
+  "MPL 2.0",
+  "Spaans (RLA-ES)",
+  "MPL 1.1",
+  "Pools (SJP.pl)",
+  "Apache 2.0",
+  "Tsjechisch (LibreOffice)",
+  "GPL 2.0",
+  "Licenties",
+  "Tonen"
+ ],
+ "tasten": [
+  [
+   "Nieuw tabblad",
+   "⌘T"
+  ],
+  [
+   "Tabblad sluiten",
+   "⌘W"
+  ],
+  [
+   "Gesloten tabblad heropenen",
+   "⇧⌘T"
+  ],
+  [
+   "Nieuw venster",
+   "⌘N"
+  ],
+  [
+   "Nieuw privévenster",
+   "⇧⌘P"
+  ],
+  [
+   "Venster sluiten",
+   "⇧⌘W"
+  ],
+  [
+   "Lunera afsluiten",
+   "⌘Q"
+  ],
+  [
+   "Instellingen",
+   "⌘,"
+  ],
+  [
+   "Opnieuw laden",
+   "⌘R"
+  ],
+  [
+   "Opnieuw laden zonder cache",
+   "⇧⌘R"
+  ],
+  [
+   "Adresbalk",
+   "⌘L"
+  ],
+  [
+   "Adres van de pagina kopiëren",
+   "⌥⇧C"
+  ],
+  [
+   "Zoeken",
+   "⌘K",
+   "⌥⌘F"
+  ],
+  [
+   "Volgend tabblad",
+   "⌃⇥",
+   "⌥⌘→"
+  ],
+  [
+   "Vorig tabblad",
+   "⌃⇧⇥",
+   "⌥⌘←"
+  ],
+  [
+   "Tabblad naar links of rechts verplaatsen",
+   "⌃⇧⇞",
+   "⌃⇧⇟"
+  ],
+  [
+   "Tabblad 1 tot 8",
+   "⌘1",
+   "⌘8"
+  ],
+  [
+   "Laatste tabblad",
+   "⌘9"
+  ],
+  [
+   "Tabblad dempen",
+   "⌃M"
+  ],
+  [
+   "Terug",
+   "⌘←",
+   "⌘["
+  ],
+  [
+   "Vooruit",
+   "⌘→",
+   "⌘]"
+  ],
+  [
+   "Startpagina",
+   "⌥↖"
+  ],
+  [
+   "Pagina als favoriet opslaan",
+   "⌘D"
+  ],
+  [
+   "Favorietenbalk aan of uit",
+   "⇧⌘B"
+  ],
+  [
+   "Favorieten beheren",
+   "⇧⌘O"
+  ],
+  [
+   "Zijbalk in of uitschakelen",
+   "⌘B"
+  ],
+  [
+   "Geschiedenis",
+   "⇧⌘H"
+  ],
+  [
+   "Downloads",
+   "⌘J"
+  ],
+  [
+   "Browsegegevens wissen",
+   "⇧⌘⌫"
+  ],
+  [
+   "Zoeken op pagina",
+   "⌘F"
+  ],
+  [
+   "Volgende zoeken",
+   "⌘G"
+  ],
+  [
+   "Vorige zoeken",
+   "⇧⌘G"
+  ],
+  [
+   "Pagina opslaan",
+   "⌘S"
+  ],
+  [
+   "Afdrukken",
+   "⌘P"
+  ],
+  [
+   "Paginabron weergeven",
+   "⌘U"
+  ],
+  [
+   "Ontwikkelaarshulpmiddelen",
+   "⌥⌘I"
+  ],
+  [
+   "Volledig scherm",
+   "⌃⌘F"
+  ],
+  [
+   "Inzoomen",
+   "⌘+"
+  ],
+  [
+   "Uitzoomen",
+   "⌘-"
+  ],
+  [
+   "Ware grootte",
+   "⌘0"
+  ],
+  [
+   "Schermafbeelding",
+   "⇧⌘S"
+  ],
+  [
+   "Leesweergave",
+   "⌥⌘R"
+  ],
+  [
+   "Van space wisselen",
+   "⌃⌘1",
+   "⌃⌘←",
+   "⌃⌘→"
+  ],
+  [
+   "Zoekveld midden in het venster",
+   "⇧⌘K"
+  ],
+  [
+   "Lunera Vault openen",
+   "⇧⌘L"
+  ]
+ ]
+}

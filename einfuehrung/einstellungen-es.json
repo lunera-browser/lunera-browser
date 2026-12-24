@@ -1,0 +1,637 @@
+{
+ "schritte": [
+  {
+   "texte": [
+    "Configurar Lunera",
+    "Apariencia, buscador, importación, navegador predeterminado y otras opciones.",
+    "Omitir",
+    "Atrás",
+    "Configurar"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "¿Qué aspecto quieres para Lunera?",
+    "Puedes cambiarlo cuando quieras en los ajustes.",
+    "Auto",
+    "Claro",
+    "Oscuro",
+    "Tormenta",
+    "Calma",
+    "Azul noche",
+    "Gris",
+    "Pizarra",
+    "Océano",
+    "Salvia",
+    "Bosque",
+    "Arena",
+    "Terracota",
+    "Ciruela",
+    "Personalizado",
+    "Omitir",
+    "Atrás",
+    "Siguiente"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "¿Dónde quieres tus pestañas?",
+    "Las pestañas verticales muestran títulos largos y encajan bien en pantallas anchas.",
+    "Barra lateral",
+    "Pestañas verticales a la izquierda",
+    "Arriba",
+    "Clásico, como en otros navegadores",
+    "Omitir",
+    "Atrás",
+    "Siguiente"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "¿Qué buscador quieres usar?",
+    "Para las búsquedas desde la barra de direcciones. Puedes cambiarlo cuando quieras en Ajustes.",
+    "DuckDuckGo",
+    "Bing",
+    "Brave Search",
+    "Ecosia",
+    "Google",
+    "Kagi",
+    "Qwant",
+    "Startpage",
+    "Omitir",
+    "Atrás",
+    "Siguiente"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Trae tus cosas",
+    "Trae favoritos, historial y accesos directos de tu navegador anterior y haz de Lunera tu navegador predeterminado.",
+    "Importar datos",
+    "Favoritos, historial, accesos directos",
+    "Como navegador predeterminado",
+    "Los enlaces se abrirán entonces en Lunera",
+    "Omitir",
+    "Atrás",
+    "Siguiente"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Conviene saber",
+    "Los anuncios y rastreadores se bloquean desde el principio.",
+    "Lunera Vault rellena tus inicios de sesión: con el candado del campo de texto o con ⇧⌘L.",
+    "⇧⌘P abre una ventana privada.",
+    "Omitir",
+    "Atrás",
+    "Siguiente"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Todo listo",
+    "Disfruta de Lunera. Puedes volver a ver la introducción cuando quieras en los ajustes.",
+    "Omitir",
+    "Atrás",
+    "¡Vamos!"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  }
+ ],
+ "import": [
+  "Trae tus cosas",
+  "Trae favoritos, historial y accesos directos de tu navegador anterior y haz de Lunera tu navegador predeterminado.",
+  "Importar datos",
+  "Favoritos, historial, accesos directos",
+  "Como navegador predeterminado",
+  "Los enlaces se abrirán entonces en Lunera",
+  "Favoritos",
+  "Historial",
+  "Accesos directos de inicio",
+  "Safari",
+  "Archivo de marcadores (HTML)",
+  "Elige desde qué navegador quieres importar.",
+  "Omitir",
+  "Atrás",
+  "Siguiente"
+ ],
+ "einstellungen": [
+  "Cuenta",
+  "Sin sesión iniciada",
+  "Inicia sesión con tu cuenta de Lunera. El navegador y Lunera Vault comparten la sesión.",
+  "Nombre de usuario",
+  "Contraseña maestra",
+  "Iniciar sesión",
+  "Crear cuenta",
+  "Apariencia",
+  "Claro u oscuro",
+  "Automático",
+  "Claro",
+  "Oscuro",
+  "Tono",
+  "Tormenta",
+  "Calma",
+  "Azul noche",
+  "Gris",
+  "Pizarra",
+  "Océano",
+  "Salvia",
+  "Bosque",
+  "Arena",
+  "Terracota",
+  "Ciruela",
+  "Personalizado",
+  "Fondo",
+  "Franjas",
+  "Olas",
+  "Estrellas",
+  "Liso",
+  "Sitios web claros u oscuros",
+  "Solo los sitios que ofrecen ambos.",
+  "Traducir páginas",
+  "Con «Traducir página» en el menú. El texto se queda en este dispositivo; para cada idioma se descarga un paquete la primera vez que traduces.",
+  "Brillo",
+  "Atenúa Lunera y todos los sitios web.",
+  "100 %",
+  "Modo nocturno",
+  "Colores más cálidos con menos azul.",
+  "Desactivado",
+  "Activado",
+  "Por horario",
+  "Disposición",
+  "Barra de pestañas",
+  "Lateral",
+  "Arriba",
+  "Barra de direcciones",
+  "En la barra lateral, la página llega hasta arriba del todo.",
+  "Arriba",
+  "Abajo",
+  "En la barra lateral",
+  "Barra lateral solo cuando hace falta",
+  "La barra está oculta y se abre con el icono de arriba.",
+  "Barra de favoritos",
+  "Debajo de la barra de direcciones. ⇧⌘B la muestra u oculta.",
+  "Menos iconos",
+  "Lo oculto sigue en el menú y en el clic derecho.",
+  "Barra de herramientas",
+  "Personalizar …",
+  "Página de inicio",
+  "La nueva pestaña muestra",
+  "Página de inicio",
+  "Buscador",
+  "La página de inicio muestra",
+  "Búsqueda",
+  "Buscador",
+  "DuckDuckGo",
+  "Bing",
+  "Brave Search",
+  "Ecosia",
+  "Google",
+  "Kagi",
+  "Qwant",
+  "Startpage",
+  "Personalizado",
+  "Sugerencias de búsqueda",
+  "Mostrar dirección",
+  "Solo el sitio",
+  "Dirección completa",
+  "Seguridad y privacidad",
+  "Solo conexiones seguras (HTTPS)",
+  "Las páginas sin cifrar solo se abren tras un aviso. Los dispositivos de la red doméstica quedan excluidos.",
+  "Avisar de sitios peligrosos",
+  "Las direcciones se comprueban solo en este dispositivo.",
+  "Contraseñas",
+  "Rellena tus inicios de sesión con el candado del campo de texto.",
+  "Lunera Vault",
+  "Permisos",
+  "Cámara, micrófono, ubicación, notificaciones.",
+  "Sin permisos guardados.",
+  "Anuncios y rastreadores",
+  "Bloqueador de anuncios",
+  "Bloquea anuncios y rastreadores (uBlock Origin).",
+  "Protección contra rastreo",
+  "Pestañas",
+  "Al iniciar",
+  "Abrir las últimas pestañas",
+  "Nueva pestaña",
+  "Vista previa de pestañas",
+  "Pestañas nuevas desde enlaces",
+  "Clic central o ⌘clic.",
+  "Spaces",
+  "Áreas separadas con pestañas propias. Cambia con ⌃⌘1 a 9.",
+  "Sin spaces.",
+  "Nuevo space …",
+  "Manejo",
+  "Tamaño predeterminado de los sitios web",
+  "Cada sitio se cambia con ⌘Más y ⌘Menos.",
+  "Carpeta de descargas",
+  "/Users/runner/Downloads",
+  "Cambiar …",
+  "Preguntar antes de cada descarga",
+  "Entonces eliges carpeta y nombre cada vez.",
+  "Bloquear solicitudes de notificación",
+  "Los sitios ya permitidos siguen permitidos.",
+  "Buscar con ⇧⌘K",
+  "Abre un campo de búsqueda en medio de la ventana.",
+  "Ahorrar memoria",
+  "Las pestañas sin usar duermen y se recargan al hacer clic. Las pestañas con sonido, texto escrito o fijadas siguen despiertas.",
+  "Suspender tras",
+  "Atajos de teclado",
+  "Ocultar",
+  "Personalizar …",
+  "Nueva pestaña",
+  "⌘T",
+  "Cerrar pestaña",
+  "⌘W",
+  "Reabrir pestaña cerrada",
+  "⇧⌘T",
+  "Nueva ventana",
+  "⌘N",
+  "Nueva ventana privada",
+  "⇧⌘P",
+  "Cerrar ventana",
+  "⇧⌘W",
+  "Salir de Lunera",
+  "⌘Q",
+  "Ajustes",
+  "⌘,",
+  "Recargar",
+  "⌘R",
+  "Recargar sin caché",
+  "⇧⌘R",
+  "Barra de direcciones",
+  "⌘L",
+  "Copiar la dirección de la página",
+  "⌥⇧C",
+  "Buscar",
+  "⌘K",
+  "⌥⌘F",
+  "Pestaña siguiente",
+  "⌃⇥",
+  "⌥⌘→",
+  "Pestaña anterior",
+  "⌃⇧⇥",
+  "⌥⌘←",
+  "Mover pestaña a la izquierda o a la derecha",
+  "⌃⇧⇞",
+  "⌃⇧⇟",
+  "Pestaña 1 a 8",
+  "⌘1",
+  "⌘8",
+  "Última pestaña",
+  "⌘9",
+  "Silenciar pestaña",
+  "⌃M",
+  "Atrás",
+  "⌘←",
+  "⌘[",
+  "Adelante",
+  "⌘→",
+  "⌘]",
+  "Página de inicio",
+  "⌥↖",
+  "Guardar página como favorito",
+  "⌘D",
+  "Mostrar u ocultar la barra de favoritos",
+  "⇧⌘B",
+  "Gestionar favoritos",
+  "⇧⌘O",
+  "Mostrar u ocultar la barra lateral",
+  "⌘B",
+  "Historial",
+  "⇧⌘H",
+  "Descargas",
+  "⌘J",
+  "Borrar datos de navegación",
+  "⇧⌘⌫",
+  "Buscar en la página",
+  "⌘F",
+  "Buscar siguiente",
+  "⌘G",
+  "Buscar anterior",
+  "⇧⌘G",
+  "Guardar página",
+  "⌘S",
+  "Imprimir",
+  "⌘P",
+  "Ver código fuente",
+  "⌘U",
+  "Herramientas para desarrolladores",
+  "⌥⌘I",
+  "Pantalla completa",
+  "⌃⌘F",
+  "Ampliar",
+  "⌘+",
+  "Reducir",
+  "⌘-",
+  "Tamaño real",
+  "⌘0",
+  "Captura de pantalla",
+  "⇧⌘S",
+  "Vista de lectura",
+  "⌥⌘R",
+  "Cambiar de space",
+  "⌃⌘1",
+  "⌃⌘←",
+  "⌃⌘→",
+  "Campo de búsqueda en medio de la ventana",
+  "⇧⌘K",
+  "Abrir Lunera Vault",
+  "⇧⌘L",
+  "Extensiones",
+  "uBlock Origin",
+  "Gestionar …",
+  "Instalar desde archivo …",
+  "Buscar extensiones …",
+  "Datos",
+  "Importar de otro navegador",
+  "Traer favoritos, historial y accesos directos, también desde un archivo.",
+  "Importar …",
+  "Exportar datos",
+  "Guardar favoritos e historial como archivo.",
+  "Exportar …",
+  "Borrar datos de navegación",
+  "Historial, cookies y caché.",
+  "Borrar …",
+  "Borrar al salir",
+  "Borra los datos elegidos cada vez que sales de Lunera.",
+  "Lunera como navegador predeterminado",
+  "Los enlaces de otros programas se abrirán entonces en Lunera.",
+  "Establecer como predeterminado",
+  "Avanzado",
+  "Gestos del ratón",
+  "Mantén el botón derecho y arrastra: a la izquierda atrás, a la derecha adelante, arriba y abajo cambian de pestaña.",
+  "⌘⇥ muestra las pestañas usadas recientemente",
+  "Si no, recorre las pestañas en orden.",
+  "Imagen en imagen al cambiar de pestaña",
+  "Los vídeos en curso siguen en una ventana pequeña.",
+  "Filtros",
+  "Ajustar filtros …",
+  "Resolver direcciones de forma cifrada",
+  "La consulta va cifrada a un proveedor. Ese proveedor ve entonces qué direcciones abres.",
+  "Acerca de",
+  "Lunera Browser 0.9.1",
+  "Gecko 153.8.0",
+  "Novedades",
+  "Idioma",
+  "Se aplica a Lunera y se indica a los sitios como idioma preferido.",
+  "Actualizaciones",
+  "Buscar",
+  "Introducción",
+  "Mostrar",
+  "Informar de un problema",
+  "Prepara un correo a support@lunera.lu con versión y sistema. Lo envías tú.",
+  "Preparar …",
+  "Software",
+  "Gecko",
+  "MPL 2.0",
+  "uBlock Origin",
+  "GPL 3.0",
+  "Hunspell",
+  "MPL 1.1",
+  "Comfortaa",
+  "SIL OFL 1.1",
+  "Listas de advertencia",
+  "HaGeZi Threat Intelligence Feeds",
+  "GPL 3.0",
+  "Online Malicious URL Blocklist (URLhaus)",
+  "CC0 1.0",
+  "uBlock filters – Badware risks",
+  "GPL 3.0",
+  "Listas de filtros",
+  "uBlock filters",
+  "GPL 3.0",
+  "EasyList, EasyPrivacy",
+  "GPL 3.0 / CC BY-SA 3.0",
+  "Peter Lowe’s Ad and tracking server list",
+  "McRae GPL 4.r53",
+  "Diccionarios",
+  "alemán (igerman98, frami)",
+  "GPL 2.0 / 3.0",
+  "inglés (SCOWL)",
+  "SCOWL License",
+  "neerlandés (OpenTaal)",
+  "BSD",
+  "francés (Grammalecte)",
+  "MPL 2.0",
+  "español (RLA-ES)",
+  "MPL 1.1",
+  "polaco (SJP.pl)",
+  "Apache 2.0",
+  "checo (LibreOffice)",
+  "GPL 2.0",
+  "Licencias",
+  "Mostrar"
+ ],
+ "tasten": [
+  [
+   "Nueva pestaña",
+   "⌘T"
+  ],
+  [
+   "Cerrar pestaña",
+   "⌘W"
+  ],
+  [
+   "Reabrir pestaña cerrada",
+   "⇧⌘T"
+  ],
+  [
+   "Nueva ventana",
+   "⌘N"
+  ],
+  [
+   "Nueva ventana privada",
+   "⇧⌘P"
+  ],
+  [
+   "Cerrar ventana",
+   "⇧⌘W"
+  ],
+  [
+   "Salir de Lunera",
+   "⌘Q"
+  ],
+  [
+   "Ajustes",
+   "⌘,"
+  ],
+  [
+   "Recargar",
+   "⌘R"
+  ],
+  [
+   "Recargar sin caché",
+   "⇧⌘R"
+  ],
+  [
+   "Barra de direcciones",
+   "⌘L"
+  ],
+  [
+   "Copiar la dirección de la página",
+   "⌥⇧C"
+  ],
+  [
+   "Buscar",
+   "⌘K",
+   "⌥⌘F"
+  ],
+  [
+   "Pestaña siguiente",
+   "⌃⇥",
+   "⌥⌘→"
+  ],
+  [
+   "Pestaña anterior",
+   "⌃⇧⇥",
+   "⌥⌘←"
+  ],
+  [
+   "Mover pestaña a la izquierda o a la derecha",
+   "⌃⇧⇞",
+   "⌃⇧⇟"
+  ],
+  [
+   "Pestaña 1 a 8",
+   "⌘1",
+   "⌘8"
+  ],
+  [
+   "Última pestaña",
+   "⌘9"
+  ],
+  [
+   "Silenciar pestaña",
+   "⌃M"
+  ],
+  [
+   "Atrás",
+   "⌘←",
+   "⌘["
+  ],
+  [
+   "Adelante",
+   "⌘→",
+   "⌘]"
+  ],
+  [
+   "Página de inicio",
+   "⌥↖"
+  ],
+  [
+   "Guardar página como favorito",
+   "⌘D"
+  ],
+  [
+   "Mostrar u ocultar la barra de favoritos",
+   "⇧⌘B"
+  ],
+  [
+   "Gestionar favoritos",
+   "⇧⌘O"
+  ],
+  [
+   "Mostrar u ocultar la barra lateral",
+   "⌘B"
+  ],
+  [
+   "Historial",
+   "⇧⌘H"
+  ],
+  [
+   "Descargas",
+   "⌘J"
+  ],
+  [
+   "Borrar datos de navegación",
+   "⇧⌘⌫"
+  ],
+  [
+   "Buscar en la página",
+   "⌘F"
+  ],
+  [
+   "Buscar siguiente",
+   "⌘G"
+  ],
+  [
+   "Buscar anterior",
+   "⇧⌘G"
+  ],
+  [
+   "Guardar página",
+   "⌘S"
+  ],
+  [
+   "Imprimir",
+   "⌘P"
+  ],
+  [
+   "Ver código fuente",
+   "⌘U"
+  ],
+  [
+   "Herramientas para desarrolladores",
+   "⌥⌘I"
+  ],
+  [
+   "Pantalla completa",
+   "⌃⌘F"
+  ],
+  [
+   "Ampliar",
+   "⌘+"
+  ],
+  [
+   "Reducir",
+   "⌘-"
+  ],
+  [
+   "Tamaño real",
+   "⌘0"
+  ],
+  [
+   "Captura de pantalla",
+   "⇧⌘S"
+  ],
+  [
+   "Vista de lectura",
+   "⌥⌘R"
+  ],
+  [
+   "Cambiar de space",
+   "⌃⌘1",
+   "⌃⌘←",
+   "⌃⌘→"
+  ],
+  [
+   "Campo de búsqueda en medio de la ventana",
+   "⇧⌘K"
+  ],
+  [
+   "Abrir Lunera Vault",
+   "⇧⌘L"
+  ]
+ ]
+}

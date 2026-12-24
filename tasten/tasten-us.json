@@ -1,0 +1,1312 @@
+[
+ {
+  "name": "kein Kuerzel auf einer Systemtaste",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "eigene Kuerzel sonst frei",
+  "ok": true,
+  "info": "{'spotlight': 'Ctrl+Shift+K', 'space': 'Control+Ctrl+{n}', 'spacePrev': 'Control+Ctrl+Left', 'spaceNext': 'Control+Ctrl+Right'}"
+ },
+ {
+  "name": "Seite Ctrl+Alt+I key_toggleToolbox",
+  "ok": true,
+  "info": "['key_toggleToolbox', 'I']"
+ },
+ {
+  "name": "Seite F12 key_toggleToolboxF12",
+  "ok": true,
+  "info": "['key_toggleToolboxF12']"
+ },
+ {
+  "name": "Seite Ctrl+Alt+Shift+I key_browserToolbox",
+  "ok": true,
+  "info": "['key_browserToolbox', 'I']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+J key_browserConsole",
+  "ok": true,
+  "info": "['key_browserConsole', 'J']"
+ },
+ {
+  "name": "Seite Ctrl+Alt+M key_responsiveDesignMode",
+  "ok": true,
+  "info": "['key_responsiveDesignMode', 'M']"
+ },
+ {
+  "name": "Seite Ctrl+Alt+C key_inspector",
+  "ok": true,
+  "info": "['key_inspector', 'C']"
+ },
+ {
+  "name": "Seite Ctrl+Alt+K key_webconsole",
+  "ok": true,
+  "info": "['key_webconsole', 'K']"
+ },
+ {
+  "name": "Seite Ctrl+Alt+Z key_jsdebugger",
+  "ok": true,
+  "info": "['key_jsdebugger', 'Z']"
+ },
+ {
+  "name": "Seite Ctrl+Alt+E key_netmonitor",
+  "ok": true,
+  "info": "['key_netmonitor', 'E']"
+ },
+ {
+  "name": "Seite Shift+F7 key_styleeditor",
+  "ok": true,
+  "info": "['key_styleeditor']"
+ },
+ {
+  "name": "Seite Shift+F5 key_performance",
+  "ok": true,
+  "info": "['key_performance']"
+ },
+ {
+  "name": "Seite Shift+F9 key_storage",
+  "ok": true,
+  "info": "['key_storage']"
+ },
+ {
+  "name": "Seite Ctrl+Alt+W key_dom",
+  "ok": true,
+  "info": "['key_dom', 'W']"
+ },
+ {
+  "name": "Seite Shift+F12 key_accessibility",
+  "ok": true,
+  "info": "['key_accessibility']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+C key_inspectorMac",
+  "ok": true,
+  "info": "['key_inspectorMac', 'C']"
+ },
+ {
+  "name": "Seite Ctrl+N key_newNavigator",
+  "ok": true,
+  "info": "['cmd_newNavigator', 'key_newNavigator']"
+ },
+ {
+  "name": "Seite Ctrl+T key_newNavigatorTab",
+  "ok": true,
+  "info": "['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']"
+ },
+ {
+  "name": "Seite Ctrl+L focusURLBar",
+  "ok": true,
+  "info": "['Browser:OpenLocation', 'focusURLBar']"
+ },
+ {
+  "name": "Seite Ctrl+K key_search",
+  "ok": true,
+  "info": "['Tools:Search', 'key_search']"
+ },
+ {
+  "name": "Seite Ctrl+Alt+F key_search2",
+  "ok": true,
+  "info": "['Tools:Search', 'key_search2']"
+ },
+ {
+  "name": "Seite Ctrl+J key_openDownloads",
+  "ok": true,
+  "info": "['Tools:Downloads', 'key_openDownloads']"
+ },
+ {
+  "name": "Seite Ctrl+Comma key_lumenSettings",
+  "ok": true,
+  "info": "['Lumen:Settings', 'key_lumenSettings']"
+ },
+ {
+  "name": "Seite Alt+Shift+C key_lumenCopyAddress",
+  "ok": true,
+  "info": "['Lumen:CopyAddress', 'key_lumenCopyAddress']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+A key_openAddons",
+  "ok": true,
+  "info": "['Tools:Addons', 'key_openAddons']"
+ },
+ {
+  "name": "Seite Ctrl+O openFileKb",
+  "ok": true,
+  "info": "['Browser:OpenFile', 'openFileKb']"
+ },
+ {
+  "name": "Seite Ctrl+S key_savePage",
+  "ok": true,
+  "info": "['Browser:SavePage', 'key_savePage']"
+ },
+ {
+  "name": "Seite Ctrl+P printKb",
+  "ok": true,
+  "info": "['cmd_print', 'printKb']"
+ },
+ {
+  "name": "Seite Ctrl+W key_close",
+  "ok": true,
+  "info": "['cmd_close', 'key_close']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+W key_closeWindow",
+  "ok": true,
+  "info": "['cmd_closeWindow', 'key_closeWindow']"
+ },
+ {
+  "name": "Seite Control+M key_toggleMute",
+  "ok": true,
+  "info": "['cmd_toggleMute', 'key_toggleMute']"
+ },
+ {
+  "name": "Seite Alt+Home goHome",
+  "ok": true,
+  "info": "['goHome']"
+ },
+ {
+  "name": "Seite F5 key_reload2",
+  "ok": true,
+  "info": "['Browser:Reload', 'key_reload2']"
+ },
+ {
+  "name": "Seite Ctrl+Y showAllHistoryKb",
+  "ok": true,
+  "info": "['Browser:ShowAllHistory', 'showAllHistoryKb']"
+ },
+ {
+  "name": "Seite Ctrl+Control+F key_enterFullScreen",
+  "ok": true,
+  "info": "['View:FullScreen', 'key_enterFullScreen']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+F key_enterFullScreen_old",
+  "ok": true,
+  "info": "['View:FullScreen', 'key_enterFullScreen_old']"
+ },
+ {
+  "name": "Seite Ctrl+Alt+Shift+] key_togglePictureInPicture",
+  "ok": true,
+  "info": "['View:PictureInPicture']"
+ },
+ {
+  "name": "Seite Ctrl+R key_reload",
+  "ok": true,
+  "info": "['Browser:Reload', 'key_reload']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+R key_reload_skip_cache",
+  "ok": true,
+  "info": "['Browser:ReloadSkipCache', 'key_reload_skip_cache']"
+ },
+ {
+  "name": "Seite Shift+Escape key_aboutProcesses",
+  "ok": true,
+  "info": "['View:AboutProcesses', 'key_aboutProcesses']"
+ },
+ {
+  "name": "Seite Ctrl+U key_viewSource",
+  "ok": true,
+  "info": "['View:PageSource', 'key_viewSource']"
+ },
+ {
+  "name": "Seite Ctrl+Alt+U key_viewSourceSafari",
+  "ok": true,
+  "info": "['View:PageSource', 'key_viewSourceSafari']"
+ },
+ {
+  "name": "Seite Ctrl+I key_viewInfo",
+  "ok": true,
+  "info": "['View:PageInfo', 'key_viewInfo']"
+ },
+ {
+  "name": "Seite Ctrl+F key_find",
+  "ok": true,
+  "info": "['cmd_find', 'key_find']"
+ },
+ {
+  "name": "Seite Ctrl+G key_findAgain",
+  "ok": true,
+  "info": "['cmd_findAgain', 'key_findAgain']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+G key_findPrevious",
+  "ok": true,
+  "info": "['cmd_findPrevious', 'key_findPrevious']"
+ },
+ {
+  "name": "Seite Ctrl+E key_findSelection",
+  "ok": true,
+  "info": "['cmd_findSelection', 'key_findSelection']"
+ },
+ {
+  "name": "Seite F3 key_findAgain2",
+  "ok": true,
+  "info": "['cmd_findAgain', 'key_findAgain2']"
+ },
+ {
+  "name": "Seite Shift+F3 key_findPrevious2",
+  "ok": true,
+  "info": "['cmd_findPrevious', 'key_findPrevious2']"
+ },
+ {
+  "name": "Seite Ctrl+D addBookmarkAsKb",
+  "ok": true,
+  "info": "['Browser:AddBookmarkAs', 'addBookmarkAsKb']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+D bookmarkAllTabsKb",
+  "ok": true,
+  "info": "['bookmarkAllTabsKb', 'D']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+O manBookmarkKb",
+  "ok": true,
+  "info": "['Browser:ShowAllBookmarks', 'manBookmarkKb']"
+ },
+ {
+  "name": "Seite Ctrl+B viewBookmarksSidebarKb",
+  "ok": true,
+  "info": "['viewBookmarksSidebarKb', 'B']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+B viewBookmarksToolbarKb",
+  "ok": true,
+  "info": "['viewBookmarksToolbarKb', 'B']"
+ },
+ {
+  "name": "Seite Control+X viewGenaiChatSidebarKb",
+  "ok": true,
+  "info": "['viewGenaiChatSidebarKb', 'X']"
+ },
+ {
+  "name": "Seite Control+U viewOpenTabsSidebarKb",
+  "ok": true,
+  "info": "['viewOpenTabsSidebarKb', 'U']"
+ },
+ {
+  "name": "Seite Control+Z toggleSidebarKb",
+  "ok": true,
+  "info": "['toggleSidebarKb', 'Z']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+H key_gotoHistory",
+  "ok": true,
+  "info": "['key_gotoHistory', 'H']"
+ },
+ {
+  "name": "Seite Ctrl+Minus key_fullZoomReduce",
+  "ok": true,
+  "info": "['cmd_fullZoomReduce', 'key_fullZoomReduce']"
+ },
+ {
+  "name": "Seite Ctrl+Plus key_fullZoomEnlarge",
+  "ok": true,
+  "info": "['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']"
+ },
+ {
+  "name": "Seite Control+Shift+Tab key_showAllTabs",
+  "ok": false,
+  "info": "[]"
+ },
+ {
+  "name": "Seite Ctrl+Shift+P key_privatebrowsing",
+  "ok": true,
+  "info": "['Tools:PrivateBrowsing', 'key_privatebrowsing']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+S key_screenshot",
+  "ok": true,
+  "info": "['Browser:Screenshot', 'key_screenshot']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+Backspace key_sanitize_mac",
+  "ok": true,
+  "info": "['Tools:Sanitize', 'key_sanitize_mac']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession",
+  "ok": true,
+  "info": "['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']"
+ },
+ {
+  "name": "Seite Ctrl+Shift+N key_undoCloseWindow",
+  "ok": true,
+  "info": "['History:UndoCloseWindow', 'key_undoCloseWindow']"
+ },
+ {
+  "name": "Seite Ctrl+1 key_selectTab1",
+  "ok": true,
+  "info": "['key_selectTab1', '1']"
+ },
+ {
+  "name": "Seite Ctrl+2 key_selectTab2",
+  "ok": true,
+  "info": "['key_selectTab2', '2']"
+ },
+ {
+  "name": "Seite Ctrl+3 key_selectTab3",
+  "ok": true,
+  "info": "['key_selectTab3', '3']"
+ },
+ {
+  "name": "Seite Ctrl+4 key_selectTab4",
+  "ok": true,
+  "info": "['key_selectTab4', '4']"
+ },
+ {
+  "name": "Seite Ctrl+5 key_selectTab5",
+  "ok": true,
+  "info": "['key_selectTab5', '5']"
+ },
+ {
+  "name": "Seite Ctrl+6 key_selectTab6",
+  "ok": true,
+  "info": "['key_selectTab6', '6']"
+ },
+ {
+  "name": "Seite Ctrl+7 key_selectTab7",
+  "ok": true,
+  "info": "['key_selectTab7', '7']"
+ },
+ {
+  "name": "Seite Ctrl+8 key_selectTab8",
+  "ok": true,
+  "info": "['key_selectTab8', '8']"
+ },
+ {
+  "name": "Seite Ctrl+9 key_selectLastTab",
+  "ok": true,
+  "info": "['key_selectLastTab', '9']"
+ },
+ {
+  "name": "Textfeld Ctrl+Alt+I key_toggleToolbox",
+  "ok": true,
+  "info": "['key_toggleToolbox', 'I']"
+ },
+ {
+  "name": "Textfeld F12 key_toggleToolboxF12",
+  "ok": true,
+  "info": "['key_toggleToolboxF12']"
+ },
+ {
+  "name": "Textfeld Ctrl+Alt+Shift+I key_browserToolbox",
+  "ok": true,
+  "info": "['key_browserToolbox', 'I']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+J key_browserConsole",
+  "ok": true,
+  "info": "['key_browserConsole', 'J']"
+ },
+ {
+  "name": "Textfeld Ctrl+Alt+M key_responsiveDesignMode",
+  "ok": true,
+  "info": "['key_responsiveDesignMode', 'M']"
+ },
+ {
+  "name": "Textfeld Ctrl+Alt+C key_inspector",
+  "ok": true,
+  "info": "['key_inspector', 'C']"
+ },
+ {
+  "name": "Textfeld Ctrl+Alt+K key_webconsole",
+  "ok": true,
+  "info": "['key_webconsole', 'K']"
+ },
+ {
+  "name": "Textfeld Ctrl+Alt+Z key_jsdebugger",
+  "ok": true,
+  "info": "['key_jsdebugger', 'Z']"
+ },
+ {
+  "name": "Textfeld Ctrl+Alt+E key_netmonitor",
+  "ok": true,
+  "info": "['key_netmonitor', 'E']"
+ },
+ {
+  "name": "Textfeld Shift+F7 key_styleeditor",
+  "ok": true,
+  "info": "['key_styleeditor']"
+ },
+ {
+  "name": "Textfeld Shift+F5 key_performance",
+  "ok": true,
+  "info": "['key_performance']"
+ },
+ {
+  "name": "Textfeld Shift+F9 key_storage",
+  "ok": true,
+  "info": "['key_storage']"
+ },
+ {
+  "name": "Textfeld Ctrl+Alt+W key_dom",
+  "ok": true,
+  "info": "['key_dom', 'W']"
+ },
+ {
+  "name": "Textfeld Shift+F12 key_accessibility",
+  "ok": true,
+  "info": "['key_accessibility']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+C key_inspectorMac",
+  "ok": true,
+  "info": "['key_inspectorMac', 'C']"
+ },
+ {
+  "name": "Textfeld Ctrl+N key_newNavigator",
+  "ok": true,
+  "info": "['cmd_newNavigator', 'key_newNavigator']"
+ },
+ {
+  "name": "Textfeld Ctrl+T key_newNavigatorTab",
+  "ok": true,
+  "info": "['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']"
+ },
+ {
+  "name": "Textfeld Ctrl+L focusURLBar",
+  "ok": true,
+  "info": "['Browser:OpenLocation', 'focusURLBar']"
+ },
+ {
+  "name": "Textfeld Ctrl+K key_search",
+  "ok": true,
+  "info": "['Tools:Search', 'key_search']"
+ },
+ {
+  "name": "Textfeld Ctrl+Alt+F key_search2",
+  "ok": true,
+  "info": "['Tools:Search', 'key_search2']"
+ },
+ {
+  "name": "Textfeld Ctrl+J key_openDownloads",
+  "ok": true,
+  "info": "['Tools:Downloads', 'key_openDownloads']"
+ },
+ {
+  "name": "Textfeld Ctrl+Comma key_lumenSettings",
+  "ok": true,
+  "info": "['Lumen:Settings', 'key_lumenSettings']"
+ },
+ {
+  "name": "Textfeld Alt+Shift+C key_lumenCopyAddress",
+  "ok": true,
+  "info": "['Lumen:CopyAddress', 'key_lumenCopyAddress']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+A key_openAddons",
+  "ok": true,
+  "info": "['Tools:Addons', 'key_openAddons']"
+ },
+ {
+  "name": "Textfeld Ctrl+O openFileKb",
+  "ok": true,
+  "info": "['Browser:OpenFile', 'openFileKb']"
+ },
+ {
+  "name": "Textfeld Ctrl+S key_savePage",
+  "ok": true,
+  "info": "['Browser:SavePage', 'key_savePage']"
+ },
+ {
+  "name": "Textfeld Ctrl+P printKb",
+  "ok": true,
+  "info": "['cmd_print', 'printKb']"
+ },
+ {
+  "name": "Textfeld Ctrl+W key_close",
+  "ok": true,
+  "info": "['cmd_close', 'key_close']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+W key_closeWindow",
+  "ok": true,
+  "info": "['cmd_closeWindow', 'key_closeWindow']"
+ },
+ {
+  "name": "Textfeld Control+M key_toggleMute",
+  "ok": true,
+  "info": "['cmd_toggleMute', 'key_toggleMute']"
+ },
+ {
+  "name": "Textfeld F5 key_reload2",
+  "ok": true,
+  "info": "['Browser:Reload', 'key_reload2']"
+ },
+ {
+  "name": "Textfeld Ctrl+Y showAllHistoryKb",
+  "ok": true,
+  "info": "['Browser:ShowAllHistory', 'showAllHistoryKb']"
+ },
+ {
+  "name": "Textfeld Ctrl+Control+F key_enterFullScreen",
+  "ok": true,
+  "info": "['View:FullScreen', 'key_enterFullScreen']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+F key_enterFullScreen_old",
+  "ok": true,
+  "info": "['View:FullScreen', 'key_enterFullScreen_old']"
+ },
+ {
+  "name": "Textfeld Ctrl+Alt+Shift+] key_togglePictureInPicture",
+  "ok": true,
+  "info": "['View:PictureInPicture']"
+ },
+ {
+  "name": "Textfeld Ctrl+R key_reload",
+  "ok": true,
+  "info": "['Browser:Reload', 'key_reload']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+R key_reload_skip_cache",
+  "ok": true,
+  "info": "['Browser:ReloadSkipCache', 'key_reload_skip_cache']"
+ },
+ {
+  "name": "Textfeld Ctrl+U key_viewSource",
+  "ok": true,
+  "info": "['View:PageSource', 'key_viewSource']"
+ },
+ {
+  "name": "Textfeld Ctrl+Alt+U key_viewSourceSafari",
+  "ok": true,
+  "info": "['View:PageSource', 'key_viewSourceSafari']"
+ },
+ {
+  "name": "Textfeld Ctrl+I key_viewInfo",
+  "ok": true,
+  "info": "['View:PageInfo', 'key_viewInfo']"
+ },
+ {
+  "name": "Textfeld Ctrl+F key_find",
+  "ok": true,
+  "info": "['cmd_find', 'key_find']"
+ },
+ {
+  "name": "Textfeld Ctrl+G key_findAgain",
+  "ok": true,
+  "info": "['cmd_findAgain', 'key_findAgain']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+G key_findPrevious",
+  "ok": true,
+  "info": "['cmd_findPrevious', 'key_findPrevious']"
+ },
+ {
+  "name": "Textfeld Ctrl+E key_findSelection",
+  "ok": true,
+  "info": "['cmd_findSelection', 'key_findSelection']"
+ },
+ {
+  "name": "Textfeld F3 key_findAgain2",
+  "ok": true,
+  "info": "['cmd_findAgain', 'key_findAgain2']"
+ },
+ {
+  "name": "Textfeld Shift+F3 key_findPrevious2",
+  "ok": true,
+  "info": "['cmd_findPrevious', 'key_findPrevious2']"
+ },
+ {
+  "name": "Textfeld Ctrl+D addBookmarkAsKb",
+  "ok": true,
+  "info": "['Browser:AddBookmarkAs', 'addBookmarkAsKb']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+D bookmarkAllTabsKb",
+  "ok": true,
+  "info": "['bookmarkAllTabsKb', 'D']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+O manBookmarkKb",
+  "ok": true,
+  "info": "['Browser:ShowAllBookmarks', 'manBookmarkKb']"
+ },
+ {
+  "name": "Textfeld Ctrl+B viewBookmarksSidebarKb",
+  "ok": true,
+  "info": "['viewBookmarksSidebarKb', 'B']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+B viewBookmarksToolbarKb",
+  "ok": true,
+  "info": "['viewBookmarksToolbarKb', 'B']"
+ },
+ {
+  "name": "Textfeld Control+X viewGenaiChatSidebarKb",
+  "ok": true,
+  "info": "['viewGenaiChatSidebarKb', 'X']"
+ },
+ {
+  "name": "Textfeld Control+U viewOpenTabsSidebarKb",
+  "ok": true,
+  "info": "['viewOpenTabsSidebarKb', 'U']"
+ },
+ {
+  "name": "Textfeld Control+Z toggleSidebarKb",
+  "ok": true,
+  "info": "['toggleSidebarKb', 'Z']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+H key_gotoHistory",
+  "ok": true,
+  "info": "['key_gotoHistory', 'H']"
+ },
+ {
+  "name": "Textfeld Ctrl+Minus key_fullZoomReduce",
+  "ok": true,
+  "info": "['cmd_fullZoomReduce', 'key_fullZoomReduce']"
+ },
+ {
+  "name": "Textfeld Ctrl+Plus key_fullZoomEnlarge",
+  "ok": true,
+  "info": "['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']"
+ },
+ {
+  "name": "Textfeld Control+Shift+Tab key_showAllTabs",
+  "ok": false,
+  "info": "[]"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+P key_privatebrowsing",
+  "ok": true,
+  "info": "['Tools:PrivateBrowsing', 'key_privatebrowsing']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+S key_screenshot",
+  "ok": true,
+  "info": "['Browser:Screenshot', 'key_screenshot']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession",
+  "ok": true,
+  "info": "['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']"
+ },
+ {
+  "name": "Textfeld Ctrl+Shift+N key_undoCloseWindow",
+  "ok": true,
+  "info": "['History:UndoCloseWindow', 'key_undoCloseWindow']"
+ },
+ {
+  "name": "Textfeld Ctrl+1 key_selectTab1",
+  "ok": true,
+  "info": "['key_selectTab1', '1']"
+ },
+ {
+  "name": "Textfeld Ctrl+2 key_selectTab2",
+  "ok": true,
+  "info": "['key_selectTab2', '2']"
+ },
+ {
+  "name": "Textfeld Ctrl+3 key_selectTab3",
+  "ok": true,
+  "info": "['key_selectTab3', '3']"
+ },
+ {
+  "name": "Textfeld Ctrl+4 key_selectTab4",
+  "ok": true,
+  "info": "['key_selectTab4', '4']"
+ },
+ {
+  "name": "Textfeld Ctrl+5 key_selectTab5",
+  "ok": true,
+  "info": "['key_selectTab5', '5']"
+ },
+ {
+  "name": "Textfeld Ctrl+6 key_selectTab6",
+  "ok": true,
+  "info": "['key_selectTab6', '6']"
+ },
+ {
+  "name": "Textfeld Ctrl+7 key_selectTab7",
+  "ok": true,
+  "info": "['key_selectTab7', '7']"
+ },
+ {
+  "name": "Textfeld Ctrl+8 key_selectTab8",
+  "ok": true,
+  "info": "['key_selectTab8', '8']"
+ },
+ {
+  "name": "Textfeld Ctrl+9 key_selectLastTab",
+  "ok": true,
+  "info": "['key_selectLastTab', '9']"
+ },
+ {
+  "name": "Textfeld unveraendert",
+  "ok": true,
+  "info": "abc"
+ },
+ {
+  "name": "Adressleiste Ctrl+Alt+I key_toggleToolbox",
+  "ok": true,
+  "info": "['key_toggleToolbox', 'I']"
+ },
+ {
+  "name": "Adressleiste F12 key_toggleToolboxF12",
+  "ok": true,
+  "info": "['key_toggleToolboxF12']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Alt+Shift+I key_browserToolbox",
+  "ok": true,
+  "info": "['key_browserToolbox', 'I']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+J key_browserConsole",
+  "ok": true,
+  "info": "['key_browserConsole', 'J']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Alt+M key_responsiveDesignMode",
+  "ok": true,
+  "info": "['key_responsiveDesignMode', 'M']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Alt+C key_inspector",
+  "ok": true,
+  "info": "['key_inspector', 'C']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Alt+K key_webconsole",
+  "ok": true,
+  "info": "['key_webconsole', 'K']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Alt+Z key_jsdebugger",
+  "ok": true,
+  "info": "['key_jsdebugger', 'Z']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Alt+E key_netmonitor",
+  "ok": true,
+  "info": "['key_netmonitor', 'E']"
+ },
+ {
+  "name": "Adressleiste Shift+F7 key_styleeditor",
+  "ok": true,
+  "info": "['key_styleeditor']"
+ },
+ {
+  "name": "Adressleiste Shift+F5 key_performance",
+  "ok": true,
+  "info": "['key_performance']"
+ },
+ {
+  "name": "Adressleiste Shift+F9 key_storage",
+  "ok": true,
+  "info": "['key_storage']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Alt+W key_dom",
+  "ok": true,
+  "info": "['key_dom', 'W']"
+ },
+ {
+  "name": "Adressleiste Shift+F12 key_accessibility",
+  "ok": true,
+  "info": "['key_accessibility']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+C key_inspectorMac",
+  "ok": true,
+  "info": "['key_inspectorMac', 'C']"
+ },
+ {
+  "name": "Adressleiste Ctrl+N key_newNavigator",
+  "ok": true,
+  "info": "['cmd_newNavigator', 'key_newNavigator']"
+ },
+ {
+  "name": "Adressleiste Ctrl+T key_newNavigatorTab",
+  "ok": true,
+  "info": "['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']"
+ },
+ {
+  "name": "Adressleiste Ctrl+L focusURLBar",
+  "ok": true,
+  "info": "['Browser:OpenLocation', 'focusURLBar']"
+ },
+ {
+  "name": "Adressleiste Ctrl+K key_search",
+  "ok": true,
+  "info": "['Tools:Search', 'key_search']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Alt+F key_search2",
+  "ok": true,
+  "info": "['Tools:Search', 'key_search2']"
+ },
+ {
+  "name": "Adressleiste Ctrl+J key_openDownloads",
+  "ok": true,
+  "info": "['Tools:Downloads', 'key_openDownloads']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Comma key_lumenSettings",
+  "ok": true,
+  "info": "['Lumen:Settings', 'key_lumenSettings']"
+ },
+ {
+  "name": "Adressleiste Alt+Shift+C key_lumenCopyAddress",
+  "ok": false,
+  "info": "[]"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+A key_openAddons",
+  "ok": true,
+  "info": "['Tools:Addons', 'key_openAddons']"
+ },
+ {
+  "name": "Adressleiste Ctrl+O openFileKb",
+  "ok": true,
+  "info": "['Browser:OpenFile', 'openFileKb']"
+ },
+ {
+  "name": "Adressleiste Ctrl+S key_savePage",
+  "ok": true,
+  "info": "['Browser:SavePage', 'key_savePage']"
+ },
+ {
+  "name": "Adressleiste Ctrl+P printKb",
+  "ok": true,
+  "info": "['cmd_print', 'printKb']"
+ },
+ {
+  "name": "Adressleiste Ctrl+W key_close",
+  "ok": true,
+  "info": "['cmd_close', 'key_close']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+W key_closeWindow",
+  "ok": true,
+  "info": "['cmd_closeWindow', 'key_closeWindow']"
+ },
+ {
+  "name": "Adressleiste Control+M key_toggleMute",
+  "ok": true,
+  "info": "['cmd_toggleMute', 'key_toggleMute']"
+ },
+ {
+  "name": "Adressleiste F5 key_reload2",
+  "ok": true,
+  "info": "['Browser:Reload', 'key_reload2']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Y showAllHistoryKb",
+  "ok": true,
+  "info": "['Browser:ShowAllHistory', 'showAllHistoryKb']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Control+F key_enterFullScreen",
+  "ok": true,
+  "info": "['View:FullScreen', 'key_enterFullScreen']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+F key_enterFullScreen_old",
+  "ok": true,
+  "info": "['View:FullScreen', 'key_enterFullScreen_old']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Alt+Shift+] key_togglePictureInPicture",
+  "ok": true,
+  "info": "['View:PictureInPicture']"
+ },
+ {
+  "name": "Adressleiste Ctrl+R key_reload",
+  "ok": true,
+  "info": "['Browser:Reload', 'key_reload']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+R key_reload_skip_cache",
+  "ok": true,
+  "info": "['Browser:ReloadSkipCache', 'key_reload_skip_cache']"
+ },
+ {
+  "name": "Adressleiste Ctrl+U key_viewSource",
+  "ok": true,
+  "info": "['View:PageSource', 'key_viewSource']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Alt+U key_viewSourceSafari",
+  "ok": true,
+  "info": "['View:PageSource', 'key_viewSourceSafari']"
+ },
+ {
+  "name": "Adressleiste Ctrl+I key_viewInfo",
+  "ok": true,
+  "info": "['View:PageInfo', 'key_viewInfo']"
+ },
+ {
+  "name": "Adressleiste Ctrl+F key_find",
+  "ok": true,
+  "info": "['cmd_find', 'key_find']"
+ },
+ {
+  "name": "Adressleiste Ctrl+G key_findAgain",
+  "ok": true,
+  "info": "['cmd_findAgain', 'key_findAgain']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+G key_findPrevious",
+  "ok": true,
+  "info": "['cmd_findPrevious', 'key_findPrevious']"
+ },
+ {
+  "name": "Adressleiste Ctrl+E key_findSelection",
+  "ok": true,
+  "info": "['cmd_findSelection', 'key_findSelection']"
+ },
+ {
+  "name": "Adressleiste F3 key_findAgain2",
+  "ok": true,
+  "info": "['cmd_findAgain', 'key_findAgain2']"
+ },
+ {
+  "name": "Adressleiste Shift+F3 key_findPrevious2",
+  "ok": true,
+  "info": "['cmd_findPrevious', 'key_findPrevious2']"
+ },
+ {
+  "name": "Adressleiste Ctrl+D addBookmarkAsKb",
+  "ok": true,
+  "info": "['Browser:AddBookmarkAs', 'addBookmarkAsKb']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+D bookmarkAllTabsKb",
+  "ok": true,
+  "info": "['bookmarkAllTabsKb', 'D']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+O manBookmarkKb",
+  "ok": true,
+  "info": "['Browser:ShowAllBookmarks', 'manBookmarkKb']"
+ },
+ {
+  "name": "Adressleiste Ctrl+B viewBookmarksSidebarKb",
+  "ok": true,
+  "info": "['viewBookmarksSidebarKb', 'B']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+B viewBookmarksToolbarKb",
+  "ok": true,
+  "info": "['viewBookmarksToolbarKb', 'B']"
+ },
+ {
+  "name": "Adressleiste Control+X viewGenaiChatSidebarKb",
+  "ok": true,
+  "info": "['viewGenaiChatSidebarKb', 'X']"
+ },
+ {
+  "name": "Adressleiste Control+U viewOpenTabsSidebarKb",
+  "ok": true,
+  "info": "['viewOpenTabsSidebarKb', 'U']"
+ },
+ {
+  "name": "Adressleiste Control+Z toggleSidebarKb",
+  "ok": true,
+  "info": "['toggleSidebarKb', 'Z']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+H key_gotoHistory",
+  "ok": true,
+  "info": "['key_gotoHistory', 'H']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Minus key_fullZoomReduce",
+  "ok": true,
+  "info": "['cmd_fullZoomReduce', 'key_fullZoomReduce']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Plus key_fullZoomEnlarge",
+  "ok": true,
+  "info": "['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']"
+ },
+ {
+  "name": "Adressleiste Control+Shift+Tab key_showAllTabs",
+  "ok": false,
+  "info": "[]"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+P key_privatebrowsing",
+  "ok": true,
+  "info": "['Tools:PrivateBrowsing', 'key_privatebrowsing']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+S key_screenshot",
+  "ok": true,
+  "info": "['Browser:Screenshot', 'key_screenshot']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession",
+  "ok": true,
+  "info": "['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']"
+ },
+ {
+  "name": "Adressleiste Ctrl+Shift+N key_undoCloseWindow",
+  "ok": true,
+  "info": "['History:UndoCloseWindow', 'key_undoCloseWindow']"
+ },
+ {
+  "name": "Adressleiste Ctrl+1 key_selectTab1",
+  "ok": true,
+  "info": "['key_selectTab1', '1']"
+ },
+ {
+  "name": "Adressleiste Ctrl+2 key_selectTab2",
+  "ok": true,
+  "info": "['key_selectTab2', '2']"
+ },
+ {
+  "name": "Adressleiste Ctrl+3 key_selectTab3",
+  "ok": true,
+  "info": "['key_selectTab3', '3']"
+ },
+ {
+  "name": "Adressleiste Ctrl+4 key_selectTab4",
+  "ok": true,
+  "info": "['key_selectTab4', '4']"
+ },
+ {
+  "name": "Adressleiste Ctrl+5 key_selectTab5",
+  "ok": true,
+  "info": "['key_selectTab5', '5']"
+ },
+ {
+  "name": "Adressleiste Ctrl+6 key_selectTab6",
+  "ok": true,
+  "info": "['key_selectTab6', '6']"
+ },
+ {
+  "name": "Adressleiste Ctrl+7 key_selectTab7",
+  "ok": true,
+  "info": "['key_selectTab7', '7']"
+ },
+ {
+  "name": "Adressleiste Ctrl+8 key_selectTab8",
+  "ok": true,
+  "info": "['key_selectTab8', '8']"
+ },
+ {
+  "name": "Adressleiste Ctrl+9 key_selectLastTab",
+  "ok": true,
+  "info": "['key_selectLastTab', '9']"
+ },
+ {
+  "name": "Gegenprobe: x kommt im Textfeld an",
+  "ok": false,
+  "info": "['abc', 't', False, '']"
+ },
+ {
+  "name": "⌥ schreibt Zeichen",
+  "ok": false,
+  "info": "['abc', ['abc', 't', False, '']]"
+ },
+ {
+  "name": "Seite: Suchfeld auf",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Seite: Suchfeld zu",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Seite: Control Q bleibt frei",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Textfeld: Suchfeld auf",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Textfeld: Suchfeld zu",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Textfeld: Control Q bleibt frei",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Adressleiste: Suchfeld auf",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Adressleiste: Suchfeld zu",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Adressleiste: Control Q bleibt frei",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Seite: Vault oeffnet",
+  "ok": true,
+  "info": "[3, 'http://127.0.0.1:49516/', ['customizationui-widget-panel']]"
+ },
+ {
+  "name": "Textfeld: Vault oeffnet",
+  "ok": true,
+  "info": "[3, 'http://127.0.0.1:49516/', ['customizationui-widget-panel']]"
+ },
+ {
+  "name": "Adressleiste: Vault oeffnet",
+  "ok": true,
+  "info": "[3, 'http://127.0.0.1:49516/', ['customizationui-widget-panel']]"
+ },
+ {
+  "name": "Seite: Space Control+Ctrl+1",
+  "ok": true,
+  "info": "['1']"
+ },
+ {
+  "name": "Seite: Space Control+Ctrl+3",
+  "ok": true,
+  "info": "['3']"
+ },
+ {
+  "name": "Seite: Space Control+Ctrl+Left",
+  "ok": true,
+  "info": "['schritt-1']"
+ },
+ {
+  "name": "Seite: Space Control+Ctrl+Right",
+  "ok": true,
+  "info": "['schritt1']"
+ },
+ {
+  "name": "Seite: Space Control+Alt+1",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "Textfeld: Space Control+Ctrl+1",
+  "ok": true,
+  "info": "['1']"
+ },
+ {
+  "name": "Textfeld: Space Control+Ctrl+3",
+  "ok": true,
+  "info": "['3']"
+ },
+ {
+  "name": "Textfeld: Space Control+Ctrl+Left",
+  "ok": true,
+  "info": "['schritt-1']"
+ },
+ {
+  "name": "Textfeld: Space Control+Ctrl+Right",
+  "ok": true,
+  "info": "['schritt1']"
+ },
+ {
+  "name": "Textfeld: Space Control+Alt+1",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "Space-Tasten schreiben nichts",
+  "ok": false,
+  "info": "['abc1']"
+ },
+ {
+  "name": "Adressleiste: Space Control+Ctrl+1",
+  "ok": true,
+  "info": "['1']"
+ },
+ {
+  "name": "Adressleiste: Space Control+Ctrl+3",
+  "ok": true,
+  "info": "['3']"
+ },
+ {
+  "name": "Adressleiste: Space Control+Ctrl+Left",
+  "ok": true,
+  "info": "['schritt-1']"
+ },
+ {
+  "name": "Adressleiste: Space Control+Ctrl+Right",
+  "ok": true,
+  "info": "['schritt1']"
+ },
+ {
+  "name": "Adressleiste: Space Control+Alt+1",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "Tab Control+Tab",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "name": "Tab Control+Shift+Tab",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "name": "Tab Ctrl+Alt+Right",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "name": "Tab Ctrl+Alt+Left",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "name": "Tab verschieben",
+  "ok": true,
+  "info": "2"
+ },
+ {
+  "name": "Befehlstaste zieht das Fenster",
+  "ok": true,
+  "info": "([60, 40], [140, 80])"
+ },
+ {
+  "name": "Control-Klick oeffnet das Kontextmenue",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Vollbild an",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Vollbild aus",
+  "ok": false,
+  "info": ""
+ },
+ {
+  "name": "Befehl M legt ab",
+  "ok": false,
+  "info": ""
+ },
+ {
+  "name": "Befehl H blendet aus",
+  "ok": false,
+  "info": "true"
+ },
+ {
+  "name": "Befehl Komma oeffnet die Einstellungen",
+  "ok": false,
+  "info": ""
+ },
+ {
+  "name": "Befehl Q beendet",
+  "ok": false,
+  "info": ""
+ }
+]

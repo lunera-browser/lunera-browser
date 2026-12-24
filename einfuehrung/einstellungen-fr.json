@@ -1,0 +1,637 @@
+{
+ "schritte": [
+  {
+   "texte": [
+    "Configurer Lunera",
+    "Apparence, moteur de recherche, import, navigateur par défaut et autres options.",
+    "Passer",
+    "Retour",
+    "Configurer"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "À quoi doit ressembler Lunera ?",
+    "Tu peux changer ça à tout moment dans les paramètres.",
+    "Auto",
+    "Clair",
+    "Sombre",
+    "Tempête",
+    "Calme",
+    "Bleu nuit",
+    "Gris",
+    "Ardoise",
+    "Océan",
+    "Sauge",
+    "Forêt",
+    "Sable",
+    "Terre cuite",
+    "Prune",
+    "Personnalisée",
+    "Passer",
+    "Retour",
+    "Suivant"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Où veux tu tes onglets ?",
+    "Les onglets verticaux affichent les titres longs et conviennent bien aux écrans larges.",
+    "Barre latérale",
+    "Onglets verticaux à gauche",
+    "En haut",
+    "Classique comme dans les autres navigateurs",
+    "Passer",
+    "Retour",
+    "Suivant"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Quel moteur de recherche veux tu utiliser ?",
+    "Pour les recherches depuis la barre d’adresse. Tu peux le modifier à tout moment dans les paramètres.",
+    "DuckDuckGo",
+    "Bing",
+    "Brave Search",
+    "Ecosia",
+    "Google",
+    "Kagi",
+    "Qwant",
+    "Startpage",
+    "Passer",
+    "Retour",
+    "Suivant"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Apporte tes affaires",
+    "Reprends les favoris, l’historique et les raccourcis de ton ancien navigateur et fais de Lunera ton navigateur par défaut.",
+    "Importer des données",
+    "Favoris, historique, raccourcis",
+    "Comme navigateur par défaut",
+    "Les liens s'ouvrent alors dans Lunera",
+    "Passer",
+    "Retour",
+    "Suivant"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Bon à savoir",
+    "Les publicités et les traqueurs sont bloqués dès le départ.",
+    "Lunera Vault remplit tes identifiants : avec le cadenas dans le champ de saisie ou avec ⇧⌘L.",
+    "⇧⌘P ouvre une fenêtre privée.",
+    "Passer",
+    "Retour",
+    "Suivant"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Tout est prêt",
+    "Amuse toi bien avec Lunera. Tu retrouves l'introduction à tout moment dans les paramètres.",
+    "Passer",
+    "Retour",
+    "C'est parti"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  }
+ ],
+ "import": [
+  "Apporte tes affaires",
+  "Reprends les favoris, l’historique et les raccourcis de ton ancien navigateur et fais de Lunera ton navigateur par défaut.",
+  "Importer des données",
+  "Favoris, historique, raccourcis",
+  "Comme navigateur par défaut",
+  "Les liens s'ouvrent alors dans Lunera",
+  "Favoris",
+  "Historique",
+  "Raccourcis de la page d’accueil",
+  "Safari",
+  "Fichier de marque pages (HTML)",
+  "Choisis le navigateur depuis lequel importer.",
+  "Passer",
+  "Retour",
+  "Suivant"
+ ],
+ "einstellungen": [
+  "Compte",
+  "Non connecté",
+  "Connecte toi avec ton compte Lunera. Le navigateur et Lunera Vault partagent la connexion.",
+  "Nom d'utilisateur",
+  "Mot de passe principal",
+  "Se connecter",
+  "Créer le compte",
+  "Apparence",
+  "Clair ou sombre",
+  "Automatique",
+  "Clair",
+  "Sombre",
+  "Teinte",
+  "Tempête",
+  "Calme",
+  "Bleu nuit",
+  "Gris",
+  "Ardoise",
+  "Océan",
+  "Sauge",
+  "Forêt",
+  "Sable",
+  "Terre cuite",
+  "Prune",
+  "Personnalisée",
+  "Arrière plan",
+  "Rayures",
+  "Vagues",
+  "Étoiles",
+  "Uni",
+  "Sites web clairs ou sombres",
+  "Seulement les sites qui proposent les deux.",
+  "Traduire les pages",
+  "Via « Traduire la page » dans le menu. Le texte reste sur cet appareil ; pour chaque langue, un module est téléchargé à la première traduction.",
+  "Luminosité",
+  "Assombrit Lunera et tous les sites web.",
+  "100 %",
+  "Mode nuit",
+  "Des couleurs plus chaudes, avec moins de bleu.",
+  "Désactivé",
+  "Activé",
+  "Selon l’heure",
+  "Disposition",
+  "Barre d’onglets",
+  "Sur le côté",
+  "En haut",
+  "Barre d’adresse",
+  "Dans la barre latérale, la page monte jusqu’en haut.",
+  "En haut",
+  "En bas",
+  "Dans la barre latérale",
+  "Barre latérale à la demande",
+  "La barre est masquée et s’ouvre avec l’icône en haut.",
+  "Barre des favoris",
+  "Sous la barre d’adresse. ⇧⌘B l’affiche ou la masque.",
+  "Moins d’icônes",
+  "Ce qui est masqué reste dans le menu et le clic droit.",
+  "Barre d’outils",
+  "Personnaliser …",
+  "Page d'accueil",
+  "Le nouvel onglet affiche",
+  "Page d'accueil",
+  "Moteur de recherche",
+  "La page d’accueil affiche",
+  "Recherche",
+  "Moteur de recherche",
+  "DuckDuckGo",
+  "Bing",
+  "Brave Search",
+  "Ecosia",
+  "Google",
+  "Kagi",
+  "Qwant",
+  "Startpage",
+  "Personnalisée",
+  "Suggestions de recherche",
+  "Afficher l’adresse",
+  "Site seul",
+  "Adresse complète",
+  "Sécurité et confidentialité",
+  "Connexions sécurisées uniquement (HTTPS)",
+  "Les pages non chiffrées ne s’ouvrent qu’après un avertissement. Les appareils du réseau domestique sont exclus.",
+  "Avertir des sites dangereux",
+  "Les adresses sont vérifiées uniquement sur cet appareil.",
+  "Mots de passe",
+  "Remplis tes identifiants avec le cadenas dans le champ de saisie.",
+  "Lunera Vault",
+  "Autorisations",
+  "Caméra, micro, position, notifications.",
+  "Aucune autorisation enregistrée.",
+  "Publicités et traqueurs",
+  "Bloqueur de pubs",
+  "Bloque les publicités et les traqueurs (uBlock Origin).",
+  "Protection contre le pistage",
+  "Onglets",
+  "Au démarrage",
+  "Rouvrir les derniers onglets",
+  "Nouvel onglet",
+  "Aperçu des onglets",
+  "Nouveaux onglets depuis des liens",
+  "Clic du milieu ou ⌘clic.",
+  "Spaces",
+  "Des espaces séparés avec leurs propres onglets. Changer avec ⌃⌘1 à 9.",
+  "Aucun space.",
+  "Nouveau space …",
+  "Commandes",
+  "Taille par défaut des sites web",
+  "Un site précis se règle avec ⌘+ et ⌘Moins.",
+  "Dossier de téléchargement",
+  "/Users/runner/Downloads",
+  "Modifier …",
+  "Demander avant chaque téléchargement",
+  "Tu choisis alors à chaque fois le dossier et le nom.",
+  "Bloquer les demandes de notification",
+  "Les sites déjà autorisés le restent.",
+  "Rechercher avec ⇧⌘K",
+  "Ouvre un champ de recherche au milieu de la fenêtre.",
+  "Économiser la mémoire",
+  "Les onglets inutilisés dorment et se rechargent au clic. Les onglets avec son, saisie ou épinglés restent actifs.",
+  "Mise en veille après",
+  "Raccourcis clavier",
+  "Masquer",
+  "Personnaliser …",
+  "Nouvel onglet",
+  "⌘T",
+  "Fermer l’onglet",
+  "⌘W",
+  "Rouvrir l'onglet fermé",
+  "⇧⌘T",
+  "Nouvelle fenêtre",
+  "⌘N",
+  "Nouvelle fenêtre privée",
+  "⇧⌘P",
+  "Fermer la fenêtre",
+  "⇧⌘W",
+  "Quitter Lunera",
+  "⌘Q",
+  "Paramètres",
+  "⌘,",
+  "Actualiser",
+  "⌘R",
+  "Actualiser sans cache",
+  "⇧⌘R",
+  "Barre d’adresse",
+  "⌘L",
+  "Copier l’adresse de la page",
+  "⌥⇧C",
+  "Rechercher",
+  "⌘K",
+  "⌥⌘F",
+  "Onglet suivant",
+  "⌃⇥",
+  "⌥⌘→",
+  "Onglet précédent",
+  "⌃⇧⇥",
+  "⌥⌘←",
+  "Déplacer l’onglet à gauche ou à droite",
+  "⌃⇧⇞",
+  "⌃⇧⇟",
+  "Onglet 1 à 8",
+  "⌘1",
+  "⌘8",
+  "Dernier onglet",
+  "⌘9",
+  "Couper le son de l’onglet",
+  "⌃M",
+  "Retour",
+  "⌘←",
+  "⌘[",
+  "Suivant",
+  "⌘→",
+  "⌘]",
+  "Page d'accueil",
+  "⌥↖",
+  "Enregistrer la page dans les favoris",
+  "⌘D",
+  "Afficher ou masquer la barre des favoris",
+  "⇧⌘B",
+  "Gérer les favoris",
+  "⇧⌘O",
+  "Afficher ou masquer la barre latérale",
+  "⌘B",
+  "Historique",
+  "⇧⌘H",
+  "Téléchargements",
+  "⌘J",
+  "Effacer les données de navigation",
+  "⇧⌘⌫",
+  "Rechercher dans la page",
+  "⌘F",
+  "Rechercher le suivant",
+  "⌘G",
+  "Rechercher le précédent",
+  "⇧⌘G",
+  "Enregistrer la page",
+  "⌘S",
+  "Imprimer",
+  "⌘P",
+  "Afficher le code source",
+  "⌘U",
+  "Outils de développement",
+  "⌥⌘I",
+  "Plein écran",
+  "⌃⌘F",
+  "Zoom avant",
+  "⌘+",
+  "Zoom arrière",
+  "⌘-",
+  "Taille réelle",
+  "⌘0",
+  "Capture d’écran",
+  "⇧⌘S",
+  "Mode lecture",
+  "⌥⌘R",
+  "Changer de space",
+  "⌃⌘1",
+  "⌃⌘←",
+  "⌃⌘→",
+  "Champ de recherche au milieu de la fenêtre",
+  "⇧⌘K",
+  "Ouvrir Lunera Vault",
+  "⇧⌘L",
+  "Extensions",
+  "uBlock Origin",
+  "Gérer …",
+  "Installer depuis un fichier …",
+  "Trouver des extensions …",
+  "Données",
+  "Importer depuis un autre navigateur",
+  "Reprendre favoris, historique et raccourcis, aussi depuis un fichier.",
+  "Importer …",
+  "Exporter les données",
+  "Enregistrer favoris et historique dans un fichier.",
+  "Exporter …",
+  "Effacer les données de navigation",
+  "Historique, cookies et cache.",
+  "Effacer …",
+  "Effacer à la fermeture",
+  "Efface les données choisies chaque fois que tu quittes Lunera.",
+  "Lunera comme navigateur par défaut",
+  "Les liens des autres programmes s'ouvrent alors dans Lunera.",
+  "Définir par défaut",
+  "Avancé",
+  "Gestes de souris",
+  "Maintenir le bouton droit et glisser : à gauche retour, à droite suivant, haut et bas changent d’onglet.",
+  "⌘⇥ affiche les derniers onglets utilisés",
+  "Sinon, les onglets défilent dans l’ordre.",
+  "Incrustation vidéo au changement d’onglet",
+  "Les vidéos en cours continuent dans une petite fenêtre.",
+  "Filtres",
+  "Ajuster les filtres …",
+  "Résoudre les adresses de façon chiffrée",
+  "La requête part chiffrée vers un fournisseur. Ce fournisseur voit alors quelles adresses tu ouvres.",
+  "À propos",
+  "Lunera Browser 0.9.1",
+  "Gecko 153.8.0",
+  "Nouveautés",
+  "Langue",
+  "S’applique à Lunera et est indiquée aux sites comme langue préférée.",
+  "Mises à jour",
+  "Rechercher",
+  "Introduction",
+  "Afficher",
+  "Signaler un problème",
+  "Prépare un email à support@lunera.lu avec la version et le système. Tu l’envoies toi même.",
+  "Préparer …",
+  "Logiciels",
+  "Gecko",
+  "MPL 2.0",
+  "uBlock Origin",
+  "GPL 3.0",
+  "Hunspell",
+  "MPL 1.1",
+  "Comfortaa",
+  "SIL OFL 1.1",
+  "Listes d’alerte",
+  "HaGeZi Threat Intelligence Feeds",
+  "GPL 3.0",
+  "Online Malicious URL Blocklist (URLhaus)",
+  "CC0 1.0",
+  "uBlock filters – Badware risks",
+  "GPL 3.0",
+  "Listes de filtres",
+  "uBlock filters",
+  "GPL 3.0",
+  "EasyList, EasyPrivacy",
+  "GPL 3.0 / CC BY-SA 3.0",
+  "Peter Lowe’s Ad and tracking server list",
+  "McRae GPL 4.r53",
+  "Dictionnaires",
+  "allemand (igerman98, frami)",
+  "GPL 2.0 / 3.0",
+  "anglais (SCOWL)",
+  "SCOWL License",
+  "néerlandais (OpenTaal)",
+  "BSD",
+  "français (Grammalecte)",
+  "MPL 2.0",
+  "espagnol (RLA-ES)",
+  "MPL 1.1",
+  "polonais (SJP.pl)",
+  "Apache 2.0",
+  "tchèque (LibreOffice)",
+  "GPL 2.0",
+  "Licences",
+  "Afficher"
+ ],
+ "tasten": [
+  [
+   "Nouvel onglet",
+   "⌘T"
+  ],
+  [
+   "Fermer l’onglet",
+   "⌘W"
+  ],
+  [
+   "Rouvrir l'onglet fermé",
+   "⇧⌘T"
+  ],
+  [
+   "Nouvelle fenêtre",
+   "⌘N"
+  ],
+  [
+   "Nouvelle fenêtre privée",
+   "⇧⌘P"
+  ],
+  [
+   "Fermer la fenêtre",
+   "⇧⌘W"
+  ],
+  [
+   "Quitter Lunera",
+   "⌘Q"
+  ],
+  [
+   "Paramètres",
+   "⌘,"
+  ],
+  [
+   "Actualiser",
+   "⌘R"
+  ],
+  [
+   "Actualiser sans cache",
+   "⇧⌘R"
+  ],
+  [
+   "Barre d’adresse",
+   "⌘L"
+  ],
+  [
+   "Copier l’adresse de la page",
+   "⌥⇧C"
+  ],
+  [
+   "Rechercher",
+   "⌘K",
+   "⌥⌘F"
+  ],
+  [
+   "Onglet suivant",
+   "⌃⇥",
+   "⌥⌘→"
+  ],
+  [
+   "Onglet précédent",
+   "⌃⇧⇥",
+   "⌥⌘←"
+  ],
+  [
+   "Déplacer l’onglet à gauche ou à droite",
+   "⌃⇧⇞",
+   "⌃⇧⇟"
+  ],
+  [
+   "Onglet 1 à 8",
+   "⌘1",
+   "⌘8"
+  ],
+  [
+   "Dernier onglet",
+   "⌘9"
+  ],
+  [
+   "Couper le son de l’onglet",
+   "⌃M"
+  ],
+  [
+   "Retour",
+   "⌘←",
+   "⌘["
+  ],
+  [
+   "Suivant",
+   "⌘→",
+   "⌘]"
+  ],
+  [
+   "Page d'accueil",
+   "⌥↖"
+  ],
+  [
+   "Enregistrer la page dans les favoris",
+   "⌘D"
+  ],
+  [
+   "Afficher ou masquer la barre des favoris",
+   "⇧⌘B"
+  ],
+  [
+   "Gérer les favoris",
+   "⇧⌘O"
+  ],
+  [
+   "Afficher ou masquer la barre latérale",
+   "⌘B"
+  ],
+  [
+   "Historique",
+   "⇧⌘H"
+  ],
+  [
+   "Téléchargements",
+   "⌘J"
+  ],
+  [
+   "Effacer les données de navigation",
+   "⇧⌘⌫"
+  ],
+  [
+   "Rechercher dans la page",
+   "⌘F"
+  ],
+  [
+   "Rechercher le suivant",
+   "⌘G"
+  ],
+  [
+   "Rechercher le précédent",
+   "⇧⌘G"
+  ],
+  [
+   "Enregistrer la page",
+   "⌘S"
+  ],
+  [
+   "Imprimer",
+   "⌘P"
+  ],
+  [
+   "Afficher le code source",
+   "⌘U"
+  ],
+  [
+   "Outils de développement",
+   "⌥⌘I"
+  ],
+  [
+   "Plein écran",
+   "⌃⌘F"
+  ],
+  [
+   "Zoom avant",
+   "⌘+"
+  ],
+  [
+   "Zoom arrière",
+   "⌘-"
+  ],
+  [
+   "Taille réelle",
+   "⌘0"
+  ],
+  [
+   "Capture d’écran",
+   "⇧⌘S"
+  ],
+  [
+   "Mode lecture",
+   "⌥⌘R"
+  ],
+  [
+   "Changer de space",
+   "⌃⌘1",
+   "⌃⌘←",
+   "⌃⌘→"
+  ],
+  [
+   "Champ de recherche au milieu de la fenêtre",
+   "⇧⌘K"
+  ],
+  [
+   "Ouvrir Lunera Vault",
+   "⇧⌘L"
+  ]
+ ]
+}

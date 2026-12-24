@@ -1,0 +1,638 @@
+{
+ "schritte": [
+  {
+   "texte": [
+    "Set up Lunera",
+    "Appearance, search engine, import, default browser and other options.",
+    "Skip",
+    "Back",
+    "Set up"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "How should Lunera look?",
+    "You can change this any time in Settings.",
+    "Auto",
+    "Light",
+    "Dark",
+    "Storm",
+    "Calm",
+    "Night blue",
+    "Gray",
+    "Slate",
+    "Ocean",
+    "Sage",
+    "Forest",
+    "Sand",
+    "Terracotta",
+    "Plum",
+    "Custom",
+    "Skip",
+    "Back",
+    "Next"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Where should your tabs go?",
+    "Vertical tabs show long titles and suit wide screens.",
+    "Sidebar",
+    "Vertical tabs on the left",
+    "Top",
+    "Classic, like other browsers",
+    "Skip",
+    "Back",
+    "Next"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Which search engine would you like to use?",
+    "For searches from the address bar. You can change this anytime in Settings.",
+    "DuckDuckGo",
+    "Bing",
+    "Brave Search",
+    "Ecosia",
+    "Google",
+    "Kagi",
+    "Qwant",
+    "Startpage",
+    "Skip",
+    "Back",
+    "Next"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Bring your stuff",
+    "Bring favorites, history and shortcuts from your previous browser and make Lunera your default.",
+    "Import data",
+    "Favorites, history, shortcuts",
+    "As default browser",
+    "Links will then open in Lunera",
+    "Skip",
+    "Back",
+    "Next"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Good to know",
+    "Ads and trackers are blocked from the start.",
+    "Lunera Vault fills in your logins: use the padlock in the input field or press ⇧⌘L.",
+    "⇧⌘P opens a private window.",
+    "Skip",
+    "Back",
+    "Next"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "All set",
+    "Enjoy Lunera. You can find the introduction again any time in Settings.",
+    "Skip",
+    "Back",
+    "Let's go"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  }
+ ],
+ "import": [
+  "Bring your stuff",
+  "Bring favorites, history and shortcuts from your previous browser and make Lunera your default.",
+  "Import data",
+  "Favorites, history, shortcuts",
+  "As default browser",
+  "Links will then open in Lunera",
+  "Favorites",
+  "History",
+  "Start page shortcuts",
+  "Safari",
+  "Bookmarks file (HTML)",
+  "Choose which browser to import from.",
+  "Skip",
+  "Back",
+  "Next"
+ ],
+ "einstellungen": [
+  "Account",
+  "Not signed in",
+  "Sign in with your Lunera account. Browser and Lunera Vault share the sign in.",
+  "Username",
+  "Master password",
+  "Sign in",
+  "Create account",
+  "Appearance",
+  "Light or dark",
+  "Automatic",
+  "Light",
+  "Dark",
+  "Color",
+  "Storm",
+  "Calm",
+  "Night blue",
+  "Gray",
+  "Slate",
+  "Ocean",
+  "Sage",
+  "Forest",
+  "Sand",
+  "Terracotta",
+  "Plum",
+  "Custom",
+  "Background",
+  "Stripes",
+  "Waves",
+  "Stars",
+  "Plain",
+  "Websites light or dark",
+  "Only sites that offer both.",
+  "Translate pages",
+  "Via “Translate page” in the menu. The text stays on this device; for each language, a language pack is downloaded the first time you translate.",
+  "Brightness",
+  "Dims Lunera and all websites.",
+  "100%",
+  "Night mode",
+  "Warmer colors with less blue.",
+  "Off",
+  "On",
+  "Scheduled",
+  "Layout",
+  "Tab bar",
+  "Side",
+  "Top",
+  "Address bar",
+  "In the sidebar, the page reaches the very top.",
+  "Top",
+  "Bottom",
+  "In the sidebar",
+  "Sidebar on demand",
+  "The bar is hidden and opens with the icon at the top.",
+  "Favorites bar",
+  "Below the address bar. ⇧⌘B toggles it.",
+  "Fewer icons",
+  "Hidden items are in the menu and on right click.",
+  "Toolbar",
+  "Customize…",
+  "Start page",
+  "New tab shows",
+  "Start page",
+  "Search engine",
+  "Start page shows",
+  "Search",
+  "Search engine",
+  "DuckDuckGo",
+  "Bing",
+  "Brave Search",
+  "Ecosia",
+  "Google",
+  "Kagi",
+  "Qwant",
+  "Startpage",
+  "Custom",
+  "Search suggestions",
+  "Show address",
+  "Site only",
+  "Full address",
+  "Security and privacy",
+  "Secure connections only (HTTPS)",
+  "Unencrypted pages open only after a warning. Devices on your home network are exempt.",
+  "Warn about dangerous sites",
+  "Addresses are checked only on this device.",
+  "Passwords",
+  "Fill in logins using the padlock in the input field.",
+  "Lunera Vault",
+  "Permissions",
+  "Camera, microphone, location, notifications.",
+  "No saved permissions.",
+  "Ads and trackers",
+  "Ad blocker",
+  "Blocks ads and trackers (uBlock Origin).",
+  "Tracking protection",
+  "Tabs",
+  "On startup",
+  "Reopen last tabs",
+  "New tab",
+  "Tab preview",
+  "New tabs from links",
+  "Middle click or ⌘click.",
+  "Spaces",
+  "Separate areas with their own tabs. Switch with ⌃⌘1 to 9.",
+  "No spaces.",
+  "New space…",
+  "Controls",
+  "Default size for websites",
+  "Change single sites with ⌘+ and ⌘Minus.",
+  "Download folder",
+  "/Users/runner/Downloads",
+  "Change…",
+  "Ask before every download",
+  "You then choose folder and name each time.",
+  "Block notification requests",
+  "Websites you already allowed stay allowed.",
+  "Search with ⇧⌘K",
+  "Opens a search field in the middle of the window.",
+  "Save memory",
+  "Unused tabs sleep and reload when you click them. Tabs with sound, input or a pin stay awake.",
+  "Sleep after",
+  "Keyboard shortcuts",
+  "Hide",
+  "Customize…",
+  "New tab",
+  "⌘T",
+  "Close tab",
+  "⌘W",
+  "Reopen closed tab",
+  "⇧⌘T",
+  "New window",
+  "⌘N",
+  "New private window",
+  "⇧⌘P",
+  "Close window",
+  "⇧⌘W",
+  "Quit Lunera",
+  "⌘Q",
+  "Settings",
+  "⌘,",
+  "Reload",
+  "⌘R",
+  "Reload without cache",
+  "⇧⌘R",
+  "Address bar",
+  "⌘L",
+  "Copy page address",
+  "⌥⇧C",
+  "Search",
+  "⌘K",
+  "⌥⌘F",
+  "Next tab",
+  "⌃⇥",
+  "⌥⌘→",
+  "Previous tab",
+  "⌃⇧⇥",
+  "⌥⌘←",
+  "Move tab left or right",
+  "⌃⇧⇞",
+  "⌃⇧⇟",
+  "Tab 1 to 8",
+  "⌘1",
+  "⌘8",
+  "Last tab",
+  "⌘9",
+  "Mute tab",
+  "⌃M",
+  "Back",
+  "⌘←",
+  "⌘[",
+  "Forward",
+  "⌘→",
+  "⌘]",
+  "Start page",
+  "⌥↖",
+  "Save page as favorite",
+  "⌘D",
+  "Favorites bar on or off",
+  "⇧⌘B",
+  "Manage favorites",
+  "⇧⌘O",
+  "Toggle sidebar",
+  "⌘B",
+  "History",
+  "⇧⌘H",
+  "Downloads",
+  "⌘J",
+  "Clear browsing data",
+  "⇧⌘⌫",
+  "Find on page",
+  "⌘F",
+  "Find next",
+  "⌘G",
+  "Find previous",
+  "⇧⌘G",
+  "Save page",
+  "⌘S",
+  "Print",
+  "⌘P",
+  "View source",
+  "⌘U",
+  "Developer tools",
+  "⌥⌘I",
+  "Full screen",
+  "⌃⌘F",
+  "Zoom in",
+  "⌘+",
+  "Zoom out",
+  "⌘-",
+  "Actual size",
+  "⌘0",
+  "Screenshot",
+  "⇧⌘S",
+  "Reader view",
+  "⌥⌘R",
+  "Switch space",
+  "⌃⌘1",
+  "⌃⌘←",
+  "⌃⌘→",
+  "Search field in the middle of the window",
+  "⇧⌘K",
+  "Open Lunera Vault",
+  "⇧⌘L",
+  "Extensions",
+  "uBlock Origin",
+  "Manage…",
+  "Install from file…",
+  "Find extensions …",
+  "Data",
+  "Import from another browser",
+  "Bring over favorites, history and shortcuts, also from a file.",
+  "Import…",
+  "Export data",
+  "Save favorites and history as files.",
+  "Export…",
+  "Clear browsing data",
+  "History, cookies and cache.",
+  "Clear…",
+  "Clear on exit",
+  "Clears the selected data every time you quit Lunera.",
+  "Lunera as default browser",
+  "Links from other apps will then open in Lunera.",
+  "Set as default",
+  "Advanced",
+  "Mouse gestures",
+  "Hold the right mouse button and drag: left goes back, right goes forward, up and down switch tabs.",
+  "⌘⇥ shows recently used tabs",
+  "Otherwise it goes through the tabs in order.",
+  "Picture in picture when switching tabs",
+  "Playing videos continue in a small window.",
+  "Filters",
+  "Adjust filters…",
+  "Look up addresses encrypted",
+  "The lookup goes encrypted to a provider. That provider then sees which addresses you open.",
+  "About",
+  "Lunera Browser 0.9.1",
+  "Gecko 153.8.0",
+  "What’s new",
+  "Language",
+  "Applies to Lunera and is offered to websites as your preferred language.",
+  "Updates",
+  "Checking for updates failed.",
+  "Try again",
+  "Introduction",
+  "Show",
+  "Report a problem",
+  "Prepares an email to support@lunera.lu with version and system. You send it yourself.",
+  "Prepare…",
+  "Software",
+  "Gecko",
+  "MPL 2.0",
+  "uBlock Origin",
+  "GPL 3.0",
+  "Hunspell",
+  "MPL 1.1",
+  "Comfortaa",
+  "SIL OFL 1.1",
+  "Warning lists",
+  "HaGeZi Threat Intelligence Feeds",
+  "GPL 3.0",
+  "Online Malicious URL Blocklist (URLhaus)",
+  "CC0 1.0",
+  "uBlock filters – Badware risks",
+  "GPL 3.0",
+  "Filter lists",
+  "uBlock filters",
+  "GPL 3.0",
+  "EasyList, EasyPrivacy",
+  "GPL 3.0 / CC BY-SA 3.0",
+  "Peter Lowe’s Ad and tracking server list",
+  "McRae GPL 4.r53",
+  "Dictionaries",
+  "German (igerman98, frami)",
+  "GPL 2.0 / 3.0",
+  "English (SCOWL)",
+  "SCOWL License",
+  "Dutch (OpenTaal)",
+  "BSD",
+  "French (Grammalecte)",
+  "MPL 2.0",
+  "Spanish (RLA-ES)",
+  "MPL 1.1",
+  "Polish (SJP.pl)",
+  "Apache 2.0",
+  "Czech (LibreOffice)",
+  "GPL 2.0",
+  "Licenses",
+  "Show"
+ ],
+ "tasten": [
+  [
+   "New tab",
+   "⌘T"
+  ],
+  [
+   "Close tab",
+   "⌘W"
+  ],
+  [
+   "Reopen closed tab",
+   "⇧⌘T"
+  ],
+  [
+   "New window",
+   "⌘N"
+  ],
+  [
+   "New private window",
+   "⇧⌘P"
+  ],
+  [
+   "Close window",
+   "⇧⌘W"
+  ],
+  [
+   "Quit Lunera",
+   "⌘Q"
+  ],
+  [
+   "Settings",
+   "⌘,"
+  ],
+  [
+   "Reload",
+   "⌘R"
+  ],
+  [
+   "Reload without cache",
+   "⇧⌘R"
+  ],
+  [
+   "Address bar",
+   "⌘L"
+  ],
+  [
+   "Copy page address",
+   "⌥⇧C"
+  ],
+  [
+   "Search",
+   "⌘K",
+   "⌥⌘F"
+  ],
+  [
+   "Next tab",
+   "⌃⇥",
+   "⌥⌘→"
+  ],
+  [
+   "Previous tab",
+   "⌃⇧⇥",
+   "⌥⌘←"
+  ],
+  [
+   "Move tab left or right",
+   "⌃⇧⇞",
+   "⌃⇧⇟"
+  ],
+  [
+   "Tab 1 to 8",
+   "⌘1",
+   "⌘8"
+  ],
+  [
+   "Last tab",
+   "⌘9"
+  ],
+  [
+   "Mute tab",
+   "⌃M"
+  ],
+  [
+   "Back",
+   "⌘←",
+   "⌘["
+  ],
+  [
+   "Forward",
+   "⌘→",
+   "⌘]"
+  ],
+  [
+   "Start page",
+   "⌥↖"
+  ],
+  [
+   "Save page as favorite",
+   "⌘D"
+  ],
+  [
+   "Favorites bar on or off",
+   "⇧⌘B"
+  ],
+  [
+   "Manage favorites",
+   "⇧⌘O"
+  ],
+  [
+   "Toggle sidebar",
+   "⌘B"
+  ],
+  [
+   "History",
+   "⇧⌘H"
+  ],
+  [
+   "Downloads",
+   "⌘J"
+  ],
+  [
+   "Clear browsing data",
+   "⇧⌘⌫"
+  ],
+  [
+   "Find on page",
+   "⌘F"
+  ],
+  [
+   "Find next",
+   "⌘G"
+  ],
+  [
+   "Find previous",
+   "⇧⌘G"
+  ],
+  [
+   "Save page",
+   "⌘S"
+  ],
+  [
+   "Print",
+   "⌘P"
+  ],
+  [
+   "View source",
+   "⌘U"
+  ],
+  [
+   "Developer tools",
+   "⌥⌘I"
+  ],
+  [
+   "Full screen",
+   "⌃⌘F"
+  ],
+  [
+   "Zoom in",
+   "⌘+"
+  ],
+  [
+   "Zoom out",
+   "⌘-"
+  ],
+  [
+   "Actual size",
+   "⌘0"
+  ],
+  [
+   "Screenshot",
+   "⇧⌘S"
+  ],
+  [
+   "Reader view",
+   "⌥⌘R"
+  ],
+  [
+   "Switch space",
+   "⌃⌘1",
+   "⌃⌘←",
+   "⌃⌘→"
+  ],
+  [
+   "Search field in the middle of the window",
+   "⇧⌘K"
+  ],
+  [
+   "Open Lunera Vault",
+   "⇧⌘L"
+  ]
+ ]
+}

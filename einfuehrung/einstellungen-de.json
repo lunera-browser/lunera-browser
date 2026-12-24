@@ -1,0 +1,638 @@
+{
+ "schritte": [
+  {
+   "texte": [
+    "Lunera einrichten",
+    "Design, Suchmaschine, Import, Standardbrowser und weitere Optionen.",
+    "Überspringen",
+    "Zurück",
+    "Einrichten"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Wie soll Lunera aussehen?",
+    "Du kannst das jederzeit in den Einstellungen ändern.",
+    "Auto",
+    "Hell",
+    "Dunkel",
+    "Sturm",
+    "Ruhe",
+    "Nachtblau",
+    "Grau",
+    "Schiefer",
+    "Ozean",
+    "Salbei",
+    "Wald",
+    "Sand",
+    "Terrakotta",
+    "Pflaume",
+    "Eigene",
+    "Überspringen",
+    "Zurück",
+    "Weiter"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Wo sollen deine Tabs sein?",
+    "Vertikale Tabs zeigen lange Titel und passen gut auf breite Bildschirme.",
+    "Seitenleiste",
+    "Vertikale Tabs links",
+    "Oben",
+    "Klassisch wie in anderen Browsern",
+    "Überspringen",
+    "Zurück",
+    "Weiter"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Welche Suchmaschine möchtest du nutzen?",
+    "Für Suchen in der Adressleiste. Das kannst du jederzeit in den Einstellungen ändern.",
+    "DuckDuckGo",
+    "Bing",
+    "Brave Search",
+    "Ecosia",
+    "Google",
+    "Kagi",
+    "Qwant",
+    "Startpage",
+    "Überspringen",
+    "Zurück",
+    "Weiter"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Bring deine Sachen mit",
+    "Übernimm Lesezeichen, Verlauf und Verknüpfungen aus deinem bisherigen Browser und mach Lunera zum Standard.",
+    "Daten importieren",
+    "Lesezeichen, Verlauf, Verknüpfungen",
+    "Als Standardbrowser",
+    "Links öffnen sich dann in Lunera",
+    "Überspringen",
+    "Zurück",
+    "Weiter"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Gut zu wissen",
+    "Werbung und Tracker werden von Anfang an blockiert.",
+    "Lunera Vault füllt Anmeldungen aus: über das Schloss im Eingabefeld oder mit ⇧⌘L.",
+    "⇧⌘P öffnet ein privates Fenster.",
+    "Überspringen",
+    "Zurück",
+    "Weiter"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Alles bereit",
+    "Viel Spaß mit Lunera. Die Einführung findest du jederzeit wieder in den Einstellungen.",
+    "Überspringen",
+    "Zurück",
+    "Los geht’s"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  }
+ ],
+ "import": [
+  "Bring deine Sachen mit",
+  "Übernimm Lesezeichen, Verlauf und Verknüpfungen aus deinem bisherigen Browser und mach Lunera zum Standard.",
+  "Daten importieren",
+  "Lesezeichen, Verlauf, Verknüpfungen",
+  "Als Standardbrowser",
+  "Links öffnen sich dann in Lunera",
+  "Lesezeichen",
+  "Verlauf",
+  "Startseiten Verknüpfungen",
+  "Safari",
+  "Lesezeichen Datei (HTML)",
+  "Wähle, aus welchem Browser du importieren möchtest.",
+  "Überspringen",
+  "Zurück",
+  "Weiter"
+ ],
+ "einstellungen": [
+  "Konto",
+  "Nicht angemeldet",
+  "Melde dich mit deinem Lunera Konto an. Browser und Lunera Vault teilen sich die Anmeldung.",
+  "Benutzername",
+  "Master Passwort",
+  "Anmelden",
+  "Konto erstellen",
+  "Design",
+  "Hell oder dunkel",
+  "Automatisch",
+  "Hell",
+  "Dunkel",
+  "Farbton",
+  "Sturm",
+  "Ruhe",
+  "Nachtblau",
+  "Grau",
+  "Schiefer",
+  "Ozean",
+  "Salbei",
+  "Wald",
+  "Sand",
+  "Terrakotta",
+  "Pflaume",
+  "Eigene",
+  "Hintergrund",
+  "Streifen",
+  "Wellen",
+  "Sterne",
+  "Schlicht",
+  "Webseiten hell oder dunkel",
+  "Nur Seiten, die beides anbieten.",
+  "Seiten übersetzen",
+  "Über „Seite übersetzen“ im Menü. Der Text bleibt auf diesem Gerät, je Sprache wird beim ersten Übersetzen ein Sprachpaket geladen.",
+  "Helligkeit",
+  "Dunkelt Lunera und alle Webseiten ab.",
+  "100 %",
+  "Nachtmodus",
+  "Wärmere Farben mit weniger Blau.",
+  "Aus",
+  "Ein",
+  "Nach Uhrzeit",
+  "Aufbau",
+  "Tableiste",
+  "Seitlich",
+  "Oben",
+  "Adressleiste",
+  "In der Seitenleiste reicht die Webseite bis ganz nach oben.",
+  "Oben",
+  "Unten",
+  "In der Seitenleiste",
+  "Seitenleiste nur bei Bedarf",
+  "Die Leiste ist ausgeblendet und öffnet sich über das Symbol oben.",
+  "Lesezeichenleiste",
+  "Unter der Adressleiste. ⇧⌘B schaltet um.",
+  "Weniger Symbole",
+  "Ausgeblendetes steht im Menü und im Rechtsklick.",
+  "Symbolleiste",
+  "Anpassen …",
+  "Startseite",
+  "Neuer Tab zeigt",
+  "Startseite",
+  "Suchmaschine",
+  "Startseite zeigt",
+  "Suche",
+  "Suchmaschine",
+  "DuckDuckGo",
+  "Bing",
+  "Brave Search",
+  "Ecosia",
+  "Google",
+  "Kagi",
+  "Qwant",
+  "Startpage",
+  "Eigene",
+  "Suchvorschläge",
+  "Adresse anzeigen",
+  "Nur Website",
+  "Ganze Adresse",
+  "Sicherheit und Datenschutz",
+  "Nur sichere Verbindungen (HTTPS)",
+  "Unverschlüsselte Seiten öffnen erst nach einer Warnung. Geräte im Heimnetz sind ausgenommen.",
+  "Vor gefährlichen Seiten warnen",
+  "Der Abgleich läuft nur auf diesem Gerät.",
+  "Passwörter",
+  "Anmeldungen füllst du über das Schloss im Eingabefeld aus.",
+  "Lunera Vault",
+  "Berechtigungen",
+  "Kamera, Mikrofon, Standort, Benachrichtigungen.",
+  "Keine gespeicherten Berechtigungen.",
+  "Werbung und Tracker",
+  "Werbeblocker",
+  "Blockiert Werbung und Tracker (uBlock Origin).",
+  "Tracking Schutz",
+  "Tabs",
+  "Beim Start",
+  "Letzte Tabs öffnen",
+  "Neuer Tab",
+  "Tab Vorschau",
+  "Neue Tabs aus Links",
+  "Mittelklick oder ⌘Klick.",
+  "Spaces",
+  "Getrennte Bereiche mit eigenen Tabs. Wechseln mit ⌃⌘1 bis 9.",
+  "Keine Spaces.",
+  "Neuer Space …",
+  "Bedienung",
+  "Standardgröße für Webseiten",
+  "Einzelne Seiten änderst du mit ⌘+ und ⌘Minus.",
+  "Speicherort",
+  "/Users/runner/Downloads",
+  "Ändern …",
+  "Vor jedem Download fragen",
+  "Du wählst dann jedes Mal Ordner und Namen.",
+  "Websites dürfen nicht nach Benachrichtigungen fragen",
+  "Schon erlaubte Websites bleiben erlaubt.",
+  "Suche mit ⇧⌘K",
+  "Öffnet ein Suchfeld mitten im Fenster.",
+  "Speicher sparen",
+  "Unbenutzte Tabs schlafen und laden beim Anklicken neu. Tabs mit Ton, Eingaben oder Anheftung bleiben wach.",
+  "Schlafen nach",
+  "Tastenkürzel",
+  "Ausblenden",
+  "Anpassen …",
+  "Neuer Tab",
+  "⌘T",
+  "Tab schließen",
+  "⌘W",
+  "Geschlossenen Tab wieder öffnen",
+  "⇧⌘T",
+  "Neues Fenster",
+  "⌘N",
+  "Neues privates Fenster",
+  "⇧⌘P",
+  "Fenster schließen",
+  "⇧⌘W",
+  "Lunera beenden",
+  "⌘Q",
+  "Einstellungen",
+  "⌘,",
+  "Neu laden",
+  "⌘R",
+  "Ohne Cache neu laden",
+  "⇧⌘R",
+  "Adressleiste",
+  "⌘L",
+  "Adresse der Seite kopieren",
+  "⌥⇧C",
+  "Suchen",
+  "⌘K",
+  "⌥⌘F",
+  "Nächster Tab",
+  "⌃⇥",
+  "⌥⌘→",
+  "Vorheriger Tab",
+  "⌃⇧⇥",
+  "⌥⌘←",
+  "Tab nach links oder rechts verschieben",
+  "⌃⇧⇞",
+  "⌃⇧⇟",
+  "Tab 1 bis 8",
+  "⌘1",
+  "⌘8",
+  "Letzter Tab",
+  "⌘9",
+  "Tab stumm schalten",
+  "⌃M",
+  "Zurück",
+  "⌘←",
+  "⌘[",
+  "Vorwärts",
+  "⌘→",
+  "⌘]",
+  "Startseite",
+  "⌥↖",
+  "Seite als Lesezeichen speichern",
+  "⌘D",
+  "Lesezeichenleiste ein oder aus",
+  "⇧⌘B",
+  "Lesezeichen verwalten",
+  "⇧⌘O",
+  "Seitenleiste umschalten",
+  "⌘B",
+  "Verlauf",
+  "⇧⌘H",
+  "Downloads",
+  "⌘J",
+  "Browserdaten löschen",
+  "⇧⌘⌫",
+  "Auf der Seite suchen",
+  "⌘F",
+  "Weitersuchen",
+  "⌘G",
+  "Rückwärts suchen",
+  "⇧⌘G",
+  "Seite speichern",
+  "⌘S",
+  "Drucken",
+  "⌘P",
+  "Quelltext anzeigen",
+  "⌘U",
+  "Entwicklerwerkzeuge",
+  "⌥⌘I",
+  "Vollbild",
+  "⌃⌘F",
+  "Vergrößern",
+  "⌘+",
+  "Verkleinern",
+  "⌘-",
+  "Originalgröße",
+  "⌘0",
+  "Bildschirmfoto",
+  "⇧⌘S",
+  "Leseansicht",
+  "⌥⌘R",
+  "Space wechseln",
+  "⌃⌘1",
+  "⌃⌘←",
+  "⌃⌘→",
+  "Suchfeld mitten im Fenster",
+  "⇧⌘K",
+  "Lunera Vault öffnen",
+  "⇧⌘L",
+  "Erweiterungen",
+  "uBlock Origin",
+  "Verwalten …",
+  "Aus Datei installieren …",
+  "Erweiterungen finden …",
+  "Daten",
+  "Aus anderem Browser importieren",
+  "Lesezeichen, Verlauf und Verknüpfungen übernehmen, auch aus einer Datei.",
+  "Importieren …",
+  "Daten exportieren",
+  "Lesezeichen und Verlauf als Datei speichern.",
+  "Exportieren …",
+  "Browserdaten löschen",
+  "Verlauf, Cookies und Cache.",
+  "Löschen …",
+  "Beim Beenden löschen",
+  "Löscht die gewählten Daten jedes Mal, wenn du Lunera beendest.",
+  "Lunera als Standardbrowser",
+  "Links aus anderen Programmen öffnen sich dann in Lunera.",
+  "Als Standard festlegen",
+  "Erweitert",
+  "Mausgesten",
+  "Rechte Maustaste halten und ziehen: nach links zurück, nach rechts vor, hoch und runter wechselt den Tab.",
+  "⌘⇥ zeigt zuletzt benutzte Tabs",
+  "Sonst geht es der Reihe nach durch die Tabs.",
+  "Bild im Bild beim Tabwechsel",
+  "Laufende Videos spielen in einem kleinen Fenster weiter.",
+  "Filter",
+  "Filter anpassen …",
+  "Adressen verschlüsselt nachschlagen",
+  "Die Abfrage läuft verschlüsselt zu einem Anbieter. Dieser Anbieter sieht dann, welche Adressen du aufrufst.",
+  "Über",
+  "Lunera Browser 0.9.1",
+  "Gecko 153.8.0",
+  "Neuerungen",
+  "Sprache",
+  "Gilt für Lunera und wird Websites als Wunschsprache genannt.",
+  "Updates",
+  "Die Suche nach Updates ist fehlgeschlagen.",
+  "Erneut versuchen",
+  "Einführung",
+  "Anzeigen",
+  "Problem melden",
+  "Bereitet eine Email an support@lunera.lu vor, mit Version und System. Abschicken tust du selbst.",
+  "Vorbereiten …",
+  "Software",
+  "Gecko",
+  "MPL 2.0",
+  "uBlock Origin",
+  "GPL 3.0",
+  "Hunspell",
+  "MPL 1.1",
+  "Comfortaa",
+  "SIL OFL 1.1",
+  "Warnlisten",
+  "HaGeZi Threat Intelligence Feeds",
+  "GPL 3.0",
+  "Online Malicious URL Blocklist (URLhaus)",
+  "CC0 1.0",
+  "uBlock filters – Badware risks",
+  "GPL 3.0",
+  "Filterlisten",
+  "uBlock filters",
+  "GPL 3.0",
+  "EasyList, EasyPrivacy",
+  "GPL 3.0 / CC BY-SA 3.0",
+  "Peter Lowe’s Ad and tracking server list",
+  "McRae GPL 4.r53",
+  "Wörterbücher",
+  "Deutsch (igerman98, frami)",
+  "GPL 2.0 / 3.0",
+  "Englisch (SCOWL)",
+  "SCOWL License",
+  "Niederländisch (OpenTaal)",
+  "BSD",
+  "Französisch (Grammalecte)",
+  "MPL 2.0",
+  "Spanisch (RLA-ES)",
+  "MPL 1.1",
+  "Polnisch (SJP.pl)",
+  "Apache 2.0",
+  "Tschechisch (LibreOffice)",
+  "GPL 2.0",
+  "Lizenzen",
+  "Anzeigen"
+ ],
+ "tasten": [
+  [
+   "Neuer Tab",
+   "⌘T"
+  ],
+  [
+   "Tab schließen",
+   "⌘W"
+  ],
+  [
+   "Geschlossenen Tab wieder öffnen",
+   "⇧⌘T"
+  ],
+  [
+   "Neues Fenster",
+   "⌘N"
+  ],
+  [
+   "Neues privates Fenster",
+   "⇧⌘P"
+  ],
+  [
+   "Fenster schließen",
+   "⇧⌘W"
+  ],
+  [
+   "Lunera beenden",
+   "⌘Q"
+  ],
+  [
+   "Einstellungen",
+   "⌘,"
+  ],
+  [
+   "Neu laden",
+   "⌘R"
+  ],
+  [
+   "Ohne Cache neu laden",
+   "⇧⌘R"
+  ],
+  [
+   "Adressleiste",
+   "⌘L"
+  ],
+  [
+   "Adresse der Seite kopieren",
+   "⌥⇧C"
+  ],
+  [
+   "Suchen",
+   "⌘K",
+   "⌥⌘F"
+  ],
+  [
+   "Nächster Tab",
+   "⌃⇥",
+   "⌥⌘→"
+  ],
+  [
+   "Vorheriger Tab",
+   "⌃⇧⇥",
+   "⌥⌘←"
+  ],
+  [
+   "Tab nach links oder rechts verschieben",
+   "⌃⇧⇞",
+   "⌃⇧⇟"
+  ],
+  [
+   "Tab 1 bis 8",
+   "⌘1",
+   "⌘8"
+  ],
+  [
+   "Letzter Tab",
+   "⌘9"
+  ],
+  [
+   "Tab stumm schalten",
+   "⌃M"
+  ],
+  [
+   "Zurück",
+   "⌘←",
+   "⌘["
+  ],
+  [
+   "Vorwärts",
+   "⌘→",
+   "⌘]"
+  ],
+  [
+   "Startseite",
+   "⌥↖"
+  ],
+  [
+   "Seite als Lesezeichen speichern",
+   "⌘D"
+  ],
+  [
+   "Lesezeichenleiste ein oder aus",
+   "⇧⌘B"
+  ],
+  [
+   "Lesezeichen verwalten",
+   "⇧⌘O"
+  ],
+  [
+   "Seitenleiste umschalten",
+   "⌘B"
+  ],
+  [
+   "Verlauf",
+   "⇧⌘H"
+  ],
+  [
+   "Downloads",
+   "⌘J"
+  ],
+  [
+   "Browserdaten löschen",
+   "⇧⌘⌫"
+  ],
+  [
+   "Auf der Seite suchen",
+   "⌘F"
+  ],
+  [
+   "Weitersuchen",
+   "⌘G"
+  ],
+  [
+   "Rückwärts suchen",
+   "⇧⌘G"
+  ],
+  [
+   "Seite speichern",
+   "⌘S"
+  ],
+  [
+   "Drucken",
+   "⌘P"
+  ],
+  [
+   "Quelltext anzeigen",
+   "⌘U"
+  ],
+  [
+   "Entwicklerwerkzeuge",
+   "⌥⌘I"
+  ],
+  [
+   "Vollbild",
+   "⌃⌘F"
+  ],
+  [
+   "Vergrößern",
+   "⌘+"
+  ],
+  [
+   "Verkleinern",
+   "⌘-"
+  ],
+  [
+   "Originalgröße",
+   "⌘0"
+  ],
+  [
+   "Bildschirmfoto",
+   "⇧⌘S"
+  ],
+  [
+   "Leseansicht",
+   "⌥⌘R"
+  ],
+  [
+   "Space wechseln",
+   "⌃⌘1",
+   "⌃⌘←",
+   "⌃⌘→"
+  ],
+  [
+   "Suchfeld mitten im Fenster",
+   "⇧⌘K"
+  ],
+  [
+   "Lunera Vault öffnen",
+   "⇧⌘L"
+  ]
+ ]
+}

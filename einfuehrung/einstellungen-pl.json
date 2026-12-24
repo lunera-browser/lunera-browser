@@ -1,0 +1,637 @@
+{
+ "schritte": [
+  {
+   "texte": [
+    "Skonfiguruj Lunera",
+    "Wygląd, wyszukiwarka, import, domyślna przeglądarka i inne opcje.",
+    "Pomiń",
+    "Wstecz",
+    "Skonfiguruj"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Jak ma wyglądać Lunera?",
+    "Możesz to zmienić w każdej chwili w ustawieniach.",
+    "Auto",
+    "Jasny",
+    "Ciemny",
+    "Burza",
+    "Spokój",
+    "Nocny błękit",
+    "Szary",
+    "Łupek",
+    "Ocean",
+    "Szałwia",
+    "Las",
+    "Piasek",
+    "Terakota",
+    "Śliwka",
+    "Własny",
+    "Pomiń",
+    "Wstecz",
+    "Dalej"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Gdzie mają być twoje karty?",
+    "Pionowe karty pokazują długie tytuły i dobrze pasują do szerokich ekranów.",
+    "Panel boczny",
+    "Pionowe karty po lewej",
+    "Na górze",
+    "Klasycznie, jak w innych przeglądarkach",
+    "Pomiń",
+    "Wstecz",
+    "Dalej"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Której wyszukiwarki chcesz używać?",
+    "Do wyszukiwania z paska adresu. Możesz to zmienić w każdej chwili w ustawieniach.",
+    "DuckDuckGo",
+    "Bing",
+    "Brave Search",
+    "Ecosia",
+    "Google",
+    "Kagi",
+    "Qwant",
+    "Startpage",
+    "Pomiń",
+    "Wstecz",
+    "Dalej"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Zabierz swoje rzeczy",
+    "Przenieś ulubione, historię i skróty z dotychczasowej przeglądarki i ustaw Lunerę jako domyślną.",
+    "Importuj dane",
+    "Ulubione, historia, skróty",
+    "Jako domyślna przeglądarka",
+    "Linki będą otwierać się w Lunera",
+    "Pomiń",
+    "Wstecz",
+    "Dalej"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Warto wiedzieć",
+    "Reklamy i elementy śledzące są blokowane od samego początku.",
+    "Lunera Vault wypełnia dane logowania: przez kłódkę w polu tekstowym lub skrótem ⇧⌘L.",
+    "⇧⌘P otwiera okno prywatne.",
+    "Pomiń",
+    "Wstecz",
+    "Dalej"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  },
+  {
+   "texte": [
+    "Wszystko gotowe",
+    "Miłego korzystania z Lunera. Wprowadzenie znajdziesz w każdej chwili w ustawieniach.",
+    "Pomiń",
+    "Wstecz",
+    "Zaczynamy"
+   ],
+   "zuBreit": [],
+   "hoch": false,
+   "schrift": "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  }
+ ],
+ "import": [
+  "Zabierz swoje rzeczy",
+  "Przenieś ulubione, historię i skróty z dotychczasowej przeglądarki i ustaw Lunerę jako domyślną.",
+  "Importuj dane",
+  "Ulubione, historia, skróty",
+  "Jako domyślna przeglądarka",
+  "Linki będą otwierać się w Lunera",
+  "Ulubione",
+  "Historia",
+  "Skróty strony startowej",
+  "Safari",
+  "Plik zakładek (HTML)",
+  "Wybierz, z której przeglądarki chcesz importować.",
+  "Pomiń",
+  "Wstecz",
+  "Dalej"
+ ],
+ "einstellungen": [
+  "Konto",
+  "Nie zalogowano",
+  "Zaloguj się na konto Lunera. Przeglądarka i Lunera Vault korzystają ze wspólnego logowania.",
+  "Nazwa użytkownika",
+  "Hasło główne",
+  "Zaloguj się",
+  "Utwórz konto",
+  "Wygląd",
+  "Jasny lub ciemny",
+  "Automatycznie",
+  "Jasny",
+  "Ciemny",
+  "Odcień",
+  "Burza",
+  "Spokój",
+  "Nocny błękit",
+  "Szary",
+  "Łupek",
+  "Ocean",
+  "Szałwia",
+  "Las",
+  "Piasek",
+  "Terakota",
+  "Śliwka",
+  "Własny",
+  "Tło",
+  "Paski",
+  "Fale",
+  "Gwiazdy",
+  "Gładkie",
+  "Strony jasne lub ciemne",
+  "Tylko strony, które oferują oba.",
+  "Tłumaczenie stron",
+  "Przez „Przetłumacz stronę” w menu. Tekst zostaje na tym urządzeniu; dla każdego języka przy pierwszym tłumaczeniu pobierany jest pakiet językowy.",
+  "Jasność",
+  "Przyciemnia Lunerę i wszystkie strony.",
+  "100 %",
+  "Tryb nocny",
+  "Cieplejsze kolory z mniejszą ilością niebieskiego.",
+  "Wył.",
+  "Wł.",
+  "Według godziny",
+  "Układ",
+  "Pasek kart",
+  "Z boku",
+  "Na górze",
+  "Pasek adresu",
+  "W pasku bocznym strona sięga do samej góry.",
+  "Na górze",
+  "Na dole",
+  "Na pasku bocznym",
+  "Pasek boczny tylko w razie potrzeby",
+  "Pasek jest ukryty i otwiera się ikoną u góry.",
+  "Pasek ulubionych",
+  "Pod paskiem adresu. ⇧⌘B przełącza.",
+  "Mniej ikon",
+  "Ukryte elementy są w menu i pod prawym przyciskiem myszy.",
+  "Pasek narzędzi",
+  "Dostosuj …",
+  "Strona startowa",
+  "Nowa karta pokazuje",
+  "Strona startowa",
+  "Wyszukiwarka",
+  "Strona startowa pokazuje",
+  "Wyszukiwanie",
+  "Wyszukiwarka",
+  "DuckDuckGo",
+  "Bing",
+  "Brave Search",
+  "Ecosia",
+  "Google",
+  "Kagi",
+  "Qwant",
+  "Startpage",
+  "Własny",
+  "Podpowiedzi wyszukiwania",
+  "Pokazywanie adresu",
+  "Tylko witryna",
+  "Cały adres",
+  "Bezpieczeństwo i prywatność",
+  "Tylko bezpieczne połączenia (HTTPS)",
+  "Nieszyfrowane strony otwierają się dopiero po ostrzeżeniu. Nie dotyczy urządzeń w sieci domowej.",
+  "Ostrzegaj przed niebezpiecznymi stronami",
+  "Adresy są sprawdzane tylko na tym urządzeniu.",
+  "Hasła",
+  "Dane logowania wypełnisz przez kłódkę w polu tekstowym.",
+  "Lunera Vault",
+  "Uprawnienia",
+  "Kamera, mikrofon, lokalizacja, powiadomienia.",
+  "Brak zapisanych uprawnień.",
+  "Reklamy i elementy śledzące",
+  "Bloker reklam",
+  "Blokuje reklamy i elementy śledzące (uBlock Origin).",
+  "Ochrona przed śledzeniem",
+  "Karty",
+  "Przy uruchomieniu",
+  "Otwórz ostatnie karty",
+  "Nowa karta",
+  "Podgląd kart",
+  "Nowe karty z linków",
+  "Środkowy przycisk lub ⌘kliknięcie.",
+  "Spaces",
+  "Osobne obszary z własnymi kartami. Przełączanie: ⌃⌘1 do 9.",
+  "Brak space’ów.",
+  "Nowy space …",
+  "Obsługa",
+  "Domyślny rozmiar stron",
+  "Pojedyncze strony zmienisz skrótami ⌘+ i ⌘Minus.",
+  "Folder pobierania",
+  "/Users/runner/Downloads",
+  "Zmień …",
+  "Pytaj przed każdym pobraniem",
+  "Za każdym razem wybierasz wtedy folder i nazwę.",
+  "Blokuj prośby o powiadomienia",
+  "Strony już dozwolone pozostają dozwolone.",
+  "Wyszukiwanie przez ⇧⌘K",
+  "Otwiera pole wyszukiwania na środku okna.",
+  "Oszczędzaj pamięć",
+  "Nieużywane karty zasypiają i ładują się ponownie po kliknięciu. Karty z dźwiękiem, wpisanym tekstem lub przypięte pozostają aktywne.",
+  "Uśpij po",
+  "Skróty klawiszowe",
+  "Ukryj",
+  "Dostosuj …",
+  "Nowa karta",
+  "⌘T",
+  "Zamknij kartę",
+  "⌘W",
+  "Otwórz ponownie zamkniętą kartę",
+  "⇧⌘T",
+  "Nowe okno",
+  "⌘N",
+  "Nowe okno prywatne",
+  "⇧⌘P",
+  "Zamknij okno",
+  "⇧⌘W",
+  "Zakończ Lunera",
+  "⌘Q",
+  "Ustawienia",
+  "⌘,",
+  "Odśwież",
+  "⌘R",
+  "Odśwież bez pamięci podręcznej",
+  "⇧⌘R",
+  "Pasek adresu",
+  "⌘L",
+  "Kopiuj adres strony",
+  "⌥⇧C",
+  "Szukaj",
+  "⌘K",
+  "⌥⌘F",
+  "Następna karta",
+  "⌃⇥",
+  "⌥⌘→",
+  "Poprzednia karta",
+  "⌃⇧⇥",
+  "⌥⌘←",
+  "Przesuń kartę w lewo lub w prawo",
+  "⌃⇧⇞",
+  "⌃⇧⇟",
+  "Karta od 1 do 8",
+  "⌘1",
+  "⌘8",
+  "Ostatnia karta",
+  "⌘9",
+  "Wycisz kartę",
+  "⌃M",
+  "Wstecz",
+  "⌘←",
+  "⌘[",
+  "Dalej",
+  "⌘→",
+  "⌘]",
+  "Strona startowa",
+  "⌥↖",
+  "Zapisz stronę w ulubionych",
+  "⌘D",
+  "Włącz lub wyłącz pasek ulubionych",
+  "⇧⌘B",
+  "Zarządzaj ulubionymi",
+  "⇧⌘O",
+  "Przełącz pasek boczny",
+  "⌘B",
+  "Historia",
+  "⇧⌘H",
+  "Pobrane",
+  "⌘J",
+  "Wyczyść dane przeglądania",
+  "⇧⌘⌫",
+  "Znajdź na stronie",
+  "⌘F",
+  "Znajdź następny",
+  "⌘G",
+  "Znajdź poprzedni",
+  "⇧⌘G",
+  "Zapisz stronę",
+  "⌘S",
+  "Drukuj",
+  "⌘P",
+  "Pokaż źródło strony",
+  "⌘U",
+  "Narzędzia dla programistów",
+  "⌥⌘I",
+  "Pełny ekran",
+  "⌃⌘F",
+  "Powiększ",
+  "⌘+",
+  "Pomniejsz",
+  "⌘-",
+  "Rzeczywisty rozmiar",
+  "⌘0",
+  "Zrzut ekranu",
+  "⇧⌘S",
+  "Widok czytnika",
+  "⌥⌘R",
+  "Zmień space",
+  "⌃⌘1",
+  "⌃⌘←",
+  "⌃⌘→",
+  "Pole wyszukiwania na środku okna",
+  "⇧⌘K",
+  "Otwórz Lunera Vault",
+  "⇧⌘L",
+  "Rozszerzenia",
+  "uBlock Origin",
+  "Zarządzaj …",
+  "Zainstaluj z pliku …",
+  "Znajdź rozszerzenia …",
+  "Dane",
+  "Importuj z innej przeglądarki",
+  "Przenieś ulubione, historię i skróty, także z pliku.",
+  "Importuj …",
+  "Eksportuj dane",
+  "Zapisz ulubione i historię do pliku.",
+  "Eksportuj …",
+  "Wyczyść dane przeglądania",
+  "Historia, ciasteczka i pamięć podręczna.",
+  "Wyczyść …",
+  "Usuwaj przy zamykaniu",
+  "Usuwa wybrane dane przy każdym zamknięciu Lunery.",
+  "Lunera jako domyślna przeglądarka",
+  "Linki z innych programów będą otwierać się w Lunera.",
+  "Ustaw jako domyślną",
+  "Zaawansowane",
+  "Gesty myszy",
+  "Przytrzymaj prawy przycisk i przeciągnij: w lewo wstecz, w prawo dalej, w górę i w dół zmienia kartę.",
+  "⌘⇥ pokazuje ostatnio używane karty",
+  "W przeciwnym razie karty przełączają się po kolei.",
+  "Obraz w obrazie przy zmianie karty",
+  "Odtwarzane filmy są kontynuowane w małym oknie.",
+  "Filtry",
+  "Dostosuj filtry …",
+  "Szyfruj wyszukiwanie adresów",
+  "Zapytanie trafia zaszyfrowane do dostawcy. Ten dostawca widzi wtedy, jakie adresy otwierasz.",
+  "O programie",
+  "Lunera Browser 0.9.1",
+  "Gecko 153.8.0",
+  "Nowości",
+  "Język",
+  "Dotyczy Lunery i jest podawany stronom jako preferowany język.",
+  "Aktualizacje",
+  "Szukaj",
+  "Wprowadzenie",
+  "Pokaż",
+  "Zgłoś problem",
+  "Przygotowuje email do support@lunera.lu z wersją i systemem. Wysyłasz go samodzielnie.",
+  "Przygotuj …",
+  "Oprogramowanie",
+  "Gecko",
+  "MPL 2.0",
+  "uBlock Origin",
+  "GPL 3.0",
+  "Hunspell",
+  "MPL 1.1",
+  "Comfortaa",
+  "SIL OFL 1.1",
+  "Listy ostrzeżeń",
+  "HaGeZi Threat Intelligence Feeds",
+  "GPL 3.0",
+  "Online Malicious URL Blocklist (URLhaus)",
+  "CC0 1.0",
+  "uBlock filters – Badware risks",
+  "GPL 3.0",
+  "Listy filtrów",
+  "uBlock filters",
+  "GPL 3.0",
+  "EasyList, EasyPrivacy",
+  "GPL 3.0 / CC BY-SA 3.0",
+  "Peter Lowe’s Ad and tracking server list",
+  "McRae GPL 4.r53",
+  "Słowniki",
+  "niemiecki (igerman98, frami)",
+  "GPL 2.0 / 3.0",
+  "angielski (SCOWL)",
+  "SCOWL License",
+  "niderlandzki (OpenTaal)",
+  "BSD",
+  "francuski (Grammalecte)",
+  "MPL 2.0",
+  "hiszpański (RLA-ES)",
+  "MPL 1.1",
+  "polski (SJP.pl)",
+  "Apache 2.0",
+  "czeski (LibreOffice)",
+  "GPL 2.0",
+  "Licencje",
+  "Pokaż"
+ ],
+ "tasten": [
+  [
+   "Nowa karta",
+   "⌘T"
+  ],
+  [
+   "Zamknij kartę",
+   "⌘W"
+  ],
+  [
+   "Otwórz ponownie zamkniętą kartę",
+   "⇧⌘T"
+  ],
+  [
+   "Nowe okno",
+   "⌘N"
+  ],
+  [
+   "Nowe okno prywatne",
+   "⇧⌘P"
+  ],
+  [
+   "Zamknij okno",
+   "⇧⌘W"
+  ],
+  [
+   "Zakończ Lunera",
+   "⌘Q"
+  ],
+  [
+   "Ustawienia",
+   "⌘,"
+  ],
+  [
+   "Odśwież",
+   "⌘R"
+  ],
+  [
+   "Odśwież bez pamięci podręcznej",
+   "⇧⌘R"
+  ],
+  [
+   "Pasek adresu",
+   "⌘L"
+  ],
+  [
+   "Kopiuj adres strony",
+   "⌥⇧C"
+  ],
+  [
+   "Szukaj",
+   "⌘K",
+   "⌥⌘F"
+  ],
+  [
+   "Następna karta",
+   "⌃⇥",
+   "⌥⌘→"
+  ],
+  [
+   "Poprzednia karta",
+   "⌃⇧⇥",
+   "⌥⌘←"
+  ],
+  [
+   "Przesuń kartę w lewo lub w prawo",
+   "⌃⇧⇞",
+   "⌃⇧⇟"
+  ],
+  [
+   "Karta od 1 do 8",
+   "⌘1",
+   "⌘8"
+  ],
+  [
+   "Ostatnia karta",
+   "⌘9"
+  ],
+  [
+   "Wycisz kartę",
+   "⌃M"
+  ],
+  [
+   "Wstecz",
+   "⌘←",
+   "⌘["
+  ],
+  [
+   "Dalej",
+   "⌘→",
+   "⌘]"
+  ],
+  [
+   "Strona startowa",
+   "⌥↖"
+  ],
+  [
+   "Zapisz stronę w ulubionych",
+   "⌘D"
+  ],
+  [
+   "Włącz lub wyłącz pasek ulubionych",
+   "⇧⌘B"
+  ],
+  [
+   "Zarządzaj ulubionymi",
+   "⇧⌘O"
+  ],
+  [
+   "Przełącz pasek boczny",
+   "⌘B"
+  ],
+  [
+   "Historia",
+   "⇧⌘H"
+  ],
+  [
+   "Pobrane",
+   "⌘J"
+  ],
+  [
+   "Wyczyść dane przeglądania",
+   "⇧⌘⌫"
+  ],
+  [
+   "Znajdź na stronie",
+   "⌘F"
+  ],
+  [
+   "Znajdź następny",
+   "⌘G"
+  ],
+  [
+   "Znajdź poprzedni",
+   "⇧⌘G"
+  ],
+  [
+   "Zapisz stronę",
+   "⌘S"
+  ],
+  [
+   "Drukuj",
+   "⌘P"
+  ],
+  [
+   "Pokaż źródło strony",
+   "⌘U"
+  ],
+  [
+   "Narzędzia dla programistów",
+   "⌥⌘I"
+  ],
+  [
+   "Pełny ekran",
+   "⌃⌘F"
+  ],
+  [
+   "Powiększ",
+   "⌘+"
+  ],
+  [
+   "Pomniejsz",
+   "⌘-"
+  ],
+  [
+   "Rzeczywisty rozmiar",
+   "⌘0"
+  ],
+  [
+   "Zrzut ekranu",
+   "⇧⌘S"
+  ],
+  [
+   "Widok czytnika",
+   "⌥⌘R"
+  ],
+  [
+   "Zmień space",
+   "⌃⌘1",
+   "⌃⌘←",
+   "⌃⌘→"
+  ],
+  [
+   "Pole wyszukiwania na środku okna",
+   "⇧⌘K"
+  ],
+  [
+   "Otwórz Lunera Vault",
+   "⇧⌘L"
+  ]
+ ]
+}
