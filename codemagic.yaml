@@ -141,3 +141,24 @@ workflows:
     artifacts:
       - ergebnis/film/*.mp4
       - ergebnis/film/log/*
+
+  ios092:
+    name: ios092
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    environment:
+      xcode: "26.6"
+      vars:
+        STAND: "2f196fd16b891ddc024a4b6561f0c3ca22604705"
+        ERST: iphone
+        IPHONE_TESTS: testCover testCoverFeld testCoverBleibt testEingabe testChatseite testFuss testDuck testSurfen
+        IPAD_TESTS: testPadCover testPadEingabe testPadChatseite testPadBisUnten testPadTastatur
+    scripts:
+      - name: .ipa, danach Tests auf iPhone und iPad
+        script: bash codemagic/mobil.sh "$PWD/ergebnis/mobil" 1980
+    artifacts:
+      - ergebnis/mobil-alles.zip
+      - ergebnis/mobil/bilder/iphone/*.png
+      - ergebnis/mobil/bilder/ipad/*.png
+      - ergebnis/mobil/ipa/*.ipa
+      - ergebnis/mobil/log/*

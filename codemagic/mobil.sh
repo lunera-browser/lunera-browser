@@ -1,6 +1,7 @@
 #!/bin/bash
 # mobil.sh <ergebnisordner> [sekunden]: zuerst die unsignierte .ipa, danach Tests auf iPad und iPhone. Die .ipa haengt nicht an den Tests.
 # Jeder Test ist ein eigener Aufruf mit eigener Grenze, sonst sortiert XCTest selbst. Bei knapper Zeit faellt das Ende der Listen weg.
+# STAND: erwarteter Commit von ios-quelle, sonst endet der Lauf sofort. ERST=iphone dreht die Reihenfolge, IPHONE_TESTS und IPAD_TESTS ersetzen die Listen.
 # Bilder schreibt der Test selbst sofort in den Ergebnisordner. Bei einem Baufehler ist sofort Schluss.
 set -uo pipefail
 mkdir -p "$1"; ziel="$(cd "$1" && pwd)"; grenze="${2:-1050}"; je_test=240; laeuft=; SECONDS=0
@@ -51,6 +52,7 @@ tests() {
 [ "$(xcodebuild -version | awk 'NR==1{print int($2)}')" = 26 ] || { echo "Xcode 26 fehlt"; exit 1; }
 git clone -q --depth 1 -b ios-quelle https://github.com/lunera-browser/lunera-browser.git "$arbeit/ios" && cd "$arbeit/ios" || exit 1
 sag "ios-quelle: $(git log -1 --format='%H %cI %s')"
+[ -z "${STAND:-}" ] || [ "$(git rev-parse HEAD)" = "$STAND" ] || { sag "Falscher Stand, erwartet $STAND"; exit 1; }
 curl -fsSL --retry 3 --max-time 120 -o "$arbeit/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip &&
   unzip -q "$arbeit/xg.zip" -d "$arbeit/xg" && "$arbeit/xg/xcodegen/bin/xcodegen" generate || exit 1
 . tools/tests.sh || exit 1
@@ -65,13 +67,13 @@ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 iphone=$(xcrun simctl create Lunera-iPhone com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$rt") || exit 1
 ipad=$(xcrun simctl create Lunera-iPad "$(bash tools/ipad.sh)" "$rt") || { ipad=; sag "Kein iPad-Simulator"; ok=1; }
 python3 demo/server.py 8080 >"$L/server.log" 2>&1 & server=$!
-if [ -n "$ipad" ]; then erst=$ipad; an=ipad; else erst=$iphone; an=iphone; fi
+if [ -n "$ipad" ] && [ "${ERST:-ipad}" = ipad ]; then erst=$ipad; an=ipad; else erst=$iphone; an=iphone; fi
 laeuft=$erst; hoch "$erst" >"$L/start-$an.log" 2>&1 & h=$!
 lim 500 xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$erst" -derivedDataPath dd ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO \
   build-for-testing >"$L/bau.log" 2>&1 || { sag "Baufehler"; grep -E 'error:' "$L/bau.log" | sort -u | tee -a "$L/kurz.txt"; tail -5 "$L/bau.log"; exit 1; }
 sag "Gebaut"; wait $h; sag "$an bereit"
 
-if [ -n "$ipad" ]; then tests ipad "$ipad" testPadLeiste testPadBreit testPadSuchfeld testPadStart testPadWechsel testPadErzwungen || ok=1; fi
-an "$iphone" iphone; sag "iPhone bereit"
-tests iphone "$iphone" testGlas testGlasDunkel testLeisteWechsel testLeisteErzwungen || ok=1
+pad() { [ -z "$ipad" ] || { an "$ipad" ipad; sag "iPad bereit"; tests ipad "$ipad" ${IPAD_TESTS:-testPadLeiste testPadBreit testPadSuchfeld testPadStart testPadWechsel testPadErzwungen}; }; }
+tel() { an "$iphone" iphone; sag "iPhone bereit"; tests iphone "$iphone" ${IPHONE_TESTS:-testGlas testGlasDunkel testLeisteWechsel testLeisteErzwungen}; }
+if [ "${ERST:-ipad}" = ipad ]; then pad || ok=1; tel || ok=1; else tel || ok=1; pad || ok=1; fi
 sag "Ende, Ergebnis $ok"; exit $ok
