@@ -166,7 +166,12 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     ]
     // WebKit raeumt beim selben Ereignis seinen eigenen Platz weg, deshalb erst danach.
     let gone = NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification).receive(on: DispatchQueue.main)
-    watchers.append(gone.sink { [weak self] _ in self?.lower() })
+    watchers.append(gone.sink { [weak self] _ in
+      self?.lower()
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { self?.level() }
+    })
+    let shut = NotificationCenter.default.publisher(for: UIResponder.keyboardDidHideNotification).receive(on: DispatchQueue.main)
+    watchers.append(shut.sink { [weak self] _ in DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { self?.level() } })
     return w
   }
 
@@ -240,6 +245,18 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     stays = nil
     undone = nil
     if extra > 0 { giveBack() }
+  }
+
+  // Raeumt WebKit seinen Platz fuer die Tastatur erst nach uns weg, bliebe die Seite zu weit oben stehen und darunter alles leer.
+  private func level() {
+    guard let w = view, browser.current === self, Keys.shared.top(in: w) == nil else { return }
+    let scroll = w.scrollView
+    guard !scroll.isTracking, !scroll.isDecelerating, !scroll.isZooming else { return }
+    let edge: UIEdgeInsets = scroll.adjustedContentInset
+    var low: CGFloat = edge.bottom
+    if #available(iOS 26.0, *), GlassMode.on, !reading { low = min(low, w.obscuredContentInsets.bottom) }
+    let end: CGFloat = max(-edge.top, scroll.contentSize.height + low - scroll.bounds.height)
+    if scroll.contentOffset.y > end + 1 { scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: end), animated: false) }
   }
 
   // Nimmt den zusaetzlichen Platz weg, mit to geht es dabei zurueck an diese Stelle.

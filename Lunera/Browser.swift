@@ -748,7 +748,8 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       if (!tight()) { bad = 0; return; }
       const now = Date.now();
       if (!bad) bad = now;
-      if (now - bad < 450) { until = Math.max(until, now + 300); return; }
+      // Kurz nach dem Laden kann der Abstand zur Leiste noch unterwegs sein.
+      if (now - bad < (now - born < 3000 ? 1200 : 450)) { until = Math.max(until, now + 300); return; }
       zone = 0;
       webkit.messageHandlers.lunera.postMessage({ tight: true });
     };

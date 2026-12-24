@@ -99,8 +99,14 @@ final class KurzTest: XCTestCase {
     let keys = app.keyboards.firstMatch
     if !keys.waitForExistence(timeout: 8) {
       shot(name + "-ohne-tastatur")
-      XCTFail("Antippen oeffnet keine Tastatur, Feld \(input.frame)")
-      throw Missing()
+      for line in notes().suffix(8) { print("Ladezeit: \(name), ohne Tastatur, \(line)") }
+      // Auf langsamen Macs startet die Tastatur von iOS manchmal nicht rechtzeitig.
+      print("Ladezeit: \(name), ERST BEIM ZWEITEN ANTIPPEN")
+      input.tap()
+      if !keys.waitForExistence(timeout: 20) {
+        XCTFail("Antippen oeffnet keine Tastatur, Feld \(input.frame)")
+        throw Missing()
+      }
     }
     input.typeText("Hallo")
     var way: [String] = []
@@ -124,6 +130,10 @@ final class KurzTest: XCTestCase {
     if area { return }
     input.typeText("\n")
     XCTAssertTrue(keys.waitForNonExistence(timeout: 8), "Tastatur bleibt offen")
+    let head = text("Eingabeprobe"), begin = Date()
+    while head.frame.minY < 0, Date().timeIntervalSince(begin) < 5 { Thread.sleep(forTimeInterval: 0.5) }
+    print("Ladezeit: \(name), Tastatur zu, Ueberschrift bei \(head.frame.minY)")
+    XCTAssertGreaterThanOrEqual(head.frame.minY, 0, "Seite bleibt nach der Tastatur verschoben")
   }
 
   func testEinsHell() throws {

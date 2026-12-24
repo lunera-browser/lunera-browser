@@ -659,7 +659,7 @@ final class AppTests: XCTestCase {
     for _ in 0..<4 where !slider.isHittable { app.swipeUp(velocity: .slow) }
     XCTAssertEqual(slider.value as? String, "100 %")
     let end = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.96, dy: 0.5))
-    end.press(forDuration: 0.2, thenDragTo: slider.coordinate(withNormalizedOffset: CGVector(dx: -0.15, dy: 0.5)))
+    end.press(forDuration: 0.2, thenDragTo: slider.coordinate(withNormalizedOffset: CGVector(dx: -0.15, dy: 0.5)), withVelocity: .default, thenHoldForDuration: 0.6)
     print("Ladezeit: Glasregler nach dem Ziehen: \(slider.value as? String ?? "")")
     XCTAssertEqual(slider.value as? String, "Aus")
     shot(pre + "einstellungen-aus")
