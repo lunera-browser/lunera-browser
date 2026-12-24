@@ -99,6 +99,7 @@ final class Crown {
 
   // Eine andere Website beginnt ohne die Farbe der alten.
   func begin(_ url: URL?) {
+    let shown = end != nil
     if bare {
       bare = false
       lay()
@@ -106,7 +107,7 @@ final class Crown {
     if url?.host != host {
       sheet.backgroundColor = nil
       // Ist das Ende zu sehen, bleibt die letzte Farbe bis zur ersten Messung. Der Grund neuer Seiten ist oft erst weiss.
-      borrowed = end != nil
+      borrowed = shown
       if !borrowed { foot.backgroundColor = web?.underPageBackgroundColor }
     }
     said = nil
