@@ -9,12 +9,7 @@ L="$ziel/log"; mkdir -p "$L" "$ziel/ipa" "$ziel/bilder"
 sag() { echo "$SECONDS s: $*" | tee -a "$L/kurz.txt"; }
 rest() { local r=$((grenze - SECONDS)); [ $r -gt 5 ] && echo $r || echo 5; }
 lim() { perl -e 'alarm shift; exec @ARGV' "$@"; }
-xc() { xcodebuild -version 2>/dev/null | awk 'NR==1{print int($2)}'; }
-if [ "$(xc)" != 26 ]; then
-  x=$(ls -d /Applications/Xcode_26*.app /Applications/Xcode-26*.app 2>/dev/null | grep -vi beta | sort -V | tail -1)
-  [ -n "$x" ] && export DEVELOPER_DIR="$x/Contents/Developer"
-fi
-[ "$(xc)" = 26 ] || { sag "Xcode 26 fehlt"; exit 1; }
+. tools/xcode.sh || { sag "Xcode 26 fehlt"; exit 1; }
 sag "ios-quelle: $(git log -1 --format='%H %s')"
 xg="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/lunera-xg.XXXXXX")"
 curl -fsSL --retry 3 --max-time 120 -o "$xg/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip &&

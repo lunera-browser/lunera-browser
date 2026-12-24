@@ -46,6 +46,13 @@ enum Demo {
     return app
   }
 
+  // Eine Zeile fuer das Protokoll des Tests.
+  static func note(_ line: String) {
+    guard let path = ProcessInfo.processInfo.environment["LUNERA_LIFT"] else { return }
+    let old = (try? String(contentsOfFile: path, encoding: .utf8)) ?? ""
+    try? (old + line + "\n").write(toFile: path, atomically: true, encoding: .utf8)
+  }
+
   // Schreibt alle 5 Sekunden, welche Bewegungen noch laufen. Kommt die App nicht zur Ruhe, steht hier der Grund.
   private static func trace(_ path: String) {
     try? "".write(toFile: path, atomically: true, encoding: .utf8)

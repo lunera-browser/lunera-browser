@@ -63,6 +63,7 @@ final class Browser: ObservableObject {
       Tab(browser: self, id: r.id, url: r.url, title: r.title, space: list.contains { $0.id == r.space } ? r.space : list[0].id)
     }
     watcher.browser = self
+    _ = Keys.shared
     Marks.add("Start")
     ensureTab()
     tidy()
@@ -776,18 +777,18 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     document.addEventListener('touchend', ride, { capture: true, passive: true });
     document.addEventListener('focusout', () => { born = Date.now(); ride(); }, true);
     // iOS schiebt ein Feld ueber die Tastatur, bevor sie ihre volle Hoehe hat. Was danach noch verdeckt ist, kommt hier hinterher.
+    let turn = 0;
     const lift = () => {
       const v = window.visualViewport;
       let e = document.activeElement;
       while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
-      if (!v || !e || v.scale > 1.01 || v.height > innerHeight - 100 || !(e.isContentEditable || /^(input|textarea)$/i.test(e.tagName))) return;
+      if (!v || !e || v.scale > 1.01 || !(e.isContentEditable || /^(input|textarea)$/i.test(e.tagName))) return;
       const r = e.getBoundingClientRect();
-      const by = Math.min(r.bottom + 8 - v.offsetTop - v.height, r.top - 8 - v.offsetTop);
-      if (r.width > 1 && by > 4) webkit.messageHandlers.lunera.postMessage({ lift: by });
+      if (r.width > 1) webkit.messageHandlers.lunera.postMessage({ lift: turn, high: r.top - v.offsetTop, low: r.bottom - v.offsetTop });
     };
     let lifts = [];
-    const raise = () => { lifts.forEach(clearTimeout); lifts = [350, 900].map(t => setTimeout(lift, t)); };
-    document.addEventListener('focusin', raise, true);
+    const raise = () => { lifts.forEach(clearTimeout); lifts = [350, 900, 1500].map(t => setTimeout(lift, t)); };
+    document.addEventListener('focusin', () => { turn++; raise(); }, true);
     document.addEventListener('input', raise, true);
     if (window.visualViewport) visualViewport.addEventListener('resize', raise);
     addEventListener('pageshow', e => { if (e.persisted) { key = ''; said = null; zone = 0; ride(); } });
@@ -834,7 +835,9 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     if message.frameInfo.isMainFrame, let c = body["painted"] as? String { tab.repainted(c, bare: body["bare"] as? Bool ?? false) }
     if message.frameInfo.isMainFrame, let on = body["cover"] as? Bool { tab.cover(on, host: message.frameInfo.securityOrigin.host) }
     if message.frameInfo.isMainFrame, body["tight"] != nil { tab.uncover(message.frameInfo.securityOrigin.host) }
-    if message.frameInfo.isMainFrame, let by = body["lift"] as? Double { tab.lift(by) }
+    if message.frameInfo.isMainFrame, let turn = body["lift"] as? Int, let high = body["high"] as? Double, let low = body["low"] as? Double {
+      tab.lift(turn, high: high, low: low)
+    }
     if let i = body["image"] as? String { tab.touchedImage = i.count < 100_000 ? URL(string: i) : nil }
   }
 }

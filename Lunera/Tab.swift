@@ -70,6 +70,13 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private var covered: String?
   private var asked = false
   private var loads = 0
+  // Zuletzt fuer die Tastatur geschoben, und das Feld, bei dem es nichts bringt.
+  private struct Lifted { let turn: Int, top: CGFloat, from: CGFloat, to: CGFloat }
+  private var lifted: Lifted?
+  private var stays: Int?
+  // Zusaetzlicher Platz unter der Seite und der Rand, der damit gesetzt wurde.
+  private var extra: CGFloat = 0
+  private var padded: CGFloat?
   let dusk = Dusk()
   private var pending: URL?
   unowned let browser: Browser
@@ -147,6 +154,9 @@ final class Tab: NSObject, ObservableObject, Identifiable {
       w.publisher(for: \.url).dropFirst().sink { [weak self] in self?.moved(to: $0) },
       w.scrollView.publisher(for: \.contentOffset).dropFirst().sink { [weak self] _ in self?.scrolled() },
     ]
+    // WebKit raeumt beim selben Ereignis seinen eigenen Platz weg, deshalb erst danach.
+    let gone = NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification).receive(on: DispatchQueue.main)
+    watchers.append(gone.sink { [weak self] _ in self?.lower() })
     return w
   }
 
@@ -162,12 +172,54 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     if next != reading { reading = next }
   }
 
-  // Holt das Feld, in das getippt wird, ueber die Tastatur. Der Finger geht vor.
-  func lift(_ by: Double) {
-    guard let w = view, browser.current === self, by > 0, by < Double(w.bounds.height) else { return }
+  // Holt das Feld, in das getippt wird, ueber die Tastatur. Der Finger geht vor. turn zaehlt, wie oft ein Feld gewaehlt wurde.
+  func lift(_ turn: Int, high: Double, low: Double) {
+    guard let w = view, browser.current === self, let keys = Keys.shared.top(in: w) else { return }
     let scroll = w.scrollView
     guard !scroll.isTracking, !scroll.isDecelerating, !scroll.isZooming else { return }
-    scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: scroll.contentOffset.y + CGFloat(by) * scroll.zoomScale), animated: true)
+    let zoom: CGFloat = scroll.zoomScale, now: CGFloat = scroll.contentOffset.y
+    var above: CGFloat = scroll.adjustedContentInset.top
+    if #available(iOS 26.0, *), GlassMode.on { above = w.obscuredContentInsets.top }
+    let top: CGFloat = CGFloat(high) * zoom
+    let bottom: CGFloat = above + CGFloat(low) * zoom
+    let by: CGFloat = min(bottom + 8 - keys, top - 8)
+    let end: CGFloat = scroll.contentSize.height + scroll.adjustedContentInset.bottom - scroll.bounds.height
+    #if DEBUG
+    Demo.note("Feld \(Int(bottom)), Tastatur \(Int(keys)), fehlt \(Int(by)), Stand \(Int(now)), Ende \(Int(end))")
+    #endif
+    if let last = lifted, last.turn == turn, abs(now - last.to) < 2, last.top - top < (last.to - last.from) / 2 {
+      // Die Seite haelt ihr Feld selbst fest, Schieben hilft nicht. Zurueck, und fuer dieses Feld nicht noch einmal.
+      lifted = nil
+      stays = turn
+      return scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: last.from), animated: true)
+    }
+    guard stays != turn, by > 4, by < w.bounds.height else { return }
+    let to: CGFloat = now + by
+    if to > end {
+      let old: CGFloat = padded == scroll.contentInset.bottom ? extra : 0
+      extra = old + to - end
+      scroll.contentInset.bottom += to - end
+      padded = scroll.contentInset.bottom
+    }
+    lifted = Lifted(turn: turn, top: top, from: now, to: to)
+    scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: to), animated: true)
+  }
+
+  // Die Tastatur geht zu: Der zusaetzliche Platz unter der Seite verschwindet mit ihr.
+  private func lower() {
+    lifted = nil
+    stays = nil
+    guard extra > 0 else { return }
+    let more: CGFloat = extra, mine = padded
+    extra = 0
+    padded = nil
+    guard let scroll = view?.scrollView, scroll.contentInset.bottom == mine else { return }
+    UIView.animate(withDuration: 0.25) {
+      scroll.contentInset.bottom -= more
+      let edge: UIEdgeInsets = scroll.adjustedContentInset
+      let end: CGFloat = max(-edge.top, scroll.contentSize.height + edge.bottom - scroll.bounds.height)
+      if scroll.contentOffset.y > end { scroll.contentOffset.y = end }
+    }
   }
 
   func showBars() {
