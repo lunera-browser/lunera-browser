@@ -186,7 +186,7 @@ workflows:
     environment:
       xcode: "26.6"
       vars:
-        STAND: "f213cd81200194f6bf8d29d97b065f182a1c68ea"
+        STAND: "edda0a117973c7d0460e0a0d4f135aa896f8763c"
     scripts:
       - name: Nur die .ipa
         script: |
@@ -205,7 +205,7 @@ workflows:
     environment:
       xcode: "26.6"
       vars:
-        STAND: "f213cd81200194f6bf8d29d97b065f182a1c68ea"
+        STAND: "edda0a117973c7d0460e0a0d4f135aa896f8763c"
     scripts:
       - name: .ipa, danach kurzer Test auf iPhone und iPad
         script: |
