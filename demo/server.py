@@ -1,5 +1,5 @@
 """Demo-Seiten fuer die Pruefung im Simulator."""
-import http.server, os, ssl, struct, subprocess, sys, tempfile, threading, zlib
+import http.server, os, ssl, struct, subprocess, sys, tempfile, threading, time, zlib
 
 def png(n=96, bg=(47, 89, 128)):
     raw = b"".join(b"\0" + bytes(v for x in range(n) for v in ((249, 250, 251) if 30 < x < 66 and 30 < y < 66 else bg)) for y in range(n))
@@ -79,6 +79,11 @@ PAGES = {
     "/cover-zwei": ("Cover zwei", STAY.replace("NAME", "Zweite Seite").replace("ZIEL", "/cover-eins")),
     "/bunt": ("Bunt", "<style>body{margin:0;max-width:none}div{height:60px}</style>" + "".join(f"<div style='background:hsl({i*37%360} 80% 50%)'>Streifen {i}</div>" for i in range(30)) + "<button style='position:fixed;left:20px;bottom:0;margin:0;font-size:20px' onclick=\"this.textContent='Fuss getroffen'\">Fuss der Seite</button>"),
     "/fenster": ("Fenster", """<h1>Fensterprobe</h1><button onclick="const w=window.open('/zweite');setTimeout(()=>{w.location='about:blank';setTimeout(()=>w.document.write('<h1>Selbst gefuellt</h1>'),800)},2500)">Fenster oeffnen</button>"""),
+    # Adressanzeige beim Laden.
+    "/aufrufe": ("Aufrufe", """<h1>Adressprobe</h1><button onclick="const w=window.open('http://127.0.0.1:8080/langsam');setTimeout(()=>(w.document.body||w.document.documentElement).innerHTML='<h1>Inhalt eins</h1>',1500)">Fenster eins</button>
+<button onclick="const w=window.open('http://127.0.0.1:8080/langsam');setTimeout(()=>{w.document.write('<h1>Inhalt zwei</h1>');w.document.close()},1500)">Fenster zwei</button>
+<button onclick="location='http://127.0.0.1:8080/langsam';setTimeout(()=>document.querySelector('h1').textContent='Inhalt drei',1500)">Weiter</button>
+<button onclick="location='http://127.0.0.1:8079/';setTimeout(()=>prompt('Name?'),2500)">Dialog</button>"""),
     "/nebenan": ("Nebenan", """<h1>Ursprungsseite</h1><a href="http://127.0.0.1:8080/werbung" target="_blank">Anderer Name</a><button onclick="n()">Nachladen</button><p id=n>Nachtrag wartet</p>
 <script>function n(){const s=document.createElement('script'),e=document.getElementById('n');s.onload=()=>e.textContent='Nachtrag geladen';s.onerror=()=>e.textContent='Nachtrag blockiert';s.src='https://securepubads.g.doubleclick.net/tag/js/gpt.js?'+Date.now();document.body.append(s)}</script>"""),
     "/ohne": ("", "<p>Seite ohne Titel</p>"),
@@ -100,6 +105,9 @@ class H(http.server.BaseHTTPRequestHandler):
         if p == "/anmeldung":
             if self.headers.get("Authorization") == "Basic ZGVtbzpkZW1v": return self.send("<!doctype html><meta charset=utf-8><title>Router</title><p>Angemeldet am Router</p>".encode(), "text/html; charset=utf-8")
             return self.send(b"Anmeldung noetig", "text/plain", [("WWW-Authenticate", 'Basic realm="Router"')], 401)
+        if p == "/langsam":
+            time.sleep(90)
+            return self.send("<!doctype html><meta charset=utf-8><title>Langsam</title><p>Endlich da</p>".encode(), "text/html; charset=utf-8")
         if p not in PAGES: return self.send(b"404", "text/plain", code=404)
         t, b = PAGES[p]
         self.send(f"<!doctype html><html lang=de><meta charset=utf-8><title>{t}</title>{STYLE}{b}".encode(), "text/html; charset=utf-8")

@@ -1,6 +1,6 @@
 import XCTest
 
-// Kurzer Pflichttest fuer iPhone und iPad, siehe tools/kurztest.sh. Eins und Zwei sind Pflicht, Drei und Vier messen nur.
+// Kurzer Pflichttest fuer iPhone und iPad, siehe tools/kurztest.sh. Eins, Zwei und Fuenf sind Pflicht, Drei und Vier messen nur.
 @MainActor
 final class KurzTest: XCTestCase {
   private struct Missing: Error {}
@@ -180,5 +180,26 @@ final class KurzTest: XCTestCase {
     start(["LUNERA_LOOK": "dark"])
     try load("/chatfeld", "Noch nichts")
     try keyboard("chat-tastatur", area: true, strict: false)
+  }
+
+  // Pflicht: Adressanzeige beim Laden.
+  func testFuenfAdresse() throws {
+    for (knob, sign, good) in [("Fenster eins", "Inhalt eins", "about:blank"), ("Fenster zwei", "Inhalt zwei", "about:blank"), ("Weiter", "Inhalt drei", "localhost:8080")] {
+      start(["LUNERA_LOOK": "light"])
+      try load("/aufrufe", "Adressprobe")
+      try need(app.webViews.buttons[knob]).tap()
+      try need(text(sign))
+      let shown = try need(app.buttons["adressfeld"]).value as? String ?? ""
+      mark("Adresse, \(knob): \(shown)")
+      shot("adresse-" + knob.lowercased().replacingOccurrences(of: " ", with: "-"))
+      XCTAssertTrue(shown.contains(good), "Adresse, \(knob): \(shown)")
+      app.terminate()
+    }
+    start(["LUNERA_LOOK": "light"])
+    try load("/aufrufe", "Adressprobe")
+    try need(app.webViews.buttons["Dialog"], 60).tap()
+    let asking = try need(app.alerts.firstMatch, 30)
+    shot("adresse-dialog")
+    XCTAssertTrue(asking.label.contains("localhost:8080"), "Titel des Dialogs: \(asking.label)")
   }
 }

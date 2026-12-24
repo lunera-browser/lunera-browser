@@ -57,6 +57,9 @@ lim 400 xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$ip
   build-for-testing >"$L/bau.log" 2>&1 || { sag "Baufehler"; grep -E 'error:' "$L/bau.log" | sort -u | tee -a "$L/kurz.txt"; tail -5 "$L/bau.log"; exit 1; }
 sag "Gebaut"; wait $h; sag "iPhone bereit"
 teste iphone "$iphone" 300 90 testEinsHell testZweiDunkel || ok=1
+# Dem iPad bleiben immer 420 Sekunden.
+f=240; [ -z "$ipad" ] || [ $(($(rest) - 420)) -ge $f ] || f=$(($(rest) - 420))
+teste iphone "$iphone" $f 90 testFuenfAdresse || ok=1
 # Messungen ohne Einfluss auf das Ergebnis, nur solange dem iPad genug Zeit bleibt.
 [ -z "$ipad" ] || teste iphone "$iphone" $(($(rest) - 420)) 90 testDreiSprung testVierChat
 if [ -n "$ipad" ]; then

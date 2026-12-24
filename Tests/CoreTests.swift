@@ -709,7 +709,7 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(Settings(store: d).ownColors.count, 4)
     d.set([Int](), forKey: "ownColors")
     XCTAssertEqual(Settings(store: d).ownColors, [0xAA3355])
-    XCTAssertEqual(Engine.offered(.duckduckgo).map(\.name), ["DuckDuckGo", "Startpage", "Ecosia", "Qwant", "Brave", "Google", "Bing", "Kagi"])
+    XCTAssertEqual(Engine.offered(.duckduckgo).map(\.name), ["DuckDuckGo", "Startpage", "Ecosia", "Qwant", "Brave Search", "Google", "Bing", "Kagi"])
     XCTAssertEqual(Engine.offered(.mojeek).last, .mojeek)
   }
 
@@ -1121,6 +1121,16 @@ final class CoreTests: XCTestCase {
     s.shortcuts.forEach { s.removeShortcut($0.id) }
     s.flush()
     XCTAssertTrue(Store(directory: dir).shortcuts.isEmpty, "Geloeschte Verknuepfungen kommen zurueck")
+  }
+
+  func testSameSite() {
+    let u: (String) -> URL = { URL(string: $0)! }
+    XCTAssertTrue(Tab.sameSite(u("https://a.example/x"), u("https://A.example/y?z#1")))
+    XCTAssertFalse(Tab.sameSite(u("https://a.example/"), u("http://a.example/")))
+    XCTAssertFalse(Tab.sameSite(u("https://a.example/"), u("https://a.example:81/")))
+    XCTAssertFalse(Tab.sameSite(u("https://a.example/"), u("https://b.example/")))
+    XCTAssertFalse(Tab.sameSite(Tab.blank, Tab.blank))
+    XCTAssertFalse(Tab.sameSite(u("https://a.example/"), nil))
   }
 
   func testPopupBack() {

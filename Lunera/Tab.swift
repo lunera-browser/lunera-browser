@@ -79,6 +79,9 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private var padded: CGFloat?
   let dusk = Dusk()
   private var pending: URL?
+  // Adresse der gezeigten Seite und der letzte Aufruf aus der App.
+  private var home: URL?
+  private var mine: WKNavigation?
   unowned let browser: Browser
   // Die Seite, die diesen Tab als Fenster geoeffnet hat. Beim Schliessen geht es dorthin zurueck.
   weak var opener: Tab?
@@ -115,6 +118,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   func adopt(_ configuration: WKWebViewConfiguration) -> WKWebView {
     lastUsed = Date()
     url = Tab.blank
+    home = Tab.blank
     if isPrivate { browser.separate(configuration) }
     return attach(PageView(frame: .zero, configuration: configuration))
   }
@@ -287,6 +291,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     crown = nil
     dusk.detach()
     view = nil
+    home = nil
+    mine = nil
     typed = false
     loading = false
   }
@@ -294,13 +300,47 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private func retitled(_ t: String?) {
     guard let t, !t.isEmpty, t != title else { return }
     title = t
-    if let url, !isPrivate { browser.store.retitle(url, t) }
+    if let page = home ?? url, !isPrivate { browser.store.retitle(page, t) }
     browser.persist()
   }
 
+  // Zurueck zur gezeigten Seite, etwa nach einer Fehlerseite.
+  private func settle() {
+    if failure != nil { failure = nil }
+    guard let home, url != home || title.isEmpty else { return }
+    let name = view?.title ?? ""
+    guard url != home || !name.isEmpty else { return }
+    url = home
+    title = name
+    browser.persist()
+  }
+
+  // Diese Angabe ist nicht oeffentlich, ohne sie zaehlt w.url.
+  private static let committed = NSSelectorFromString("_committedURL")
+
+  private static func shown(_ w: WKWebView) -> URL? {
+    guard w.responds(to: committed) else { return w.url }
+    return w.perform(committed)?.takeUnretainedValue() as? URL ?? w.url
+  }
+
+  static func sameSite(_ a: URL?, _ b: URL?) -> Bool {
+    guard let a, let b, let h = a.host?.lowercased(), !h.isEmpty else { return false }
+    return h == b.host?.lowercased() && a.scheme?.lowercased() == b.scheme?.lowercased() && a.port == b.port
+  }
+
+  // WebKit nennt schon beim Laden die naechste Adresse.
+  // Uebernommen wird sie mit dem Inhalt.
   private func moved(to u: URL?) {
-    guard let u, u != url, u.absoluteString != "about:blank", failure == nil else { return }
+    guard failure == nil else { return }
     let inPage = view?.isLoading == false
+    guard let u, u != Tab.blank else {
+      // Leeres Fenster ohne Aufruf.
+      if inPage, home == Tab.blank, url != Tab.blank { url = Tab.blank }
+      return
+    }
+    guard inPage || Tab.sameSite(u, home) else { return }
+    home = u
+    guard u != url else { return }
     url = u
     if inPage {
       crown?.look()
@@ -345,22 +385,22 @@ final class Tab: NSObject, ObservableObject, Identifiable {
       self.pending = nil
       self.fitRules(for: u)
       Marks.add("Anfrage an WebKit")
-      w.load(URLRequest(url: u))
+      self.mine = w.load(URLRequest(url: u))
     }
   }
 
   func goBack() {
     // Eine gefaehrliche Seite wurde nie geladen. Darunter steht noch die davor.
     if failure?.kind == .danger { return retreat() }
-    failure = nil
+    settle()
     view?.goBack()
   }
 
   func retreat() {
     failure = nil
     // Kam sie erst beim Neuladen auf die Liste, steht sie selbst noch darunter.
-    if let w = view, browser.safety.warns(w.url), w.canGoBack { w.goBack(); return }
-    if let w = view, let u = w.url, u != Tab.blank, w.backForwardList.currentItem != nil, !browser.safety.warns(u) {
+    if let w = view, browser.safety.warns(home ?? w.url), w.canGoBack { w.goBack(); return }
+    if let w = view, let u = home, u != Tab.blank, w.backForwardList.currentItem != nil, !browser.safety.warns(u) {
       url = u
       title = w.title ?? ""
     } else {
@@ -373,7 +413,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   }
 
   func goForward() {
-    failure = nil
+    settle()
     view?.goForward()
   }
 
@@ -381,7 +421,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     // Neu laden gibt der Website eine neue Gelegenheit fuer die volle Hoehe.
     tight.remove(view?.url?.host ?? "")
     if let f = failure {
-      failure = nil
+      settle()
       start(f.url)
     } else if view?.url == nil, let url {
       start(url)
@@ -424,6 +464,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     pending = nil
     view?.stopLoading()
     loading = false
+    if failure == nil { settle() }
   }
 
   func setDesktop(_ on: Bool) {
@@ -528,7 +569,7 @@ extension Tab: WKNavigationDelegate {
     }
     decisionHandler(.cancel, preferences)
     if scheme != "javascript", scheme != "file", action.navigationType == .linkActivated || action.targetFrame?.isMainFrame == true {
-      browser.askExternal(u, from: Address.display(w.url))
+      browser.askExternal(u, from: Address.display(home ?? w.url))
     }
   }
 
@@ -553,6 +594,7 @@ extension Tab: WKNavigationDelegate {
   func webView(_ w: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
     failure = nil
     Marks.add("WebKit laedt")
+    if navigation !== mine { settle() }
   }
 
   func webView(_ w: WKWebView, didCommit navigation: WKNavigation!) {
@@ -567,10 +609,12 @@ extension Tab: WKNavigationDelegate {
     loads += 1
     blocked = 0
     showBars()
-    if (w.url?.host ?? "") != covered { (w as? PageView)?.cover = false }
-    crown?.begin(w.url)
+    let now = Tab.shown(w)
+    if (now?.host ?? "") != covered { (w as? PageView)?.cover = false }
+    crown?.begin(now)
     dusk.begin()
-    guard let u = w.url else { return }
+    guard let u = now else { return }
+    home = u
     refitRules(for: u)
     // Eine andere Seite kann dieses Fenster leeren und selbst fuellen. Dann darf die alte Adresse nicht stehen bleiben.
     if u == Tab.blank {
@@ -670,7 +714,7 @@ extension Tab: WKUIDelegate {
   func webView(_ w: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for action: WKNavigationAction,
                windowFeatures: WKWindowFeatures) -> WKWebView? {
     if let s = action.request.url?.scheme?.lowercased(), !["http", "https", "about", "blob", "data", ""].contains(s) {
-      if let u = action.request.url, s != "javascript", s != "file" { browser.askExternal(u, from: Address.display(w.url)) }
+      if let u = action.request.url, s != "javascript", s != "file" { browser.askExternal(u, from: Address.display(home ?? w.url)) }
       return nil
     }
     let tab = browser.insertTab(after: self)
@@ -682,23 +726,31 @@ extension Tab: WKUIDelegate {
 
   func webViewDidClose(_ w: WKWebView) { browser.close(self, undo: false) }
 
-  private func dialog(_ message: String, _ build: (UIAlertController) -> Void, fallback: () -> Void) {
+  // Name der Website im Titel eines Dialogs.
+  private func speaker(_ frame: WKFrameInfo) -> String {
+    let from = frame.securityOrigin
+    if from.host.isEmpty { return Address.display(home) }
+    let host = from.host.hasPrefix("www.") ? String(from.host.dropFirst(4)) : from.host
+    return from.port > 0 ? "\(host):\(from.port)" : host
+  }
+
+  private func dialog(_ frame: WKFrameInfo, _ message: String, _ build: (UIAlertController) -> Void, fallback: () -> Void) {
     guard browser.current === self, let top = Browser.topController() else { return fallback() }
-    let a = UIAlertController(title: Address.display(url), message: String(message.prefix(1000)), preferredStyle: .alert)
+    let a = UIAlertController(title: speaker(frame), message: String(message.prefix(1000)), preferredStyle: .alert)
     build(a)
     top.present(a, animated: true)
   }
 
   func webView(_ w: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo,
                completionHandler: @escaping @MainActor @Sendable () -> Void) {
-    dialog(message, { a in
+    dialog(frame, message, { a in
       a.addAction(UIAlertAction(title: browser.settings.t("OK", "OK"), style: .default) { _ in completionHandler() })
     }, fallback: { completionHandler() })
   }
 
   func webView(_ w: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo,
                completionHandler: @escaping @MainActor @Sendable (Bool) -> Void) {
-    dialog(message, { a in
+    dialog(frame, message, { a in
       a.addAction(UIAlertAction(title: browser.settings.t("Abbrechen", "Cancel"), style: .cancel) { _ in completionHandler(false) })
       a.addAction(UIAlertAction(title: browser.settings.t("OK", "OK"), style: .default) { _ in completionHandler(true) })
     }, fallback: { completionHandler(false) })
@@ -706,7 +758,7 @@ extension Tab: WKUIDelegate {
 
   func webView(_ w: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?,
                initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping @MainActor @Sendable (String?) -> Void) {
-    dialog(prompt, { a in
+    dialog(frame, prompt, { a in
       a.addTextField { $0.text = defaultText }
       a.addAction(UIAlertAction(title: browser.settings.t("Abbrechen", "Cancel"), style: .cancel) { _ in completionHandler(nil) })
       a.addAction(UIAlertAction(title: browser.settings.t("OK", "OK"), style: .default) { [weak a] _ in completionHandler(a?.textFields?.first?.text) })

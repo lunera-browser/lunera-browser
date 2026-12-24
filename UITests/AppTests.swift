@@ -525,8 +525,29 @@ final class AppTests: XCTestCase {
     type(base + "/fenster")
     need(app.buttons["Fenster oeffnen"], 60).tap()
     need(text("Selbst gefuellt"), 30)
-    XCTAssertTrue((need(app.buttons["adressfeld"]).value as? String ?? "").contains("about:blank"), "Fremde Adresse ueber selbst gefuelltem Fenster")
+    let shown = need(app.buttons["adressfeld"]).value as? String ?? ""
     shot("fenster-leer")
+    XCTAssertTrue(shown.contains("about:blank"), "Fremde Adresse ueber selbst gefuelltem Fenster: \(shown)")
+  }
+
+  // Adressanzeige beim Laden.
+  func testAufrufe() {
+    for (knob, sign, good) in [("Fenster eins", "Inhalt eins", "about:blank"), ("Fenster zwei", "Inhalt zwei", "about:blank"), ("Weiter", "Inhalt drei", "localhost:8080")] {
+      start()
+      type(base + "/aufrufe")
+      need(app.buttons[knob], 60).tap()
+      need(text(sign), 30)
+      let shown = need(app.buttons["adressfeld"]).value as? String ?? ""
+      shot("aufrufe-" + knob.lowercased().replacingOccurrences(of: " ", with: "-"))
+      XCTAssertTrue(shown.contains(good), "Adresse, \(knob): \(shown)")
+      app.terminate()
+    }
+    start()
+    type(base + "/aufrufe")
+    need(app.webViews.buttons["Dialog"], 60).tap()
+    let asking = need(app.alerts.firstMatch, 30)
+    shot("aufrufe-dialog")
+    XCTAssertTrue(asking.label.contains("localhost:8080"), "Titel des Dialogs: \(asking.label)")
   }
 
   // Ruhiger Ablauf fuer das Video: bunte Seite unter der Leiste, Menue, Space-Regler.
