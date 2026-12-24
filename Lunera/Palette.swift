@@ -118,6 +118,9 @@ struct Palette {
   // Grund der Startseite, mit mehreren eigenen Farben ein Verlauf.
   let grounds: [Pair]
 
+  // Nur Kobalt: Ende des leichten Verlaufs hinter den Sternen und die Linie um die Seitenleiste auf der Startseite.
+  let fadePair, seamPair: Pair?
+
   let bg, surface, strong, field, raised, edge, text, text2, text3, accent, mark, danger: Color
 
   // So durchsichtig sind die Glasflaechen, aus den Einstellungen: 0 deckend, 1 ohne eigene Farbe.
@@ -183,6 +186,9 @@ struct Palette {
     func c(_ s: Double, _ l: Double) -> RGBA { RGBA(h: h, s: s, l: l) }
     let all = tint == .eigene ? [Palette.own] + Palette.more : []
     grounds = all.count > 1 ? all.map(Palette.ground) : []
+    fadePair = tint == .kobalt ? Pair(0xBDD6FB, 0x143C88) : nil
+    // 82 % Kante, 18 % Akzent.
+    seamPair = tint == .kobalt ? Pair(0x98B5E8, 0x325496) : nil
     switch tint {
     case nil:
       bgPair = Pair(0xE7DDF1, 0x1E1527)
@@ -273,10 +279,24 @@ struct Palette {
 struct Ground: View {
   @Environment(\.palette) private var outer
   var palette: Palette?
+  var stars = false
+
+  // Farbverlauf mit 165 Grad wie am Computer, von oben links leicht schraeg nach unten rechts.
+  nonisolated static func line(_ size: CGSize) -> (from: UnitPoint, to: UnitPoint) {
+    let w = max(1, size.width), h = max(1, size.height), turn = 165 * CGFloat.pi / 180
+    let x = sin(turn), y = -cos(turn), half = (w * abs(x) + h * abs(y)) / 2
+    let dx = x * half / w, dy = y * half / h
+    return (UnitPoint(x: 0.5 - dx, y: 0.5 - dy), UnitPoint(x: 0.5 + dx, y: 0.5 + dy))
+  }
 
   var body: some View {
     let p = palette ?? outer
-    if p.grounds.count > 1 {
+    if stars, let end = p.fadePair {
+      GeometryReader { g in
+        let way = Ground.line(g.size)
+        LinearGradient(stops: [.init(color: p.bg, location: 0.08), .init(color: end.color, location: 1)], startPoint: way.from, endPoint: way.to)
+      }
+    } else if p.grounds.count > 1 {
       LinearGradient(colors: p.grounds.map(\.color), startPoint: .topLeading, endPoint: .bottomTrailing)
     } else {
       p.bg

@@ -129,7 +129,7 @@ struct RootView: View {
     let padMenu: PadMenu? = layout == .phone ? nil
       : PadMenu(open: $menuOpen, go: { n in next = n; atOnce { menuOpen = false } }, gone: menuGone)
     ZStack {
-      Ground(palette: p).ignoresSafeArea()
+      Ground(palette: p, stars: s.backdrop == .stars).ignoresSafeArea()
       if let tab = browser.current {
         TabScreen(tab: tab, layout: layout, side: sideWidth, panel: panelWidth, drip: drip, covered: open || (layout == .corner && searching), searching: searching,
                   search: { searching = true }, tabs: layout.header ? toggle : overview, menu: menu)

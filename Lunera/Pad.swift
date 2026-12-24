@@ -455,7 +455,7 @@ private struct HeadGlass: View {
     GlassGroup(spacing: d.near) {
       ZStack(alignment: .topLeading) {
         Color.clear
-        if let b = d.panel { piece(b, side: d.side).offset(x: b.x, y: b.y) }
+        if let b = d.panel { piece(b, side: d.side).overlay { seam(b) }.offset(x: b.x, y: b.y) }
         if let b = d.field { piece(b, side: 0).overlay { loading(b) }.offset(x: b.x, y: b.y) }
       }
     }
@@ -468,6 +468,14 @@ private struct HeadGlass: View {
   private func piece(_ b: Drop.Box, side: Double) -> some View {
     let shape = RoundedRectangle(cornerRadius: b.r, style: .continuous)
     return shape.fill(.clear).modifier(BarGlass(shape: shape, side: side)).frame(width: b.w, height: b.h)
+  }
+
+  // Auf der Startseite trennt eine feine Linie die Leiste vom Grund.
+  @ViewBuilder
+  private func seam(_ b: Drop.Box) -> some View {
+    if tab.url == nil, let c = p.seamPair {
+      RoundedRectangle(cornerRadius: b.r, style: .continuous).strokeBorder(c.color, lineWidth: 1).opacity(d.side)
+    }
   }
 
   @ViewBuilder

@@ -613,6 +613,26 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(open(), .sturm, "Aelteres Lunera ohne gemerkten Ton")
   }
 
+  // Verlauf hinter den Sternen: Schrift ist bis zum Ende lesbar, und die Richtung stimmt in jedem Fenster.
+  func testKobaltVerlauf() throws {
+    let p = Palette.of(.kobalt), end = try XCTUnwrap(p.fadePair), seam = try XCTUnwrap(p.seamPair)
+    XCTAssertTrue(Tint.allCases.filter { $0 != .kobalt }.allSatisfy { Palette.of($0).fadePair == nil } && Palette.privat.fadePair == nil)
+    for dark in [false, true] {
+      for g in Palette.steps([p.bgPair, end]) {
+        for c in [p.textPair, p.text2Pair, p.text3Pair] { XCTAssertGreaterThanOrEqual(c.value(dark: dark).contrast(g.value(dark: dark)), 4.5) }
+      }
+      let e = p.edgePair.value(dark: dark), a = p.accentPair.value(dark: dark), s = seam.value(dark: dark)
+      XCTAssertEqual(s.r, e.r * 0.82 + a.r * 0.18, accuracy: 0.003)
+      XCTAssertEqual(s.g, e.g * 0.82 + a.g * 0.18, accuracy: 0.003)
+      XCTAssertEqual(s.b, e.b * 0.82 + a.b * 0.18, accuracy: 0.003)
+    }
+    for size in [CGSize(width: 393, height: 852), CGSize(width: 1180, height: 820)] {
+      let way = Ground.line(size), x = (way.to.x - way.from.x) * size.width, y = (way.to.y - way.from.y) * size.height
+      XCTAssertEqual(atan2(x, -y) * 180 / .pi, 165, accuracy: 0.01)
+      XCTAssertEqual(hypot(x, y), size.width * 0.258819 + size.height * 0.965926, accuracy: 0.1)
+    }
+  }
+
   // Die Pruefzahlen stimmen mit denen am Computer ueberein.
   func testWarnliste() throws {
     XCTAssertEqual(Safety.mark("example.org"), 518513656182950)
