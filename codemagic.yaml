@@ -167,7 +167,7 @@ workflows:
     environment:
       xcode: "26.6"
       vars:
-        STAND: "1a4ed75920b5eb3acb05e28f60dc1ad9172287ae"
+        STAND: "09156a1fe8cacce26a18b68618d221b3cc2b40f9"
     scripts:
       - name: Nur die .ipa
         script: |
@@ -186,13 +186,13 @@ workflows:
     environment:
       xcode: "26.6"
       vars:
-        STAND: "1a4ed75920b5eb3acb05e28f60dc1ad9172287ae"
+        STAND: "09156a1fe8cacce26a18b68618d221b3cc2b40f9"
     scripts:
       - name: .ipa, danach kurzer Test auf iPhone und iPad
         script: |
           git clone -q --depth 1 -b ios-quelle https://github.com/lunera-browser/lunera-browser.git "$PWD/ios" || exit 1
           [ "$(git -C ios rev-parse HEAD)" = "$STAND" ] || { echo "Falscher Stand auf ios-quelle"; exit 1; }
-          bash ios/tools/kurztest.sh "$PWD/ergebnis/kurztest" 1050
+          bash ios/tools/kurztest.sh "$PWD/ergebnis/kurztest" 1080
     artifacts:
       - ergebnis/kurztest/ipa/*.ipa
       - ergebnis/kurztest/uebersicht.jpg
