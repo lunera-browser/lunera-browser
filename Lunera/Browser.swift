@@ -775,6 +775,21 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     document.addEventListener('scroll', () => { if (kept || zone) kick(); }, { capture: true, passive: true });
     document.addEventListener('touchend', ride, { capture: true, passive: true });
     document.addEventListener('focusout', () => { born = Date.now(); ride(); }, true);
+    // iOS schiebt ein Feld ueber die Tastatur, bevor sie ihre volle Hoehe hat. Was danach noch verdeckt ist, kommt hier hinterher.
+    const lift = () => {
+      const v = window.visualViewport;
+      let e = document.activeElement;
+      while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
+      if (!v || !e || v.scale > 1.01 || v.height > innerHeight - 100 || !(e.isContentEditable || /^(input|textarea)$/i.test(e.tagName))) return;
+      const r = e.getBoundingClientRect();
+      const by = Math.min(r.bottom + 8 - v.offsetTop - v.height, r.top - 8 - v.offsetTop);
+      if (r.width > 1 && by > 4) webkit.messageHandlers.lunera.postMessage({ lift: by });
+    };
+    let lifts = [];
+    const raise = () => { lifts.forEach(clearTimeout); lifts = [350, 900].map(t => setTimeout(lift, t)); };
+    document.addEventListener('focusin', raise, true);
+    document.addEventListener('input', raise, true);
+    if (window.visualViewport) visualViewport.addEventListener('resize', raise);
     addEventListener('pageshow', e => { if (e.persisted) { key = ''; said = null; zone = 0; ride(); } });
     document.addEventListener('visibilitychange', ride);
     ride();
@@ -819,6 +834,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     if message.frameInfo.isMainFrame, let c = body["painted"] as? String { tab.repainted(c, bare: body["bare"] as? Bool ?? false) }
     if message.frameInfo.isMainFrame, let on = body["cover"] as? Bool { tab.cover(on, host: message.frameInfo.securityOrigin.host) }
     if message.frameInfo.isMainFrame, body["tight"] != nil { tab.uncover(message.frameInfo.securityOrigin.host) }
+    if message.frameInfo.isMainFrame, let by = body["lift"] as? Double { tab.lift(by) }
     if let i = body["image"] as? String { tab.touchedImage = i.count < 100_000 ? URL(string: i) : nil }
   }
 }

@@ -1305,9 +1305,13 @@ final class AppTests: XCTestCase {
       var c = colours(points)
       let begin = Date()
       while apart(c) > 0.06, Date().timeIntervalSince(begin) < 3 { c = colours(points) }
-      print("Ladezeit: Eingabe \(look), \(what): Seite \(c[0]), Rand \(c[1])")
-      XCTAssertLessThanOrEqual(apart(c), 0.06, "Kante unter der Seite, \(what)")
-      XCTAssertLessThanOrEqual(need(input).frame.maxY, need(app.buttons["adressfeld"]).frame.minY - 18, "Eingabefeld liegt hinter der Leiste, \(what)")
+      let state = path.hasPrefix("/cover") ? need(text("Zone ")).label : ""
+      print("Ladezeit: Eingabe \(look), \(what): Seite \(c[0]), Rand \(c[1]), \(state)")
+      if apart(c) > 0.06 { shot("\(tag)-kante") }
+      XCTAssertLessThanOrEqual(apart(c), 0.06, "Kante unter der Seite, \(what), \(state)")
+      // Im Querformat hat die Leiste keine Linie und weniger Rand ueber der Adresse.
+      let gap: CGFloat = app.windows.firstMatch.frame.height < 500 ? 5 : 18
+      XCTAssertLessThanOrEqual(need(input).frame.maxY, need(app.buttons["adressfeld"]).frame.minY - gap, "Eingabefeld liegt hinter der Leiste, \(what)")
       XCTAssertTrue(input.isHittable, "Eingabefeld nicht bedienbar, \(what)")
       guard path.hasPrefix("/cover") else { return }
       // Volle Hoehe: Die Seite kennt die Leiste als sichere Zone, und ihr roter Streifen liegt ganz unten.
@@ -1327,6 +1331,7 @@ final class AppTests: XCTestCase {
       typed += "a"
       input.typeText("a")
       need(text("Text " + typed))
+      Thread.sleep(forTimeInterval: 2)
       shot(tag + "-" + name + "-tastatur")
       XCTAssertTrue(input.isHittable, "Bei offener Tastatur liegt etwas auf dem Feld, \(name)")
       free(input.frame, name)

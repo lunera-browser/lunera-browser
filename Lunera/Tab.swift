@@ -162,6 +162,14 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     if next != reading { reading = next }
   }
 
+  // Holt das Feld, in das getippt wird, ueber die Tastatur. Der Finger geht vor.
+  func lift(_ by: Double) {
+    guard let w = view, browser.current === self, by > 0, by < Double(w.bounds.height) else { return }
+    let scroll = w.scrollView
+    guard !scroll.isTracking, !scroll.isDecelerating, !scroll.isZooming else { return }
+    scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: scroll.contentOffset.y + CGFloat(by) * scroll.zoomScale), animated: true)
+  }
+
   func showBars() {
     glide = Glide()
     if reading { reading = false }
