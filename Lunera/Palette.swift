@@ -48,6 +48,12 @@ struct RGBA: Equatable {
     return 0.2126 * c(r) + 0.7152 * c(g) + 0.0722 * c(b)
   }
 
+  // Grau mit dieser Helligkeit, von 0 bis 1.
+  static func level(_ l: Double) -> Double { l <= 0.0030353 ? l * 12.92 : 1.055 * pow(l, 1 / 2.4) - 0.055 }
+
+  // Grau, das gleich hell ist, von 0 bis 255.
+  var tone: Double { 255 * RGBA.level(luminance) }
+
   func contrast(_ o: RGBA) -> Double {
     let x = luminance, y = o.luminance
     return (max(x, y) + 0.05) / (min(x, y) + 0.05)
@@ -122,6 +128,29 @@ struct Palette {
     let from = Palette.glassStart
     if glass <= from { return 1 - (1 - base) * max(0, glass) / from }
     return base + (clear - base) * (min(1, glass) - from) / (1 - from)
+  }
+
+  // 0: milchiges Glas, 1: ganz klares. Beginnt rechts von der Vorgabe.
+  var clarity: Double { max(0, min(1, (glass - Palette.glassStart) / (1 - Palette.glassStart))) }
+  // So deckend ist ein Feld auf dem Glas.
+  var well: Double { GlassTint.well - 0.35 * clarity }
+  // Unter einem Bogen liegt nur die Startseite, deren Farben bekannt sind.
+  var home = false
+
+  // Was auf der Startseite hinter einer Flaeche liegen kann: Grund, Ende des Verlaufs, Mosaik und Wellen.
+  func floors(dark: Bool) -> [RGBA] {
+    let all: [Pair] = grounds.count > 1 ? grounds : [bgPair, fadePair ?? bgPair]
+    let g: [RGBA] = all.map { $0.value(dark: dark) }
+    let a = accentPair.value(dark: dark), m = Palette.markPair.value(dark: dark)
+    let tiles: [RGBA] = g.map { Palette.mixed($0, a, Mosaic.most) }
+    let waves: [RGBA] = g.map { Palette.waved($0, m) }
+    return g + tiles + waves
+  }
+
+  func over(home: Bool) -> Palette {
+    var p = self
+    p.home = home
+    return p
   }
 
   static let markPair = Pair(0x3F4A52, 0xB9C3CA)

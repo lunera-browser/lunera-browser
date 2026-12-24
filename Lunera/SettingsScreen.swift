@@ -7,7 +7,7 @@ struct SettingsScreen: View {
   @Environment(\.palette) private var p
   @Environment(\.glassy) private var glassy
   @Environment(\.dismiss) private var dismiss
-  @Environment(\.glassStop) private var glassStop
+  @Environment(\.accessibilityReduceTransparency) private var solid
   @Environment(\.accessibilityReduceMotion) private var still
   @State private var clearing = false
   @State private var cleared = false
@@ -28,7 +28,7 @@ struct SettingsScreen: View {
             label(s.t("Hintergrund der Startseite", "Start page background")).padding(.top, 8)
             Segments(options: backdrops, value: $s.backdrop)
             if GlassMode.on {
-              if let glassStop { GlassHint(stop: glassStop).padding(.top, 8) } else { GlassSlider().padding(.top, 8) }
+              if solid { GlassHint().padding(.top, 8) } else { GlassSlider().padding(.top, 8) }
             }
           }
           #if !targetEnvironment(macCatalyst)
@@ -96,7 +96,7 @@ struct SettingsScreen: View {
     }
     .modifier(SheetSurface(cover: .sheet, tall: true))
     .sheet(isPresented: $clearing) {
-      ClearSheet { cleared = true }.data(browser).environment(\.palette, p).tint(p.accent)
+      ClearSheet { cleared = true }.data(browser).environment(\.palette, p.over(home: false)).tint(p.accent)
     }
   }
 
@@ -230,19 +230,23 @@ private struct GlassSlider: View {
         .accessibilityLabel("Liquid Glass")
         .accessibilityValue(value)
         .accessibilityIdentifier("glas")
+      HStack {
+        Text(s.t("Milchig", "Frosted"))
+        Spacer(minLength: 8)
+        Text(s.t("Durchsichtig", "Transparent"))
+      }
+      .typo(.meta).foregroundStyle(p.text2)
+      .accessibilityHidden(true)
     }
   }
 }
 
-// Das Geraet zeigt mit diesen Schaltern in keiner App Glas. Ein Regler taete hier nichts.
+// Das Geraet zeigt mit diesem Schalter in keiner App Glas. Ein Regler taete hier nichts.
 private struct GlassHint: View {
   @EnvironmentObject private var s: Settings
   @Environment(\.palette) private var p
-  let stop: GlassMode.Stop
 
-  private var cause: String {
-    stop == .clear ? s.t("„Transparenz reduzieren“", "Reduce Transparency") : s.t("„Kontrast erhöhen“", "Increase Contrast")
-  }
+  private var cause: String { s.t("„Transparenz reduzieren“", "Reduce Transparency") }
 
   private var path: String {
     #if targetEnvironment(macCatalyst)

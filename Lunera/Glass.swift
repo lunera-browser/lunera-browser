@@ -3,17 +3,11 @@ import SwiftUI
 // Liquid Glass von Apple ab iOS 26, nur auf schwebenden Bedienelementen. Davor deckende Flächen.
 enum GlassMode {
   static var on: Bool { if #available(iOS 26.0, *) { return true } else { return false } }
-
-  // Schalter des Geraets, die Glas abstellen.
-  enum Stop: Equatable { case clear, contrast }
-
-  static func stop(solid: Bool, contrast: Bool) -> Stop? { solid ? .clear : contrast ? .contrast : nil }
 }
 
 extension EnvironmentValues {
-  // Nicht vor iOS 26, nicht bei "Transparenz reduzieren" und nicht bei "Kontrast erhöhen".
-  var glassReady: Bool { GlassMode.on && glassStop == nil }
-  var glassStop: GlassMode.Stop? { GlassMode.stop(solid: accessibilityReduceTransparency, contrast: colorSchemeContrast != .standard) }
+  // Nicht vor iOS 26 und nicht bei "Transparenz reduzieren". "Kontrast erhöhen" beachtet das Glas von iOS selbst.
+  var glassReady: Bool { GlassMode.on && !accessibilityReduceTransparency }
   // Dazu darf der Regler in den Einstellungen nicht auf Aus stehen.
   var glassy: Bool { glassReady && palette.glass > 0 }
 }
@@ -23,11 +17,15 @@ struct GlassSurface<S: Shape>: ViewModifier {
   @Environment(\.colorScheme) private var scheme
   @Environment(\.glassy) private var glassy
   let shape: S, tint: Color?, fallback: Color?, interactive: Bool
+  // Darunter liegt nur die Startseite, dann darf es rechts am Regler ganz klar werden.
+  var clear = false
 
   @ViewBuilder
   func body(content: Content) -> some View {
     if #available(iOS 26.0, *), glassy {
-      if let tint = tint ?? GlassTint.fixed(p, dark: scheme == .dark) {
+      if clear, p.clarity > 0 {
+        content.environment(\.colorScheme, scheme).glassEffect(.clear.tint(tint).interactive(interactive), in: shape)
+      } else if let tint = tint ?? GlassTint.fixed(p, dark: scheme == .dark) {
         // Kleines Glas schaltet die Schrift ueber dunklem Grund selbst um. Mit fester Toenung waere sie dann unlesbar.
         content.environment(\.colorScheme, scheme).glassEffect(.regular.tint(tint).interactive(interactive), in: shape)
       } else {
@@ -50,7 +48,7 @@ struct Well<S: Shape>: ViewModifier {
 
   private var fill: Color {
     if !on { return .clear }
-    return raised ? p.raised : p.field.opacity(glassy ? GlassTint.well : 1)
+    return raised ? p.raised : p.field.opacity(glassy ? p.well : 1)
   }
 
   func body(content: Content) -> some View { content.background(fill, in: shape) }
@@ -88,6 +86,7 @@ struct BarGlass<S: Shape>: ViewModifier {
   @Environment(\.colorScheme) private var scheme
   @Environment(\.glassy) private var glassy
   @Environment(\.glassCover) private var around
+  @Environment(\.glassVeil) private var veil
   let shape: S
   // Seitenleiste auf dem iPad: Die Farben der Seite scheinen staerker durch.
   // Dazwischen, waehrend die Leiste zum Tropfen wird.
@@ -102,10 +101,15 @@ struct BarGlass<S: Shape>: ViewModifier {
     return p.surface.opacity(bar + (BarTint.tint(p, dark: dark, side: true) - bar) * side)
   }
 
+  // Klares Glas nur dort, wo jemand die Seite dahinter misst.
+  private var thin: Double? { cover == nil && around == nil && p.clarity > 0 ? veil : nil }
+
   @ViewBuilder
   func body(content: Content) -> some View {
     if #available(iOS 26.0, *), glassy {
-      if cover ?? around != nil {
+      if let thin {
+        content.glassEffect(.clear.tint(p.surface.opacity(BarTint.thin(p, veil: thin))), in: shape)
+      } else if cover ?? around != nil {
         content.environment(\.colorScheme, scheme).glassEffect(.regular.tint(tint), in: shape)
       } else {
         content.glassEffect(.regular.tint(tint), in: shape)
@@ -123,7 +127,7 @@ enum GlassTint {
 
   static let well = 0.6, pane = 0.8, strong = 0.9
 
-  static func tile(_ p: Palette) -> Double { p.cover(0.5, clear: 0.5) }
+  static func tile(_ p: Palette, clear: Bool = false) -> Double { p.cover(0.5, clear: clear ? 0 : 0.5) }
 
   // Mit viel eigener Farbe darf kleines Glas die Schrift nicht mehr selbst umschalten.
   static func fixed(_ p: Palette, dark: Bool) -> Color? { p.glass < Palette.glassStart ? GlassTint.bar.color(p, dark: dark) : nil }
@@ -139,9 +143,10 @@ enum GlassTint {
   private func least(_ p: Palette, dark: Bool) -> Double {
     let base = ground(p).value(dark: dark), field = p.fieldPair.value(dark: dark)
     let text = p.textPair.value(dark: dark), text2 = p.text2Pair.value(dark: dark)
-    var f = dark ? 0.38 : 0.5
+    let bare = GlassTint.bare(p, dark: dark)
+    var f = p.home ? 0.2 : dark ? 0.38 : 0.5
     while f < 0.96 {
-      let clear = GlassTint.bare(dark: dark).allSatisfy { b in
+      let clear = bare.allSatisfy { b in
         let g = BarTint.mix(b, base, f)
         if text.contrast(g) < 4.55 { return false }
         if self == .bar { return text2.contrast(g) >= 3.05 }
@@ -158,11 +163,17 @@ enum GlassTint {
   }
 
   // Glas ohne Toenung ueber den schwierigsten Seiten.
-  static func bare(dark: Bool) -> [RGBA] { dark ? BarTint.bareDark : [BarTint.bare(gray: 0), BarTint.bare(gray: 255)] }
+  static func bare(_ p: Palette, dark: Bool) -> [RGBA] {
+    guard p.home else { return dark ? BarTint.bareDark : [BarTint.bare(gray: 0), BarTint.bare(gray: 255)] }
+    if dark { return Array(BarTint.bareDark.prefix(2)) }
+    let tones = p.floors(dark: false).map(\.tone)
+    // iOS dunkelt die Startseite hinter einem Bogen etwas ab.
+    return [BarTint.bare(gray: (tones.min() ?? 0) * 0.75), BarTint.bare(gray: tones.max() ?? 255)]
+  }
 
   func grounds(_ p: Palette, dark: Bool) -> [RGBA] {
     let f = amount(p, dark: dark), base = ground(p).value(dark: dark)
-    return GlassTint.bare(dark: dark).map { BarTint.mix($0, base, f) }
+    return GlassTint.bare(p, dark: dark).map { BarTint.mix($0, base, f) }
   }
 
   // Farbe auf dem Glas: Schrift 4,5:1, Schalter und Zeichen 3:1.
@@ -175,9 +186,64 @@ enum GlassTint {
   static func accent(_ p: Palette) -> Color { GlassTint.sheet.ink(p.accentPair, p, least: 3.05).color }
 }
 
+// Klares Glas zeigt die Seite fast unveraendert. Hier steht, wie viel eigene Farbe die Schrift darauf braucht.
+struct Veil: Equatable {
+  struct Look: Equatable { let text, surface: RGBA }
+
+  // So viel heller oder dunkler als gemessen darf es sein.
+  static let slack = 12.0 / 255
+  let light, dark: Look
+  // Aussehen des Geraets.
+  let night: Bool
+
+  init(_ p: Palette, night: Bool) {
+    light = Look(text: p.textPair.light, surface: p.surfacePair.light)
+    dark = Look(text: p.textPair.dark, surface: p.surfacePair.dark)
+    self.night = night
+  }
+
+  static func gray(_ v: Double) -> RGBA {
+    let g = max(0, min(255, v)) / 255
+    return RGBA(g, g, g)
+  }
+
+  // Kleinster Schleier, mit dem die Schrift auf allen diesen Farben 4,5:1 erreicht.
+  static func need(_ l: Look, _ cells: [RGBA], slack: Double = Veil.slack) -> Double {
+    let move = l.text.luminance < l.surface.luminance ? -slack : slack
+    func shift(_ v: Double) -> Double { max(0, min(1, v + move)) }
+    var i = 0
+    for c in cells {
+      let worst = RGBA(shift(c.r), shift(c.g), shift(c.b))
+      while i < 48, l.text.contrast(BarTint.mix(worst, l.surface, Double(i) / 50)) < 4.55 { i += 1 }
+    }
+    return Double(i) / 50
+  }
+
+  // Auf der Startseite sind alle Farben bekannt. Unter der hereingeschobenen Leiste ist sie abgedunkelt.
+  static func rest(_ p: Palette, night: Bool, shade: Double) -> Double {
+    let v = Veil(p, night: night), floors = p.floors(dark: night)
+    let dim: [RGBA] = floors.map { RGBA($0.r * shade, $0.g * shade, $0.b * shade) }
+    return need(night ? v.dark : v.light, floors + dim, slack: 0)
+  }
+
+  // Das Aussehen mit weniger Schleier gewinnt. Bei wenig Unterschied bleibt es beim Geraet, und wer gewechselt hat, bleibt etwas laenger.
+  func choose(dark now: Bool, _ cells: [RGBA]) -> (dark: Bool, veil: Double) {
+    let day = Veil.need(light, cells), dusk = Veil.need(dark, cells)
+    let own = night ? dusk : day, other = night ? day : dusk
+    let turn = other + (now == night ? 0.1 : 0.02) < own
+    return (turn ? !night : night, turn ? other : own)
+  }
+}
+
+private struct GlassVeilKey: EnvironmentKey { static let defaultValue: Double? = nil }
 private struct GlassCoverKey: EnvironmentKey { static let defaultValue: GlassTint? = nil }
 
 extension EnvironmentValues {
+  // Eigene Farbe, die klares Glas hier mindestens braucht. Leer, wo niemand die Seite misst.
+  var glassVeil: Double? {
+    get { self[GlassVeilKey.self] }
+    set { self[GlassVeilKey.self] = newValue }
+  }
   var glassCover: GlassTint? {
     get { self[GlassCoverKey.self] }
     set { self[GlassCoverKey.self] = newValue }
@@ -190,6 +256,16 @@ enum BarTint {
   static func tint(_ p: Palette, dark: Bool, side: Bool) -> Double {
     let base = side ? (dark ? 0.3 : 0.22) : (dark ? 0.38 : 0.3)
     return p.cover(base, clear: 0)
+  }
+
+  // Eigene Farbe auf klarem Glas: zur Mitte des Reglers hin milchiger, ganz rechts nur so viel wie noetig.
+  static func thin(_ p: Palette, veil: Double) -> Double { max(veil, 0.5 * (1 - p.clarity)) }
+
+  // Dunkelstes oder hellstes Grau, auf dem die Schrift ohne Schleier lesbar ist.
+  static func edge(_ p: Palette, dark: Bool) -> RGBA {
+    let t = p.textPair.value(dark: dark).luminance + 0.05
+    let l = max(0, min(1, dark ? t / 4.55 - 0.05 : t * 4.55 - 0.05))
+    return Veil.gray(255 * RGBA.level(l))
   }
 
   // Glas ohne Toenung, gemessen an Bildern aus dem Simulator (iOS 26). Hell ueber schwarzer und weisser Seite, dazwischen gerechnet.
@@ -214,6 +290,7 @@ enum BarTint {
   // Was hinter einem Zeichen der Leiste zu sehen ist: Glas ueber jeder Seite, bei der dieses Aussehen gilt, Flaeche, Feld.
   static func grounds(_ p: Palette, dark isDark: Bool, side: Bool = false) -> [RGBA] {
     let s = p.surfacePair.value(dark: isDark), f = tint(p, dark: isDark, side: side)
+    if p.clarity > 0 { return [edge(p, dark: isDark), Veil.gray(isDark ? 0 : 255), s, p.fieldPair.value(dark: isDark)] }
     let bases = isDark ? bareDark : [bare(gray: level(p, side: side)), bare(gray: 255)]
     return bases.map { mix($0, s, f) } + [s, p.fieldPair.value(dark: isDark)]
   }
@@ -226,8 +303,8 @@ enum BarTint {
 }
 
 extension View {
-  func glass<S: Shape>(_ shape: S, tint: Color? = nil, fallback: Color? = nil, interactive: Bool = true) -> some View {
-    modifier(GlassSurface(shape: shape, tint: tint, fallback: fallback, interactive: interactive))
+  func glass<S: Shape>(_ shape: S, tint: Color? = nil, fallback: Color? = nil, interactive: Bool = true, clear: Bool = false) -> some View {
+    modifier(GlassSurface(shape: shape, tint: tint, fallback: fallback, interactive: interactive, clear: clear))
   }
 
   func pane<S: Shape>(_ shape: S) -> some View { modifier(Pane(shape: shape)) }

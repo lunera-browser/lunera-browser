@@ -45,9 +45,17 @@ final class Dusk: ObservableObject {
   }
 
   // Leer: nicht messen, die Leiste behaelt das Aussehen des Geraets. level: ab diesem Grau reicht dunkle Schrift.
-  struct Plan: Equatable { var zones: [Zone] = [], level = 0.0 }
+  // clear: Das Glas ist klar, dann zaehlen alle Farben dahinter, auch im dunklen Modus. rest: Schleier, solange nicht gemessen wird.
+  struct Plan: Equatable {
+    var zones: [Zone] = [], level = 0.0, rest = 0.0
+    var clear: Veil?
+  }
 
+  // on: Die Leiste ist dunkel, obwohl das Geraet hell ist. lit: umgekehrt, nur bei klarem Glas.
   @Published private(set) var on = false
+  @Published private(set) var lit = false
+  // Eigene Farbe, die klares Glas gerade braucht.
+  @Published private(set) var veil = 0.0
   // Nach dem Laden gilt der erste Wert sofort, danach wechselt die Leiste weich.
   private(set) var soft = false
   // Die Seite wurde beruehrt.
@@ -101,9 +109,9 @@ final class Dusk: ObservableObject {
     if p.zones.isEmpty {
       round += 1
       fresh = true
-      return turn(false)
+      return show(false, lit: false, veil: p.rest)
     }
-    if Dusk.forced { return turn(true) }
+    if Dusk.forced { return show(true, lit: false, veil: p.clear.map { Veil.need($0.dark, [Veil.gray(255)]) } ?? 0) }
     guess()
     look()
   }
@@ -145,15 +153,23 @@ final class Dusk: ObservableObject {
   private func measure() async {
     guard let w = web, w.window != nil, !w.isHidden, w.bounds.width > 0 else { return }
     let used = plan, safe = w.window?.safeAreaInsets.bottom ?? 0
-    var low = 255.0
+    var low = 255.0, seen: [RGBA] = []
     for z in used.zones {
       let r = z.rect(in: w.bounds.size, safe: safe)
       guard !r.isNull, r.width >= 1, r.height >= 1 else { continue }
       guard let image = await shot(w, r) else { return }
-      low = min(low, Dusk.darkest(image, size: r.size) * z.shade)
+      if used.clear != nil {
+        seen += Dusk.cells(image, size: r.size).values.map { RGBA($0.r * z.shade, $0.g * z.shade, $0.b * z.shade) }
+      } else {
+        low = min(low, Dusk.darkest(image, size: r.size) * z.shade)
+      }
     }
     guard plan == used, web === w, !used.zones.isEmpty else { return }
-    turn(Dusk.next(on, gray: low, level: used.level))
+    if let clear = used.clear {
+      if !seen.isEmpty { show(clear, seen) }
+    } else {
+      turn(Dusk.next(on, gray: low, level: used.level))
+    }
     fresh = false
   }
 
@@ -175,13 +191,27 @@ final class Dusk: ObservableObject {
     guard color.resolvedColor(with: w.traitCollection).getRed(&r, green: &g, blue: &b, alpha: &a) else { return }
     // Ohne eigenen Hintergrund ist eine Seite weiss.
     let full = Double(a)
+    if let clear = plan.clear {
+      return show(clear, [RGBA(Double(r) * full + 1 - full, Double(g) * full + 1 - full, Double(b) * full + 1 - full)])
+    }
     turn((Dusk.gray(Double(r), Double(g), Double(b)) * full + 1 - full) * 255 < plan.level)
   }
 
-  private func turn(_ v: Bool) {
-    guard on != v else { return }
+  private func turn(_ v: Bool) { show(v, lit: false, veil: 0) }
+
+  private func show(_ dark: Bool, lit light: Bool, veil v: Double) {
+    guard on != dark || lit != light || veil != v else { return }
     soft = !fresh
-    on = v
+    if on != dark { on = dark }
+    if lit != light { lit = light }
+    if veil != v { veil = v }
+  }
+
+  private func show(_ clear: Veil, _ seen: [RGBA]) {
+    let now = clear.night ? !lit : on, next = clear.choose(dark: now, seen)
+    // Mehr Schleier gilt sofort, etwas weniger lohnt keinen Wechsel. Sonst flackert es beim Scrollen.
+    let keep = !fresh && next.dark == now && next.veil < veil && next.veil > max(0, veil - 0.06)
+    show(next.dark && !clear.night, lit: !next.dark && clear.night, veil: keep ? veil : next.veil)
   }
 
   // MARK: Rechnen
@@ -192,6 +222,12 @@ final class Dusk: ObservableObject {
 
   // Dunkelster Bereich etwa in der Groesse der Unschaerfe. Einzelne Zeilen Text zaehlen dadurch nicht.
   nonisolated static func darkest(_ image: CGImage, size: CGSize) -> Double {
+    let c = cells(image, size: size)
+    return darkest(c.values.map { gray($0.r, $0.g, $0.b) * 255 }, cols: c.cols, rows: c.rows)
+  }
+
+  // Farbe jedes Messfelds.
+  nonisolated static func cells(_ image: CGImage, size: CGSize) -> (values: [RGBA], cols: Int, rows: Int) {
     let cols = max(1, Int((size.width / cell).rounded())), rows = max(1, Int((size.height / cell).rounded())), fine = 4
     let w = cols * fine, h = rows * fine
     // Ohne eigenen Hintergrund ist eine Seite weiss.
@@ -203,15 +239,17 @@ final class Dusk: ObservableObject {
       x.interpolationQuality = .high
       x.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
     }
-    var cells = [Double](repeating: 0, count: cols * rows)
+    var cells = [RGBA](repeating: RGBA(0, 0, 0), count: cols * rows)
+    let part = 1 / Double(255 * fine * fine)
     for y in 0..<h {
       for x in 0..<w {
-        let i = (y * w + x) * 4
-        let v: Double = gray(Double(data[i]), Double(data[i + 1]), Double(data[i + 2]))
-        cells[(y / fine) * cols + x / fine] += v / Double(fine * fine)
+        let i = (y * w + x) * 4, k = (y / fine) * cols + x / fine
+        cells[k].r += Double(data[i]) * part
+        cells[k].g += Double(data[i + 1]) * part
+        cells[k].b += Double(data[i + 2]) * part
       }
     }
-    return darkest(cells, cols: cols, rows: rows)
+    return (cells, cols, rows)
   }
 
   nonisolated static func darkest(_ cells: [Double], cols: Int, rows: Int) -> Double {
@@ -242,12 +280,18 @@ struct BarLight: ViewModifier {
   @Environment(\.colorScheme) private var scheme
   @Environment(\.accessibilityReduceMotion) private var still
   @ObservedObject var dusk: Dusk
+  // Aus: Hinter dieser Leiste misst gerade niemand.
+  var live = true
 
   func body(content: Content) -> some View {
+    let ease: Animation? = dusk.soft && !still ? .easeInOut(duration: 0.25) : nil
     content
-      .environment(\.colorScheme, dusk.on ? .dark : scheme)
+      .environment(\.colorScheme, !live ? scheme : dusk.on ? .dark : dusk.lit ? .light : scheme)
       .environment(\.outerScheme, scheme)
-      .animation(dusk.soft && !still ? .easeInOut(duration: 0.25) : nil, value: dusk.on)
+      .environment(\.glassVeil, live ? dusk.veil : nil)
+      .animation(ease, value: dusk.on)
+      .animation(ease, value: dusk.lit)
+      .animation(ease, value: dusk.veil)
   }
 }
 
@@ -264,8 +308,16 @@ struct DuskWatch: ViewModifier {
   private struct Key: Equatable { let tab: UUID, plan: Dusk.Plan }
 
   private var plan: Dusk.Plan {
-    guard glassy, scheme == .light, tab.url != nil, tab.failure == nil else { return Dusk.Plan() }
-    let zones = DuskWatch.zones(layout, size: size, look: s.barLook, full: s.topWide, left: s.cornerLeft, side: side, covered: covered)
+    let clear = p.clarity > 0
+    let rest = glassy && clear ? Veil.rest(p, night: scheme == .dark, shade: layout == .drawer && covered ? 0.7 : 1) : 0
+    guard glassy, clear || scheme == .light, tab.url != nil, tab.failure == nil else { return Dusk.Plan(rest: rest) }
+    var zones = DuskWatch.zones(layout, size: size, look: s.barLook, full: s.topWide, left: s.cornerLeft, side: side, covered: covered)
+    if clear {
+      // Klares Glas dreht die Schrift nie selbst um, deshalb zaehlen hier auch einzelne Knoepfe und das Feld oben.
+      if layout == .phone, s.barLook == .buttons { zones = [Dusk.Zone(height: size.inset(.buttons))] }
+      if layout == .phone, s.fieldTop { zones.append(Dusk.Zone(top: 0, height: TopField.high)) }
+      return Dusk.Plan(zones: zones, rest: zones.isEmpty ? rest : 0, clear: Veil(p, night: scheme == .dark))
+    }
     let level = BarTint.level(p, side: layout.header)
     return zones.isEmpty || level == 0 ? Dusk.Plan() : Dusk.Plan(zones: zones, level: level)
   }

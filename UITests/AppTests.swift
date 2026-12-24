@@ -555,13 +555,22 @@ final class AppTests: XCTestCase {
 
   // Regler "Liquid Glass": ganz klar ueber einer bunten Seite, danach aus.
   func testGlasRegler() { glasRegler() }
+  // Im dunklen Modus gibt es denselben Regler.
+  func testGlasReglerDunkel() { glasRegler("dark") }
 
-  private func glasRegler(pad: Bool = false) {
-    start(["LUNERA_COUNT": "8", "LUNERA_GLASS": "1"])
-    let pre = (pad ? "pad-" : "") + "regler-"
+  private func glasRegler(_ look: String = "light", pad: Bool = false) {
+    start(["LUNERA_COUNT": "8", "LUNERA_GLASS": "1", "LUNERA_LOOK": look])
+    let pre = (pad ? "pad-" : "") + "regler-" + (look == "dark" ? "dunkel-" : "")
     type(base + "/bunt")
     firstPage("Streifen 1")
     shot(pre + "klar")
+    // Ueber Weiss und Schwarz darf das klare Glas fast nichts Eigenes zeigen.
+    for (path, sign) in [("/weiss", "Heller Grund"), ("/schwarz", "Dunkler Grund")] {
+      type(base + path)
+      need(text(sign))
+      Thread.sleep(forTimeInterval: 2)
+      shot(pre + "klar" + path.replacingOccurrences(of: "/", with: "-"))
+    }
     menu("Einstellungen")
     let slider = app.sliders["glas"]
     need(slider)

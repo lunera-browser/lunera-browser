@@ -33,12 +33,6 @@ final class CoreTests: XCTestCase {
     for (i, o) in cases { XCTAssertEqual(Address.resolve(i)?.absoluteString, o, i) }
   }
 
-  func testGlassStop() {
-    XCTAssertNil(GlassMode.stop(solid: false, contrast: false))
-    XCTAssertEqual(GlassMode.stop(solid: true, contrast: true), .clear)
-    XCTAssertEqual(GlassMode.stop(solid: false, contrast: true), .contrast)
-  }
-
   func testCrown() {
     func row(_ parts: [(Int, [UInt8])]) -> [UInt8] { parts.flatMap { p in (0..<p.0).flatMap { _ in p.1 } } }
     func parts(_ c: UIColor?) -> [CGFloat]? {
@@ -348,6 +342,48 @@ final class CoreTests: XCTestCase {
     }
   }
 
+  // Klares Glas: Ueber jeder Seite bekommt die Schrift genug eigene Farbe, ueber ruhigen Seiten bleibt es ganz durchsichtig.
+  func testGlasKlar() {
+    var p = Palette.of(.kobalt)
+    XCTAssertEqual(p.clarity, 0, accuracy: 0.001, "Die Vorgabe bleibt milchig")
+    p.glass = 1
+    XCTAssertEqual(p.clarity, 1, accuracy: 0.001)
+    XCTAssertEqual(BarTint.thin(p, veil: 0), 0, accuracy: 0.001)
+    XCTAssertEqual(GlassTint.tile(p, clear: true), 0, accuracy: 0.001)
+    let white = Veil.gray(255), black = Veil.gray(0)
+    // Das Glas nimmt das Aussehen, das zur Seite passt, in beide Richtungen.
+    for night in [false, true] {
+      let v = Veil(p, night: night)
+      for now in [false, true] {
+        let day = v.choose(dark: now, [white]), dusk = v.choose(dark: now, [black])
+        XCTAssertFalse(day.dark)
+        XCTAssertTrue(dusk.dark)
+        XCTAssertEqual(day.veil + dusk.veil, 0, accuracy: 0.001)
+      }
+    }
+    let pages: [[RGBA]] = [[white], [black], [white, black], [Veil.gray(120)], [RGBA(hex: 0x0000FF)], [RGBA(hex: 0xFF0000), white],
+                           [RGBA(hex: 0x00FF00), black], [RGBA(hex: 0x8A2BE2), RGBA(hex: 0xFFD400)]]
+    for base in Tint.allCases.map({ Palette.of($0) }) + [Palette.privat] {
+      var q = base
+      q.glass = 1
+      for night in [false, true] {
+        let v = Veil(q, night: night)
+        for page in pages {
+          let got = v.choose(dark: night, page), look = got.dark ? v.dark : v.light
+          for c in page { XCTAssertGreaterThanOrEqual(look.text.contrast(BarTint.mix(c, look.surface, got.veil)), 4.5) }
+          XCTAssertLessThan(got.veil, 0.8, "Kaum noch Glas")
+        }
+        for shade in [1.0, 0.7] {
+          let f = Veil.rest(q, night: night, shade: shade), look = night ? v.dark : v.light
+          for c in q.floors(dark: night) {
+            let g = RGBA(c.r * shade, c.g * shade, c.b * shade)
+            XCTAssertGreaterThanOrEqual(look.text.contrast(BarTint.mix(g, look.surface, f)), 4.5)
+          }
+        }
+      }
+    }
+  }
+
   // Menue, Boegen und Tab-Uebersicht: lesbar ueber schwarzen, weissen und bunten Seiten, auch mit eigenen Farben.
   func testGlasBoegen() {
     let before = Palette.own
@@ -382,6 +418,10 @@ final class CoreTests: XCTestCase {
         // Es soll noch nach Glas aussehen.
         XCTAssertLessThanOrEqual(GlassTint.sheet.amount(p, dark: dark), dark ? 0.5 : 0.86)
         XCTAssertLessThanOrEqual(GlassTint.bar.amount(p, dark: dark), dark ? 0.5 : 0.66)
+        // Ueber der Startseite genuegt weniger eigene Farbe.
+        let home = p.over(home: true)
+        XCTAssertLessThanOrEqual(GlassTint.sheet.amount(home, dark: dark), GlassTint.sheet.amount(p, dark: dark) + 0.021)
+        for g in GlassTint.sheet.grounds(home, dark: dark) { XCTAssertGreaterThanOrEqual(text2.contrast(g), 4.5) }
       }
     }
   }

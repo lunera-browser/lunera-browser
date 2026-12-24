@@ -522,7 +522,7 @@ private struct PageHead: View {
           }
           .offset(x: bar.minX + 2, y: 3)
           address(-44)
-            .background { RoundedRectangle(cornerRadius: 10, style: .continuous).fill(p.field.opacity(0.6)).padding(.vertical, 7) }
+            .background { RoundedRectangle(cornerRadius: 10, style: .continuous).fill(p.field.opacity(p.well)).padding(.vertical, 7) }
             .frame(width: wide).offset(x: left, y: 3)
           tools.offset(x: bar.maxX - 90, y: 3)
         } else {
@@ -809,7 +809,7 @@ private struct SideRow: View {
         .accessibilityLabel(s.t("Tab schließen", "Close tab"))
       }
     }
-    .background(selected ? p.field : hover ? p.text.opacity(0.06) : .clear, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    .background(selected ? p.field.opacity(1 - 0.4 * p.clarity) : hover ? p.text.opacity(0.06) : .clear, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     .onHover { hover = $0 }
     .modifier(TabActions(tab: tab, close: close))
     .modifier(SwipeAway(swipe: swipe, close: close))

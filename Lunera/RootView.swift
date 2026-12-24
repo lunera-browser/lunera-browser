@@ -212,7 +212,7 @@ struct RootView: View {
         case .settings: SettingsScreen()
         }
       }
-      .environment(\.palette, p)
+      .environment(\.palette, p.over(home: browser.current?.url == nil && !open && !(cards && s.sideOpen)))
       .tint(p.accent)
     }
     .background {
@@ -318,7 +318,7 @@ struct TabScreen: View {
   }
 
   private var head: some View {
-    TopField(tab: tab, search: search).opacity(searching ? 0 : 1).animation(.easeOut(duration: 0.18), value: searching)
+    TopField(tab: tab, search: search).modifier(BarLight(dusk: tab.dusk, live: p.clarity > 0)).opacity(searching ? 0 : 1).animation(.easeOut(duration: 0.18), value: searching)
   }
 
   // Beim Suchen uebernimmt SearchLift das Feld.
@@ -747,7 +747,7 @@ struct StartScreen: View {
     return VStack(spacing: 8) {
       content()
         .frame(width: side, height: side)
-        .glass(RoundedRectangle(cornerRadius: Pad.on ? 16 : 10, style: .continuous), tint: p.field.opacity(GlassTint.tile(p)), fallback: p.field)
+        .glass(RoundedRectangle(cornerRadius: Pad.on ? 16 : 10, style: .continuous), tint: p.field.opacity(GlassTint.tile(p, clear: true)), fallback: p.field, clear: true)
       Text(name).typo(.meta).foregroundStyle(ink).lineLimit(1)
     }
     .padding(.vertical, 8)

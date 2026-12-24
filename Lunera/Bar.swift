@@ -376,14 +376,15 @@ struct TopField: View {
   // Hoehe mit Rand.
   static let high: CGFloat = 58
   @EnvironmentObject private var s: Settings
+  @Environment(\.palette) private var p
   @ObservedObject var tab: Tab
   let search: () -> Void
 
   var body: some View {
     AddressField(tab: tab, height: 46, lead: 14, search: search)
       .overlay(alignment: .bottom) { if s.barLook == .buttons { LoadBar(tab: tab) } }
-      // Hier misst niemand die Seite dahinter, deshalb das Glas, das ueber allem lesbar ist.
-      .modifier(BarGlass(shape: RoundedRectangle(cornerRadius: 20, style: .continuous), cover: .bar))
+      // Milchiges Glas ist hier ueber allem lesbar, nur fuer klares wird die Seite dahinter gemessen.
+      .modifier(BarGlass(shape: RoundedRectangle(cornerRadius: 20, style: .continuous), cover: p.clarity > 0 ? nil : .bar))
       .frame(maxWidth: 640)
       .padding(.horizontal, 12).padding(.vertical, 6)
       .frame(maxWidth: .infinity)
