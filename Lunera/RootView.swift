@@ -165,7 +165,7 @@ struct RootView: View {
         SearchCard(tab: tab, layout: layout, close: { searching = false }).id(tab.id).transition(.opacity)
       }
     }
-    .overlay(alignment: .bottom) { if !searching, !(open && layout == .corner) { notice.accessibilityHidden(showTabs) } }
+    .overlay(alignment: .bottom) { if !searching, !showTabs, !(open && layout == .corner) { notice } }
     .modifier(PrivateCover())
     .animation(.easeOut(duration: 0.15), value: searching)
     .background {

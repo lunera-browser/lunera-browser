@@ -390,6 +390,9 @@ struct AddressField: View {
       .accessibilityLabel(s.t("Adresse", "Address"))
       .accessibilityValue(empty ? "" : Address.display(tab.url) + (secure ? "" : s.t(", nicht sicher", ", not secure")))
       .accessibilityIdentifier("adressfeld")
+      // Wischen geht mit VoiceOver nicht.
+      .accessibilityAction(named: s.t("Zurück", "Back")) { if tab.canGoBack { tab.goBack() } }
+      .accessibilityAction(named: s.t("Vorwärts", "Forward")) { if tab.canGoForward { tab.goForward() } }
       if !empty, tab.loading || !size.narrow {
         Button { tab.loading ? tab.stop() : tab.reload() } label: {
           Icon(tab.loading ? "x" : "reload", size: 18).foregroundStyle(p.text)
@@ -434,9 +437,9 @@ struct AddressSwipe: ViewModifier {
             .accessibilityHidden(true)
         }
       }
+      // Keine contentShape hier: Sie gilt auch fuer VoiceOver, dann haette jeder Knopf darin die Flaeche des ganzen Felds.
+      // Die Knoepfe fuellen das Feld, der Finger trifft es ueberall.
       .clipped()
-      // Nur fuer den Finger. Sonst bekaeme jeder Knopf darin fuer VoiceOver die Flaeche des ganzen Felds.
-      .contentShape(.interaction, Rectangle())
       .highPriorityGesture(
         DragGesture(minimumDistance: 12, coordinateSpace: .global)
           .updating($pull) { v, state, _ in
@@ -448,8 +451,6 @@ struct AddressSwipe: ViewModifier {
             UISelectionFeedbackGenerator().selectionChanged()
             if x > 0 { tab.goBack() } else { tab.goForward() }
           })
-      .accessibilityAction(named: s.t("Zurück", "Back")) { if tab.canGoBack { tab.goBack() } }
-      .accessibilityAction(named: s.t("Vorwärts", "Forward")) { if tab.canGoForward { tab.goForward() } }
   }
 }
 

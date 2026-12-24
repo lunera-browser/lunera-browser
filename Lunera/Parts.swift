@@ -342,6 +342,16 @@ struct AddressInput: UIViewRepresentable {
 
     @objc private func escape() { cancel() }
 
+    override func canPerformAction(_ action: Selector, withSender sender: Any?) -> Bool {
+      action == #selector(escape) || super.canPerformAction(action, withSender: sender)
+    }
+
+    // Kommt Esc nicht als Kuerzel an, dann als Taste.
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+      if markedTextRange == nil, presses.contains(where: { $0.key?.keyCode == .keyboardEscape }) { return cancel() }
+      super.pressesBegan(presses, with: event)
+    }
+
     override func didMoveToWindow() {
       super.didMoveToWindow()
       guard window != nil, !started else { return }

@@ -1365,8 +1365,19 @@ final class AppTests: XCTestCase {
     func count(_ label: String) -> Int { app.buttons.matching(NSPredicate(format: "label == %@", label)).count }
     let hidden = count("Verlauf zeigen"), keys = count("Tab 1")
     print("Ladezeit: Knoepfe Verlauf ausgeblendet \(hidden), Kuerzel Tab 1 \(keys)")
-    app.typeKey("\u{1B}", modifierFlags: [])
-    waitGone(app.textFields["adresse"])
+    // Ob Esc wirkt, zaehlt erst am Ende, damit die uebrigen Kuerzel in jedem Fall geprueft sind.
+    var escapes: [Bool] = []
+    func escape() {
+      app.typeKey("\u{1B}", modifierFlags: [])
+      let gone = app.textFields["adresse"].waitForNonExistence(timeout: 5)
+      escapes.append(gone)
+      print("Ladezeit: Esc schliesst die Suche \(gone)")
+      if !gone {
+        need(app.buttons["abbrechen"]).tap()
+        waitGone(app.textFields["adresse"])
+      }
+    }
+    escape()
     type(base + "/artikel")
     need(text("grünes Licht"), 60)
     type(base + "/zweite")
@@ -1381,7 +1392,7 @@ final class AppTests: XCTestCase {
     need(app.buttons["seitenleiste"])
     app.typeKey("n", modifierFlags: [.command, .shift])
     need(app.textFields["adresse"])
-    app.typeKey("\u{1B}", modifierFlags: [])
+    escape()
     need(app.buttons["neue-verknuepfung"])
     shot("pad-privat")
     app.typeKey("w", modifierFlags: .command)
@@ -1390,6 +1401,7 @@ final class AppTests: XCTestCase {
     Thread.sleep(forTimeInterval: 2)
     XCTAssertEqual(app.state, .runningForeground, "Teilen beendet die App")
     shot("pad-teilen")
+    XCTAssertEqual(escapes, [true, true], "Esc schliesst die Suche nicht")
     if hidden == 0 { XCTAssertEqual(keys, 0, "Unsichtbare Tastenkuerzel sind fuer VoiceOver zu finden") }
   }
 

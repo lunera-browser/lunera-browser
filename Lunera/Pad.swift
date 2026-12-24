@@ -906,6 +906,7 @@ struct SearchCard: View {
       .frame(width: g.size.width, height: g.size.height, alignment: .top)
       .animation(still ? nil : .spring(response: 0.34, dampingFraction: 0.78), value: keys)
     }
+    .accessibilityAction(.escape, close)
   }
 }
 
