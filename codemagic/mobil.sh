@@ -1,7 +1,7 @@
 #!/bin/bash
 # mobil.sh <ergebnisordner> [sekunden]: zuerst die unsignierte .ipa, danach Tests auf iPad und iPhone. Die .ipa haengt nicht an den Tests.
 # Jeder Test ist ein eigener Aufruf mit eigener Grenze, sonst sortiert XCTest selbst. Bei knapper Zeit faellt das Ende der Listen weg.
-# STAND: erwarteter Commit von ios-quelle, sonst endet der Lauf sofort. ERST=iphone dreht die Reihenfolge, IPHONE_TESTS und IPAD_TESTS ersetzen die Listen.
+# STAND: erwarteter Commit von ios-quelle, sonst endet der Lauf sofort. REIHE ersetzt die Listen, der Reihe nach: "iphone:testA ipad:testB,testC iphone:testD".
 # Bilder schreibt der Test selbst sofort in den Ergebnisordner. Bei einem Baufehler ist sofort Schluss.
 set -uo pipefail
 mkdir -p "$1"; ziel="$(cd "$1" && pwd)"; grenze="${2:-1050}"; je_test=240; laeuft=; SECONDS=0
@@ -19,7 +19,7 @@ rest() { echo $((grenze - SECONDS)); }
 # lim <sekunden> <befehl>...: danach beenden, nach 5 s hart
 lim() { perl -e '$s = shift; $p = fork; if (!$p) { exec @ARGV; exit 127 } $SIG{ALRM} = sub { $n++ ? kill("KILL", $p) : kill("TERM", $p); alarm 5 }; alarm $s; 1 while waitpid($p, 0) != $p; exit($n ? 142 : $? >> 8 || ($? ? 1 : 0))' "$@"; }
 hoch() {
-  xcrun simctl boot "$1"; lim 400 xcrun simctl bootstatus "$1" -b >/dev/null
+  xcrun simctl boot "$1"; lim "$(n=$(rest); [ $n -gt 400 ] && n=400; [ $n -lt 5 ] && n=5; echo $n)" xcrun simctl bootstatus "$1" -b >/dev/null
   xcrun simctl status_bar "$1" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
   xcrun simctl spawn "$1" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
 }
@@ -67,13 +67,16 @@ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 iphone=$(xcrun simctl create Lunera-iPhone com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$rt") || exit 1
 ipad=$(xcrun simctl create Lunera-iPad "$(bash tools/ipad.sh)" "$rt") || { ipad=; sag "Kein iPad-Simulator"; ok=1; }
 python3 demo/server.py 8080 >"$L/server.log" 2>&1 & server=$!
-if [ -n "$ipad" ] && [ "${ERST:-ipad}" = ipad ]; then erst=$ipad; an=ipad; else erst=$iphone; an=iphone; fi
+REIHE="${REIHE:-ipad:testPadLeiste,testPadBreit,testPadSuchfeld,testPadStart,testPadWechsel,testPadErzwungen iphone:testGlas,testGlasDunkel,testLeisteWechsel,testLeisteErzwungen}"
+if [ -n "$ipad" ] && [ "${REIHE%%:*}" = ipad ]; then erst=$ipad; an=ipad; else erst=$iphone; an=iphone; fi
 laeuft=$erst; hoch "$erst" >"$L/start-$an.log" 2>&1 & h=$!
 lim 500 xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$erst" -derivedDataPath dd ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO \
   build-for-testing >"$L/bau.log" 2>&1 || { sag "Baufehler"; grep -E 'error:' "$L/bau.log" | sort -u | tee -a "$L/kurz.txt"; tail -5 "$L/bau.log"; exit 1; }
 sag "Gebaut"; wait $h; sag "$an bereit"
 
-pad() { [ -z "$ipad" ] || { an "$ipad" ipad; sag "iPad bereit"; tests ipad "$ipad" ${IPAD_TESTS:-testPadLeiste testPadBreit testPadSuchfeld testPadStart testPadWechsel testPadErzwungen}; }; }
-tel() { an "$iphone" iphone; sag "iPhone bereit"; tests iphone "$iphone" ${IPHONE_TESTS:-testGlas testGlasDunkel testLeisteWechsel testLeisteErzwungen}; }
-if [ "${ERST:-ipad}" = ipad ]; then pad || ok=1; tel || ok=1; else tel || ok=1; pad || ok=1; fi
+for teil in $REIHE; do
+  art=${teil%%:*}; g=${!art}; [ -n "$g" ] || continue
+  [ "$(rest)" -ge 150 ] || { sag "$teil: ausgelassen, Zeit zu knapp"; ok=1; continue; }
+  an "$g" "$art"; sag "$art bereit"; tests "$art" "$g" $(echo "${teil#*:}" | tr ',' ' ') || ok=1
+done
 sag "Ende, Ergebnis $ok"; exit $ok
