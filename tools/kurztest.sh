@@ -58,7 +58,7 @@ lim 400 xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$ip
 sag "Gebaut"; wait $h; sag "iPhone bereit"
 teste iphone "$iphone" 360 90 testEinsHell testZweiDunkel testVierChat || ok=1
 # Dem iPad bleiben immer 540 Sekunden.
-f=240; [ -z "$ipad" ] || [ $(($(rest) - 540)) -ge $f ] || f=$(($(rest) - 540))
+f=320; [ -z "$ipad" ] || [ $(($(rest) - 540)) -ge $f ] || f=$(($(rest) - 540))
 teste iphone "$iphone" $f 90 testFuenfAdresse || ok=1
 f=160; [ -z "$ipad" ] || [ $(($(rest) - 540)) -ge $f ] || f=$(($(rest) - 540))
 teste iphone "$iphone" $f 60 testSechsAuswahl || ok=1

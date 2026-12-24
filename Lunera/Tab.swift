@@ -71,7 +71,11 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private var asked = false
   private var loads = 0
   // Zuletzt fuer die Tastatur geschoben, und das Feld, bei dem es nichts bringt.
-  private struct Lifted { let turn: Int, at: Date, top: CGFloat, from: CGFloat, to: CGFloat }
+  private struct Lifted {
+    let turn: Int, at: Date, top: CGFloat, from: CGFloat, to: CGFloat
+    // Danach war das Feld schon einmal frei.
+    var worked = false
+  }
   private var lifted: Lifted?
   private var stays: Int?
   // Einmal je Feld zurueckgenommen, weil die Seite sich nach dem Schieben selbst umgestellt hat.
@@ -200,7 +204,11 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     #endif
     if let last = lifted, last.turn == turn {
       // So lange kann die letzte Bewegung noch laufen.
-      if Date().timeIntervalSince(last.at) < 0.7 || !hidden { return }
+      if Date().timeIntervalSince(last.at) < 0.7 { return }
+      if !hidden {
+        lifted?.worked = true
+        return
+      }
       lifted = nil
       let went: CGFloat = last.to - last.from
       if abs(now - last.to) < 2 {
@@ -210,7 +218,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
           return giveBack(to: last.from)
         }
         // Die Seite haelt ihr Feld fest. Weiter zu schieben hilft nicht.
-        if last.top - top < went / 2 { stays = turn }
+        if !last.worked, last.top - top < went / 2 { stays = turn }
       }
     }
     if let u = undone, u.turn == turn, Date().timeIntervalSince(u.at) < 0.5 { return }

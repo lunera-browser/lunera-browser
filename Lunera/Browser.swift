@@ -780,7 +780,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     let turn = 0, chosen = 0, tall = 0;
     // Haengt das Feld am Fenster statt an der Seite?
     const pinned = e => {
-      for (; e && e !== document.documentElement; e = e.parentElement || (e.getRootNode() || {}).host) if (getComputedStyle(e).position === 'fixed') return true;
+      for (; e && e !== document.documentElement; e = e.assignedSlot || e.parentElement || (e.getRootNode() || {}).host) if (getComputedStyle(e).position === 'fixed') return true;
       return false;
     };
     const lift = () => {
