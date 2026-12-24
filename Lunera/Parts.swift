@@ -330,8 +330,9 @@ struct AddressInput: UIViewRepresentable {
     var cancel: () -> Void = {}
     private var started = false
 
-    // Das Feld bekommt Esc zuerst und gibt es sonst nicht weiter.
+    // Das Feld bekommt Esc zuerst und gibt es sonst nicht weiter. Bei einer Eingabe mit Umschrift bricht Esc nur diese ab.
     override var keyCommands: [UIKeyCommand]? {
+      guard markedTextRange == nil else { return super.keyCommands }
       let c = UIKeyCommand(input: UIKeyCommand.inputEscape, modifierFlags: [], action: #selector(escape))
       c.wantsPriorityOverSystemBehavior = true
       return (super.keyCommands ?? []) + [c]

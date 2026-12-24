@@ -1387,10 +1387,10 @@ final class AppTests: XCTestCase {
     app.typeKey("w", modifierFlags: .command)
     need(text("Seite zwei"))
     menu("Seite teilen")
-    if hidden == 0 { XCTAssertEqual(keys, 0, "Unsichtbare Tastenkuerzel sind fuer VoiceOver zu finden") }
     Thread.sleep(forTimeInterval: 2)
     XCTAssertEqual(app.state, .runningForeground, "Teilen beendet die App")
     shot("pad-teilen")
+    if hidden == 0 { XCTAssertEqual(keys, 0, "Unsichtbare Tastenkuerzel sind fuer VoiceOver zu finden") }
   }
 
   func testPadVoll() throws {

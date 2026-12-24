@@ -56,6 +56,7 @@ final class Dusk: ObservableObject {
   private var watchers: [AnyCancellable] = []
   private var plan = Plan()
   private var waiting: Task<Void, Never>?
+  private var looking: Task<Void, Never>?
   private var last = Date.distantPast
   private var round = 0
   // Neue Seite, noch kein Bild gemessen: Bis dahin zaehlt ihr Hintergrund.
@@ -90,6 +91,8 @@ final class Dusk: ObservableObject {
     watchers = []
     waiting?.cancel()
     waiting = nil
+    looking?.cancel()
+    looking = nil
     web = nil
   }
 
@@ -115,10 +118,12 @@ final class Dusk: ObservableObject {
   func look() {
     round += 1
     let mine = round
-    for wait in [0.1, 0.9, 3, 8, 20, 41] {
-      Task { [weak self] in
+    looking?.cancel()
+    // Gemessen wird nach 0,1, 0,9, 3, 8, 20 und 41 Sekunden.
+    looking = Task { [weak self] in
+      for wait in [0.1, 0.8, 2.1, 5, 12, 21] {
         try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
-        guard let self, self.round == mine else { return }
+        guard !Task.isCancelled, let self, self.round == mine else { return }
         self.ask()
       }
     }
