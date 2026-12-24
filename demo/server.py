@@ -35,6 +35,14 @@ p{margin:0;padding:0 20px;height:40px;line-height:40px}main{padding-bottom:calc(
 footer{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);background:#444}footer button{margin:0;height:60px;width:100%}</style>
 <main><p>Langprobe</p><div style='height:1400px'></div><p>Letzte Zeile</p></main><u></u><footer><button id=z>Zone</button></footer>
 <script>setInterval(()=>{document.getElementById('z').textContent='Zone '+Math.round(document.querySelector('u').getBoundingClientRect().height)},300)</script>"""
+# Zwei Seiten derselben Website mit eigener sicherer Zone und einer Abdunklung. tief ist der kleinste Wert, seit die Zone da ist.
+STAY = """<meta name=viewport content='width=device-width,viewport-fit=cover'><style>html,body{background:#111;color:#eee;margin:0;padding:0;max-width:none}
+main{padding:20px}u{position:absolute;top:0;width:1px;height:env(safe-area-inset-bottom)}a,button{display:block;margin:20px 0;color:#eee;background:#333;font:inherit;padding:12px;border:0}
+#d{display:none;position:fixed;inset:0;background:#000a;cursor:pointer}#d.an{display:block}</style>
+<main><h1>NAME</h1><p id=z>Zone 0 tief 0</p><a href="ZIEL">Andere Seite</a><button onclick="d.className='an';setTimeout(()=>d.className='',2500)">Abdunkeln</button><p id=s>offen 0</p></main><u></u><div id=d></div>
+<script>const d=document.getElementById('d');let low=0,n=0;setInterval(()=>{const h=Math.round(document.querySelector('u').getBoundingClientRect().height);if(h>50&&!low)low=h;if(low)low=Math.min(low,h);
+document.getElementById('z').textContent='Zone '+h+' tief '+low},50);
+new MutationObserver(()=>{if(!d.className)document.getElementById('s').textContent='offen '+(++n)}).observe(d,{attributes:true,attributeFilter:['class']})</script>"""
 BARE = COVER.replace("#e61a1a", "transparent")
 PAGES = {
     "/artikel": ("Polarlicht über Tromsø", """<h1>Polarlicht über Tromsø</h1><p>Polarlichter entstehen, wenn geladene Teilchen des Sonnenwinds auf die obere Atmosphäre treffen. In Nordnorwegen sind sie von September bis März zu sehen.</p>
@@ -59,6 +67,8 @@ PAGES = {
     "/cover-fokus": ("Cover mit Fokus", BARE + "<script>document.querySelector('input').focus()</script>"),
     "/cover-absolut": ("Cover mit Ueberstand", BARE.replace("form{position:fixed", "form{position:absolute") + "<b style='position:absolute;top:0;width:1px;height:calc(100dvh + 60px)'></b>"),
     "/cover-lang": ("Cover lang", LONG),
+    "/cover-eins": ("Cover eins", STAY.replace("NAME", "Erste Seite").replace("ZIEL", "/cover-zwei")),
+    "/cover-zwei": ("Cover zwei", STAY.replace("NAME", "Zweite Seite").replace("ZIEL", "/cover-eins")),
     "/bunt": ("Bunt", "<style>body{margin:0;max-width:none}div{height:60px}</style>" + "".join(f"<div style='background:hsl({i*37%360} 80% 50%)'>Streifen {i}</div>" for i in range(30)) + "<button style='position:fixed;left:20px;bottom:0;margin:0;font-size:20px' onclick=\"this.textContent='Fuss getroffen'\">Fuss der Seite</button>"),
     "/fenster": ("Fenster", """<h1>Fensterprobe</h1><button onclick="const w=open('/zweite');setTimeout(()=>{w.location='about:blank';setTimeout(()=>w.document.write('<h1>Selbst gefuellt</h1>'),800)},2500)">Fenster oeffnen</button>"""),
     "/nebenan": ("Nebenan", """<h1>Ursprungsseite</h1><a href="http://127.0.0.1:8080/werbung" target="_blank">Anderer Name</a><button onclick="n()">Nachladen</button><p id=n>Nachtrag wartet</p>

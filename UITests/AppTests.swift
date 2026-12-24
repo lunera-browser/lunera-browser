@@ -1192,6 +1192,32 @@ final class AppTests: XCTestCase {
     }
   }
 
+  // Die volle Hoehe bleibt beim Weiterklicken und nach einer Abdunklung, ohne zwischendurch zu springen.
+  func testCoverBleibt() {
+    start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner"])
+    type(base + "/cover-eins")
+    need(text("Erste Seite"), 60)
+    func stays(_ what: String) {
+      Thread.sleep(forTimeInterval: 2)
+      let words = need(text("Zone ")).label.split(separator: " ")
+      let zone = words.count > 3 ? Int(words[1]) ?? -1 : -1, low = words.count > 3 ? Int(words[3]) ?? -1 : -1
+      print("Ladezeit: Cover bleibt, \(what), Zone \(zone), tief \(low)")
+      XCTAssertGreaterThan(zone, 50, "Volle Hoehe ist weg, \(what)")
+      XCTAssertGreaterThan(low, 50, "Hoehe ist gesprungen, \(what)")
+    }
+    stays("erste Seite")
+    need(app.webViews.links["Andere Seite"]).tap()
+    need(text("Zweite Seite"), 30)
+    stays("zweite Seite")
+    need(app.webViews.links["Andere Seite"]).tap()
+    need(text("Erste Seite"), 30)
+    stays("wieder erste Seite")
+    need(app.webViews.buttons["Abdunkeln"]).tap()
+    need(text("offen 1"), 15)
+    stays("nach Abdunklung")
+    shot(UIDevice.current.userInterfaceIdiom == .pad ? "pad-cover-bleibt" : "cover-bleibt")
+  }
+
   // Lange Seite mit eigener sicherer Zone: Am Ende bleibt ihre feste Leiste stehen, und die letzte Zeile liegt darueber.
   func testCoverLang() {
     start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner"])
