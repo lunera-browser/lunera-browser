@@ -593,6 +593,7 @@ struct StartScreen: View {
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   @Environment(\.glassy) private var glassy
+  @Environment(\.corner) private var corner
   let phone: Bool
   // Breite der Seitenleiste, die darueber schwebt.
   var side: CGFloat = 0
@@ -624,12 +625,16 @@ struct StartScreen: View {
       let hold = searching || typing
       let size = hold && still.holds(g.size, bottom) ? still.size : g.size
       ZStack {
-        switch s.backdrop {
-        case .stripes: Stripes(bar: bottom > 16 ? bottom : nil)
-        case .stars: Stars()
-        case .waves: Waves()
-        case .plain: Color.clear
+        // Im Querformat laeuft der Hintergrund bis zu den Seiten des Bildschirms.
+        Group {
+          switch s.backdrop {
+          case .stripes: Stripes(bar: bottom > 16 && !apart(size) ? bottom : nil)
+          case .stars: Stars()
+          case .waves: Waves()
+          case .plain: Color.clear
+          }
         }
+        .ignoresSafeArea(.container, edges: .horizontal)
         ScrollView {
           if phone { middle(size) } else { wide(size) }
         }
@@ -671,8 +676,11 @@ struct StartScreen: View {
     .frame(maxWidth: .infinity, minHeight: size.height)
   }
 
-  // Auf dem Mosaik braucht kleine Schrift die volle Textfarbe.
-  private var ink: Color { s.backdrop == .stripes ? p.text : p.text2 }
+  // Auf dem Mosaik und auf hellen Sternen braucht kleine Schrift die volle Textfarbe.
+  private var ink: Color { s.backdrop == .stripes || s.backdrop == .stars ? p.text : p.text2 }
+
+  // Kurve in der linken Ecke: Ab dieser Breite haben Leiste und Bogen nebeneinander Platz.
+  private func apart(_ size: CGSize) -> Bool { corner == .left && size.width >= 984 }
 
   private var secret: some View {
     Text(s.t("Verlauf, Cookies und Eingaben aus privaten Tabs werden beim Schließen gelöscht. Downloads und Lesezeichen bleiben.",
