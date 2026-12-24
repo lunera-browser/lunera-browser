@@ -422,9 +422,20 @@ final class Browser: ObservableObject {
     #else
     c.applicationNameForUserAgent = "Version/\(major) Mobile/15E148 Safari/604.1"
     #endif
-    blocker.attach(to: c.userContentController)
-    watcher.install(on: c.userContentController)
+    equip(c.userContentController)
     return c
+  }
+
+  private func equip(_ c: WKUserContentController) {
+    blocker.attach(to: c)
+    watcher.install(on: c)
+  }
+
+  // Ein neues Fenster teilt sich die Regeln sonst mit seiner Ursprungsseite. Eine private Ausnahme wuerde dort mitgelten.
+  func separate(_ c: WKWebViewConfiguration) {
+    let own = WKUserContentController()
+    equip(own)
+    c.userContentController = own
   }
 
   func clearData(done: @escaping () -> Void) {

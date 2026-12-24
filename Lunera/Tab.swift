@@ -82,6 +82,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   func adopt(_ configuration: WKWebViewConfiguration) -> WKWebView {
     lastUsed = Date()
     url = Tab.blank
+    if isPrivate { browser.separate(configuration) }
     return attach(WKWebView(frame: .zero, configuration: configuration))
   }
 
@@ -295,7 +296,10 @@ extension Tab: WKNavigationDelegate {
                decisionHandler: @escaping @MainActor @Sendable (WKNavigationResponsePolicy) -> Void) {
     let attachment = (response.response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Disposition")?
       .lowercased().hasPrefix("attachment") ?? false
-    decisionHandler(response.canShowMIMEType && !attachment ? .allow : .download)
+    let shown = response.canShowMIMEType && !attachment
+    // Bricht der Aufruf eine andere Seite ab, haben deren Regeln die passenden inzwischen ersetzt.
+    if shown, response.isForMainFrame { refitRules(for: response.response.url) }
+    decisionHandler(shown ? .allow : .download)
   }
 
   func webView(_ w: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {

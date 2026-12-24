@@ -22,6 +22,8 @@ PAGES = {
     "/voll": ("Voll", "<style>html{background:#fff}body{margin:0}main{position:absolute;inset:0;background:#0f0f0f;color:#fff}</style><main>Dunkle Fläche</main>"),
     "/bunt": ("Bunt", "<style>body{margin:0;max-width:none}div{height:60px}</style>" + "".join(f"<div style='background:hsl({i*37%360} 80% 50%)'>Streifen {i}</div>" for i in range(30)) + "<button style='position:fixed;left:20px;bottom:0;margin:0;font-size:20px' onclick=\"this.textContent='Fuss getroffen'\">Fuss der Seite</button>"),
     "/fenster": ("Fenster", """<h1>Fensterprobe</h1><button onclick="const w=open('/zweite');setTimeout(()=>{w.location='about:blank';setTimeout(()=>w.document.write('<h1>Selbst gefuellt</h1>'),800)},2500)">Fenster oeffnen</button>"""),
+    "/nebenan": ("Nebenan", """<h1>Ursprungsseite</h1><a href="http://127.0.0.1:8080/werbung" target="_blank">Anderer Name</a><button onclick="n()">Nachladen</button><p id=n>Nachtrag wartet</p>
+<script>function n(){const s=document.createElement('script'),e=document.getElementById('n');s.onload=()=>e.textContent='Nachtrag geladen';s.onerror=()=>e.textContent='Nachtrag blockiert';s.src='https://securepubads.g.doubleclick.net/tag/js/gpt.js?'+Date.now();document.body.append(s)}</script>"""),
     "/ohne": ("", "<p>Seite ohne Titel</p>"),
     "/werbung": ("Werbetest", """<h1>Werbetest</h1><p id=w>Werbung wartet</p><p id=t>Tracker wartet</p><p id=e>Eigenes wartet</p><ins class="adsbygoogle" style="display:block">Anzeigenplatz</ins>
 <script>function l(u,i,n){const s=document.createElement('script');s.onload=()=>document.getElementById(i).textContent=n+' geladen';s.onerror=()=>document.getElementById(i).textContent=n+' blockiert';s.src=u;document.body.append(s)}

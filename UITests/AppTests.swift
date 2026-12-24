@@ -776,6 +776,25 @@ final class AppTests: XCTestCase {
     need(text("Tracker blockiert"), 30)
   }
 
+  // Eine private Ausnahme im neuen Fenster darf auf der Seite, die es geoeffnet hat, nichts freigeben.
+  func testWerbeblockerFenster() {
+    start()
+    menu("Neuer privater Tab")
+    needPrivate()
+    type(base + "/nebenan")
+    need(app.links["Anderer Name"], 30).tap()
+    need(text("Werbung blockiert"), 30)
+    menu("Werbeblocker hier ausschalten")
+    need(text("Werbung geladen"), 30)
+    need(app.buttons["tabs"]).tap()
+    need(app.staticTexts["2 private Tabs"])
+    need(button("Nebenan")).tap()
+    waitClosed()
+    need(app.buttons["Nachladen"], 30).tap()
+    need(text("Nachtrag blockiert"), 30)
+    shot("werbeblocker-fenster")
+  }
+
   func testSpacesUndNeustart() {
     start()
     type(base + "/artikel")
