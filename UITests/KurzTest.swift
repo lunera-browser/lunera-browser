@@ -65,8 +65,8 @@ final class KurzTest: XCTestCase {
   }
 
   // Der Rahmen steht erst fest, wenn die Seite ihre Hoehe gefunden hat. Vorher liegt das Feld kurz hinter der Leiste.
-  private func settle(_ e: XCUIElement) {
-    let bar = app.buttons["adressfeld"].frame, half = app.windows.firstMatch.frame.midY
+  private func settle(_ e: XCUIElement) throws {
+    let bar = try need(app.buttons["adressfeld"]).frame, half = app.windows.firstMatch.frame.midY
     var old = CGRect.zero, same = 0
     for _ in 0..<24 where same < 4 {
       Thread.sleep(forTimeInterval: 0.5)
@@ -94,7 +94,7 @@ final class KurzTest: XCTestCase {
   private func keyboard(_ name: String, area: Bool = false, strict: Bool = true) throws {
     let all = area ? app.webViews.textViews : app.webViews.textFields
     let input = try need(all.firstMatch)
-    settle(input)
+    try settle(input)
     input.tap()
     let keys = app.keyboards.firstMatch
     if !keys.waitForExistence(timeout: 8) {

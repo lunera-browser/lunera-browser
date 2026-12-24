@@ -785,7 +785,8 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       if (!v || !e || v.scale > 1.01 || !(e.isContentEditable || /^(input|textarea)$/i.test(e.tagName))) return;
       const r = e.getBoundingClientRect();
       // Von der Seite aus gemessen. visualViewport hinkt beim Schieben hinterher und passt dann nicht zu r.
-      const root = document.documentElement, zero = root.getBoundingClientRect().top - (parseFloat(getComputedStyle(root).marginTop) || 0);
+      const root = document.documentElement, look = getComputedStyle(root);
+      const zero = look.position === 'fixed' ? 0 : root.getBoundingClientRect().top - (parseFloat(look.marginTop) || 0);
       if (r.width > 1) webkit.messageHandlers.lunera.postMessage({ lift: turn, high: r.top - zero, low: r.bottom - zero, seen: [r.bottom, zero, v.offsetTop, v.height, innerHeight].map(Math.round).join(' ') });
     };
     let lifts = [];
