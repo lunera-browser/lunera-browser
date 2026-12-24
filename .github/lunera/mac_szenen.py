@@ -321,7 +321,7 @@ class Szenen(alltag.Alltag):
         """Seite neu laden, damit sie hell oder dunkel uebernimmt, dann den ersten Eintrag oeffnen."""
         self.m.run("const b = W().gBrowser.selectedBrowser; b.reload(); await sleep(800); await loaded(W().gBrowser.selectedTab, 2000); return 1;")
         self.page("return document.querySelectorAll('[data-item]').length >= 6;")
-        if not self.page("return /lunera\\s*vault/i.test(document.body.innerText);", 10) or self.page("return /spotify/i.test(document.body.innerText) ? 'ja' : 'nein';") == "ja":
+        if not self.page("return /lunera\\s*vault/i.test(document.body.innerText + ' ' + (document.querySelector('svg.wordmark')?.getAttribute('aria-label') || ''));", 10) or self.page("return /spotify/i.test(document.body.innerText) ? 'ja' : 'nein';") == "ja":
             raise RuntimeError("Falscher Name im Vault")
         self.page("const e = document.querySelector('[data-item]'); e?.click(); return !!e;")
         self.page("document.activeElement?.blur(); return !!document.querySelector('.detail .totp');")

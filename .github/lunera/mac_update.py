@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Update auf dem Mac: altes Lunera anlegen lassen (Konto, Eintrag, Lesezeichen, Kachel), beenden, dasselbe Profil mit dem neuen oeffnen, zweimal.
-mac_update.py --alt <lumen alt> --bin <lumen neu> --von 0.8.9 --auf 0.9.2 --out <ordner> --work <ordner>"""
+mac_update.py --alt <lumen alt> --bin <lumen neu> --von 0.8.9 --auf 0.9.2 --out <ordner> --work <ordner> [--ueber <lumen dazwischen>]
+Ab 0.9.5: Nach dem Update ist der Vault einmal gesperrt und danach nach jedem Start offen. Alte Fassungen duerfen gesperrt bleiben."""
 import argparse
+import json
 import os
 import sys
 
@@ -13,9 +15,13 @@ from verify import Check  # noqa: E402
 p = argparse.ArgumentParser()
 for x in ("alt", "bin", "von", "auf", "out", "work"):
     p.add_argument("--" + x, required=True)
+p.add_argument("--ueber", default="")
 a = p.parse_args(); a.lang, a.scheme, a.only = "en", "light", ""
 KACHEL = '[{"url":"https://www.nasa.gov/","title":"NASA"}]'
 neu = a.bin
+# LUNERA_BLEIBT=1: Gegenprobe, die an einer alten Fassung den bekannten Fehler finden muss
+BLEIBT = os.environ.get("LUNERA_BLEIBT") == "1" or [int(x) for x in a.auf.split(".")[:3]] >= [0, 9, 5]
+zuvor = {}
 a.bin = a.alt
 c = Check(a)
 PLACES = 'const { PlacesUtils: P } = ChromeUtils.importESModule("resource://gre/modules/PlacesUtils.sys.mjs");'
@@ -46,7 +52,27 @@ def daten():
       return [(await P.bookmarks.fetch({ url: "https://www.wikidata.org/" }))?.title, Services.prefs.getStringPref("lumen.newtab.tiles", ""), A.state().signedIn, A.state().locked,
         Object.keys((await A.readShared()).localVault.users["demo-konto"].items).length, zu];""", c.pw)
     kachel = "www.nasa.gov" in r[1]
+    zuvor["zu"] = r[5]
     return [r[0], kachel, *r[2:5]] == ["Update-Probe", True, True, False, 1], "Lesezeichen %s, Kachel da %s, Konto da %s, nach Passwort gesperrt %s, Eintraege %s (beim Start gesperrt: %s)" % (r[0], kachel, *r[2:])
+
+
+def speicher():
+    """Nur ob es die Dateien gibt und wie viele Namen darin stehen, nie Inhalte. Der Schluesselbund wird mit dem benutzten Namen gefragt."""
+    wo = {n: os.path.join(d, n) for d, _, fs in os.walk(os.path.join(a.work, "daten")) for n in fs if n.startswith("key-store")}
+    label, eigene = "Lunera Vault", 0
+    if "key-store.names" in wo:
+        with open(wo["key-store.names"], encoding="utf-8") as g:
+            j = json.load(g)
+        label, eigene = j["label"], len(j["own"])
+    da = c.m.run('try { return await Cc["@mozilla.org/security/oskeystore;1"].getService(Ci.nsIOSKeyStore).asyncSecretAvailable(args[0]); } catch (e) { return "Fehler " + (e?.name || e); }', label)
+    return sorted(wo), label != "Lunera Vault", eigene, da
+
+
+def offen(start):
+    s = speicher()
+    text = "beim Start gesperrt %s; Dateien %s, eigener Name %s, Namen %s, Eintrag lesbar %s" % (zuvor.get("zu"), *s)
+    gut = "key-store.dat" in s[0] and s[3] is True and s[2] <= 1
+    return gut and (start == 1 or zuvor.get("zu") is False), text
 
 
 def ton():
@@ -79,12 +105,19 @@ try:
     vorher = c.m.run("return ['lumen.design.tint', 'lumen.design.backdrop'].map(k => Services.prefs.getStringPref(k, '?'));")
     c.check("Update: Daten anlegen", anlegen)
     c.check("Update: altes Lunera beenden", beenden)
+    if a.ueber:
+        a.bin = a.ueber
+        c.restart_same()
+        c.check("Update: Zwischenfassung, Daten", daten)
+        c.check("Update: Zwischenfassung, Beenden", beenden)
     a.bin = neu
-    for n in ("erster", "zweiter"):
+    for i, n in enumerate(("erster", "zweiter", "dritter")[:3 if BLEIBT else 2], 1):
         c.restart_same()
         c.check("Update: %s Start, Version" % n, lambda: version(a.auf))
         c.check("Update: %s Start, Daten" % n, daten)
         c.check("Update: %s Start, Farbton" % n, ton)
+        if BLEIBT:
+            c.check("Update: %s Start, Vault offen" % n, lambda: offen(i))
         if n == "erster":
             c.check("Update: Eintrag lesbar", lesbar)
             c.check("Update: Ausfuellen", ausfuellen)
@@ -95,4 +128,4 @@ finally:
     c.site.close()
 schlecht = [r[0] for r in c.rows if not r[1]]
 print("Update: %d von %d bestanden %s" % (len(c.rows) - len(schlecht), len(c.rows), schlecht or ""))
-sys.exit(1 if schlecht or len(c.rows) != 13 else 0)
+sys.exit(1 if schlecht or len(c.rows) != (20 if BLEIBT else 13) + (2 if a.ueber else 0) else 0)

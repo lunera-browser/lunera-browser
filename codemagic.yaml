@@ -186,7 +186,7 @@ workflows:
     environment:
       xcode: "26.6"
       vars:
-        STAND: "09156a1fe8cacce26a18b68618d221b3cc2b40f9"
+        STAND: "a8af2c0c6d14d747cbbbf7f4eab671750025de45"
     scripts:
       - name: Nur die .ipa
         script: |
@@ -198,14 +198,14 @@ workflows:
       - ergebnis/kurz/ipa/*.ipa
       - ergebnis/kurz/log/*
 
-  iostest094:
-    name: iostest094
+  iostest095:
+    name: iostest095
     instance_type: mac_mini_m2
     max_build_duration: 20
     environment:
       xcode: "26.6"
       vars:
-        STAND: "09156a1fe8cacce26a18b68618d221b3cc2b40f9"
+        STAND: "a8af2c0c6d14d747cbbbf7f4eab671750025de45"
     scripts:
       - name: .ipa, danach kurzer Test auf iPhone und iPad
         script: |
