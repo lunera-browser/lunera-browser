@@ -77,6 +77,8 @@ final class AppTests: XCTestCase {
 
   // Schiebt die Seite hoch, bis das Element frei liegt.
   private func reach(_ e: XCUIElement, line: UInt = #line) -> XCUIElement {
+    // Was in einem Raster weiter unten liegt, gibt es erst, wenn es in die Naehe kommt.
+    if !e.waitForExistence(timeout: 5) { for _ in 0..<8 where !e.exists { app.swipeUp(velocity: .slow) } }
     need(e, line: line)
     for _ in 0..<8 where !e.isHittable { app.swipeUp(velocity: .slow) }
     return e
@@ -322,7 +324,7 @@ final class AppTests: XCTestCase {
     start(["LUNERA_LOOK": look, "LUNERA_COUNT": "3"])
     let tag = look == "dark" ? "-dunkel" : "-hell"
     menu("Einstellungen")
-    need(app.buttons["Eigene"]).tap()
+    reach(app.buttons["Eigene"]).tap()
     shot("eigene-farbe" + tag)
     reach(app.buttons["Sterne"]).tap()
     reach(app.buttons["Größer"]).tap()

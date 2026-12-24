@@ -604,6 +604,12 @@ final class CoreTests: XCTestCase {
     d.removePersistentDomain(forName: name)
     XCTAssertEqual(Settings(store: d, fresh: true).tint, .kobalt)
     XCTAssertEqual(Settings(store: d).tint, .kobalt, "Der neue Ton haelt nur bis zum naechsten Start")
+    for old in ["ruhe", "schiefer", "unbekannt"] {
+      d.set(old, forKey: "tint")
+      XCTAssertEqual(Settings(store: d, fresh: true).tint, .sturm, old)
+      XCTAssertEqual(d.string(forKey: "tint"), "sturm", old)
+    }
+    for t in Tint.allCases { XCTAssertEqual(Tint.read(t.rawValue, fresh: true), t) }
     d.removePersistentDomain(forName: name)
     let new = dir.appendingPathComponent("neu", isDirectory: true)
     func open() -> Tint { AppState(defaults: d, directory: new, caches: dir.appendingPathComponent("i"), dataStore: .nonPersistent()).settings.tint }
@@ -613,19 +619,24 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(open(), .sturm, "Aelteres Lunera ohne gemerkten Ton")
   }
 
-  // Verlauf hinter den Sternen: Schrift ist bis zum Ende lesbar, und die Richtung stimmt in jedem Fenster.
-  func testKobaltVerlauf() throws {
-    let p = Palette.of(.kobalt), end = try XCTUnwrap(p.fadePair), seam = try XCTUnwrap(p.seamPair)
-    XCTAssertTrue(Tint.allCases.filter { $0 != .kobalt }.allSatisfy { Palette.of($0).fadePair == nil } && Palette.privat.fadePair == nil)
-    for dark in [false, true] {
-      for g in Palette.steps([p.bgPair, end]) {
-        for c in [p.textPair, p.text2Pair, p.text3Pair] { XCTAssertGreaterThanOrEqual(c.value(dark: dark).contrast(g.value(dark: dark)), 4.5) }
+  // Verlauf hinter den Sternen und feine Linie bei jedem Ton: Schrift ist bis zum Ende lesbar, und die Richtung stimmt in jedem Fenster.
+  func testVerlauf() throws {
+    XCTAssertEqual(Tint.allCases.map(\.rawValue), ["kobalt", "ozean", "wald", "salbei", "sand", "terrakotta", "rubin", "pflaume", "violett", "nacht", "sturm", "grau", "eigene"])
+    XCTAssertNil(Palette.of(.eigene).fadePair)
+    XCTAssertNil(Palette.privat.fadePair)
+    for t in Tint.allCases where t != .eigene {
+      let p = Palette.of(t), end = try XCTUnwrap(p.fadePair, t.rawValue)
+      for dark in [false, true] {
+        for g in Palette.steps([p.bgPair, end]) {
+          for c in [p.textPair, p.text2Pair, p.text3Pair] { XCTAssertGreaterThanOrEqual(c.value(dark: dark).contrast(g.value(dark: dark)), 4.5, "\(t) dark=\(dark)") }
+        }
+        XCTAssertGreaterThanOrEqual(p.text2Pair.value(dark: dark).contrast(p.raisedPair.value(dark: dark)), 4.5, "\(t) aktiv dark=\(dark)")
+        XCTAssertGreaterThanOrEqual(p.seamPair.value(dark: dark).contrast(end.value(dark: dark)), 1.3, "Linie \(t) dark=\(dark)")
       }
-      let e = p.edgePair.value(dark: dark), a = p.accentPair.value(dark: dark), s = seam.value(dark: dark)
-      XCTAssertEqual(s.r, e.r * 0.82 + a.r * 0.18, accuracy: 0.003)
-      XCTAssertEqual(s.g, e.g * 0.82 + a.g * 0.18, accuracy: 0.003)
-      XCTAssertEqual(s.b, e.b * 0.82 + a.b * 0.18, accuracy: 0.003)
+      XCTAssertGreaterThanOrEqual(p.raisedPair.dark.contrast(p.fieldPair.dark), 1.45, "Auswahl \(t)")
     }
+    let s = Palette.of(.kobalt).seamPair.light, want = RGBA(hex: 0x98B5E8)
+    for (a, b) in [(s.r, want.r), (s.g, want.g), (s.b, want.b)] { XCTAssertEqual(a, b, accuracy: 0.003) }
     for size in [CGSize(width: 393, height: 852), CGSize(width: 1180, height: 820)] {
       let way = Ground.line(size), x = (way.to.x - way.from.x) * size.width, y = (way.to.y - way.from.y) * size.height
       XCTAssertEqual(atan2(x, -y) * 180 / .pi, 165, accuracy: 0.01)

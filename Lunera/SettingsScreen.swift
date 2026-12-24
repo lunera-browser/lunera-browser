@@ -21,7 +21,7 @@ struct SettingsScreen: View {
             label(s.t("Hell oder dunkel", "Light or dark"))
             Segments(options: [(.auto, s.t("Automatisch", "Automatic")), (.light, s.t("Hell", "Light")), (.dark, s.t("Dunkel", "Dark"))], value: $s.look)
             label(s.t("Farbton", "Color")).padding(.top, 8)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 8)], spacing: 8) {
               ForEach(Tint.allCases, id: \.self) { swatch($0) }
             }
             if s.tint == .eigene { OwnColors() }
@@ -149,19 +149,40 @@ struct SettingsScreen: View {
   private func swatch(_ t: Tint) -> some View {
     let q = Palette.of(t), on = s.tint == t, name = s.word(t.names.0, t.names.1)
     return Button { s.tint = t } label: {
-      VStack(spacing: 6) {
-        HStack(spacing: 0) { Ground(palette: q); q.strong; q.accent }
-          .frame(height: 40)
-          .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+      VStack(alignment: .leading, spacing: 4) {
+        TintCard(palette: q)
           .padding(4)
-          .overlay { if on { RoundedRectangle(cornerRadius: 11, style: .continuous).stroke(p.text2, lineWidth: 2) } }
-        Text(name).typo(.meta).foregroundStyle(p.text).lineLimit(1).minimumScaleFactor(0.8)
+          .overlay { if on { RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(glassy ? GlassTint.accent(p) : p.accent, lineWidth: 2) } }
+        Text(name).typo(.meta).foregroundStyle(p.text).lineLimit(1).minimumScaleFactor(0.8).padding(.horizontal, 6)
       }
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
     .accessibilityLabel(name)
     .accessibilityAddTraits(on ? .isSelected : [])
+  }
+}
+
+// Kleines Fenster in den Farben des Tons: Verlauf, zwei Tabs in Akzent, die Seite bis an den Rand.
+private struct TintCard: View {
+  let palette: Palette
+
+  var body: some View {
+    Color.clear.aspectRatio(86 / 60, contentMode: .fit)
+      .overlay {
+        GeometryReader { g in
+          let k = g.size.width / 86
+          ZStack(alignment: .topLeading) {
+            Ground(palette: palette, stars: true)
+            RoundedRectangle(cornerRadius: 2.5 * k).fill(palette.accent).frame(width: 22 * k, height: 5 * k).offset(x: 8 * k, y: 10 * k)
+            RoundedRectangle(cornerRadius: 2 * k).fill(palette.accent.opacity(0.5)).frame(width: 18 * k, height: 4 * k).offset(x: 8 * k, y: 20 * k)
+            // Rechts und unten steht sie ueber, rund ist nur die Ecke oben links.
+            RoundedRectangle(cornerRadius: 7 * k, style: .continuous).fill(palette.raised).frame(width: 60 * k, height: 62 * k).offset(x: 38 * k, y: 10 * k)
+          }
+          .frame(width: g.size.width, height: g.size.height, alignment: .topLeading)
+        }
+      }
+      .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
   }
 }
 

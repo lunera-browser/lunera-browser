@@ -473,8 +473,8 @@ private struct HeadGlass: View {
   // Auf der Startseite trennt eine feine Linie die Leiste vom Grund.
   @ViewBuilder
   private func seam(_ b: Drop.Box) -> some View {
-    if tab.url == nil, let c = p.seamPair {
-      RoundedRectangle(cornerRadius: b.r, style: .continuous).strokeBorder(c.color, lineWidth: 1).opacity(d.side)
+    if tab.url == nil {
+      RoundedRectangle(cornerRadius: b.r, style: .continuous).strokeBorder(p.seam, lineWidth: 1).opacity(d.side)
     }
   }
 
