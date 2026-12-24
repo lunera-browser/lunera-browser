@@ -1,0 +1,132 @@
+ 0:03.70 Parallelism determined by memory: using 4 jobs for 4 cores based on 14.0 GiB RAM and estimated job size of 1.0 GiB
+ 0:03.71 /usr/bin/make -C . -j4 -s -w package
+ 0:04.15 make: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac'
+ 0:04.16 make[1]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/installer'
+ 0:04.24 make[2]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/installer'
+ 0:04.25 make[3]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/installer'
+ 0:04.27 BUILDSTATUS@browser/installer START_file_generate multilocale.txt
+ 0:04.29 BUILDSTATUS@browser/installer START_locale_manifest --output locale-manifest.in --base-path @RESPATH@ --locales  en-US --locale-entries @RESPATH@/browser/chrome/ @RESPATH@/chrome/
+ 0:04.35 BUILDSTATUS@browser/installer START_make_sourcestamp_file --output ../../dist//lumen-153.8.0.en-US.mac.txt --buildid-header ../../buildid.h
+ 0:04.59 BUILDSTATUS@browser/installer END_locale_manifest --output locale-manifest.in --base-path @RESPATH@ --locales  en-US --locale-entries @RESPATH@/browser/chrome/ @RESPATH@/chrome/
+ 0:04.86 BUILDSTATUS@browser/installer END_file_generate multilocale.txt
+ 0:04.90 BUILDSTATUS@browser/installer END_make_sourcestamp_file --output ../../dist//lumen-153.8.0.en-US.mac.txt --buildid-header ../../buildid.h
+ 0:25.10 Generating XPT artifacts archive (lumen-153.8.0.en-US.mac.xpt_artifacts.zip)
+ 0:25.11 BUILDSTATUS@browser/installer START_zip lumen-153.8.0.en-US.mac.xpt_artifacts.zip
+ 0:26.03 BUILDSTATUS@browser/installer END_zip lumen-153.8.0.en-US.mac.xpt_artifacts.zip
+ 0:26.04 Generating update-related macOS framework artifacts archive (lumen-153.8.0.en-US.mac.update_framework_artifacts.zip)
+ 0:26.06 BUILDSTATUS@browser/installer START_zip lumen-153.8.0.en-US.mac.update_framework_artifacts.zip
+ 0:26.40 BUILDSTATUS@browser/installer END_zip lumen-153.8.0.en-US.mac.update_framework_artifacts.zip
+ 0:26.44 Compressing...
+ 0:26.47 BUILDSTATUS@browser/installer START_package DMG
+ 0:49.41 Creating hybrid image...
+ 0:53.63 
+ 0:53.69 Preparing imaging engine…
+ 0:53.69 Reading Driver Descriptor Map (DDM : 0)…
+ 0:53.70    (CRC32 $2F9E652A: Driver Descriptor Map (DDM : 0))
+ 0:53.70 Reading Apple (Apple_partition_map : 1)…
+ 0:53.70    (CRC32 $2DC56E27: Apple (Apple_partition_map : 1))
+ 0:53.70 Reading DiscRecording 9.0.3d5 (Apple_HFS : 2)…
+ 1:11.51    (CRC32 $EF03A0A1: DiscRecording 9.0.3d5 (Apple_HFS : 2))
+ 1:11.53 Adding resources…
+ 1:11.54 Elapsed Time: 17.827s
+ 1:11.54 File size: 106477074 bytes, Checksum: CRC32 $84C50588
+ 1:11.54 Sectors processed: 639312, 639309 compressed
+ 1:11.54 Speed: 17.5MB/s
+ 1:11.54 Savings: 67.5%
+ 1:11.54 created: /Users/runner/work/lunera-browser/lunera-browser/obj-mac/dist/lumen-153.8.0.en-US.mac.dmg
+ 1:11.67 BUILDSTATUS@browser/installer END_package DMG
+ 1:11.68 make[3]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/installer'
+ 1:11.71 make[3]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 1:11.72 Making langpack
+ 1:11.74 make[4]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 1:11.75 make[5]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/themes/shared/app-marketplace-icons'
+ 1:11.77 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/themes/shared/app-marketplace-icons'
+ 1:11.78 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/themes/shared/app-marketplace-icons'
+ 1:11.80 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/themes/shared/app-marketplace-icons'
+ 1:11.83 BUILDSTATUS@browser/themes/shared/app-marketplace-icons START_jar_maker browser/themes/shared/app-marketplace-icons/jar.mn
+ 1:12.24 BUILDSTATUS@browser/themes/shared/app-marketplace-icons END_jar_maker browser/themes/shared/app-marketplace-icons/jar.mn
+ 1:12.24 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/themes/shared/app-marketplace-icons'
+ 1:12.26 make[5]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/themes/shared/app-marketplace-icons'
+ 1:12.28 make[5]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/toolkit/locales'
+ 1:12.29 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/netwerk/locales'
+ 1:12.31 BUILDSTATUS@netwerk/locales START_jar_maker netwerk/locales/jar.mn
+ 1:12.74 BUILDSTATUS@netwerk/locales END_jar_maker netwerk/locales/jar.mn
+ 1:12.74 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/netwerk/locales'
+ 1:12.75 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/dom/locales'
+ 1:12.76 BUILDSTATUS@dom/locales START_jar_maker dom/locales/jar.mn
+ 1:13.13 BUILDSTATUS@dom/locales END_jar_maker dom/locales/jar.mn
+ 1:13.13 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/dom/locales'
+ 1:13.14 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/security/manager/locales'
+ 1:13.15 BUILDSTATUS@security/manager/locales START_jar_maker security/manager/locales/jar.mn
+ 1:13.62 BUILDSTATUS@security/manager/locales END_jar_maker security/manager/locales/jar.mn
+ 1:13.62 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/security/manager/locales'
+ 1:13.64 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/shared/locales'
+ 1:13.64 BUILDSTATUS@devtools/shared/locales START_jar_maker devtools/shared/locales/jar.mn
+ 1:14.10 BUILDSTATUS@devtools/shared/locales END_jar_maker devtools/shared/locales/jar.mn
+ 1:14.10 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/shared/locales'
+ 1:14.12 toolkit/locales/default.locale.stub
+ 1:14.12 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/toolkit/locales'
+ 1:14.13 BUILDSTATUS@toolkit/locales START_file_generate default.locale
+ 1:14.65 BUILDSTATUS@toolkit/locales END_file_generate default.locale
+ 1:14.67 BUILDSTATUS@toolkit/locales START_jar_maker toolkit/locales/jar.mn
+ 1:14.68 BUILDSTATUS@toolkit/locales START_Install ../../dist/xpi-stage/locale-en-US/default.locale
+ 1:14.71 BUILDSTATUS@toolkit/locales END_Install ../../dist/xpi-stage/locale-en-US/default.locale
+ 1:15.21 BUILDSTATUS@toolkit/locales END_jar_maker toolkit/locales/jar.mn
+ 1:15.22 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/toolkit/locales'
+ 1:15.23 make[5]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/toolkit/locales'
+ 1:15.24 make[5]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 1:15.25 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 1:15.26 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 1:15.27 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 1:15.28 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 1:15.31 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 1:15.32 BUILDSTATUS@extensions/spellcheck/locales START_Install ../../../dist/xpi-stage/locale-en-US/dictionaries/en-US.aff
+ 1:15.32 BUILDSTATUS@extensions/spellcheck/locales START_Install ../../../dist/xpi-stage/locale-en-US/dictionaries/en-US.dic
+ 1:15.34 BUILDSTATUS@extensions/spellcheck/locales END_Install ../../../dist/xpi-stage/locale-en-US/dictionaries/en-US.aff
+ 1:15.35 BUILDSTATUS@extensions/spellcheck/locales END_Install ../../../dist/xpi-stage/locale-en-US/dictionaries/en-US.dic
+ 1:15.36 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 1:15.37 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 1:15.38 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 1:15.39 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 1:15.40 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 1:15.40 make[5]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 1:15.46 make[5]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/client/locales'
+ 1:15.50 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/client/locales'
+ 1:15.52 BUILDSTATUS@devtools/client/locales START_jar_maker devtools/client/locales/jar.mn
+ 1:16.09 BUILDSTATUS@devtools/client/locales END_jar_maker devtools/client/locales/jar.mn
+ 1:16.09 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/client/locales'
+ 1:16.12 make[5]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/client/locales'
+ 1:16.13 make[5]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/startup/locales'
+ 1:16.18 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/startup/locales'
+ 1:16.22 BUILDSTATUS@devtools/startup/locales START_jar_maker devtools/startup/locales/jar.mn
+ 1:16.70 BUILDSTATUS@devtools/startup/locales END_jar_maker devtools/startup/locales/jar.mn
+ 1:16.70 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/startup/locales'
+ 1:16.72 make[5]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/startup/locales'
+ 1:16.74 make[5]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 1:16.75 BUILDSTATUS@browser/locales START_jar_maker browser/locales/jar.mn
+ 1:17.36 BUILDSTATUS@browser/locales END_jar_maker browser/locales/jar.mn
+ 1:17.36 make[5]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 1:17.37 make[5]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 1:17.38 BUILDSTATUS@browser/locales START_file_generate multilocale.txt
+ 1:17.79 BUILDSTATUS@browser/locales END_file_generate multilocale.txt
+ 1:17.79 make[5]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 1:17.81 make[5]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/branding/lumen/locales'
+ 1:17.86 make[6]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/branding/lumen/locales'
+ 1:17.87 BUILDSTATUS@browser/branding/lumen/locales START_jar_maker browser/branding/lumen/locales/jar.mn
+ 1:18.27 BUILDSTATUS@browser/branding/lumen/locales END_jar_maker browser/branding/lumen/locales/jar.mn
+ 1:18.27 make[6]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/branding/lumen/locales'
+ 1:18.29 make[5]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/branding/lumen/locales'
+ 1:18.29 make[4]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 1:18.31 make[4]: Entering directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 1:18.32 BUILDSTATUS@browser/locales START_langpack_manifest en-US
+ 1:18.93 /Users/runner/work/lunera-browser/lunera-browser/python/mozbuild/mozbuild/action/langpack_manifest.py:45: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+ 1:18.93   return datetime.datetime.utcfromtimestamp(
+ 1:19.01 BUILDSTATUS@browser/locales END_langpack_manifest en-US
+ 1:19.02 BUILDSTATUS@browser/locales START_zip lumen-153.8.0.en-US.langpack.xpi
+ 1:19.51 BUILDSTATUS@browser/locales END_zip lumen-153.8.0.en-US.langpack.xpi
+ 1:19.51 make[4]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 1:19.51 make[3]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 1:19.51 make[2]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/installer'
+ 1:19.53 make[1]: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac/browser/installer'
+ 1:19.53 make: Leaving directory `/Users/runner/work/lunera-browser/lunera-browser/obj-mac'
+ 1:19.78 Created package: /Users/runner/work/lunera-browser/lunera-browser/obj-mac/dist/lumen-153.8.0.en-US.mac.dmg

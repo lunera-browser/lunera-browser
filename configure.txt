@@ -1,0 +1,234 @@
+ 0:02.54 Using Python 3.12.10 from /Users/runner/mozbuild/srcdirs/lunera-browser-3019f4c834bc/_virtualenvs/build/bin/python
+ 0:02.54 Adding configure options from /Users/runner/work/lunera-browser/lunera-browser/mozconfig
+ 0:02.54   --enable-application=browser
+ 0:02.54   --target=aarch64-apple-darwin
+ 0:02.54   --enable-bootstrap
+ 0:02.54   --enable-optimize
+ 0:02.54   --disable-debug
+ 0:02.54   --disable-tests
+ 0:02.54   --disable-crashreporter
+ 0:02.54   --disable-updater
+ 0:02.54   --disable-debug-symbols
+ 0:02.54   --with-branding=browser/branding/lumen
+ 0:02.54   --with-app-name=lumen
+ 0:02.54   --with-distribution-id=lu.lunera
+ 0:02.54   --with-ccache=sccache
+ 0:02.54 checking for vcs source checkout... git
+ 0:02.63 checking for a shell... /bin/sh
+ 0:02.90 checking for host system type... x86_64-apple-darwin25.6.0
+ 0:02.94 checking for target system type... aarch64-apple-darwin
+ 0:04.21 checking whether cross compiling... yes
+ 0:04.43 checking if configuration file confvars.sh exists... /Users/runner/work/lunera-browser/lunera-browser/browser/confvars.sh
+ 0:04.43 checking if configuration file configure.sh exists... /Users/runner/work/lunera-browser/lunera-browser/browser/branding/lumen/configure.sh
+ 0:14.85 checking for the target C compiler... /Users/runner/mozbuild/clang/bin/clang
+ 0:14.85 checking for ccache... /Users/runner/mozbuild/sccache/sccache
+ 0:14.87 Using target sysroot in /Users/runner/mozbuild/MacOSX26.5.sdk
+ 0:16.07 checking whether the target C compiler can be used... yes
+ 0:16.07 checking for the target C++ compiler... /Users/runner/mozbuild/clang/bin/clang++
+ 0:16.53 checking whether the target C++ compiler can be used... yes
+ 0:19.33 checking for unwind.h... yes
+ 0:20.09 checking for target linker... lld
+ 0:20.70 checking for _Unwind_Backtrace... yes
+ 0:20.71 checking for Python 3... /Users/runner/mozbuild/srcdirs/lunera-browser-3019f4c834bc/_virtualenvs/build/bin/python (3.12.10)
+ 0:20.71 checking for git... /usr/local/bin/git
+ 0:20.75 checking for Git version... 2.55.0
+ 0:20.80 Using host sysroot in /Users/runner/mozbuild/MacOSX26.5.sdk
+ 0:20.80 checking the target C compiler version... 21.1.8
+ 0:21.49 checking the target C compiler works... yes
+ 0:21.49 checking the target C++ compiler version... 21.1.8
+ 0:21.79 checking the target C++ compiler works... yes
+ 0:21.80 checking for the host C compiler... /Users/runner/mozbuild/clang/bin/clang
+ 0:21.80 checking whether the host C compiler can be used... yes
+ 0:21.80 checking the host C compiler version... 21.1.8
+ 0:22.39 checking the host C compiler works... yes
+ 0:22.40 checking for the host C++ compiler... /Users/runner/mozbuild/clang/bin/clang++
+ 0:22.60 checking whether the host C++ compiler can be used... yes
+ 0:22.60 checking the host C++ compiler version... 21.1.8
+ 0:22.88 checking the host C++ compiler works... yes
+ 0:23.24 checking for host linker... lld
+ 0:24.23 checking for 64-bit OS... yes
+ 0:24.58 checking for __thread keyword for TLS variables... yes
+ 0:24.59 checking for the assembler... /Users/runner/mozbuild/clang/bin/clang
+ 0:24.69 checking for llvm-objdump... /Users/runner/mozbuild/clang/bin/llvm-objdump
+ 0:24.80 checking for ar... /Users/runner/mozbuild/clang/bin/llvm-ar
+ 0:25.22 checking whether ar supports response files... yes
+ 0:25.34 checking for host_ar... /Users/runner/mozbuild/clang/bin/llvm-ar
+ 0:25.74 checking for i8mm target feature... yes
+ 0:26.30 checking for ARM SVE2 target feature... yes
+ 0:26.64 checking for ARM dotprod target feature... yes
+ 0:27.01 checking for strndup... yes
+ 0:27.53 checking for posix_memalign... yes
+ 0:28.01 checking for memalign... no
+ 0:28.55 checking for malloc_usable_size... no
+ 0:28.71 checking for malloc.h... no
+ 0:28.88 checking for malloc_np.h... no
+ 0:29.58 checking for malloc/malloc.h... yes
+ 0:30.02 checking for stdint.h... yes
+ 0:30.30 checking for inttypes.h... yes
+ 0:30.60 checking for alloca.h... yes
+ 0:30.74 checking for sys/byteorder.h... no
+ 0:31.02 checking for getopt.h... yes
+ 0:31.35 checking for unistd.h... yes
+ 0:31.87 checking for nl_types.h... yes
+ 0:32.06 checking for cpuid.h... no
+ 0:32.55 checking for fts.h... yes
+ 0:33.13 checking for sys/statvfs.h... yes
+ 0:33.35 checking for sys/statfs.h... no
+ 0:33.48 checking for sys/vfs.h... no
+ 0:33.98 checking for sys/mount.h... yes
+ 0:34.30 checking for sys/quota.h... no
+ 0:34.55 checking for sys/queue.h... yes
+ 0:34.82 checking for sys/types.h... yes
+ 0:35.09 checking for netinet/in.h... yes
+ 0:35.23 checking for byteswap.h... no
+ 0:35.46 checking for memfd_create in sys/mman.h... no
+ 0:35.82 checking for clock_gettime(CLOCK_MONOTONIC)... yes
+ 0:36.22 checking for res_ninit()... no
+ 0:36.53 checking for dladdr... yes
+ 0:36.85 checking for gethostbyname_r in -lc_r... no
+ 0:37.14 checking for socket in -lsocket... no
+ 0:37.44 checking for pthread.h... yes
+ 0:37.73 checking whether the C compiler supports -pthread... yes
+ 0:38.51 checking whether 64-bits std::atomic requires -latomic... no
+ 0:38.78 checking whether the C++ compiler supports -Wdeprecated-literal-operator... yes
+ 0:39.07 checking whether the C compiler supports -Winvalid-utf8... yes
+ 0:39.34 checking whether the C++ compiler supports -Winvalid-utf8... yes
+ 0:39.71 checking whether the C compiler supports -Wduplicate-method-arg... yes
+ 0:40.00 checking whether the C++ compiler supports -Wduplicate-method-arg... yes
+ 0:40.44 checking whether the C compiler supports -Wduplicate-method-match... yes
+ 0:40.84 checking whether the C++ compiler supports -Wduplicate-method-match... yes
+ 0:41.16 checking whether the C compiler supports -Wmissing-method-return-type... yes
+ 0:41.56 checking whether the C++ compiler supports -Wmissing-method-return-type... yes
+ 0:41.90 checking whether the C compiler supports -Wobjc-signed-char-bool... yes
+ 0:42.23 checking whether the C++ compiler supports -Wobjc-signed-char-bool... yes
+ 0:42.67 checking whether the C compiler supports -Wsemicolon-before-method-body... yes
+ 0:43.16 checking whether the C++ compiler supports -Wsemicolon-before-method-body... yes
+ 0:43.50 checking whether the C compiler supports -Wsuper-class-method-mismatch... yes
+ 0:43.84 checking whether the C++ compiler supports -Wsuper-class-method-mismatch... yes
+ 0:44.12 checking whether the C compiler supports -Wformat... yes
+ 0:44.38 checking whether the C++ compiler supports -Wformat... yes
+ 0:44.67 checking whether the C++ compiler supports -fno-sized-deallocation... yes
+ 0:44.93 checking whether the C++ compiler supports -fno-aligned-new... yes
+ 0:45.19 checking whether the C compiler supports -fdiagnostics-absolute-paths... yes
+ 0:45.45 checking whether the C++ compiler supports -fdiagnostics-absolute-paths... yes
+ 0:45.73 checking whether the C linker supports -Wl,--build-id=sha1... no
+ 0:45.99 checking whether the C assembler supports -Wa,--noexecstack... yes
+ 0:46.26 checking whether the C linker supports -Wl,-z,noexecstack... no
+ 0:46.56 checking whether the C linker supports -Wl,-z,text... no
+ 0:46.86 checking whether the C linker supports -Wl,-z,relro... no
+ 0:47.14 checking whether the C linker supports -Wl,-z,now... no
+ 0:47.42 checking whether the C linker supports -Wl,-z,nocopyreloc... no
+ 0:47.73 checking whether the C linker supports -Wl,-dead_strip... yes
+ 0:47.97 checking whether the C assembler supports -fPIC... yes
+ 0:48.22 checking whether the C compiler supports -fPIC... yes
+ 0:48.51 checking whether the C++ compiler supports -fPIC... yes
+ 0:48.95 checking what kind of list files are supported by the linker... linkerlist
+ 0:48.95 checking for llvm_profdata... /Users/runner/mozbuild/clang/bin/llvm-profdata
+ 0:49.16 checking for rustc... /Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/rustc
+ 0:49.16 checking for cargo... /Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/cargo
+ 0:51.11 checking rustc version... 1.94.1
+ 0:51.14 checking cargo version... 1.94.1
+ 0:52.18 checking for rust host triplet... x86_64-apple-darwin
+ 0:52.80 checking for rust target triplet... aarch64-apple-darwin
+ 0:52.80 checking for rustdoc... /Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/rustdoc
+ 0:52.82 checking for cbindgen... /Users/runner/mozbuild/cbindgen/cbindgen
+ 0:52.85 checking for rustfmt... /usr/local/opt/rustup/bin/rustfmt
+ 0:52.85 checking for clang for bindgen... /Users/runner/mozbuild/clang/bin/clang++
+ 0:53.02 checking for libclang for bindgen... /Users/runner/mozbuild/clang/lib/libclang.dylib
+ 0:53.07 checking that libclang is new enough... yes
+ 0:53.07 checking bindgen cflags... ['-x', 'c++', '-fno-sized-deallocation', '-fno-aligned-new', '-DTRACING=1', '-DIMPL_LIBXUL', '-DMOZILLA_INTERNAL_API', '-DRUST_BINDGEN', '-isysroot', '/Users/runner/mozbuild/MacOSX26.5.sdk', '-mmacosx-version-min=11.0', '-stdlib=libc++', '-std=gnu++20', '--target=aarch64-apple-darwin']
+ 0:53.70 checking for tm_zone and tm_gmtoff in struct tm... yes
+ 0:54.25 checking for getpagesize... yes
+ 0:54.64 checking for gmtime_r... yes
+ 0:55.07 checking for localtime_r... yes
+ 0:55.54 checking for gettid... no
+ 0:55.86 checking for setpriority... yes
+ 0:56.18 checking for syscall... yes
+ 0:56.48 checking for getc_unlocked... yes
+ 0:56.77 checking for pthread_getname_np... yes
+ 0:57.05 checking for pthread_get_name_np... no
+ 0:57.37 checking for nl_langinfo and CODESET... yes
+ 0:57.74 checking for __cxa_demangle... yes
+ 0:58.09 checking for _getc_nolock... no
+ 0:58.42 checking for localeconv... yes
+ 0:58.63 checking for nodejs... /Users/runner/mozbuild/node/bin/node (22.16.0)
+ 0:58.64 checking for tar... /usr/local/bin/gtar
+ 0:58.64 checking for unzip... /usr/bin/unzip
+ 0:58.64 checking for the Mozilla API key... no
+ 0:58.64 checking for the Google Location Service API key... no
+ 0:58.64 checking for the Google Safebrowsing API key... no
+ 0:58.64 checking for the Bing API key... no
+ 0:58.64 checking for the Adjust SDK key... no
+ 0:58.64 checking for the Leanplum SDK key... no
+ 0:58.64 checking for the Pocket API key... no
+ 0:59.18 checking for stat64... yes
+ 0:59.94 checking for lstat64... yes
+ 1:00.29 checking for truncate64... no
+ 1:00.61 checking for statvfs64... no
+ 1:01.01 checking for statvfs... yes
+ 1:01.43 checking for statfs64... yes
+ 1:01.80 checking for statfs... yes
+ 1:02.14 checking for lutimes... yes
+ 1:02.49 checking for posix_fadvise... no
+ 1:02.78 checking for posix_fallocate... no
+ 1:03.05 checking for eventfd... no
+ 1:03.37 checking for arc4random... yes
+ 1:03.78 checking for arc4random_buf... yes
+ 1:04.31 checking for mallinfo... no
+ 1:04.58 checking for sys/ioccom.h... yes
+ 1:04.84 checking for execinfo.h... yes
+ 1:04.95 checking for sys/single_threaded.h... no
+ 1:05.53 checking for vld1_s16_x3 in arm_neon.h... yes
+ 1:06.05 checking for vld1_u16_x2 in arm_neon.h... yes
+ 1:06.64 checking for vld1q_u8_x4 in arm_neon.h... yes
+ 1:06.64 Using wasi sysroot in /Users/runner/mozbuild/sysroot-wasm32-wasi
+ 1:06.65 checking for the wasm C compiler... /Users/runner/mozbuild/clang/bin/clang
+ 1:06.88 checking whether the wasm C compiler can be used... yes
+ 1:06.88 checking the wasm C compiler version... 21.1.8
+ 1:07.12 checking the wasm C compiler works... yes
+ 1:07.42 checking the wasm C compiler can find wasi headers... yes
+ 1:07.75 checking the wasm C linker can find wasi libraries... yes
+ 1:07.75 checking for the wasm C++ compiler... /Users/runner/mozbuild/clang/bin/clang++
+ 1:08.03 checking whether the wasm C++ compiler can be used... yes
+ 1:08.03 checking the wasm C++ compiler version... 21.1.8
+ 1:08.30 checking the wasm C++ compiler works... yes
+ 1:08.54 checking the wasm C++ compiler can find wasi headers... yes
+ 1:08.82 checking the wasm C++ linker can find wasi libraries... yes
+ 1:09.04 checking for clock() in wasi sysroot... no
+ 1:09.34 checking for emulated clock() in wasi sysroot... yes
+ 1:09.34 checking for dump_syms... /Users/runner/mozbuild/dump_syms/dump_syms
+ 1:09.68 checking for sin_len in struct sockaddr_in... yes
+ 1:10.02 checking for sin_len6 in struct sockaddr_in6... yes
+ 1:10.30 checking for sa_len in struct sockaddr... yes
+ 1:10.68 checking for pthread_cond_timedwait_monotonic_np... no
+ 1:11.54 Installing bootstrapped toolchain in /Users/runner/mozbuild/onnxruntime-aarch64-apple-darwin
+ 1:13.47 Setting up artifact onnxruntime-aarch64-apple-darwin.tar.zst
+ 1:13.47 Downloading artifact to local cache: /Users/runner/mozbuild/toolchains/01adbe1eb08bb9d0-public%2Fbuild%2Fonnxruntime-aarch64-apple-darwin.tar.zst
+ 1:13.71 Downloading... 0.0 %
+ 1:13.75 Downloading... 100.0 %
+ 1:13.76 untarring "/Users/runner/mozbuild/onnxruntime-aarch64-apple-darwin.tar.zst"
+ 1:14.03 checking ONNX install path... /Users/runner/mozbuild/onnxruntime-aarch64-apple-darwin/libonnxruntime.dylib
+ 1:14.33 checking for valid C compiler optimization flags... yes
+ 1:14.33 checking for gmake... /usr/bin/make
+ 1:16.27 checking for gmake version... 3.81
+ 1:16.27 checking for watchman... not found
+ 1:16.28 checking for xargs... /usr/bin/xargs
+ 1:16.28 checking for mkfshfs... /sbin/newfs_hfs
+ 1:16.28 checking for hfs_tool... not found
+ 1:16.37 checking for dsymutil... /Users/runner/mozbuild/clang/bin/dsymutil
+ 1:16.48 checking for otool... /Users/runner/mozbuild/clang/bin/llvm-otool
+ 1:16.73 checking for strip... /Users/runner/mozbuild/clang/bin/llvm-strip
+ 1:16.74 Creating config.status
+ 1:17.70 Reticulating splines...
+ 1:53.19 Finished reading 2395 moz.build files in 9.34s
+ 1:53.20 Read 57 gyp files in parallel contributing 0.00s to total wall time
+ 1:53.20 Processed into 18161 build config descriptors in 8.22s
+ 1:53.20 RecursiveMake backend executed in 10.84s
+ 1:53.20   5111 total backend files; 5111 created; 0 updated; 0 unchanged; 0 deleted; 18 -> 1931 Makefile
+ 1:53.20 FasterMake backend executed in 0.79s
+ 1:53.20   59 total backend files; 59 created; 0 updated; 0 unchanged; 0 deleted
+ 1:53.20 Clangd backend executed in 5.46s
+ 1:53.20   1210 total backend files; 3 created; 0 updated; 1207 unchanged; 0 deleted
+ 1:53.20 Total wall time: 35.59s; CPU time: 29.29s; Efficiency: 82%; Untracked: 0.95s
+ 1:56.07 Configure complete!
+ 1:56.07 Be sure to run |mach build| to pick up any changes

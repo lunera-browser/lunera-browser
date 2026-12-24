@@ -1,0 +1,2932 @@
+INFO: Adding configure options from /Users/runner/work/lunera-browser/lunera-browser/mozconfig
+INFO:   --enable-application=browser
+INFO:   --target=aarch64-apple-darwin
+INFO:   --enable-bootstrap
+INFO:   --enable-optimize
+INFO:   --disable-debug
+INFO:   --disable-tests
+INFO:   --disable-crashreporter
+INFO:   --disable-updater
+INFO:   --disable-debug-symbols
+INFO:   --with-branding=browser/branding/lumen
+INFO:   --with-app-name=lumen
+INFO:   --with-distribution-id=lu.lunera
+INFO:   --with-ccache=sccache
+INFO: checking for vcs source checkout... 
+INFO: git
+INFO: checking for a shell... 
+INFO: /bin/sh
+INFO: checking for host system type... 
+DEBUG: Executing: `/bin/sh /Users/runner/work/lunera-browser/lunera-browser/build/moz.configure/../autoconf/config.guess`
+INFO: x86_64-apple-darwin25.6.0
+INFO: checking for target system type... 
+DEBUG: Executing: `/bin/sh /Users/runner/work/lunera-browser/lunera-browser/build/moz.configure/../autoconf/config.sub aarch64-apple-darwin`
+INFO: aarch64-apple-darwin
+INFO: checking whether cross compiling... 
+INFO: yes
+INFO: checking if configuration file confvars.sh exists... 
+INFO: /Users/runner/work/lunera-browser/lunera-browser/browser/confvars.sh
+INFO: checking if configuration file configure.sh exists... 
+INFO: /Users/runner/work/lunera-browser/lunera-browser/browser/branding/lumen/configure.sh
+DEBUG: Trying to bootstrap toolchain-macosx64-clang
+DEBUG: Resolved toolchain-macosx64-clang to gecko.cache.level-3.toolchains.v3.macosx64-clang-21.hash.9d21dfd984941f6ce9e2d3782b42e4eef8850dd285ec744c8948d40ec500ccad
+DEBUG: toolchain-macosx64-clang is up-to-date
+INFO: checking for the target C compiler... 
+DEBUG: _cc: Looking for clang
+INFO: /Users/runner/mozbuild/clang/bin/clang
+DEBUG: Trying to bootstrap toolchain-macosx64-sccache
+DEBUG: Resolved toolchain-macosx64-sccache to gecko.cache.level-3.toolchains.v3.macosx64-sccache.hash.f3e709932d385da9d86a907bd5cf2900ba6be04da9d1476e9baf9215ae39eb31
+DEBUG: toolchain-macosx64-sccache is up-to-date
+INFO: checking for ccache... 
+DEBUG: ccache: Looking for sccache
+INFO: /Users/runner/mozbuild/sccache/sccache
+DEBUG: Trying to bootstrap toolchain-MacOSX26.5.sdk
+DEBUG: Resolved toolchain-MacOSX26.5.sdk to gecko.cache.level-3.toolchains.v3.macosx64-sdk-26.5.hash.148db5ff18ead9390834f535a75b16c40b9246ebb88a4ded6d094ae6b57e1e75
+DEBUG: toolchain-MacOSX26.5.sdk is up-to-date
+INFO: Using target sysroot in /Users/runner/mozbuild/MacOSX26.5.sdk
+INFO: checking whether the target C compiler can be used... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3pqx5gch.c` with content:
+DEBUG: | #if defined(_MSC_VER) && defined(__clang__) && defined(_MT)
+DEBUG: | %COMPILER "clang-cl"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #elif defined(__clang__)
+DEBUG: | %COMPILER "clang"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #  ifdef __apple_build_version__
+DEBUG: | %XCODE 1
+DEBUG: | #  endif
+DEBUG: | #elif defined(__GNUC__) && !defined(__MINGW32__)
+DEBUG: | %COMPILER "gcc"
+DEBUG: | %VERSION __GNUC__.__GNUC_MINOR__.__GNUC_PATCHLEVEL__
+DEBUG: | #endif
+DEBUG: | 
+DEBUG: | #if __cplusplus
+DEBUG: | %cplusplus __cplusplus
+DEBUG: | #elif __STDC_VERSION__
+DEBUG: | %STDC_VERSION __STDC_VERSION__
+DEBUG: | #endif
+DEBUG: | #if __i386__ || _M_IX86
+DEBUG: | %CPU "x86"
+DEBUG: | #elif __x86_64__ || _M_X64
+DEBUG: | %CPU "x86_64"
+DEBUG: | #elif __arm__ || _M_ARM
+DEBUG: | %CPU "arm"
+DEBUG: | #elif __aarch64__ || _M_ARM64
+DEBUG: | %CPU "aarch64"
+DEBUG: | #elif __ia64__
+DEBUG: | %CPU "ia64"
+DEBUG: | #elif __s390x__
+DEBUG: | %CPU "s390x"
+DEBUG: | #elif __s390__
+DEBUG: | %CPU "s390"
+DEBUG: | #elif __powerpc64__
+DEBUG: | %CPU "ppc64"
+DEBUG: | #elif __powerpc__
+DEBUG: | %CPU "ppc"
+DEBUG: | #elif __alpha__
+DEBUG: | %CPU "Alpha"
+DEBUG: | #elif __hppa__
+DEBUG: | %CPU "hppa"
+DEBUG: | #elif __sparc__ && __arch64__
+DEBUG: | %CPU "sparc64"
+DEBUG: | #elif __sparc__
+DEBUG: | %CPU "sparc"
+DEBUG: | #elif __m68k__
+DEBUG: | %CPU "m68k"
+DEBUG: | #elif __mips64
+DEBUG: | %CPU "mips64"
+DEBUG: | #elif __mips__
+DEBUG: | %CPU "mips32"
+DEBUG: | #elif __riscv && __riscv_xlen == 64
+DEBUG: | %CPU "riscv64"
+DEBUG: | #elif __loongarch64
+DEBUG: | %CPU "loongarch64"
+DEBUG: | #elif __sh__
+DEBUG: | %CPU "sh4"
+DEBUG: | #elif __wasm32__
+DEBUG: | %CPU "wasm32"
+DEBUG: | #endif
+DEBUG: | #if __APPLE__
+DEBUG: | %KERNEL "Darwin"
+DEBUG: | #elif __DragonFly__
+DEBUG: | %KERNEL "DragonFly"
+DEBUG: | #elif __FreeBSD__
+DEBUG: | %KERNEL "FreeBSD"
+DEBUG: | #elif __FreeBSD_kernel__
+DEBUG: | %KERNEL "kFreeBSD"
+DEBUG: | #elif __linux__
+DEBUG: | %KERNEL "Linux"
+DEBUG: | #elif __NetBSD__
+DEBUG: | %KERNEL "NetBSD"
+DEBUG: | #elif __OpenBSD__
+DEBUG: | %KERNEL "OpenBSD"
+DEBUG: | #elif __sun__
+DEBUG: | %KERNEL "SunOS"
+DEBUG: | #elif _WIN32 || __CYGWIN__
+DEBUG: | %KERNEL "WINNT"
+DEBUG: | #elif __wasi__
+DEBUG: | %KERNEL "WASI"
+DEBUG: | #endif
+DEBUG: | #if __ANDROID__
+DEBUG: | %OS "Android"
+DEBUG: | #endif
+DEBUG: | #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+DEBUG: | %ENDIANNESS "little"
+DEBUG: | #elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+DEBUG: | %ENDIANNESS "big"
+DEBUG: | #endif
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3pqx5gch.c -E`
+DEBUG: COMPILER = clang
+DEBUG: VERSION = 21.1.8
+DEBUG: STDC_VERSION = 201710L
+DEBUG: CPU = x86_64
+DEBUG: KERNEL = Darwin
+DEBUG: ENDIANNESS = little
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestz_q22kur.c` with content:
+DEBUG: | #if defined(_MSC_VER) && defined(__clang__) && defined(_MT)
+DEBUG: | %COMPILER "clang-cl"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #elif defined(__clang__)
+DEBUG: | %COMPILER "clang"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #  ifdef __apple_build_version__
+DEBUG: | %XCODE 1
+DEBUG: | #  endif
+DEBUG: | #elif defined(__GNUC__) && !defined(__MINGW32__)
+DEBUG: | %COMPILER "gcc"
+DEBUG: | %VERSION __GNUC__.__GNUC_MINOR__.__GNUC_PATCHLEVEL__
+DEBUG: | #endif
+DEBUG: | 
+DEBUG: | #if __cplusplus
+DEBUG: | %cplusplus __cplusplus
+DEBUG: | #elif __STDC_VERSION__
+DEBUG: | %STDC_VERSION __STDC_VERSION__
+DEBUG: | #endif
+DEBUG: | #if __i386__ || _M_IX86
+DEBUG: | %CPU "x86"
+DEBUG: | #elif __x86_64__ || _M_X64
+DEBUG: | %CPU "x86_64"
+DEBUG: | #elif __arm__ || _M_ARM
+DEBUG: | %CPU "arm"
+DEBUG: | #elif __aarch64__ || _M_ARM64
+DEBUG: | %CPU "aarch64"
+DEBUG: | #elif __ia64__
+DEBUG: | %CPU "ia64"
+DEBUG: | #elif __s390x__
+DEBUG: | %CPU "s390x"
+DEBUG: | #elif __s390__
+DEBUG: | %CPU "s390"
+DEBUG: | #elif __powerpc64__
+DEBUG: | %CPU "ppc64"
+DEBUG: | #elif __powerpc__
+DEBUG: | %CPU "ppc"
+DEBUG: | #elif __alpha__
+DEBUG: | %CPU "Alpha"
+DEBUG: | #elif __hppa__
+DEBUG: | %CPU "hppa"
+DEBUG: | #elif __sparc__ && __arch64__
+DEBUG: | %CPU "sparc64"
+DEBUG: | #elif __sparc__
+DEBUG: | %CPU "sparc"
+DEBUG: | #elif __m68k__
+DEBUG: | %CPU "m68k"
+DEBUG: | #elif __mips64
+DEBUG: | %CPU "mips64"
+DEBUG: | #elif __mips__
+DEBUG: | %CPU "mips32"
+DEBUG: | #elif __riscv && __riscv_xlen == 64
+DEBUG: | %CPU "riscv64"
+DEBUG: | #elif __loongarch64
+DEBUG: | %CPU "loongarch64"
+DEBUG: | #elif __sh__
+DEBUG: | %CPU "sh4"
+DEBUG: | #elif __wasm32__
+DEBUG: | %CPU "wasm32"
+DEBUG: | #endif
+DEBUG: | #if __APPLE__
+DEBUG: | %KERNEL "Darwin"
+DEBUG: | #elif __DragonFly__
+DEBUG: | %KERNEL "DragonFly"
+DEBUG: | #elif __FreeBSD__
+DEBUG: | %KERNEL "FreeBSD"
+DEBUG: | #elif __FreeBSD_kernel__
+DEBUG: | %KERNEL "kFreeBSD"
+DEBUG: | #elif __linux__
+DEBUG: | %KERNEL "Linux"
+DEBUG: | #elif __NetBSD__
+DEBUG: | %KERNEL "NetBSD"
+DEBUG: | #elif __OpenBSD__
+DEBUG: | %KERNEL "OpenBSD"
+DEBUG: | #elif __sun__
+DEBUG: | %KERNEL "SunOS"
+DEBUG: | #elif _WIN32 || __CYGWIN__
+DEBUG: | %KERNEL "WINNT"
+DEBUG: | #elif __wasi__
+DEBUG: | %KERNEL "WASI"
+DEBUG: | #endif
+DEBUG: | #if __ANDROID__
+DEBUG: | %OS "Android"
+DEBUG: | #endif
+DEBUG: | #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+DEBUG: | %ENDIANNESS "little"
+DEBUG: | #elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+DEBUG: | %ENDIANNESS "big"
+DEBUG: | #endif
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestz_q22kur.c -E`
+DEBUG: COMPILER = clang
+DEBUG: VERSION = 21.1.8
+DEBUG: STDC_VERSION = 201710L
+DEBUG: CPU = aarch64
+DEBUG: KERNEL = Darwin
+DEBUG: ENDIANNESS = little
+INFO: yes
+INFO: checking for the target C++ compiler... 
+DEBUG: _cxx: Looking for /Users/runner/mozbuild/clang/bin/clang++
+INFO: /Users/runner/mozbuild/clang/bin/clang++
+INFO: checking whether the target C++ compiler can be used... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestkwddj1ng.cpp` with content:
+DEBUG: | #if defined(_MSC_VER) && defined(__clang__) && defined(_MT)
+DEBUG: | %COMPILER "clang-cl"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #elif defined(__clang__)
+DEBUG: | %COMPILER "clang"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #  ifdef __apple_build_version__
+DEBUG: | %XCODE 1
+DEBUG: | #  endif
+DEBUG: | #elif defined(__GNUC__) && !defined(__MINGW32__)
+DEBUG: | %COMPILER "gcc"
+DEBUG: | %VERSION __GNUC__.__GNUC_MINOR__.__GNUC_PATCHLEVEL__
+DEBUG: | #endif
+DEBUG: | 
+DEBUG: | #if __cplusplus
+DEBUG: | %cplusplus __cplusplus
+DEBUG: | #elif __STDC_VERSION__
+DEBUG: | %STDC_VERSION __STDC_VERSION__
+DEBUG: | #endif
+DEBUG: | #if __i386__ || _M_IX86
+DEBUG: | %CPU "x86"
+DEBUG: | #elif __x86_64__ || _M_X64
+DEBUG: | %CPU "x86_64"
+DEBUG: | #elif __arm__ || _M_ARM
+DEBUG: | %CPU "arm"
+DEBUG: | #elif __aarch64__ || _M_ARM64
+DEBUG: | %CPU "aarch64"
+DEBUG: | #elif __ia64__
+DEBUG: | %CPU "ia64"
+DEBUG: | #elif __s390x__
+DEBUG: | %CPU "s390x"
+DEBUG: | #elif __s390__
+DEBUG: | %CPU "s390"
+DEBUG: | #elif __powerpc64__
+DEBUG: | %CPU "ppc64"
+DEBUG: | #elif __powerpc__
+DEBUG: | %CPU "ppc"
+DEBUG: | #elif __alpha__
+DEBUG: | %CPU "Alpha"
+DEBUG: | #elif __hppa__
+DEBUG: | %CPU "hppa"
+DEBUG: | #elif __sparc__ && __arch64__
+DEBUG: | %CPU "sparc64"
+DEBUG: | #elif __sparc__
+DEBUG: | %CPU "sparc"
+DEBUG: | #elif __m68k__
+DEBUG: | %CPU "m68k"
+DEBUG: | #elif __mips64
+DEBUG: | %CPU "mips64"
+DEBUG: | #elif __mips__
+DEBUG: | %CPU "mips32"
+DEBUG: | #elif __riscv && __riscv_xlen == 64
+DEBUG: | %CPU "riscv64"
+DEBUG: | #elif __loongarch64
+DEBUG: | %CPU "loongarch64"
+DEBUG: | #elif __sh__
+DEBUG: | %CPU "sh4"
+DEBUG: | #elif __wasm32__
+DEBUG: | %CPU "wasm32"
+DEBUG: | #endif
+DEBUG: | #if __APPLE__
+DEBUG: | %KERNEL "Darwin"
+DEBUG: | #elif __DragonFly__
+DEBUG: | %KERNEL "DragonFly"
+DEBUG: | #elif __FreeBSD__
+DEBUG: | %KERNEL "FreeBSD"
+DEBUG: | #elif __FreeBSD_kernel__
+DEBUG: | %KERNEL "kFreeBSD"
+DEBUG: | #elif __linux__
+DEBUG: | %KERNEL "Linux"
+DEBUG: | #elif __NetBSD__
+DEBUG: | %KERNEL "NetBSD"
+DEBUG: | #elif __OpenBSD__
+DEBUG: | %KERNEL "OpenBSD"
+DEBUG: | #elif __sun__
+DEBUG: | %KERNEL "SunOS"
+DEBUG: | #elif _WIN32 || __CYGWIN__
+DEBUG: | %KERNEL "WINNT"
+DEBUG: | #elif __wasi__
+DEBUG: | %KERNEL "WASI"
+DEBUG: | #endif
+DEBUG: | #if __ANDROID__
+DEBUG: | %OS "Android"
+DEBUG: | #endif
+DEBUG: | #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+DEBUG: | %ENDIANNESS "little"
+DEBUG: | #elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+DEBUG: | %ENDIANNESS "big"
+DEBUG: | #endif
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestkwddj1ng.cpp -E`
+DEBUG: COMPILER = clang
+DEBUG: VERSION = 21.1.8
+DEBUG: cplusplus = 201703L
+DEBUG: CPU = x86_64
+DEBUG: KERNEL = Darwin
+DEBUG: ENDIANNESS = little
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestdlu78z37.cpp` with content:
+DEBUG: | #if defined(_MSC_VER) && defined(__clang__) && defined(_MT)
+DEBUG: | %COMPILER "clang-cl"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #elif defined(__clang__)
+DEBUG: | %COMPILER "clang"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #  ifdef __apple_build_version__
+DEBUG: | %XCODE 1
+DEBUG: | #  endif
+DEBUG: | #elif defined(__GNUC__) && !defined(__MINGW32__)
+DEBUG: | %COMPILER "gcc"
+DEBUG: | %VERSION __GNUC__.__GNUC_MINOR__.__GNUC_PATCHLEVEL__
+DEBUG: | #endif
+DEBUG: | 
+DEBUG: | #if __cplusplus
+DEBUG: | %cplusplus __cplusplus
+DEBUG: | #elif __STDC_VERSION__
+DEBUG: | %STDC_VERSION __STDC_VERSION__
+DEBUG: | #endif
+DEBUG: | #if __i386__ || _M_IX86
+DEBUG: | %CPU "x86"
+DEBUG: | #elif __x86_64__ || _M_X64
+DEBUG: | %CPU "x86_64"
+DEBUG: | #elif __arm__ || _M_ARM
+DEBUG: | %CPU "arm"
+DEBUG: | #elif __aarch64__ || _M_ARM64
+DEBUG: | %CPU "aarch64"
+DEBUG: | #elif __ia64__
+DEBUG: | %CPU "ia64"
+DEBUG: | #elif __s390x__
+DEBUG: | %CPU "s390x"
+DEBUG: | #elif __s390__
+DEBUG: | %CPU "s390"
+DEBUG: | #elif __powerpc64__
+DEBUG: | %CPU "ppc64"
+DEBUG: | #elif __powerpc__
+DEBUG: | %CPU "ppc"
+DEBUG: | #elif __alpha__
+DEBUG: | %CPU "Alpha"
+DEBUG: | #elif __hppa__
+DEBUG: | %CPU "hppa"
+DEBUG: | #elif __sparc__ && __arch64__
+DEBUG: | %CPU "sparc64"
+DEBUG: | #elif __sparc__
+DEBUG: | %CPU "sparc"
+DEBUG: | #elif __m68k__
+DEBUG: | %CPU "m68k"
+DEBUG: | #elif __mips64
+DEBUG: | %CPU "mips64"
+DEBUG: | #elif __mips__
+DEBUG: | %CPU "mips32"
+DEBUG: | #elif __riscv && __riscv_xlen == 64
+DEBUG: | %CPU "riscv64"
+DEBUG: | #elif __loongarch64
+DEBUG: | %CPU "loongarch64"
+DEBUG: | #elif __sh__
+DEBUG: | %CPU "sh4"
+DEBUG: | #elif __wasm32__
+DEBUG: | %CPU "wasm32"
+DEBUG: | #endif
+DEBUG: | #if __APPLE__
+DEBUG: | %KERNEL "Darwin"
+DEBUG: | #elif __DragonFly__
+DEBUG: | %KERNEL "DragonFly"
+DEBUG: | #elif __FreeBSD__
+DEBUG: | %KERNEL "FreeBSD"
+DEBUG: | #elif __FreeBSD_kernel__
+DEBUG: | %KERNEL "kFreeBSD"
+DEBUG: | #elif __linux__
+DEBUG: | %KERNEL "Linux"
+DEBUG: | #elif __NetBSD__
+DEBUG: | %KERNEL "NetBSD"
+DEBUG: | #elif __OpenBSD__
+DEBUG: | %KERNEL "OpenBSD"
+DEBUG: | #elif __sun__
+DEBUG: | %KERNEL "SunOS"
+DEBUG: | #elif _WIN32 || __CYGWIN__
+DEBUG: | %KERNEL "WINNT"
+DEBUG: | #elif __wasi__
+DEBUG: | %KERNEL "WASI"
+DEBUG: | #endif
+DEBUG: | #if __ANDROID__
+DEBUG: | %OS "Android"
+DEBUG: | #endif
+DEBUG: | #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+DEBUG: | %ENDIANNESS "little"
+DEBUG: | #elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+DEBUG: | %ENDIANNESS "big"
+DEBUG: | #endif
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestdlu78z37.cpp -E`
+DEBUG: COMPILER = clang
+DEBUG: VERSION = 21.1.8
+DEBUG: cplusplus = 202002L
+DEBUG: CPU = aarch64
+DEBUG: KERNEL = Darwin
+DEBUG: ENDIANNESS = little
+INFO: yes
+INFO: checking for unwind.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesthpbxfaru.cpp` with content:
+DEBUG: | #include <unwind.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesthpbxfaru.cpp -c`
+INFO: yes
+INFO: checking for target linker... 
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin -fuse-ld=lld -Wl,--version`
+INFO: lld
+INFO: checking for _Unwind_Backtrace... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest66d48mwx.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char _Unwind_Backtrace();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | _Unwind_Backtrace();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest66d48mwx.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for Python 3... 
+INFO: /Users/runner/mozbuild/srcdirs/lunera-browser-3019f4c834bc/_virtualenvs/build/bin/python (3.12.10)
+INFO: checking for git... 
+DEBUG: git: Looking for git
+INFO: /usr/local/bin/git
+INFO: checking for Git version... 
+DEBUG: Executing: `/usr/local/bin/git --version`
+INFO: 2.55.0
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache --version`
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache --version`
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache --version`
+INFO: Using host sysroot in /Users/runner/mozbuild/MacOSX26.5.sdk
+INFO: checking the target C compiler version... 
+INFO: 21.1.8
+INFO: checking the target C compiler works... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest648837jq.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest648837jq.c -c`
+INFO: yes
+INFO: checking the target C++ compiler version... 
+INFO: 21.1.8
+INFO: checking the target C++ compiler works... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestrsjw8xh9.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestrsjw8xh9.cpp -c`
+INFO: yes
+INFO: checking for the host C compiler... 
+DEBUG: _host_cc: Looking for /Users/runner/mozbuild/clang/bin/clang
+INFO: /Users/runner/mozbuild/clang/bin/clang
+INFO: checking whether the host C compiler can be used... 
+DEBUG: COMPILER = clang
+DEBUG: VERSION = 21.1.8
+DEBUG: STDC_VERSION = 201710L
+DEBUG: CPU = x86_64
+DEBUG: KERNEL = Darwin
+DEBUG: ENDIANNESS = little
+INFO: yes
+INFO: checking the host C compiler version... 
+INFO: 21.1.8
+INFO: checking the host C compiler works... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0rtfk6ib.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0rtfk6ib.c -c`
+INFO: yes
+INFO: checking for the host C++ compiler... 
+DEBUG: _host_cxx: Looking for /Users/runner/mozbuild/clang/bin/clang++
+INFO: /Users/runner/mozbuild/clang/bin/clang++
+INFO: checking whether the host C++ compiler can be used... 
+DEBUG: COMPILER = clang
+DEBUG: VERSION = 21.1.8
+DEBUG: cplusplus = 201703L
+DEBUG: CPU = x86_64
+DEBUG: KERNEL = Darwin
+DEBUG: ENDIANNESS = little
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesth9cy2qez.cpp` with content:
+DEBUG: | #if defined(_MSC_VER) && defined(__clang__) && defined(_MT)
+DEBUG: | %COMPILER "clang-cl"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #elif defined(__clang__)
+DEBUG: | %COMPILER "clang"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #  ifdef __apple_build_version__
+DEBUG: | %XCODE 1
+DEBUG: | #  endif
+DEBUG: | #elif defined(__GNUC__) && !defined(__MINGW32__)
+DEBUG: | %COMPILER "gcc"
+DEBUG: | %VERSION __GNUC__.__GNUC_MINOR__.__GNUC_PATCHLEVEL__
+DEBUG: | #endif
+DEBUG: | 
+DEBUG: | #if __cplusplus
+DEBUG: | %cplusplus __cplusplus
+DEBUG: | #elif __STDC_VERSION__
+DEBUG: | %STDC_VERSION __STDC_VERSION__
+DEBUG: | #endif
+DEBUG: | #if __i386__ || _M_IX86
+DEBUG: | %CPU "x86"
+DEBUG: | #elif __x86_64__ || _M_X64
+DEBUG: | %CPU "x86_64"
+DEBUG: | #elif __arm__ || _M_ARM
+DEBUG: | %CPU "arm"
+DEBUG: | #elif __aarch64__ || _M_ARM64
+DEBUG: | %CPU "aarch64"
+DEBUG: | #elif __ia64__
+DEBUG: | %CPU "ia64"
+DEBUG: | #elif __s390x__
+DEBUG: | %CPU "s390x"
+DEBUG: | #elif __s390__
+DEBUG: | %CPU "s390"
+DEBUG: | #elif __powerpc64__
+DEBUG: | %CPU "ppc64"
+DEBUG: | #elif __powerpc__
+DEBUG: | %CPU "ppc"
+DEBUG: | #elif __alpha__
+DEBUG: | %CPU "Alpha"
+DEBUG: | #elif __hppa__
+DEBUG: | %CPU "hppa"
+DEBUG: | #elif __sparc__ && __arch64__
+DEBUG: | %CPU "sparc64"
+DEBUG: | #elif __sparc__
+DEBUG: | %CPU "sparc"
+DEBUG: | #elif __m68k__
+DEBUG: | %CPU "m68k"
+DEBUG: | #elif __mips64
+DEBUG: | %CPU "mips64"
+DEBUG: | #elif __mips__
+DEBUG: | %CPU "mips32"
+DEBUG: | #elif __riscv && __riscv_xlen == 64
+DEBUG: | %CPU "riscv64"
+DEBUG: | #elif __loongarch64
+DEBUG: | %CPU "loongarch64"
+DEBUG: | #elif __sh__
+DEBUG: | %CPU "sh4"
+DEBUG: | #elif __wasm32__
+DEBUG: | %CPU "wasm32"
+DEBUG: | #endif
+DEBUG: | #if __APPLE__
+DEBUG: | %KERNEL "Darwin"
+DEBUG: | #elif __DragonFly__
+DEBUG: | %KERNEL "DragonFly"
+DEBUG: | #elif __FreeBSD__
+DEBUG: | %KERNEL "FreeBSD"
+DEBUG: | #elif __FreeBSD_kernel__
+DEBUG: | %KERNEL "kFreeBSD"
+DEBUG: | #elif __linux__
+DEBUG: | %KERNEL "Linux"
+DEBUG: | #elif __NetBSD__
+DEBUG: | %KERNEL "NetBSD"
+DEBUG: | #elif __OpenBSD__
+DEBUG: | %KERNEL "OpenBSD"
+DEBUG: | #elif __sun__
+DEBUG: | %KERNEL "SunOS"
+DEBUG: | #elif _WIN32 || __CYGWIN__
+DEBUG: | %KERNEL "WINNT"
+DEBUG: | #elif __wasi__
+DEBUG: | %KERNEL "WASI"
+DEBUG: | #endif
+DEBUG: | #if __ANDROID__
+DEBUG: | %OS "Android"
+DEBUG: | #endif
+DEBUG: | #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+DEBUG: | %ENDIANNESS "little"
+DEBUG: | #elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+DEBUG: | %ENDIANNESS "big"
+DEBUG: | #endif
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesth9cy2qez.cpp -E`
+DEBUG: COMPILER = clang
+DEBUG: VERSION = 21.1.8
+DEBUG: cplusplus = 202002L
+DEBUG: CPU = x86_64
+DEBUG: KERNEL = Darwin
+DEBUG: ENDIANNESS = little
+INFO: yes
+INFO: checking the host C++ compiler version... 
+INFO: 21.1.8
+INFO: checking the host C++ compiler works... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestjaf6lh2k.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestjaf6lh2k.cpp -c`
+INFO: yes
+INFO: checking for host linker... 
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -fuse-ld=lld -Wl,--version`
+INFO: lld
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest_mkfltsn.cpp` with content:
+DEBUG: | #include <version>
+DEBUG: |                 int
+DEBUG: |                 main(void)
+DEBUG: |                 {
+DEBUG: |                 #ifndef __GLIBCXX__
+DEBUG: | #error 1
+DEBUG: | #endif
+DEBUG: |                   ;
+DEBUG: |                   return 0;
+DEBUG: |                 }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest_mkfltsn.cpp -c`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest_mkfltsn.cpp:6:2: error: 1
+DEBUG: |     6 | #error 1
+DEBUG: |       |  ^
+DEBUG: | 1 error generated.
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesti8znohkv.cpp` with content:
+DEBUG: | #include <version>
+DEBUG: |                 int
+DEBUG: |                 main(void)
+DEBUG: |                 {
+DEBUG: |                 #ifndef _LIBCPP_VERSION
+DEBUG: | #error 1
+DEBUG: | #endif
+DEBUG: |                   ;
+DEBUG: |                   return 0;
+DEBUG: |                 }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesti8znohkv.cpp -c`
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestd5kg7eos.cpp` with content:
+DEBUG: | #include <version>
+DEBUG: |                 int
+DEBUG: |                 main(void)
+DEBUG: |                 {
+DEBUG: |                 #if _LIBCPP_VERSION < 190000
+DEBUG: | #error 1
+DEBUG: | #endif
+DEBUG: |                   ;
+DEBUG: |                   return 0;
+DEBUG: |                 }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestd5kg7eos.cpp -c`
+INFO: checking for 64-bit OS... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestc3h9lqjx.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | static_assert(sizeof(void *) == 8, "")
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestc3h9lqjx.cpp -c`
+INFO: yes
+INFO: checking for __thread keyword for TLS variables... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestkz1kzt22.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | static __thread bool tlsIsMainThread = false; return tlsIsMainThread;
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestkz1kzt22.cpp -fuse-ld=lld`
+INFO: yes
+INFO: checking for the assembler... 
+DEBUG: _as: Looking for /Users/runner/mozbuild/clang/bin/clang
+INFO: /Users/runner/mozbuild/clang/bin/clang
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/clang --print-prog-name=llvm-objdump`
+INFO: checking for llvm-objdump... 
+DEBUG: llvm_objdump: Looking for /Users/runner/mozbuild/clang/bin/llvm-objdump
+INFO: /Users/runner/mozbuild/clang/bin/llvm-objdump
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/clang --print-prog-name=llvm-ar`
+INFO: checking for ar... 
+DEBUG: ar: Looking for /Users/runner/mozbuild/clang/bin/llvm-ar
+INFO: /Users/runner/mozbuild/clang/bin/llvm-ar
+INFO: checking whether ar supports response files... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestfjl0dwdq.c` with content:
+DEBUG: | void foo() {}
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestfjl0dwdq.c -c -o /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestd_j6s67n.o`
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestxyys1drz.list` with content:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestd_j6s67n.o
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/llvm-ar crs /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvy5mav5b.a @/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestxyys1drz.list`
+INFO: yes
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/clang --print-prog-name=llvm-ar`
+INFO: checking for host_ar... 
+DEBUG: host_ar: Looking for /Users/runner/mozbuild/clang/bin/llvm-ar
+INFO: /Users/runner/mozbuild/clang/bin/llvm-ar
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/clang --print-prog-name=llvm-nm`
+INFO: checking for i8mm target feature... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest7qaucg8f.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest7qaucg8f.cpp -march=armv8.2-a+i8mm -c`
+INFO: yes
+INFO: checking for ARM SVE2 target feature... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesttato0y43.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesttato0y43.cpp -march=armv9-a+sve2 -c`
+INFO: yes
+INFO: checking for ARM dotprod target feature... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestg65yzb64.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestg65yzb64.cpp -march=armv8.2-a+dotprod -c`
+INFO: yes
+INFO: checking for strndup... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest2vv436_m.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char strndup();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | strndup();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest2vv436_m.c -fuse-ld=lld`
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest2vv436_m.c:4:6: warning: incompatible redeclaration of library function 'strndup' [-Wincompatible-library-redeclaration]
+DEBUG: |     4 | char strndup();
+DEBUG: |       |      ^
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest2vv436_m.c:4:6: note: 'strndup' is a builtin with type 'char *(const char *, unsigned long)'
+DEBUG: | 1 warning generated.
+INFO: yes
+INFO: checking for posix_memalign... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest6svan5ep.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char posix_memalign();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | posix_memalign();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest6svan5ep.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for memalign... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest80i8t_38.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char memalign();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | memalign();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest80i8t_38.c -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest80i8t_38.c:4:6: warning: incompatible redeclaration of library function 'memalign' [-Wincompatible-library-redeclaration]
+DEBUG: |     4 | char memalign();
+DEBUG: |       |      ^
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest80i8t_38.c:4:6: note: 'memalign' is a builtin with type 'void *(unsigned long, unsigned long)'
+DEBUG: | 1 warning generated.
+DEBUG: | ld64.lld: error: undefined symbol: memalign
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest80i8t_38-dc3f1b.o:(symbol main+0x18)
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for malloc_usable_size... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestnkhis74v.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char malloc_usable_size();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | malloc_usable_size();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestnkhis74v.c -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: undefined symbol: malloc_usable_size
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestnkhis74v-4ec2cc.o:(symbol main+0x18)
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for malloc.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0g64f_8d.cpp` with content:
+DEBUG: | #include <malloc.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0g64f_8d.cpp -c`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0g64f_8d.cpp:1:10: fatal error: 'malloc.h' file not found
+DEBUG: |     1 | #include <malloc.h>
+DEBUG: |       |          ^~~~~~~~~~
+DEBUG: | 1 error generated.
+INFO: no
+INFO: checking for malloc_np.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestpe4enpjf.cpp` with content:
+DEBUG: | #include <malloc_np.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestpe4enpjf.cpp -c`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestpe4enpjf.cpp:1:10: fatal error: 'malloc_np.h' file not found
+DEBUG: |     1 | #include <malloc_np.h>
+DEBUG: |       |          ^~~~~~~~~~~~~
+DEBUG: | 1 error generated.
+INFO: no
+INFO: checking for malloc/malloc.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest_3u2z0lc.cpp` with content:
+DEBUG: | #include <malloc/malloc.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest_3u2z0lc.cpp -c`
+INFO: yes
+INFO: checking for stdint.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestf4zgnuxj.cpp` with content:
+DEBUG: | #include <stdint.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestf4zgnuxj.cpp -c`
+INFO: yes
+INFO: checking for inttypes.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesthygf2ufu.cpp` with content:
+DEBUG: | #include <inttypes.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesthygf2ufu.cpp -c`
+INFO: yes
+INFO: checking for alloca.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestokw6jldr.cpp` with content:
+DEBUG: | #include <alloca.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestokw6jldr.cpp -c`
+INFO: yes
+INFO: checking for sys/byteorder.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4_68x3m8.cpp` with content:
+DEBUG: | #include <sys/byteorder.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4_68x3m8.cpp -c`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4_68x3m8.cpp:1:10: fatal error: 'sys/byteorder.h' file not found
+DEBUG: |     1 | #include <sys/byteorder.h>
+DEBUG: |       |          ^~~~~~~~~~~~~~~~~
+DEBUG: | 1 error generated.
+INFO: no
+INFO: checking for getopt.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestes5bdflc.cpp` with content:
+DEBUG: | #include <getopt.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestes5bdflc.cpp -c`
+INFO: yes
+INFO: checking for unistd.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestzt83fkfu.cpp` with content:
+DEBUG: | #include <unistd.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestzt83fkfu.cpp -c`
+INFO: yes
+INFO: checking for nl_types.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest67fg1t2s.cpp` with content:
+DEBUG: | #include <nl_types.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest67fg1t2s.cpp -c`
+INFO: yes
+INFO: checking for cpuid.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4jvy4am2.cpp` with content:
+DEBUG: | #include <cpuid.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4jvy4am2.cpp -c`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | In file included from /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4jvy4am2.cpp:1:
+DEBUG: | /Users/runner/mozbuild/clang/lib/clang/21/include/cpuid.h:14:2: error: this header is for x86 only
+DEBUG: |    14 | #error this header is for x86 only
+DEBUG: |       |  ^
+DEBUG: | 1 error generated.
+INFO: no
+INFO: checking for fts.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestzxeid11j.cpp` with content:
+DEBUG: | #include <fts.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestzxeid11j.cpp -c`
+INFO: yes
+INFO: checking for sys/statvfs.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesttg7dxlt8.cpp` with content:
+DEBUG: | #include <sys/statvfs.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesttg7dxlt8.cpp -c`
+INFO: yes
+INFO: checking for sys/statfs.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestom9sy9xw.cpp` with content:
+DEBUG: | #include <sys/statfs.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestom9sy9xw.cpp -c`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestom9sy9xw.cpp:1:10: fatal error: 'sys/statfs.h' file not found
+DEBUG: |     1 | #include <sys/statfs.h>
+DEBUG: |       |          ^~~~~~~~~~~~~~
+DEBUG: | 1 error generated.
+INFO: no
+INFO: checking for sys/vfs.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesteg4iug5j.cpp` with content:
+DEBUG: | #include <sys/vfs.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesteg4iug5j.cpp -c`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesteg4iug5j.cpp:1:10: fatal error: 'sys/vfs.h' file not found
+DEBUG: |     1 | #include <sys/vfs.h>
+DEBUG: |       |          ^~~~~~~~~~~
+DEBUG: | 1 error generated.
+INFO: no
+INFO: checking for sys/mount.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest1y_ode3a.cpp` with content:
+DEBUG: | #include <sys/mount.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest1y_ode3a.cpp -c`
+INFO: yes
+INFO: checking for sys/quota.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest28b620tq.cpp` with content:
+DEBUG: | #include <sys/quota.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | quotactl(0, nullptr, 0, (caddr_t)nullptr);
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest28b620tq.cpp -c`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest28b620tq.cpp:5:1: error: no matching function for call to 'quotactl'
+DEBUG: |     5 | quotactl(0, nullptr, 0, (caddr_t)nullptr);
+DEBUG: |       | ^~~~~~~~
+DEBUG: | /Users/runner/mozbuild/MacOSX26.5.sdk/usr/include/sys/quota.h:225:5: note: candidate function not viable: no known conversion from 'std::nullptr_t' to 'int' for 2nd argument
+DEBUG: |   225 | int quotactl(const char *, int, int, caddr_t);
+DEBUG: |       |     ^                      ~~~
+DEBUG: | 1 error generated.
+INFO: no
+INFO: checking for sys/queue.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest116zh9ow.cpp` with content:
+DEBUG: | #include <sys/queue.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest116zh9ow.cpp -c`
+INFO: yes
+INFO: checking for sys/types.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvs24eoak.cpp` with content:
+DEBUG: | #include <sys/types.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvs24eoak.cpp -c`
+INFO: yes
+INFO: checking for netinet/in.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest2tyeedtm.cpp` with content:
+DEBUG: | #include <netinet/in.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest2tyeedtm.cpp -c`
+INFO: yes
+INFO: checking for byteswap.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestyauld9jf.cpp` with content:
+DEBUG: | #include <byteswap.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestyauld9jf.cpp -c`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestyauld9jf.cpp:1:10: fatal error: 'byteswap.h' file not found
+DEBUG: |     1 | #include <byteswap.h>
+DEBUG: |       |          ^~~~~~~~~~~~
+DEBUG: | 1 error generated.
+INFO: no
+INFO: checking for memfd_create in sys/mman.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestluwtbrkm.cpp` with content:
+DEBUG: | #include <sys/mman.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | memfd_create("", 0);
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestluwtbrkm.cpp -c`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestluwtbrkm.cpp:5:1: error: use of undeclared identifier 'memfd_create'
+DEBUG: |     5 | memfd_create("", 0);
+DEBUG: |       | ^~~~~~~~~~~~
+DEBUG: | 1 error generated.
+INFO: no
+INFO: checking for clock_gettime(CLOCK_MONOTONIC)... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestic3dr5lx.cpp` with content:
+DEBUG: | #include <time.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestic3dr5lx.cpp -fuse-ld=lld`
+INFO: yes
+INFO: checking for res_ninit()... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest5l1qm3rh.cpp` with content:
+DEBUG: | #include <sys/types.h>
+DEBUG: | #include <netinet/in.h>
+DEBUG: | #include <arpa/nameser.h>
+DEBUG: | #include <resolv.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | int foo = res_ninit(&_res);
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest5l1qm3rh.cpp -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: undefined symbol: res_9_ninit
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest5l1qm3rh-327c68.o:(symbol main+0x20)
+DEBUG: | clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for dladdr... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest89783teo.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char dladdr();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | dladdr();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest89783teo.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for gethostbyname_r in -lc_r... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest9oe_36le.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char gethostbyname_r();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | gethostbyname_r();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest9oe_36le.c -fuse-ld=lld -lc_r`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: library not found for -lc_r
+DEBUG: | ld64.lld: error: undefined symbol: gethostbyname_r
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest9oe_36le-a4a9f9.o:(symbol main+0x18)
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for socket in -lsocket... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0k88f1a3.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char socket();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | socket();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0k88f1a3.c -fuse-ld=lld -lsocket`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: library not found for -lsocket
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for pthread.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestwwcj38h0.cpp` with content:
+DEBUG: | #include <pthread.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestwwcj38h0.cpp -c`
+INFO: yes
+INFO: checking whether the C compiler supports -pthread... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0kyrl7yx.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0kyrl7yx.c -Werror -pthread -Wno-error=unused-command-line-argument -c`
+INFO: yes
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesteb64gov_.cpp` with content:
+DEBUG: | #include <cstdint>
+DEBUG: | #include <atomic>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | std::atomic<double> foo; foo = 1;
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesteb64gov_.cpp -fuse-ld=lld`
+INFO: checking whether 64-bits std::atomic requires -latomic... 
+INFO: no
+INFO: checking whether the C++ compiler supports -Wdeprecated-literal-operator... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestuerupwyr.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestuerupwyr.cpp -Werror -Wdeprecated-literal-operator -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C compiler supports -Winvalid-utf8... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3flfn52n.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3flfn52n.c -Werror -Winvalid-utf8 -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C++ compiler supports -Winvalid-utf8... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestfclwg36z.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestfclwg36z.cpp -Werror -Winvalid-utf8 -Wno-error=unused-command-line-argument -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C compiler supports -Wduplicate-method-arg... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestryf5f3v0.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestryf5f3v0.c -Werror -Wduplicate-method-arg -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C++ compiler supports -Wduplicate-method-arg... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestie1a_lak.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestie1a_lak.cpp -Werror -Wduplicate-method-arg -Wno-error=unused-command-line-argument -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C compiler supports -Wduplicate-method-match... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestz8m57c8m.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestz8m57c8m.c -Werror -Wduplicate-method-match -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C++ compiler supports -Wduplicate-method-match... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest7w0a5lwv.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest7w0a5lwv.cpp -Werror -Wduplicate-method-match -Wno-error=unused-command-line-argument -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C compiler supports -Wmissing-method-return-type... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestax_v1o6i.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestax_v1o6i.c -Werror -Wmissing-method-return-type -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C++ compiler supports -Wmissing-method-return-type... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestsvvshdr8.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestsvvshdr8.cpp -Werror -Wmissing-method-return-type -Wno-error=unused-command-line-argument -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C compiler supports -Wobjc-signed-char-bool... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestrqcol9ox.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestrqcol9ox.c -Werror -Wobjc-signed-char-bool -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C++ compiler supports -Wobjc-signed-char-bool... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest1y53uwci.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest1y53uwci.cpp -Werror -Wobjc-signed-char-bool -Wno-error=unused-command-line-argument -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C compiler supports -Wsemicolon-before-method-body... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest1jwl6kbx.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest1jwl6kbx.c -Werror -Wsemicolon-before-method-body -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C++ compiler supports -Wsemicolon-before-method-body... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestqoiqb2co.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestqoiqb2co.cpp -Werror -Wsemicolon-before-method-body -Wno-error=unused-command-line-argument -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C compiler supports -Wsuper-class-method-mismatch... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestz5qdd2a1.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestz5qdd2a1.c -Werror -Wsuper-class-method-mismatch -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C++ compiler supports -Wsuper-class-method-mismatch... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest172y15tw.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest172y15tw.cpp -Werror -Wsuper-class-method-mismatch -Wno-error=unused-command-line-argument -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C compiler supports -Wformat... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest8w56uhx7.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest8w56uhx7.c -Werror -Wformat -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C++ compiler supports -Wformat... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestk7_n1vjk.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestk7_n1vjk.cpp -Werror -Wformat -Wno-error=unused-command-line-argument -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C++ compiler supports -fno-sized-deallocation... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3hdqp034.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3hdqp034.cpp -Werror -fno-sized-deallocation -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C++ compiler supports -fno-aligned-new... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestrji5ttvt.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestrji5ttvt.cpp -Werror -fno-aligned-new -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C compiler supports -fdiagnostics-absolute-paths... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestk8_3k8le.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestk8_3k8le.c -Werror -fdiagnostics-absolute-paths -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C++ compiler supports -fdiagnostics-absolute-paths... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvei3tr6a.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvei3tr6a.cpp -Werror -fdiagnostics-absolute-paths -Wno-error=unused-command-line-argument -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C linker supports -Wl,--build-id=sha1... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvsh_v14e.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvsh_v14e.c -Wl,--build-id=sha1 -Wno-error=unused-command-line-argument -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: unknown argument '--build-id=sha1'
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking whether the C assembler supports -Wa,--noexecstack... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0hrqc1df.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0hrqc1df.c -Wa,--noexecstack -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C linker supports -Wl,-z,noexecstack... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestd7btqgve.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestd7btqgve.c -Wl,-z,noexecstack -Wno-error=unused-command-line-argument -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: unknown argument '-z'
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking whether the C linker supports -Wl,-z,text... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest_o8drbt0.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest_o8drbt0.c -Wl,-z,text -Wno-error=unused-command-line-argument -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: unknown argument '-z'
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking whether the C linker supports -Wl,-z,relro... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestkn8xjbd8.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestkn8xjbd8.c -Wl,-z,relro -Wno-error=unused-command-line-argument -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: unknown argument '-z'
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking whether the C linker supports -Wl,-z,now... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestuclszev5.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestuclszev5.c -Wl,-z,now -Wno-error=unused-command-line-argument -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: unknown argument '-z'
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking whether the C linker supports -Wl,-z,nocopyreloc... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestzscvpx5k.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestzscvpx5k.c -Wl,-z,nocopyreloc -Wno-error=unused-command-line-argument -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: unknown argument '-z'
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking whether the C linker supports -Wl,-dead_strip... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestr0113gii.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestr0113gii.c -Wl,-dead_strip -Wno-error=unused-command-line-argument -fuse-ld=lld`
+INFO: yes
+INFO: checking whether the C assembler supports -fPIC... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestkk0u1rb7.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestkk0u1rb7.c -fPIC -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C compiler supports -fPIC... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestev_b5_lo.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestev_b5_lo.c -Werror -fPIC -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking whether the C++ compiler supports -fPIC... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvv5bcn0m.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvv5bcn0m.cpp -Werror -fPIC -Wno-error=unused-command-line-argument -Wno-error=unused-command-line-argument -c`
+INFO: yes
+INFO: checking what kind of list files are supported by the linker... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest687ti5iu.c` with content:
+DEBUG: | int main() {}
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest687ti5iu.c -c -o /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesttzu6qfb3.o`
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin -fuse-ld=lld -o /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestzec1v72j.out -Wl,@/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestuyynxine.list`
+INFO: linkerlist
+INFO: checking for llvm_profdata... 
+DEBUG: llvm_profdata: Looking for llvm-profdata
+INFO: /Users/runner/mozbuild/clang/bin/llvm-profdata
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/clang --print-prog-name=llvm-readelf`
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/clang --print-prog-name=llvm-objcopy`
+INFO: checking for rustc... 
+DEBUG: _rustc: Looking for /Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/rustc
+INFO: /Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/rustc
+INFO: checking for cargo... 
+DEBUG: _cargo: Looking for /Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/cargo
+INFO: /Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/cargo
+DEBUG: Executing: `/Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/rustc +stable`
+DEBUG: Executing: `/Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/cargo +stable`
+INFO: checking rustc version... 
+DEBUG: Executing: `/Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/rustc --version --verbose`
+INFO: 1.94.1
+INFO: checking cargo version... 
+DEBUG: Executing: `/Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/cargo --version --verbose`
+INFO: 1.94.1
+DEBUG: Executing: `/Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/rustc --print target-list`
+INFO: checking for rust host triplet... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestb_ighcz3.rs` with content:
+DEBUG: | pub extern "C" fn hello() { println!("Hello world"); }
+DEBUG: Executing: `/Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/rustc --crate-type staticlib --target=x86_64-apple-darwin -o /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestj7mq9xcn.rlib /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestb_ighcz3.rs`
+INFO: x86_64-apple-darwin
+INFO: checking for rust target triplet... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest5pbor2ii.rs` with content:
+DEBUG: | pub extern "C" fn hello() { println!("Hello world"); }
+DEBUG: Executing: `/Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/rustc --crate-type staticlib --target=aarch64-apple-darwin -o /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestzp2qwamp.rlib /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest5pbor2ii.rs`
+INFO: aarch64-apple-darwin
+INFO: checking for rustdoc... 
+DEBUG: rustdoc: Looking for rustdoc
+INFO: /Users/runner/.rustup/toolchains/1.94.1-x86_64-apple-darwin/bin/rustdoc
+DEBUG: Trying to bootstrap toolchain-macosx64-cbindgen
+DEBUG: Resolved toolchain-macosx64-cbindgen to gecko.cache.level-3.toolchains.v3.macosx64-cbindgen.hash.569abe6b5670fa9d08c182bb3073a4eb0fc14a5b1b33154302831ce353c28414
+DEBUG: toolchain-macosx64-cbindgen is up-to-date
+INFO: checking for cbindgen... 
+DEBUG: trying cbindgen: /Users/runner/mozbuild/cbindgen/cbindgen
+DEBUG: Executing: `/Users/runner/mozbuild/cbindgen/cbindgen --version`
+DEBUG: /Users/runner/mozbuild/cbindgen/cbindgen has version 0.29.4
+INFO: /Users/runner/mozbuild/cbindgen/cbindgen
+INFO: checking for rustfmt... 
+DEBUG: rustfmt: Looking for rustfmt
+INFO: /usr/local/opt/rustup/bin/rustfmt
+INFO: checking for clang for bindgen... 
+INFO: /Users/runner/mozbuild/clang/bin/clang++
+INFO: checking for libclang for bindgen... 
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/clang++ -print-search-dirs`
+DEBUG: Trying "libclang.dylib" in "/Users/runner/mozbuild/clang/lib"
+INFO: /Users/runner/mozbuild/clang/lib/libclang.dylib
+INFO: checking that libclang is new enough... 
+INFO: yes
+INFO: checking bindgen cflags... 
+INFO: ['-x', 'c++', '-fno-sized-deallocation', '-fno-aligned-new', '-DTRACING=1', '-DIMPL_LIBXUL', '-DMOZILLA_INTERNAL_API', '-DRUST_BINDGEN', '-isysroot', '/Users/runner/mozbuild/MacOSX26.5.sdk', '-mmacosx-version-min=11.0', '-stdlib=libc++', '-std=gnu++20', '--target=aarch64-apple-darwin']
+INFO: checking for tm_zone and tm_gmtoff in struct tm... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestl0__kynb.c` with content:
+DEBUG: | #include <time.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | struct tm tm; tm.tm_zone = 0; tm.tm_gmtoff = 1;
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestl0__kynb.c -c`
+INFO: yes
+INFO: checking for getpagesize... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest8esb_sts.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char getpagesize();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | getpagesize();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest8esb_sts.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for gmtime_r... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest2xhz6oqf.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char gmtime_r();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | gmtime_r();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest2xhz6oqf.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for localtime_r... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesto1kfqfp4.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char localtime_r();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | localtime_r();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesto1kfqfp4.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for gettid... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestpy26dsg9.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char gettid();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | gettid();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestpy26dsg9.c -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: undefined symbol: gettid
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestpy26dsg9-442257.o:(symbol main+0x18)
+DEBUG: | >>> did you mean: getgid
+DEBUG: | >>> defined in: /Users/runner/mozbuild/MacOSX26.5.sdk/usr/lib/libSystem.tbd(/usr/lib/libSystem.B.dylib)
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for setpriority... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4r8ue0yo.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char setpriority();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | setpriority();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4r8ue0yo.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for syscall... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/confteste68f3sip.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char syscall();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | syscall();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/confteste68f3sip.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for getc_unlocked... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestoh8luby_.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char getc_unlocked();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | getc_unlocked();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestoh8luby_.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for pthread_getname_np... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest5ukxqg60.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char pthread_getname_np();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | pthread_getname_np();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest5ukxqg60.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for pthread_get_name_np... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvnlwtw3f.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char pthread_get_name_np();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | pthread_get_name_np();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvnlwtw3f.c -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: undefined symbol: pthread_get_name_np
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvnlwtw3f-0d4668.o:(symbol main+0x18)
+DEBUG: | >>> did you mean: pthread_getname_np
+DEBUG: | >>> defined in: /Users/runner/mozbuild/MacOSX26.5.sdk/usr/lib/libSystem.tbd(/usr/lib/libSystem.B.dylib)
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for nl_langinfo and CODESET... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest2peg8epe.cpp` with content:
+DEBUG: | #include <langinfo.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | char* cs = nl_langinfo(CODESET);
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest2peg8epe.cpp -fuse-ld=lld`
+INFO: yes
+INFO: checking for __cxa_demangle... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestq7s3x06v.cpp` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | extern "C" char __cxa_demangle();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | __cxa_demangle();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestq7s3x06v.cpp -fuse-ld=lld`
+INFO: yes
+INFO: checking for _getc_nolock... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestap_sxpa9.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char _getc_nolock();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | _getc_nolock();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestap_sxpa9.c -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: undefined symbol: _getc_nolock
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestap_sxpa9-9294a6.o:(symbol main+0x18)
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for localeconv... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestmeplrd27.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char localeconv();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | localeconv();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestmeplrd27.c -fuse-ld=lld`
+INFO: yes
+DEBUG: Trying to bootstrap toolchain-macosx64-node
+DEBUG: Resolved toolchain-macosx64-node to gecko.cache.level-3.toolchains.v3.macosx64-node-22.hash.1e8d291d67f0261128508fa4dcded07c1b36bffea812f8e214a06747485d1f5b
+DEBUG: toolchain-macosx64-node is up-to-date
+INFO: checking for nodejs... 
+INFO: /Users/runner/mozbuild/node/bin/node (22.16.0)
+INFO: checking for tar... 
+DEBUG: tar: Looking for gnutar
+DEBUG: tar: Looking for gtar
+INFO: /usr/local/bin/gtar
+INFO: checking for unzip... 
+DEBUG: unzip: Looking for unzip
+INFO: /usr/bin/unzip
+INFO: checking for the Mozilla API key... 
+INFO: no
+INFO: checking for the Google Location Service API key... 
+INFO: no
+INFO: checking for the Google Safebrowsing API key... 
+INFO: no
+INFO: checking for the Bing API key... 
+INFO: no
+INFO: checking for the Adjust SDK key... 
+INFO: no
+INFO: checking for the Leanplum SDK key... 
+INFO: no
+INFO: checking for the Pocket API key... 
+INFO: no
+INFO: checking for stat64... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesto9d3q3cf.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char stat64();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | stat64();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesto9d3q3cf.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for lstat64... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestyggkmqaz.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char lstat64();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | lstat64();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestyggkmqaz.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for truncate64... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvz1bltkn.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char truncate64();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | truncate64();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvz1bltkn.c -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: undefined symbol: truncate64
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvz1bltkn-f26f8e.o:(symbol main+0x18)
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for statvfs64... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4jy8vyqa.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char statvfs64();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | statvfs64();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4jy8vyqa.c -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: undefined symbol: statvfs64
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4jy8vyqa-69e448.o:(symbol main+0x18)
+DEBUG: | >>> did you mean: statfs64
+DEBUG: | >>> defined in: /Users/runner/mozbuild/MacOSX26.5.sdk/usr/lib/libSystem.tbd(/usr/lib/libSystem.B.dylib)
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for statvfs... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3bevw2hy.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char statvfs();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | statvfs();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3bevw2hy.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for statfs64... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0x5hdqlf.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char statfs64();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | statfs64();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest0x5hdqlf.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for statfs... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestykoph8ta.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char statfs();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | statfs();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestykoph8ta.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for lutimes... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestr5ucr90h.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char lutimes();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | lutimes();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestr5ucr90h.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for posix_fadvise... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestxfepcnj4.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char posix_fadvise();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | posix_fadvise();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestxfepcnj4.c -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: undefined symbol: posix_fadvise
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestxfepcnj4-c27730.o:(symbol main+0x18)
+DEBUG: | >>> did you mean: posix_madvise
+DEBUG: | >>> defined in: /Users/runner/mozbuild/MacOSX26.5.sdk/usr/lib/libSystem.tbd(/usr/lib/libSystem.B.dylib)
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for posix_fallocate... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestuzbq2k53.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char posix_fallocate();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | posix_fallocate();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestuzbq2k53.c -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: undefined symbol: posix_fallocate
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestuzbq2k53-5dd337.o:(symbol main+0x18)
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for eventfd... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3qaqcegl.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char eventfd();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | eventfd();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3qaqcegl.c -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: undefined symbol: eventfd
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3qaqcegl-849272.o:(symbol main+0x18)
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for arc4random... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesttjf3nafj.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char arc4random();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | arc4random();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesttjf3nafj.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for arc4random_buf... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestn7r3rs06.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char arc4random_buf();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | arc4random_buf();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestn7r3rs06.c -fuse-ld=lld`
+INFO: yes
+INFO: checking for mallinfo... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3p1_1imb.c` with content:
+DEBUG: | /* Override any gcc2 internal prototype to avoid an error.  */
+DEBUG: | /* We use char because int might match the return type of a gcc2
+DEBUG: |     builtin and then its argument prototype would still apply.  */
+DEBUG: | char mallinfo();
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | mallinfo();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3p1_1imb.c -fuse-ld=lld`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | ld64.lld: error: undefined symbol: mallinfo
+DEBUG: | >>> referenced by /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3p1_1imb-97e34f.o:(symbol main+0x18)
+DEBUG: | clang: error: linker command failed with exit code 1 (use -v to see invocation)
+INFO: no
+INFO: checking for sys/ioccom.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestlq6vjlbl.cpp` with content:
+DEBUG: | #include <sys/ioccom.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestlq6vjlbl.cpp -c`
+INFO: yes
+INFO: checking for execinfo.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestl8imuape.cpp` with content:
+DEBUG: | #include <execinfo.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestl8imuape.cpp -c`
+INFO: yes
+INFO: checking for sys/single_threaded.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvzdmaoau.cpp` with content:
+DEBUG: | #include <sys/single_threaded.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 -stdlib=libc++ -std=gnu++20 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvzdmaoau.cpp -c`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestvzdmaoau.cpp:1:10: fatal error: 'sys/single_threaded.h' file not found
+DEBUG: |     1 | #include <sys/single_threaded.h>
+DEBUG: |       |          ^~~~~~~~~~~~~~~~~~~~~~~
+DEBUG: | 1 error generated.
+INFO: no
+INFO: checking for vld1_s16_x3 in arm_neon.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4qlubgwg.c` with content:
+DEBUG: | #include <arm_neon.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | int16_t input[12] = {}; int16x4x3_t output = vld1_s16_x3(input);
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest4qlubgwg.c -march=armv8-a -c`
+INFO: yes
+INFO: checking for vld1_u16_x2 in arm_neon.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesti6gpkg38.c` with content:
+DEBUG: | #include <arm_neon.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | uint16_t input[8] = {}; uint16x4x2_t output = vld1_u16_x2(input);
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesti6gpkg38.c -march=armv8-a -c`
+INFO: yes
+INFO: checking for vld1q_u8_x4 in arm_neon.h... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestufu1bmbl.c` with content:
+DEBUG: | #include <arm_neon.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | uint8_t input[64] = {}; uint8x16x4_t output = vld1q_u8_x4(input);
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestufu1bmbl.c -march=armv8-a -c`
+INFO: yes
+DEBUG: Trying to bootstrap toolchain-sysroot-wasm32-wasi
+DEBUG: Resolved toolchain-sysroot-wasm32-wasi to gecko.cache.level-3.toolchains.v3.sysroot-wasm32-wasi-clang-21.hash.9331ced32259b7567fe6da30d2eac6c3963ebf5d974988bf4fd125a098a8308b
+DEBUG: toolchain-sysroot-wasm32-wasi is up-to-date
+INFO: Using wasi sysroot in /Users/runner/mozbuild/sysroot-wasm32-wasi
+INFO: checking for the wasm C compiler... 
+DEBUG: _wasm_cc: Looking for /Users/runner/mozbuild/clang/bin/clang
+INFO: /Users/runner/mozbuild/clang/bin/clang
+INFO: checking whether the wasm C compiler can be used... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3rf_ru4j.c` with content:
+DEBUG: | #if defined(_MSC_VER) && defined(__clang__) && defined(_MT)
+DEBUG: | %COMPILER "clang-cl"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #elif defined(__clang__)
+DEBUG: | %COMPILER "clang"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #  ifdef __apple_build_version__
+DEBUG: | %XCODE 1
+DEBUG: | #  endif
+DEBUG: | #elif defined(__GNUC__) && !defined(__MINGW32__)
+DEBUG: | %COMPILER "gcc"
+DEBUG: | %VERSION __GNUC__.__GNUC_MINOR__.__GNUC_PATCHLEVEL__
+DEBUG: | #endif
+DEBUG: | 
+DEBUG: | #if __cplusplus
+DEBUG: | %cplusplus __cplusplus
+DEBUG: | #elif __STDC_VERSION__
+DEBUG: | %STDC_VERSION __STDC_VERSION__
+DEBUG: | #endif
+DEBUG: | #if __i386__ || _M_IX86
+DEBUG: | %CPU "x86"
+DEBUG: | #elif __x86_64__ || _M_X64
+DEBUG: | %CPU "x86_64"
+DEBUG: | #elif __arm__ || _M_ARM
+DEBUG: | %CPU "arm"
+DEBUG: | #elif __aarch64__ || _M_ARM64
+DEBUG: | %CPU "aarch64"
+DEBUG: | #elif __ia64__
+DEBUG: | %CPU "ia64"
+DEBUG: | #elif __s390x__
+DEBUG: | %CPU "s390x"
+DEBUG: | #elif __s390__
+DEBUG: | %CPU "s390"
+DEBUG: | #elif __powerpc64__
+DEBUG: | %CPU "ppc64"
+DEBUG: | #elif __powerpc__
+DEBUG: | %CPU "ppc"
+DEBUG: | #elif __alpha__
+DEBUG: | %CPU "Alpha"
+DEBUG: | #elif __hppa__
+DEBUG: | %CPU "hppa"
+DEBUG: | #elif __sparc__ && __arch64__
+DEBUG: | %CPU "sparc64"
+DEBUG: | #elif __sparc__
+DEBUG: | %CPU "sparc"
+DEBUG: | #elif __m68k__
+DEBUG: | %CPU "m68k"
+DEBUG: | #elif __mips64
+DEBUG: | %CPU "mips64"
+DEBUG: | #elif __mips__
+DEBUG: | %CPU "mips32"
+DEBUG: | #elif __riscv && __riscv_xlen == 64
+DEBUG: | %CPU "riscv64"
+DEBUG: | #elif __loongarch64
+DEBUG: | %CPU "loongarch64"
+DEBUG: | #elif __sh__
+DEBUG: | %CPU "sh4"
+DEBUG: | #elif __wasm32__
+DEBUG: | %CPU "wasm32"
+DEBUG: | #endif
+DEBUG: | #if __APPLE__
+DEBUG: | %KERNEL "Darwin"
+DEBUG: | #elif __DragonFly__
+DEBUG: | %KERNEL "DragonFly"
+DEBUG: | #elif __FreeBSD__
+DEBUG: | %KERNEL "FreeBSD"
+DEBUG: | #elif __FreeBSD_kernel__
+DEBUG: | %KERNEL "kFreeBSD"
+DEBUG: | #elif __linux__
+DEBUG: | %KERNEL "Linux"
+DEBUG: | #elif __NetBSD__
+DEBUG: | %KERNEL "NetBSD"
+DEBUG: | #elif __OpenBSD__
+DEBUG: | %KERNEL "OpenBSD"
+DEBUG: | #elif __sun__
+DEBUG: | %KERNEL "SunOS"
+DEBUG: | #elif _WIN32 || __CYGWIN__
+DEBUG: | %KERNEL "WINNT"
+DEBUG: | #elif __wasi__
+DEBUG: | %KERNEL "WASI"
+DEBUG: | #endif
+DEBUG: | #if __ANDROID__
+DEBUG: | %OS "Android"
+DEBUG: | #endif
+DEBUG: | #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+DEBUG: | %ENDIANNESS "little"
+DEBUG: | #elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+DEBUG: | %ENDIANNESS "big"
+DEBUG: | #endif
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest3rf_ru4j.c -E`
+DEBUG: COMPILER = clang
+DEBUG: VERSION = 21.1.8
+DEBUG: STDC_VERSION = 201710L
+DEBUG: CPU = x86_64
+DEBUG: KERNEL = Darwin
+DEBUG: ENDIANNESS = little
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestv99aj7he.c` with content:
+DEBUG: | #if defined(_MSC_VER) && defined(__clang__) && defined(_MT)
+DEBUG: | %COMPILER "clang-cl"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #elif defined(__clang__)
+DEBUG: | %COMPILER "clang"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #  ifdef __apple_build_version__
+DEBUG: | %XCODE 1
+DEBUG: | #  endif
+DEBUG: | #elif defined(__GNUC__) && !defined(__MINGW32__)
+DEBUG: | %COMPILER "gcc"
+DEBUG: | %VERSION __GNUC__.__GNUC_MINOR__.__GNUC_PATCHLEVEL__
+DEBUG: | #endif
+DEBUG: | 
+DEBUG: | #if __cplusplus
+DEBUG: | %cplusplus __cplusplus
+DEBUG: | #elif __STDC_VERSION__
+DEBUG: | %STDC_VERSION __STDC_VERSION__
+DEBUG: | #endif
+DEBUG: | #if __i386__ || _M_IX86
+DEBUG: | %CPU "x86"
+DEBUG: | #elif __x86_64__ || _M_X64
+DEBUG: | %CPU "x86_64"
+DEBUG: | #elif __arm__ || _M_ARM
+DEBUG: | %CPU "arm"
+DEBUG: | #elif __aarch64__ || _M_ARM64
+DEBUG: | %CPU "aarch64"
+DEBUG: | #elif __ia64__
+DEBUG: | %CPU "ia64"
+DEBUG: | #elif __s390x__
+DEBUG: | %CPU "s390x"
+DEBUG: | #elif __s390__
+DEBUG: | %CPU "s390"
+DEBUG: | #elif __powerpc64__
+DEBUG: | %CPU "ppc64"
+DEBUG: | #elif __powerpc__
+DEBUG: | %CPU "ppc"
+DEBUG: | #elif __alpha__
+DEBUG: | %CPU "Alpha"
+DEBUG: | #elif __hppa__
+DEBUG: | %CPU "hppa"
+DEBUG: | #elif __sparc__ && __arch64__
+DEBUG: | %CPU "sparc64"
+DEBUG: | #elif __sparc__
+DEBUG: | %CPU "sparc"
+DEBUG: | #elif __m68k__
+DEBUG: | %CPU "m68k"
+DEBUG: | #elif __mips64
+DEBUG: | %CPU "mips64"
+DEBUG: | #elif __mips__
+DEBUG: | %CPU "mips32"
+DEBUG: | #elif __riscv && __riscv_xlen == 64
+DEBUG: | %CPU "riscv64"
+DEBUG: | #elif __loongarch64
+DEBUG: | %CPU "loongarch64"
+DEBUG: | #elif __sh__
+DEBUG: | %CPU "sh4"
+DEBUG: | #elif __wasm32__
+DEBUG: | %CPU "wasm32"
+DEBUG: | #endif
+DEBUG: | #if __APPLE__
+DEBUG: | %KERNEL "Darwin"
+DEBUG: | #elif __DragonFly__
+DEBUG: | %KERNEL "DragonFly"
+DEBUG: | #elif __FreeBSD__
+DEBUG: | %KERNEL "FreeBSD"
+DEBUG: | #elif __FreeBSD_kernel__
+DEBUG: | %KERNEL "kFreeBSD"
+DEBUG: | #elif __linux__
+DEBUG: | %KERNEL "Linux"
+DEBUG: | #elif __NetBSD__
+DEBUG: | %KERNEL "NetBSD"
+DEBUG: | #elif __OpenBSD__
+DEBUG: | %KERNEL "OpenBSD"
+DEBUG: | #elif __sun__
+DEBUG: | %KERNEL "SunOS"
+DEBUG: | #elif _WIN32 || __CYGWIN__
+DEBUG: | %KERNEL "WINNT"
+DEBUG: | #elif __wasi__
+DEBUG: | %KERNEL "WASI"
+DEBUG: | #endif
+DEBUG: | #if __ANDROID__
+DEBUG: | %OS "Android"
+DEBUG: | #endif
+DEBUG: | #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+DEBUG: | %ENDIANNESS "little"
+DEBUG: | #elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+DEBUG: | %ENDIANNESS "big"
+DEBUG: | #endif
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang --target=wasm32-wasi /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestv99aj7he.c -E`
+DEBUG: COMPILER = clang
+DEBUG: VERSION = 21.1.8
+DEBUG: STDC_VERSION = 201710L
+DEBUG: CPU = wasm32
+DEBUG: KERNEL = WASI
+DEBUG: ENDIANNESS = little
+INFO: yes
+INFO: checking the wasm C compiler version... 
+INFO: 21.1.8
+INFO: checking the wasm C compiler works... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest894emsvf.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang --target=wasm32-wasi /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest894emsvf.c -c`
+INFO: yes
+INFO: checking the wasm C compiler can find wasi headers... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestl4x8mc36.c` with content:
+DEBUG: | #include <string.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang --target=wasm32-wasi /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestl4x8mc36.c --sysroot=/Users/runner/mozbuild/sysroot-wasm32-wasi -c`
+INFO: yes
+INFO: checking the wasm C linker can find wasi libraries... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest1j93cnsp.c` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang --target=wasm32-wasi /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest1j93cnsp.c --sysroot=/Users/runner/mozbuild/sysroot-wasm32-wasi`
+INFO: yes
+INFO: checking for the wasm C++ compiler... 
+DEBUG: _wasm_cxx: Looking for /Users/runner/mozbuild/clang/bin/clang++
+INFO: /Users/runner/mozbuild/clang/bin/clang++
+INFO: checking whether the wasm C++ compiler can be used... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesths388vha.cpp` with content:
+DEBUG: | #if defined(_MSC_VER) && defined(__clang__) && defined(_MT)
+DEBUG: | %COMPILER "clang-cl"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #elif defined(__clang__)
+DEBUG: | %COMPILER "clang"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #  ifdef __apple_build_version__
+DEBUG: | %XCODE 1
+DEBUG: | #  endif
+DEBUG: | #elif defined(__GNUC__) && !defined(__MINGW32__)
+DEBUG: | %COMPILER "gcc"
+DEBUG: | %VERSION __GNUC__.__GNUC_MINOR__.__GNUC_PATCHLEVEL__
+DEBUG: | #endif
+DEBUG: | 
+DEBUG: | #if __cplusplus
+DEBUG: | %cplusplus __cplusplus
+DEBUG: | #elif __STDC_VERSION__
+DEBUG: | %STDC_VERSION __STDC_VERSION__
+DEBUG: | #endif
+DEBUG: | #if __i386__ || _M_IX86
+DEBUG: | %CPU "x86"
+DEBUG: | #elif __x86_64__ || _M_X64
+DEBUG: | %CPU "x86_64"
+DEBUG: | #elif __arm__ || _M_ARM
+DEBUG: | %CPU "arm"
+DEBUG: | #elif __aarch64__ || _M_ARM64
+DEBUG: | %CPU "aarch64"
+DEBUG: | #elif __ia64__
+DEBUG: | %CPU "ia64"
+DEBUG: | #elif __s390x__
+DEBUG: | %CPU "s390x"
+DEBUG: | #elif __s390__
+DEBUG: | %CPU "s390"
+DEBUG: | #elif __powerpc64__
+DEBUG: | %CPU "ppc64"
+DEBUG: | #elif __powerpc__
+DEBUG: | %CPU "ppc"
+DEBUG: | #elif __alpha__
+DEBUG: | %CPU "Alpha"
+DEBUG: | #elif __hppa__
+DEBUG: | %CPU "hppa"
+DEBUG: | #elif __sparc__ && __arch64__
+DEBUG: | %CPU "sparc64"
+DEBUG: | #elif __sparc__
+DEBUG: | %CPU "sparc"
+DEBUG: | #elif __m68k__
+DEBUG: | %CPU "m68k"
+DEBUG: | #elif __mips64
+DEBUG: | %CPU "mips64"
+DEBUG: | #elif __mips__
+DEBUG: | %CPU "mips32"
+DEBUG: | #elif __riscv && __riscv_xlen == 64
+DEBUG: | %CPU "riscv64"
+DEBUG: | #elif __loongarch64
+DEBUG: | %CPU "loongarch64"
+DEBUG: | #elif __sh__
+DEBUG: | %CPU "sh4"
+DEBUG: | #elif __wasm32__
+DEBUG: | %CPU "wasm32"
+DEBUG: | #endif
+DEBUG: | #if __APPLE__
+DEBUG: | %KERNEL "Darwin"
+DEBUG: | #elif __DragonFly__
+DEBUG: | %KERNEL "DragonFly"
+DEBUG: | #elif __FreeBSD__
+DEBUG: | %KERNEL "FreeBSD"
+DEBUG: | #elif __FreeBSD_kernel__
+DEBUG: | %KERNEL "kFreeBSD"
+DEBUG: | #elif __linux__
+DEBUG: | %KERNEL "Linux"
+DEBUG: | #elif __NetBSD__
+DEBUG: | %KERNEL "NetBSD"
+DEBUG: | #elif __OpenBSD__
+DEBUG: | %KERNEL "OpenBSD"
+DEBUG: | #elif __sun__
+DEBUG: | %KERNEL "SunOS"
+DEBUG: | #elif _WIN32 || __CYGWIN__
+DEBUG: | %KERNEL "WINNT"
+DEBUG: | #elif __wasi__
+DEBUG: | %KERNEL "WASI"
+DEBUG: | #endif
+DEBUG: | #if __ANDROID__
+DEBUG: | %OS "Android"
+DEBUG: | #endif
+DEBUG: | #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+DEBUG: | %ENDIANNESS "little"
+DEBUG: | #elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+DEBUG: | %ENDIANNESS "big"
+DEBUG: | #endif
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesths388vha.cpp -E`
+DEBUG: COMPILER = clang
+DEBUG: VERSION = 21.1.8
+DEBUG: cplusplus = 201703L
+DEBUG: CPU = x86_64
+DEBUG: KERNEL = Darwin
+DEBUG: ENDIANNESS = little
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestuvpkvit7.cpp` with content:
+DEBUG: | #if defined(_MSC_VER) && defined(__clang__) && defined(_MT)
+DEBUG: | %COMPILER "clang-cl"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #elif defined(__clang__)
+DEBUG: | %COMPILER "clang"
+DEBUG: | %VERSION __clang_major__.__clang_minor__.__clang_patchlevel__
+DEBUG: | #  ifdef __apple_build_version__
+DEBUG: | %XCODE 1
+DEBUG: | #  endif
+DEBUG: | #elif defined(__GNUC__) && !defined(__MINGW32__)
+DEBUG: | %COMPILER "gcc"
+DEBUG: | %VERSION __GNUC__.__GNUC_MINOR__.__GNUC_PATCHLEVEL__
+DEBUG: | #endif
+DEBUG: | 
+DEBUG: | #if __cplusplus
+DEBUG: | %cplusplus __cplusplus
+DEBUG: | #elif __STDC_VERSION__
+DEBUG: | %STDC_VERSION __STDC_VERSION__
+DEBUG: | #endif
+DEBUG: | #if __i386__ || _M_IX86
+DEBUG: | %CPU "x86"
+DEBUG: | #elif __x86_64__ || _M_X64
+DEBUG: | %CPU "x86_64"
+DEBUG: | #elif __arm__ || _M_ARM
+DEBUG: | %CPU "arm"
+DEBUG: | #elif __aarch64__ || _M_ARM64
+DEBUG: | %CPU "aarch64"
+DEBUG: | #elif __ia64__
+DEBUG: | %CPU "ia64"
+DEBUG: | #elif __s390x__
+DEBUG: | %CPU "s390x"
+DEBUG: | #elif __s390__
+DEBUG: | %CPU "s390"
+DEBUG: | #elif __powerpc64__
+DEBUG: | %CPU "ppc64"
+DEBUG: | #elif __powerpc__
+DEBUG: | %CPU "ppc"
+DEBUG: | #elif __alpha__
+DEBUG: | %CPU "Alpha"
+DEBUG: | #elif __hppa__
+DEBUG: | %CPU "hppa"
+DEBUG: | #elif __sparc__ && __arch64__
+DEBUG: | %CPU "sparc64"
+DEBUG: | #elif __sparc__
+DEBUG: | %CPU "sparc"
+DEBUG: | #elif __m68k__
+DEBUG: | %CPU "m68k"
+DEBUG: | #elif __mips64
+DEBUG: | %CPU "mips64"
+DEBUG: | #elif __mips__
+DEBUG: | %CPU "mips32"
+DEBUG: | #elif __riscv && __riscv_xlen == 64
+DEBUG: | %CPU "riscv64"
+DEBUG: | #elif __loongarch64
+DEBUG: | %CPU "loongarch64"
+DEBUG: | #elif __sh__
+DEBUG: | %CPU "sh4"
+DEBUG: | #elif __wasm32__
+DEBUG: | %CPU "wasm32"
+DEBUG: | #endif
+DEBUG: | #if __APPLE__
+DEBUG: | %KERNEL "Darwin"
+DEBUG: | #elif __DragonFly__
+DEBUG: | %KERNEL "DragonFly"
+DEBUG: | #elif __FreeBSD__
+DEBUG: | %KERNEL "FreeBSD"
+DEBUG: | #elif __FreeBSD_kernel__
+DEBUG: | %KERNEL "kFreeBSD"
+DEBUG: | #elif __linux__
+DEBUG: | %KERNEL "Linux"
+DEBUG: | #elif __NetBSD__
+DEBUG: | %KERNEL "NetBSD"
+DEBUG: | #elif __OpenBSD__
+DEBUG: | %KERNEL "OpenBSD"
+DEBUG: | #elif __sun__
+DEBUG: | %KERNEL "SunOS"
+DEBUG: | #elif _WIN32 || __CYGWIN__
+DEBUG: | %KERNEL "WINNT"
+DEBUG: | #elif __wasi__
+DEBUG: | %KERNEL "WASI"
+DEBUG: | #endif
+DEBUG: | #if __ANDROID__
+DEBUG: | %OS "Android"
+DEBUG: | #endif
+DEBUG: | #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+DEBUG: | %ENDIANNESS "little"
+DEBUG: | #elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+DEBUG: | %ENDIANNESS "big"
+DEBUG: | #endif
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -std=gnu++20 --target=wasm32-wasi /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestuvpkvit7.cpp -E`
+DEBUG: COMPILER = clang
+DEBUG: VERSION = 21.1.8
+DEBUG: cplusplus = 202002L
+DEBUG: CPU = wasm32
+DEBUG: KERNEL = WASI
+DEBUG: ENDIANNESS = little
+INFO: yes
+INFO: checking the wasm C++ compiler version... 
+INFO: 21.1.8
+INFO: checking the wasm C++ compiler works... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesttj94kb2_.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -std=gnu++20 --target=wasm32-wasi /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftesttj94kb2_.cpp -c`
+INFO: yes
+INFO: checking the wasm C++ compiler can find wasi headers... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestlb2t_m66.cpp` with content:
+DEBUG: | #include <cstring>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -std=gnu++20 --target=wasm32-wasi /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestlb2t_m66.cpp --sysroot=/Users/runner/mozbuild/sysroot-wasm32-wasi -c`
+INFO: yes
+INFO: checking the wasm C++ linker can find wasi libraries... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest97h_phg3.cpp` with content:
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | 
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang++ -std=gnu++20 --target=wasm32-wasi /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest97h_phg3.cpp --sysroot=/Users/runner/mozbuild/sysroot-wasm32-wasi`
+INFO: yes
+INFO: checking for clock() in wasi sysroot... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest9x42h9_a.c` with content:
+DEBUG: | #include <time.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | clock();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang --target=wasm32-wasi /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest9x42h9_a.c -Werror --sysroot=/Users/runner/mozbuild/sysroot-wasm32-wasi`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest9x42h9_a.c:5:1: error: 'clock' is deprecated: WASI lacks process-associated clocks; to enable emulation of the `clock` function using the wall clock, which isn't sensitive to whether the program is running or suspended, compile with -D_WASI_EMULATED_PROCESS_CLOCKS and link with -lwasi-emulated-process-clocks [-Werror,-Wdeprecated-declarations]
+DEBUG: |     5 | clock();
+DEBUG: |       | ^
+DEBUG: | /Users/runner/mozbuild/sysroot-wasm32-wasi/include/time.h:66:16: note: 'clock' has been explicitly marked deprecated here
+DEBUG: |    66 | __attribute__((__deprecated__(
+DEBUG: |       |                ^
+DEBUG: | 1 error generated.
+INFO: no
+INFO: checking for emulated clock() in wasi sysroot... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest62iabinv.c` with content:
+DEBUG: | #include <time.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | clock();
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang --target=wasm32-wasi /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftest62iabinv.c -Werror -D_WASI_EMULATED_PROCESS_CLOCKS -lwasi-emulated-process-clocks --sysroot=/Users/runner/mozbuild/sysroot-wasm32-wasi`
+INFO: yes
+DEBUG: Trying to bootstrap toolchain-macosx64-dump_syms
+DEBUG: Resolved toolchain-macosx64-dump_syms to gecko.cache.level-3.toolchains.v3.macosx64-dump_syms.hash.0a58dd8c95911be03636f9ebaf33a3c0778e2a3bd6782c125f302454cedd0136
+DEBUG: toolchain-macosx64-dump_syms is up-to-date
+INFO: checking for dump_syms... 
+DEBUG: dump_syms: Looking for dump_syms
+INFO: /Users/runner/mozbuild/dump_syms/dump_syms
+INFO: checking for sin_len in struct sockaddr_in... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestze8vu00f.c` with content:
+DEBUG: | #include <netinet/in.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | struct sockaddr_in x; void *foo = (void*) &x.sin_len;
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestze8vu00f.c -c`
+INFO: yes
+INFO: checking for sin_len6 in struct sockaddr_in6... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestu04cixrw.c` with content:
+DEBUG: | #include <netinet/in.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | struct sockaddr_in6 x; void *foo = (void*) &x.sin6_len;
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestu04cixrw.c -c`
+INFO: yes
+INFO: checking for sa_len in struct sockaddr... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestkbg3_kgk.c` with content:
+DEBUG: | #include <netinet/in.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | struct sockaddr x; void *foo = (void*) &x.sa_len;
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestkbg3_kgk.c -c`
+INFO: yes
+INFO: checking for pthread_cond_timedwait_monotonic_np... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestnq0kiv9p.c` with content:
+DEBUG: | #include <pthread.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | pthread_cond_timedwait_monotonic_np(0, 0, 0);
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestnq0kiv9p.c -Werror=implicit-function-declaration -c`
+DEBUG: The command returned non-zero exit status 1.
+DEBUG: Its error output was:
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestnq0kiv9p.c:5:1: error: call to undeclared function 'pthread_cond_timedwait_monotonic_np'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+DEBUG: |     5 | pthread_cond_timedwait_monotonic_np(0, 0, 0);
+DEBUG: |       | ^
+DEBUG: | /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestnq0kiv9p.c:5:1: note: did you mean 'pthread_cond_timedwait_relative_np'?
+DEBUG: | /Users/runner/mozbuild/MacOSX26.5.sdk/usr/include/pthread.h:558:5: note: 'pthread_cond_timedwait_relative_np' declared here
+DEBUG: |   558 | int pthread_cond_timedwait_relative_np(pthread_cond_t *, pthread_mutex_t *,
+DEBUG: |       |     ^
+DEBUG: | 1 error generated.
+INFO: no
+DEBUG: Trying to bootstrap toolchain-onnxruntime-aarch64-apple-darwin
+DEBUG: Resolved toolchain-onnxruntime-aarch64-apple-darwin to gecko.cache.level-3.toolchains.v3.onnxruntime-aarch64-apple-darwin.hash.cd95d4ea240d1b78cdd4188f3af1e9a62c6bee9027e152fdff6c9bf57a0c2ead
+INFO: Installing bootstrapped toolchain in /Users/runner/mozbuild/onnxruntime-aarch64-apple-darwin
+INFO: checking ONNX install path... 
+INFO: /Users/runner/mozbuild/onnxruntime-aarch64-apple-darwin/libonnxruntime.dylib
+INFO: checking for valid C compiler optimization flags... 
+DEBUG: Creating `/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestw_zncprc.c` with content:
+DEBUG: | #include <stdio.h>
+DEBUG: | int
+DEBUG: | main(void)
+DEBUG: | {
+DEBUG: | puts("demat");
+DEBUG: |   ;
+DEBUG: |   return 0;
+DEBUG: | }
+DEBUG: Executing: `/Users/runner/mozbuild/sccache/sccache /Users/runner/mozbuild/clang/bin/clang -isysroot /Users/runner/mozbuild/MacOSX26.5.sdk -mmacosx-version-min=11.0 --target=aarch64-apple-darwin /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/conftestw_zncprc.c -O3 -c`
+INFO: yes
+DEBUG: Trying to bootstrap fetch-mozmake
+INFO: checking for gmake... 
+DEBUG: gmake: Looking for gmake
+DEBUG: gmake: Looking for make
+INFO: /usr/bin/make
+INFO: checking for gmake version... 
+DEBUG: Executing: `/usr/bin/make --version`
+INFO: 3.81
+INFO: checking for watchman... 
+INFO: not found
+INFO: checking for xargs... 
+DEBUG: xargs: Looking for xargs
+INFO: /usr/bin/xargs
+INFO: checking for mkfshfs... 
+DEBUG: mkfshfs: Looking for newfs_hfs
+INFO: /sbin/newfs_hfs
+INFO: checking for hfs_tool... 
+DEBUG: hfs_tool: Looking for hfsplus
+INFO: not found
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/clang --print-prog-name=dsymutil`
+INFO: checking for dsymutil... 
+DEBUG: dsymutil: Looking for /Users/runner/mozbuild/clang/bin/dsymutil
+INFO: /Users/runner/mozbuild/clang/bin/dsymutil
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/clang --print-prog-name=llvm-otool`
+INFO: checking for otool... 
+DEBUG: otool: Looking for /Users/runner/mozbuild/clang/bin/llvm-otool
+INFO: /Users/runner/mozbuild/clang/bin/llvm-otool
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/clang --print-prog-name=llvm-install-name-tool`
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/clang --print-prog-name=llvm-strip`
+INFO: checking for strip... 
+DEBUG: strip: Looking for /Users/runner/mozbuild/clang/bin/llvm-strip
+DEBUG: Executing: `/Users/runner/mozbuild/clang/bin/llvm-strip --help`
+INFO: /Users/runner/mozbuild/clang/bin/llvm-strip
+INFO: Creating config.status
