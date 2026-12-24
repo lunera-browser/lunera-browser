@@ -1,0 +1,9 @@
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk1s5s1   325Gi    12Gi   124Gi     9%    459k  1.3G    0%   /
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk1s5s1   325Gi    12Gi   167Gi     7%    459k  1.7G    0%   /
+/Applications/Xcode_26.6.app/Contents/Developer
+Python 3.12.10
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk1s5s1   325Gi    12Gi   157Gi     7%    459k  1.6G    0%   /
+1.3G	/Users/runner/sccache-data
