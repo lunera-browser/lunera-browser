@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 
 // Suchvorschlaege der gewaehlten Suchmaschine. Nie in privaten Tabs, nie fuer Adressen.

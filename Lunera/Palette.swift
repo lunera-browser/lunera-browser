@@ -49,7 +49,11 @@ struct RGBA: Equatable {
   }
 
   // Grau mit dieser Helligkeit, von 0 bis 1.
-  static func level(_ l: Double) -> Double { l <= 0.0030353 ? l * 12.92 : 1.055 * pow(l, 1 / 2.4) - 0.055 }
+  static func level(_ l: Double) -> Double {
+    if l <= 0.0030353 { return l * 12.92 }
+    let root: Double = pow(l, 1 / 2.4)
+    return 1.055 * root - 0.055
+  }
 
   // Grau, das gleich hell ist, von 0 bis 255.
   var tone: Double { 255 * RGBA.level(luminance) }

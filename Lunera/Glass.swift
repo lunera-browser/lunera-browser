@@ -223,8 +223,9 @@ struct Veil: Equatable {
   // Auf der Startseite sind alle Farben bekannt. Unter der hereingeschobenen Leiste ist sie abgedunkelt.
   static func rest(_ p: Palette, night: Bool, shade: Double) -> Double {
     let v = Veil(p, night: night), floors = p.floors(dark: night)
-    let dim: [RGBA] = floors.map { RGBA($0.r * shade, $0.g * shade, $0.b * shade) }
-    return need(night ? v.dark : v.light, floors + dim, slack: 0)
+    var all: [RGBA] = floors
+    for c in floors { all.append(RGBA(c.r * shade, c.g * shade, c.b * shade)) }
+    return need(night ? v.dark : v.light, all, slack: 0)
   }
 
   func need(dark: Bool, _ cells: [RGBA]) -> Double { Veil.need(dark ? self.dark : light, cells) }

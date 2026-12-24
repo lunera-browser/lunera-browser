@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 
 // Sieht einmal am Tag nach, ob es eine neuere Fassung gibt. Installieren muss man sie selbst.

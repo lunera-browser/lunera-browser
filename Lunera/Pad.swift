@@ -783,6 +783,14 @@ private struct SideRow: View {
 
   private var title: String { tab.url == nil ? s.t("Startseite", "Start page") : Address.title(tab.title, tab.url) }
 
+  private var fill: Color {
+    if selected {
+      let cover: Double = 1 - 0.4 * p.clarity
+      return p.field.opacity(cover)
+    }
+    return hover ? p.text.opacity(0.06) : .clear
+  }
+
   var body: some View {
     HStack(spacing: 0) {
       Button { if !swipe.busy { open() } } label: {
@@ -809,7 +817,7 @@ private struct SideRow: View {
         .accessibilityLabel(s.t("Tab schließen", "Close tab"))
       }
     }
-    .background(selected ? p.field.opacity(1 - 0.4 * p.clarity) : hover ? p.text.opacity(0.06) : .clear, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    .background(fill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     .onHover { hover = $0 }
     .modifier(TabActions(tab: tab, close: close))
     .modifier(SwipeAway(swipe: swipe, close: close))
