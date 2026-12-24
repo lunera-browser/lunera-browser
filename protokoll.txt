@@ -1,0 +1,40 @@
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-24 22:53:27.624 system_profiler[3852:17202] Device PreExisted [00000001000002ee] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 22:53:40 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 22:53:40 Datei ==
+-rw-r--r--  1 runner  staff  152439423 Dec 24 22:52 /Users/runner/Downloads/Lunera-0.9.4-macos-universal.dmg
+0f07f1883980d92a03edd1f9977603b2ce76895c8e92a8568535686f4bddb488  /Users/runner/Downloads/Lunera-0.9.4-macos-universal.dmg
+verified   CRC32 $31136E04
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.4-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.28048049632692446
+Format: ULMO
+
+== 22:53:59 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 22:54:25 sichern mit 0.9.4 ==
+System: 26.7.3 x86_64
+STAND fremde App: Fenster keins, {'ISIconManager': 0, 'NSSavePanel': 5, 'nsFilePicker': 0, 'ModalLoop': 0, 'mach_msg': 9}
+        
+STAND Lunera: Fenster keins, {'ISIconManager': 0, 'NSSavePanel': 5, 'nsFilePicker': 0, 'ModalLoop': 0, 'mach_msg': 13}
+        Lunera antwortet dabei: False
+NICHT GEPRUEFT Seite speichern: auch die fremde App bekommt auf diesem Rechner keinen Dialog
+Ende: 0
