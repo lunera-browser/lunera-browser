@@ -9,6 +9,7 @@ for x in ("bin", "lang", "scheme", "out", "work"):
     p.add_argument("--" + x, required=True)
 p.add_argument("--texte", action="store_true")
 p.add_argument("--farben", action="store_true", help="nur das Bild der Farbauswahl, Werkseinstellung gewaehlt")
+p.add_argument("--szene9", action="store_true", help="nur das Feld der Farbauswahl in 4x: erst Light, dann Dark angeklickt, Kobalt gewaehlt")
 p.add_argument("--ziehen", action="store_true", help="nur: Fenster ueberall anfassbar, Bedienelemente ausgenommen")
 a = p.parse_args()
 s = Shooter(a)
@@ -199,6 +200,17 @@ def farbauswahl():
     sys.exit(1 if fehler else 0)
 
 
+def szene9():
+    s.m.run(DOC + "d.querySelector('.wl-foot .btn-primary').click(); await sleep(1500); return 1;")
+    for name, wort in (("hell", "Light"), ("dunkel", "Dark")):
+        r = s.m.run(DOC + """const v = d.querySelector('.wl-view:not(.out)'), b = [...v.querySelectorAll('.segmented button')].find(e => e.textContent.trim() == args[0]); b.click(); await sleep(2500); d.activeElement?.blur();
+          const k = [...v.querySelectorAll('.tint-card')], w = W(), o = w.gBrowser.selectedBrowser.getBoundingClientRect(), q = v.getBoundingClientRect(); await sleep(400);
+          return { an: b.classList.contains('active'), farbe: k.filter(e => e.classList.contains('active')).map(e => e.dataset.k), zahl: k.length, namen: k.map(e => e.textContent.trim()), box: { x: Math.floor(o.left + q.x), y: Math.floor(o.top + q.y), w: Math.ceil(q.width / 2) * 2, h: Math.ceil(q.height / 2) * 2 } };""", wort)
+        ok("%s gewaehlt, Kobalt, 13 Kacheln" % wort, r["an"] and r["farbe"] == ["kobalt"] and r["zahl"] == 13, r)
+        s.nah("farbwahl-%s-en" % name, r["box"], rand=16)
+    sys.exit(1 if fehler else 0)
+
+
 def warten():
     s.m.run("""for (let i = 0; i < 120; i++) { await sleep(150); if (settingsDoc()?.querySelector(".panel.welcome .wl-view")) break; } await sleep(900); return 1;""")
 
@@ -208,6 +220,8 @@ try:
     warten()
     f = s.m.run(FENSTER)
     ok("eigenes kleines Fenster", f["klein"] and f["b"] <= 760 and f["h"] <= 700, f)
+    if a.szene9:
+        szene9()
     if a.farben:
         farbauswahl()
     if a.ziehen:
