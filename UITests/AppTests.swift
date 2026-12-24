@@ -968,6 +968,18 @@ final class AppTests: XCTestCase {
     return data.prefix(3).map { CGFloat($0) / 255 }
   }
 
+  // Der Simulator zeichnet Seiten manchmal erst lange nach dem Laden. Wartet, bis der Punkt passt, und gibt die letzte Farbe zurueck.
+  private func colour(_ at: CGPoint, within limit: TimeInterval, _ fits: ([CGFloat]) -> Bool) -> [CGFloat] {
+    let begin = Date()
+    var c = colour(at)
+    while !fits(c), Date().timeIntervalSince(begin) < limit {
+      Thread.sleep(forTimeInterval: 2)
+      c = colour(at)
+    }
+    print("Ladezeit: Farbe \(c) nach \(Int(Date().timeIntervalSince(begun))) s")
+    return c
+  }
+
   // Startseite, Glas ueber der bunten Seite, Einklappen.
   private func padLeiste(_ look: String) throws {
     try onPad(.landscapeLeft)
@@ -988,12 +1000,9 @@ final class AppTests: XCTestCase {
     XCTAssertLessThan(fixed.width, 400, "Feld zu breit")
     XCTAssertGreaterThan(fixed.minX, 292)
     XCTAssertLessThan(need(app.buttons["menue"]).frame.maxX, 292, "Menue liegt nicht in der Seitenleiste")
-    Thread.sleep(forTimeInterval: 3)
-    shot("pad-quer-glas" + tag)
     // Neben dem Feld beginnt die Seite direkt unter der Uhrzeit, ohne Streifen in der Farbe des Browsers.
-    let strip = colour(CGPoint(x: page.width - 60, y: fixed.midY))
-    XCTAssertGreaterThan(strip[0], 0.7, "Leerer Streifen ueber der Seite")
-    XCTAssertLessThan(max(strip[1], strip[2]), 0.4, "Leerer Streifen ueber der Seite")
+    let strip = colour(CGPoint(x: page.width - 60, y: fixed.midY), within: 45) { $0[0] > 0.7 && max($0[1], $0[2]) < 0.4 }
+    shot("pad-quer-glas" + tag)
     app.buttons["seitenleiste"].tap()
     need(app.buttons["tabs"])
     waitGone(app.buttons["seitenleiste"])
@@ -1001,6 +1010,9 @@ final class AppTests: XCTestCase {
     shot("pad-quer-ohne-leiste" + tag)
     fixedField(fixed, "Suchleiste bewegt sich beim Einklappen")
     XCTAssertEqual(app.webViews.firstMatch.frame, page, "Seite verschiebt sich beim Einklappen")
+    // Erst hier, damit das Einklappen auch gemessen ist, wenn die Seite nicht gezeichnet wurde.
+    XCTAssertGreaterThan(strip[0], 0.7, "Leerer Streifen ueber der Seite")
+    XCTAssertLessThan(max(strip[1], strip[2]), 0.4, "Leerer Streifen ueber der Seite")
   }
 
   // Tabs als Karten, alle Tabs gross, Menue.
@@ -1272,12 +1284,13 @@ final class AppTests: XCTestCase {
       start(["LUNERA_COUNT": "2", "LUNERA_PAD": look, "LUNERA_LOOK": "light"])
       type(base + "/voll")
       need(text("Dunkle Fläche"))
-      Thread.sleep(forTimeInterval: 3)
-      shot("pad-bis-unten-" + look)
       let all = app.windows.firstMatch.frame
-      for y in [all.maxY - 3, all.maxY - 60] {
-        XCTAssertLessThan(colour(CGPoint(x: all.midX - 80, y: y)).max() ?? 1, 0.2, "Weisser Streifen unten, \(look), \(y)")
-      }
+      // Oben zuerst: Dort muss die Seite selbst gezeichnet sein, erst dann zaehlt der Rand.
+      let page = colour(CGPoint(x: all.midX - 80, y: all.maxY - 60), within: 30) { ($0.max() ?? 1) < 0.2 }
+      let edge = colour(CGPoint(x: all.midX - 80, y: all.maxY - 3), within: 30) { ($0.max() ?? 1) < 0.2 }
+      shot("pad-bis-unten-" + look)
+      XCTAssertLessThan(page.max() ?? 1, 0.2, "Seite nicht gezeichnet, \(look)")
+      XCTAssertLessThan(edge.max() ?? 1, 0.2, "Weisser Streifen unten, \(look)")
       app.terminate()
     }
   }

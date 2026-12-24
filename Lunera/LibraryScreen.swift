@@ -285,7 +285,7 @@ struct BookmarkEditor: View {
         .padding(.horizontal, 24).padding(.top, 12).padding(.bottom, 24)
       }
     }
-    .presentationDetents([.height(340), .top(GlassMode.on)])
+    .presentationDetents([.height(304), .top(GlassMode.on)])
     .modifier(SheetSurface(cover: .sheet))
   }
 
