@@ -172,6 +172,7 @@ struct TabsScreen: View {
         }
       }
       .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 12)
+      .background { Rolling() }
     }
     // Passt alles hinein, steht die Uebersicht fest.
     .scrollBounceBehavior(.basedOnSize)
@@ -217,10 +218,23 @@ struct SpaceMark: View {
   }
 }
 
-// Merkt sich, ob gerade gewischt wird, damit das Loslassen keinen Tab oeffnet.
+// Merkt sich, ob gerade gewischt oder gescrollt wird, damit das Loslassen keinen Tab oeffnet.
 final class Swipe {
+  // Zuletzt gescrollt, gilt fuer alle Karten. Ein sehr schneller Wisch kommt sonst als Tippen an.
+  static var rolled = Date.distantPast
   var on = false, last = Date.distantPast
-  var busy: Bool { on || Date().timeIntervalSince(last) < 0.3 }
+  var busy: Bool { on || Date().timeIntervalSince(max(last, Swipe.rolled)) < 0.3 }
+}
+
+// Liegt hinter den Karten und merkt, wenn sie scrollen.
+struct Rolling: View {
+  var body: some View {
+    GeometryReader { g in
+      let y: CGFloat = g.frame(in: .global).minY
+      Color.clear.onChange(of: y) { [y] now in if abs(now - y) > 1 { Swipe.rolled = Date() } }
+    }
+    .accessibilityHidden(true)
+  }
 }
 
 // Nach links wischen schliesst den Tab, ein kurzer Wisch reicht. Karte oder Zeile folgt dem Finger und fliegt hinaus.
@@ -232,7 +246,6 @@ struct SwipeAway: ViewModifier {
 
   private static let enough: CGFloat = 44, flick: CGFloat = 110
 
-  private static func flat(_ v: DragGesture.Value) -> Bool { abs(v.translation.width) > abs(v.translation.height) }
   // Nur nach links und deutlich waagerecht, sonst wird gescrollt.
   private static func left(_ v: DragGesture.Value) -> Bool { v.translation.width < 0 && abs(v.translation.width) > abs(v.translation.height) * 1.5 }
 
@@ -254,9 +267,9 @@ struct SwipeAway: ViewModifier {
     // Auf dem Bildschirm gemessen, denn beim Scrollen wandert die Karte mit dem Finger mit.
     DragGesture(minimumDistance: 12, coordinateSpace: .global)
       .updating($pull) { v, state, _ in if state != 0 || Self.left(v) { state = min(-0.1, v.translation.width) } }
-      .onChanged { v in if Self.flat(v) { swipe.last = Date() } }
+      .onChanged { _ in swipe.last = Date() }
       .onEnded { v in
-        if Self.flat(v) { swipe.last = Date() }
+        swipe.last = Date()
         guard thrown == 0, Self.left(v), v.translation.width < -Self.enough || v.predictedEndTranslation.width < -Self.flick else { return }
         if still { return close() }
         withAnimation(.easeOut(duration: 0.14)) { thrown = -260 }

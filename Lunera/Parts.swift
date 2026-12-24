@@ -154,6 +154,7 @@ private final class EvenSegments: UISegmentedControl {
 
 private struct SegmentControl: UIViewRepresentable {
   @Environment(\.palette) private var p
+  @Environment(\.colorScheme) private var scheme
   @Environment(\.dynamicTypeSize) private var typeSize
   let titles: [String], index: Int
   let pick: (Int) -> Void
@@ -185,7 +186,8 @@ private struct SegmentControl: UIViewRepresentable {
     if c.selectedSegmentIndex != index { c.selectedSegmentIndex = index }
     c.full = min(18, UIFontMetrics.default.scaledValue(for: 14))
     c.plain = UIColor(p.text2)
-    c.chosen = UIColor(p.text)
+    // Das Glas unter dem gewaehlten Feld ist im Dunkeln recht hell, dort zaehlt jeder Kontrast.
+    c.chosen = GlassMode.on && scheme == .dark ? .white : UIColor(p.text)
     c.fit()
     if !GlassMode.on {
       c.backgroundColor = UIColor(p.field)

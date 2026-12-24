@@ -722,6 +722,7 @@ struct SideBar: View {
         }
       }
       .padding(3)
+      .background { Rolling() }
     }
     .scrollBounceBehavior(.basedOnSize)
     .padding(.horizontal, -3)
