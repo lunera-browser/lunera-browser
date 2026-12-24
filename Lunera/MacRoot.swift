@@ -220,7 +220,7 @@ private struct MacPage: View {
     out.append(UIMenu(options: .displayInline, children: [
       UIAction(title: s.t("Lesezeichen", "Bookmarks")) { _ in panel = .bookmarks },
       UIAction(title: s.t("Verlauf", "History")) { _ in panel = .history },
-      UIAction(title: "Downloads") { _ in panel = .downloads },
+      UIAction(title: s.t("Downloads", "Downloads")) { _ in panel = .downloads },
       UIAction(title: s.t("Einstellungen", "Settings")) { _ in panel = .settings },
     ]))
     return out
@@ -296,11 +296,13 @@ private struct MacSidebar: View {
             .accessibilityLabel(browser.name(sp))
             .contextMenu { Button(s.t("Bearbeiten …", "Edit …")) { editing = sp } }
           }
-          Button { editing = Space() } label: {
-            Icon("plus", size: 18).foregroundStyle(p.text2).frame(width: 40, height: 36).contentShape(Rectangle())
+          if browser.roomForSpace {
+            Button { editing = Space() } label: {
+              Icon("plus", size: 18).foregroundStyle(p.text2).frame(width: 40, height: 36).contentShape(Rectangle())
+            }
+            .buttonStyle(Press())
+            .accessibilityLabel(s.t("Neuer Space", "New space"))
           }
-          .buttonStyle(Press())
-          .accessibilityLabel(s.t("Neuer Space", "New space"))
         }
         .padding(8)
       }

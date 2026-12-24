@@ -144,10 +144,14 @@ final class Settings: ObservableObject {
   @Published var blockTrackers: Bool { didSet { store.set(blockTrackers, forKey: "blockTrackers") } }
   @Published var allowedHosts: [String] { didSet { store.set(allowedHosts, forKey: "allowedHosts") } }
 
-  init(store: UserDefaults) {
+  // fresh: Lunera ist zum ersten Mal auf dem Geraet.
+  init(store: UserDefaults, fresh: Bool = false) {
     self.store = store
     look = Look(rawValue: store.string(forKey: "look") ?? "") ?? .auto
-    tint = Tint(rawValue: store.string(forKey: "tint") ?? "") ?? .sturm
+    // Der fruehere Standard wurde nie gespeichert. Wer Lunera schon hat, behaelt ihn deshalb.
+    let tone = Tint(rawValue: store.string(forKey: "tint") ?? "") ?? (fresh ? .fjord : .sturm)
+    tint = tone
+    store.set(tone.rawValue, forKey: "tint")
     // Frueher gab es nur eine eigene Farbe, sie bleibt die erste.
     let first = store.object(forKey: "ownColor") as? Int ?? Settings.ownStart
     let saved = (store.array(forKey: "ownColors") as? [Int] ?? []).prefix(Settings.ownLimit)

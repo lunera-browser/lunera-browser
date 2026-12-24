@@ -40,7 +40,8 @@ final class AppState: ObservableObject {
   let settings: Settings, store: Store, icons: SiteIcons, browser: Browser
 
   init(defaults: UserDefaults, directory: URL, caches: URL, dataStore: WKWebsiteDataStore, prepare: (Settings, Store) -> Void = { _, _ in }) {
-    let settings = Settings(store: defaults)
+    // Den Ordner legt gleich der Store an, auch in allen frueheren Fassungen.
+    let settings = Settings(store: defaults, fresh: !FileManager.default.fileExists(atPath: directory.path))
     let store = Store(directory: directory)
     prepare(settings, store)
     let icons = SiteIcons(directory: caches)

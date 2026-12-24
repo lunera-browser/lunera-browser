@@ -614,7 +614,7 @@ extension Tab: WKUIDelegate {
   func webView(_ w: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo,
                completionHandler: @escaping @MainActor @Sendable () -> Void) {
     dialog(message, { a in
-      a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler() })
+      a.addAction(UIAlertAction(title: browser.settings.t("OK", "OK"), style: .default) { _ in completionHandler() })
     }, fallback: { completionHandler() })
   }
 
@@ -622,7 +622,7 @@ extension Tab: WKUIDelegate {
                completionHandler: @escaping @MainActor @Sendable (Bool) -> Void) {
     dialog(message, { a in
       a.addAction(UIAlertAction(title: browser.settings.t("Abbrechen", "Cancel"), style: .cancel) { _ in completionHandler(false) })
-      a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
+      a.addAction(UIAlertAction(title: browser.settings.t("OK", "OK"), style: .default) { _ in completionHandler(true) })
     }, fallback: { completionHandler(false) })
   }
 
@@ -631,7 +631,7 @@ extension Tab: WKUIDelegate {
     dialog(prompt, { a in
       a.addTextField { $0.text = defaultText }
       a.addAction(UIAlertAction(title: browser.settings.t("Abbrechen", "Cancel"), style: .cancel) { _ in completionHandler(nil) })
-      a.addAction(UIAlertAction(title: "OK", style: .default) { [weak a] _ in completionHandler(a?.textFields?.first?.text) })
+      a.addAction(UIAlertAction(title: browser.settings.t("OK", "OK"), style: .default) { [weak a] _ in completionHandler(a?.textFields?.first?.text) })
     }, fallback: { completionHandler(nil) })
   }
 
