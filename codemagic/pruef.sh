@@ -82,7 +82,8 @@ case "$1" in
     echo "$SHA  $W/neu.dmg" | shasum -a 256 -c - || exit 1
     raus "$W/neu.dmg" "$W/neu" || exit 1
     curl -fsSL --retry 3 --max-time 240 -o "$W/alt.dmg" "$VON_ALT" && echo "$SHA_ALT  $W/alt.dmg" | shasum -a 256 -c - && raus "$W/alt.dmg" "$W/alt" || echo "NICHT GEPRUEFT update: altes Lunera nicht geladen" | tee -a "$E/kurz.txt"
-    teil datei 180 bash codemagic/pruef.sh _datei ;;
+    [ -n "${NUR_LADEN:-}" ] || teil datei 180 bash codemagic/pruef.sh _datei ;;
+  schluessel) teil schluessel 420 bash "$L/schluessel.sh" "$(bin "$APP_ALT")" "$(bin "$APP")" "$W/schluessel"; grep -hE "^(ERGEBNIS|STAND|KONSOLE)|keychainsecret|Zustand" "$W/schluessel/protokoll.txt" | tee -a "$E/kurz.txt" ;;
   _symbol) symbol ;;
   # Frisch gepackte DMG aus demselben Lauf
   fertig)
