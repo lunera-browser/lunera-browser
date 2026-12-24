@@ -180,7 +180,7 @@ struct CurveBar<Content: View>: View {
           if k.line > 0 {
             // Der Rand ist durchscheinend, darunter liegt deshalb der Grund.
             CurveLine(radius: k.radius + k.line, width: 4, flip: flip).stroke(p.bg, lineWidth: 4)
-            CurveLine(radius: k.radius + k.line, width: 4, flip: flip).stroke(p.edge, lineWidth: 4)
+            CurveLine(radius: k.radius + k.line, width: 4, flip: flip).stroke(p.seam, lineWidth: 4)
           }
           if loading {
             LoadLine(radius: k.radius + k.line, flip: flip)

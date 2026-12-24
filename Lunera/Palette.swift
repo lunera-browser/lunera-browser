@@ -118,8 +118,10 @@ struct Palette {
   // Grund der Startseite, mit mehreren eigenen Farben ein Verlauf.
   let grounds: [Pair]
 
-  // Nur Kobalt: Ende des leichten Verlaufs hinter den Sternen und die Linie um die Seitenleiste auf der Startseite.
+  // Nur Kobalt: Ende des leichten Verlaufs hinter den Sternen und die feine Linie davor.
   let fadePair, seamPair: Pair?
+  // Linie der Kurve. Die Kante allein waere auf dem Verlauf kaum zu sehen.
+  var seam: Color { seamPair?.color ?? edge }
 
   let bg, surface, strong, field, raised, edge, text, text2, text3, accent, mark, danger: Color
 

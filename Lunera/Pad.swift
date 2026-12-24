@@ -872,7 +872,7 @@ struct CornerPanel: View {
           .background {
             ZStack {
               CurveLine(radius: 78, width: 4, flip: left).stroke(p.bg, lineWidth: 4)
-              CurveLine(radius: 78, width: 4, flip: left).stroke(p.edge, lineWidth: 4)
+              CurveLine(radius: 78, width: 4, flip: left).stroke(p.seam, lineWidth: 4)
             }
             .padding(.top, -14).padding(left ? .trailing : .leading, -14)
             .accessibilityHidden(true)
