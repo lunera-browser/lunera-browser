@@ -1,0 +1,102 @@
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-24 22:49:22.027 system_profiler[1513:7739] Device PreExisted [00000001000002e9] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 22:49:43 System ==
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 22:49:43 Datei ==
+-rw-r--r--  1 runner  staff  152439423 Dec 24 22:48 /Users/runner/Downloads/Lunera-0.9.4-macos-universal.dmg
+0f07f1883980d92a03edd1f9977603b2ce76895c8e92a8568535686f4bddb488  /Users/runner/Downloads/Lunera-0.9.4-macos-universal.dmg
+verified   CRC32 $31136E04
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.4-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.28048049632692446
+Format: ULMO
+
+== 22:49:56 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 22:50:15 update95 mit 0.9.4 ==
+/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.T4e3yuIN0J/0.9.2.dmg: OK
+/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.T4e3yuIN0J/0.9.4.dmg: OK
+
+== 22:51:35 von-094
+ok   Update: alte Version               0.9.4 (0 s)
+ok   Update: Daten anlegen              Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt, Vorschlag nach 2.2 s (89 s)
+ok   Update: altes Lunera beenden       Code 0 (0 s)
+ok   Update: erster Start, Version      0.9.4 (0 s)
+ok   Update: erster Start, Daten        Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+ok   Update: erster Start, Farbton      vorher ['kobalt', 'kurven'], nachher ['kobalt', 'kurven'] (0 s)
+ok   Update: erster Start, Vault offen  beim Start gesperrt False; Dateien ['key-store.dat'], eigener Name False, Namen 0, Eintrag lesbar True (0 s)
+ok   Update: Eintrag lesbar             ['S Stadtbibliothek ausweis-2041'] (8 s)
+ok   Update: Ausfuellen                 alter Eintrag fuellt die Anmeldeseite aus (11 s)
+ok   Update: erster Start, Beenden      Code 0 (1 s)
+ok   Update: zweiter Start, Version     0.9.4 (0 s)
+ok   Update: zweiter Start, Daten       Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+ok   Update: zweiter Start, Farbton     vorher ['kobalt', 'kurven'], nachher ['kobalt', 'kurven'] (0 s)
+ok   Update: zweiter Start, Vault offen beim Start gesperrt False; Dateien ['key-store.dat'], eigener Name False, Namen 0, Eintrag lesbar True (0 s)
+ok   Update: zweiter Start, Beenden     Code 0 (0 s)
+ok   Update: dritter Start, Version     0.9.4 (0 s)
+ok   Update: dritter Start, Daten       Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+ok   Update: dritter Start, Farbton     vorher ['kobalt', 'kurven'], nachher ['kobalt', 'kurven'] (0 s)
+ok   Update: dritter Start, Vault offen beim Start gesperrt False; Dateien ['key-store.dat'], eigener Name False, Namen 0, Eintrag lesbar True (0 s)
+ok   Update: dritter Start, Beenden     Code 0 (0 s)
+Update: 20 von 20 bestanden 
+ERGEBNIS von-094: bestanden, 171 s
+
+== 22:54:26 von-092
+ok   Update: alte Version               0.9.2 (0 s)
+ok   Update: Daten anlegen              Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.8 s (57 s)
+ok   Update: altes Lunera beenden       Code 0 (0 s)
+ok   Update: erster Start, Version      0.9.4 (0 s)
+NEIN Update: erster Start, Daten        Lesezeichen Update-Probe, Kachel da True, Konto da False, nach Passwort gesperrt None, Eintraege 1 (beim Start gesperrt: None) (0 s)
+ok   Update: erster Start, Farbton      vorher ['sturm', 'kurven'], nachher ['sturm', 'kurven'] (0 s)
+NEIN Update: erster Start, Vault offen  Fehler: WebDriver:ExecuteAsyncScript: Timed out after 150000 ms (152 s)
+NEIN Update: Eintrag lesbar             [] (23 s)
+NEIN Update: Ausfuellen                 Fehler: Nicht gefunden: .panel .item (27 s)
+/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/update95.sh: line 7:  7402 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$@"
+ERGEBNIS von-092: nicht bestanden (142), 330 s
+
+== 22:59:56 ueber-094
+ok   Update: alte Version               0.9.2 (0 s)
+NEIN Update: Daten anlegen              Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: Nicht gefunden: .panel .item; Fenster aktiv: False; Feld: username; Vault: lunera-vault-ui () (58 s)
+ok   Update: altes Lunera beenden       Code 0 (0 s)
+NEIN Update: Zwischenfassung, Daten     Lesezeichen Update-Probe, Kachel da True, Konto da False, nach Passwort gesperrt None, Eintraege 1 (beim Start gesperrt: None) (0 s)
+NEIN Update: Zwischenfassung, Beenden   Fehler: Command '['/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.T4e3yuIN0J/0.9.4/Lunera.app/Contents/MacOS/lumen', '-profile', '/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.T4e3yuIN0J/work-ueber-094/p/profil', '-no-remote', '-new-instance', '-marionette', '-remote-allow-system-access']' timed out after 40 seconds (40 s)
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/mac_update.py", line 115, in <module>
+    c.restart_same()
+    ~~~~~~~~~~~~~~^^
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/verify.py", line 524, in restart_same
+    Shooter.start(self)
+    ~~~~~~~~~~~~~^^^^^^
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 216, in start
+    self.m = Marionette(port, self.proc)
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 84, in __init__
+    raise RuntimeError("Marionette nicht erreichbar: %s" % last)
+RuntimeError: Marionette nicht erreichbar: [Errno 61] Connection refused
+ERGEBNIS ueber-094: nicht bestanden (1), 282 s
+
+== 23:04:38 neu
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (72 s)
+STAND nach dem Anlegen: Version 0.9.4, angemeldet True, gesperrt False, Eintrag im Schluesselbund True, Datei ['key-store.dat']
+STAND nach Neustart 1: Version 0.9.4, angemeldet True, gesperrt False, Eintrag im Schluesselbund True, Datei ['key-store.dat']
+STAND nach Neustart 2: Version 0.9.4, angemeldet True, gesperrt True, Eintrag im Schluesselbund False, Datei keine
+ok   Neustart                           beim Schliessen sperren False: beendet nach 0.9 s, Code 0, Lesezeichen da True, Konto da True, gesperrt False, Eintraege 1; beim Schliessen sperren True: beendet nach 0.5 s, Code 0, Lesezeichen da True, Konto da True, gesperrt True, Eintraege 1 (25 s)
+ERGEBNIS neu: bestanden, 114 s
+Ende: 1
