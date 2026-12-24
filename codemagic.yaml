@@ -149,7 +149,7 @@ workflows:
     environment:
       xcode: "26.6"
       vars:
-        VON: "https://download.lunera.lu"
+        VON: "https://raw.githubusercontent.com/lunera-browser/lunera-browser/mac-teile-0.9.4"
     scripts:
       - name: Uebersetzte Teile laden, Pruefsummen
         script: bash codemagic/pack.sh holen
