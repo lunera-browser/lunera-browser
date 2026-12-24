@@ -316,7 +316,7 @@ struct TabRow: View {
         }
       }
       .buttonStyle(.plain)
-      .accessibilityValue(tab.sounding ? s.t("Ton läuft", "Playing sound") : "")
+      .accessibilityValue(tab.sounding ? s.t("Spielt Ton", "Playing sound") : "")
       .accessibilityAddTraits(selected ? .isSelected : [])
       Button { if !swipe.busy { close() } } label: {
         Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
@@ -369,7 +369,7 @@ struct TabTile: View {
     }
     .buttonStyle(.plain)
     .accessibilityLabel([title, Address.display(tab.url)].filter { !$0.isEmpty }.joined(separator: ", "))
-    .accessibilityValue(tab.sounding ? s.t("Ton läuft", "Playing sound") : "")
+    .accessibilityValue(tab.sounding ? s.t("Spielt Ton", "Playing sound") : "")
     .accessibilityAddTraits(selected ? .isSelected : [])
     .overlay(alignment: .topTrailing) {
       Button { if !swipe.busy { close() } } label: {
