@@ -1,4 +1,6 @@
+import Combine
 import SwiftUI
+import UIKit
 
 // Steht immer oben neben dem Schliessen. Schaltet Inkognito ein und aus, offene private Tabs warten solange.
 struct PrivateButton: View {
@@ -220,21 +222,37 @@ struct SpaceMark: View {
 
 // Merkt sich, ob gerade gewischt oder gescrollt wird, damit das Loslassen keinen Tab oeffnet.
 final class Swipe {
-  // Zuletzt gescrollt, gilt fuer alle Karten. Ein sehr schneller Wisch kommt sonst als Tippen an.
+  // Zuletzt mit dem Finger gescrollt, gilt fuer alle Karten. Ein sehr schneller Wisch kommt sonst als Tippen an.
   static var rolled = Date.distantPast
   var on = false, last = Date.distantPast
   var busy: Bool { on || Date().timeIntervalSince(max(last, Swipe.rolled)) < 0.3 }
 }
 
-// Liegt hinter den Karten und merkt, wenn sie scrollen.
-struct Rolling: View {
-  var body: some View {
-    GeometryReader { g in
-      let y: CGFloat = g.frame(in: .global).minY
-      Color.clear.onChange(of: y) { [y] now in if abs(now - y) > 1 { Swipe.rolled = Date() } }
+// Liegt hinter den Karten und merkt, wenn der Finger sie scrollt. Rutschen sie von selbst nach, bleibt alles bedienbar.
+struct Rolling: UIViewRepresentable {
+  final class Probe: UIView {
+    private var watch: AnyCancellable?
+
+    override func didMoveToWindow() {
+      super.didMoveToWindow()
+      watch = nil
+      guard window != nil else { return }
+      var v = superview
+      while let now = v, !(now is UIScrollView) { v = now.superview }
+      guard let scroll = v as? UIScrollView else { return }
+      watch = scroll.publisher(for: \.contentOffset).dropFirst().sink { [weak scroll] _ in
+        if let scroll, scroll.isDragging { Swipe.rolled = Date() }
+      }
     }
-    .accessibilityHidden(true)
   }
+
+  func makeUIView(context: Context) -> Probe {
+    let v = Probe()
+    v.isUserInteractionEnabled = false
+    return v
+  }
+
+  func updateUIView(_ v: Probe, context: Context) {}
 }
 
 // Nach links wischen schliesst den Tab, ein kurzer Wisch reicht. Karte oder Zeile folgt dem Finger und fliegt hinaus.
