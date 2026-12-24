@@ -1,5 +1,6 @@
 #if DEBUG
 import Foundation
+import UIKit
 import WebKit
 
 @MainActor
@@ -25,11 +26,43 @@ enum Demo {
       if let l = env["LUNERA_GLASS"].flatMap(Double.init) { defaults.set(l, forKey: "glass") }
       if env["LUNERA_TOP"] == "wide" { defaults.set(true, forKey: "topWide") }
     }
+    if let path = env["LUNERA_TRACE"] { trace(path) }
     let count = Int(env["LUNERA_COUNT"] ?? "0") ?? 0
     return AppState(defaults: defaults, directory: dir, caches: dir.appendingPathComponent("symbole"), dataStore: .nonPersistent()) { _, store in
       if !keep, env["LUNERA_FILM"] == "1" { return film(store) }
       guard !keep, count > 0 else { return }
       seed(store, count, spaces: Int(env["LUNERA_SPACES"] ?? "0") ?? 0, links: Int(env["LUNERA_LINKS"] ?? "8") ?? 8)
+    }
+  }
+
+  // Schreibt alle 5 Sekunden, welche Bewegungen noch laufen. Kommt die App nicht zur Ruhe, steht hier der Grund.
+  private static func trace(_ path: String) {
+    try? "".write(toFile: path, atomically: true, encoding: .utf8)
+    let begin = Date()
+    Task { @MainActor in
+      while true {
+        try? await Task.sleep(nanoseconds: 5_000_000_000)
+        var found: [String] = []
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+          for w in scene.windows { moving(w.layer, "\(type(of: w))", &found) }
+        }
+        let line = "\(Int(Date().timeIntervalSince(begin))) s: " + (found.isEmpty ? "ruhig" : found.prefix(6).joined(separator: " | ")) + "\n"
+        guard let h = FileHandle(forWritingAtPath: path) else { continue }
+        h.seekToEndOfFile()
+        h.write(Data(line.utf8))
+        try? h.close()
+      }
+    }
+  }
+
+  private static func moving(_ layer: CALayer, _ way: String, _ found: inout [String]) {
+    for key in layer.animationKeys() ?? [] {
+      guard let a = layer.animation(forKey: key) else { continue }
+      found.append("\(way) \(key) \(type(of: a)) Dauer \(a.duration) mal \(a.repeatCount) bleibt \(!a.isRemovedOnCompletion)")
+    }
+    for l in layer.sublayers ?? [] {
+      let name = l.delegate.map { "\(type(of: $0))" } ?? "\(type(of: l))"
+      moving(l, String((way + ">" + String(name.prefix(60))).suffix(160)), &found)
     }
   }
 
