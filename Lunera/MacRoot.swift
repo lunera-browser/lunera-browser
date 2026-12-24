@@ -210,9 +210,9 @@ private struct MacPage: View {
         UIAction(title: s.t("Auf der Seite suchen", "Find on page")) { _ in tab.find() },
       ]
       if s.blockAds || s.blockTrackers {
-        let allowed = browser.isAllowed(url)
+        let allowed = browser.isAllowed(url, in: tab)
         page.append(UIAction(title: allowed ? s.t("Werbeblocker hier einschalten", "Turn ad blocker on here") : s.t("Werbeblocker hier ausschalten", "Turn ad blocker off here")) { _ in
-          browser.setAllowed(!allowed, for: url)
+          browser.setAllowed(!allowed, for: url, in: tab)
         })
       }
       out.append(UIMenu(options: .displayInline, children: page))

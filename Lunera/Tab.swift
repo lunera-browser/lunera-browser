@@ -181,6 +181,17 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     browser.persist()
   }
 
+  // Regeln des Werbeblockers passend zur Seite.
+  func fitRules(for u: URL? = nil) {
+    guard let w = view else { return }
+    browser.blocker.attach(to: w.configuration.userContentController, spare: browser.isSpared(u ?? w.url ?? url, in: self))
+  }
+
+  // Nur private Ausnahmen haengen an der Seite, sonst passen die Regeln immer.
+  private func refitRules(for u: URL? = nil) {
+    if isPrivate, !browser.privateHosts.isEmpty { fitRules(for: u) }
+  }
+
   private func start(_ u: URL) {
     pending = u
     loading = true
@@ -188,7 +199,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     browser.blocker.whenReady { [weak self] in
       guard let self, self.pending == u, let w = self.view else { return }
       self.pending = nil
-      self.browser.blocker.attach(to: w.configuration.userContentController)
+      self.fitRules(for: u)
       Marks.add("Anfrage an WebKit")
       w.load(URLRequest(url: u))
     }
@@ -270,7 +281,10 @@ extension Tab: WKNavigationDelegate {
     #endif
     guard let u = action.request.url, let scheme = u.scheme?.lowercased() else { return decisionHandler(.cancel, preferences) }
     if action.shouldPerformDownload { return decisionHandler(.download, preferences) }
-    if ["http", "https", "about", "data", "blob"].contains(scheme) { return decisionHandler(.allow, preferences) }
+    if ["http", "https", "about", "data", "blob"].contains(scheme) {
+      if action.targetFrame?.isMainFrame == true { refitRules(for: u) }
+      return decisionHandler(.allow, preferences)
+    }
     decisionHandler(.cancel, preferences)
     if scheme != "javascript", scheme != "file", action.navigationType == .linkActivated || action.targetFrame?.isMainFrame == true {
       browser.askExternal(u, from: Address.display(w.url))
@@ -304,6 +318,7 @@ extension Tab: WKNavigationDelegate {
     crown?.begin(w.url)
     dusk.begin()
     guard let u = w.url else { return }
+    refitRules(for: u)
     // Eine andere Seite kann dieses Fenster leeren und selbst fuellen. Dann darf die alte Adresse nicht stehen bleiben.
     if u == Tab.blank {
       url = u
@@ -328,7 +343,11 @@ extension Tab: WKNavigationDelegate {
     #endif
   }
 
-  func webView(_ w: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { failed(error) }
+  func webView(_ w: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+    // Die bisherige Seite steht weiter da.
+    refitRules()
+    failed(error)
+  }
   func webView(_ w: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { failed(error) }
 
   func webView(_ w: WKWebView, didReceive challenge: URLAuthenticationChallenge,

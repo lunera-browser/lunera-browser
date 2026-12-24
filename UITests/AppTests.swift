@@ -751,6 +751,31 @@ final class AppTests: XCTestCase {
     need(text("Werbung blockiert"), 30)
   }
 
+  // Eine private Ausnahme wirkt sofort, steht nicht in den Einstellungen und gilt danach nirgends mehr.
+  func testWerbeblockerPrivat() {
+    start()
+    menu("Neuer privater Tab")
+    needPrivate()
+    type(base + "/werbung")
+    need(text("Werbung blockiert"), 30)
+    menu("Werbeblocker hier ausschalten")
+    need(text("Werbung geladen"), 30)
+    need(text("Tracker geladen"), 30)
+    shot("werbeblocker-privat-aus")
+    menu("Einstellungen")
+    _ = reach(app.buttons["Verlauf, Cookies und Cache löschen …"])
+    XCTAssertFalse(app.buttons["Ausnahme entfernen"].exists, "Private Ausnahme steht in den Einstellungen")
+    close(); waitClosed()
+    need(app.buttons["tabs"]).tap()
+    need(app.staticTexts["1 privater Tab"])
+    app.buttons["Tab schließen"].firstMatch.tap()
+    need(app.staticTexts["1 Tab"])
+    close(); waitClosed()
+    type(base + "/werbung")
+    need(text("Werbung blockiert"), 30)
+    need(text("Tracker blockiert"), 30)
+  }
+
   func testSpacesUndNeustart() {
     start()
     type(base + "/artikel")

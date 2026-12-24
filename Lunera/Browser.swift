@@ -17,6 +17,8 @@ final class Browser: ObservableObject {
   static let privateID = "#privat"
   // Lebt nur, solange private Tabs offen sind, und wird nie gespeichert.
   private var privateStore: WKWebsiteDataStore?
+  // Ausnahmen vom Werbeblocker aus privaten Tabs. Auch die gebauten Regeln liegen auf dem Geraet, deshalb stehen sie dort nicht drin.
+  @Published private(set) var privateHosts: Set<String> = []
   private var lastSpace: String
   private var profiles: [UUID: WKWebsiteDataStore] = [:]
   private var warm: WKWebView?
@@ -92,6 +94,7 @@ final class Browser: ObservableObject {
   private func ensureTab() {
     if tabs(in: Browser.privateID).isEmpty {
       privateStore = nil
+      if !privateHosts.isEmpty { privateHosts = [] }
       if isPrivate { spaceID = lastSpace }
     }
     if spaceTabs.isEmpty {
@@ -326,20 +329,34 @@ final class Browser: ObservableObject {
   func refreshBlocker(reload: Bool) {
     blocker.rebuild(settings) { [weak self] in
       guard let self else { return }
-      for t in self.tabs { if let v = t.view { self.blocker.attach(to: v.configuration.userContentController) } }
+      self.tabs.forEach { $0.fitRules() }
       if reload { self.current?.reload() }
     }
   }
 
   func applyPageText() { tabs.compactMap(\.view).forEach(watcher.resize) }
 
-  func isAllowed(_ url: URL?) -> Bool {
+  func isAllowed(_ url: URL?, in tab: Tab) -> Bool {
     guard let h = BlockRules.cleanHost(url?.host) else { return false }
-    return settings.allowedHosts.contains(h)
+    return settings.allowedHosts.contains(h) || (tab.isPrivate && privateHosts.contains(h))
   }
 
-  func setAllowed(_ on: Bool, for url: URL?) {
+  // Gilt wie eine gespeicherte Ausnahme auch fuer Unterseiten wie m.example.org.
+  func isSpared(_ url: URL?, in tab: Tab) -> Bool {
+    guard tab.isPrivate, !privateHosts.isEmpty, let h = BlockRules.cleanHost(url?.host) else { return false }
+    return privateHosts.contains { h == $0 || h.hasSuffix("." + $0) }
+  }
+
+  func setAllowed(_ on: Bool, for url: URL?, in tab: Tab) {
     guard let h = BlockRules.cleanHost(url?.host) else { return }
+    if tab.isPrivate {
+      if on { privateHosts.insert(h) } else { privateHosts.remove(h) }
+      if on || !settings.allowedHosts.contains(h) {
+        tabs.filter(\.isPrivate).forEach { $0.fitRules() }
+        tab.reload()
+        return
+      }
+    }
     settings.allowedHosts.removeAll { $0 == h }
     if on { settings.allowedHosts.append(h) }
     refreshBlocker(reload: true)

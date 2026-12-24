@@ -176,8 +176,9 @@ final class Blocker: ObservableObject {
     release()
   }
 
-  func attach(to c: WKUserContentController) {
+  // spare: Diese Seite ist ausgenommen, sie laedt ohne Regeln.
+  func attach(to c: WKUserContentController, spare: Bool = false) {
     c.removeAllContentRuleLists()
-    if let list { c.add(list) }
+    if !spare, let list { c.add(list) }
   }
 }

@@ -50,9 +50,9 @@ struct MenuSheet: View {
             tab.setDesktop(!tab.desktop)
           }
           if s.blockAds || s.blockTrackers, BlockRules.cleanHost(url.host) != nil {
-            let allowed = browser.isAllowed(url)
+            let allowed = browser.isAllowed(url, in: tab)
             row("shield", allowed ? s.t("Werbeblocker hier einschalten", "Turn ad blocker on here") : s.t("Werbeblocker hier ausschalten", "Turn ad blocker off here")) {
-              browser.setAllowed(!allowed, for: url)
+              browser.setAllowed(!allowed, for: url, in: tab)
             }
           }
         }

@@ -653,6 +653,56 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(b.tabs.count, 2)
   }
 
+  // Eine Ausnahme vom Werbeblocker aus einem privaten Tab steht nirgends auf dem Geraet und endet mit dem letzten privaten Tab.
+  func testPrivateAusnahme() throws {
+    let suite = UserDefaults(suiteName: "lunera-test")!
+    suite.removePersistentDomain(forName: "lunera-test")
+    let app = AppState(defaults: suite, directory: dir, caches: dir.appendingPathComponent("i"), dataStore: .nonPersistent())
+    let b = app.browser, normal = b.current!
+    let page = URL(string: "https://www.geheim.example/a")!, sub = URL(string: "https://m.geheim.example/")!, other = URL(string: "https://ungeheim.example/")!
+    b.newPrivateTab()
+    let first = b.current!
+    b.newPrivateTab()
+    let second = b.current!
+    b.setAllowed(true, for: page, in: first)
+    for t in [first, second] {
+      XCTAssertTrue(b.isAllowed(page, in: t))
+      XCTAssertTrue(b.isSpared(page, in: t))
+      XCTAssertTrue(b.isSpared(sub, in: t))
+      XCTAssertFalse(b.isSpared(other, in: t))
+      XCTAssertFalse(b.isSpared(nil, in: t))
+    }
+    XCTAssertFalse(b.isAllowed(page, in: normal), "Private Ausnahme gilt in normalen Tabs")
+    XCTAssertFalse(b.isSpared(page, in: normal))
+    XCTAssertEqual(b.settings.allowedHosts, [])
+    b.persist()
+    app.store.flush()
+    XCTAssertFalse("\(suite.persistentDomain(forName: "lunera-test") ?? [:])".contains("geheim"), "Private Ausnahme in den Einstellungen")
+    for case let f as URL in FileManager.default.enumerator(at: dir, includingPropertiesForKeys: nil) ?? .init() {
+      let text = (try? Data(contentsOf: f)).map { String(decoding: $0, as: UTF8.self) } ?? ""
+      XCTAssertFalse(text.contains("geheim"), "Private Ausnahme in \(f.lastPathComponent)")
+    }
+    b.setAllowed(false, for: page, in: second)
+    XCTAssertFalse(b.isAllowed(page, in: first))
+    b.setAllowed(true, for: page, in: first)
+    b.close(first)
+    XCTAssertTrue(b.isAllowed(page, in: second), "Ausnahme endet vor dem letzten privaten Tab")
+    b.close(second)
+    XCTAssertTrue(b.privateHosts.isEmpty)
+    b.newPrivateTab()
+    XCTAssertFalse(b.isAllowed(page, in: b.current!), "Ausnahme ueberlebt den letzten privaten Tab")
+    b.setAllowed(true, for: page, in: b.current!)
+    b.closePrivate()
+    XCTAssertTrue(b.privateHosts.isEmpty)
+    // Normale Ausnahmen bleiben gespeichert und gelten auch privat.
+    b.setAllowed(true, for: page, in: normal)
+    XCTAssertEqual(b.settings.allowedHosts, ["geheim.example"])
+    b.newPrivateTab()
+    XCTAssertTrue(b.isAllowed(page, in: b.current!))
+    b.setAllowed(false, for: page, in: b.current!)
+    XCTAssertEqual(b.settings.allowedHosts, [])
+  }
+
   // Jeder Druck auf Plus oeffnet einen weiteren Tab, auch wenn schon leere da sind.
   func testNeueTabs() {
     let suite = UserDefaults(suiteName: "lunera-test")!
