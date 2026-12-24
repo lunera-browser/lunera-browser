@@ -36,6 +36,91 @@ const lazy = XPCOMUtils.declareLazy({
  * search engines and returns the applicable engines depending
  * on their region + locale.
  */
+// Lumen: DuckDuckGo is the default search engine and AI search engines are
+// left out, also after remote updates.
+const LUMEN_REMOVED_ENGINES = ["perplexity"];
+
+// Lumen: keine Partnercodes und keine Mozilla Kennungen in den Such URLs
+// (z. B. DuckDuckGo t=ffab, Google client=firefox-b-d, Bing pc=MOZI).
+// Nur die Such URL, Vorschlags URLs bleiben (Google braucht dort client=firefox fuer das Format).
+const LUMEN_PARTNER_PARAM = /\{partnerCode\}|moz|firefox|^ff$|^ffsr$/i;
+const LUMEN_PARTNER_NAME = /^(mozhint|FF-SearchBox)$/i;
+function lumenStripPartner(node) {
+  if (!node || typeof node != "object") {
+    return node;
+  }
+  if (Array.isArray(node)) {
+    node.forEach(lumenStripPartner);
+    return node;
+  }
+  if ("partnerCode" in node) {
+    node.partnerCode = "";
+  }
+  let search = node.urls?.search;
+  if (Array.isArray(search?.params)) {
+    search.params = search.params.filter(
+      p =>
+        !LUMEN_PARTNER_NAME.test(p.name || "") &&
+        !(typeof p.value == "string" && LUMEN_PARTNER_PARAM.test(p.value))
+    );
+  }
+  for (let key of ["base", "variants", "subVariants"]) {
+    lumenStripPartner(node[key]);
+  }
+  return node;
+}
+
+function lumenDefaults(config) {
+  config = (config || []).filter(
+    record =>
+      !(
+        record.recordType == "engine" &&
+        LUMEN_REMOVED_ENGINES.includes(record.identifier)
+      )
+  );
+  for (let record of config) {
+    if (record.recordType == "engine") {
+      lumenStripPartner(record);
+    }
+    if (record.recordType == "defaultEngines") {
+      record.globalDefault = "ddg";
+      record.specificDefaults = (record.specificDefaults || []).filter(
+        d => d.environment?.distributions
+      );
+    }
+  }
+  return config;
+}
+
+// Lumen: Wikipedia in der Sprache der Oberflaeche. Die Kennung bleibt gleich, damit Reihenfolge, Kuerzel
+// und Standardwahl erhalten bleiben. appLocale ist immer en-US und taugt dafuer nicht. Der Name nennt die Sprache
+// ausgeschrieben: "Wikipedia (de)" haben manche selbst angelegt, bei gleichem Namen ginge deren Eintrag verloren.
+function lumenLocalWikipedia(engines, config) {
+  const engine = engines.find(e => e.identifier == "wikipedia");
+  let lang = "en";
+  try {
+    lang = ChromeUtils.importESModule(
+      "chrome://browser/content/LuneraStrings.sys.mjs"
+    ).LuneraStrings.lang;
+  } catch {}
+  const id = { cs: "wikipedia-cz", en: "wikipedia", zh: "wikipedia-zh-CN" }[
+    lang
+  ];
+  const local = config.find(
+    r => r.identifier == (id ?? `wikipedia-${lang}`)
+  )?.base;
+  if (!engine || !local) {
+    return;
+  }
+  const label = new Intl.DisplayNames(lang, { type: "language" }).of(lang);
+  engine.name = `Wikipedia (${label})`;
+  engine.aliases = local.aliases;
+  engine.urls.search.base = local.urls.search.base;
+  if (engine.urls.suggestions && local.urls.suggestions) {
+    engine.urls.suggestions.base = local.urls.suggestions.base;
+  }
+}
+
 export class SearchEngineSelector {
   /**
    * @param {() => void} listener
@@ -96,7 +181,7 @@ export class SearchEngineSelector {
       this.#getConfigurationOverrides(),
     ]);
     let remoteSettingsData = await this.#getConfigurationPromise;
-    this.#configuration = remoteSettingsData[0];
+    this.#configuration = lumenDefaults(remoteSettingsData[0]);
     this.#getConfigurationPromise = null;
 
     if (!this.#configuration?.length) {
@@ -122,7 +207,7 @@ export class SearchEngineSelector {
       JSON.stringify({ data: this.#configuration })
     );
     this.#selector.setConfigOverrides(
-      JSON.stringify({ data: remoteSettingsData[1] })
+      JSON.stringify({ data: lumenStripPartner(remoteSettingsData[1] || []) })
     );
 
     return this.#configuration;
@@ -232,6 +317,7 @@ export class SearchEngineSelector {
     refinedSearchConfig.engines = refinedSearchConfig.engines.filter(
       e => !e.optional
     );
+    lumenLocalWikipedia(refinedSearchConfig.engines, this.#configuration);
 
     if (
       !refinedSearchConfig.appDefaultEngineId ||
@@ -366,7 +452,7 @@ export class SearchEngineSelector {
    *   The new configuration object
    */
   _onConfigurationUpdated({ data: { current } }) {
-    this.#configuration = current;
+    this.#configuration = lumenDefaults(current);
 
     this.#selector.setSearchConfig(
       JSON.stringify({ data: this.#configuration })
@@ -393,7 +479,9 @@ export class SearchEngineSelector {
    *   The new configuration object
    */
   _onConfigurationOverridesUpdated({ data: { current } }) {
-    this.#selector.setConfigOverrides(JSON.stringify({ data: current }));
+    this.#selector.setConfigOverrides(
+      JSON.stringify({ data: lumenStripPartner(current || []) })
+    );
 
     lazy.logConsole.debug("Search configuration overrides updated remotely");
     if (this.#changeListener) {

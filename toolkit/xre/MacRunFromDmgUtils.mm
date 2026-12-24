@@ -24,16 +24,12 @@
 #include "nsCommandLine.h"
 #include "nsCommandLineServiceMac.h"
 #include "nsILocalFileMac.h"
-#include "nsIMacDockSupport.h"
 #include "nsObjCExceptions.h"
 #include "prenv.h"
 #include "nsString.h"
 #ifdef MOZ_UPDATER
 #  include "nsUpdateDriver.h"
 #endif
-
-// Exported from toolkit/mozapps/dmgInstallHelper
-#import "dmgInstallProtocol.h"
 
 #ifndef MOZ_RUNINIT
 #  define MOZ_RUNINIT __attribute__((annotate("moz_global_var")))
@@ -279,143 +275,22 @@ static void ShowInstallFailedDialog() {
   NS_OBJC_END_TRY_IGNORE_BLOCK;
 }
 
-// Install the DMGInstallHelper as an elevated helper and use it to install
-bool LaunchElevatedDmgInstall(NSString* aBundlePath, NSString* aDestPath) {
-  NS_OBJC_BEGIN_TRY_BLOCK_RETURN;
-
-  os_log_info(runFromDMGLogger, "Launch elevated DMG Install");
-  bool didSucceed = InstallPrivilegedHelperWithId(
-      "org.mozilla.dmgInstallHelper", runFromDMGLogger);
-
-  os_log_info(runFromDMGLogger, "Installed helper: %s",
-              didSucceed ? "Yes" : "No");
-  if (!didSucceed) {
-    return false;
-  }
-
-  NSXPCConnection* connection = [[[NSXPCConnection alloc]
-      initWithMachServiceName:@"org.mozilla.dmgInstallHelper"
-                      options:NSXPCConnectionPrivileged] autorelease];
-
-  if (connection == nil) {
-    os_log_error(runFromDMGLogger, "Failed connection");
-
-    return false;
-  }
-
-  __block BOOL remoteResult = NO;
-
-  NSXPCInterface* dmgInstaller =
-      [NSXPCInterface interfaceWithProtocol:@protocol(DMGInstallProtocol)];
-  connection.remoteObjectInterface = dmgInstaller;
-  connection.invalidationHandler = ^() {
-    os_log_error(runFromDMGLogger, "Connection invalidated");
-  };
-
-  connection.interruptionHandler = ^() {
-    os_log_error(runFromDMGLogger, "Connection interrupted");
-  };
-
-  [connection resume];
-
-  os_log_info(runFromDMGLogger, "Connection resumed");
-
-  id proxy = [connection synchronousRemoteObjectProxyWithErrorHandler:^(
-                             NSError* error) {
-    if (error != nil) {
-      remoteResult = NO;
-      os_log_error(runFromDMGLogger, "Remote proxy error: %{public}@", error);
-    }
-  }];
-
-  if (proxy == nil) {
-    os_log_error(runFromDMGLogger, "Failed to get proxy");
-
-    return false;
-  }
-
-  os_log_info(runFromDMGLogger, "Installing... %p", proxy);
-
-  [proxy
-      installDMGFromPath:aBundlePath
-               withReply:^(BOOL result) {
-                 os_log_info(runFromDMGLogger, "Got response: %s",
-                             result ? "success" : "failure");
-                 remoteResult = result;
-
-                 os_log_info(runFromDMGLogger, "Requesting helper terminate");
-
-                 [proxy terminateDMGInstallHelper];
-                 [connection invalidate];
-               }];
-
-  os_log_info(runFromDMGLogger, "Exiting: %s",
-              remoteResult ? "success" : "failure");
-  return remoteResult;
-
-  NS_OBJC_END_TRY_BLOCK_RETURN(false);
-}
-
 // Note: both arguments are expected to contain the app name (to end with
 // '.app').
 static bool InstallFromPath(NSString* aBundlePath, NSString* aDestPath) {
   os_log_info(runFromDMGLogger,
               "Installing from path: %{public}@ to %{public}@", aBundlePath,
               aDestPath);
-  bool installSuccessful = false;
-  NSFileManager* fileManager = [NSFileManager defaultManager];
-
-  bool alwaysElevate = false;
-#ifdef DMG_INSTALL_HELPER_DEBUG
-  alwaysElevate = (getenv("MOZ_DMG_INSTALL_HELPER_ALWAYS_ELEVATE") != nullptr);
-  os_log_info(runFromDMGLogger, "Always elevate: %{public}s",
-              alwaysElevate ? "yes" : "no");
-#endif
-
-  if (!alwaysElevate && [fileManager copyItemAtPath:aBundlePath
-                                             toPath:aDestPath
-                                              error:nil]) {
-    installSuccessful = true;
-  }
-
-  os_log_info(runFromDMGLogger, "Unelevated installation: %s",
-              installSuccessful ? "success" : "failed");
-
-  // The installation may have been unsuccessful if the user did not have the
-  // rights to write to the Applications directory. Check for this situation and
-  // launch an elevated helper application.
-  NSString* destDir = [aDestPath stringByDeletingLastPathComponent];
-  BOOL isWritable =
-      !alwaysElevate && [fileManager isWritableFileAtPath:destDir];
-  if (!installSuccessful && !isWritable) {
-    os_log_info(runFromDMGLogger, "Installing elevated");
-
-    installSuccessful = LaunchElevatedDmgInstall(aBundlePath, aDestPath);
-    if (!installSuccessful) {
-      os_log_error(runFromDMGLogger, "Elevated DMG install failed.");
-      return false;
-    }
-  }
-
-  if (!installSuccessful) {
-    os_log_error(runFromDMGLogger, "Unknown install failure.");
+  NSError* error = nil;
+  // copyItemAtPath fails if the destination exists, so nothing is overwritten.
+  if (![[NSFileManager defaultManager] copyItemAtPath:aBundlePath
+                                               toPath:aDestPath
+                                                error:&error]) {
+    os_log_error(runFromDMGLogger, "Install failed: %{public}@", error);
     return false;
   }
 
   os_log_info(runFromDMGLogger, "Installed successful");
-
-  // Pin to dock:
-  nsresult rv;
-  nsCOMPtr<nsIMacDockSupport> dockSupport =
-      do_GetService("@mozilla.org/widget/macdocksupport;1", &rv);
-  if (NS_SUCCEEDED(rv) && dockSupport) {
-    bool isInDock;
-    nsAutoString appPath, appToReplacePath;
-    nsCocoaUtils::GetStringForNSString(aDestPath, appPath);
-    nsCocoaUtils::GetStringForNSString(aBundlePath, appToReplacePath);
-    dockSupport->EnsureAppIsPinnedToDock(appPath, appToReplacePath, &isInDock);
-  }
-
   return true;
 }
 
@@ -542,7 +417,7 @@ bool MaybeInstallAndRelaunch() {
     // a more sophisticated user intentionally running from .dmg.
     if ([fileManager fileExistsAtPath:destPath]) {
       if (AskUserIfWeShouldLaunchExistingInstall()) {
-        LaunchMacAppWithBundle(destPath);
+        LaunchMacAppWithBundle(destPath, nil, false);
         return true;
       }
       return false;
@@ -557,7 +432,7 @@ bool MaybeInstallAndRelaunch() {
       return false;
     }
 
-    LaunchMacAppWithBundle(destPath);
+    LaunchMacAppWithBundle(destPath, nil, false);
 
     return true;
   }

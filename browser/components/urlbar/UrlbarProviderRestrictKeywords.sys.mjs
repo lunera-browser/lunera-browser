@@ -15,6 +15,8 @@ const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
   UrlbarPrefs: "moz-src:///browser/components/urlbar/UrlbarPrefs.sys.mjs",
+  LumenPages:
+    "moz-src:///browser/components/urlbar/UrlbarProviderLumenPages.sys.mjs",
   UrlbarResult: "chrome://browser/content/urlbar/UrlbarResult.mjs",
   UrlbarTokenizer:
     "moz-src:///browser/components/urlbar/UrlbarTokenizer.sys.mjs",
@@ -65,9 +67,16 @@ export class UrlbarProviderRestrictKeywords extends UrlbarProvider {
     }
 
     for (const [token, l10nRestrictKeywords] of tokenToKeyword.entries()) {
-      let icon = UrlbarUtils.LOCAL_SEARCH_MODES.find(
-        mode => mode.restrict == token
-      )?.icon;
+      let mode = UrlbarUtils.LOCAL_SEARCH_MODES.find(
+        localMode => localMode.restrict == token
+      );
+      if (
+        l10nRestrictKeywords.some(keyword => lazy.LumenPages.isReserved(keyword)) ||
+        (mode && !lazy.UrlbarPrefs.get(mode.pref))
+      ) {
+        continue;
+      }
+      let icon = mode?.icon;
 
       let result = new lazy.UrlbarResult({
         type: UrlbarUtils.RESULT_TYPE.RESTRICT,

@@ -334,6 +334,10 @@ BrowserGlue.prototype = {
 
   // initialization (called on application startup)
   _init: function BG__init() {
+    // Before the texts shared with the content processes are loaded, see nsStringBundle.cpp.
+    ChromeUtils.importESModule(
+      "chrome://browser/content/LuneraStrings.sys.mjs"
+    ).LuneraStrings.init();
     let os = Services.obs;
     [
       "notifications-open-settings",

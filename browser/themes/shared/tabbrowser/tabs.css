@@ -1742,6 +1742,10 @@ tab-group > tab-split-view-wrapper {
   }
 }
 
+tab-group:not(:has(tab:not([hidden]))) {
+  display: none;
+}
+
 tab-group {
   /*
    * Let the tab bar flexbox distribute space between all tabs evenly, regardless of

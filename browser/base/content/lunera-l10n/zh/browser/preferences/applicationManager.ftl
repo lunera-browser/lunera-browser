@@ -1,0 +1,19 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+app-manager-window2 =
+    .title = 应用程序详细信息
+    .style = min-width: 30em; min-height: 20em;
+app-manager-remove =
+    .label = 移除
+    .accesskey = R
+app-manager-handle-protocol = 以下应用程序可用于处理 { $type } 链接。
+app-manager-handle-file = 以下应用程序可用于处理 { $type } 内容。
+app-manager-web-app-info = 此 Web 应用程序托管于：
+app-manager-local-app-info = 此应用程序位于：
+
+### en-US
+
+## These strings are followed, on a new line,
+## by the URL or path of the application.

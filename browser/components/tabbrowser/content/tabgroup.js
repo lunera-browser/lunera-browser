@@ -492,6 +492,11 @@
       }
     }
 
+    get inOtherSpace() {
+      let tabs = this.tabs;
+      return !!tabs.length && tabs.every(tab => tab.hidden);
+    }
+
     /**
      * @returns {MozTabbrowserTab[]}
      */

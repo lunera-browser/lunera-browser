@@ -814,6 +814,7 @@ export var PlacesUIUtils = {
       inBackground: loadInBackground,
       replace: false,
       triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+      userContextId: browserWindow.gLumenSpaces?.profileContext?.() || undefined,
     });
 
     for (const [i, tab] of tabs.entries()) {

@@ -61,10 +61,12 @@
   background-color: -moz-Dialog;
   color: -moz-DialogText;
   font: message-box;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, Cantarell, sans-serif; /* lumen-font */
   -moz-box-collapse: legacy;
 
   &[dialogroot] {
     font: menu;
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, Cantarell, sans-serif; /* lumen-font */
   }
 }
 

@@ -166,13 +166,13 @@ var PrintUtils = {
     aPrintFrameOnly
   ) {
     let sourceBrowser = aBrowsingContext.top.embedderElement;
-    let previewBrowser = this.getPreviewBrowser(sourceBrowser);
-    if (previewBrowser) {
+    let dialogBox = this.getTabDialogBox(sourceBrowser);
+    if (
+      dialogBox
+        .getTabDialogManager()
+        ._dialogs.some(d => d._openedURL == "chrome://global/content/print.html")
+    ) {
       // Don't open another dialog if we're already printing.
-      //
-      // XXX This can be racy can't it? getPreviewBrowser looks at browser that
-      // we set up after opening the dialog. But I guess worst case we just
-      // open two dialogs so...
       throw new Error("Tab-modal print UI already open");
     }
 
@@ -182,7 +182,6 @@ var PrintUtils = {
       isArticle: sourceBrowser.isArticle,
       printFrameOnly: !!aPrintFrameOnly,
     });
-    let dialogBox = this.getTabDialogBox(sourceBrowser);
     let { closedPromise, dialog } = dialogBox.open(
       `chrome://global/content/print.html`,
       { features: "resizable=no", sizeTo: "available" },

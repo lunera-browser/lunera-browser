@@ -990,8 +990,8 @@ toolbar[inactive="true"] .urlbar,
 /* Persisted Search revert button */
 
 #urlbar-revert-button {
-  list-style-image: url(chrome://global/skin/icons/defaultFavicon.svg);
-  fill: var(--toolbarbutton-icon-fill-attention);
+  list-style-image: url(chrome://global/skin/icons/link.svg);
+  fill: currentColor;
 
   &:focus-visible {
     outline: var(--focus-outline);

@@ -1523,7 +1523,9 @@ DWORD nsWindow::WindowExStyle() {
  **************************************************************/
 
 bool nsWindow::ShouldAssociateWithWinAppSDK() const {
-  return IsTopLevelWidget();
+  // Every collapsed titlebar leaks about 0.2 MB in the SDK, and only mica needs
+  // it. UpdateMicaBackdrop() catches up if mica is turned on later.
+  return IsTopLevelWidget() && (mTitlebarCollapsed || WinUtils::MicaEnabled());
 }
 
 bool nsWindow::AssociateWithNativeWindow() {
@@ -2668,6 +2670,12 @@ void nsWindow::UpdateMicaBackdrop(bool aForce) {
     return;
   }
 
+  if (micaEnabled && mCustomNonClient && !mTitlebarCollapsed &&
+      ShouldAssociateWithWinAppSDK()) {
+    WindowsUIUtils::SetIsTitlebarCollapsed(mWnd, true);
+    mTitlebarCollapsed = true;
+  }
+
   const bool useBackdrop = mMicaBackdrop && micaEnabled;
 
   const DWM_SYSTEMBACKDROP_TYPE backdrop = [&] {
@@ -2847,6 +2855,7 @@ void nsWindow::SetCustomTitlebar(bool aCustomTitlebar) {
   }
   if (ShouldAssociateWithWinAppSDK()) {
     WindowsUIUtils::SetIsTitlebarCollapsed(mWnd, mCustomNonClient);
+    mTitlebarCollapsed = mCustomNonClient;
   }
 }
 

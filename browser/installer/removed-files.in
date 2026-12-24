@@ -73,6 +73,11 @@
   #endif
 #endif
 
+#ifndef XP_MACOSX
+defaults/pref/lumen-cleanup.js
+defaults/pref/lumen-shield.js
+#endif
+
 # channel-prefs.js has been removed on macOS.
 #ifdef XP_MACOSX
 @DIR_RESOURCES@defaults/pref/channel-prefs.js

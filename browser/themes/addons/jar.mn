@@ -5,8 +5,6 @@
 browser.jar:
 %  resource builtin-themes %content/builtin-themes/
 
-  content/builtin-themes/alpenglow                 (alpenglow/*.svg)
-  content/builtin-themes/alpenglow/manifest.json   (alpenglow/manifest.json)
 
   content/builtin-themes/dark/preview.svg          (dark/preview.svg)
   content/builtin-themes/dark/icon.svg             (dark/icon.svg)

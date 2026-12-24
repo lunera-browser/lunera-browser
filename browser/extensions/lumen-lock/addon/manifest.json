@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Lunera Vault",
+  "version": "0.5.1",
+  "description": "Password vault for this device, with autofill and 2FA codes.",
+  "author": "Lunera",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "lock@lumen.browser",
+      "strict_min_version": "153.0"
+    }
+  },
+  "action": {
+    "default_popup": "app/index.html?mode=popup",
+    "default_title": "Lunera Vault",
+    "default_icon": "app/img/toolbar-dark.svg",
+    "default_area": "navbar",
+    "theme_icons": [
+      { "light": "app/img/toolbar-light.svg", "dark": "app/img/toolbar-dark.svg", "size": 16 },
+      { "light": "app/img/toolbar-light.svg", "dark": "app/img/toolbar-dark.svg", "size": 32 }
+    ]
+  },
+  "icons": { "48": "app/img/icon.svg", "96": "app/img/icon.svg" },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "granted_host_permissions": true,
+  "background": { "scripts": ["background.js"], "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Ctrl+Shift+L" }, "description": "Open Lunera Vault" }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "experiment_apis": {
+    "lumenAccount": {
+      "schema": "experiments/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "script": "experiments/parent.js",
+        "paths": [["lumenAccount"]]
+      }
+    }
+  }
+}

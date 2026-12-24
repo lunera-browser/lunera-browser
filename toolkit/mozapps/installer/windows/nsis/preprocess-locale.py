@@ -13,6 +13,7 @@
 
 from codecs import BOM_UTF16_LE
 import io
+from os import remove
 from os.path import join, isfile
 import sys
 from optparse import OptionParser
@@ -118,6 +119,117 @@ def preprocess_locale_files(config_dir, l10ndirs):
     fp.close()
 
 
+# Windows language IDs of the additional installer languages. The first table
+# (baseLocale, English) is used for every other Windows language.
+LUNERA_LANGUAGES = {
+    "cs": 1029,
+    "de": 1031,
+    "es": 1034,
+    "fr": 1036,
+    "ja": 1041,
+    "nl": 1043,
+    "pl": 1045,
+    "zh": 2052,
+}
+
+# The languages in the order and spelling of the browser settings. English is
+# baseLocale, the table with the id 0.
+LUNERA_LANGUAGE_NAMES = (
+    ("en", "English"),
+    ("cs", "Čeština"),
+    ("de", "Deutsch"),
+    ("es", "Español"),
+    ("fr", "Français"),
+    ("nl", "Nederlands"),
+    ("pl", "Polski"),
+    ("ja", "日本語"),
+    ("zh", "中文"),
+)
+
+
+def read_properties(path):
+    strings = {}
+    with io.open(path, "r", encoding="utf-8") as fp:
+        for line in fp:
+            line = line.strip()
+            if line and line[0] != "#":
+                name, value = line.split("=", 1)
+                strings[name.strip()] = value.strip()
+    return strings
+
+
+def create_lunera_locales(base_dir, locales_dir, config_dir):
+    """
+    Creates luneraLocales.nsh, which adds one NSIS language table for each
+    language in LUNERA_LANGUAGES. Strings without translation stay English.
+
+    Parameters:
+    base_dir    - path to the en-US installer properties files
+    locales_dir - path to the <language>.properties files
+    config_dir  - the path to the destination directory
+    """
+    base = {
+        name: read_properties(join(base_dir, name + ".properties"))
+        for name in ("custom", "mui", "override")
+    }
+    known = set().union(*base.values())
+    # This one is also the file name of a shortcut, so it has to stay the same
+    # for installs, updates and removals.
+    fixed = {"PRIVATE_BROWSING_SHORTCUT_TITLE"}
+
+    output = ""
+    for language, lcid in sorted(LUNERA_LANGUAGES.items()):
+        translated = read_properties(join(locales_dir, language + ".properties"))
+        wrong = (set(translated) - known) | (set(translated) & fixed)
+        if wrong:
+            sys.exit("%s.properties: unexpected %s" % (language, sorted(wrong)))
+
+        def lines(kind, prefix, middle, add_cr):
+            path = join(config_dir, "lunera_strings.tmp")
+            with io.open(path, "w", encoding="utf-8") as fp:
+                for name, value in base[kind].items():
+                    fp.write("%s=%s\n" % (name, translated.get(name, value)))
+            return get_locale_strings(path, prefix, middle, add_cr)
+
+        name = "lunera_" + language
+        create_nlf(join(config_dir, name + ".nlf"), lcid, "-")
+        fp = open_utf16le_file(join(config_dir, name + ".nsh"))
+        fp.write(
+            (
+                '!insertmacro MOZ_MUI_LANGUAGEFILE_BEGIN "%s"\n'
+                '!define MUI_LANGNAME "%s"\n' % (name, name)
+                + lines("mui", "!define ", " ", True)
+                + "!insertmacro MOZ_MUI_LANGUAGEFILE_END\n"
+            ).encode("utf-16-le")
+        )
+        fp.close()
+
+        output += "!insertmacro MOZ_MUI_LANGUAGE '%s'\n" % name
+        output += lines("override", "LangString ^", " %d " % lcid, False)
+        output += lines("custom", "LangString ", " %d " % lcid, True)
+
+    remove(join(config_dir, "lunera_strings.tmp"))
+    fp = open_utf16le_file(join(config_dir, "luneraLocales.nsh"))
+    fp.write(output.encode("utf-16-le"))
+    fp.close()
+
+    choices = " ".join(
+        '"%s" "%d"' % (label, LUNERA_LANGUAGES.get(language, 0))
+        for language, label in LUNERA_LANGUAGE_NAMES
+    )
+    output = "!define LUNERA_LANGDLL_LANGUAGES '%s'\n" % choices
+    output += "!macro LuneraLanguageCode _ID _RESULT\n"
+    output += '  StrCpy ${_RESULT} "en"\n'
+    for language, lcid in sorted(LUNERA_LANGUAGES.items()):
+        output += '  ${If} "${_ID}" == "%d"\n' % lcid
+        output += '    StrCpy ${_RESULT} "%s"\n' % language
+        output += "  ${EndIf}\n"
+    output += "!macroend\n"
+    fp = open_utf16le_file(join(config_dir, "luneraLanguages.nsh"))
+    fp.write(output.encode("utf-16-le"))
+    fp.close()
+
+
 def create_nlf_file(moz_dir, ab_cd, config_dir):
     """
     Create a basic NSIS nlf file.
@@ -146,14 +258,18 @@ def create_nlf_file(moz_dir, ab_cd, config_dir):
     # Create the main NSIS language file with RTL for right to left locales
     # along with the default codepage, font name, and font size represented
     # by the '-' character.
-    fp = open_utf16le_file(join(config_dir, "baseLocale.nlf"))
+    create_nlf(join(config_dir, "baseLocale.nlf"), 0, rtl)
+
+
+def create_nlf(path, language_id, rtl):
+    fp = open_utf16le_file(path)
     fp.write(
         (
             """# Header, don't edit
 NLF v6
 # Start editing here
 # Language ID
-0
+%d
 # Font and size - dash (-) means default
 -
 -
@@ -162,7 +278,7 @@ NLF v6
 # RTL - anything else than RTL means LTR
 %s
 """
-            % rtl
+            % (language_id, rtl)
         ).encode("utf-16-le")
     )
     fp.close()
@@ -215,6 +331,8 @@ Commands:
  --preprocess-single-file   - Preprocesses a single properties file into the
                               format required by NSIS
  --create-nlf-file          - Creates a basic NSIS nlf file
+ --lunera-locales           - Creates the additional Lunera language tables
+                              (<en-US dir> <locales dir> <dest>)
 
 preprocess-locale.py --preprocess-locale <src> <locale> <code> <dest>
 
@@ -297,6 +415,10 @@ Arguments to --create-nlf-file should be:
         "--convert-utf8-utf16le", action="store_true", default=False, dest="convert"
     )
 
+    p.add_option(
+        "--lunera-locales", action="store_true", default=False, dest="lunera"
+    )
+
     options, args = p.parse_args()
 
     foundOne = False
@@ -313,6 +435,12 @@ Arguments to --create-nlf-file should be:
         else:
             foundOne = True
     if options.createNlf:
+        if foundOne:
+            p.error("More than one command specified")
+        else:
+            foundOne = True
+
+    if options.lunera:
         if foundOne:
             p.error("More than one command specified")
         else:
@@ -373,6 +501,10 @@ Arguments to --create-nlf-file should be:
 
         # Create the output files
         create_nlf_file(moz_dir, ab_cd, config_dir)
+    elif options.lunera:
+        if len(args) != 3:
+            p.error("--lunera-locales needs <en-US dir> <locales dir> <dest>")
+        create_lunera_locales(*args)
     elif options.convert:
         if len(args) != 2:
             p.error("--convert-utf8-utf16le needs both of <src> <dest>")

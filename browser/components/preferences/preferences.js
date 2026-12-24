@@ -13,6 +13,12 @@
 /* import-globals-from /browser/base/content/utilityOverlay.js */
 /* import-globals-from /toolkit/content/preferencesBindings.js */
 
+// Lunera: die alte Einstellungsseite (about:preferences, about:settings) leitet
+// auf die Lunera Einstellungsseite um.
+if (/^about:(preferences|settings)\b/i.test(document.documentURI)) {
+  window.location.replace("chrome://browser/content/lumen/altui/settings.html");
+}
+
 /** @import MozButton from "chrome://global/content/elements/moz-button.mjs" */
 /** @import {SettingConfig, SettingEmitChange} from "chrome://global/content/preferences/Setting.mjs" */
 /** @import {SettingControlConfig, SettingOptionConfig} from "chrome://browser/content/preferences/widgets/setting-control.mjs" */

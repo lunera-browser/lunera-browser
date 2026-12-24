@@ -96,6 +96,13 @@ if CONFIG["MOZ_APP_BASENAME"]:
     if CONFIG["MOZ_APPUPDATE_HOST"]:
         appini_defines["MOZ_APPUPDATE_HOST"] = CONFIG["MOZ_APPUPDATE_HOST"]
 
+    # Lunera: Update-Server (eigener Webspace). Leer lassen = keine Update-Pruefung.
+    # Die Seite liegt dann unter https://<host>/lumen/update/<BUILD_TARGET>/update.xml,
+    # siehe notes/update-mechanismus.md.
+    lumen_update_host = "update.lunera.lu"
+    if lumen_update_host:
+        appini_defines["LUMEN_UPDATE_HOST"] = lumen_update_host
+
     GeneratedFile(
         "application.ini",
         script="../python/mozbuild/mozbuild/action/preprocessor.py",

@@ -432,7 +432,7 @@ identity-connection-file = This page is stored on your computer.
 identity-connection-associated = This page is loaded from another page.
 identity-extension-page = This page is loaded from an extension.
 identity-active-blocked = { -brand-short-name } has blocked parts of this page that are not secure.
-identity-custom-root = Connection verified by a certificate issuer that is not recognized by Mozilla.
+identity-custom-root = Connection verified by a certificate issuer that is not recognized by Lunera.
 identity-passive-loaded = Parts of this page are not secure (such as images).
 identity-active-loaded = You have disabled protection on this page.
 identity-weak-encryption = This page uses weak encryption.
@@ -462,7 +462,7 @@ identity-ev-owner-label = Certificate issued to:
 identity-verifier-label = Verified by:
 # "qualified" here refers to the qualified website authentication certificate presented by the site.
 identity-etsi = Qualified as specified in Regulation (EU) 2024/1183.
-identity-description-custom-root2 = Mozilla does not recognize this certificate issuer. It may have been added from your operating system or by an administrator.
+identity-description-custom-root2 = Lunera does not recognize this certificate issuer. It may have been added from your operating system or by an administrator.
 identity-cert-exception-overridden = You have added a security exception for this site.
 identity-remove-cert-exception =
     .label = Remove Exception
@@ -1304,7 +1304,7 @@ tabs-toolbar =
     .aria-label = Browser tabs
 
 tabs-toolbar-new-tab =
-    .label = New Tab
+    .label = New tab
 
 tabs-toolbar-list-all-tabs =
     .label = List all tabs
@@ -1531,8 +1531,8 @@ onboarding-checklist-button-label = Finish setup
 # use a synonym for "safe" or "private" if "secure" is too long.
 urlbar-trust-icon-notsecure-label = Not Secure
 
-trustpanel-etp-label-enabled = Enhanced Tracking Protection is on
-trustpanel-etp-label-disabled = Enhanced Tracking Protection is off
+trustpanel-etp-label-enabled = Tracking protection is on
+trustpanel-etp-label-disabled = Tracking protection is off for this site
 
 # Variables
 #  $host (String): the hostname of the site that is being displayed.

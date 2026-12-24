@@ -86,7 +86,7 @@ const MIGRATOR_MODULES = Object.freeze({
   },
   ChromeDevMigrator: {
     moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
-    platforms: ["linux"],
+    platforms: ["linux", "win"],
   },
   ChromiumProfileMigrator: {
     moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
@@ -115,6 +115,66 @@ const MIGRATOR_MODULES = Object.freeze({
   OperaGXProfileMigrator: {
     moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
     platforms: ["macosx", "win"],
+  },
+  ChromiumEdgeDevMigrator: {
+    moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  ChromiumEdgeCanaryMigrator: {
+    moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  HeliumProfileMigrator: {
+    moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  YandexProfileMigrator: {
+    moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  ThoriumProfileMigrator: {
+    moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  SupermiumProfileMigrator: {
+    moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  CometProfileMigrator: {
+    moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  ArcProfileMigrator: {
+    moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  AvastSecureProfileMigrator: {
+    moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  CentBrowserProfileMigrator: {
+    moduleURI: "resource:///modules/ChromeProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  MozillaFirefoxMigrator: {
+    moduleURI: "resource:///modules/FirefoxProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  ZenBrowserMigrator: {
+    moduleURI: "resource:///modules/FirefoxProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  LibreWolfMigrator: {
+    moduleURI: "resource:///modules/FirefoxProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  WaterfoxMigrator: {
+    moduleURI: "resource:///modules/FirefoxProfileMigrator.sys.mjs",
+    platforms: ["win"],
+  },
+  FloorpMigrator: {
+    moduleURI: "resource:///modules/FirefoxProfileMigrator.sys.mjs",
+    platforms: ["win"],
   },
 
   InternalTestingProfileMigrator: {

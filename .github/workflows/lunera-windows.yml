@@ -1,0 +1,325 @@
+name: Lunera Windows
+
+on:
+  push:
+    branches: [win-build]
+
+concurrency:
+  group: win-${{ github.sha }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: pwsh
+
+# .github/lunera/win/auftrag.txt: modus=probe (nur Einrichtung und Teile) oder modus=voll
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      modus: ${{ steps.plan.outputs.modus }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/lunera/win
+          persist-credentials: false
+      - id: plan
+        shell: bash
+        run: grep -xE 'modus=(probe|voll)' .github/lunera/win/auftrag.txt | tee -a "$GITHUB_OUTPUT"
+
+  teile:
+    needs: plan
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            .github/lunera/win
+            lunera/vault
+            other-licenses/7zstub
+          persist-credentials: false
+      - run: .github/lunera/win/teile.ps1 -Ziel teile
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: teile
+          path: teile
+          if-no-files-found: error
+  probe:
+    needs: [plan]
+    if: ${{ needs.plan.outputs.modus == 'probe' }}
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - run: git config --global core.autocrlf false; git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: .github/lunera/win/umgebung.ps1 -Art gen
+      - run: .github/lunera/win/bau.ps1 -Minuten 70 -NurEinrichten
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: logs-probe
+          path: ${{ env.LUNERA_ARBEIT }}/logs
+          retention-days: 14
+          if-no-files-found: ignore
+
+  gen-1:
+    needs: [plan, teile]
+    if: ${{ needs.plan.outputs.modus == 'voll' }}
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      fertig: ${{ steps.bau.outputs.fertig }}
+    steps:
+      - run: git config --global core.autocrlf false; git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: .github/lunera/win/umgebung.ps1 -Art gen
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: teile
+          path: ${{ env.LUNERA_ARBEIT }}/teile
+      - id: bau
+        run: .github/lunera/win/bau.ps1 -Minuten 270
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ steps.bau.outputs.fertig == 'nein' }}
+        with:
+          name: stand-gen-1
+          path: ${{ env.LUNERA_ARBEIT }}/stand
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - if: ${{ steps.bau.outputs.fertig == 'ja' }}
+        timeout-minutes: 45
+        run: .github/lunera/win/profil.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ steps.bau.outputs.fertig == 'ja' }}
+        with:
+          name: profil-1
+          path: ${{ env.LUNERA_ARBEIT }}/profil
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: logs-gen-1
+          path: ${{ env.LUNERA_ARBEIT }}/logs
+          retention-days: 14
+          if-no-files-found: ignore
+
+  gen-2:
+    needs: [teile, gen-1]
+    if: ${{ !cancelled() && needs.gen-1.outputs.fertig == 'nein' }}
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      fertig: ${{ steps.bau.outputs.fertig }}
+    steps:
+      - run: git config --global core.autocrlf false; git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: .github/lunera/win/umgebung.ps1 -Art gen
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: teile
+          path: ${{ env.LUNERA_ARBEIT }}/teile
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: stand-gen-1
+          path: ${{ env.LUNERA_ARBEIT }}/stand
+      - id: bau
+        run: .github/lunera/win/bau.ps1 -Minuten 270
+      - if: ${{ steps.bau.outputs.fertig == 'nein' }}
+        run: throw 'Auch im letzten Auftrag nicht fertig'
+      - if: ${{ steps.bau.outputs.fertig == 'ja' }}
+        timeout-minutes: 45
+        run: .github/lunera/win/profil.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ steps.bau.outputs.fertig == 'ja' }}
+        with:
+          name: profil-2
+          path: ${{ env.LUNERA_ARBEIT }}/profil
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: logs-gen-2
+          path: ${{ env.LUNERA_ARBEIT }}/logs
+          retention-days: 14
+          if-no-files-found: ignore
+
+  profil:
+    needs: [gen-1, gen-2]
+    if: ${{ !cancelled() && (needs.gen-1.outputs.fertig == 'ja' || needs.gen-2.outputs.fertig == 'ja') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: profil-*
+          merge-multiple: true
+          path: profil
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profil
+          path: profil
+          retention-days: 14
+          if-no-files-found: error
+
+  pgo-1:
+    needs: [plan, teile, profil]
+    if: ${{ !cancelled() && needs.profil.result == 'success' }}
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      fertig: ${{ steps.bau.outputs.fertig }}
+    steps:
+      - run: git config --global core.autocrlf false; git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: .github/lunera/win/umgebung.ps1 -Art pgo
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: teile
+          path: ${{ env.LUNERA_ARBEIT }}/teile
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: profil
+          path: ${{ env.LUNERA_ARBEIT }}/profil
+      - id: bau
+        run: .github/lunera/win/bau.ps1 -Minuten 270
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ steps.bau.outputs.fertig == 'nein' }}
+        with:
+          name: stand-pgo-1
+          path: ${{ env.LUNERA_ARBEIT }}/stand
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - if: ${{ steps.bau.outputs.fertig == 'ja' }}
+        run: .github/lunera/win/installer.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ steps.bau.outputs.fertig == 'ja' }}
+        with:
+          name: lunera-windows-unsigniert
+          path: ${{ env.LUNERA_ARBEIT }}/ergebnis
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: logs-pgo-1
+          path: ${{ env.LUNERA_ARBEIT }}/logs
+          retention-days: 14
+          if-no-files-found: ignore
+
+  pgo-2:
+    needs: [teile, pgo-1, profil]
+    if: ${{ !cancelled() && needs.pgo-1.outputs.fertig == 'nein' }}
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      fertig: ${{ steps.bau.outputs.fertig }}
+    steps:
+      - run: git config --global core.autocrlf false; git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: .github/lunera/win/umgebung.ps1 -Art pgo
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: teile
+          path: ${{ env.LUNERA_ARBEIT }}/teile
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: profil
+          path: ${{ env.LUNERA_ARBEIT }}/profil
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: stand-pgo-1
+          path: ${{ env.LUNERA_ARBEIT }}/stand
+      - id: bau
+        run: .github/lunera/win/bau.ps1 -Minuten 270
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ steps.bau.outputs.fertig == 'nein' }}
+        with:
+          name: stand-pgo-2
+          path: ${{ env.LUNERA_ARBEIT }}/stand
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - if: ${{ steps.bau.outputs.fertig == 'ja' }}
+        run: .github/lunera/win/installer.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ steps.bau.outputs.fertig == 'ja' }}
+        with:
+          name: lunera-windows-unsigniert
+          path: ${{ env.LUNERA_ARBEIT }}/ergebnis
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: logs-pgo-2
+          path: ${{ env.LUNERA_ARBEIT }}/logs
+          retention-days: 14
+          if-no-files-found: ignore
+
+  pgo-3:
+    needs: [teile, pgo-2, profil]
+    if: ${{ !cancelled() && needs.pgo-2.outputs.fertig == 'nein' }}
+    runs-on: windows-2025
+    timeout-minutes: 358
+    outputs:
+      fertig: ${{ steps.bau.outputs.fertig }}
+    steps:
+      - run: git config --global core.autocrlf false; git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: .github/lunera/win/umgebung.ps1 -Art pgo
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: teile
+          path: ${{ env.LUNERA_ARBEIT }}/teile
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: profil
+          path: ${{ env.LUNERA_ARBEIT }}/profil
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: stand-pgo-2
+          path: ${{ env.LUNERA_ARBEIT }}/stand
+      - id: bau
+        run: .github/lunera/win/bau.ps1 -Minuten 270
+      - if: ${{ steps.bau.outputs.fertig == 'nein' }}
+        run: throw 'Auch im letzten Auftrag nicht fertig'
+      - if: ${{ steps.bau.outputs.fertig == 'ja' }}
+        run: .github/lunera/win/installer.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ steps.bau.outputs.fertig == 'ja' }}
+        with:
+          name: lunera-windows-unsigniert
+          path: ${{ env.LUNERA_ARBEIT }}/ergebnis
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: logs-pgo-3
+          path: ${{ env.LUNERA_ARBEIT }}/logs
+          retention-days: 14
+          if-no-files-found: ignore

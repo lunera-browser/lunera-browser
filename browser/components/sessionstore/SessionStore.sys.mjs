@@ -183,6 +183,8 @@ ChromeUtils.defineESModuleGetters(lazy, {
   DevToolsShim: "chrome://devtools-startup/content/DevToolsShim.sys.mjs",
   E10SUtils: "resource://gre/modules/E10SUtils.sys.mjs",
   HomePage: "resource:///modules/HomePage.sys.mjs",
+  LumenPages:
+    "moz-src:///browser/components/urlbar/UrlbarProviderLumenPages.sys.mjs",
   JsonSchema: "resource://gre/modules/JsonSchema.sys.mjs",
   PrivacyFilter: "resource://gre/modules/sessionstore/PrivacyFilter.sys.mjs",
   sessionStoreLogger: "resource:///modules/sessionstore/SessionLogger.sys.mjs",
@@ -2119,6 +2121,34 @@ var SessionStoreInternal = {
     aWindow.gBrowser.addEventListener("XULFrameLoaderCreated", this);
   },
 
+  // A normal start never opens on the settings page left over from last time.
+  _startOnStartPage(state) {
+    if (Services.startup.wasRestarted) {
+      return;
+    }
+    for (let winData of state.windows || []) {
+      let { tabs = [], selected = 1 } = winData;
+      let tab = tabs[selected - 1];
+      let url = tab?.entries?.[(tab.index || tab.entries.length) - 1]?.url;
+      if (url?.startsWith("chrome://browser/content/lumen/altui/settings.html")) {
+        tab.entries = [
+          {
+            url: "chrome://browser/content/lumen/altui/newtab.html",
+            triggeringPrincipal_base64: lazy.E10SUtils.SERIALIZED_SYSTEMPRINCIPAL,
+          },
+        ];
+        tab.index = 1;
+        delete tab.image;
+        // Left during the introduction: do not keep its small window.
+        if (url.endsWith("#welcome")) {
+          for (let name of WINDOW_ATTRIBUTES) {
+            delete winData[name];
+          }
+        }
+      }
+    }
+  },
+
   /**
    * Initializes a given window.
    *
@@ -2178,6 +2208,8 @@ var SessionStoreInternal = {
 
           // Restore session cookies before loading any tabs.
           lazy.SessionCookies.restore(aInitialState.cookies || []);
+
+          this._startOnStartPage(aInitialState);
 
           let overwrite = this._isCmdLineEmpty(aWindow, aInitialState);
 
@@ -3524,7 +3556,7 @@ var SessionStoreInternal = {
       state: tabState,
       title: aTab.label,
       image: aWindow.gBrowser.getIcon(aTab),
-      pos: aTab._tPos,
+      pos: aTab._closedInMultiselection ? aTab._closePos : aTab._tPos,
       closedAt: Date.now(),
       closedInGroup: aTab._closedInMultiselection,
       closedInTabGroupId: closedInTabGroup ? tabState.groupId : null,
@@ -3855,6 +3887,28 @@ var SessionStoreInternal = {
    *        The <xul:browser> that is now in the crashed state.
    */
   onBrowserCrashed(aBrowser) {
+    // The cache is only refreshed every few seconds. Take the history from the
+    // parent now, or pages opened just before the crash could not be restored.
+    if (
+      !this._crashedBrowsers.has(aBrowser.permanentKey) &&
+      TAB_STATE_FOR_BROWSER.get(aBrowser) != TAB_STATE_NEEDS_RESTORE
+    ) {
+      try {
+        let { currentURI, sessionHistory } = aBrowser.browsingContext;
+        let history =
+          sessionHistory?.count &&
+          lazy.SessionHistory.collectFromParent(
+            currentURI?.spec,
+            true,
+            sessionHistory
+          );
+        if (history?.entries.length) {
+          lazy.TabStateCache.update(aBrowser.permanentKey, { history });
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
     this.enterCrashedState(aBrowser);
     // The browser crashed so we might never receive flush responses.
     // Resolve all pending flush requests for the crashed browser.
@@ -5179,7 +5233,20 @@ var SessionStoreInternal = {
 
     // If the page has a title, set it.
     if (activePageData) {
-      if (activePageData.title && activePageData.title != activePageData.url) {
+      tab._lumenRestoreURL = activePageData.url;
+      let lumenPage = lazy.LumenPages.pageName(activePageData.url);
+      if (lumenPage) {
+        tab.setAttribute("lumen-page", lumenPage);
+      }
+      let lumenTitle = lazy.LumenPages.tabTitle(activePageData.url);
+      if (lumenTitle) {
+        win.gBrowser.setInitialTabTitle(tab, lumenTitle, {
+          isContentTitle: true,
+        });
+      } else if (
+        activePageData.title &&
+        activePageData.title != activePageData.url
+      ) {
         win.gBrowser.setInitialTabTitle(tab, activePageData.title, {
           isContentTitle: true,
         });
@@ -7528,6 +7595,7 @@ var SessionStoreInternal = {
         (entryUrl == "about:blank" ||
           (entryUrl == "about:home" && !aTabState.splitViewId) ||
           (entryUrl == "about:newtab" && !aTabState.splitViewId) ||
+          (entryUrl.startsWith("chrome://browser/content/lumen/altui/newtab.html") && !aTabState.splitViewId) ||
           entryUrl == "about:privatebrowsing") &&
         !aTabState.userTypedValue
       )

@@ -250,6 +250,7 @@ export class BrowserDOMWindow {
     var openingUserContextId =
       (guessUserContextIdEnabled &&
         lazy.URILoadingHelper.guessUserContextId(aURI)) ||
+      (isExternal && this.win.gLumenSpaces?.profileContext?.()) ||
       Ci.nsIScriptSecurityManager.DEFAULT_USER_CONTEXT_ID;
 
     if (aOpenWindowInfo && isExternal) {

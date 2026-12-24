@@ -15,7 +15,7 @@ moz-card {
 }
 
 .sticky-header {
-  background: linear-gradient(to bottom, light-dark(#f0ebfd, #332a50) 0%, light-dark(#f1ebf8, #342a47) 95%, transparent 100%);
+  background: var(--splitview-opentabs-background);
   position: sticky;
   top: 0;
   z-index: 1;

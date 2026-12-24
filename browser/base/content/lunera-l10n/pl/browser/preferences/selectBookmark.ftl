@@ -1,0 +1,12 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+select-bookmark-window2 =
+    .title = Ustaw stronę startową
+    .style = min-width: 32em;
+select-bookmark-desc = Wybierz zakładkę, która będzie stroną startową. Jeśli wybierzesz folder, zawarte w nim zakładki zostaną otwarte w kartach.
+
+### en-US
+
+

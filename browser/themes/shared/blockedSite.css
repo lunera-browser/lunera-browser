@@ -8,7 +8,12 @@
   :root {
     --background-color-canvas: #a4000f;
     --text-color: white;
+    --button-text-color: white;
+    --button-text-color-hover: white;
+    --button-text-color-active: white;
     --button-text-color-primary: black;
+    --button-text-color-primary-hover: black;
+    --button-text-color-primary-active: black;
     --button-background-color: transparent;
     --button-background-color-hover: #5a0002;
     --button-background-color-active: #3e0200;

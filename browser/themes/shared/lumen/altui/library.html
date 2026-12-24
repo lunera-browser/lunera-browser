@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src chrome://browser/content/lumen/altui/js/; style-src chrome://browser/skin/ chrome://browser/content/lumen/altui/css/; img-src chrome://browser/skin/ page-icon: moz-icon: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Bibliothek</title>
+  <link rel="icon" href="chrome://browser/skin/lumen/icons/book.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="chrome://browser/skin/lumen-content.css">
+  <link rel="stylesheet" href="chrome://browser/content/lumen/altui/css/library.css">
+</head>
+<body>
+  <nav id="nav">
+    <h1 id="nav-title"></h1>
+    <div id="nav-list" role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" class="nav-item" data-view="history"><span class="ico ico-history"></span><span class="nav-label"></span></button>
+      <button type="button" role="tab" class="nav-item" data-view="bookmarks"><span class="ico ico-bookmark"></span><span class="nav-label"></span></button>
+      <button type="button" role="tab" class="nav-item" data-view="downloads"><span class="ico ico-download"></span><span class="nav-label"></span></button>
+    </div>
+  </nav>
+  <main id="main">
+    <div id="column">
+      <header id="head">
+        <h2 id="title"></h2>
+        <div id="tools"></div>
+      </header>
+      <div id="bar">
+        <label id="search"><span class="ico ico-search"></span><input id="q" type="search" autocomplete="off" spellcheck="false"></label>
+        <select id="sort"></select>
+      </div>
+      <div id="selbar" hidden>
+        <span id="selcount"></span>
+        <span class="grow"></span>
+        <button type="button" class="btn" id="sel-open"></button>
+        <button type="button" class="btn" id="sel-delete"></button>
+        <button type="button" class="btn" id="sel-cancel"></button>
+      </div>
+      <nav id="crumbs" hidden></nav>
+      <div id="list" role="listbox" aria-multiselectable="true"></div>
+      <p id="empty" hidden></p>
+      <div id="more-sentinel"></div>
+    </div>
+  </main>
+  <div id="menu" role="menu" hidden></div>
+  <div id="confirm" role="dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text" hidden></div>
+  <dialog id="clear" aria-labelledby="clear-title"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="chrome://browser/content/lumen/altui/js/library.js"></script>
+</body>
+</html>

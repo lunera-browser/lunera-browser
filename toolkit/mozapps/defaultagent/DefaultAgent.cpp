@@ -255,6 +255,10 @@ DefaultAgent::UnregisterTask(const nsAString& aUniqueToken) {
 
 NS_IMETHODIMP
 DefaultAgent::Uninstall(const nsAString& aUniqueToken) {
+  // Lunera ships without the proxy executable, which used to remove the tasks.
+  HRESULT hr = RemoveTasks(PromiseFlatString(aUniqueToken).get(),
+                           WhichTasks::AllTasksForInstallation);
+
   // We aren't actually going to check whether we got the mutex here.
   // Ideally we would acquire it since we are about to access the registry,
   // so we would like to block simultaneous users of our registry key.
@@ -273,7 +277,7 @@ DefaultAgent::Uninstall(const nsAString& aUniqueToken) {
   regMutex.Acquire();
 
   RemoveAllRegistryEntries();
-  return NS_OK;
+  return SUCCEEDED(hr) ? NS_OK : NS_ERROR_FAILURE;
 }
 
 nsresult getSecondsSinceLastAppRun(int64_t* secondsElapsed) {

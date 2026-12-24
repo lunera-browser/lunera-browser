@@ -1969,6 +1969,20 @@ function updateIsAtLeastAsOldAs(update, version, buildID) {
  * currently installed Firefox version.
  */
 function updateIsAtLeastAsOldAsCurrentVersion(update) {
+  let luneraVersion = Services.prefs.getStringPref("lunera.version", "");
+  if (
+    luneraVersion &&
+    update?.appVersion &&
+    Services.vc.compare(update.appVersion, Services.appinfo.version) == 0
+  ) {
+    if (
+      !update.displayVersion ||
+      update.displayVersion == update.appVersion
+    ) {
+      return true;
+    }
+    return Services.vc.compare(update.displayVersion, luneraVersion) <= 0;
+  }
   return updateIsAtLeastAsOldAs(
     update,
     Services.appinfo.version,

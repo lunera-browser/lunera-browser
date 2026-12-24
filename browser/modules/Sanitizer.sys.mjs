@@ -130,6 +130,20 @@ export var Sanitizer = {
       parentWindow = null;
     }
 
+    // Lunera: Menue und Tastenkuerzel oeffnen das Fenster direkt im Verlauf
+    if (!mode && parentWindow?.switchToTabHavingURI) {
+      parentWindow.switchToTabHavingURI(
+        "chrome://browser/content/lumen/altui/library.html#loeschen",
+        true,
+        {
+          ignoreFragment: "whenComparingAndReplace",
+          triggeringPrincipal:
+            Services.scriptSecurityManager.getSystemPrincipal(),
+        }
+      );
+      return "cancel";
+    }
+
     let dialogFile = "sanitize_v2.xhtml";
     let deferred = Promise.withResolvers();
 

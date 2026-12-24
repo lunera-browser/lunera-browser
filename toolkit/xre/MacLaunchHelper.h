@@ -14,7 +14,8 @@
 namespace mozilla::MacLaunchHelper {
 
 void LaunchMacAppWithBundle(NSString* aBundlePath,
-                            NSArray* aArguments = nullptr);
+                            NSArray* aArguments = nullptr,
+                            bool aStripQuarantine = true);
 
 }  // namespace mozilla::MacLaunchHelper
 #endif  // __OBJC__

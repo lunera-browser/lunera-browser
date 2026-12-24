@@ -2063,8 +2063,11 @@ export class TopSitesFeed {
     // Make a request for a better icon
     this._requestRichIcon(link.url);
 
-    // Also request a screenshot if we don't have one yet
-    await this._fetchScreenshot(link, link.url, isStartup);
+    // Lunera: Fuer ein Vorschaubild wird die Seite unsichtbar und ohne Tab geladen, Werbeblocker filtern
+    // dort nicht. Unsere Startseite zeigt keine Vorschaubilder, nur die eingebaute braucht sie.
+    if (!Services.prefs.getBoolPref("lumen.newtab.useAltPage", true)) {
+      await this._fetchScreenshot(link, link.url, isStartup);
+    }
   }
 
   /**

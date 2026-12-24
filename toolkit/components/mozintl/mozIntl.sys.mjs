@@ -767,6 +767,23 @@ const nativeLocaleNames = new Map(
   })
 );
 
+// The app locale stays en-US, the interface language comes from LuneraStrings.
+function uiLocales(locales) {
+  if (
+    locales ||
+    Services.appinfo.processType != Services.appinfo.PROCESS_TYPE_DEFAULT
+  ) {
+    return locales;
+  }
+  try {
+    return ChromeUtils.importESModule(
+      "chrome://browser/content/LuneraStrings.sys.mjs"
+    ).LuneraStrings.dateLocale();
+  } catch (e) {
+    return locales;
+  }
+}
+
 class MozRelativeTimeFormat extends Intl.RelativeTimeFormat {
   constructor(locales, options = {}, ...args) {
     // If someone is asking for MozRelativeTimeFormat, it's likely they'll want
@@ -774,7 +791,7 @@ class MozRelativeTimeFormat extends Intl.RelativeTimeFormat {
     if (options.numeric === undefined) {
       options.numeric = "auto";
     }
-    super(locales, options, ...args);
+    super(uiLocales(locales), options, ...args);
   }
 
   formatBestUnit(date, { now = new Date() } = {}) {
@@ -1069,7 +1086,9 @@ export class MozIntl {
 
       class MozDateTimeFormat extends DateTimeFormat {
         constructor(locales, options, ...args) {
-          let resolvedLocales = DateTimeFormat.supportedLocalesOf(locales);
+          let resolvedLocales = DateTimeFormat.supportedLocalesOf(
+            uiLocales(locales)
+          );
           if (options) {
             if (!locales && (options.dateStyle || options.timeStyle)) {
               options.pattern = osPrefs.getDateTimePattern(

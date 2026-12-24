@@ -1,0 +1,24 @@
+ac_add_options --enable-application=browser
+ac_add_options --with-branding=browser/branding/lumen
+ac_add_options --enable-bootstrap
+ac_add_options --disable-maintenance-service
+mk_add_options MOZ_OBJDIR=$LUNERA_OBJ
+mk_add_options MOZ_MAKE_FLAGS=-j4
+export MAR_CHANNEL_ID=lumen-release
+export ACCEPTED_MAR_CHANNEL_IDS=lumen-release
+
+case "$LUNERA_ART" in
+gen)
+  ac_add_options --enable-profile-generate=cross
+  ;;
+pgo)
+  ac_add_options --enable-lto=thin,cross
+  ac_add_options --enable-profile-use=cross
+  ac_add_options --with-pgo-profile-path=$LUNERA_ARBEIT/profil/merged.profdata
+  ac_add_options --with-pgo-jarlog=$LUNERA_ARBEIT/profil/en-US.log
+  ;;
+*)
+  echo "LUNERA_ART fehlt" >&2
+  exit 1
+  ;;
+esac

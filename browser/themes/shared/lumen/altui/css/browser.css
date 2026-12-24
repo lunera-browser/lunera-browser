@@ -1,0 +1,1321 @@
+/* Lunera (Browser) – Fensteraufbau im Lunera Design (Liquid Glass nur am Umschalter Erscheinungsbild). Grundbausteine kommen aus shared/app.css (Lunera Vault). */
+
+:root {
+  --side-w: 256px;
+  --bar-h: 48px;
+  --strip-h: 42px;
+  --gap: 8px;
+  --content-r: 12px;
+  /* eine ruhige Bewegung für alles: schnell los, sanft auslaufen, kein Nachfedern */
+  --out: cubic-bezier(.22, .8, .24, 1);
+  --t-fast: .14s;
+  --t: .2s;
+  /* eine einheitliche Unschärfe für alle schwebenden Flächen (Menüs, Vorschläge, Hinweise) */
+  --float-blur: blur(22px) saturate(165%);
+}
+
+/* Fensterbereiche zum Verschieben (rahmenloses Fenster) */
+.drag { app-region: drag; -webkit-app-region: drag; }
+.drag button, .drag input, .drag a, .drag .tab, .drag .omni, .drag .nodrag, .drag select, .drag label { app-region: no-drag; -webkit-app-region: no-drag; }
+
+#resize-top { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 50; cursor: n-resize; app-region: no-drag; -webkit-app-region: no-drag; }
+body.max #resize-top, body.fs #resize-top { display: none; }
+
+[hidden] { display: none !important; }
+body.booting #shell, body.booting #login { visibility: hidden; }
+
+/* ------------------------------------------------------------------ Fenstersteuerung */
+.winctl { display: flex; align-items: center; gap: 0; margin-left: 4px; flex: none; }
+.winctl button {
+  width: 44px; height: 32px; border: 0; border-radius: 9px; background: transparent; color: var(--text-2); cursor: default;
+  font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets"; font-size: 10px; display: grid; place-items: center;
+  transition: background .15s, color .15s;
+}
+.winctl button:hover { background: var(--glass-hover); color: var(--text); }
+.winctl button.close:hover { background: #c42b1c; color: #fff; }
+
+#titlebar { position: fixed; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: stretch; justify-content: flex-end; padding: 0 6px; z-index: 6; }
+
+/* ------------------------------------------------------------------ Anmeldung */
+#login { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 50px 20px 20px; overflow: auto; }
+.login-card { width: min(460px, 100%); padding: 32px 30px 26px; border-radius: var(--r-xl); animation: panel-in .4s var(--out) both; }
+.login-card .brand { margin-bottom: 20px; }
+.login-card .brand .logo { width: 46px; height: 46px; }
+.login-card h1 { font-size: 22px; margin-bottom: 4px; }
+.login-card .lead { margin: 0 0 18px; line-height: 1.5; color: var(--text-2); }
+.acct-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.acct { color: var(--text-2); background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.acct .where { font-size: 10.5px; font-weight: 700; color: var(--text-3); margin-left: -2px; }
+.login-links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.login-links > :only-child { margin-inline: auto; }
+/* Slogan auf dem Registrierungsbildschirm (wechselt, sanft überblendet) */
+.reg-slogan { margin: -4px 0 8px; min-height: 22px; font-size: 15px; font-weight: 600; color: var(--teal, #5fe0ea); transition: opacity .35s ease, transform .35s ease; }
+.reg-slogan.out { opacity: 0; transform: translateY(-3px); }
+/* Link-Vorschau (Alt + Link) */
+.panel.peek { width: min(1200px, 92vw); height: min(860px, calc(100vh - 60px)); max-height: none; }
+.peek .panel-head { padding: 12px 14px 10px 18px; gap: 10px; }
+.peek-title { flex: 1; min-width: 0; display: grid; }
+.peek-title b { font-size: 14px; }
+.peek-title span { font-size: 12px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.peek-frame { flex: 1; min-height: 0; margin: 0 12px 12px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--glass-border, rgba(255, 255, 255, .12)); }
+/* Tabs von anderen Geräten */
+.dev-block { margin-bottom: 14px; }
+.dev-block .sec-title { display: flex; align-items: center; gap: 6px; }
+.dev-block .sec-title svg { width: 15px; height: 15px; }
+.dev-at { margin-left: auto; font-weight: 500; text-transform: none; letter-spacing: 0; opacity: .7; }
+.dev-tab { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.dev-tab:hover { background: var(--glass-hover); }
+.dev-tab .fav { width: 18px; height: 18px; display: grid; place-items: center; flex: none; }
+.dev-tab .fav img { width: 16px; height: 16px; border-radius: 4px; }
+.dev-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
+.dev-u { flex: none; font-size: 12px; color: var(--text-2); }
+/* Import: Auswahl als saubere Kacheln (zwei Spalten), nichts bricht mitten im Wort um */
+.import-what { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; }
+.import-chk { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--glass-hover); cursor: pointer; font-size: 13px; min-width: 0; }
+.import-chk > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.import-chk svg { width: 16px; height: 16px; flex: none; opacity: .85; }
+.import-chk input { margin: 0; flex: none; accent-color: var(--teal, #2bb3c0); }
+/* „oder“ zwischen Konto erstellen und Mit Server verbinden */
+.or-sep { display: flex; align-items: center; gap: 12px; margin: 14px 0 10px; color: var(--text-3, var(--text-2)); font-size: 12px; }
+.or-sep::before, .or-sep::after { content: ''; flex: 1; height: 1px; background: var(--glass-border, rgba(255, 255, 255, .14)); }
+.btn.server-connect { gap: 8px; }
+.notice { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-md); background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); color: var(--text-2); line-height: 1.45; font-size: 13px; }
+.notice svg { flex: none; margin-top: 1px; color: var(--teal); }
+
+/* ------------------------------------------------------------------ Grundgerüst */
+#shell { position: fixed; inset: 0; z-index: 1; display: flex; }
+#main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+/* Seitenleiste mit senkrechten Tabs */
+#sidebar { position: relative; width: var(--side-w); flex: none; display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 8px 8px; min-height: 0; }
+
+/* Eingeklappt: schmale Leiste nur mit Symbolen (wie bei Edge). Titel stehen im Tooltip. */
+body.side-collapsed:not(.layout-horizontal) #shell #sidebar { width: var(--rail-w, 58px); padding: 6px 6px 8px 8px; }
+body.side-collapsed #shell #sidebar .side-brand, body.side-collapsed #shell #sidebar .side-nav, body.side-collapsed #shell .side-resize { display: none; }
+body.side-collapsed #shell #sidebar .side-head { padding: 0; justify-content: flex-start; }
+body.side-collapsed #shell #sidebar .side-head .icon-btn { width: 44px; }
+body.side-collapsed #shell #pinned { grid-template-columns: 1fr; }
+body.side-collapsed #shell #tablist { padding: 2px 0; scrollbar-width: none; }
+body.side-collapsed #shell #tablist::-webkit-scrollbar { display: none; }
+/* Symbole genau mittig (ganze Pixel → scharf); breit stehen sie an derselben Stelle (Abstand links 14 px) */
+body.side-collapsed #shell #sidebar .tab { height: 34px; border-radius: 10px; }   /* gleiche Symbol-Position wie ausgeklappt (padding-left 14px) */
+#sidebar .tab { padding-left: 14px; }
+#sidebar .side-new { padding-left: 14px; }
+body.side-collapsed #shell #pinned .tab { padding: 0; justify-content: center; }
+body.side-collapsed #shell #sidebar .tab .title, body.side-collapsed #shell #sidebar .tab .x { display: none; }
+/* Schmale Leiste: beim Darüberfahren wird aus dem Symbol ein Kreuz zum Schließen (an derselben Stelle wie das Symbol) */
+/* nur am aktiven Tab; andere Tabs werden beim Darüberfahren nur hervorgehoben */
+body.side-collapsed #shell #sidebar .tab.active:not(.pinned):is(:hover, .hov) .x { display: grid; opacity: 1; position: absolute; left: 11px; top: 50%; margin-top: -11px; color: var(--text); }
+body.side-collapsed #shell #sidebar .tab.active:not(.pinned):is(:hover, .hov) .fav { visibility: hidden; }
+body.side-collapsed #shell #sidebar .tab .snd { position: absolute; right: -2px; top: -2px; width: 16px; height: 16px; border-radius: 6px; background: var(--glass-strong); }
+body.side-collapsed #shell #sidebar .tab .snd svg { width: 10px; height: 10px; }
+#sidebar .tab-group { padding-left: 17px; }   /* Gruppen-Punkt an derselben Stelle wie die Tab-Symbole (breit und schmal) */
+body.side-collapsed #shell #sidebar .tab-group .gname, body.side-collapsed #shell #sidebar .tab-group .gcount, body.side-collapsed #shell #sidebar .tab-group .gchev { display: none; }
+body.side-collapsed #shell .side-new { padding-left: 14px; height: 34px; }
+body.side-collapsed #shell .side-new kbd { display: none; }
+body.side-collapsed #shell .side-new svg { width: 16px; height: 16px; }
+body.side-collapsed #shell .side-foot { flex-direction: column; gap: 2px; padding: 6px 0 0; }
+body.side-collapsed #shell .side-foot { align-items: flex-start; }
+body.side-collapsed #shell .side-foot .who { flex: none; padding: 4px 4px 4px 8px; justify-content: flex-start; }   /* Profilbild an derselben Stelle wie ausgeklappt */
+body.side-collapsed #shell .side-foot .who > div:not(.avatar) { display: none; }
+body.side-collapsed #shell .side-foot > .icon-btn { display: none; }   /* sitzt eingeklappt oben rechts in der Leiste */
+/* Stift-Kreis ragt sichtbar über das Profilbild hinaus (nichts schneidet ihn ab) */
+/* Stift-Kreis ragt über das Profilbild hinaus – nichts darf ihn abschneiden */
+.avatar-btn { overflow: visible !important; }
+.side-foot .avatar-btn > .avatar { position: relative; z-index: 0; }
+.side-foot .avatar-btn .avatar-edit { z-index: 3; right: -5px; bottom: -5px; width: 18px; height: 18px; background: var(--accent); color: #fff;
+  box-shadow: 0 0 0 2px rgba(10, 12, 30, .55), 0 2px 6px rgba(0, 0, 0, .35); }
+.side-foot .avatar-btn .avatar-edit svg { width: 10px; height: 10px; }
+/* Ausklappen: nur die Beschriftungen blenden weich ein (Deckkraft + kurzes Gleiten, läuft auf der Grafikkarte) */
+#sidebar.reveal .tab .title, #sidebar.reveal .side-brand, #sidebar.reveal .side-nav, #sidebar.reveal .tab-group .gname,
+#sidebar.reveal .tab .x, #sidebar.reveal .side-foot .who > div, #sidebar.reveal .side-foot > .icon-btn, #sidebar.reveal .side-new kbd, #sidebar.reveal .side-new .lbl {
+  transform-origin: left center;
+  /* klein und unsichtbar, solange die Leiste noch schmal ist – wächst erst kurz vor dem Ende auf volle Größe */
+  animation: side-reveal .3s cubic-bezier(.2, .8, .2, 1) .27s both; }
+@keyframes side-reveal { from { opacity: 0; transform: scale(.82); } }/* Griff zum Verstellen der Breite (rechter Rand der Seitenleiste) */
+.side-resize { position: absolute; top: 46px; bottom: 60px; right: -3px; width: 8px; cursor: col-resize; z-index: 5; }
+.side-resize::after { content: ""; position: absolute; top: 50%; right: 3px; width: 3px; height: 44px; margin-top: -22px; border-radius: 3px;
+  background: var(--glass-edge); opacity: 0; transition: opacity .2s; }
+.side-resize:hover::after, body.side-resizing .side-resize::after { opacity: 1; background: var(--teal); }
+body.side-resizing, body.side-resizing * { cursor: col-resize !important; user-select: none; }
+body.layout-horizontal #sidebar, body.fs #sidebar { display: none; }
+/* ganz ausgeblendet (nur per Strg+B): Leiste weg, Seite und obere Leiste mit kleinem Rand wie beim Tab-Layout oben */
+body.side-hidden:not(.layout-horizontal) #sidebar { display: none; }
+body.side-hidden:not(.layout-horizontal) #toolbar { padding-left: var(--gap); }
+body.side-hidden:not(.layout-horizontal) #content { margin-left: var(--gap); }
+/* schmale Leiste: Griff bleibt sichtbar – zum Breiterziehen */
+body.side-collapsed:not(.layout-horizontal) #shell .side-resize { display: block; top: 46px; right: -3px; }
+.side-head { height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 4px 0 0; margin-top: -2px; flex: none; }
+/* Einklapp-Knopf links neben dem Logo – gleiche Größe und Stelle wie eingeklappt in der Leiste */
+.side-head .icon-btn { width: 44px; height: 40px; border-radius: 12px; flex: none; }
+.side-brand { display: flex; align-items: center; gap: 9px; }
+.side-brand .logo { width: 24px; height: 24px; }
+.side-brand .brand-name { font-size: 19px; }
+#private-badge { margin-left: 4px; }
+/* Gast/Inkognito Abzeichen nur, wenn es neben Logo und Schriftzug ganz hineinpasst (sonst würde es abgeschnitten) */
+#sidebar .side-head { container: sidehead / inline-size; }
+@container sidehead (max-width: 214px) { #private-badge { display: none; } }
+#pinned { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; flex: none; }
+#pinned:empty { display: none; }
+#pinned .tab { height: 40px; padding: 0; justify-content: center; border-radius: 12px; background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+#pinned .tab .title, #pinned .tab .x, #pinned .tab .snd { display: none; }
+#pinned .tab.active { background: var(--glass-strong); }
+#tablist { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 2px; padding: 2px 2px 2px 0; }
+.side-new { display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text-2); cursor: pointer; font-weight: 600; flex: none; }
+.side-new:hover { background: var(--glass-hover); color: var(--text); }
+.side-new svg { width: 16px; height: 16px; }
+.side-new kbd, .mi kbd { margin-left: auto; font: 600 11px var(--font); color: var(--text-3); letter-spacing: .2px; }
+.side-foot { display: flex; align-items: center; gap: 4px; padding: 6px 2px 0; border-top: 1px solid var(--glass-edge); flex: none; }
+.side-foot .who { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; padding: 4px 6px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; color: var(--text); text-align: left; }
+.side-foot .who:hover { background: var(--glass-hover); }
+.side-foot .who b { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-foot .who span { display: block; font-size: 11.5px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-foot .who > div { min-width: 0; }
+
+/* Tabs */
+.tab {
+  position: relative; display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 5px 0 10px; border-radius: 10px;
+  color: var(--text-2); cursor: default; flex: none; transition: background var(--t-fast) var(--out), color var(--t-fast) var(--out), box-shadow var(--t-fast) var(--out);
+}
+/* Neuer Tab wächst weich auf (wie in Helium): Höhe bzw. Breite von 0, dazu einblenden und leicht skalieren */
+.tab.enter { animation: tab-in 150ms cubic-bezier(.32, .72, 0, 1) both; overflow: hidden; }   /* schneller (vorher 260 ms) */
+@keyframes tab-in { from { opacity: 0; height: 0; transform: scale(.94); } 60% { opacity: 1; } to { height: 34px; } }
+#strip-tabs .tab.enter { animation-name: tab-in-h; }
+@keyframes tab-in-h { from { opacity: 0; max-width: 0; min-width: 0; padding-left: 0; padding-right: 0; transform: scale(.94); } 60% { opacity: 1; } to { max-width: 240px; } }
+#pinned .tab.enter { animation-name: tab-in-pin; }
+@keyframes tab-in-pin { from { opacity: 0; transform: scale(.6); } }
+.tab:is(:hover, .hov) { background: var(--glass-hover); color: var(--text); }
+.tab.active {
+  color: var(--text);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 45%), var(--glass-strong);
+  box-shadow: inset 0 1px 0 var(--glass-hl), inset 0 0 0 1px var(--glass-edge), 0 6px 16px -10px var(--shadow);
+}
+.tab .title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 13px; -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); }
+.tab.sleeping .fav, .tab.sleeping .title { opacity: .55; }
+.tab .x, .tab .snd { width: 22px; height: 22px; flex: none; border: 0; border-radius: 7px; background: transparent; color: var(--text-3); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.tab .x { opacity: 0; }
+.tab:is(:hover, .hov) .x, .tab.active .x { opacity: 1; }
+.tab .x:is(:hover, .hov), .tab .snd:is(:hover, .hov) { background: var(--glass-hover); color: var(--text); }
+.tab .x svg, .tab .snd svg { width: 14px; height: 14px; }
+.tab.drop-before { box-shadow: inset 0 2px 0 var(--teal); }
+.tab.drop-after { box-shadow: inset 0 -2px 0 var(--teal); }
+.fav { width: 16px; height: 16px; flex: none; display: grid; place-items: center; color: var(--text-3); }
+.fav img { width: 16px; height: 16px; border-radius: 3px; object-fit: contain; }
+.fav svg { width: 16px; height: 16px; }
+.spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--glass-edge); border-top-color: var(--teal); animation: spin .75s linear infinite; }
+
+/* waagrechte Tab-Leiste */
+#tabstrip { display: none; height: var(--strip-h); align-items: flex-end; gap: 6px; padding: 6px 6px 0 8px; flex: none; }
+body.layout-horizontal #tabstrip { display: flex; }
+body.fs #tabstrip { display: none !important; }
+#strip-tabs { display: flex; align-items: center; gap: 3px; min-width: 0; flex: 1 1 auto; overflow: hidden; height: 36px; }
+#strip-tabs .tab { flex: 0 1 220px; min-width: 38px; height: 32px; }
+#strip-tabs .tab.pinned { flex: 0 0 44px; justify-content: center; padding: 0; }
+#strip-tabs .tab.pinned .title, #strip-tabs .tab.pinned .x { display: none; }
+.strip-rest { flex: none; display: flex; align-items: center; height: 36px; gap: 6px; padding-left: 40px; }
+#strip-tabs .strip-new { flex: none; width: 32px; height: 32px; }
+.strip-logo { display: flex; align-items: center; height: 36px; padding: 0 4px 0 2px; }
+.strip-logo .logo { width: 22px; height: 22px; }
+
+/* ------------------------------------------------------------------ Werkzeugleiste und Adressleiste */
+/* gleiche Ränder wie der Seitenbereich darunter → Adressleiste liegt genau über der Mitte der Seite */
+#toolbar { height: var(--bar-h); flex: none; display: flex; align-items: center; gap: 2px; padding: 0 var(--gap) 0 0; }
+body.layout-horizontal #toolbar { padding-left: var(--gap); }
+body.fs #toolbar { display: none !important; }   /* !important: die Leiste ist weiter unten als Raster mit !important gesetzt */
+#toolbar .icon-btn { width: 34px; height: 34px; }
+#toolbar .icon-btn[disabled] { opacity: .35; pointer-events: none; }
+#toolbar .icon-btn svg { width: 18px; height: 18px; }
+.tb-gap { width: 6px; flex: none; }
+.omni {
+  transition: background var(--t) var(--out), box-shadow var(--t) var(--out) !important;
+  /* mittig, schmaler, als Kasten mit abgerundeten Ecken (statt Pille) */
+  position: relative; flex: 0 1 640px; min-width: 220px; height: 35px; display: flex; align-items: center; gap: 4px; padding: 0 5px 0 12px; margin: 0 6px;
+  border-radius: 12px; background: var(--field); box-shadow: inset 0 1px 3px rgba(0, 0, 10, .2), inset 0 0 0 1px var(--glass-edge);
+  transition: background .2s, box-shadow .2s;
+}
+.omni .o-btn { border-radius: 9px !important; }
+.tb-spacer { flex: 1 1 0; min-width: 8px; }
+/* obere Leiste: links | Adressleiste mittig | rechts – beide Seiten gleich breit, damit die Adressleiste genau mittig sitzt */
+#toolbar { display: grid !important; grid-template-columns: minmax(max-content, 1fr) minmax(160px, 652px) minmax(max-content, 1fr); align-items: center; }
+#toolbar .tb-side { display: flex; align-items: center; min-width: 0; height: 100%; }
+#toolbar .tb-right { justify-content: flex-end; }
+#toolbar .tb-right .winctl { align-self: stretch; }
+/* genau über dem Suchfeld der Startseite: gleiche Mitte (Seitenbereich) und gleiche Breite (640 px) */
+#toolbar .omni { width: calc(100% - 12px); margin: 0 6px; min-width: 0; justify-self: center; }
+/* Navigationsknöpfe oben in der Tab-Leiste (vertikale Ansicht) */
+.side-nav { display: flex; align-items: center; gap: 2px; padding: 0 2px 4px; flex: none; }
+.side-nav:empty { display: none; }
+.side-nav .icon-btn { width: 38px; height: 36px; border-radius: 10px; }
+.side-nav .icon-btn[disabled] { opacity: .35; pointer-events: none; }
+.omni.focus { background: var(--field-focus); box-shadow: inset 0 0 0 1.5px var(--teal), 0 0 0 4px var(--sel); }
+.omni .sec { display: grid; place-items: center; width: 22px; height: 22px; color: var(--text-3); flex: none; }
+.omni .sec svg { width: 15px; height: 15px; }
+.omni .sec.ok { color: var(--ok); }
+.omni .sec.bad { color: var(--warn); }
+.omni input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; font-size: 14px; color: var(--text); padding: 0 4px; }
+.omni input::placeholder { color: var(--text-3); }
+/* Text mittig, solange die Adressleiste nicht aktiv ist (beim Tippen links wie gewohnt) */
+.omni:not(.focus) input { text-align: center; }   /* aktiv: Text und Cursor links neben der Lupe */
+/* Adresse mittig zur ganzen Leiste (nicht nur zum Platz zwischen den Symbolen): das Feld liegt über der vollen Breite,
+   links und rechts gleich viel Abstand, die Symbole liegen darüber */
+.omni:not(.focus) input { position: absolute; inset: 0; width: 100%; padding: 0 clamp(30px, 17%, 112px); }
+.omni:not(.focus) .sec { margin-right: auto; }
+.omni:not(.focus) > :not(input) { position: relative; z-index: 1; }
+.omni .host-part { color: var(--text); }
+.omni .o-btn { position: relative; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: var(--text-3); display: grid; place-items: center; cursor: pointer; flex: none; }
+.omni .o-btn:hover { background: var(--glass-hover); color: var(--text); }
+.omni .o-btn svg { width: 16px; height: 16px; }
+.omni .o-btn.on { color: var(--warn); }
+.omni .o-btn.on svg { fill: currentColor; }
+.omni .o-btn.key { color: var(--teal); }
+.omni .o-btn .cnt { position: absolute; top: 1px; right: 0; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 99px; font-size: 9.5px; font-weight: 800; line-height: 15px;
+  background: var(--accent); color: #fff; text-shadow: none; }
+.omni .chip { height: 24px; padding: 0 9px; border: 0; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--text-2); background: var(--glass-hover); cursor: pointer; flex: none; }
+/* Chrome Web Store: „Zu Lunera hinzufügen“ */
+.omni .chip.store-add { display: inline-flex; align-items: center; gap: 6px; padding: 0 11px 0 8px; color: #fff; background: linear-gradient(135deg, var(--teal, #2bb3c0), var(--accent, #6b5cff)); box-shadow: 0 2px 10px rgba(0, 0, 0, .18); white-space: nowrap; }
+.omni .chip.store-add svg { width: 14px; height: 14px; }
+.omni .chip.store-add:hover { filter: brightness(1.08); }
+.omni .chip.store-add.busy { opacity: .75; cursor: progress; }
+.omni .chip.store-add[hidden] { display: none; }
+.tb-avatar { padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; margin: 0 4px; display: grid; place-items: center; }
+.tb-avatar .avatar { width: 28px; height: 28px; font-size: 12px; }
+
+/* Lesezeichenleiste */
+#bookmarkbar { display: flex; align-items: center; gap: 2px; height: 32px; padding: 0 8px 4px 4px; overflow: hidden; flex: none; }
+#bookmarkbar:empty, body.no-bbar #bookmarkbar, body.fs #bookmarkbar { display: none; }
+.bm { display: inline-flex; align-items: center; gap: 7px; max-width: 190px; height: 28px; padding: 0 10px; border: 0; border-radius: 9px; background: transparent; color: var(--text-2); cursor: pointer; font-size: 12.5px; flex: none; }
+.bm:hover { background: var(--glass-hover); color: var(--text); }
+.bm span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Suchleiste in der Seite */
+#findbar { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 10px 6px 4px; flex: none; }
+#findbar .input { height: 34px; max-width: 340px; }
+#findbar .count { min-width: 64px; font-size: 12.5px; color: var(--text-2); text-align: center; }
+body.fs #findbar { display: none; }
+
+/* Inhaltsbereich: hier liegt die Chromium-Ansicht des aktiven Tabs */
+#content {
+  position: relative; flex: 1; min-height: 0; margin: 0 var(--gap) var(--gap) 0; border-radius: var(--content-r); overflow: hidden;
+  /* Kein heller Rand: die Webseite liegt darüber, ein Rand würde an den Kanten und Ecken weiß durchblitzen */
+  background: transparent; box-shadow: 0 18px 40px -22px var(--shadow);
+}
+body.layout-horizontal #content { margin-left: var(--gap); }
+body.fs #content { margin: 0; border-radius: 0; }
+/* Standbild der Seite, solange ein Menü offen ist: 1:1 und ohne Filter, damit nichts weicher wird.
+   Nur bei Dialogen (abgedunkelt) wird es weich unscharf. */
+#shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; visibility: hidden; z-index: 1; }
+#content.frozen #shot, #content.under #shot { visibility: visible; }
+/* Unschärfe ohne Rechenaufwand: ein winziges (72 px) Abbild der Seite, nur hochskaliert – wirkt weich,
+   kostet beim Animieren nichts. Animiert wird ausschließlich die Deckkraft. */
+#shot-blur { position: absolute; inset: -2%; width: 104%; height: 104%; visibility: hidden; opacity: 0; z-index: 2;
+  filter: brightness(.62) saturate(1.15); transition: opacity var(--t) var(--out); will-change: opacity; }
+#content.frozen #shot-blur { visibility: visible; }
+#content.dim #shot-blur { opacity: 1; }
+#content-note { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--text-2); padding: 20px; pointer-events: none; }
+#content.frozen #content-note { display: none; }
+
+/* ------------------------------------------------------------------ Menüs, Vorschläge, Dialoge */
+#layer { position: fixed; inset: 0; z-index: 30; }
+.layer-dim { position: absolute; inset: 0; }
+.layer-dim.dimmed { background: rgba(4, 8, 30, .18); }
+[data-theme="light"] .layer-dim.dimmed { background: rgba(60, 70, 140, .12); }
+.menu {
+  position: fixed; min-width: 280px; max-width: 400px; max-height: calc(100vh - 20px); overflow-x: hidden; overflow-y: auto; padding: 6px; border-radius: 16px; z-index: 2;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 45%), var(--glass-strong);
+  -webkit-backdrop-filter: var(--float-blur); backdrop-filter: var(--float-blur);
+  box-shadow: inset 0 1px 0 var(--glass-hl), inset 0 0 0 1px var(--glass-edge), 0 24px 60px -18px var(--shadow), 0 2px 8px -2px var(--shadow);
+  animation: pop var(--t) var(--out) both;
+}
+[data-theme="light"] .menu { background: linear-gradient(160deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .35)), var(--glass-strong); }
+/* Menüs über der Webseite erscheinen ohne Einblenden – die Seite wird erst ausgespart, wenn das Menü fertig gezeichnet ist */
+#layer:not(.closing) .menu.instant, #suggest.instant { animation: none !important; }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes pop-out { to { opacity: 0; transform: translateY(-3px) scale(.98); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes panel-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes panel-out { to { opacity: 0; transform: translateY(6px) scale(.99); } }
+#layer.closing { pointer-events: none; }
+#layer.closing .menu { animation: pop-out var(--t-fast) var(--out) both; }
+#layer.closing .panel { animation: panel-out var(--t-fast) var(--out) both; }
+#layer.closing .layer-dim.dimmed { animation: fade-out var(--t-fast) var(--out) both; }
+.layer-dim.dimmed { animation: fade-in var(--t) var(--out) both; }
+.mi { display: flex; align-items: center; gap: 11px; width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text); cursor: pointer; text-align: left; font-size: 13.5px; }
+.mi:hover, .mi.sel { background: var(--glass-hover); }
+.mi svg { width: 17px; height: 17px; color: var(--text-2); }
+.mi.danger, .mi.danger svg { color: var(--danger); }
+.mi[disabled] { opacity: .45; pointer-events: none; }
+.msep { height: 1px; margin: 5px 6px; background: var(--glass-edge); }
+.mrow { display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 10px; min-height: 40px; font-size: 13.5px; }
+.mrow .lbl { flex: 1; display: flex; align-items: center; gap: 11px; }
+.mrow .lbl svg { width: 17px; height: 17px; color: var(--text-2); }
+.mrow .segmented { padding: 3px; }
+.mrow .segmented button { height: 28px; padding: 0 9px; font-size: 12.5px; gap: 5px; }
+.menu.main { width: 350px; }
+.zoomctl { display: flex; align-items: center; gap: 2px; }
+.zoomctl .icon-btn { width: 30px; height: 30px; }
+.zoomctl b { min-width: 46px; text-align: center; font-size: 13px; }
+.menu-head { display: flex; align-items: center; gap: 12px; padding: 10px 10px 12px; }
+.menu-head b { display: block; font-size: 15px; }
+.menu-head span { display: block; font-size: 12px; color: var(--text-2); }
+/* Symbol-Kästchen im Kopf (z. B. Schild): Inhalt mittig, Symbol in passender Größe und weiß */
+.menu-head .letter { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: #fff; font-size: 16px; }
+.menu-head .letter svg { display: block; width: 22px; height: 22px; margin: 0; }
+
+/* Vorschläge der Adressleiste */
+#suggest { position: fixed; z-index: 31; padding: 6px; border-radius: 18px; animation: pop var(--t-fast) var(--out) both; transform-origin: top center;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 45%), var(--glass-strong);
+  -webkit-backdrop-filter: var(--float-blur); backdrop-filter: var(--float-blur);
+  box-shadow: inset 0 1px 0 var(--glass-hl), inset 0 0 0 1px var(--glass-edge), 0 24px 60px -18px var(--shadow); }
+[data-theme="light"][data-tone="gray"] .menu, [data-theme="light"][data-tone="gray"] #suggest { background: linear-gradient(160deg, rgba(230, 233, 240, .9), rgba(212, 216, 226, .84)), var(--glass-strong); }
+[data-theme="light"] #suggest { background: linear-gradient(160deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .4)), var(--glass-strong); }
+.sg { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 12px; border-radius: 11px; cursor: pointer; }
+.sg.sel, .sg:hover { background: var(--glass-hover); }
+.sg .fav { color: var(--text-2); }
+.sg .t { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
+.sg .u { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--link, var(--teal)); }
+.sg .k { font-size: 11.5px; font-weight: 700; color: var(--text-3); flex: none; }
+.sg mark { background: none; color: inherit; font-weight: 750; }
+.sg-x { flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-right: -6px; padding: 0; border: 0; border-radius: 8px; background: none;
+  color: var(--text-3); opacity: .55; cursor: pointer; transition: opacity var(--t-fast), background var(--t-fast), color var(--t-fast); }
+.sg-x svg { width: 14px; height: 14px; }
+.sg:hover .sg-x, .sg.sel .sg-x { opacity: 1; }
+.sg-x:hover { background: var(--glass-hover); color: var(--text); }
+
+/* Dialoge (Einstellungen, Verlauf …) */
+.panel-wrap { position: fixed; inset: 0; display: grid; place-items: center; padding: 30px 20px; z-index: 2; pointer-events: none; }
+.panel { pointer-events: auto; width: min(780px, 100%); max-height: calc(100vh - 60px); display: flex; flex-direction: column; border-radius: var(--r-xl); animation: panel-in .24s var(--out) both; }
+.panel.narrow { width: min(460px, 100%); }
+/* Einstellungen als ganze Seite: links Bereiche, rechts Inhalt (scrollt) */
+/* Einstellungen als ganze Seite im Tab (wie die Einstellungsseite eines Browsers) */
+#settings-page { position: absolute; inset: 0; z-index: 6; display: flex; background: var(--bg-1, #121b3c); }
+#settings-page[hidden] { display: none; }
+.settings-page { flex: 1; min-width: 0; display: grid; grid-template-columns: 264px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.set-nav { min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 26px 16px 20px 22px; border-right: 1px solid var(--glass-border, rgba(255, 255, 255, .08)); }
+.set-nav-head { display: flex; align-items: center; gap: 10px; padding: 0 6px; }
+.set-nav-head svg { width: 22px; height: 22px; color: var(--teal, #2bb3c0); }
+.set-nav-head h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.2px; }
+.set-search { height: 38px; border-radius: 12px; font-size: 13.5px; }
+.set-nav-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; margin: 0 -6px 0 0; padding-right: 6px; }
+.set-nav-item { display: flex; align-items: center; gap: 11px; width: 100%; padding: 9px 12px; border: 0; border-radius: 11px; background: transparent; color: var(--text-2); font: inherit; font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer; }
+.set-nav-item svg { width: 17px; height: 17px; flex: none; opacity: .8; }
+.set-nav-item:hover { background: var(--glass-hover); color: var(--text); }
+.set-nav-item.active { background: var(--glass-hover); color: var(--text); }
+.set-nav-item.active svg { color: var(--teal, #2bb3c0); opacity: 1; }
+.set-main { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; }
+.set-page { max-width: 820px; margin: 0 auto; padding: 30px 36px 80px; display: flex; flex-direction: column; gap: 28px; }
+.set-lead:empty { display: none; }
+.set-sec { scroll-margin-top: 18px; }
+.set-sec[hidden], .set-card > [hidden], .set-card > .set-nohit { display: none !important; }
+.set-sec-h { display: flex; align-items: center; gap: 10px; margin: 0 0 10px 4px; font-size: 16px; font-weight: 700; }
+.set-sec-h svg { width: 18px; height: 18px; color: var(--teal, #2bb3c0); }
+.set-card { padding: 6px 20px; border-radius: 18px; background: var(--glass, rgba(255, 255, 255, .045)); box-shadow: inset 0 0 0 1px var(--glass-border, rgba(255, 255, 255, .08)); }
+.set-card > .hint { margin: 12px 0 4px !important; }
+.set-card > :first-child, .set-card > [hidden] + .srow { border-top: 0; }
+.set-card > .srow { padding: 14px 0; }
+/* erste Zeile steckt in einer Hülle (z. B. Sprache mit Hinweis darunter): auch dort kein Strich oben */
+.set-card > :first-child:not(.srow) > .srow:first-child { border-top: 0; }
+.set-card > div:not(.srow) > .srow { padding: 14px 0; }
+@media (max-width: 860px) { .settings-page { grid-template-columns: 1fr; } .set-nav { display: none; } .set-page { padding: 22px 18px 60px; } }
+.settings-full.settings-tab { flex: 1; min-width: 0; display: flex; flex-direction: column; height: auto; max-height: none; border-radius: var(--r-xl, 22px);
+  background: var(--glass, rgba(255, 255, 255, .05)); box-shadow: inset 0 0 0 1px var(--glass-border, rgba(255, 255, 255, .1)); overflow: hidden; }
+.panel-wrap:has(> .settings-full) { padding: 14px; }
+/* feste Höhe (Fenster minus Rand) – sonst wächst die Seite mit dem Inhalt und es gibt nichts zu scrollen */
+.panel.settings-full { width: 100%; height: calc(100vh - 28px); max-height: calc(100vh - 28px); }
+.settings-full .set-wrap { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.settings-full .set-nav, .settings-full .set-main { min-height: 0; }
+.settings-full .set-nav { display: flex; flex-direction: column; gap: 2px; padding: 4px 10px 18px 16px; overflow-y: auto; border-right: 1px solid var(--glass-border, rgba(255, 255, 255, .1)); }
+.settings-full .set-nav-item { text-align: left; padding: 9px 12px; border: 0; border-radius: 12px; background: transparent; color: var(--text-2); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.settings-full .set-nav-item:hover { background: var(--glass-hover); color: var(--text); }
+.settings-full .set-nav-item.active { background: var(--glass-hover); color: var(--text); box-shadow: inset 3px 0 0 var(--teal, #2bb3c0); }
+.settings-full .set-main { overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; }
+.settings-full .set-inner { max-width: 860px; margin: 0 auto; }
+.settings-full .panel-body { overflow: visible; padding: 4px 28px 40px; }
+.settings-full .sec-title { scroll-margin-top: 12px; }
+@media (max-width: 760px) { .settings-full .set-wrap { grid-template-columns: 1fr; } .settings-full .set-nav { display: none; } }
+/* Dialoge: keine Live-Unschärfe des Hintergrunds (dahinter liegt schon das weiche Abbild der Seite) –
+   sonst müsste sie beim Einblenden bei jedem Bild über die ganze Fläche neu gerechnet werden.
+   Ausnahme: Einstellung „Glas-Effekt: stark verschwommen“. */
+html:not([data-glass="blur"]) .panel, html:not([data-glass="blur"]) .panel .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.panel { will-change: transform, opacity; }
+.panel:focus { outline: none; }
+.panel-head { display: flex; align-items: center; gap: 12px; padding: 20px 22px 12px; flex: none; }
+.panel-head h2 { flex: 1; font-size: 20px; }
+.panel-head .logo { width: 30px; height: 30px; }
+.panel-body { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 4px 22px 22px; }
+.panel-tools { display: flex; gap: 8px; align-items: center; padding: 0 22px 10px; flex: none; }
+.sec-title { font-size: 12px; font-weight: 750; letter-spacing: .6px; text-transform: uppercase; color: var(--text-3); margin: 18px 0 4px; }
+.sec-title:first-child { margin-top: 4px; }
+.srow { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--glass-edge); }
+.sec-title + .srow { border-top: 0; }
+.srow .txt { flex: 1; min-width: 0; }
+.srow .txt b { display: block; font-weight: 650; }
+.srow .txt span { display: block; font-size: 12.5px; color: var(--text-2); margin-top: 2px; line-height: 1.4; }
+.srow select.input { width: auto; min-width: 190px; height: 36px; }
+/* Knöpfe und Auswahlfelder rechts in den Einstellungen: alle gleich breit (ruhiges, bündiges Bild) */
+.srow > .btn, .srow > select.input { width: 240px; min-width: 240px; flex: none; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srow > select.input { text-align: left; }
+
+/* ---------- Design-Feld in den Einstellungen */
+.design-box { display: grid; gap: 14px; padding: 14px; margin: 4px 0 10px; border-radius: 18px; background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.design-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.design-row b { font-weight: 650; }
+  background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--glass-edge); transition: box-shadow .18s, background .18s, transform .18s var(--out); }
+.sc-prev { position: relative; display: block; height: 58px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); overflow: hidden; }
+.sc-check { position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--teal); color: #08142a; opacity: 0; transform: scale(.6); transition: opacity .18s, transform .22s var(--out); }
+.sc-check svg { width: 13px; height: 13px; stroke-width: 3; }
+/* Eigenes Design: Karte mit Paletten-Symbol, darunter die Farbwahl */
+  background: rgba(255, 255, 255, .22); color: #fff; backdrop-filter: blur(6px); }
+.custom-box { display: grid; gap: 12px; padding: 12px; border-radius: 14px; background: var(--glass-hover); box-shadow: inset 0 0 0 1px var(--glass-edge);
+  animation: wl-in .25s cubic-bezier(.2, .8, .2, 1) both; --from: 0px; }
+.custom-box[hidden] { display: none; }
+.cc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cc-head b { font-weight: 650; }
+.cc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.cc-field { display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border-radius: 12px; cursor: pointer; background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.cc-field span { font-size: 13px; font-weight: 600; }
+.cc-input { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 9px; background: none; cursor: pointer; flex: none; }
+.cc-input::-webkit-color-swatch-wrapper { padding: 0; }
+.cc-input::-webkit-color-swatch { border: 0; border-radius: 9px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+
+/* ---------- Willkommen / Ersteinrichtung */
+/* Einführung: jeder Schritt gleich groß (feste Höhe – das Fenster springt beim Weiterklicken nicht) */
+.panel.welcome { width: min(640px, 100%); height: min(560px, calc(100vh - 48px)); padding: 28px 28px 18px; display: flex; flex-direction: column; overflow: hidden; }
+.panel.welcome.glass-strong { background: linear-gradient(var(--glass-strong), var(--glass-strong)), linear-gradient(170deg, var(--bg-1), var(--bg-3)) !important; }
+.wl-stage { position: relative; flex: 1; display: grid; min-height: 0; }
+.wl-view { max-height: 100%; overflow-y: auto; overflow-x: hidden; min-width: 0; width: 100%; box-sizing: border-box; }
+/* lange Texte umbrechen und mittig halten (nie links abgeschnitten) */
+.wl-view :is(h1, h2, p, .wl-sub) { max-width: 100%; min-width: 0; overflow-wrap: anywhere; white-space: normal; text-wrap: balance; box-sizing: border-box; }
+.wl-hero { min-width: 0; width: 100%; box-sizing: border-box; }
+.wl-hero p { margin-left: auto; margin-right: auto; }
+.wl-view { grid-area: 1 / 1; align-self: center; animation: wl-in .32s cubic-bezier(.2, .8, .2, 1) both; will-change: transform, opacity; }
+.wl-view.out { animation: wl-out .22s cubic-bezier(.4, 0, 1, 1) both; pointer-events: none; }
+@keyframes wl-in { from { opacity: 0; transform: translateX(var(--from, 36px)); } to { opacity: 1; transform: none; } }
+@keyframes wl-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(var(--to, -36px)); } }
+.wl-hero { text-align: center; display: grid; justify-items: center; gap: 10px; }
+.wl-hero h1 { font-size: 30px; font-weight: 750; margin: 6px 0 0; letter-spacing: -.3px; }
+.wl-hero p { max-width: 560px; font-size: 16px; color: var(--text-2); line-height: 1.55; margin: 0; text-wrap: balance; }
+.wl-logo { filter: drop-shadow(0 0 18px var(--glow-2)) drop-shadow(0 0 40px var(--glow-3)); animation: wl-float 4s ease-in-out infinite alternate; }
+@keyframes wl-float { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+.welcome h2 { font-size: 22px; font-weight: 720; margin: 0 0 6px; letter-spacing: -.2px; }
+.wl-sub { color: var(--text-2); line-height: 1.5; margin: 0 0 16px; }
+.wl-row { display: flex; margin-bottom: 14px; }
+.wl-choices, .wl-actions { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px; }   /* alle Karten gleich hoch, auch untereinander */
+.wl-choice, .wl-action { display: grid; gap: 4px; justify-items: start; align-content: start; min-height: 112px; padding: 14px; border: 0; border-radius: 16px; cursor: pointer; text-align: left; color: var(--text);
+  background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); transition: box-shadow .18s, background .18s, transform .18s cubic-bezier(.2, .8, .2, 1); }
+.wl-choice:hover, .wl-action:hover { background: var(--glass-hover); }
+.wl-choice:active, .wl-action:active { transform: scale(.98); }
+.wl-choice.active, .wl-action.done { box-shadow: inset 0 0 0 2px var(--teal); }
+.wl-choice > span:last-child, .wl-action > span:last-child { font-size: 12.5px; color: var(--text-2); }
+.wl-illu { width: 100%; height: 86px; border-radius: 10px; margin-bottom: 8px; position: relative; background: var(--glass-hover); box-shadow: inset 0 0 0 1px var(--glass-edge); overflow: hidden; }
+.wl-illu i { position: absolute; border-radius: 5px; background: var(--accent); opacity: .75; }
+.wl-illu.vertical i { left: 8px; width: 30%; height: 11px; } .wl-illu.vertical i:nth-child(1) { top: 10px; } .wl-illu.vertical i:nth-child(2) { top: 27px; opacity: .45; } .wl-illu.vertical i:nth-child(3) { top: 44px; opacity: .3; }
+.wl-illu.horizontal i { top: 8px; width: 26%; height: 11px; } .wl-illu.horizontal i:nth-child(1) { left: 8px; } .wl-illu.horizontal i:nth-child(2) { left: 36%; opacity: .45; } .wl-illu.horizontal i:nth-child(3) { left: 64%; opacity: .3; }
+/* macOS: Fensterknoepfe oben links, die Tabs beginnen darunter bzw. daneben */
+.wl-illu.mac::before { content: ""; position: absolute; left: 10px; top: 9px; width: 7px; height: 7px; border-radius: 50%; color: var(--text-3); background: currentColor; box-shadow: 11px 0 currentColor, 22px 0 currentColor; }
+.wl-illu.vertical.mac i:nth-child(1) { top: 26px; } .wl-illu.vertical.mac i:nth-child(2) { top: 43px; } .wl-illu.vertical.mac i:nth-child(3) { top: 60px; }
+.wl-illu.horizontal.mac i { width: 22%; top: 7px; } .wl-illu.horizontal.mac i:nth-child(1) { left: 50px; } .wl-illu.horizontal.mac i:nth-child(2) { left: calc(50px + 25%); } .wl-illu.horizontal.mac i:nth-child(3) { left: calc(50px + 50%); }
+.wl-aic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); color: #fff; margin-bottom: 6px; }
+.wl-facts { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 18px; }
+.wl-facts li { display: flex; align-items: center; gap: 14px; font-size: 14px; line-height: 1.5; }
+.wl-facts span { min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.wl-facts svg { width: 24px; height: 24px; flex: none; color: var(--text-2); }
+/* Fortschrittspunkte genau in der Mitte – unabhängig davon, wie breit „Überspringen“ und die Knöpfe sind */
+.wl-foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding-top: 16px; margin-top: 12px; border-top: 1px solid var(--glass-edge); }
+.wl-foot > :first-child { justify-self: start; }
+.wl-foot > :last-child { justify-self: end; }
+.wl-dots { display: flex; justify-content: center; gap: 6px; }
+.wl-dots span { width: 7px; height: 7px; border-radius: 99px; background: var(--glass-edge); transition: width .25s cubic-bezier(.2, .8, .2, 1), background .25s; }
+.wl-dots span.on { width: 22px; background: var(--teal); }
+.wl-btns { display: flex; gap: 8px; }
+@media (max-width: 560px) { .wl-choices, .wl-actions { grid-template-columns: 1fr; } }
+
+.wl-picker { margin-top: 12px; max-height: 190px; overflow-y: auto; animation: wl-in .25s cubic-bezier(.2, .8, .2, 1) both; --from: 0px; }
+
+/* ---------- Import */
+.import-list { display: grid; gap: 6px; }
+.import-opt { display: flex; align-items: center; gap: 12px; height: 50px; padding: 0 14px; border: 0; border-radius: 14px; cursor: pointer; text-align: left;
+  background: var(--field); color: var(--text); box-shadow: inset 0 0 0 1px var(--glass-edge); transition: background .15s; }
+.import-opt:hover { background: var(--glass-hover); }
+.import-opt[disabled] { opacity: .6; cursor: default; }
+.import-opt.done { box-shadow: inset 0 0 0 1.5px var(--ok); }
+.import-ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--glass-hover); }
+/* echtes Programmsymbol des Browsers (Edge, Chrome …): ohne Kachel, scharf auf 24 px */
+.import-ic.has-img { background: none; }
+.import-ic img { width: 24px; height: 24px; object-fit: contain; }
+.import-opt > svg { width: 16px; height: 16px; color: var(--text-3); }
+.wl-actions:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 560px) { .wl-actions:has(> :nth-child(3)) { grid-template-columns: 1fr; } }
+.wl-picker:has(.pw-import) { max-height: 270px; }
+.imp-h { display: flex; align-items: center; gap: 8px; margin: 18px 0 6px; font-size: 14px; font-weight: 700; }
+.panel-body > .imp-h:first-child { margin-top: 0; }
+.imp-h svg { width: 16px; height: 16px; color: var(--teal); }
+/* Passwort-Import: drei kurze Schritte */
+.pw-steps { margin-top: 10px; animation: wl-in .25s cubic-bezier(.2, .8, .2, 1) both; --from: 0px; }
+.pw-ol { margin: 0; padding: 0; list-style: none; counter-reset: pw; display: grid; gap: 6px; }
+.pw-ol li { counter-increment: pw; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 10px 6px 12px; border-radius: 12px;
+  background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.pw-ol li::before { content: counter(pw); flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 12px; font-weight: 700; color: #0b1020; background: linear-gradient(135deg, var(--logo-1, #8b7dff), var(--logo-3, #6fe0ea)); }
+.pw-ol li > span { flex: 1; font-size: 13px; line-height: 1.35; }
+.pw-ol li > .btn { flex: none; }
+.schemes { display: flex; gap: 8px; flex-wrap: wrap; }
+.scheme { width: 40px; height: 40px; border-radius: 12px; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px var(--glass-edge); transition: transform var(--t) var(--out), box-shadow var(--t) var(--out); }
+.scheme:hover { transform: scale(1.07); }
+.scheme.active { box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px var(--teal); }
+.list-row { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; cursor: pointer; }
+.list-row:hover { background: var(--glass-hover); }
+.list-row .meta { flex: 1; min-width: 0; }
+.list-row .meta b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
+.list-row .meta span { display: block; font-size: 12px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list-row .time { font-size: 12px; color: var(--text-3); flex: none; }
+.list-row .icon-btn { width: 30px; height: 30px; opacity: 0; }
+.list-row:hover .icon-btn { opacity: 1; }
+.day { font-size: 12.5px; font-weight: 700; color: var(--text-2); margin: 14px 10px 4px; }
+.empty { padding: 30px 10px; text-align: center; color: var(--text-2); }
+.keys { display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; font-size: 13px; }
+.keys kbd { font: 600 12px var(--font); padding: 2px 7px; border-radius: 6px; background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); white-space: nowrap; }
+.keys div:nth-child(odd) { color: var(--text-2); padding: 3px 0; }
+/* Tastenkürzel bearbeiten */
+.light-slide { display: flex; align-items: center; gap: 12px; width: 240px; }
+.light-slide input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.light-slide output { min-width: 44px; text-align: end; font-variant-numeric: tabular-nums; }
+.light-times { display: flex; align-items: center; gap: 8px; }
+.light-times .input { width: auto; font-variant-numeric: tabular-nums; }
+.srow[hidden] { display: none; }
+.hk-box { font-size: 13px; margin-top: 10px; }
+.hk-box[hidden] { display: none; }
+.hk-row { display: flex; align-items: center; gap: 12px; padding: 5px 2px; border-top: 1px solid var(--glass-edge); }
+.hk-row:first-of-type { border-top: 0; }
+.hk-name { flex: 1; min-width: 0; color: var(--text-2); }
+.hk-row.changed .hk-name { color: var(--text); font-weight: 600; }
+.hk-keys { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 5px; }
+.hk-chip { display: inline-flex; align-items: center; border-radius: 8px; background: var(--field); }
+.hk-chip kbd { font: 500 12px var(--font); font-variant-numeric: tabular-nums; padding: 4px 8px; white-space: nowrap; }
+.hk-chip.rec { box-shadow: inset 0 0 0 1.5px var(--accent); animation: hkPulse 1.2s ease-in-out infinite; }
+.hk-chip.rec kbd { padding-right: 7px; color: var(--accent); }
+@keyframes hkPulse { 50% { opacity: .55; } }
+.hk-x { border: 0; background: none; color: var(--text-3, var(--text-2)); cursor: pointer; padding: 0 6px 0 2px; font-size: 14px; line-height: 1; }
+.hk-x:hover { color: var(--danger, #e5484d); }
+.hk-add, .hk-reset { border: 0; background: none; color: var(--text-2); cursor: pointer; width: 24px; height: 24px; border-radius: 6px; display: inline-grid; place-items: center; padding: 0; }
+.hk-add:hover, .hk-reset:hover { background: var(--field); color: var(--text); }
+.hk-add svg, .hk-reset svg { width: 14px; height: 14px; }
+.hk-none { color: var(--text-2); font-style: italic; }
+.ext-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.ext-row b { flex: 1; }
+
+/* Ausfüllen aus Lunera Vault */
+.fill-item { display: flex; align-items: center; gap: 11px; padding: 7px 8px; border-radius: 12px; }
+.fill-item:hover { background: var(--glass-hover); }
+.fill-item .meta { flex: 1; min-width: 0; }
+.fill-item .meta b { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fill-item .meta span { display: block; font-size: 12px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fill-item .icon-btn { width: 30px; height: 30px; }
+.letter { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-weight: 750; color: #fff; flex: none; background: var(--accent); overflow: hidden; }
+.letter img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 4px; }
+
+/* Hinweis oben rechts */
+#toast { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none; }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 16px; border-radius: 99px; font-size: 13px; font-weight: 600;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 50%), var(--glass-strong);
+  -webkit-backdrop-filter: var(--float-blur); backdrop-filter: var(--float-blur);
+  box-shadow: inset 0 1px 0 var(--glass-hl), inset 0 0 0 1px var(--glass-edge), 0 12px 30px -12px var(--shadow); animation: pop var(--t) var(--out) backwards;
+  transition: opacity .2s var(--out), transform .2s var(--out); }
+.toast.out { opacity: 0; transform: translateY(-8px); animation: none; }
+.toast.err { color: var(--danger); }
+.toast svg { width: 16px; height: 16px; }
+
+/* Inkognito-Fenster: dezente violette Kennzeichnung */
+body.private .side-brand .brand-name::after { content: ""; }
+body.private #private-badge { background: linear-gradient(135deg, #6d4bd8, #3a2a8a); color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .18); }
+body.private .omni { box-shadow: inset 0 0 0 1px rgba(150, 120, 255, .45); }
+
+/* Knöpfe aus Lunera Vault: im Browser ohne Nachfedern */
+.btn, .icon-btn, .segmented button, .switch .knob, .acct { transition-timing-function: var(--out) !important; transition-duration: .18s !important; }
+
+/* Erweiterungen: angepinnte Symbole links neben dem Erweiterungen-Knopf */
+.ext-bar { display: flex; align-items: center; gap: 1px; }
+.ext-bar:empty { display: none; }
+.ext-ic { width: 18px; height: 18px; display: grid; place-items: center; flex: none; color: var(--text-2); }
+.ext-ic img { width: 18px; height: 18px; object-fit: contain; border-radius: 4px; }
+.ext-ic svg { width: 17px; height: 17px; }
+.ext-ic.big { width: 32px; height: 32px; border-radius: 10px; background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.ext-item { display: flex; align-items: center; gap: 2px; }
+.ext-item .mi { flex: 1; min-width: 0; }
+.ext-item .mi span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ext-item .icon-btn { width: 30px; height: 30px; flex: none; }
+.ext-item .icon-btn.pin.on { color: var(--teal); }
+.ext-item .icon-btn.pin.on svg { fill: currentColor; }
+.ext-row .ext-ic { margin-right: 2px; }
+/* Downloads: Ring um den Knopf zeigt den Fortschritt */
+.dl-btn { position: relative; }
+.dl-ring { position: absolute; inset: 1px; pointer-events: none; opacity: 0; transition: opacity var(--t) var(--out); }
+.dl-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.dl-ring circle { fill: none; stroke: var(--teal); stroke-width: 2.4; stroke-linecap: round; transition: stroke-dashoffset .3s var(--out); }
+.dl-btn.active { color: var(--text); }
+.dl-btn.active .dl-ring { opacity: 1; }
+.dl-ring.spin-ring svg { animation: spin 1s linear infinite; }
+.dl-btn.bump { animation: dl-bump .45s var(--out); }
+@keyframes dl-bump { 30% { transform: translateY(2px) scale(1.08); } }
+.dl-list { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.dl-item { display: flex; align-items: center; gap: 10px; padding: 7px 6px 7px 8px; border-radius: 12px; }
+.dl-item:hover { background: var(--glass-hover); }
+.dl-item .meta { flex: 1; min-width: 0; cursor: default; }
+.dl-item .meta b { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-item .meta span { display: block; font-size: 12px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-item .icon-btn { width: 30px; height: 30px; flex: none; }
+.dl-item.failed .meta span { color: var(--danger); }
+.dl-file { width: 32px; height: 32px; flex: none; border-radius: 10px; display: grid; place-items: center; color: var(--teal); background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.dl-file svg { width: 16px; height: 16px; }
+.dl-bar { height: 4px; margin-top: 6px; border-radius: 4px; background: var(--field); overflow: hidden; }
+.dl-bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); transition: width .3s var(--out); }
+.dl-bar.unknown i { width: 35% !important; animation: dl-slide 1.2s ease-in-out infinite; }
+@keyframes dl-slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+/* Profilbild mit Stift (wie in Lunera Vault): in der Seitenleiste immer sichtbar, oben beim Darüberfahren */
+.avatar-btn { position: relative; display: inline-grid; cursor: pointer; flex: none; border-radius: 50%; }
+.side-foot .avatar-edit, .menu-head .avatar-edit { opacity: 1; transform: none; }
+.tb-avatar { position: relative; }
+.tb-avatar .avatar-edit { cursor: pointer; }
+.tb-avatar:hover .avatar-edit { opacity: 1; transform: none; }
+.avatar-edit { z-index: 2; display: grid !important; place-items: center; padding: 0; line-height: 0; }
+.avatar-edit svg { display: block; width: 10px; height: 10px; margin: 0; flex: none; }
+.avatar-edit:hover { filter: brightness(1.15); }
+/* Scrollen nur nach oben/unten – nichts verrutscht seitlich */
+html, body { overflow: hidden; overscroll-behavior: none; }
+/* Kontowechsel mit eigener Engine: Überblendung auf das Logo, bis das Programm mit dem neuen Konto neu gestartet ist */
+.engine-switch { position: fixed; inset: 0; z-index: 99999; display: grid; place-content: center; justify-items: center; gap: 14px; opacity: 0; transition: opacity .24s ease; }
+.engine-switch.on { opacity: 1; }
+.engine-switch .es-logo { transform: scale(.92); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.engine-switch.on .es-logo { transform: none; }
+.engine-switch .es-text { font-size: 14px; color: var(--text-2); }
+.menu, .dl-list, #tablist, #suggest, .panel-body, #login { overflow-x: hidden; overscroll-behavior: contain; }
+.srow { flex-wrap: wrap; }
+.srow .txt { min-width: 220px; }
+
+/* Größere Klickflächen bei gleicher Optik: unsichtbarer Rand um kleine Knöpfe */
+.icon-btn, .tab .x, .tab .snd, .omni .o-btn, .winctl button, .tb-avatar { position: relative; }
+.icon-btn::after, .tab .x::after, .tab .snd::after, .omni .o-btn::after, .avatar-edit::after, .tb-avatar::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; }
+.tab .x::after, .tab .snd::after { inset: -6px; }
+.avatar-edit::after { inset: -6px; border-radius: 50%; }
+
+/* Tab-Gruppen */
+.tab-group { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px 0 10px; margin-top: 4px; border-radius: 9px; cursor: pointer; flex: none;
+  color: var(--text-2); font-size: 12.5px; font-weight: 700; transition: background var(--t-fast) var(--out); }
+.tab-group:hover { background: var(--glass-hover); color: var(--text); }
+.tab-group .gdot, .mi .gdot { width: 10px; height: 10px; border-radius: 50%; background: var(--gc); box-shadow: 0 0 10px -1px var(--gc); flex: none; }
+.tab-group .gname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab-group .gcount { font-size: 11px; color: var(--text-3); }
+.tab-group .gchev { width: 14px; height: 14px; color: var(--text-3); transition: transform var(--t) var(--out); }
+.tab-group.collapsed .gchev { transform: rotate(-90deg); }
+#tablist .tab.grouped { margin-left: 8px; }
+#tablist .tab.grouped::before { content: ""; position: absolute; left: -6px; top: 7px; bottom: 7px; width: 3px; border-radius: 3px; background: var(--gc); }
+#strip-tabs .tab-group { flex: none; height: 26px; margin: 0 2px; padding: 0 10px; border-radius: 999px; gap: 6px;
+  background: color-mix(in srgb, var(--gc) 26%, transparent); color: var(--text); }
+#strip-tabs .tab-group .gchev { display: none; }
+#strip-tabs .tab.grouped::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 1px; height: 2px; border-radius: 2px; background: var(--gc); }
+.group-colors { display: flex; gap: 8px; padding: 10px 4px 4px; }
+.group-colors .gc { width: 22px; height: 22px; border-radius: 50%; border: 0; cursor: pointer; background: var(--gc); transition: transform var(--t-fast) var(--out), box-shadow var(--t-fast) var(--out); }
+.group-colors .gc:hover { transform: scale(1.12); }
+.group-colors .gc.active { box-shadow: 0 0 0 2px var(--bg-2), 0 0 0 4px var(--gc); }
+
+/* Tabs ziehen */
+body.tab-dragging, body.tab-dragging * { cursor: grabbing !important; }
+/* Gezogener Tab: hängt am Mauszeiger, liegt über den anderen, lässt die Zielsuche unter sich durch */
+.tab.dragging { position: relative; z-index: 20; pointer-events: none; will-change: transform;
+  box-shadow: inset 0 0 0 1.5px var(--teal), 0 14px 30px -10px var(--shadow) !important; background: var(--glass-strong) !important; }
+.tab.dragging.tearing { opacity: .92; transform-origin: center; box-shadow: inset 0 0 0 1.5px var(--teal), 0 22px 44px -12px var(--shadow) !important; }
+body.tab-tearing #strip-tabs, body.tab-tearing #tablist { outline: 1.5px dashed var(--glass-edge); outline-offset: -2px; border-radius: 12px; }
+body.tab-tearing #strip-tabs, body.tab-tearing #tablist, body.tab-tearing #sidebar { overflow: visible; }
+/* Anmeldung: Wo ist das Konto gespeichert? – zwei Karten */
+.where-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* Passwortfeld mit Auge */
+.pw-wrap { position: relative; }
+.pw-wrap .input { padding-right: 44px; width: 100%; }
+.pw-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 36px; height: 34px; border: 0; border-radius: 10px;
+  display: grid; place-items: center; background: transparent; color: var(--text-3); cursor: pointer; transition: color .15s, background .15s; }
+.pw-eye:hover { color: var(--text); background: var(--glass-hover); }
+.pw-eye svg { width: 18px; height: 18px; }
+.where-opt { position: relative; display: flex; align-items: center; gap: 11px; padding: 12px; border: 0; border-radius: var(--r-md); cursor: pointer; text-align: left; color: var(--text-2);
+  background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); transition: background var(--t) var(--out), box-shadow var(--t) var(--out), color var(--t) var(--out); }
+.where-opt:hover { background: var(--field-focus); color: var(--text); }
+.where-opt.active { color: var(--text); background: linear-gradient(160deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 50%), var(--glass-strong);
+  box-shadow: inset 0 0 0 1.5px var(--teal), 0 0 0 4px var(--sel); }
+.where-ic { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--glass-hover); }
+.where-ic svg { width: 18px; height: 18px; }
+.where-opt.active .where-ic { color: var(--teal); }
+.where-txt { flex: 1; min-width: 0; }
+.where-txt b { display: block; font-size: 13px; font-weight: 700; }
+.where-txt span { display: block; font-size: 11.5px; color: var(--text-3); margin-top: 1px; line-height: 1.3; }
+.where-check { position: absolute; top: 7px; right: 7px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; background: var(--teal); color: #fff;
+  opacity: 0; transform: scale(.6); transition: opacity var(--t) var(--out), transform var(--t) var(--out); }
+.where-check svg { width: 10px; height: 10px; stroke-width: 3; }
+.where-opt.active .where-check { opacity: 1; transform: none; }
+@media (max-width: 480px) { .where-choice { grid-template-columns: 1fr; } }
+/* VPN-Knopf: leuchtet, wenn der Tunnel steht */
+.vpn-btn.on { color: var(--teal); background: color-mix(in srgb, var(--teal) 16%, transparent); box-shadow: 0 0 14px -4px var(--teal); }
+.vpn-btn.busy svg { animation: spin 1s linear infinite; }
+
+/* Erweiterungen-Menü */
+.ext-menu { width: 360px; max-width: 360px; padding: 8px; }
+.ext-head { display: flex; align-items: center; gap: 10px; padding: 6px 4px 10px 10px; }
+.ext-head-txt { flex: 1; min-width: 0; }
+.ext-head-txt b { display: block; font-size: 15px; font-family: var(--font-display); }
+.ext-head-txt span { display: block; font-size: 12px; color: var(--text-2); margin-top: 1px; }
+.ext-head .icon-btn { width: 32px; height: 32px; }
+.ext-list { display: flex; flex-direction: column; gap: 2px; max-height: 340px; overflow-y: auto; }
+.ext-item { display: flex; align-items: center; gap: 2px; border-radius: 12px; padding-right: 4px; transition: background var(--t-fast) var(--out); }
+.ext-item:hover { background: var(--glass-hover); }
+.ext-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 11px; padding: 7px 8px; border: 0; background: transparent; color: var(--text); cursor: pointer; text-align: left; border-radius: 12px; }
+.ext-tile { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge); color: var(--text-2); }
+.ext-tile img { width: 20px; height: 20px; object-fit: contain; }
+.ext-tile svg { width: 18px; height: 18px; }
+.ext-name { flex: 1; min-width: 0; }
+.ext-name b { display: block; font-size: 13.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ext-name span { display: block; font-size: 11.5px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ext-tip { display: flex; align-items: center; gap: 8px; padding: 8px 10px 4px; font-size: 11.5px; color: var(--text-3); }
+.ext-tip svg { width: 13px; height: 13px; flex: none; }
+.ext-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 14px 18px 16px; }
+.ext-empty-ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; margin-bottom: 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 60%), var(--accent); box-shadow: 0 10px 26px -10px var(--glow-3); }
+.ext-empty-ic svg { width: 24px; height: 24px; }
+.ext-empty b { font-size: 14.5px; }
+.ext-empty > span:not(.ext-empty-ic) { font-size: 12.5px; color: var(--text-2); line-height: 1.45; margin-bottom: 8px; }
+.ext-item.off .ext-open { opacity: .55; cursor: default; }
+.ext-item.off .btn { flex: none; margin-right: 4px; }
+
+/* Klickflächen in den Leisten: Der Knopf selbst ist größer (dort zählt nur die echte Größe, weil freie Flächen
+   das Fenster verschieben) – der sichtbare Kreis beim Darüberfahren bleibt so groß wie vorher */
+#toolbar { gap: 0; }
+#toolbar .icon-btn, #strip-tabs .strip-new { width: 38px; height: 40px; border-radius: 12px; background: transparent !important; }
+#toolbar .icon-btn::before, #strip-tabs .strip-new::before {
+  content: ""; position: absolute; left: 2px; right: 2px; top: 3px; bottom: 3px; border-radius: 50%; background: transparent;
+  transition: background var(--t-fast) var(--out), box-shadow var(--t-fast) var(--out); }
+#toolbar .icon-btn:hover::before, #strip-tabs .strip-new:hover::before { background: var(--glass-hover); }
+#toolbar .icon-btn > svg, #toolbar .icon-btn > span:not(.dl-ring), #strip-tabs .strip-new > svg { position: relative; z-index: 1; }
+#toolbar .icon-btn > .dl-ring { position: absolute; z-index: 1; }
+#toolbar .icon-btn::after, #strip-tabs .strip-new::after { display: none; }
+#toolbar .vpn-btn.on { box-shadow: none; }
+#toolbar .vpn-btn.on::before { background: color-mix(in srgb, var(--teal) 16%, transparent); box-shadow: 0 0 14px -4px var(--teal); }
+#toolbar .dl-ring { left: 3px; right: 3px; top: 4px; bottom: 4px; inset: auto; position: absolute; width: 32px; height: 32px; margin: auto; inset: 0; }
+#toolbar .tb-avatar { width: 40px; height: 40px; margin: 0 1px; }
+#toolbar .tb-avatar::after { display: none; }
+.omni .o-btn { width: 34px; height: 34px; }
+.side-foot .icon-btn { width: 38px; height: 38px; }
+/* Fenster-Knöpfe nutzen die ganze obere rechte Ecke (wie bei Windows): volle Leistenhöhe, bis an den rechten
+   und oberen Rand – ganz nach oben rechts fahren und klicken trifft „Schließen“ */
+#toolbar .winctl, #titlebar .winctl { align-self: stretch; align-items: stretch; margin-right: -6px; }
+#toolbar .winctl { margin-right: calc(-1 * var(--gap)); }   /* Fensterknöpfe bis ganz in die Ecke */
+#toolbar .winctl button, #titlebar .winctl button, .strip-rest .winctl button { height: auto; width: 46px; border-radius: 0; }
+#toolbar .winctl button.close, #titlebar .winctl button.close, .strip-rest .winctl button.close { width: 50px; }
+/* Tabs oben: Knöpfe reichen von der Fensteroberkante (über das Polster der Tab-Leiste hinweg) bis an den Rand */
+.strip-rest:has(.winctl) { align-self: stretch; height: auto; margin: -6px -6px 0 0; align-items: stretch; }
+.strip-rest .winctl { align-items: stretch; }
+/* Der schmale Streifen zum Größerziehen oben endet vor den Knöpfen */
+#resize-top { right: 150px; }
+/* Umschalten der Tab-Leiste: Foto der Seite gleitet an die neue Stelle (darunter eine weiche Fassung als Randfüllung) */
+/* während des Gleitens zeigt nur das gleitende Foto die Seite – der Inhaltsbereich dahinter bleibt leer (sonst Kasten) */
+body.side-anim #content { box-shadow: none; }
+body.side-anim #content #shot, body.side-anim #content #shot-blur { visibility: hidden !important; }
+/* Schließen: Abbild der breiten Leiste bleibt liegen, bis die Seite darübergeglitten ist (keine leere Fläche) */
+#side-ghost { position: fixed; left: 0; top: 0; z-index: 39; overflow: hidden; pointer-events: none; isolation: isolate; }
+#side-ghost > .ghost-bg { position: absolute; left: 0; top: 0; z-index: -1; }
+/* Umschalten: Leiste liegt kurz frei über dem Fenster und ändert ihre Breite gleichzeitig mit der Seite */
+body.side-moving #sidebar { position: fixed; left: 0; top: 0; bottom: 0; z-index: 39; overflow: hidden; contain: layout paint; }
+body.side-moving #main { margin-left: var(--move-ml); }
+body.side-moving .side-resize { display: none; }
+body.side-moving #sidebar > * { min-width: 42px; }
+/* Schließen: Beschriftungen blenden zügig aus, Symbole bleiben stehen */
+body.side-shrink #sidebar .tab .title, body.side-shrink #sidebar .tab .x, body.side-shrink #sidebar .tab .snd, body.side-shrink #sidebar .side-brand,
+body.side-shrink #sidebar .tab-group .gname, body.side-shrink #sidebar .tab-group .gcount, body.side-shrink #sidebar .tab-group .gchev,
+body.side-shrink #sidebar .side-new kbd, body.side-shrink #sidebar .side-foot .who > div, body.side-shrink #sidebar .side-foot > .icon-btn {
+  opacity: 0; transition: opacity .26s ease; }
+body.side-shrink #sidebar .side-new .lbl { opacity: 0; transition: opacity .2s ease; }
+#side-shade { position: fixed; z-index: 40; pointer-events: none; clip-path: inset(-80px 0 -80px -80px); }
+#side-shade > div { position: absolute; inset: 0; border-radius: var(--content-r); box-shadow: 0 18px 40px -22px var(--shadow), 0 0 0 0 transparent; will-change: transform; }
+#side-shot { position: fixed; z-index: 40; overflow: hidden; border-radius: var(--content-r); pointer-events: none; }
+#side-shot .slider { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; border-radius: var(--content-r);
+  background: var(--bg); will-change: transform; }
+#side-shot .bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#side-shot .fg { position: absolute; top: 0; height: 100%; will-change: transform; }
+
+/* Favorit in die Tab-Leiste ziehen */
+.bm-ghost { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; margin: 0; color: var(--text);
+  background: var(--glass-strong); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 12px 30px -12px var(--shadow); will-change: transform; }
+.bm.bm-lifted { opacity: .4; }
+body.bm-dragging, body.bm-dragging * { cursor: grabbing !important; }
+#tablist, #strip-tabs { transition: background .18s ease, box-shadow .18s ease; border-radius: 12px; }
+body.bm-drop-ok #tablist, body.bm-drop-ok #strip-tabs { background: var(--glass-hover); box-shadow: inset 0 0 0 1.5px var(--teal); }
+/* Beschriftungen in der Tab-Leiste nie umbrechen (sonst kurz zweizeilig beim Auf-/Zuklappen) */
+.side-new .lbl, .side-brand, .side-foot .who b, .side-foot .who span { white-space: nowrap; }
+.side-new .lbl { overflow: hidden; }
+body.side-collapsed #shell .side-new .lbl { display: none; }
+
+/* Fußbereich in beiden Zuständen gleich hoch → Plus und Profilbild bleiben beim Umschalten an derselben Stelle */
+#sidebar .side-foot { padding: 6px 2px 0; }
+#sidebar .side-foot .who { height: 40px; box-sizing: border-box; }
+body.side-collapsed #shell #sidebar .side-foot { padding: 6px 0 0 0; }
+
+/* Bildlaufleiste der Seite bleibt beim Gleiten fest am rechten Rand */
+#side-shot .sb { position: absolute; right: 0; top: 0; height: 100%; z-index: 1; }
+
+/* Profilmenü: weitere angemeldete Konten (ein Klick wechselt) */
+.menu .menu-label { padding: 6px 12px 2px; font-size: 11.5px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .4px; }
+.menu .acct-mi { gap: 10px; }
+.menu .acct-mi .avatar { width: 22px; height: 22px; font-size: 10.5px; flex: none; }
+.menu .acct-mi > span[translate] { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.acct .acct-on { margin-left: 2px; }
+
+/* Symbolleiste anpassen */
+.tb-custom .tb-crow { padding: 9px 0; gap: 12px; }
+.tb-custom .tb-cic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--field); color: var(--text-2); flex: none; }
+.tb-custom .tb-cic svg { width: 17px; height: 17px; }
+
+/* Schlichter Modus: eine ruhige Fläche statt Verlauf und Glas, kein Leuchten, kürzere Bewegungen */
+html.simple body, html.simple #shell { background: var(--bg-1, #15161c) !important; }
+html.simple .backdrop, html.simple .bg-glow { background: var(--bg-1, #15161c) !important; }
+html.simple .backdrop::before, html.simple .backdrop::after { display: none !important; }
+html.simple .glass, html.simple .glass-strong, html.simple #sidebar, html.simple .menu, html.simple .panel {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  background: var(--field-solid, var(--field)) !important; }
+html.simple .menu, html.simple .panel { background: var(--bg-2, #1d1f27) !important; }
+html.simple [data-theme="light"] .menu, html[data-theme="light"].simple .menu, html[data-theme="light"].simple .panel { background: #fff !important; }
+html[data-theme="light"][data-tone="gray"].simple .menu, html[data-theme="light"][data-tone="gray"].simple .panel { background: #d8dbe3 !important; }
+html.simple .logo, html.simple .side-logo svg { filter: none !important; }
+html.simple *, html.simple *::before, html.simple *::after { text-shadow: none !important; }
+html.simple .tab.enter { animation: none !important; }
+
+/* Eingabefelder in Menüs und Dialogen deckend (vorher durchscheinend über der Seite – schwer lesbar, z. B. „Favorit hinzufügen“) */
+:root { --input-solid: rgba(12, 16, 42, .9); }
+[data-theme="light"] { --input-solid: #fff; }
+[data-theme="light"][data-tone="gray"] { --input-solid: #f6f7fa; }
+.panel .input, .menu .input, .dialog .input { background: var(--input-solid) !important; }
+[data-theme="light"] .panel .input, [data-theme="light"] .menu .input, [data-theme="light"] .dialog .input { box-shadow: inset 0 0 0 1px rgba(40, 50, 110, .18); }
+.panel .input:focus, .menu .input:focus, .dialog .input:focus { background: var(--input-solid) !important; box-shadow: inset 0 0 0 1.5px var(--teal), 0 0 0 4px var(--sel); }
+
+/* Import-Dialog: etwas breiter, Überschriften einzeilig */
+.panel.import { width: min(560px, 92vw); }
+.panel.import .panel-head h2, .panel.import .imp-h { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.panel.import .imp-h { display: flex; align-items: center; gap: 8px; }
+
+/* Einführung: Suchmaschine wählen */
+.engine-list { display: flex; flex-direction: column; gap: 2px; width: 100%; }
+.engine-row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--lumen-radius, 10px); background: transparent; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.engine-row:hover { background: var(--glass-hover); }
+.engine-row:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+.engine-row .ec-ic { flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; overflow: hidden; color: var(--text-2); }
+.engine-row .ec-ic img { width: 24px; height: 24px; display: block; }
+.engine-row .ec-ic svg { width: 16px; height: 16px; }
+.engine-row b { flex: 1; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.engine-row .er-check { flex: none; display: grid; place-items: center; color: var(--text); visibility: hidden; }
+.engine-row .er-check svg { width: 18px; height: 18px; }
+.engine-row.active .er-check { visibility: visible; }
+.engine-wrap { width: 100%; }
+.engine-own { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 4px; padding: 0 12px; }
+.engine-own label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-2); }
+.engine-own .input { width: 100%; font-size: 14px; }
+.engine-own .hint { margin: 0; }
+.engine-own .eo-err { font-size: 12px; color: var(--danger); }
+.engine-own .eo-err:empty { display: none; }
+.engine-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 6px; }
+.engine-card { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 14px; cursor: pointer; text-align: left;
+  background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--glass-edge); transition: box-shadow .18s, background .18s, transform .18s var(--out); }
+.engine-card:hover { background: var(--glass-hover); }
+.engine-card:active { transform: scale(.97); }
+.engine-card.active { box-shadow: inset 0 0 0 2px var(--teal); background: var(--glass-hover); }
+.engine-card b { font-size: 13px; font-weight: 650; padding-right: 22px; }
+.engine-card .ec-ic { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 750; font-size: 15px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.engine-card .sc-check { top: 50%; margin-top: -10px; }
+.engine-card.active .sc-check { opacity: 1; transform: none; }
+
+/* ------------------------------------------------------------------ Werkzeuge (neue Funktionen) */
+.menu .mi.disabled { opacity: .45; pointer-events: none; }
+.menu .mi.on svg { color: var(--teal); }
+/* Befehlspalette */
+.panel.palette { width: min(640px, 92vw); padding: 10px; }
+.pal-head { display: flex; align-items: center; gap: 10px; padding: 4px 6px 10px; }
+.pal-head > svg { flex: none; color: var(--teal); }
+.pal-head .input { flex: 1; font-size: 15px; }
+.pal-list { max-height: min(60vh, 460px); overflow: auto; display: grid; gap: 2px; padding: 2px; }
+.pal-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text); text-align: left; cursor: pointer; min-width: 0; }
+.pal-row.sel { background: var(--glass-hover); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.pal-row > svg { flex: none; width: 16px; height: 16px; color: var(--text-2); }
+.pal-l { flex: 1; min-width: 0; display: grid; }
+.pal-l b, .pal-l small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pal-l b { font-weight: 600; font-size: 13.5px; }
+.pal-l small { color: var(--text-2); font-size: 11.5px; }
+.pal-row kbd { flex: none; font-size: 11px; color: var(--text-2); padding: 2px 6px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.pal-empty { padding: 18px; text-align: center; color: var(--text-2); }
+/* Screenshot-Vorschau im Menü */
+.shot-menu { width: 300px; }
+.shot-prev { margin: 4px 4px 6px; border-radius: 10px; overflow: hidden; max-height: 220px; box-shadow: inset 0 0 0 1px var(--glass-edge); background: var(--field); }
+.shot-prev img { display: block; width: 100%; height: auto; }
+/* Vorlesen: schwebende Leiste über der Seite */
+.tts-bar { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 14px;
+  border-radius: 14px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .5), inset 0 0 0 1px var(--glass-edge); max-width: min(560px, 90vw); }
+.tts-bar > svg { flex: none; color: var(--teal); width: 18px; height: 18px; }
+.tts-bar .tts-l { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; margin-right: 4px; }
+.tts-bar select, .tts-bar .select { min-width: 74px; }
+/* Tab-Vorschau */
+.tab-tip { position: fixed; z-index: 70; width: 260px; padding: 8px; border-radius: 12px; display: grid; gap: 3px; pointer-events: none;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .55), inset 0 0 0 1px var(--glass-edge); animation: tipIn .14s ease-out both; }
+.tab-tip img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; margin-bottom: 4px; background: var(--field); }
+.tab-tip b { font-size: 12.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tab-tip small { font-size: 11px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@keyframes tipIn { from { opacity: 0; transform: translateY(3px); } }
+/* Tabs in der geteilten Ansicht */
+.tab.in-split::after { content: ""; position: absolute; right: 6px; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 2px var(--bg-1, #1a1c2e); }
+.tab { position: relative; }
+/* Gruppe wird gezogen */
+.tab-group.dragging { opacity: .7; outline: 2px dashed var(--gc); outline-offset: 1px; }
+/* Arbeitsbereiche */
+.ws-bar { display: flex; align-items: center; gap: 8px; margin: 0 2px 2px; height: 32px; padding: 0 10px 0 15px; border: 0; border-radius: 10px; background: transparent; color: var(--text); cursor: pointer; font-size: 12.5px; font-weight: 650; min-width: 0; }
+.ws-bar:hover { background: var(--glass-hover); }
+.ws-bar .gdot, .ws-mi .gdot { width: 10px; height: 10px; border-radius: 50%; background: var(--gc); flex: none; }
+.ws-bar .ws-name { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-bar .ws-chev { width: 14px; height: 14px; color: var(--text-2); flex: none; }
+body.side-collapsed #shell .ws-bar .ws-name, body.side-collapsed #shell .ws-bar .ws-chev { display: none; }
+.ws-mi.on { font-weight: 650; }
+.ws-mi > svg:last-child { margin-left: auto; color: var(--teal); }
+.ws-colors { display: flex; gap: 6px; flex-wrap: wrap; padding: 6px 10px; }
+.ws-colors .gcol { width: 20px; height: 20px; border-radius: 50%; border: 0; background: var(--gc); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.ws-colors .gcol.on { box-shadow: 0 0 0 2px var(--teal); }
+/* Notizen */
+.panel.notes-panel { width: min(860px, 94vw); }
+.notes-panel .panel-head h2 { flex: 1; }
+.notes-body { display: grid; grid-template-columns: 220px 1fr; gap: 12px; padding: 0 18px 18px; height: min(62vh, 520px); }
+.notes-list { overflow: auto; display: grid; align-content: start; gap: 3px; }
+.note-row { display: grid; gap: 2px; text-align: left; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text); cursor: pointer; }
+.note-row:hover { background: var(--glass-hover); }
+.note-row.sel { background: var(--glass-hover); box-shadow: inset 0 0 0 1.5px var(--teal); }
+.note-row b { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note-row small { font-size: 11px; color: var(--text-2); }
+.notes-text { resize: none; height: 100%; font: 14px/1.55 inherit; padding: 12px 14px; }
+@media (max-width: 640px) { .notes-body { grid-template-columns: 1fr; grid-template-rows: 140px 1fr; } }
+/* Gespeicherte Sitzungen */
+.panel.sess-panel { width: min(560px, 92vw); }
+.sess-panel .panel-head h2 { flex: 1; }
+.sess-list { display: grid; gap: 6px; max-height: 60vh; overflow: auto; }
+.sess-row { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.sess-l { flex: 1; min-width: 0; display: grid; }
+.sess-l b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sess-l small { font-size: 11.5px; color: var(--text-2); }
+/* Website-Berechtigungen */
+.panel.perm-panel { width: min(600px, 92vw); }
+.perm-list { display: grid; gap: 10px; max-height: 60vh; overflow: auto; }
+.perm-site { padding: 10px 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--glass-edge); display: grid; gap: 6px; }
+.perm-host { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 13.5px; }
+.perm-host svg { width: 16px; height: 16px; color: var(--text-2); }
+.perm-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; padding-left: 24px; }
+
+/* ------------------------------------------------------------------ Seitenleiste fließend ziehen (breit ↔ schmal ohne Sprung)
+   Während des Ziehens bleibt die breite Darstellung stehen; die Breite folgt der Maus (58–520 px), Beschriftungen blenden
+   mit der Breite aus (--lab 0…1) und werden am rechten Rand abgeschnitten. Symbole bleiben an derselben Stelle. */
+.side-foot .who > .avatar, .side-foot .who > .avatar-btn { flex: none; }
+body:is(.side-drag, .side-fluid):not(.layout-horizontal) #shell #sidebar { width: var(--side-live, var(--side-w)); padding: 6px 6px 8px 8px; }
+body:is(.side-drag, .side-fluid) #shell #tablist { padding-right: calc(3px + 2px * var(--lab, 1)); }
+body:is(.side-drag, .side-fluid) #sidebar.narrow #tablist { scrollbar-width: none; }
+body:is(.side-drag, .side-fluid) #sidebar.narrow #tablist::-webkit-scrollbar { display: none; }
+body:is(.side-drag, .side-fluid) #sidebar .tab, body:is(.side-drag, .side-fluid) #sidebar .tab-group, body:is(.side-drag, .side-fluid) #sidebar .side-new,
+body:is(.side-drag, .side-fluid) #sidebar .ws-bar, body:is(.side-drag, .side-fluid) #sidebar .side-head, body:is(.side-drag, .side-fluid) #sidebar .side-foot { clip-path: inset(-20px 0 -20px -12px); }
+body:is(.side-drag, .side-fluid) #sidebar .tab .title, body:is(.side-drag, .side-fluid) #sidebar .tab .snd,
+body:is(.side-drag, .side-fluid) #sidebar .tab-group .gname, body:is(.side-drag, .side-fluid) #sidebar .tab-group .gcount, body:is(.side-drag, .side-fluid) #sidebar .tab-group .gchev,
+body:is(.side-drag, .side-fluid) #sidebar .side-new .lbl, body:is(.side-drag, .side-fluid) #sidebar .side-new kbd,
+body:is(.side-drag, .side-fluid) #sidebar .side-foot .who > div:not(.avatar), body:is(.side-drag, .side-fluid) #sidebar .side-foot > .icon-btn,
+body:is(.side-drag, .side-fluid) #sidebar .ws-bar .ws-name, body:is(.side-drag, .side-fluid) #sidebar .ws-bar .ws-chev {
+  opacity: var(--lab, 1); animation: none !important; transition: none; }
+/* In Ruhe (nicht beim Ziehen): was ganz passt, steht voll da; was nicht passt (Klasse nofit aus fitSide), ist weg */
+body.side-fluid:not(.side-drag) #shell #sidebar :is(#side-logo, .brand-name, .side-new .lbl, .side-foot .who > div:not(.avatar), .tab .title, .tab-group .gname, .ws-bar .ws-name) { opacity: 1 !important; }
+body.side-fluid:not(.side-drag) #shell #sidebar .nofit { visibility: hidden !important; }
+body:is(.side-drag, .side-fluid) #sidebar .tab .x { opacity: 0; }
+body:is(.side-drag, .side-fluid) #sidebar .tab.active .x { opacity: var(--lab, 1); }
+body.side-drag .side-resize::after { opacity: 1; background: var(--teal); }/* ganz schmal gezogen: Ton-Symbol als kleines Abzeichen wie in der schmalen Leiste */
+body:is(.side-drag, .side-fluid) #sidebar.tiny .tab .snd { position: absolute; right: -2px; top: -2px; width: 16px; height: 16px; border-radius: 6px; background: var(--glass-strong); opacity: 1; }
+body:is(.side-drag, .side-fluid) #sidebar.tiny .tab .snd svg { width: 10px; height: 10px; }
+body.side-fluid #sidebar .tab:is(:hover, .hov) .x { opacity: var(--lab, 1); }
+
+/* Tabs und Gruppen: Rahmen beim Darüberfahren rechts nicht abschneiden (Beschriftungen kürzen sich selbst) */
+body:is(.side-drag, .side-fluid) #sidebar .tab, body:is(.side-drag, .side-fluid) #sidebar .tab-group { clip-path: inset(-20px -6px -20px -12px); }
+/* Logo und Schriftzug: erst bei genug Platz, weich von blass zu voll sichtbar (--logo, --brand aus setSideLive) */
+.side-head, .side-brand { min-width: 0; overflow: hidden; }
+body:is(.side-drag, .side-fluid) #sidebar #side-logo { opacity: var(--logo, 1); }
+body:is(.side-drag, .side-fluid) #sidebar .brand-name, body:is(.side-drag, .side-fluid) #sidebar #private-badge { opacity: var(--brand, 1); }
+body:is(.side-drag, .side-fluid) #sidebar .side-brand { animation: none !important; }
+body.side-closing #sidebar .side-brand { opacity: 0 !important; transition: opacity .09s linear; }
+
+
+/* Maximiert: Tabs oben reichen bis an den Bildschirmrand (Maus ganz nach oben „werfen“ trifft den Tab) */
+body.max #tabstrip { padding-top: 0; }
+body.max #strip-tabs { height: var(--strip-h); }
+body.max #strip-tabs .tab::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+
+/* Schutz für diese Website ausgeschaltet: Schild gedämpft und durchgestrichen wirkend */
+.omni .o-btn.off { opacity: .55; }
+.omni .o-btn.off:hover { opacity: 1; }
+
+/* Schmale Seitenleiste: Beschriftungen passen sich an (… statt abgeschnitten), Kürzel nur bei genug Platz */
+.side-new .lbl { min-width: 0; flex: 0 1 auto; text-overflow: ellipsis; }
+.side-new svg { flex: none; }
+body:is(.side-drag, .side-fluid) #sidebar.nokbd .side-new kbd { display: none; }
+body:is(.side-drag, .side-fluid) #sidebar .side-new { max-width: 100%; box-sizing: border-box; min-width: 0; }
+body:is(.side-drag, .side-fluid) #sidebar .brand-name { white-space: nowrap; }
+/* „Logo ausblenden“: auch Logo und Schriftzug oben in der Seitenleiste (Inkognito-Hinweis bleibt) */
+body.no-logo #sidebar #side-logo, body.no-logo #sidebar .brand-name { display: none !important; }
+/* Schmale (Zwischen-)Breite: kein Schließen-Kreuz an den Tabs – nur bei normal ausgeklappter Leiste */
+body:is(.side-drag, .side-fluid) #sidebar.noclose .tab .x { display: none !important; }
+/* … nur der aktive Tab bekommt beim Darüberfahren sein Kreuz (andere Tabs nur hervorgehoben) */
+body.side-fluid:not(.side-drag) #sidebar.noclose .tab.active:not(.pinned):is(:hover, .hov) .x { display: grid !important; opacity: 1; color: var(--text); }
+body.side-fluid:not(.side-drag) #sidebar.noclose.tiny .tab.active:not(.pinned):is(:hover, .hov) .x { position: absolute; left: 11px; top: 50%; margin-top: -11px; }
+body.side-fluid:not(.side-drag) #sidebar.noclose.tiny .tab.active:not(.pinned):is(:hover, .hov) .fav { visibility: hidden; }
+/* Breite Leiste: Kreuz rechts am Tab beim Darüberfahren (auch an inaktiven Tabs) */
+body:not(.side-collapsed):not(.layout-horizontal) #sidebar:not(.noclose) #tablist .tab:is(:hover, .hov) .x { opacity: 1; }
+/* Einführung „Suchmaschine“: echte Logos statt Anfangsbuchstaben */
+.engine-card .ec-ic.has-logo { background: none; box-shadow: none; overflow: hidden; }
+.engine-card .ec-ic.has-logo img { width: 32px; height: 32px; border-radius: 9px; display: block; }
+/* Einstellungen → Suche: Suchmaschinen als Logo-Kacheln unter der Beschriftung */
+.srow.srow-stack { flex-direction: column; align-items: stretch; gap: 10px; }
+.srow.srow-stack .engine-grid { margin-top: 0; grid-auto-rows: 52px; align-items: stretch; }
+.srow.srow-stack .engine-card { height: 52px; min-height: 0; max-height: 52px; }
+/* ==================================================================== Minimalistische Oberfläche (Zen/Helium-Stil)
+   Standard an. Weniger Rahmen und Symbole, nichts wird entfernt: Unsichtbares erscheint beim Darüberfahren
+   oder ist über ⋮, Rechtsklick und Strg+Umschalt+P erreichbar. */
+/* Adressleiste: flach ohne Kasten, solange man nicht darüberfährt oder tippt */
+body.minimal .omni { box-shadow: none; background: transparent; }
+body.minimal .omni:hover { background: var(--field); }
+body.minimal .omni.focus { background: var(--field-focus); box-shadow: inset 0 0 0 1px var(--teal); }
+/* Symbole in der Adressleiste (Schild, Schlüssel, Stern, Zoom) nur beim Darüberfahren/Tippen –
+   oder wenn sie etwas zu sagen haben (Favorit gesetzt, Schutz aus, Zoom ≠ 100 %, Lunera Vault hat Anmeldungen) */
+body.minimal .omni .o-btn, body.minimal .omni .chip:not(.store-add) { transition: opacity .16s ease; }
+body.minimal .omni:not(:hover):not(.focus) .o-btn:not(.on):not(.off):not(.key):not(.store-add) { opacity: 0; pointer-events: none; }
+body.minimal .omni:not(:hover):not(.focus) .o-btn .cnt { display: none; }
+/* Symbolleiste: Erweiterungen und Downloads erst, wenn es welche gibt */
+body.minimal #toolbar .icon-btn.idle { display: none; }
+/* Seitenleiste ruhiger: keine Trennlinie unten, Kürzel bei „Neuer Tab“ weg, Bearbeiten-Stift erst beim Darüberfahren */
+body.minimal .side-foot { border-top: 0; }
+body.minimal .side-new kbd { display: none; }
+body.minimal .side-new { color: var(--text-3); }
+body.minimal .side-new:hover { color: var(--text); }
+body.minimal .side-foot .avatar-edit { opacity: 0; transition: opacity .15s ease; }
+body.minimal .side-foot .who:hover .avatar-edit { opacity: 1; }
+/* aktiver Tab: schlichte Fläche statt Leuchten und Rand */
+body.minimal .tab.active { box-shadow: none !important; }
+
+/* ==================================================================== Stil „Flach“ (wie Helium) mit natürlichen Farbtönen
+   Einfarbige Flächen statt Verläufe, kein Glas/Weichzeichner, kein Leuchten, feine 1-px-Linien, kleine Rundungen.
+   Farbton --th (Grad) und Sättigung --ts kommen aus der Auswahl in den Einstellungen (Grau = 0/0).
+   Die Variablen stehen auf <body> – so gewinnen sie gegen die Farben, die das Design-Modul direkt auf <html> setzt.
+   Stil „Farbverlauf“ = die bisherigen Designs (Nachthimmel, Ozean …) unverändert. */
+body.flat {
+  --bg-1: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 12%); --bg-2: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 15%); --bg-3: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 19%); --bg-4: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 12%); --bg: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 12%);
+  --glass: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 15%); --glass-strong: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 19%); --field-solid: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 19%); --input-solid: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 19%);
+  --field: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 19%); --field-focus: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 23%); --glass-hover: rgba(255, 255, 255, .07);
+  --glass-edge: rgba(255, 255, 255, .10); --glass-hl: transparent; --shadow: rgba(0, 0, 0, .5);
+  --text: hsl(var(--th, 0) 8% 93%); --text-2: hsl(var(--th, 0) 6% 71%); --text-3: hsl(var(--th, 0) 5% 57%);
+  --accent: hsl(var(--th, 0) calc(min(var(--ts, 0) * 2.4, 46) * 1%) 74%); --teal: hsl(var(--th, 0) calc(min(var(--ts, 0) * 2.4, 46) * 1%) 72%); --btn-1: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 25%); --btn-2: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 29%); --btn-3: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 34%);
+  --sel: rgba(255, 255, 255, .16); --link: hsl(var(--th, 0) calc(min(var(--ts, 0) * 2.4, 46) * 1%) 76%); --mouse-glow: transparent;
+  --scroll-thumb: rgba(255, 255, 255, .22); --scroll-thumb-hover: rgba(255, 255, 255, .4);
+  --glow-1: transparent; --glow-2: transparent; --glow-3: transparent; --glow-4: transparent; --glow-a: transparent; --glow-b: transparent;
+  --danger: #ff7a7a; --text-shadow: none; --r-lg: 8px; --r-md: 8px; --r-sm: 6px; --content-r: 8px;}
+html[data-theme="light"] body.flat {
+  --bg-1: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 93%); --bg-2: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 97%); --bg-3: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 88%); --bg-4: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 93%); --bg: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 93%);
+  --glass: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 97%); --glass-strong: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 98%); --field-solid: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 88%); --input-solid: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 98%); --field: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 88%); --field-focus: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 97%);
+  --glass-hover: rgba(0, 0, 0, .06); --glass-edge: rgba(0, 0, 0, .12); --shadow: rgba(0, 0, 0, .18);
+  --text: hsl(var(--th, 0) 12% 10%); --text-2: hsl(var(--th, 0) 8% 28%); --text-3: hsl(var(--th, 0) 6% 35%);
+  --accent: hsl(var(--th, 0) calc(min(var(--ts, 0) * 2.4, 46) * 1%) 32%); --teal: hsl(var(--th, 0) calc(min(var(--ts, 0) * 2.4, 46) * 1%) 34%); --btn-1: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 82%); --btn-2: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 78%); --btn-3: hsl(var(--th, 0) calc(min(var(--ts, 0) * 1.8, 45) * 1%) 73%);
+  --sel: rgba(0, 0, 0, .14); --link: hsl(var(--th, 0) calc(min(var(--ts, 0) * 2.4, 46) * 1%) 30%); --scroll-thumb: rgba(0, 0, 0, .25); --scroll-thumb-hover: rgba(0, 0, 0, .4);
+  --danger: #c42b3a; --ok: #137a55; --warn: #8a5a00;
+}
+html[data-theme="light"][data-tone="gray"] body.flat {
+  --bg-1: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 89%); --bg-2: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 93%); --bg-3: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 85%); --bg-4: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 89%); --bg: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 89%);
+  --glass: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 93%); --glass-strong: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 95%); --field: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 85%); --field-focus: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 95%); --input-solid: hsl(var(--th, 0) calc(var(--ts, 0) * 1%) 95%); --glass-edge: rgba(0, 0, 0, .16);}
+body.flat .backdrop { background: var(--bg) !important; }
+body.flat .backdrop::before, body.flat .backdrop::after { display: none !important; }
+body.flat .glass, body.flat .glass-strong, body.flat .liquid, body.flat .menu, body.flat .panel, body.flat #suggest, body.flat .toast {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: var(--glass) !important; box-shadow: inset 0 0 0 1px var(--glass-edge) !important; }
+body.flat .menu, body.flat #suggest, body.flat .toast { box-shadow: inset 0 0 0 1px var(--glass-edge), 0 6px 20px var(--shadow) !important; }
+body.flat .glass::before, body.flat .glass::after, body.flat .glass-strong::before, body.flat .glass-strong::after { display: none !important; }
+/* Textfarbe des Hauptknopfs: Seitenhintergrund, auf body aufgelöst (.btn überschreibt --bg selbst, beim Überfahren mit Glas) */
+body.flat { --btn-ink: var(--bg); }
+body.flat .btn-primary, body.flat .btn.primary { background: var(--text) !important; color: var(--btn-ink) !important; box-shadow: none !important; }
+body.flat .btn-primary:hover, body.flat .btn.primary:hover { filter: none; opacity: .88; }
+body.flat .logo, body.flat #side-logo svg, body.flat .strip-logo svg { filter: none !important; animation: none !important; }
+body.flat :focus-visible { outline-color: var(--text-2); }
+body.flat .omni.focus { box-shadow: inset 0 0 0 1px var(--text-3) !important; }
+body.flat .tab.active { background: var(--field) !important; box-shadow: inset 0 0 0 1px var(--glass-edge) !important; color: var(--text); }
+body.flat .tab, body.flat .omni, body.flat .menu, body.flat .panel, body.flat .btn { border-radius: 8px; }
+body.flat * { text-shadow: none; }
+body.flat .engine-card.active, body.flat .set-nav-item.active { box-shadow: inset 0 0 0 1px var(--text-3); }
+/* Auswahl der Farbtöne (Einstellungen → Design) */
+.tint-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-top: 8px; }
+.tint-card { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 8px; border: 0; border-radius: 10px; background: transparent; color: var(--text); cursor: pointer; text-align: left; box-shadow: inset 0 0 0 1px var(--glass-edge); font: inherit; }
+.tint-card:hover { background: var(--glass-hover); }
+.tint-card.active { box-shadow: inset 0 0 0 2px var(--text-2); }
+.tint-card .tc-prev { display: flex; height: 38px; border-radius: 7px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .25); }
+.tint-card .tc-prev i { flex: 1; }
+/* Erscheinungsbild „Auto“: Vorschau links hell, rechts dunkel (.prev-half aus browser.js) */
+.sc-prev > .prev-half, .tint-card .tc-prev > .prev-half { position: absolute; inset: 0; clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%); pointer-events: none; }
+.tint-card .tc-prev { position: relative; }
+.tint-card .tc-prev > .prev-half { display: inherit; grid-template-columns: inherit; grid-template-rows: inherit; }
+.sc-prev > :not(.prev-half), .tint-card .tc-prev::before, .tint-card .tc-prev::after { z-index: 1; }
+.tint-card b { font-size: 12.5px; font-weight: 600; }
+/* Download-Ring: genau um das Symbol herum (die allgemeine Symbolgröße 18 px galt sonst auch für den Ring – er war zu klein und saß zu hoch) */
+#toolbar .dl-btn .dl-ring svg { position: absolute; inset: 0; width: 100% !important; height: 100% !important; margin: 0; transform: rotate(-90deg); transform-origin: 50% 50%; }
+
+/* ==================================================================== Feinschliff für alle Stile
+   Sichtbarer Fokus für Tastatur-Nutzer, sanfte Rückmeldung beim Darüberfahren, lesbarer Hinweistext */
+:where(.tab, .mi, .sg, .set-nav-item, .tint-card, .engine-card, .side-new, .who, .dl-item .icon-btn, .winctl button):focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+:where(.mi, .sg, .set-nav-item, .tint-card, .side-new, .dl-item, .winctl button) { transition: background var(--t-fast, .12s) var(--out, ease), color var(--t-fast, .12s) var(--out, ease); }
+html[data-theme="dark"] body:not(.flat) { --text-3: rgba(214, 222, 255, .66); }   /* Farbverlauf dunkel: Hinweistext erreicht ≥ 4,5 : 1 */
+@media (prefers-reduced-motion: reduce) { #tablist .tab, #strip-tabs .tab, .menu, .panel, .toast { animation: none !important; } }
+/* Zeile mit Titel + Hinweis im Design-Kasten */
+.design-row > .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.design-row > .txt .hint { font-size: 12px; color: var(--text-3); font-weight: 400; }
+
+/* Animationen reduzieren (Einstellungen): keine Bewegung bei Tabs, Menüs, Seitenleiste und Dialogen */
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+
+/* Hell: die Farbverlauf-Designs deutlich unterscheidbar (das Design-Modul wäscht sie stark Richtung Weiß aus) */
+html[data-theme="light"]:not([data-tone="gray"]) body:not(.flat) .backdrop { filter: saturate(1.8) brightness(.95); }
+html[data-theme="light"]:not([data-tone="gray"]) body:not(.flat) {
+  --glass: color-mix(in srgb, var(--bg-2) 55%, #fff); --glass-strong: color-mix(in srgb, var(--bg-2) 35%, #fff);
+  --field: color-mix(in srgb, var(--bg-3) 60%, #fff); --glass-edge: rgba(20, 30, 60, .14); }
+
+/* Einstellungen: Suchmaschinen-Kacheln kompakter */
+.srow.srow-stack .engine-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); grid-auto-rows: 40px; gap: 8px; }
+.srow.srow-stack .engine-card { height: 40px; max-height: 40px; padding: 6px 10px; gap: 8px; }
+.srow.srow-stack .engine-card .ec-ic, .srow.srow-stack .engine-card .ec-ic.has-logo img { width: 24px; height: 24px; border-radius: 7px; font-size: 12px; }
+.srow.srow-stack .engine-card b { font-size: 12.5px; }
+/* ==================================================================== Auswahlleisten und Schalter zum Ziehen (wie bei Apple)
+   Ein Schieber liegt hinter der gewählten Option; mit gedrückter Maus verschieben, beim Loslassen rastet er ein. */
+.segmented.dg { position: relative; isolation: isolate; touch-action: pan-y; }
+.segmented.dg > .thumb { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; z-index: 0; pointer-events: none;
+  background: var(--glass-strong); box-shadow: inset 0 1px 0 var(--glass-hl), inset 0 0 0 1px var(--glass-edge), 0 4px 12px -6px var(--shadow);
+  transition: transform .3s cubic-bezier(.3, 1.2, .5, 1), width .3s cubic-bezier(.3, 1.2, .5, 1); }
+.mrow .segmented.dg > .thumb { top: 3px; bottom: 3px; }
+.segmented.dg button { position: relative; z-index: 1; }
+.segmented.dg button.active { background: transparent !important; box-shadow: none !important; }
+.segmented.dg.drag > .thumb { transition: none; box-shadow: inset 0 1px 0 var(--glass-hl), inset 0 0 0 1px var(--glass-edge), 0 8px 18px -8px var(--shadow); }
+.segmented.dg.drag { cursor: grabbing; }
+.switch.dg { touch-action: pan-y; }
+.switch.dg:active .knob { width: 26px; }
+.switch.dg input:checked ~ .knob { transform: translateX(18px); }
+.switch.dg:active input:checked ~ .knob { transform: translateX(14px); }
+.switch.dg.drag .knob { transition: none !important; width: 26px; }
+html.reduce-motion .segmented.dg > .thumb { transition: none; }
+/* Willkommen/Anmeldung: Slogans in einer Suchleiste, wie live eingetippt */
+.reg-search { display: flex; align-items: center; gap: 10px; height: 46px; margin: 2px 0 12px; padding: 0 16px; border-radius: 999px;
+  background: var(--field); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 10px 30px -18px var(--shadow); font-size: 15px; font-weight: 600; color: var(--text); overflow: hidden; }
+.reg-search .rs-ic { display: grid; place-items: center; color: var(--text-3); flex: none; }
+.reg-search .rs-ic svg { width: 17px; height: 17px; }
+.reg-search .rs-text { white-space: nowrap; overflow: hidden; text-overflow: clip; min-width: 0; }
+.reg-search .rs-caret { width: 2px; height: 20px; border-radius: 2px; background: var(--teal); flex: none; margin-left: -6px; animation: rs-blink 1s steps(1) infinite; }
+.reg-search:not(.hold) .rs-caret { animation: none; }
+@keyframes rs-blink { 50% { opacity: 0; } }
+html.reduce-motion .reg-search .rs-caret { display: none; }
+/* Bis das gewählte Design feststeht (ui-boot.js / applyTheme): nichts zeichnen, darunter steht die Fensterfarbe.
+   So erscheint beim Start nie das Standard-Design. */
+html:not(.themed), html:not(.themed) body { background: transparent !important; }
+html:not(.themed) body { visibility: hidden; }
+
+/* ==================================================================== Anordnung (Einstellungen → Darstellung)
+   Adressleiste unten, Tabs unten, Adressleiste in der Seitenleiste. #main ist eine Spalte: die Reihenfolge per order. */
+#winbar { display: none; }
+body.has-winbar #winbar { display: flex; justify-content: flex-end; align-items: stretch; height: 34px; flex: none; order: -1; }
+body.has-winbar #winbar .winctl { align-items: stretch; margin: 0; }
+body.has-winbar #winbar .winctl button { height: auto; width: 46px; border-radius: 0; }
+body.fs #winbar { display: none !important; }
+body.addr-bottom #findbar { order: 8; }
+body.addr-bottom #bookmarkbar { order: 9; padding: 4px 8px 0 4px; }
+body.addr-bottom #toolbar { order: 10; }
+body.addr-bottom #content { order: 5; margin-bottom: 0; }
+body.addr-bottom:not(.has-winbar):not(.layout-horizontal) #content,
+body.has-winbar #content { margin-top: 0; }
+body.addr-bottom.layout-horizontal:not(.tabs-bottom) #content { margin-top: 0; }
+body.tabs-bottom #tabstrip { order: 12; align-items: flex-start; padding: 0 6px 6px 8px; }
+body.tabs-bottom:not(.addr-bottom) #content { margin-bottom: 0; }
+body.tabs-bottom.addr-bottom #toolbar { order: 11; }
+/* Seitenleiste ziehen oder schmal: nichts halb durchsichtig – was ganz passt, steht voll da, der Rest ist weg (fitSide) */
+body:is(.side-drag, .side-fluid) #shell #sidebar :is(#side-logo, .brand-name, #private-badge, .side-new .lbl, .side-foot .who > div:not(.avatar),
+  .side-foot > .icon-btn, .tab .title, .tab .snd, .tab-group .gname, .tab-group .gcount, .tab-group .gchev, .ws-bar .ws-name, .ws-bar .ws-chev) { opacity: 1 !important; }
+body:is(.side-drag, .side-fluid) #shell #sidebar .tab.active .x { opacity: 1; }
+body:is(.side-drag, .side-fluid) #shell #sidebar .nofit { visibility: hidden !important; }
+
+/* Adressleiste in der Seitenleiste: alle Knöpfe der oberen Leiste stehen oben in der Seitenleiste (Zeilen umbrechen,
+   nichts überlappt); die obere Leiste entfällt, die Fensterknöpfe stehen in der schmalen Leiste darüber */
+body.addr-side #toolbar, body.addr-float #toolbar { display: none !important; }
+body.addr-side #side-nav { flex-wrap: wrap; row-gap: 2px; padding: 0 0 4px; }
+body.addr-side #side-nav .nav-gap { flex: 1 1 0; min-width: 0; }
+body.addr-side #side-nav .icon-btn { width: 34px; height: 34px; flex: none; }
+body.addr-side #side-nav .icon-btn::before { left: 1px; right: 1px; top: 1px; bottom: 1px; }
+body.addr-side #side-nav > * { min-width: 0; }
+body.addr-side #side-nav .tb-avatar { flex: none; }
+/* … rechte Knöpfe oben in der Zeile mit dem Einklapp-Knopf (rechtsbündig), Rest in der Zeile darunter */
+.side-tools { display: none; }
+body.addr-side .side-tools { display: flex; align-items: center; gap: 2px; margin-left: auto; flex: none; }
+body.addr-side .side-tools .icon-btn { width: 34px; height: 34px; flex: none; }
+body.addr-side .side-tools .icon-btn::before { left: 1px; right: 1px; top: 1px; bottom: 1px; }
+body.addr-side .side-tools .ext-bar { display: flex; align-items: center; }
+body.addr-side .side-head { gap: 4px; }
+/* Schwebend: Adressleiste und Knöpfe einzeln über der Seite */
+.nav-gap { display: block; }
+body:not(.addr-side) .nav-gap { display: none; }
+.float-item { position: fixed; z-index: 25; display: flex; align-items: center; justify-content: center; }
+.float-item.float-btn { width: 40px; height: 40px; border-radius: 20px; background: color-mix(in srgb, var(--bg-2) 72%, transparent);
+  box-shadow: inset 0 0 0 1px var(--glass-edge), 0 6px 18px -8px var(--shadow); }
+.float-item.float-btn.float-ext { width: auto; min-width: 40px; padding: 0 4px; }
+.float-item.float-btn > .icon-btn, .float-item.float-btn .icon-btn { width: 40px !important; height: 40px !important; border-radius: 20px; }
+.float-item.float-btn > .icon-btn::before { inset: 3px; border-radius: 50%; }
+.float-item.float-omni { width: min(560px, 50vw); height: 44px; padding: 0 4px; border-radius: 22px; background: color-mix(in srgb, var(--bg-2) 80%, transparent);
+  box-shadow: inset 0 0 0 1px var(--glass-edge), 0 8px 24px -10px var(--shadow); }
+.float-item.float-omni .omni { flex: 1; width: 100%; max-width: none; }
+.float-item.dragging { cursor: grabbing; box-shadow: inset 0 0 0 1.5px var(--teal), 0 10px 26px -10px var(--shadow); }
+body.addr-float.has-winbar #winbar { position: fixed; top: 0; right: 0; z-index: 26; height: 34px; border-radius: 0 0 0 12px;
+  background: color-mix(in srgb, var(--bg-2) 85%, transparent); }
+body.addr-float:not(.layout-horizontal) #content, body.addr-float.layout-horizontal.tabs-bottom #content { margin-top: var(--gap); }
+body.fs .float-item { display: none !important; }
+/* Die sichtbaren Kreise zeichnet der Host (Fenster mit Alpha); hier bleiben nur unsichtbare Platzhalter.
+   Nur die Adressleiste beim Tippen ist echt sichtbar (mit Aussparung in der Seite). */
+.float-item { visibility: hidden; }
+.float-item.float-omni.editing { visibility: visible; }
+/* Beim Bearbeiten genau EINE Leiste: die Pille selbst ist das Feld (gleiche Lage, Größe und Form wie das Overlay-Bild),
+   das innere Adressfeld hat keinen eigenen Rahmen und keinen eigenen Hintergrund */
+.float-item.float-omni.editing { background: color-mix(in srgb, var(--bg-2) 94%, transparent); box-shadow: inset 0 0 0 1.5px var(--teal), 0 8px 24px -10px var(--shadow); }
+.float-item.float-omni .omni, .float-item.float-omni .omni:hover, .float-item.float-omni .omni.focus,
+body.minimal .float-item.float-omni .omni, body.minimal .float-item.float-omni .omni.focus { background: transparent !important; box-shadow: none !important; border: 0 !important; height: 100%; border-radius: 22px; }
+/* Pur „Eigene“: Farbwähler unsichtbar in der Karte (öffnet beim Klick auf die Karte) */
+.tint-card.tint-own { position: relative; }
+.tint-own-pick { position: absolute; right: 6px; bottom: 6px; width: 18px; height: 18px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+/* Pur: auch der Grund der Oberfläche in der Pur-Farbe (sonst stand dort noch das Blau des Farbverlaufs) */
+body.flat { background: var(--bg) !important; }
+/* Zeichen oben links in der Leiste: Standard aus */
+body.no-side-logo #sidebar #side-logo, body.no-side-logo #tabstrip .strip-logo { display: none !important; }
+.srow .txt span { overflow-wrap: anywhere; white-space: normal; }
+/* Seitenleiste immer fensterhoch: Tabliste füllt den Platz, „Neuer Tab“ und Profil stehen unten – auch wenn
+   ein weiteres Element (z. B. ein Glas Pseudo Element) in die Spalte gerät */
+body:not(.layout-horizontal) #shell > #sidebar { align-self: stretch; height: 100%; max-height: 100%; box-sizing: border-box; }
+#sidebar > #tablist { flex: 1 1 0; min-height: 0; }
+#sidebar > #newtab-btn { margin-top: auto; }
+#sidebar::before, #sidebar::after { position: absolute; }
+/* Adressleiste senkrecht in der Seitenleiste */
+.side-omni:empty { display: none; }
+.side-omni { flex: none; display: flex; }
+.side-omni .omni { flex: 1; min-width: 0; width: auto; max-width: none; }
+body.addr-side #toolbar { grid-template-columns: minmax(max-content, 1fr) minmax(max-content, 1fr); }
+
+/* Suchmaschinen: jede Kachel nur so breit wie Logo und Name */
+.engine-grid, .srow.srow-stack .engine-grid { display: flex !important; flex-wrap: wrap; gap: 8px; }
+.engine-grid .engine-card { flex: none; width: auto; }
+.engine-grid .engine-card b { white-space: nowrap; }
+/* Standardbrowser: Hinweis statt Knopf */
+.def-ctl { display: flex; align-items: center; flex: none; }
+.def-ctl .hint { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 600; color: var(--ok, var(--teal)); }
+.def-ctl .hint[hidden] { display: none; }
+.def-ctl .hint svg { width: 15px; height: 15px; }
+
+/* Normale Knöpfe (z. B. Abbrechen) schlicht: flache Fläche mit feinem Rand, ohne Glanz und Unschärfe */
+:root .btn:not(.btn-primary) {
+  background: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
+}

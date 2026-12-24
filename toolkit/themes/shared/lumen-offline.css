@@ -1,0 +1,98 @@
+/* Lunera offline page. Shared base from the design drafts (design\offline\);
+   the chosen variant's own rules follow once it is selected. */
+:root {
+  --lo-font: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --lo-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --lo-bg: #171E27;
+  --lo-surface: #1E2733;
+  --lo-edge: #34414F;
+  --lo-text: #E8ECF0;
+  --lo-text-2: #BCC6D0;
+  --lo-accent: #8FB4DE;
+  color-scheme: dark light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --lo-bg: #E4E9EE;
+    --lo-surface: #F3F5F8;
+    --lo-edge: #C2CCD6;
+    --lo-text: #12202F;
+    --lo-text-2: #33465A;
+    --lo-accent: #1F4E8C;
+  }
+}
+
+html,
+body.lumen-offline-body {
+  height: 100%;
+  margin: 0;
+}
+
+body.lumen-offline-body {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--lo-bg);
+  color: var(--lo-text);
+  font: 14px/1.5 var(--lo-font);
+}
+
+.lumen-offline h1 {
+  margin: 0;
+  font-family: var(--lo-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.lumen-offline p {
+  margin: 0;
+  color: var(--lo-text-2);
+}
+
+.lumen-offline-mark {
+  width: 44px;
+  height: 44px;
+  background: url("chrome://global/skin/lumen-offline-mark.svg") center / contain no-repeat;
+}
+
+/* Variant B: large mark. */
+body.lumen-offline-v2 {
+  background: var(--lo-bg);
+}
+
+.lumen-offline-v2 .lumen-offline {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  max-width: 520px;
+  text-align: center;
+}
+
+.lumen-offline-v2 .lumen-offline-mark {
+  width: 120px;
+  height: 140px;
+}
+
+.lumen-offline-v2 .lumen-offline h1 {
+  font-size: 38px;
+}
+
+.lumen-offline-v2 .lumen-offline p {
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lumen-offline-v2 .lumen-offline-mark {
+    animation: lumen-offline-rise 600ms cubic-bezier(0.22, 0.8, 0.24, 1) both;
+  }
+}
+
+@keyframes lumen-offline-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

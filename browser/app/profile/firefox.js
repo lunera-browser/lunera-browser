@@ -48,6 +48,9 @@ pref("extensions.getAddons.browserMappings.url", "https://services.addons.mozill
 pref("extensions.recommendations.privacyPolicyUrl", "https://www.mozilla.org/privacy/firefox/?utm_source=firefox-browser&utm_medium=firefox-browser&utm_content=privacy-policy-link#addons");
 // The URL for Firefox Color, recommended on the theme page in about:addons.
 pref("extensions.recommendations.themeRecommendationUrl", "https://color.firefox.com/?utm_source=firefox-browser&utm_medium=firefox-browser&utm_content=theme-footer-link");
+// Lunera: no Discover pane and no recommendations in about:addons.
+pref("extensions.getAddons.showPane", false);
+pref("extensions.htmlaboutaddons.recommendations.enabled", false);
 
 pref("extensions.update.autoUpdateDefault", true);
 
@@ -306,8 +309,8 @@ pref("browser.shell.setDefaultPDFHandler.attemptWaitTimeMs", 30000);
 
 // 0 = blank, 1 = home (browser.startup.homepage), 2 = last visited page, 3 = resume previous browser session
 // The behavior of option 3 is detailed at: http://wiki.mozilla.org/Session_Restore
-pref("browser.startup.page",                1);
-pref("browser.startup.homepage",            "about:home");
+pref("browser.startup.page",                3);
+pref("browser.startup.homepage",            "chrome://browser/content/lumen/altui/newtab.html");
 pref("browser.startup.homepage.abouthome_cache.enabled", true);
 pref("browser.startup.homepage.abouthome_cache.loglevel", "Warn");
 
@@ -432,16 +435,16 @@ pref("browser.urlbar.maxHistoricalSearchSuggestions", 2);
 // The default behavior for the urlbar can be configured to use any combination
 // of the match filters with each additional filter adding more results (union).
 pref("browser.urlbar.suggest.bookmark",             true);
-pref("browser.urlbar.suggest.clipboard",            true);
+pref("browser.urlbar.suggest.clipboard",            false);
 pref("browser.urlbar.suggest.history",              true);
 pref("browser.urlbar.suggest.openpage",             true);
-pref("browser.urlbar.suggest.remotetab",            true);
+pref("browser.urlbar.suggest.remotetab",            false);
 pref("browser.urlbar.suggest.searches",             true);
-pref("browser.urlbar.suggest.topsites",             true);
-pref("browser.urlbar.suggest.engines",              true);
+pref("browser.urlbar.suggest.topsites",             false);
+pref("browser.urlbar.suggest.engines",              false);
 pref("browser.urlbar.suggest.calculator",           true);
 pref("browser.urlbar.suggest.recentsearches",       true);
-pref("browser.urlbar.suggest.quickactions",         true);
+pref("browser.urlbar.suggest.quickactions",         false);
 
 pref("browser.urlbar.allowSearchSuggestionsForSimpleOrigins", true);
 
@@ -487,11 +490,11 @@ pref("browser.urlbar.weather.uiTreatment", 0);
 
 // If `browser.urlbar.weather.featureGate` is true, this controls whether
 // weather suggestions are turned on.
-pref("browser.urlbar.suggest.weather", true);
+pref("browser.urlbar.suggest.weather", false);
 
 // If `browser.urlbar.trending.featureGate` is true, this controls whether
 // trending suggestions are turned on.
-pref("browser.urlbar.suggest.trending", true);
+pref("browser.urlbar.suggest.trending", false);
 
 // Whether results that are part of the Firefox Suggest brand are shown in the
 // urlbar. This pref is exposed to the user in the UI, and it's sticky so that
@@ -738,7 +741,7 @@ pref("browser.urlbar.suggest.semanticHistory.minLength", 5);
 
 // If `browser.urlbar.addons.featureGate` is true, this controls whether
 // addons suggestions are turned on.
-pref("browser.urlbar.suggest.addons", true);
+pref("browser.urlbar.suggest.addons", false);
 
 // Feature gate pref for MDN suggestions in the urlbar.
 pref("browser.urlbar.mdn.featureGate", false);
@@ -749,7 +752,7 @@ pref("browser.urlbar.mdn.minKeywordLength", 0);
 
 // If `browser.urlbar.mdn.featureGate` is true, this controls whether
 // mdn suggestions are turned on.
-pref("browser.urlbar.suggest.mdn", true);
+pref("browser.urlbar.suggest.mdn", false);
 
 // Feature gate pref for Yelp suggestions in the urlbar.
 pref("browser.urlbar.yelp.featureGate", false);
@@ -771,7 +774,7 @@ pref("browser.urlbar.yelp.serviceResultDistinction", false);
 
 // If `browser.urlbar.yelp.featureGate` is true, this controls whether
 // Yelp suggestions are turned on.
-pref("browser.urlbar.suggest.yelp", true);
+pref("browser.urlbar.suggest.yelp", false);
 
 // Feature gate pref for Fakespot suggestions in the urlbar.
 // TODO Bug 1982966: Remove this after all experiments and rollouts using it
@@ -791,7 +794,7 @@ pref("browser.urlbar.amp.minKeywordLength", 0);
 
 // If `browser.urlbar.amp.featureGate` is true, this controls whether AMP
 // suggestions are turned on.
-pref("browser.urlbar.suggest.amp", true);
+pref("browser.urlbar.suggest.amp", false);
 
 // Feature gate pref for Wikipedia suggestions in the urlbar (part of Firefox
 // Suggest).
@@ -799,10 +802,10 @@ pref("browser.urlbar.wikipedia.featureGate", false);
 
 // If `browser.urlbar.wikipedia.featureGate` is true, this controls whether
 // Wikipedia suggestions are turned on.
-pref("browser.urlbar.suggest.wikipedia", true);
+pref("browser.urlbar.suggest.wikipedia", false);
 
 // Controls whether realtime opt-in suggestions are turned on.
-pref("browser.urlbar.suggest.realtimeOptIn", true);
+pref("browser.urlbar.suggest.realtimeOptIn", false);
 
 // Feature gate pref for stock market suggestions in the urlbar.
 pref("browser.urlbar.market.featureGate", false);
@@ -817,14 +820,14 @@ pref("browser.urlbar.importantDates.featureGate", false);
 
 // If `browser.urlbar.importantDates.featureGate` is true, this controls whether
 // important-dates suggestions are turned on.
-pref("browser.urlbar.suggest.importantDates", true);
+pref("browser.urlbar.suggest.importantDates", false);
 
 // Feature gate pref for Yelp realtime suggestions in the urlbar.
 pref("browser.urlbar.yelpRealtime.featureGate", false);
 
 // If `browser.urlbar.yelpRealtime.featureGate` is true, this controls whether
 // Yelp realtime suggestions are turned on.
-pref("browser.urlbar.suggest.yelpRealtime", true);
+pref("browser.urlbar.suggest.yelpRealtime", false);
 
 // The minimum prefix length of a Yelp keyword the user must type to trigger
 // the suggestion. 0 means the min length should be taken from Nimbus or remote
@@ -839,7 +842,7 @@ pref("browser.urlbar.sports.featureGate", false);
 
 // If `browser.urlbar.sports.featureGate` is true, this controls whether sports
 // suggestions are turned on.
-pref("browser.urlbar.suggest.sports", true);
+pref("browser.urlbar.suggest.sports", false);
 
 // Timestamp of the time the user last performed a search via the urlbar
 // so that experiments can target users who have / have not performed
@@ -953,7 +956,8 @@ pref("browser.dataFeatureRecommendations.enabled", false);
 
 // Use dark theme variant for PBM windows. This is only supported if the theme
 // sets darkTheme data.
-pref("browser.theme.dark-private-windows", true);
+// Privatfenster folgen Hell und Dunkel wie normale Fenster, nur in Lila (lumen-ruhe.css)
+pref("browser.theme.dark-private-windows", false);
 
 // Whether to override themes in forced-colors mode and just use the
 // system theme and forced-colors palette to style the chrome.
@@ -1063,7 +1067,7 @@ pref("browser.tabs.loadDivertedInBackground", false);
 pref("browser.tabs.loadBookmarksInBackground", false);
 pref("browser.tabs.loadBookmarksInTabs", false);
 pref("browser.tabs.tabClipWidth", 140);
-pref("browser.tabs.tabMinWidth", 76);
+pref("browser.tabs.tabMinWidth", 48);
 
 // When tabs opened by links in other tabs via a combination of
 // browser.link.open_newwindow being set to 3 and target="_blank" etc are
@@ -1072,8 +1076,7 @@ pref("browser.tabs.tabMinWidth", 76);
 // false  return to the adjacent tab (old default)
 pref("browser.tabs.selectOwnerOnClose", true);
 
-// This should match Chromium's audio indicator delay.
-pref("browser.tabs.delayHidingAudioPlayingIconMS", 3000);
+pref("browser.tabs.delayHidingAudioPlayingIconMS", 0);
 
 // Pref to control whether we use a separate privileged content process
 // for about: pages. This pref name did not age well: we will have multiple
@@ -1129,7 +1132,7 @@ pref("browser.tabs.firefox-view.logLevel", "Warn");
 // Special case to use search term when making a group from a single page search
 pref("browser.tabs.groups.smart.searchTopicEnabled", true);
 
-pref("browser.tabs.groups.smart.userEnabled", true);
+pref("browser.tabs.groups.smart.userEnabled", false);
 
 pref("security.allow_parent_unrestricted_js_loads", false);
 
@@ -1245,12 +1248,12 @@ pref("privacy.clearOnShutdown_v2.siteSettings", false);
 pref("privacy.clearOnShutdown_v2.formdata", false);
 
 pref("privacy.cpd.history",                 true);
-pref("privacy.cpd.formdata",                true);
+pref("privacy.cpd.formdata",                false);
 pref("privacy.cpd.passwords",               false);
 pref("privacy.cpd.downloads",               true);
-pref("privacy.cpd.cookies",                 true);
-pref("privacy.cpd.cache",                   true);
-pref("privacy.cpd.sessions",                true);
+pref("privacy.cpd.cookies",                 false);
+pref("privacy.cpd.cache",                   false);
+pref("privacy.cpd.sessions",                false);
 pref("privacy.cpd.offlineApps",             false);
 pref("privacy.cpd.siteSettings",            false);
 pref("privacy.cpd.openWindows",             false);
@@ -1259,8 +1262,8 @@ pref("privacy.cpd.openWindows",             false);
 // remember user pref options based on the two different entry points
 pref("privacy.clearHistory.historyFormDataAndDownloads", true);
 pref("privacy.clearHistory.browsingHistoryAndDownloads", true);
-pref("privacy.clearHistory.cookiesAndStorage", true);
-pref("privacy.clearHistory.cache", true);
+pref("privacy.clearHistory.cookiesAndStorage", false);
+pref("privacy.clearHistory.cache", false);
 pref("privacy.clearHistory.siteSettings", false);
 pref("privacy.clearHistory.formdata", false);
 pref("privacy.clearSiteData.historyFormDataAndDownloads", false);
@@ -1408,11 +1411,11 @@ pref("accessibility.typeaheadfind.linksonly", false);
 pref("accessibility.typeaheadfind.flashBar", 1);
 
 // Whether we had to hide the "Firefox Labs" section because it would be empty.
-pref("browser.preferences.experimental.hidden", false);
+pref("browser.preferences.experimental.hidden", true);
 // Whether we show the "More from Mozilla" section.
-pref("browser.preferences.moreFromMozilla", true);
+pref("browser.preferences.moreFromMozilla", false);
 // Whether we show the "AI Controls" pane.
-pref("browser.preferences.aiControls", true);
+pref("browser.preferences.aiControls", false);
 // Whether to show unavailable AI controls regardless of region/locale
 // restrictions. This is intended for localizers to be able to see the strings.
 pref("browser.preferences.aiControls.showUnavailable", false);
@@ -1951,7 +1954,7 @@ pref("messaging-system.askForFeedback", true);
 pref("browser.newtabpage.activity-stream.asrouter.useRemoteL10n", true);
 
 // These prefs control if Discovery Stream is enabled.
-pref("browser.newtabpage.activity-stream.discoverystream.enabled", true);
+pref("browser.newtabpage.activity-stream.discoverystream.enabled", false);
 pref("browser.newtabpage.activity-stream.discoverystream.hardcoded-basic-layout", false);
 pref("browser.newtabpage.activity-stream.discoverystream.hybridLayout.enabled", false);
 pref("browser.newtabpage.activity-stream.discoverystream.hideCardBackground.enabled", false);
@@ -1984,6 +1987,12 @@ pref("browser.newtabpage.activity-stream.discoverystream.contile-topsites-positi
 pref("browser.newtabpage.activity-stream.discoverystream.widget-positions", "");
 pref("browser.newtabpage.activity-stream.discoverystream.spocs-endpoint", "");
 pref("browser.newtabpage.activity-stream.discoverystream.spocs-endpoint-query", "");
+pref("browser.newtabpage.activity-stream.showSponsored", false);
+pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
+pref("browser.newtabpage.activity-stream.showSponsoredCheckboxes", false);
+pref("browser.newtabpage.activity-stream.showSponsoredPocket", false);
+pref("browser.newtabpage.activity-stream.discoverystream.sponsored-collections.enabled", false);
+pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
 
 // Changes the spoc content.
 pref("browser.newtabpage.activity-stream.discoverystream.spocAdTypes", "");
@@ -2111,7 +2120,7 @@ pref("browser.newtabpage.trainhopAddon.xpiBaseURL", "https://archive.mozilla.org
 pref("browser.newtabpage.sponsor-protection.enabled", true);
 
 // Separate about welcome
-pref("browser.aboutwelcome.enabled", true);
+pref("browser.aboutwelcome.enabled", false);
 // Used to set multistage welcome UX
 pref("browser.aboutwelcome.screens", "");
 // Whether to gate loading about:welcome on Nimbus experiments having loaded.
@@ -2195,11 +2204,7 @@ pref("pdfjs.handleOctetStream", true);
 
 // Is the sidebar positioned ahead of the content browser
 pref("sidebar.position_start", true);
-#ifdef NIGHTLY_BUILD
 pref("sidebar.revamp", true);
-#else
-pref("sidebar.revamp", false);
-#endif
 pref("sidebar.revamp.round-content-area", true);
 pref("sidebar.animation.enabled", true);
 pref("sidebar.animation.duration-ms", 200);
@@ -2211,9 +2216,84 @@ pref("sidebar.animation.expand-on-hover.delay-duration-ms", 200);
 // you can introduce a new tool to the sidebar launcher.
 pref("sidebar.main.tools", "");
 pref("sidebar.installed.extensions", "");
-pref("sidebar.verticalTabs", false);
-pref("sidebar.verticalTabs.dragToPinPromo.dismissed", false);
+pref("sidebar.verticalTabs", true);
+pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
+
+// Lunera design, read by browser/themes/shared/lumen/lumen.css.
+// style: "flat"; tint (flat colors):
+// sturm, ruhe, nacht, grau, schiefer, ozean, salbei, wald, sand, terrakotta, pflaume,
+// farben (customColors: one to four colors, set as --lumen-custom-* by lumen-design.js);
+// backdrop: kurven, wellen, sterne, ruhig;
+// tone: "gray" for the muted light variant.
+pref("lunera.version", "0.9.2");
+pref("lunera.update.check", true);
+pref("lunera.update.url", "https://update.lunera.lu/lumen/update/%OS%/version.json");
+pref("lumen.design.style", "flat");
+pref("lumen.design.tint", "sturm");
+pref("lumen.design.backdrop", "kurven");
+pref("lumen.design.tintColor", "");
+pref("lumen.design.scheme", "nacht");
+pref("lumen.design.customColors", "");
+pref("lumen.design.customBg1", "#1a2452");
+pref("lumen.design.customBg2", "#3a2a6a");
+pref("lumen.design.customAcc1", "#8b7cf6");
+pref("lumen.design.customAcc2", "#3fc4d6");
+pref("lumen.design.tone", "");
+// Address bar position: top, bottom, sidebar.
+// Lunera wie Phi: Knoepfe und Adresse oben in der Seitenleiste, die Seite reicht bis an den oberen Rand.
+pref("lumen.urlbar.position", "sidebar");
+pref("lumen.urlbar.sidebarSnap", "top");
+pref("lumen.urlbar.compact", true);
+pref("lumen.newtab.useAltPage", true);
+pref("lumen.urlbar.searchSwitcher", false);
+pref("lumen.adblock.enabled", true);
+// Own filter rules from lumen-filters.txt in the profile, in addition to the ad blocker.
+pref("lumen.filters.enabled", true);
+// Warning for phishing and malware sites (LuneraSafety.sys.mjs). The list is
+// downloaded once a day and matched on this device. Safe Browsing stays off.
+pref("lumen.safety.enabled", true);
+pref("lumen.safety.url", "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.medium-onlydomains.txt");
+pref("browser.safebrowsing.malware.enabled", false);
+pref("browser.safebrowsing.phishing.enabled", false);
+pref("browser.safebrowsing.downloads.enabled", false);
+pref("browser.safebrowsing.downloads.remote.enabled", false);
+pref("browser.safebrowsing.realTime.enabled", false);
+pref("browser.safebrowsing.globalCache.enabled", false);
+pref("lumen.labs.hidden", true);
+pref("lumen.tabbar.position", "top");
+pref("lumen.workspaces", "[]");
+pref("lumen.workspace.current", "");
+pref("lumen.spaces", "[]");
+pref("lumen.space.current", "");
+pref("lumen.spaces.migrated", false);
+pref("lumen.window.ctrlDrag", true);
+pref("lumen.window.dragAnywhere", true);
+pref("lumen.spotlight.enabled", true);
+pref("lumen.linkpreview.enabled", false);
+// Offline page design from the design drafts (1 = a, 2 = b, 3 = c); 0 = standard error page.
+pref("lumen.offline.page", 2);
+pref("ui.key.menuAccessKeyFocuses", false);
+// Like the previous Lunera version: websites follow the Lunera theme.
+pref("layout.css.prefers-color-scheme.content-override", 3);
+// Start page shows: full, empty, shortcuts, search.
+pref("lumen.newtab.layout", "full");
+// New profiles get "auto" or the language of the installer, see LuneraStrings.sys.mjs.
+pref("lumen.ui.lang", "en");
+
+// Lunera: profile area instead of the tool buttons at the bottom of the
+// vertical tabs sidebar.
+pref("lumen.sidebar.profileFooter", true);
+pref("lumen.brand.visible", false);
+pref("lumen.toolbar.minimal", true);
+pref("browser.settings-redesign.promo.dismissed", true);
 pref("sidebar.visibility", "always-show");
+// Lunera: etwas naeher am Gefuehl von macOS/Safari, ohne Windows zu verstellen: weiches Scrollen mit
+// Federphysik (wie WebKit), elastisches Nachfedern am Seitenende und schmale Scrollbalken, die nur beim
+// Scrollen erscheinen. Wer die Windows-Einstellung "Scrollleisten immer anzeigen" braucht, setzt
+// ui.useOverlayScrollbars in about:config zurueck.
+pref("general.smoothScroll.msdPhysics.enabled", true);
+pref("apz.overscroll.enabled", true);
+pref("ui.useOverlayScrollbars", 1);
 // Sidebar UI state is stored per-window via session restore. Use this pref
 // as a backup to restore the sidebar UI state when a user has PPB mode on
 // or has history cleared on browser close.
@@ -2227,32 +2307,33 @@ pref("sidebar.openTabsPanel.enabled", false);
 
 pref("sidebar.notification.badge.aichat", false);
 
-pref("browser.ml.chat.enabled", true);
+pref("browser.ai.control.default", "blocked");
+pref("browser.ml.chat.enabled", false);
 pref("browser.ml.chat.hideLocalhost", true);
 pref("browser.ml.chat.maxLength", 7000);
-pref("browser.ml.chat.menu", true);
-pref("browser.ml.chat.page", true);
-pref("browser.ml.chat.page.footerBadge", true);
-pref("browser.ml.chat.page.menuBadge", true);
+pref("browser.ml.chat.menu", false);
+pref("browser.ml.chat.page", false);
+pref("browser.ml.chat.page.footerBadge", false);
+pref("browser.ml.chat.page.menuBadge", false);
 pref("browser.ml.chat.prompt.prefix", '{"l10nId":"genai-prompt-prefix-selection"}');
 pref("browser.ml.chat.prompts.0", '{"id":"summarize","l10nId":"genai-prompts-summarize"}');
 pref("browser.ml.chat.prompts.1", '{"id":"explain","l10nId":"genai-prompts-explain","targeting":"contentType != \'page\'"}');
 pref("browser.ml.chat.prompts.3", '{"id":"quiz","l10nId":"genai-prompts-quiz","targeting":"(!provider|regExpMatch(\'gemini\') || region == \'US\') && contentType != \'page\'"}');
 pref("browser.ml.chat.prompts.4", '{"id":"proofread", "l10nId":"genai-prompts-proofread","targeting":"contentType != \'page\'"}');
 pref("browser.ml.chat.provider", "");
-pref("browser.ml.chat.shortcuts", true);
-pref("browser.ml.chat.shortcuts.custom", true);
-pref("browser.ml.chat.shortcuts.smartwindow", true);
+pref("browser.ml.chat.shortcuts", false);
+pref("browser.ml.chat.shortcuts.custom", false);
+pref("browser.ml.chat.shortcuts.smartwindow", false);
 pref("browser.ml.chat.shortcuts.longPress", 60000);
 pref("browser.ml.chat.shortcut.onboardingMouseoverCount", 0);
-pref("browser.ml.chat.sidebar", true);
+pref("browser.ml.chat.sidebar", false);
 
 pref("browser.ml.linkPreview.allowedLanguages", "en");
 pref("browser.ml.linkPreview.blockListEnabled", true);
 pref("browser.ml.linkPreview.collapsed", false);
-pref("browser.ml.linkPreview.enabled", true);
+pref("browser.ml.linkPreview.enabled", false);
 pref("browser.ml.linkPreview.ignoreMs", 2000);
-pref("browser.ml.linkPreview.longPress", true);
+pref("browser.ml.linkPreview.longPress", false);
 pref("browser.ml.linkPreview.longPressMs", 1000);
 pref("browser.ml.linkPreview.noKeyPointsRegions", "");
 pref("browser.ml.linkPreview.optin", false);
@@ -2263,6 +2344,7 @@ pref("browser.ml.linkPreview.shiftAlt", false);
 pref("browser.ml.linkPreview.supportedLocales", "en");
 
 pref("browser.ml.pageAssist.enabled", false);
+pref("pdfjs.enableAltText", false);
 
 // Smart Window Feature
 pref("browser.smartwindow.enabled", false);
@@ -2311,7 +2393,7 @@ pref("browser.uiCustomization.state", "");
 
 // If set to false, FxAccounts and Sync will be unavailable.
 // A restart is mandatory after flipping that preference.
-pref("identity.fxaccounts.enabled", true);
+pref("identity.fxaccounts.enabled", false);
 
 // The remote FxA root content URL. Must use HTTPS.
 pref("identity.fxaccounts.remote.root", "https://accounts.firefox.com/");
@@ -2402,7 +2484,19 @@ pref("media.videocontrols.picture-in-picture.video-toggle.enabled", true);
 pref("media.videocontrols.picture-in-picture.video-toggle.visibility-threshold", "1.0");
 pref("media.videocontrols.picture-in-picture.keyboard-controls.enabled", true);
 pref("media.videocontrols.picture-in-picture.urlbar-button.enabled", true);
-pref("media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled", false);
+// Lunera: laufende Videos und Livestreams gehen beim Tabwechsel automatisch ins Bild-im-Bild (wie Arc/Zen),
+// abschaltbar in den Einstellungen unter Tabs.
+pref("media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled", true);
+// Seite als schwebende Karte mit runden Ecken (Einstellung "Seite als Karte"); ab Werk buendig
+pref("lumen.layout.card", false);
+// Durchscheinender Fensterhintergrund (Windows 11, nur Stil Pur, Einstellung "Durchscheinendes Fenster").
+// Ab Werk deckend: malt Windows den Hintergrund nicht, bliebe das Fenster sonst schwarz.
+#ifdef XP_WIN
+pref("widget.windows.mica", false);
+// Sonst rundet Windows Menues selbst mit eigenem Rand, der nicht zu unserem passt
+pref("widget.windows.mica.popups", 0);
+pref("lunera.extensions.storeURL", "https://addons.mozilla.org/%LOCALE%/firefox/extensions/");
+#endif
 pref("media.videocontrols.picture-in-picture.auto-close.enabled", true);
 pref("media.videocontrols.picture-in-picture.auto-close.timeoutMs", 1000);
 
@@ -2418,10 +2512,10 @@ pref("browser.translations.enable", true);
 
 // Enable Firefox Select translations powered by Bergamot translations
 // engine https://browser.mt/.
-pref("browser.translations.select.enable", true);
+pref("browser.translations.select.enable", false);
 
 // Enable the Translations QuickAction in the URL bar.
-pref("browser.translations.quickAction.enabled", true);
+pref("browser.translations.quickAction.enabled", false);
 
 // Telemetry settings.
 // Determines if Telemetry pings can be archived locally.
@@ -2679,7 +2773,7 @@ pref("media.peerconnection.mtransport_process", true);
 
 // For speculatively warming up tabs to improve perceived
 // performance while using the async tab switcher.
-pref("browser.tabs.remote.warmup.enabled", true);
+pref("browser.tabs.remote.warmup.enabled", false);
 
 // Caches tab layers to improve perceived performance
 // of tab switches.
@@ -2766,6 +2860,21 @@ pref("browser.migrate.opera.enabled", true);
 pref("browser.migrate.opera-gx.enabled", true);
 pref("browser.migrate.safari.enabled", true);
 pref("browser.migrate.vivaldi.enabled", true);
+pref("browser.migrate.chromium-edge-dev.enabled", true);
+pref("browser.migrate.chromium-edge-canary.enabled", true);
+pref("browser.migrate.helium.enabled", true);
+pref("browser.migrate.yandex.enabled", true);
+pref("browser.migrate.thorium.enabled", true);
+pref("browser.migrate.supermium.enabled", true);
+pref("browser.migrate.comet.enabled", true);
+pref("browser.migrate.arc.enabled", true);
+pref("browser.migrate.avast-secure.enabled", true);
+pref("browser.migrate.cent.enabled", true);
+pref("browser.migrate.mozilla-firefox.enabled", true);
+pref("browser.migrate.zen.enabled", true);
+pref("browser.migrate.librewolf.enabled", true);
+pref("browser.migrate.waterfox.enabled", true);
+pref("browser.migrate.floorp.enabled", true);
 
 pref("browser.migrate.content-modal.import-all.enabled", true);
 
@@ -2932,7 +3041,7 @@ pref("browser.toolbars.keyboard_navigation", true);
 // "newtab": Show on the New Tab Page
 // "always": Always show
 // "never": Never show
-pref("browser.toolbars.bookmarks.visibility", "newtab");
+pref("browser.toolbars.bookmarks.visibility", "never");
 
 // Visibility of the "Show Other Bookmarks" menuitem in the
 // bookmarks toolbar contextmenu.
@@ -2951,7 +3060,7 @@ pref("security.certerrors.felt-privacy-v1", true);
 // This pref will surface existing Firefox Account information
 // as a button next to the hamburger menu. It allows
 // quick access to sign-in and manage your Firefox Account.
-pref("identity.fxaccounts.toolbar.enabled", true);
+pref("identity.fxaccounts.toolbar.enabled", false);
 pref("identity.fxaccounts.toolbar.accessed", false);
 pref("identity.fxaccounts.toolbar.defaultVisible", true);
 
@@ -3630,3 +3739,210 @@ pref("distribution.mozillaonline.ignore", true);
 #ifdef XP_MACOSX
   pref("browser.macAppMenu.setAsDefaultShown", false);
 #endif
+
+// Lunera: no Mozilla studies, crash report uploads, data reporting, region
+// lookup, captive portal pings, breach alerts or add-on discovery.
+pref("app.normandy.enabled", false);
+pref("app.shield.optoutstudies.enabled", false);
+pref("datareporting.policy.dataSubmissionEnabled", false);
+pref("datareporting.healthreport.uploadEnabled", false);
+pref("datareporting.usage.uploadEnabled", false);
+pref("browser.tabs.crashReporting.sendReport", false);
+pref("breakpad.reportURL", "");
+pref("browser.crashReports.unsubmittedCheck.enabled", false);
+pref("browser.crashReports.unsubmittedCheck.autoSubmit2", false);
+pref("browser.region.network.url", "");
+pref("browser.region.update.enabled", false);
+pref("network.captive-portal-service.enabled", false);
+pref("network.connectivity-service.enabled", false);
+pref("signon.management.page.breach-alerts.enabled", false);
+pref("browser.discovery.enabled", false);
+pref("extensions.getAddons.cache.enabled", false);
+pref("extensions.abuseReport.enabled", false);
+pref("browser.ml.enable", false);
+
+// Lunera: no default-browser prompt and no Firefox messaging (onboarding,
+// recommendations, spotlights); Lunera offers the default browser in its settings.
+pref("browser.shell.checkDefaultBrowser", false);
+pref("browser.newtabpage.activity-stream.asrouter.providers.onboarding", "{\"id\":\"onboarding\",\"type\":\"local\",\"localProvider\":\"OnboardingMessageProvider\",\"enabled\":false,\"exclude\":[]}");
+pref("browser.newtabpage.activity-stream.asrouter.providers.cfr", "{\"id\":\"cfr\",\"enabled\":false,\"type\":\"remote-settings\",\"collection\":\"cfr\",\"updateCycleInMs\":3600000}");
+pref("browser.newtabpage.activity-stream.asrouter.providers.messaging-experiments", "{\"id\":\"messaging-experiments\",\"enabled\":false,\"type\":\"remote-experiments\",\"updateCycleInMs\":3600000}");
+pref("browser.newtabpage.activity-stream.asrouter.providers.message-groups", "{\"id\":\"message-groups\",\"enabled\":false,\"type\":\"remote-settings\",\"collection\":\"message-groups\",\"updateCycleInMs\":3600000}");
+pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
+pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
+pref("messaging-system.askForFeedback", false);
+sticky_pref("lumen.newtab.logo", false);
+sticky_pref("lumen.newtab.mode", "lumen");
+sticky_pref("lumen.perf.saveMem", true);
+sticky_pref("lumen.perf.sleepMin", 30);
+sticky_pref("browser.translations.enable", false);
+sticky_pref("browser.translations.automaticallyPopup", false);
+sticky_pref("lumen.gestures.enabled", true);
+// Mausgesten: Kontextmenue erst nach dem Loslassen der rechten Taste
+pref("ui.context_menus.after_mouseup", true);
+
+// ===== Lunera 2.5.1: Werbeblocker Vorgaben (frueher eigene Datei lumen-shield.js) =====
+// Lunera: Werbeblocker. Oeffentliche Ausgabe: mitgeliefertes uBlock Origin (distribution/extensions).
+// Private Ausgabe (lunera.private.edition): welcher Blocker laeuft (lumen = Lunera Schutz, ext:<id> = selbst
+// installiert) und die Einstellungen von Lunera Schutz (lumen-shield@lumen.browser liest sie ueber ihre Bruecke).
+pref("lumen.adblock.engine", "lumen");
+pref("lumen.shield.mode", "normal");
+pref("lumen.shield.ads", true);
+pref("lumen.shield.trackers", true);
+pref("lumen.shield.yt", true);
+pref("lumen.shield.cosmetic", true);
+pref("lumen.shield.auto", true);
+pref("lumen.shield.sites", "{}");
+pref("lumen.shield.autoSites", "{}");
+
+// ===== Lunera 2.5.1: Mozilla Dienste aus und sichere Vorgaben (frueher eigene Datei lumen-cleanup.js, muss nach allem anderen stehen) =====
+// Lunera: Mozilla Dienste, Empfehlungen und Datenuebermittlung ab Werk aus.
+// Alle Namen sind in den Modulen von ESR 153 (omni.ja) oder als Vorgabe vorhanden geprueft.
+
+// Systemerweiterungen nicht von Mozilla aktualisieren
+pref("extensions.systemAddon.update.enabled", false);
+pref("extensions.systemAddon.update.url", "");
+
+// Erweiterungen: keine Empfehlungen und keine Entdecken Seite (Link "Weitere Erweiterungen" bleibt)
+pref("extensions.getAddons.showPane", false);
+pref("extensions.htmlaboutaddons.recommendations.enabled", false);
+pref("extensions.getAddons.cache.enabled", false);
+pref("extensions.getAddons.discovery.api_url", "");
+pref("extensions.getAddons.browserMappings.url", "");
+pref("extensions.recommendations.themeRecommendationUrl", "");
+pref("extensions.recommendations.privacyPolicyUrl", "");
+pref("extensions.abuseReport.enabled", false);
+pref("extensions.webcompat-reporter.enabled", false);
+pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
+pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
+
+// Uebersetzung, KI, Chatbot, KI Fenster, Link Vorschau mit KI, KI Tabgruppen
+pref("browser.translations.enable", false);
+pref("browser.ml.enable", false);
+pref("browser.ml.chat.enabled", false);
+pref("browser.ml.chat.sidebar", false);
+pref("browser.ml.chat.menu", false);
+pref("browser.ml.chat.page", false);
+pref("browser.ml.chat.shortcuts", false);
+pref("browser.ml.linkPreview.enabled", false);
+pref("browser.ml.pageAssist.enabled", false);
+pref("browser.smartwindow.enabled", false, locked);
+pref("browser.tabs.groups.smart.enabled", false);
+
+// VPN (ipProtection), Firefox Relay, Werbung fuer andere Mozilla Produkte, Tour
+pref("browser.ipProtection.enabled", false);
+pref("signon.firefoxRelay.feature", "disabled");
+pref("browser.vpn_promo.enabled", false);
+pref("browser.promo.focus.enabled", false);
+pref("browser.promo.pin.enabled", false);
+pref("browser.contentblocking.report.lockwise.enabled", false);
+pref("browser.contentblocking.report.monitor.enabled", false);
+pref("browser.contentblocking.report.show_mobile_app", false);
+pref("browser.preferences.moreFromMozilla", false);
+pref("browser.uitour.enabled", false);
+
+// Konto (Firefox Accounts) aus
+pref("identity.fxaccounts.enabled", false);
+pref("identity.fxaccounts.toolbar.enabled", false);
+pref("identity.fxaccounts.pairing.enabled", false);
+
+// Gesponsertes und Vorschlaege (Adressleiste und Neuer Tab)
+pref("browser.newtabpage.activity-stream.showSponsored", false);
+pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
+pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
+pref("browser.newtabpage.activity-stream.improvesearch.topSiteSearchShortcuts", false);
+pref("browser.newtabpage.activity-stream.feeds.telemetry", false);
+pref("browser.topsites.contile.enabled", false);
+pref("browser.topsites.useRemoteSetting", false);
+pref("browser.urlbar.suggest.topsites", false);
+pref("browser.urlbar.suggest.engines", false);
+pref("browser.urlbar.suggest.quickactions", false);
+pref("browser.urlbar.shortcuts.actions", false);
+pref("browser.urlbar.suggest.trending", false);
+pref("browser.urlbar.trending.featureGate", false);
+pref("browser.urlbar.quicksuggest.enabled", false);
+pref("browser.urlbar.suggest.quicksuggest.sponsored", false);
+pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false);
+pref("browser.urlbar.suggest.addons", false);
+pref("browser.urlbar.addons.featureGate", false);
+pref("browser.urlbar.suggest.wikipedia", false);
+pref("browser.urlbar.suggest.mdn", false);
+pref("browser.urlbar.suggest.yelp", false);
+pref("browser.urlbar.suggest.weather", false);
+pref("browser.urlbar.suggest.amp", false);
+
+// Datenuebermittlung (Telemetrie, Glean, Studien)
+pref("datareporting.healthreport.uploadEnabled", false);
+pref("datareporting.policy.dataSubmissionEnabled", false);
+pref("datareporting.usage.uploadEnabled", false);
+pref("toolkit.telemetry.enabled", false);
+pref("toolkit.telemetry.unified", false);
+pref("toolkit.telemetry.archive.enabled", false);
+pref("toolkit.telemetry.server", "");
+pref("toolkit.telemetry.updatePing.enabled", false);
+pref("toolkit.telemetry.newProfilePing.enabled", false);
+pref("toolkit.telemetry.shutdownPingSender.enabled", false);
+pref("toolkit.telemetry.firstShutdownPing.enabled", false);
+pref("toolkit.telemetry.bhrPing.enabled", false);
+pref("toolkit.coverage.endpoint.base", "");
+pref("browser.search.serpEventTelemetryCategorization.enabled", false);
+pref("app.shield.optoutstudies.enabled", false);
+pref("app.normandy.enabled", false);
+pref("app.normandy.api_url", "");
+pref("nimbus.rollouts.enabled", false);
+
+// Lunera 2.4.0: dieselben sicheren Vorgaben wie in Chromium Lunera (HTTPS immer, Tracker streng, Tabs schlafen nach 30 Minuten)
+pref("dom.security.https_only_mode", true);
+pref("privacy.trackingprotection.enabled", true);
+pref("privacy.trackingprotection.socialtracking.enabled", true);
+pref("lumen.privacy.tracking", "strict");
+pref("privacy.globalprivacycontrol.enabled", true);
+pref("privacy.query_stripping.enabled", true);
+pref("network.http.referer.XOriginTrimmingPolicy", 2);
+pref("network.prefetch-next", false);
+pref("network.dns.disablePrefetch", true);
+pref("network.predictor.enabled", false);
+pref("browser.urlbar.speculativeConnect.enabled", false);
+pref("browser.places.speculativeConnect.enabled", false);
+pref("lumen.perf.sleepMin", 30);
+// Tabs schlafen nach 30 Minuten, Links vorverbinden ist ab Werk aus: Schalter in den Einstellungen (Leistung)
+// sticky: eine eigene Wahl bleibt gespeichert, auch wenn sie dem Werkswert entspricht
+sticky_pref("lunera.tabsleep.enabled", true);
+pref("lunera.tabsleep.minutes", 30);
+pref("lunera.tabsleep.freedMB", 0);
+// Die Inkognito-Verknuepfung legt nur der Installer an
+pref("browser.privacySegmentation.createdShortcut", true);
+// Helligkeit 40 bis 100 %, Nachtmodus off, on oder auto (Uhrzeit), Waerme 10 bis 100 %
+pref("lunera.light.brightness", 100);
+pref("lunera.light.night", "off");
+pref("lunera.light.warmth", 50);
+pref("lunera.light.from", "20:00");
+pref("lunera.light.to", "07:00");
+pref("lunera.preload.hover", false);
+pref("lunera.preload.metered", false);
+// Lunera: so wenig Arbeitsspeicher wie moeglich ("Speicher sparen" ab Werk an). Webseiten teilen sich bis zu 4 Prozesse,
+// Seiten mit Anmeldung oder Passwort bekommen weiter einen eigenen. Gemessen: 18 statt 30 Prozesse, rund 15 % weniger.
+pref("fission.webContentIsolationStrategy", 2);
+pref("dom.ipc.processCount", 4);
+// Ein Prozess auf Vorrat statt drei: weiter sofort bereit fuer die naechste Seite, gemessen 2 Prozesse und 13 bis 44 MB weniger
+pref("dom.ipc.processPrelaunch.fission.number", 1);
+// Zurueck und Vor ohne Neuladen fuer die letzten zwei Seiten
+pref("browser.sessionhistory.max_total_viewers", 2);
+pref("browser.cache.memory.capacity", 65536);
+// Hintergrundtabs spielen nichts ab, bis man sie ansieht; Tabs laden nach dem Start erst beim Anklicken
+pref("media.block-autoplay-until-in-foreground", true);
+pref("browser.sessionstore.restore_on_demand", true);
+// Import aus anderen Browsern: wirklich alles uebernehmen, nicht nur die letzten 2000 Seiten aus 180 Tagen
+pref("browser.migrate.chrome.history.limit", 1000000);
+pref("browser.migrate.history.maxAgeInDays", 36500);
+// Einfuehrung, Suchmaschine
+pref("lumen.onboarded", false);
+pref("lumen.search.engine", "ddg");
+// eigene Schutzstufe: sonst setzt der Gecko Standard (Kategorie "standard") den Trackerschutz beim Start wieder aus
+pref("browser.contentblocking.category", "custom");
+
+// Lunera 2.5.1: Mozilla Meldung "Defekte Seite melden" aus
+pref("ui.new-webcompat-reporter.enabled", false);
+pref("browser.tabs.firefox-view", false);
+sticky_pref("media.videocontrols.picture-in-picture.video-toggle.enabled", false);
+sticky_pref("media.videocontrols.picture-in-picture.enabled", false);

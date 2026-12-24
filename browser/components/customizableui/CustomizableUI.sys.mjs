@@ -67,7 +67,7 @@ const kSubviewEvents = ["ViewShowing", "ViewHiding"];
  * The current version. We can use this to auto-add new default widgets as necessary.
  * (would be const but isn't because of testing purposes)
  */
-var kVersion = 24;
+var kVersion = 26;
 
 /**
  * Buttons removed from built-ins by version they were removed. kVersion must be
@@ -352,22 +352,21 @@ var CustomizableUIInternal = {
       false
     );
 
+    // Lunera: minimal layout of the previous Lunera release. Sidebar toggle,
+    // brand, navigation, centered address bar. Downloads, home and account
+    // buttons stay available in the customize palette.
     let navbarPlacements = [
       lazy.sidebarRevampEnabled ? "sidebar-button" : null,
+      "lumen-brand",
       "back-button",
       "forward-button",
       "stop-reload-button",
-      Services.policies.isAllowed("removeHomeButtonByDefault")
-        ? null
-        : "home-button",
       "spring",
       "vertical-spacer",
       "urlbar-container",
       "spring",
-      "downloads-button",
       AppConstants.MOZ_DEV_EDITION ? "developer-button" : null,
       lazy.ippEnabled ? "ipprotection-button" : null,
-      "fxa-toolbar-menu-button",
       lazy.resetPBMToolbarButtonEnabled ? "reset-pbm-toolbar-button" : null,
     ].filter(name => name);
 
@@ -377,10 +376,7 @@ var CustomizableUIInternal = {
         type: CustomizableUI.TYPE_TOOLBAR,
         overflowable: true,
         defaultPlacements: navbarPlacements,
-        verticalTabsDefaultPlacements: [
-          "firefox-view-button",
-          "alltabs-button",
-        ],
+        verticalTabsDefaultPlacements: navbarPlacements,
         defaultCollapsed: false,
       },
       true
@@ -403,7 +399,6 @@ var CustomizableUIInternal = {
       {
         type: CustomizableUI.TYPE_TOOLBAR,
         defaultPlacements: [
-          "firefox-view-button",
           "tabbrowser-tabs",
           "new-tab-button",
           "alltabs-button",
@@ -852,6 +847,70 @@ var CustomizableUIInternal = {
         navbarPlacements.push("reset-pbm-toolbar-button");
       }
     }
+
+    if (currentVersion < 25) {
+      let navbarPlacements = gSavedState.placements[CustomizableUI.AREA_NAVBAR];
+      let index = navbarPlacements?.indexOf("downloads-button") ?? -1;
+      if (index != -1) {
+        navbarPlacements.splice(index, 1);
+      }
+    }
+
+    // Lunera: weitere Erweiterungen, Werbeblocker, Vault, Erweiterungsknopf
+    if (currentVersion < 26) {
+      let navbarPlacements = gSavedState.placements[CustomizableUI.AREA_NAVBAR];
+      if (navbarPlacements?.includes("unified-extensions-button")) {
+        let widgets = navbarPlacements.filter(id =>
+          CustomizableUI.isWebExtensionWidget(id)
+        );
+        let sorted = navbarPlacements.filter(id => !widgets.includes(id));
+        for (let id of widgets) {
+          sorted.splice(this.luneraToolbarPosition(id, sorted), 0, id);
+        }
+        let urlbarIndex = sorted.indexOf("urlbar-container");
+        if (urlbarIndex > sorted.indexOf("unified-extensions-button")) {
+          sorted.splice(urlbarIndex, 1);
+          let position = this.luneraToolbarPosition("urlbar-container", sorted);
+          sorted.splice(position ?? sorted.length, 0, "urlbar-container");
+        }
+        gSavedState.placements[CustomizableUI.AREA_NAVBAR] = sorted;
+      }
+    }
+  },
+
+  /**
+   * Lunera: Platz einer neu angehefteten Erweiterung, links vom Erweiterungsknopf,
+   * und der Adressleiste, wenn sie aus der Seitenleiste zurueckkommt.
+   *
+   * @param {string} aWidgetId
+   * @param {string[]} aPlacements
+   * @returns {number|undefined}
+   */
+  luneraToolbarPosition(aWidgetId, aPlacements) {
+    if (!aPlacements) {
+      return undefined;
+    }
+    if (aWidgetId == "urlbar-container") {
+      let previous = [
+        "vertical-spacer",
+        "stop-reload-button",
+        "forward-button",
+        "back-button",
+      ].find(id => aPlacements.includes(id));
+      return previous ? aPlacements.indexOf(previous) + 1 : undefined;
+    }
+    if (!CustomizableUI.isWebExtensionWidget(aWidgetId)) {
+      return undefined;
+    }
+    let order = [
+      "ublock0_raymondhill_net-browser-action",
+      "lock_lumen_browser-browser-action",
+      "unified-extensions-button",
+    ];
+    let next = order
+      .slice(order.indexOf(aWidgetId) + 1)
+      .find(id => aPlacements.includes(id));
+    return next ? aPlacements.indexOf(next) : undefined;
   },
 
   /**
@@ -1428,7 +1487,8 @@ var CustomizableUIInternal = {
           provider == CustomizableUI.PROVIDER_XUL &&
           !this.isWidgetRemovable(node) &&
           node.parentNode != container &&
-          !aAreaNode.overflowable?.isInOverflowList(node)
+          !aAreaNode.overflowable?.isInOverflowList(node) &&
+          !this.isLumenSidebarUrlbar(id, aAreaId)
         ) {
           placementsToRemove.add(id);
           continue;
@@ -1440,6 +1500,15 @@ var CustomizableUIInternal = {
 
         if (!inPrivateWindow && widget?.hideInNonPrivateBrowsing) {
           continue;
+        }
+
+        if (this.isLumenSidebarUrlbar(id, aAreaId)) {
+          let navbar = gPlacements.get(CustomizableUI.AREA_NAVBAR);
+          let index = navbar ? navbar.indexOf(id) : -1;
+          if (index != -1) {
+            navbar.splice(index, 1);
+            gDirty = true;
+          }
         }
 
         this.ensureButtonContextMenu(node, aAreaNode);
@@ -1488,7 +1557,12 @@ var CustomizableUIInternal = {
                   container.removeChild(node);
                 }
               });
-            } else {
+            } else if (
+              !this.isLumenSidebarUrlbar(
+                node.id,
+                CustomizableUI.AREA_VERTICAL_TABSTRIP
+              )
+            ) {
               node.setAttribute("removable", false);
               lazy.log.debug(
                 "Adding non-removable widget to placements of " +
@@ -3268,6 +3342,14 @@ var CustomizableUIInternal = {
       aWidgetId = this.ensureSpecialWidgetId(aWidgetId);
     }
 
+    if (
+      aArea == CustomizableUI.AREA_NAVBAR &&
+      typeof aPosition != "number" &&
+      !gRestoring
+    ) {
+      aPosition = this.luneraToolbarPosition(aWidgetId, gPlacements.get(aArea));
+    }
+
     let oldPlacement = this.getPlacementOfWidget(aWidgetId, false, true);
     if (oldPlacement && oldPlacement.area == aArea) {
       this.moveWidgetWithinArea(aWidgetId, aPosition);
@@ -3570,7 +3652,13 @@ var CustomizableUIInternal = {
           if (areaPlacements.includes(id)) {
             continue;
           }
-          this.addWidgetToArea(id, aAreaId);
+          this.addWidgetToArea(
+            id,
+            aAreaId,
+            aAreaId == CustomizableUI.AREA_NAVBAR
+              ? this.luneraToolbarPosition(id, areaPlacements)
+              : undefined
+          );
         }
         gFuturePlacements.delete(aAreaId);
       }
@@ -4660,6 +4748,22 @@ var CustomizableUIInternal = {
    * @returns {boolean}
    *   True if the widget is removable.
    */
+  /**
+   * Lunera: die Adressleiste darf in der senkrechten Tableiste stehen, obwohl sie
+   * nicht entfernbar ist. Jedes neue Fenster baut sie dann dort statt oben.
+   *
+   * @param {string} aWidgetId
+   * @param {string} aAreaId
+   * @returns {boolean}
+   */
+  isLumenSidebarUrlbar(aWidgetId, aAreaId) {
+    return (
+      aWidgetId == "urlbar-container" &&
+      aAreaId == CustomizableUI.AREA_VERTICAL_TABSTRIP &&
+      !!gPlacements.get(aAreaId)?.includes(aWidgetId)
+    );
+  },
+
   isWidgetRemovable(aWidget) {
     let widgetId;
     let widgetNode;

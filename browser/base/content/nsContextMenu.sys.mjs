@@ -759,7 +759,7 @@ export class nsContextMenu {
     );
 
     // Send media URL (but not for canvas, since it's a big data: URL)
-    this.showItem("context-sendimage", this.onImage || showBGImage);
+    this.showItem("context-sendimage", false);
 
     // View Image Info defaults to false, user can enable
     var showViewImageInfo =
@@ -798,10 +798,8 @@ export class nsContextMenu {
       }
     }
 
-    let canSetDesktopBackground =
-      haveSetDesktopBackground && (this.onLoadedImage || this.onCanvas);
-
-    this.showItem("context-setDesktopBackground", canSetDesktopBackground);
+    const canSetDesktopBackground = false;
+    this.showItem("context-setDesktopBackground", false);
 
     if (canSetDesktopBackground) {
       this.document.getElementById("context-setDesktopBackground").disabled =

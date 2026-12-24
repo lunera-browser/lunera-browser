@@ -69,8 +69,12 @@ export let RemotePageAccessManager = {
     },
     "about:httpsonlyerror": {
       RPMGetFormatURLPref: ["app.support.baseURL"],
-      RPMGetIntPref: ["security.dialog_enable_delay"],
-      RPMSendAsyncMessage: ["goBack", "openInsecure"],
+      RPMGetIntPref: ["security.dialog_enable_delay", "lumen.offline.page"],
+      RPMSendAsyncMessage: [
+        "goBack",
+        "openInsecure",
+        "Browser:EnableOnlineMode",
+      ],
       RPMAddMessageListener: ["WWWReachable"],
       RPMTryPingSecureWWWLink: ["*"],
       RPMOpenSecureWWWLink: ["*"],
@@ -108,6 +112,7 @@ export let RemotePageAccessManager = {
         "Browser:ResetEnterpriseRootsPref",
         "DisplayOfflineSupportPage",
         "OpenTRRPreferences",
+        "Lunera:OpenVpnSettings",
       ],
       RPMCheckAlternateHostAvailable: ["*"],
       RPMRecordGleanEvent: [
@@ -130,6 +135,8 @@ export let RemotePageAccessManager = {
         "security.certerrors.felt-privacy-v1",
         "browser.ipProtection.userEnabled",
         "browser.netError.illustration.enabled",
+        "lunera.private.edition",
+        "lunera.private.vpn.enabled",
       ],
       RPMGetHostForDisplay: ["*"],
       RPMGetInnermostAsciiHost: ["*"],
@@ -143,7 +150,11 @@ export let RemotePageAccessManager = {
       RPMSetTRRDisabledLoadFlags: ["*"],
       RPMShowOSXLocalNetworkPermissionWarning: ["*"],
       RPMSendQuery: ["Browser:AddTRRExcludedDomain"],
-      RPMGetIntPref: ["network.trr.mode", "security.dialog_enable_delay"],
+      RPMGetIntPref: [
+        "network.trr.mode",
+        "security.dialog_enable_delay",
+        "lumen.offline.page",
+      ],
     },
     "about:newtab": {
       RPMSendAsyncMessage: ["ActivityStream:ContentToMain"],

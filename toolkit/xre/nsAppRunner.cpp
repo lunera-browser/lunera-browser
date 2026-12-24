@@ -3693,6 +3693,33 @@ int32_t CompareCompatVersions(const nsACString& aOldCompatVersion,
  * Finally, aIsDowngrade is set to true if the current application is older
  * than that previously used by the profile.
  */
+// Size and modification time of the packaged omni.ja files. The startup
+// caches hold compiled scripts from these archives, so they must be dropped
+// whenever a package is replaced, even if the build ID stays the same.
+static void BuildPackageStamp(nsIFile* aXULRunnerDir, nsIFile* aAppDir,
+                              nsACString& aBuf) {
+  aBuf.Truncate();
+  for (nsIFile* dir : {aXULRunnerDir, aAppDir}) {
+    PRTime mtime = 0;
+    int64_t size = 0;
+    nsCOMPtr<nsIFile> omni;
+    if (dir && NS_SUCCEEDED(dir->Clone(getter_AddRefs(omni))) &&
+        NS_SUCCEEDED(omni->AppendNative("omni.ja"_ns))) {
+      if (NS_FAILED(omni->GetLastModifiedTime(&mtime)) ||
+          NS_FAILED(omni->GetFileSize(&size))) {
+        mtime = 0;
+        size = 0;
+      }
+    }
+    if (!aBuf.IsEmpty()) {
+      aBuf.Append('/');
+    }
+    aBuf.AppendInt(static_cast<int64_t>(mtime));
+    aBuf.Append('-');
+    aBuf.AppendInt(size);
+  }
+}
+
 static bool CheckCompatibility(nsIFile* aProfileDir, const nsCString& aVersion,
                                const nsCString& aOSABI, nsIFile* aXULRunnerDir,
                                nsIFile* aAppDir, nsIFile* aFlagFile,
@@ -3769,6 +3796,13 @@ static bool CheckCompatibility(nsIFile* aProfileDir, const nsCString& aVersion,
     if (NS_FAILED(rv) || !eq) return false;
   }
 
+  nsAutoCString packageStamp;
+  BuildPackageStamp(aXULRunnerDir, aAppDir, packageStamp);
+  rv = parser.GetString("Compatibility", "LastPackageStamp", buf);
+  if (NS_FAILED(rv) || !packageStamp.Equals(buf)) {
+    return true;
+  }
+
   // If we see this flag, caches are invalid.
   rv = parser.GetString("Compatibility", "InvalidateCaches", buf);
   *aCachesOK = (NS_FAILED(rv) || !buf.EqualsLiteral("1"));
@@ -3837,6 +3871,12 @@ static void WriteVersion(nsIFile* aProfileDir, const nsCString& aVersion,
     PR_Write(fd, kAppDirHeader, sizeof(kAppDirHeader) - 1);
     PR_Write(fd, appDir.get(), appDir.Length());
   }
+
+  nsAutoCString packageStamp;
+  BuildPackageStamp(aXULRunnerDir, aAppDir, packageStamp);
+  static const char kPackageStampHeader[] = NS_LINEBREAK "LastPackageStamp=";
+  PR_Write(fd, kPackageStampHeader, sizeof(kPackageStampHeader) - 1);
+  PR_Write(fd, packageStamp.get(), packageStamp.Length());
 
   static const char kInvalidationHeader[] = NS_LINEBREAK "InvalidateCaches=1";
   if (invalidateCache)
@@ -6191,14 +6231,13 @@ nsresult XREMain::XRE_mainRun() {
       free(tempArgv);
       NS_ENSURE_SUCCESS(rv, NS_ERROR_FAILURE);
 
-#  if defined(MOZILLA_OFFICIAL) || defined(DMG_INSTALL_HELPER_DEBUG)
       // Check if we're running from a DMG or an app translocated location and
       // allow the user to install to the Applications directory.
-      if (MacRunFromDmgUtils::MaybeInstallAndRelaunch()) {
+      if (!gfxPlatform::IsHeadless() &&
+          MacRunFromDmgUtils::MaybeInstallAndRelaunch()) {
         bool userAllowedQuit = true;
         appStartup->Quit(nsIAppStartup::eForceQuit, 0, &userAllowedQuit);
       }
-#  endif
 #endif
 
       nsCOMPtr<nsIObserverService> obsService =

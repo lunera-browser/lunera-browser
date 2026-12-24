@@ -921,6 +921,11 @@ ChromeUtils.defineLazyGetter(InternalPromptUtils, "strBundle", function () {
   if (!bundle) {
     throw new Error("String bundle for Prompter not present!");
   }
+  try {
+    return ChromeUtils.importESModule(
+      "chrome://browser/content/LuneraStrings.sys.mjs"
+    ).LuneraStrings.bundle("commonDialogs", bundle);
+  } catch (e) {}
   return bundle;
 });
 

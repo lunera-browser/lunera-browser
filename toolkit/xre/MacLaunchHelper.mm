@@ -61,7 +61,8 @@ static void StripQuarantineBit(NSString* aBundlePath) {
 
 namespace mozilla::MacLaunchHelper {
 
-void LaunchMacAppWithBundle(NSString* aBundlePath, NSArray* aArguments) {
+void LaunchMacAppWithBundle(NSString* aBundlePath, NSArray* aArguments,
+                            bool aStripQuarantine) {
   MacAutoreleasePool pool;
 
   @try {
@@ -74,7 +75,9 @@ void LaunchMacAppWithBundle(NSString* aBundlePath, NSArray* aArguments) {
       return;
     }
 
-    StripQuarantineBit(launchPath);
+    if (aStripQuarantine) {
+      StripQuarantineBit(launchPath);
+    }
     RegisterAppWithLaunchServices(launchPath);
 
     // We use NSWorkspace to register the application into the

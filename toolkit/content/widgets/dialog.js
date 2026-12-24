@@ -197,6 +197,11 @@
         this.__stringBundle = Services.strings.createBundle(
           "chrome://global/locale/dialog.properties"
         );
+        try {
+          this.__stringBundle = ChromeUtils.importESModule(
+            "chrome://browser/content/LuneraStrings.sys.mjs"
+          ).LuneraStrings.bundle("dialog", this.__stringBundle);
+        } catch (e) {}
       }
       return this.__stringBundle;
     }

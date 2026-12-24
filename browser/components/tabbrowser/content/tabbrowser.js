@@ -195,6 +195,8 @@
         ASRouter: "resource:///modules/asrouter/ASRouter.sys.mjs",
         AsyncTabSwitcher:
           "moz-src:///browser/components/tabbrowser/AsyncTabSwitcher.sys.mjs",
+        LumenPages:
+          "moz-src:///browser/components/urlbar/UrlbarProviderLumenPages.sys.mjs",
         OpenInTabsUtils:
           "moz-src:///browser/components/tabbrowser/OpenInTabsUtils.sys.mjs",
         PictureInPicture: "resource://gre/modules/PictureInPicture.sys.mjs",
@@ -589,9 +591,10 @@
 
     set selectedTab(val) {
       if (
-        gSharedTabWarning.willShowSharedTabWarning(val) ||
-        document.documentElement.hasAttribute("window-modal-open") ||
-        (gNavToolbox.collapsed && !this._allowTabChange)
+        !this._leavingTab &&
+        (gSharedTabWarning.willShowSharedTabWarning(val) ||
+          document.documentElement.hasAttribute("window-modal-open") ||
+          (gNavToolbox.collapsed && !this._allowTabChange))
       ) {
         return;
       }
@@ -2268,6 +2271,15 @@
         title = this.tabLocalization.formatValueSync(
           "tabbrowser-customizemode-tab-title"
         );
+      } else {
+        title =
+          this.LumenPages.tabTitle(browser.currentURI?.spec) ?? title;
+      }
+      const lumenPage = this.LumenPages.pageName(browser.currentURI?.spec);
+      if (lumenPage) {
+        aTab.setAttribute("lumen-page", lumenPage);
+      } else {
+        aTab.removeAttribute("lumen-page");
       }
 
       // Don't replace an initially set label with the URL while the tab
@@ -3372,7 +3384,8 @@
         !pinned &&
         !this.tabContainer.verticalMode &&
         !this.tabContainer.overflowing &&
-        !gReduceMotion;
+        !gReduceMotion &&
+        this.tabWidthAnimated;
 
       let uriInfo = this._determineURIToLoad(uriString, createLazyBrowser);
       let { uri, uriIsAboutBlank, lazyBrowserURI } = uriInfo;
@@ -3423,6 +3436,7 @@
 
         if (focusUrlBar) {
           gURLBar.getBrowserState(b).urlbarFocused = true;
+          t._luneraNewTabURL = uriString;
         }
 
         // If the caller opts in, create a lazy browser.
@@ -3486,6 +3500,7 @@
         const tabOpenDetail = {
           ...eventDetail,
           fromExternal,
+          openerBrowser,
         };
         this._fireTabOpen(t, tabOpenDetail);
 
@@ -5313,6 +5328,8 @@
       for (let tab of tabs) {
         if (!skipRemoves) {
           tab._closedInMultiselection = true;
+          // Platz vor dem Schliessen: danach ruecken die anderen Tabs auf
+          tab._closePos = tab._tPos;
         }
         if (!skipRemoves && tab.selected) {
           lastToClose = tab;
@@ -5611,6 +5628,13 @@
       this._avoidSingleSelectedTab();
     }
 
+    // lumen-ruhe.css schaltet die Breitenanimation der Tabs oben ab: auf ihr Ende darf dann niemand warten
+    get tabWidthAnimated() {
+      return (
+        getComputedStyle(this.tabContainer).getPropertyValue("--tab-width-transition").trim() != "none"
+      );
+    }
+
     removeCurrentTab(aParams) {
       this.removeTab(this.selectedTab, aParams);
     }
@@ -5689,10 +5713,10 @@
       if (
         !animate /* the caller didn't opt in */ ||
         gReduceMotion ||
+        (!this.tabContainer.verticalMode && !this.tabWidthAnimated) ||
         isLastTab ||
         aTab.pinned ||
         !isVisibleTab ||
-        this.tabContainer.verticalMode ||
         this._removingTabs.size >
           3 /* don't want lots of concurrent animations */ ||
         !aTab.hasAttribute(
@@ -5710,6 +5734,33 @@
       // We're animating, so we can cancel the non-animation stopwatch.
       Glean.browserTabclose.timeNoAnim.cancel(aTab._closeTimeNoAnimTimerId);
       aTab._closeTimeNoAnimTimerId = null;
+
+      // Lunera: senkrechte Tabs blenden nach links aus und die Zeile schliesst sich
+      // (Gecko entfernt sie dort sonst ohne Animation).
+      if (this.tabContainer.verticalMode) {
+        let done = false;
+        let finish = () => {
+          if (!done) {
+            done = true;
+            this._endRemoveTab(aTab);
+          }
+        };
+        let h = aTab.getBoundingClientRect().height;
+        aTab.removeAttribute("bursting");
+        aTab.style.overflow = "clip";
+        aTab
+          .animate(
+            [
+              { opacity: 1, transform: "none", height: h + "px", minHeight: "0px" },
+              { opacity: 0, transform: "translateX(-10px)", height: h + "px", minHeight: "0px", offset: 0.55 },
+              { opacity: 0, transform: "translateX(-10px)", height: "0px", minHeight: "0px", marginBlock: "0px", paddingBlock: "0px" },
+            ],
+            { duration: 220, easing: "ease-in", fill: "forwards" }
+          )
+          .finished.then(finish, finish);
+        setTimeout(finish, 1000);
+        return;
+      }
 
       aTab.style.maxWidth = ""; // ensure that fade-out transition happens
       aTab.removeAttribute("fadein");
@@ -5746,7 +5797,12 @@
      */
     #isLastTabInWindow(tab) {
       for (const otherTab of this.tabs) {
-        if (otherTab != tab && otherTab.isOpen && !otherTab.hidden) {
+        if (
+          otherTab != tab &&
+          otherTab.isOpen &&
+          !otherTab.hidden &&
+          !otherTab.hasAttribute("lumen-space-hidden")
+        ) {
           return false;
         }
       }
@@ -5838,6 +5894,9 @@
             ? closeWindowWithLastTab
             : !window.toolbar.visible ||
               Services.prefs.getBoolPref("browser.tabs.closeWindowWithLastTab");
+        if (window.gLumenSpaces?.hasTabsElsewhere()) {
+          closeWindow = false;
+        }
 
         if (closeWindow) {
           // We've already called beforeunload on all the relevant tabs if we get here,
@@ -6329,7 +6388,12 @@
     }
 
     _blurTab(aTab) {
-      this.selectedTab = this._findTabToBlurTo(aTab);
+      this._leavingTab = true;
+      try {
+        this.selectedTab = this._findTabToBlurTo(aTab);
+      } finally {
+        this._leavingTab = false;
+      }
     }
 
     /**
@@ -9244,7 +9308,10 @@
       // pointing to local resources.
       if (
         aRequest instanceof Ci.nsIChannel &&
-        aRequest.originalURI.schemeIs("about")
+        (aRequest.originalURI.schemeIs("about") ||
+          aRequest.originalURI.spec.startsWith(
+            "chrome://browser/content/lumen/altui/newtab.html"
+          ))
       ) {
         return false;
       }
@@ -10286,9 +10353,11 @@ var TabContextMenu = {
         this.contextTabs.map(t => t.group).filter(g => g)
       ).size;
 
-      let openGroupsToMoveTo = gBrowser.getAllTabGroups({
-        sortByLastSeenActive: true,
-      });
+      let openGroupsToMoveTo = gBrowser
+        .getAllTabGroups({ sortByLastSeenActive: true })
+        .filter(
+          group => group.documentGlobal != window || !group.inOtherSpace
+        );
 
       // Determine whether or not the "current" tab group should appear in the
       // "move tab to group" context menu.
@@ -10897,7 +10966,7 @@ var TabContextMenu = {
     let insertBefore = this.contextTab;
     if (insertBefore._tPos < gBrowser.pinnedTabCount) {
       let firstUnpinnedTab = gBrowser.tabs[gBrowser.pinnedTabCount];
-      if (firstUnpinnedTab.splitview) {
+      if (firstUnpinnedTab?.splitview) {
         insertBefore = firstUnpinnedTab.splitview;
       } else {
         insertBefore = firstUnpinnedTab;

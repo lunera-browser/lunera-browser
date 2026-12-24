@@ -301,7 +301,13 @@ var StarUI = {
       isNewBookmark: this._isNewBookmark,
     });
 
-    this.panel.openPopup(BookmarkingUI.anchor, "bottomright topright");
+    const { anchor } = BookmarkingUI;
+    this.panel.openPopup(
+      anchor,
+      anchor.id == "tabbrowser-tabpanels"
+        ? "topright topright"
+        : "bottomright topright"
+    );
   },
 
   _createPanelIfNeeded() {
@@ -557,6 +563,24 @@ var PlacesCommandHook = {
    *                      AllBookmarks, History, Downloads.
    */
   showPlacesOrganizer(item) {
+    const view =
+      item == "History" ? "history" : item == "Downloads" ? "downloads" : "bookmarks";
+    switchToTabHavingURI(
+      "chrome://browser/content/lumen/altui/library.html#" + view,
+      true,
+      {
+        ignoreFragment: "whenComparingAndReplace",
+        triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+      }
+    );
+  },
+
+  /**
+   * Opens the classic Places Organizer window.
+   *
+   * @param {string} item Same values as showPlacesOrganizer.
+   */
+  showClassicOrganizer(item) {
     var organizer = Services.wm.getMostRecentWindow("Places:Organizer");
     // Due to bug 528706, getMostRecentWindow can return closed windows.
     if (!organizer || organizer.closed) {

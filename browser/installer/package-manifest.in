@@ -151,7 +151,8 @@
 @BINPATH@/libGLESv2.dll
 #endif
 
-#ifdef ONNX_RUNTIME
+; Lunera: nur fuer die abgeschalteten KI-Funktionen; ohne die Datei nimmt Gecko die WASM-Fassung
+#if defined(ONNX_RUNTIME) && !defined(XP_WIN)
 @BINPATH@/@DLL_PREFIX@onnxruntime@DLL_SUFFIX@
 #endif
 
@@ -166,6 +167,8 @@
 @BINPATH@/private_browsing.VisualElementsManifest.xml
 @BINPATH@/browser/VisualElements/PrivateBrowsing_150.png
 @BINPATH@/browser/VisualElements/PrivateBrowsing_70.png
+; Lunera Vault liegt neben lumen.exe (LumenAccounts.lockExe), build\installer.bat kopiert es nach dist\bin
+@BINPATH@/Lunera Vault.exe
 #else
 #ifndef XP_MACOSX
 @BINPATH@/@MOZ_APP_NAME@-bin
@@ -187,7 +190,7 @@
 @BINPATH@/@DLL_PREFIX@gkcodecs@DLL_SUFFIX@
 @BINPATH@/@DLL_PREFIX@mozavutil@DLL_SUFFIX@
 @BINPATH@/@DLL_PREFIX@mozavcodec@DLL_SUFFIX@
-@BINPATH@/@DLL_PREFIX@mozinference@DLL_SUFFIX@
+; Lunera: keine KI Laufzeit im Paket (mozinference nur fuer lokale KI Modelle, in Lunera aus)
 
 ; [Components]
 #ifdef ACCESSIBILITY
@@ -449,10 +452,6 @@ bin/libfreebl_64int_3.so
 #include @PKG_LOCALE_MANIFEST@
 #endif
 
-#if defined(XP_WIN) && defined(MOZ_DEFAULT_BROWSER_AGENT)
-@BINPATH@/default-browser-agent@BIN_SUFFIX@
-#endif
-
 #ifdef MOZ_ARTIFACT_BUILDS
 ; Test workers unpack artifact build packages and need `jogfile.json`
 @RESPATH@/jogfile.json
@@ -464,4 +463,8 @@ bin/libfreebl_64int_3.so
 
 #if defined(BUILT_BY_MOZILLA)
 @RESPATH@/distribution/*
+#else
+; Mitgeliefertes uBlock Origin samt Lizenz
+@RESPATH@/distribution/LICENSE-uBlock-Origin.txt
+@RESPATH@/distribution/extensions/*
 #endif

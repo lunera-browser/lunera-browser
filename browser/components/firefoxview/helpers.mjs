@@ -100,7 +100,7 @@ export function navigateToLink(
     e.target.documentGlobal.browsingContext.embedderWindowGlobal.browsingContext
       .window;
   if (currentWindow.openTrustedLinkIn) {
-    const originalEvent = e.detail.originalEvent;
+    const originalEvent = e.detail?.originalEvent ?? e;
     const isModifierClick =
       lazy.AppConstants.platform == "macosx"
         ? originalEvent.metaKey

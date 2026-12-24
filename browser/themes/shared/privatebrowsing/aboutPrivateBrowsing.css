@@ -6,7 +6,7 @@
 
 @media not (prefers-contrast) {
   html.private {
-    --background-color-canvas: #25003e;
+    --background-color-canvas: light-dark(hsl(285 45% 92%), hsl(285 16% 19%));
     --link-color: white;
     --link-color-hover: white;
     --link-color-active: white;
@@ -14,8 +14,15 @@
     --in-content-banner-text-color: #0c0c0d;
     --button-background-color-hover: rgba(12, 12, 13, 0.1);
     --button-background-color-active: rgba(12, 12, 13, 0.15);
+    --lumen-pb-surface: light-dark(hsl(285 45% 96%), hsl(285 16% 22%));
+    --lumen-pb-field: light-dark(hsl(285 45% 86%), hsl(285 13% 27%));
+    --lumen-pb-edge: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.10));
+    --lumen-pb-accent: light-dark(hsl(285 54% 36%), hsl(285 60% 74%));
+    --link-color: light-dark(hsl(285 54% 30%), hsl(285 60% 80%));
+    --link-color-hover: var(--link-color);
+    --link-color-active: var(--link-color);
 
-    color-scheme: dark;
+    color-scheme: light dark;
   }
 }
 
@@ -49,6 +56,9 @@ a:link,
 
 .container {
   max-width: 768px;
+  width: 100%;
+  align-self: center;
+  margin-block-start: 14vh;
 }
 
 p {
@@ -63,23 +73,23 @@ p {
 }
 
 .logo {
-  background: image-set(url("chrome://branding/content/about-logo-private.png"), url("chrome://branding/content/about-logo-private@2x.png") 2x) no-repeat center
+  background: image-set(url("chrome://branding/content/about-logo.png"), url("chrome://branding/content/about-logo@2x.png") 2x) no-repeat center
     center;
-  background-size: var(--size-image-xxlarge);
+  background-size: 56px;
   display: inline-block;
-  height: var(--size-image-xxlarge);
-  width: var(--size-image-xxlarge);
+  height: 56px;
+  width: 56px;
 }
 
 .wordmark {
   display: inline-block;
   background: url("chrome://branding/content/firefox-wordmark.svg") no-repeat center center;
-  background-size: 172px;
-  margin-inline-start: 15px;
+  background-size: 110px;
+  margin-inline-start: 10px;
   -moz-context-properties: fill;
   fill: currentColor;
-  height: 96px;
-  width: 172px;
+  height: 56px;
+  width: 110px;
 }
 
 .search-inner-wrapper {
@@ -153,15 +163,15 @@ p {
 }
 
 content-search-handoff-ui {
-  --content-search-handoff-ui-background-color: #321c64;
-  --content-search-handoff-ui-color: #fbfbfe;
-  --content-search-handoff-ui-fill: rgb(251, 251, 254);
-  --content-search-handoff-ui-caret-color: #fbfbfe;
-  --content-search-handoff-ui-border-width: 3px;
-  --content-search-handoff-ui-unfocused-border-color: rgb(149, 43, 185);
-  --content-search-handoff-ui-fakefocus-border-color: #0060df;
-  --content-search-handoff-ui-fakefocus-box-shadow-inner: #0060df;
-  --content-search-handoff-ui-fakefocus-box-shadow-outer: rgba(0, 96, 223, 0.3);
+  --content-search-handoff-ui-background-color: var(--lumen-pb-field);
+  --content-search-handoff-ui-color: light-dark(#1a1320, #ecebef);
+  --content-search-handoff-ui-fill: light-dark(#1a1320, #ecebef);
+  --content-search-handoff-ui-caret-color: light-dark(#1a1320, #ecebef);
+  --content-search-handoff-ui-border-width: 0px;
+  --content-search-handoff-ui-unfocused-border-color: var(--lumen-pb-edge);
+  --content-search-handoff-ui-fakefocus-border-color: var(--lumen-pb-accent);
+  --content-search-handoff-ui-fakefocus-box-shadow-inner: transparent;
+  --content-search-handoff-ui-fakefocus-box-shadow-outer: transparent;
   --content-search-handoff-ui-engine-icon: url(chrome://global/skin/icons/search-glass.svg);
 
   @media (forced-colors) {
@@ -222,14 +232,15 @@ content-search-handoff-ui {
 }
 
 .info-border {
-  border-radius: var(--border-radius-medium);
-  margin-top: 64px;
-  padding: 17px;
-
-  @media not (prefers-contrast) {
-    box-shadow: 0 2px 6px 0 rgba(58, 57, 68, 0.2);
-    background: rgba(149, 43, 185, 0.5);
-  }
+  border-radius: 12px;
+  margin: 0;
+  padding: 0;
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 48px));
+  text-align: center;
 }
 
 .info {
@@ -237,7 +248,7 @@ content-search-handoff-ui {
   background-color: var(--color-black-alpha-20);
   background-image: none;
   border: 1px solid transparent;
-  border-radius: var(--border-radius-small);
+  border-radius: 12px;
   font-size: 0.93em;
   letter-spacing: -0.2px;
   margin: 0;
@@ -245,8 +256,10 @@ content-search-handoff-ui {
   padding-block-end: 25px;
 
   @media not (prefers-contrast) {
-    background-color: #321c64;
-    box-shadow: 0 2px 6px 0 rgba(58, 57, 68, 0.2);
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: light-dark(hsl(285 8% 28%), hsl(285 6% 71%));
   }
 }
 
@@ -454,7 +467,7 @@ content-search-handoff-ui {
 
 @media not (prefers-contrast) {
   html.private {
-    background: linear-gradient(45deg, #722291 0%, #45278d 50%, #393473 100%);
+    background: var(--background-color-canvas);
   }
 }
 
@@ -593,4 +606,9 @@ content-search-handoff-ui {
       }
     }
   }
+}
+
+/* Lunera: kein Link zur Mozilla Hilfe */
+#private-browsing-myths {
+  display: none !important;
 }

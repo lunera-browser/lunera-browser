@@ -9,6 +9,8 @@ DIRS += [
     "pictureinpicture",
     "search-detection",
     "newtab",
+    "lumen-shield",
+    "lumen-lock",
 ]
 
 JAR_MANIFESTS += ["jar.mn"]

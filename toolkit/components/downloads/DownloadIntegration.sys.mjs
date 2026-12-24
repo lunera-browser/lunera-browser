@@ -1314,7 +1314,9 @@ var DownloadObserver = {
       return;
     }
 
-    let prompter = lazy.DownloadUIHelper.getPrompter();
+    let prompter = lazy.DownloadUIHelper.getPrompter(
+      Services.wm.getMostRecentWindow("navigator:browser")
+    );
     aCancel.data = prompter.confirmCancelDownloads(
       aDownloadsCount,
       prompter[aPromptType]

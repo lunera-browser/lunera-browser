@@ -170,8 +170,21 @@ function clearClickjackingTimeout() {
 
 /* Initialize Page */
 
-initPage();
-// Dispatch this event so tests can detect that we finished loading the error page.
-// We're using the same event name as neterror because BrowserTestUtils.sys.mjs relies on that.
-let event = new CustomEvent("AboutNetErrorLoad", { bubbles: true });
-document.dispatchEvent(event);
+async function main() {
+  if (!navigator.onLine) {
+    await document.l10n.ready;
+    const { lumenShowOffline } = await import(
+      "chrome://global/content/lumenOfflinePage.mjs"
+    );
+    if (lumenShowOffline()) {
+      return;
+    }
+  }
+  initPage();
+  // Dispatch this event so tests can detect that we finished loading the error page.
+  // We're using the same event name as neterror because BrowserTestUtils.sys.mjs relies on that.
+  let event = new CustomEvent("AboutNetErrorLoad", { bubbles: true });
+  document.dispatchEvent(event);
+}
+
+main();

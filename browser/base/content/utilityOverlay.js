@@ -42,7 +42,7 @@ Object.defineProperty(this, "BROWSER_NEW_TAB_URL", {
         !PrivateBrowsingUtils.permanentPrivateBrowsing &&
         !AboutNewTab.newTabURLOverridden
       ) {
-        return "about:privatebrowsing";
+        return "about:newtab";
       }
       // If an extension controls the setting and does not have private
       // browsing permission, use the default setting.
@@ -61,7 +61,7 @@ Object.defineProperty(this, "BROWSER_NEW_TAB_URL", {
         (extensionControlled ||
           ExtensionUtils.isExtensionUrl(AboutNewTab.newTabURL))
       ) {
-        return "about:privatebrowsing";
+        return AboutNewTab.newTabURL;
       }
     }
     if (AIWindow.isAIWindowActive(window)) {
@@ -387,6 +387,20 @@ async function openPreferences(paneID, extraArgs) {
   }
 
   let win = Services.wm.getMostRecentWindow("navigator:browser");
+  // Lunera: eigene Einstellungsseite statt about:preferences, Import (Bibliothek, Menue) oeffnet dort den Import
+  if (win) {
+    const migrate = /migrate/.test(paneID || "");
+    win.switchToTabHavingURI(
+      "chrome://browser/content/lumen/altui/settings.html" + (migrate ? "#import" : ""),
+      true,
+      {
+        ignoreFragment: migrate ? "whenComparingAndReplace" : "whenComparing",
+        triggeringPrincipal:
+          Services.scriptSecurityManager.getSystemPrincipal(),
+      }
+    );
+    return;
+  }
   let friendlyCategoryName = internalPrefCategoryNameToFriendlyName(paneID);
   let params;
   if (extraArgs && extraArgs.urlParams) {

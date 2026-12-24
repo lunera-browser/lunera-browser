@@ -18,6 +18,8 @@ const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
   JsonSchemaValidator:
     "resource://gre/modules/components-utils/JsonSchemaValidator.sys.mjs",
+  LumenPages:
+    "moz-src:///browser/components/urlbar/UrlbarProviderLumenPages.sys.mjs",
   ObjectUtils: "resource://gre/modules/ObjectUtils.sys.mjs",
   UrlbarUtils: "moz-src:///browser/components/urlbar/UrlbarUtils.sys.mjs",
 });
@@ -361,7 +363,10 @@ export class UrlbarResult {
     }
 
     if (isURL) {
-      value = lazy.UrlbarUtils.prepareUrlForDisplay(value);
+      value =
+        lazy.LumenPages.displayName(value) ??
+        lazy.LumenPages.extensionName(value) ??
+        lazy.UrlbarUtils.prepareUrlForDisplay(value);
     }
 
     if (typeof value == "string") {

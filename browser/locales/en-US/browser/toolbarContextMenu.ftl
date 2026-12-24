@@ -31,9 +31,9 @@ toolbar-context-menu-reopen-closed-tabs =
     .accesskey = o
 
 toolbar-context-turn-on-vertical-tabs =
-    .label = Turn on Vertical Tabs
+    .label = Show tabs on the side
 toolbar-context-turn-off-vertical-tabs =
-    .label = Turn off Vertical Tabs
+    .label = Show tabs at the top
 toolbar-context-customize-sidebar =
     .label = Customize Sidebar
 

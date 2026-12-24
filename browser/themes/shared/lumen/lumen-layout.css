@@ -1,0 +1,145 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+@media -moz-pref("lumen.tabbar.position", "bottom") {
+  @media not -moz-pref("sidebar.verticalTabs") {
+    body > #navigator-toolbox {
+      display: contents;
+    }
+
+    body > #browser,
+    body > #browser ~ * {
+      order: 1;
+    }
+
+    #TabsToolbar {
+      order: 2;
+    }
+
+    #TabsToolbar > :is(.titlebar-buttonbox-container, .titlebar-spacer) {
+      display: none !important;
+    }
+
+    #navigator-toolbox > #nav-bar > :is(.titlebar-buttonbox-container, .titlebar-spacer) {
+      display: flex !important;
+    }
+  }
+}
+
+/* Protection panel: no fox graphic, switch like the Lunera settings page. */
+#trustpanel-graphic-image,
+#trustpanel-graphic-image-legacy {
+  display: none !important;
+}
+
+#trustpanel-graphic-section-text {
+  margin-inline-start: 0 !important;
+}
+
+#trustpanel-toggle {
+  --toggle-width: 46px;
+  --toggle-height: 28px;
+  --toggle-border-radius: 99px;
+  --toggle-border-width: 1px;
+  --toggle-border-color: var(--lumen-edge);
+  --toggle-border-color-hover: var(--lumen-edge);
+  --toggle-border-color-active: var(--lumen-edge);
+  --toggle-background-color: var(--lumen-field);
+  --toggle-background-color-hover: var(--lumen-field);
+  --toggle-background-color-active: var(--lumen-field);
+  --toggle-background-color-pressed: var(--lumen-accent);
+  --toggle-background-color-pressed-hover: var(--lumen-accent);
+  --toggle-background-color-pressed-active: var(--lumen-accent);
+  --toggle-dot-width: 22px;
+  --toggle-dot-height: 22px;
+  --toggle-dot-margin: 2px;
+  --toggle-dot-background-color: #fff;
+  --toggle-dot-background-color-hover: #fff;
+  --toggle-dot-background-color-active: #fff;
+  --toggle-dot-background-color-on-pressed: #fff;
+}
+
+/* Protection panel: Lunera site card instead of the Firefox graphic card. */
+#trustpanel-graphic-section {
+  display: none !important;
+}
+
+#lumen-siteinfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: var(--space-small, 4px) var(--space-small, 4px) var(--space-medium, 8px);
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--lumen-field);
+  box-shadow: inset 0 0 0 1px var(--lumen-edge);
+}
+
+.lumen-siteinfo-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 8px;
+  border-radius: 8px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.lumen-siteinfo-key {
+  color: var(--lumen-text-2);
+}
+
+.lumen-siteinfo-value {
+  font-weight: 600;
+  text-align: end;
+  color: var(--lumen-text);
+}
+
+button.lumen-siteinfo-link {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--lumen-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lumen-accent);
+    outline-offset: -2px;
+  }
+}
+
+/* Main menu like the previous Lunera version: no account, profiles or
+   Firefox entries at the top. */
+#appMenu-fxa-status2,
+#appMenu-fxa-separator,
+#appMenu-profiles-button,
+#appMenu-empty-profiles-button {
+  display: none !important;
+}
+
+#lumen-appMenu-theme > .lumen-theme-button[checked] {
+  background-color: var(--lumen-hover);
+}
+
+#lumen-appMenu-theme-system {
+  list-style-image: url("chrome://browser/skin/lumen/icons/monitor.svg");
+}
+
+#lumen-appMenu-theme-light {
+  list-style-image: url("chrome://browser/skin/lumen/icons/sun.svg");
+}
+
+#lumen-appMenu-theme-dark {
+  list-style-image: url("chrome://browser/skin/lumen/icons/moon.svg");
+}

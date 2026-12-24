@@ -409,6 +409,10 @@
 
 /* Result menu button */
 
+.urlbarView-button-lunera-dismiss {
+  background-image: url("chrome://global/skin/icons/close.svg");
+}
+
 .urlbarView-button-result-menu {
   background-image: url("chrome://global/skin/icons/more.svg");
   background-color: var(--button-background-color);

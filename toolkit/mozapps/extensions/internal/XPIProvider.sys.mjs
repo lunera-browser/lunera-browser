@@ -1070,7 +1070,15 @@ var SystemBuiltInLocation =
         return addons;
       }
 
+      // Lunera Schutz gibt es nur in der privaten Ausgabe
+      const privateEdition = Services.prefs.getBoolPref(
+        "lunera.private.edition",
+        false
+      );
       for (let { addon_id, addon_version, res_url } of manifest.builtins) {
+        if (addon_id == "lumen-shield@lumen.browser" && !privateEdition) {
+          continue;
+        }
         addons.set(addon_id, { builtin: { addon_version, res_url } });
       }
 

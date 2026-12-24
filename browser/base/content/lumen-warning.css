@@ -1,0 +1,51 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+.lumen-warning {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 460px;
+  text-align: center;
+}
+
+.lumen-warning strong {
+  overflow-wrap: anywhere;
+  color: var(--lo-text);
+}
+
+.lumen-warning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.lumen-warning-actions button {
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--lo-surface);
+  box-shadow: inset 0 0 0 1px var(--lo-edge);
+  color: var(--lo-text);
+  font: 600 14px var(--lo-font);
+  cursor: pointer;
+}
+
+.lumen-warning-actions button.primary {
+  background: var(--lo-text);
+  box-shadow: none;
+  color: var(--lo-bg);
+}
+
+.lumen-warning-actions button:hover {
+  opacity: 0.88;
+}
+
+.lumen-warning-actions button:focus-visible {
+  outline: 2px solid var(--lo-accent);
+  outline-offset: 2px;
+}

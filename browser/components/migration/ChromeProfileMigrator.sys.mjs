@@ -1288,3 +1288,91 @@ export class VivaldiProfileMigrator extends ChromeProfileMigrator {
   _keychainServiceName = "Vivaldi Safe Storage";
   _keychainAccountName = "Vivaldi";
 }
+
+/**
+ * Lunera: further Chromium based browsers on Windows (bookmarks and history).
+ */
+class LumenChromiumMigrator extends ChromeProfileMigrator {
+  static get displayNameL10nID() {
+    return "migration-wizard-migrator-display-name-" + this.key;
+  }
+
+  static get brandImage() {
+    return this.key.startsWith("chromium-edge")
+      ? "chrome://browser/content/migration/brands/edge.png"
+      : "chrome://browser/content/migration/brands/chromium.png";
+  }
+
+  _keychainServiceName = "Chromium Safe Storage";
+  _keychainAccountName = "Chromium";
+}
+
+export class ChromiumEdgeDevMigrator extends LumenChromiumMigrator {
+  static get key() {
+    return "chromium-edge-dev";
+  }
+  _chromeUserDataPathSuffix = "Edge Dev";
+}
+
+export class ChromiumEdgeCanaryMigrator extends LumenChromiumMigrator {
+  static get key() {
+    return "chromium-edge-canary";
+  }
+  _chromeUserDataPathSuffix = "Edge Canary";
+}
+
+export class HeliumProfileMigrator extends LumenChromiumMigrator {
+  static get key() {
+    return "helium";
+  }
+  _chromeUserDataPathSuffix = "Helium";
+}
+
+export class YandexProfileMigrator extends LumenChromiumMigrator {
+  static get key() {
+    return "yandex";
+  }
+  _chromeUserDataPathSuffix = "Yandex";
+}
+
+export class ThoriumProfileMigrator extends LumenChromiumMigrator {
+  static get key() {
+    return "thorium";
+  }
+  _chromeUserDataPathSuffix = "Thorium";
+}
+
+export class SupermiumProfileMigrator extends LumenChromiumMigrator {
+  static get key() {
+    return "supermium";
+  }
+  _chromeUserDataPathSuffix = "Supermium";
+}
+
+export class CometProfileMigrator extends LumenChromiumMigrator {
+  static get key() {
+    return "comet";
+  }
+  _chromeUserDataPathSuffix = "Comet";
+}
+
+export class ArcProfileMigrator extends LumenChromiumMigrator {
+  static get key() {
+    return "arc";
+  }
+  _chromeUserDataPathSuffix = "Arc";
+}
+
+export class AvastSecureProfileMigrator extends LumenChromiumMigrator {
+  static get key() {
+    return "avast-secure";
+  }
+  _chromeUserDataPathSuffix = "Avast Secure Browser";
+}
+
+export class CentBrowserProfileMigrator extends LumenChromiumMigrator {
+  static get key() {
+    return "cent";
+  }
+  _chromeUserDataPathSuffix = "Cent Browser";
+}

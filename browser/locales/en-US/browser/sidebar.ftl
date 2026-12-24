@@ -22,13 +22,13 @@ sidebar-options-menu-button =
 # Variables:
 #   $date (string) - Date to be formatted based on locale
 sidebar-history-date-today =
-  .heading = Today - { DATETIME($date, dateStyle: "full") }
+  .heading = Today - { $date }
 sidebar-history-date-yesterday =
-  .heading = Yesterday - { DATETIME($date, dateStyle: "full") }
+  .heading = Yesterday - { $date }
 sidebar-history-date-this-month =
-  .heading = { DATETIME($date, dateStyle: "full") }
+  .heading = { $date }
 sidebar-history-date-prev-month =
-  .heading = { DATETIME($date, month: "long", year: "numeric") }
+  .heading = { $date }
 
 # When history is sorted by site, this heading is used in place of a domain, in
 # order to group sites that do not come from an outside host.

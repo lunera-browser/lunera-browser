@@ -93,3 +93,74 @@ button.disabled {
   opacity: var(--button-opacity-disabled);
   color: var(--button-text-color-disabled);
 }
+
+/* Lunera: gleiche Farben wie die anderen Fehlerseiten */
+body {
+  --lne-bg: #171E27;
+  --lne-text: #E8ECF0;
+  --lne-text-2: #BCC6D0;
+  --lne-accent: #8FB4DE;
+  --lne-field: #2A3543;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  color: var(--lne-text);
+  background: var(--lne-bg);
+}
+
+@media (prefers-color-scheme: light) {
+  body {
+    --lne-bg: #E4E9EE;
+    --lne-text: #12202F;
+    --lne-text-2: #33465A;
+    --lne-accent: #1F4E8C;
+    --lne-field: #D3DBE3;
+  }
+}
+
+.container {
+  max-width: 560px;
+}
+
+.title {
+  margin-inline-start: 0;
+  padding: 0;
+  background-image: none;
+}
+
+.title > h2 {
+  font-size: 14px;
+  color: var(--lne-text-2);
+}
+
+.title-text {
+  font-size: 22px;
+}
+
+p,
+ul {
+  color: var(--lne-text-2);
+}
+
+.button-container button {
+  border: none;
+  border-radius: 10px;
+  background: var(--lne-field);
+  color: var(--lne-text);
+}
+
+.button-container button.primary {
+  background: var(--lne-text);
+  color: var(--lne-bg);
+}
+
+.button-container button:hover {
+  opacity: 0.88;
+}
+
+.button-container button:focus-visible {
+  outline: 2px solid var(--lne-accent);
+  outline-offset: 2px;
+}
+
+#learn-more-container {
+  display: none;
+}

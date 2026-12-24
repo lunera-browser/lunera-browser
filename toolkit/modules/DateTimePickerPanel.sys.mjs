@@ -66,7 +66,9 @@ export class DateTimePickerPanel extends InputPickerPanelCommon {
    */
   initPickerImpl(type, detail) {
     let locale = new Services.intl.Locale(
-      Services.locale.webExposedLocales[0],
+      ChromeUtils.importESModule(
+        "chrome://browser/content/LuneraStrings.sys.mjs"
+      ).LuneraStrings.dateLocale(),
       {
         calendar: "gregory",
       }

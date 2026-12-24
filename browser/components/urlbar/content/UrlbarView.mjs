@@ -1772,6 +1772,19 @@ export class UrlbarView {
     item._elements.set("url", url);
   }
 
+  #onlyDismiss(result) {
+    let commands = this.#getResultMenuCommands(result);
+    return (
+      !result.showFeedbackMenu &&
+      !!commands?.some(c => c.name == RESULT_MENU_COMMANDS.DISMISS) &&
+      commands.every(
+        c =>
+          c.name == RESULT_MENU_COMMANDS.DISMISS ||
+          c.name == RESULT_MENU_COMMANDS.HELP
+      )
+    );
+  }
+
   #needsNewButtons(item, oldResult, newResult) {
     if (!oldResult) {
       return true;
@@ -1779,7 +1792,8 @@ export class UrlbarView {
 
     if (
       !!this.#getResultMenuCommands(newResult) !=
-      item._buttons.has("result-menu")
+        (item._buttons.has("result-menu") || item._buttons.has("dismiss")) ||
+      this.#onlyDismiss(newResult) != item._buttons.has("dismiss")
     ) {
       return true;
     }
@@ -1842,7 +1856,20 @@ export class UrlbarView {
       item._buttons.get("tip").textContent = result.payload.buttonText;
     }
 
-    if (this.#getResultMenuCommands(result)) {
+    let menuCommands = this.#getResultMenuCommands(result);
+    if (this.#onlyDismiss(result)) {
+      this.#addRowButton(item, {
+        name: "dismiss",
+        command: RESULT_MENU_COMMANDS.DISMISS,
+        classList: ["urlbarView-button-lunera-dismiss"],
+        l10n: { id: "lumen-urlbar-dismiss" },
+        attributes: lazy.UrlbarPrefs.get("resultMenu.keyboardAccessible")
+          ? null
+          : {
+              "keyboard-inaccessible": true,
+            },
+      });
+    } else if (menuCommands) {
       this.#addRowButton(item, {
         name: "result-menu",
         classList: ["urlbarView-button-menu"],
@@ -2341,6 +2368,7 @@ export class UrlbarView {
           result.heuristic &&
           result.payload.url &&
           result.providerName != "UrlbarProviderHistoryUrlHeuristic" &&
+          result.providerName != "UrlbarProviderLumenPages" &&
           !result.autofill?.noVisitAction
         ) {
           isVisitAction = true;
@@ -3038,7 +3066,10 @@ export class UrlbarView {
       // list is scrollable. `block: "nearest"` is a no-op when the row is
       // already visible. Scoped to smartbar to avoid changing classic
       // urlbar behavior.
-      if (this.input.sapName == "smartbar") {
+      if (
+        this.input.sapName == "smartbar" ||
+        this.#queryContext?.maxResults > lazy.UrlbarPrefs.get("maxRichResults")
+      ) {
         (row ?? element).scrollIntoView({ block: "nearest" });
       }
     }
@@ -3282,7 +3313,7 @@ export class UrlbarView {
     if (result.payload.providesSearchMode) {
       if (result.type == lazy.UrlbarUtils.RESULT_TYPE.RESTRICT) {
         let localSearchMode =
-          result.payload.l10nRestrictKeywords[0].toLowerCase();
+          result.payload.l10nRestrictKeywords.at(-1).toLowerCase();
         let keywords = result.payload.l10nRestrictKeywords
           .map(keyword => `@${keyword.toLowerCase()}`)
           .join(", ");

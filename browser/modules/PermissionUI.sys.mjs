@@ -143,10 +143,9 @@ ChromeUtils.defineLazyGetter(lazy, "gBrandBundle", function () {
   );
 });
 
-ChromeUtils.defineLazyGetter(lazy, "gBrowserBundle", function () {
-  return Services.strings.createBundle(
-    "chrome://browser/locale/browser.properties"
-  );
+Object.defineProperty(lazy, "gBrowserBundle", {
+  get: () =>
+    Services.strings.createBundle("chrome://browser/locale/browser.properties"),
 });
 
 ChromeUtils.defineLazyGetter(lazy, "gFluentStrings", function () {

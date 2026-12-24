@@ -498,3 +498,8 @@
     opacity: 0;
   }
 }
+
+/* Lunera: interne Seiten zeigen nur das Mond Symbol, keinen Markennamen daneben */
+#identity-box.chromeUI #identity-icon-label {
+  display: none;
+}

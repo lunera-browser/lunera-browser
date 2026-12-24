@@ -163,6 +163,40 @@ FunctionEnd
 !macroend
 !define ShowShortcuts "!insertmacro ShowShortcuts"
 
+; Removes shortcuts left over from the previous product name in the current
+; shell context.
+!macro DeleteOldBrandShortcuts
+  Delete "$SMPROGRAMS\Lumen Browser.lnk"
+  Delete "$SMPROGRAMS\Lumen Browser Private Browsing.lnk"
+  Delete "$SMPROGRAMS\Lumen Browser Privates Fenster.lnk"
+  Delete "$DESKTOP\Lumen Browser.lnk"
+  Delete "$DESKTOP\Lumen Browser Private Browsing.lnk"
+  Delete "$DESKTOP\Lumen Browser Privates Fenster.lnk"
+!macroend
+!define DeleteOldBrandShortcuts "!insertmacro DeleteOldBrandShortcuts"
+
+; Points a desktop shortcut of the password manager to its current file name.
+; Only shortcuts whose target is the former program in this installation are
+; replaced, everything else belongs to the user.
+!macro RenameVaultShortcut SHORTCUT_DIR OLD_NAME
+  ${If} ${FileExists} "${SHORTCUT_DIR}\${OLD_NAME}.lnk"
+  ${AndIf} ${FileExists} "$INSTDIR\Lunera Vault.exe"
+    Push $0
+    ShellLink::GetShortCutTarget "${SHORTCUT_DIR}\${OLD_NAME}.lnk"
+    Pop $0
+    ${If} $0 == "$INSTDIR\${OLD_NAME}.exe"
+      ${IfNot} ${FileExists} "${SHORTCUT_DIR}\Lunera Vault.lnk"
+        CreateShortCut "${SHORTCUT_DIR}\Lunera Vault.lnk" "$INSTDIR\Lunera Vault.exe"
+      ${EndIf}
+      ${If} ${FileExists} "${SHORTCUT_DIR}\Lunera Vault.lnk"
+        Delete "${SHORTCUT_DIR}\${OLD_NAME}.lnk"
+      ${EndIf}
+    ${EndIf}
+    Pop $0
+  ${EndIf}
+!macroend
+!define RenameVaultShortcut "!insertmacro RenameVaultShortcut"
+
 ; Update the branding name on all shortcuts our installer created
 ; to convert from BrandFullName (which is what we used to name shortcuts)
 ; to BrandShortName (which is what we now name shortcuts). We only rename
@@ -216,6 +250,23 @@ FunctionEnd
   ${EndIf}
 !macroend
 !define UpdateOneShortcutBranding "!insertmacro UpdateOneShortcutBranding"
+
+; Lunera no longer ships default-browser-agent.exe. Remove the daily task that
+; earlier versions registered for this installation, under both task names.
+!macro RemoveDefaultBrowserAgentTask
+  ${If} "$AppUserModelID" != ""
+    Push $0
+    nsExec::Exec '"$SYSDIR\schtasks.exe" /Delete /F /TN "\Lumen\Lunera Browser Default Browser Agent $AppUserModelID"'
+    Pop $0
+    nsExec::Exec '"$SYSDIR\schtasks.exe" /Delete /F /TN "\Lumen\Lumen Browser Default Browser Agent $AppUserModelID"'
+    Pop $0
+    DeleteRegValue HKCU "Software\Mozilla\${AppName}\Installer\$AppUserModelID" \
+                        "DidRegisterDefaultBrowserAgent"
+    ClearErrors
+    Pop $0
+  ${EndIf}
+!macroend
+!define RemoveDefaultBrowserAgentTask "!insertmacro RemoveDefaultBrowserAgentTask"
 
 ; Remove a shortcut unintentionally added by the default browser agent (bug 1672957, 1681207)
 !macro RemoveDefaultBrowserAgentShortcut
@@ -329,12 +380,12 @@ FunctionEnd
   ; An empty string is used for the 5th param because FirefoxHTML- is not a
   ; protocol handler.  Ditto for FirefoxPDF-.
   ${AddDisabledDDEHandlerValues} "FirefoxHTML$5" "$2" "$8,${IDI_DOCUMENT_ZERO_BASED}" \
-                                 "${AppRegName} HTML Document" ""
+                                 "${BrandShortName} HTML Document" ""
 
   ${AddDisabledDDEHandlerValues} "FirefoxPDF$5" "$2" "$8,${IDI_DOCUMENT_PDF_ZERO_BASED}" \
-                                 "${AppRegName} PDF Document" ""
+                                 "${BrandShortName} PDF Document" ""
 
-  ${AddDisabledDDEHandlerValues} "FirefoxURL$5" "$2" "$8,${IDI_DOCUMENT_ZERO_BASED}" "${AppRegName} URL" \
+  ${AddDisabledDDEHandlerValues} "FirefoxURL$5" "$2" "$8,${IDI_DOCUMENT_ZERO_BASED}" "${BrandShortName} URL" \
                                  "true"
   ; An empty string is used for the 4th & 5th params because the following
   ; protocol handlers already have a display name and the additional keys
@@ -653,7 +704,7 @@ FunctionEnd
   IntOp $R2 $R2 & 0x0000FFFF ; $R2 now contains major version
   IntOp $R3 $R0 & 0x0000FFFF ; $R3 now contains minor version
 
-  ${WriteRegStr2} $RegHive "$0" "DisplayVersion" "${AppVersion}" 0
+  ${WriteRegStr2} $RegHive "$0" "DisplayVersion" "${LuneraVersion}" 0
   ${WriteRegStr2} $RegHive "$0" "VersionMajor" "$R2" 0
   ${WriteRegStr2} $RegHive "$0" "VersionMinor" "$R3" 0
 
@@ -696,12 +747,12 @@ FunctionEnd
     ${GetLongPath} "$INSTDIR" $8
 
     ; Write the uninstall registry keys
-    ${WriteRegStr2} $RegHive "$0" "Comments" "${BrandFullNameInternal} ${AppVersion}$3 (${ARCH} ${AB_CD})" 0
+    ${WriteRegStr2} $RegHive "$0" "Comments" "${BrandFullName}" 0
     ${WriteRegStr2} $RegHive "$0" "DisplayIcon" "$8\${FileMainEXE},${IDI_APPICON_ZERO_BASED}" 0
-    ${WriteRegStr2} $RegHive "$0" "DisplayName" "${BrandFullNameInternal}$3 (${ARCH} ${AB_CD})" 0
+    ${WriteRegStr2} $RegHive "$0" "DisplayName" "${BrandFullName}" 0
     ${WriteRegStr2} $RegHive "$0" "HelpLink" "${HelpLink}" 0
     ${WriteRegStr2} $RegHive "$0" "InstallLocation" "$8" 0
-    ${WriteRegStr2} $RegHive "$0" "Publisher" "Mozilla" 0
+    ${WriteRegStr2} $RegHive "$0" "Publisher" "${CompanyName}" 0
     ${WriteRegStr2} $RegHive "$0" "UninstallString" "$\"$8\uninstall\helper.exe$\"" 0
     DeleteRegValue SHCTX "$0" "URLInfoAbout"
 ; Don't add URLUpdateInfo which is the release notes url except for the release
@@ -814,12 +865,12 @@ FunctionEnd
     ; An empty string is used for the 5th param because FirefoxHTML is not a
     ; protocol handler.
     ${AddDisabledDDEHandlerValues} "FirefoxHTML-$AppUserModelID" "$2" "$8,${IDI_DOCUMENT_ZERO_BASED}" \
-                                   "${AppRegName} HTML Document" ""
+                                   "${BrandShortName} HTML Document" ""
   ${Else}
     ${IsHandlerForInstallDir} "FirefoxHTML" $R9
     ${If} "$R9" == "true"
       ${AddDisabledDDEHandlerValues} "FirefoxHTML" "$2" "$8,${IDI_DOCUMENT_ZERO_BASED}" \
-                                     "${AppRegName} HTML Document" ""
+                                     "${BrandShortName} HTML Document" ""
     ${EndIf}
   ${EndIf}
 
@@ -829,17 +880,17 @@ FunctionEnd
   ; being present, so the invocation here will only happen for installed
   ; directories, not unpackaged directories.
   ${AddDisabledDDEHandlerValues} "FirefoxPDF-$AppUserModelID" "$2" "$8,${IDI_DOCUMENT_PDF_ZERO_BASED}" \
-                                 "${AppRegName} PDF Document" ""
+                                 "${BrandShortName} PDF Document" ""
 
   ${IsHandlerForInstallDir} "FirefoxURL-$AppUserModelID" $R9
   ${If} "$R9" == "true"
     ${AddDisabledDDEHandlerValues} "FirefoxURL-$AppUserModelID" "$2" "$8,${IDI_DOCUMENT_ZERO_BASED}" \
-                                   "${AppRegName} URL" "true"
+                                   "${BrandShortName} URL" "true"
   ${Else}
     ${IsHandlerForInstallDir} "FirefoxURL" $R9
     ${If} "$R9" == "true"
       ${AddDisabledDDEHandlerValues} "FirefoxURL" "$2" "$8,${IDI_DOCUMENT_ZERO_BASED}" \
-                                     "${AppRegName} URL" "true"
+                                     "${BrandShortName} URL" "true"
     ${EndIf}
   ${EndIf}
 
@@ -945,6 +996,14 @@ FunctionEnd
 
 ; Removes various directories and files for reasons noted below.
 !macro RemoveDeprecatedFiles
+  ; Helper programs that Lunera no longer ships.
+  ${If} ${FileExists} "$INSTDIR\default-browser-agent.exe"
+    Delete /REBOOTOK "$INSTDIR\default-browser-agent.exe"
+  ${EndIf}
+  ${If} ${FileExists} "$INSTDIR\desktop-launcher"
+    RmDir /r /REBOOTOK "$INSTDIR\desktop-launcher"
+  ${EndIf}
+
   ; Remove the toplevel chrome.manifest added by bug 1295542.
   ${If} ${FileExists} "$INSTDIR\chrome.manifest"
     Delete "$INSTDIR\chrome.manifest"
@@ -1651,7 +1710,7 @@ FunctionEnd
   ;                                                \InprocServer32                      (Default)       : REG_SZ        = {notificationserver.dll path}
   ${WriteRegStr2} ${RegKey} "Software\Classes\AppID\$0" "DllSurrogate" "" 0
   ${WriteRegStr2} ${RegKey} "Software\Classes\AppUserModelId\${ToastAumidPrefix}$AppUserModelID" "CustomActivator" "$0" 0
-  ${WriteRegStr2} ${RegKey} "Software\Classes\AppUserModelId\${ToastAumidPrefix}$AppUserModelID" "DisplayName" "${BrandFullNameInternal}$1" 0
+  ${WriteRegStr2} ${RegKey} "Software\Classes\AppUserModelId\${ToastAumidPrefix}$AppUserModelID" "DisplayName" "${BrandFullName}$1" 0
   ; Sadly, we can't use embedded resources like `firefox.exe,1`.
   ${WriteRegStr2} ${RegKey} "Software\Classes\AppUserModelId\${ToastAumidPrefix}$AppUserModelID" "IconUri" "$INSTDIR\browser\VisualElements\VisualElements_70.png" 0
   ${WriteRegStr2} ${RegKey} "Software\Classes\CLSID\$0" "AppID" "$0" 0

@@ -170,7 +170,6 @@ var SidebarController = {
               ? "chrome://browser/content/sidebar/sidebar-bookmarks.html"
               : "chrome://browser/content/places/bookmarksSidebar.xhtml",
           menuId: "menu_bookmarksSidebar",
-          keyId: "viewBookmarksSidebarKb",
           menuL10nId: "menu-view-bookmarks",
           revampL10nId: "sidebar-menu-bookmarks-label",
           iconUrl: "chrome://browser/skin/bookmark-hollow.svg",
@@ -483,6 +482,7 @@ var SidebarController = {
       if (
         !Object.hasOwn(sidebar, "extensionId") &&
         commandID !== "viewCustomizeSidebar" &&
+        commandID !== "viewHistorySidebar" &&
         !currentMenuItems.has(sidebar.menuId)
       ) {
         // registerExtension() already creates menu items for extensions.
@@ -1225,6 +1225,7 @@ var SidebarController = {
       ];
     }
     let resetElements = () => {
+      window.gLuneraStartPage?.release();
       for (let el of animatingElements) {
         el.style.minWidth =
           el.style.maxWidth =
@@ -1408,6 +1409,14 @@ var SidebarController = {
           )
         );
       }
+    }
+    if (!expandOnHoverEnabled && !novaMode) {
+      // Lunera: Streifen und Suchfeld der Startseite stehen still bzw. gleiten, statt zu springen
+      const [, from] = fromRects[animatingElements.indexOf(tabbox)];
+      const [, to] = toRects[animatingElements.indexOf(tabbox)];
+      animations.push(
+        ...(window.gLuneraStartPage?.hold(from, to, sidebarOnLeft, options) ?? [])
+      );
     }
     this._ongoingAnimations = animations;
     this.sidebarContainer.toggleAttribute("sidebar-ongoing-animations", true);

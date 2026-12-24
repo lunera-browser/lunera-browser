@@ -356,15 +356,15 @@ export var DownloadUtils = {
       dateTimeCompact = l10n.formatValueSync("download-utils-yesterday");
     } else if (today - aDate < 6 * MS_PER_DAY) {
       // After last week started, show day of week
-      dateTimeCompact = aDate.toLocaleDateString(undefined, {
+      dateTimeCompact = new Services.intl.DateTimeFormat(undefined, {
         weekday: "long",
-      });
+      }).format(aDate);
     } else {
       // Show month/day
-      dateTimeCompact = aDate.toLocaleString(undefined, {
+      dateTimeCompact = new Services.intl.DateTimeFormat(undefined, {
         month: "long",
         day: "numeric",
-      });
+      }).format(aDate);
     }
 
     const dtOptions = { dateStyle: "long", timeStyle: "short" };

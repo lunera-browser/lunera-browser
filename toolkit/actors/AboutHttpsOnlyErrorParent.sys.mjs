@@ -14,6 +14,10 @@ export class AboutHttpsOnlyErrorParent extends EscapablePageParent {
       case "goBack":
         this.leaveErrorPage(this.browser);
         break;
+      case "Browser:EnableOnlineMode":
+        Services.io.offline = false;
+        this.browser.reload();
+        break;
     }
   }
 }

@@ -823,6 +823,8 @@ class nsWindow final : public nsIWidget {
 
   // Indicates the custom titlebar is enabled.
   bool mCustomNonClient = false;
+  // Whether the Windows App SDK currently hides the native titlebar buttons.
+  bool mTitlebarCollapsed = false;
   // Whether we want to draw to the titlebar once the chrome shows. (Always
   // Nothing if mHideChrome is false.)
   mozilla::Maybe<bool> mCustomTitlebarOnceChromeShows;

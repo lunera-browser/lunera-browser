@@ -15,6 +15,8 @@ import {
 const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
+  LumenPages:
+    "moz-src:///browser/components/urlbar/UrlbarProviderLumenPages.sys.mjs",
   UrlbarPrefs: "moz-src:///browser/components/urlbar/UrlbarPrefs.sys.mjs",
   UrlbarResult: "chrome://browser/content/urlbar/UrlbarResult.mjs",
   UrlbarTokenizer:
@@ -49,10 +51,19 @@ export class UrlbarProviderRestrictKeywordsAutofill extends UrlbarProvider {
     let tokenToKeywords = await lazy.UrlbarTokenizer.getL10nRestrictKeywords();
 
     this.#lowerCaseTokenToKeywords = new Map(
-      [...tokenToKeywords].map(([token, keywords]) => [
-        token,
-        keywords.map(keyword => keyword.toLowerCase()),
-      ])
+      [...tokenToKeywords]
+        .filter(
+          ([token, keywords]) =>
+            !keywords.some(keyword => lazy.LumenPages.isReserved(keyword)) &&
+            lazy.UrlbarPrefs.get(
+              UrlbarUtils.LOCAL_SEARCH_MODES.find(mode => mode.restrict == token)
+                ?.pref ?? "shortcuts.tabs"
+            )
+        )
+        .map(([token, keywords]) => [
+          token,
+          keywords.map(keyword => keyword.toLowerCase()),
+        ])
     );
 
     return this.#lowerCaseTokenToKeywords;

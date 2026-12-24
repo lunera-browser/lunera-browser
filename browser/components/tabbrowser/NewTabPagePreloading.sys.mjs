@@ -36,7 +36,9 @@ export let NewTabPagePreloading = {
     return (
       this.prefEnabled &&
       this.newTabEnabled &&
-      !lazy.AboutNewTab.newTabURLOverridden
+      (!lazy.AboutNewTab.newTabURLOverridden ||
+        lazy.AboutNewTab.newTabURL ==
+          "chrome://browser/content/lumen/altui/newtab.html")
     );
   },
 
@@ -112,6 +114,11 @@ export let NewTabPagePreloading = {
     let windowPrivate = lazy.PrivateBrowsingUtils.isWindowPrivate(window);
     let windowAIWindow = lazy.AIWindow.isAIWindowActive(window);
     let countKey = windowPrivate ? "private" : "normal";
+    // Lunera: private Fenster laden ihre Startseite nicht vor. Der vorgeladene Tab ist noch
+    // kein Tab, die Umleitung auf die Lunera-Startseite (lumen-design.js) erreicht ihn nicht.
+    if (windowPrivate && lazy.AboutNewTab.newTabURLOverridden) {
+      return;
+    }
     let topWindows = lazy.BrowserWindowTracker.orderedWindows.filter(
       w =>
         lazy.PrivateBrowsingUtils.isWindowPrivate(w) == windowPrivate &&

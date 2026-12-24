@@ -473,7 +473,12 @@
             let translationPromise = new Promise(resolve => {
               item.toggleAttribute("tabdrop-samewindow", true);
               item.style.transform = `translate(${newTranslateX}px, ${newTranslateY}px)`;
+              let cleaned = false;
               let postTransitionCleanup = () => {
+                if (cleaned) {
+                  return;
+                }
+                cleaned = true;
                 item.removeAttribute("tabdrop-samewindow");
                 resolve();
               };
@@ -492,6 +497,13 @@
                   postTransitionCleanup();
                 };
                 item.addEventListener("transitionend", onTransitionEnd);
+                // Lunera: startet keine Transition (gleiche Lage, Transition
+                // gerade aus, Fenster gedrosselt), bliebe der Tab sonst
+                // verschoben ueber dem naechsten stehen.
+                setTimeout(() => {
+                  item.removeEventListener("transitionend", onTransitionEnd);
+                  postTransitionCleanup();
+                }, 400);
               }
             });
             translationPromises.push(translationPromise);
@@ -1599,6 +1611,10 @@
           };
 
           movingElement.addEventListener("transitionend", onTransitionEnd);
+          setTimeout(() => {
+            movingElement.removeEventListener("transitionend", onTransitionEnd);
+            postTransitionCleanup();
+          }, 400);
         }
 
         let tabRect = selectedElement.getBoundingClientRect();

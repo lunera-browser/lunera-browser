@@ -20,6 +20,9 @@ ChromeUtils.defineESModuleGetters(lazy, {
   ASRouter: "resource:///modules/asrouter/ASRouter.sys.mjs",
   ShortcutUtils: "resource://gre/modules/ShortcutUtils.sys.mjs",
   GenAI: "resource:///modules/GenAI.sys.mjs",
+  PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
+  SelectableProfileService:
+    "resource:///modules/profiles/SelectableProfileService.sys.mjs",
 });
 
 /**
@@ -79,11 +82,6 @@ export default class SidebarMain extends MozLitElement {
       shortcutId: "key_gotoHistory",
       openl10nId: "sidebar-menu-open-history-tooltip",
       close10nId: "sidebar-menu-close-history-tooltip",
-    },
-    viewBookmarksSidebar: {
-      shortcutId: "viewBookmarksSidebarKb",
-      openl10nId: "sidebar-menu-open-bookmarks-tooltip",
-      close10nId: "sidebar-menu-close-bookmarks-tooltip",
     },
     viewGenaiChatSidebar: {
       shortcutId: "viewGenaiChatSidebarKb",
@@ -538,7 +536,7 @@ export default class SidebarMain extends MozLitElement {
             await window.SidebarController.toggleVerticalTabs();
             break;
           case "sidebar-context-menu-customize-sidebar":
-            await window.SidebarController.show("viewCustomizeSidebar");
+            window.gLumenAppMenu.openSettings("#aufbau");
             break;
         }
         break;
@@ -790,6 +788,90 @@ export default class SidebarMain extends MozLitElement {
     return container && !container.hidden;
   }
 
+  get showLumenProfile() {
+    return (
+      Services.prefs.getBoolPref("lumen.sidebar.profileFooter", false) &&
+      window.SidebarController.sidebarVerticalTabsEnabled
+    );
+  }
+
+  lumenProfileName() {
+    let profileService = lazy.SelectableProfileService;
+    if (profileService?.isEnabled && profileService.currentProfile) {
+      return profileService.currentProfile.name;
+    }
+    return Services.env.get("USERNAME") || Services.env.get("USER") || "";
+  }
+
+  openLumenProfile() {
+    if (lazy.PrivateBrowsingUtils.isWindowPrivate(window)) {
+      return;
+    }
+    window.openTrustedLinkIn("about:profiles", "tab");
+  }
+
+  lumenProfileTemplate() {
+    let isPrivate = lazy.PrivateBrowsingUtils.isWindowPrivate(window);
+    let account = isPrivate ? null : window.gLumenAccountUI?.view;
+    if (account) {
+      return this.lumenAccountTemplate(account);
+    }
+    let name = isPrivate ? "" : this.lumenProfileName();
+    return html`<div class="lumen-profile" part="lumen-profile">
+      <button
+        class="lumen-profile-button"
+        type="button"
+        @click=${this.openLumenProfile}
+        title=${name}
+      >
+        <span class="lumen-profile-avatar" aria-hidden="true"></span>
+        <span class="lumen-profile-text">
+          <span
+            class="lumen-profile-name"
+            data-l10n-id=${isPrivate || !name
+              ? "lumen-sidebar-profile-private-name"
+              : nothing}
+            >${name}</span
+          >
+          <span
+            class="lumen-profile-hint"
+            data-l10n-id=${isPrivate
+              ? "lumen-sidebar-profile-private-hint"
+              : "lumen-sidebar-profile-local-hint"}
+          ></span>
+        </span>
+      </button>
+    </div>`;
+  }
+
+  lumenAccountTemplate(account) {
+    let style = account.color ? `--lumen-account-color: ${account.color}` : "";
+    return html`<div class="lumen-profile" part="lumen-profile">
+      <button
+        class="lumen-profile-button"
+        type="button"
+        @click=${e => window.gLumenAccountUI.openMenu(e.currentTarget)}
+        title=${account.tooltip}
+        aria-label=${account.name}
+      >
+        <span
+          class="lumen-profile-avatar"
+          ?lumen-signed-in=${account.signedIn}
+          ?lumen-photo=${!!account.photo}
+          style=${style}
+          aria-hidden="true"
+          >${account.photo
+            ? html`<img class="lumen-profile-photo" src=${account.photo} alt="" />`
+            : account.initial}</span
+        >
+        <span class="lumen-profile-text">
+          <span class="lumen-profile-name">${account.name}</span>
+          <span class="lumen-profile-hint">${account.sub}</span>
+        </span>
+      </button>
+    </div>`;
+  }
+
   render() {
     /* Add 1 to tools and extensions count for "Customize sidebar" option */
     let enabledToolsAndExtensionsCount =
@@ -823,6 +905,7 @@ export default class SidebarMain extends MozLitElement {
         <div
           class="buttons-wrapper"
           ?overflowing=${this.shouldShowOverflowButton}
+          ?hidden=${this.showLumenProfile}
         >
           <button-group
             class="tools-and-extensions actions-list"

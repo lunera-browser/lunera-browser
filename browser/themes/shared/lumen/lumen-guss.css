@@ -1,0 +1,939 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Eine Formensprache fuer alles, was schwebt oder eine Liste ist. Wird nach allen anderen lumen-*.css geladen. */
+
+:root,
+:root:not([lwtheme]) {
+  --lumen-row-h: 34px;
+  --lumen-pad: 6px;
+  --lumen-icon: 16px;
+  --lumen-t: 160ms;
+  --lumen-t-fast: 110ms;
+  --lumen-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --lumen-selected: light-dark(rgba(16, 24, 32, 0.07), rgba(255, 255, 255, 0.09));
+  --lumen-float-shadow: 0 16px 48px -12px var(--lumen-shadow, rgba(0, 0, 0, 0.4)), 0 2px 8px -2px light-dark(rgba(16, 24, 32, 0.10), rgba(0, 0, 0, 0.4));
+}
+
+/* ---------- Befehlsleiste und Adress-Vorschlaege ---------- */
+
+#urlbar {
+  .urlbarView-row {
+    --urlbarView-row-border-radius: var(--lumen-radius);
+    margin-block: 0;
+    padding-block: 1px;
+  }
+
+  .urlbarView-row-inner {
+    min-height: var(--lumen-row-h);
+    padding-block: 0;
+    padding-inline: 10px;
+    align-items: center;
+    border-radius: var(--lumen-radius);
+  }
+
+  .urlbarView-row[label] {
+    margin-block-start: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .urlbarView-row:not([type="tip"], [type="dynamic"]) :is(.urlbarView-row-inner[selected], .urlbarView-row-inner:hover) {
+    background-color: var(--lumen-selected);
+    color: var(--lumen-text, inherit);
+  }
+
+  .urlbarView-row[selected] > .urlbarView-row-inner {
+    background-color: var(--lumen-selected);
+  }
+
+  .urlbarView-favicon {
+    width: var(--lumen-icon);
+    height: var(--lumen-icon);
+    min-width: var(--lumen-icon);
+    margin-inline-end: 12px;
+    border-radius: 4px;
+    -moz-context-properties: fill, fill-opacity;
+    fill: var(--lumen-text-2, currentColor);
+  }
+
+  .urlbarView-title {
+    font-size: 14px;
+    color: var(--lumen-text, inherit);
+  }
+
+  .urlbarView-title-separator {
+    margin-inline: 8px;
+
+    &::before {
+      content: "";
+    }
+  }
+
+  .urlbarView-url,
+  .urlbarView-action,
+  .urlbarView-row :is([selected], :hover) :is(.urlbarView-url, .urlbarView-action) {
+    font-size: 12px;
+    color: var(--lumen-text-3, inherit);
+  }
+
+  .urlbarView-row :is([selected], :hover) :is(.urlbarView-url, .urlbarView-action) {
+    color: var(--lumen-text-2, inherit);
+  }
+
+  .urlbarView-action.urlbarView-switchToTab,
+  .urlbarView-row[type="switchtab"] .urlbarView-action {
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    color: var(--lumen-text-3, inherit);
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-action {
+    order: 9;
+    margin-inline-start: auto;
+    padding-inline-start: 12px;
+  }
+
+  /* Kurzbefehle: Zeichen links, Name, Kurzname rechts als ruhiger Hinweis */
+  .urlbarView-row:has(.urlbarView-favicon[src^="chrome://browser/skin/lumen/icons/"]) {
+    .urlbarView-row-inner {
+      flex-wrap: nowrap;
+    }
+
+    .urlbarView-no-wrap {
+      flex: 1 1 auto;
+    }
+
+    .urlbarView-title-separator {
+      display: none;
+    }
+
+    .urlbarView-url {
+      flex: 0 0 auto;
+      margin-inline-start: auto;
+      padding: 2px 7px;
+      border-radius: 8px;
+      background-color: var(--lumen-hover);
+      font-variant-numeric: tabular-nums;
+      color: var(--lumen-text-2, inherit);
+
+      > strong {
+        font-weight: normal;
+      }
+    }
+  }
+
+  .urlbarView-body-inner {
+    border-top-color: var(--lumen-edge, transparent);
+  }
+
+  .urlbarView-results {
+    padding: var(--lumen-pad);
+    max-height: min(475px, 60vh);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+:root[lunera-sidetop] #vertical-tabs #urlbar .urlbar-go-button {
+  display: none;
+}
+
+#lunera-spotlight-scrim {
+  background-color: light-dark(rgba(20, 28, 36, 0.22), rgba(0, 0, 0, 0.45));
+}
+
+:root[lunera-spotlight] {
+  --lunera-spot-w: min(680px, calc(100vw - 48px));
+
+  #urlbar#urlbar#urlbar {
+    inset-block-start: clamp(16px, 18vh, 200px) !important;
+    min-height: 54px;
+    font-size: 14px;
+
+    .urlbarView-results {
+      max-height: calc(100vh - clamp(16px, 18vh, 200px) - 54px - 24px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    > .urlbar-input-container {
+      min-height: 54px;
+      padding-inline: 16px 12px;
+      gap: 12px;
+
+      &::before {
+        content: "";
+        flex: none;
+        width: 18px;
+        height: 18px;
+        background: url("chrome://browser/skin/lumen/icons/search.svg") center / 18px no-repeat;
+        -moz-context-properties: fill;
+        fill: var(--lumen-text-3, currentColor);
+      }
+
+      > :not(.urlbar-input-box) {
+        display: none !important;
+      }
+    }
+
+    #urlbar-input {
+      font-size: 18px;
+      padding-inline: 0;
+      text-align: start;
+    }
+
+    > .urlbar-background {
+      border-radius: var(--lumen-radius-lg);
+      box-shadow: var(--lumen-float-shadow), 0 0 0 1px var(--lumen-edge, transparent);
+    }
+
+    .urlbarView-row-inner {
+      min-height: 40px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: lumen-float-in var(--lumen-t) var(--lumen-ease);
+    }
+  }
+}
+
+@keyframes lumen-float-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+/* Vorschlaege aus der Seitenleiste: dieselbe Gestalt, waechst aus dem Feld */
+:root[lunera-sidetop]:not([lunera-spotlight]) {
+  #vertical-tabs #urlbar[open] > .urlbar-background,
+  #urlbar[breakout][breakout-extend] > .urlbar-background {
+    background-color: var(--lumen-surface-strong, var(--toolbar-field-background-color-focus)) !important;
+    box-shadow: var(--lumen-float-shadow), 0 0 0 1px var(--lumen-edge, transparent);
+  }
+}
+
+/* ---------- Seitenleiste und Tabs ---------- */
+
+/* Interne Seiten tragen ihr eigenes Zeichen */
+.tabbrowser-tab:is([lumen-page="history"], [lumen-page="bookmarks"], [lumen-page="downloads"], [lumen-page="logins"], [lumen-page="profiles"], [lumen-page="help"]) .tab-icon-image:not([busy]) {
+  -moz-context-properties: fill;
+  fill: currentColor;
+}
+
+.tabbrowser-tab[lumen-page="history"] .tab-icon-image:not([busy]) {
+  content: url("chrome://browser/skin/lumen/icons/history.svg");
+}
+
+.tabbrowser-tab[lumen-page="bookmarks"] .tab-icon-image:not([busy]) {
+  content: url("chrome://browser/skin/lumen/icons/bookmark.svg");
+}
+
+.tabbrowser-tab[lumen-page="downloads"] .tab-icon-image:not([busy]) {
+  content: url("chrome://browser/skin/lumen/icons/download.svg");
+}
+
+.tabbrowser-tab[lumen-page="logins"] .tab-icon-image:not([busy]) {
+  content: url("chrome://browser/skin/lumen/icons/key.svg");
+}
+
+.tabbrowser-tab[lumen-page="profiles"] .tab-icon-image:not([busy]) {
+  content: url("chrome://browser/skin/lumen/icons/switchUser.svg");
+}
+
+.tabbrowser-tab[lumen-page="help"] .tab-icon-image:not([busy]) {
+  content: url("chrome://browser/skin/lumen/icons/command.svg");
+}
+
+/* Space-Name: gleiche Schrift wie die Tabs */
+#lumen-workspace-bar {
+  height: var(--lumen-row-h);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color var(--lumen-t-fast) var(--lumen-ease);
+}
+
+/* Angepinnte Tabs als Kacheln, ohne Linie darunter */
+#tabbrowser-tabs[orient="vertical"] #vertical-pinned-tabs-splitter {
+  appearance: none;
+  min-height: 6px;
+  height: 6px;
+  margin: 0 16px;
+  border: none;
+  background-color: transparent;
+}
+
+#tabbrowser-tabs[orient="vertical"][expanded] > #pinned-tabs-container {
+  --tab-min-height: 40px;
+  --tab-height-with-margin-padding: 48px;
+  --tab-pinned-min-width-expanded: 54px;
+
+  .tabbrowser-tab > .tab-stack > .tab-background {
+    margin-block: 2px !important;
+    border-radius: var(--lumen-radius) !important;
+  }
+}
+
+/* "Neuer Tab" ist ein Knopf, kein Tab: ruhiger als die Zeilen darueber */
+#tabbrowser-tabs[orient="vertical"] #tabs-newtab-button,
+#vertical-tabs-newtab-button {
+  color: var(--lumen-text-2, inherit);
+
+  &:hover {
+    color: var(--lumen-text, inherit);
+  }
+}
+
+.tab-close-button {
+  border-radius: 8px;
+}
+
+@media not (forced-colors) {
+  @media (prefers-color-scheme: dark) {
+    :root:not([lwtheme]) #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] > .tab-stack > .tab-background {
+      background-color: color-mix(in srgb, var(--lumen-text) 12%, var(--lumen-bg)) !important;
+    }
+  }
+}
+
+.lumen-space-btn {
+  transition: background-color var(--lumen-t-fast) var(--lumen-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #lumen-workspace-bar,
+  .lumen-space-btn {
+    transition: none;
+  }
+}
+
+/* ---------- Menues, Popover, Dialoge ---------- */
+
+/* Rechtsklick-Menues wie das Hauptmenue: 14 px, keine Etiketten */
+menupopup {
+  font-size: 14px;
+  --panel-padding: var(--lumen-pad);
+}
+
+menupopup > :is(menuitem, menu) {
+  padding-inline: 10px;
+}
+
+menuitem:is([badge], .badge-new)::after {
+  display: none;
+}
+
+menupopup menuseparator {
+  margin: 2px 6px;
+
+  &::before {
+    border-top-color: var(--lumen-edge, currentColor);
+  }
+}
+
+menupopup :is(menuitem, menu) > .menu-accel-container,
+menupopup :is(menuitem, menu) > .menu-accel {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--lumen-text-3, inherit);
+}
+
+@keyframes lumen-pop-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  menupopup[lumen-open]::part(content),
+  panel[lumen-open]:not([type="arrow"], #lumen-space-editor)::part(content) {
+    animation: lumen-pop-in var(--lumen-t-fast) var(--lumen-ease);
+  }
+}
+
+/* Hinweisleisten: eine ruhige Flaeche, kein Farbstreifen */
+@media not (forced-colors) {
+  :root:not([lwtheme]) notification-message {
+    --info-bar-background-color: var(--lumen-surface-strong);
+    --info-bar-background-color-configurable: var(--lumen-surface-strong);
+    --info-bar-text-color: var(--lumen-text);
+    --message-bar-border-color: var(--lumen-edge);
+    --message-bar-border-radius: var(--lumen-radius);
+    margin: 0 9px 6px;
+    border-radius: var(--lumen-radius);
+    box-shadow: none;
+    font-size: 12px;
+
+    &::before {
+      display: none;
+    }
+
+    &:first-of-type {
+      margin-top: 6px;
+    }
+  }
+
+  /* Suchen in der Seite: Leiste und Feld wie ueberall */
+  :root:not([lwtheme]) findbar {
+    min-height: 44px;
+    padding-inline: 8px;
+    border-top: 1px solid var(--lumen-edge);
+    background-color: var(--lumen-surface);
+    color: var(--lumen-text);
+    font-size: 14px;
+
+    .findbar-textbox {
+      min-height: 28px;
+      padding-inline: 10px;
+      border: 1px solid transparent;
+      border-radius: var(--lumen-radius);
+      background-color: var(--lumen-field);
+      color: var(--lumen-text);
+      outline: none;
+      box-shadow: none;
+
+      &:focus {
+        border-color: var(--lumen-focus);
+      }
+
+      &[status="notfound"] {
+        border-color: light-dark(#b3261e, #ff8a80);
+        background-color: var(--lumen-field);
+        color: var(--lumen-text);
+      }
+    }
+
+    toolbarbutton {
+      border-radius: var(--lumen-radius);
+    }
+
+    .findbar-container > checkbox {
+      order: 1;
+    }
+
+    .found-matches,
+    .findbar-find-status {
+      flex: none;
+      white-space: nowrap;
+      color: var(--lumen-text-3);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+/* Rahmen: obere Leiste und Seitenleiste sind eine Flaeche, nur das Blatt hat eine Kante. */
+@media -moz-pref("sidebar.verticalTabs") {
+  :root[lumen-spaces-multi] #vertical-tabs {
+    background-image: none;
+  }
+
+  :root[lumen-spaces-multi]:not([inDOMFullscreen]) #browser {
+    --lumen-space-tint: color-mix(in srgb, var(--lumen-space-color, var(--lumen-accent)) 16%, transparent);
+    background-image: linear-gradient(180deg, var(--lumen-space-tint), transparent 55%);
+    transition: --lumen-space-tint 0.3s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 0.15s;
+    }
+  }
+
+  :root:root:not([inDOMFullscreen]) #tabbrowser-tabbox {
+    border-inline-start-color: transparent;
+  }
+
+  :root:root:not([inDOMFullscreen]) #browser #tabbrowser-tabbox .browserContainer {
+    outline: 1px solid var(--lumen-edge);
+  }
+
+  @media not -moz-pref("lumen.layout.card") {
+    :root:root:not([inDOMFullscreen]) #browser #tabbrowser-tabbox[sidebar-shown] .browserContainer {
+      @media -moz-pref("sidebar.position_start") {
+        border-start-start-radius: var(--lumen-radius) !important;
+      }
+
+      @media not -moz-pref("sidebar.position_start") {
+        border-start-end-radius: var(--lumen-radius) !important;
+      }
+    }
+  }
+
+  @media -moz-pref("lumen.layout.card") {
+    :root:root:not([inDOMFullscreen]) #tabbrowser-tabbox {
+      margin-inline-end: var(--lumen-pad) !important;
+      margin-block-end: var(--lumen-pad) !important;
+
+      @media not -moz-pref("sidebar.position_start") {
+        margin-inline: var(--lumen-pad) 0 !important;
+      }
+    }
+
+    :root:root:not([inDOMFullscreen]) #browser #tabbrowser-tabbox:not([sidebar-shown]) {
+      margin-inline: var(--lumen-pad) !important;
+    }
+
+    :root:root:not([inDOMFullscreen]) #browser #tabbrowser-tabbox .browserContainer {
+      border-radius: var(--lumen-radius) !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* Seitenleiste: Ordner als Zeile, Umbenennen in der Zeile, Rueckmeldung beim Ziehen. */
+#lumen-workspace-bar[lumen-renaming] {
+  display: none;
+}
+
+#lumen-space-rename {
+  height: var(--lumen-row-h);
+  margin: 2px 9px 4px;
+
+  > input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding-inline: 34px 10px;
+    border: none;
+    border-radius: var(--lumen-radius);
+    background-color: var(--lumen-field-focus, var(--lumen-surface-strong));
+    color: var(--lumen-text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    outline: 2px solid var(--lumen-focus);
+    outline-offset: -2px;
+  }
+}
+
+#tabbrowser-tabs[orient="vertical"][expanded] {
+  tab-group > .tab-group-label-container {
+    margin: 0;
+    padding: 1px 9px;
+
+    > .tab-group-label-hover-highlight {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      height: var(--lumen-row-h);
+      margin: 0;
+      padding-inline: 9px;
+      border-radius: var(--lumen-radius);
+      background: none;
+      box-shadow: none;
+      outline: none;
+      transition: background-color var(--lumen-t-fast) var(--lumen-ease);
+
+      &::before {
+        content: "";
+        flex: none;
+        width: var(--lumen-icon);
+        height: var(--lumen-icon);
+        background: url("chrome://browser/skin/lumen/icons/folder.svg") center / contain no-repeat;
+        -moz-context-properties: fill;
+        fill: light-dark(var(--tab-group-color), var(--tab-group-color-invert, var(--tab-group-color)));
+      }
+
+      &::after {
+        content: "";
+        flex: none;
+        width: 14px;
+        height: 14px;
+        background: url("chrome://browser/skin/lumen/icons/chevronRight.svg") center / contain no-repeat;
+        -moz-context-properties: fill;
+        fill: var(--lumen-text-3);
+        rotate: 90deg;
+        transition: rotate var(--lumen-t) var(--lumen-ease);
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      &:hover {
+        background-color: var(--lumen-hover);
+      }
+
+      > .tab-group-label {
+        flex: 1;
+        align-self: center;
+        min-width: 0;
+        max-width: none;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        background: none;
+        outline: none;
+        box-shadow: none;
+        color: var(--lumen-text);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        text-align: start;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  tab-group[collapsed] > .tab-group-label-container > .tab-group-label-hover-highlight::after {
+    rotate: 0deg;
+  }
+
+  .tab-group-line {
+    background-color: var(--lumen-edge);
+  }
+
+  &[movingtab] .tabbrowser-tab:is([dragtarget], [multiselected][selected]) > .tab-stack > .tab-content {
+    opacity: 0.55;
+  }
+
+  &[movingtab] tab-group[dragover-groupTarget] > .tab-group-label-container > .tab-group-label-hover-highlight,
+  tab-group > .tab-group-label-container[dragover-groupTarget] > .tab-group-label-hover-highlight {
+    background-color: var(--lumen-selected);
+    outline: 2px solid var(--lumen-focus);
+    outline-offset: -2px;
+  }
+}
+
+#lumen-space-switcher > .lumen-space-btn {
+  transition:
+    scale var(--lumen-t) var(--lumen-ease),
+    background-color var(--lumen-t-fast) var(--lumen-ease);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Geteilte Ansicht: zwei Blaetter im selben Rahmen, das aktive traegt einen Ring in Akzentfarbe */
+#tabbrowser-tabbox #tabbrowser-tabpanels[splitview] {
+  > .split-view-panel.split-view-panel-active {
+    margin: 4px;
+  }
+
+  > .split-view-panel[column="0"] {
+    margin-inline-end: 0;
+  }
+
+  > .split-view-panel[column="1"] {
+    margin-inline-start: 0;
+  }
+
+  .split-view-panel > .browserContainer {
+    border-radius: var(--lumen-radius);
+    outline: 1px solid var(--lumen-edge);
+    outline-offset: 0;
+  }
+
+  .split-view-panel.deck-selected > .browserContainer {
+    outline: 2px solid var(--lumen-accent);
+    outline-offset: 0;
+  }
+
+  > .split-view-splitter {
+    width: var(--lumen-pad);
+    margin-inline: 0;
+    border-radius: 8px;
+    transition: background-color var(--lumen-t) var(--lumen-ease);
+
+    &:hover {
+      background-color: var(--lumen-hover);
+    }
+  }
+
+  :root[inDOMFullscreen] & > .split-view-panel-active.deck-selected {
+    margin: 0;
+
+    > .browserContainer {
+      border-radius: 0;
+      outline: none;
+    }
+  }
+}
+
+/* Tab-Vorschau: Titel wie eine Zeile, Bild als eine Flaeche ohne Rahmen */
+#tab-preview-panel {
+  color: var(--lumen-text);
+
+  .tab-preview-content-main {
+    padding: var(--lumen-pad);
+    gap: var(--lumen-pad);
+  }
+
+  .tab-preview-text-container {
+    margin: 4px 6px 0;
+  }
+
+  .tab-preview-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lumen-text);
+  }
+
+  .tab-preview-uri,
+  .tab-preview-pid-activeness {
+    font-size: 12px;
+    color: var(--lumen-text-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tab-preview-thumbnail-container {
+    width: 268px;
+    border: 0;
+    border-radius: var(--lumen-radius);
+    background-color: var(--lumen-field);
+  }
+}
+
+/* Download-Zeile: steht nur da, solange ein neuer Download laeuft oder fertig ist */
+#lumen-download-row {
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--lumen-row-h);
+  margin: 4px 9px 0;
+  padding-inline: 6px 5px;
+  border-radius: var(--lumen-radius);
+  background-color: var(--lumen-field);
+  color: var(--lumen-text);
+  font-size: 14px;
+  cursor: default;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover {
+    background-color: var(--lumen-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lumen-focus);
+    outline-offset: -2px;
+  }
+
+  > .lumen-download-icon {
+    width: 22px;
+    height: 22px;
+    flex: none;
+
+    > image {
+      width: 16px;
+      height: 16px;
+      -moz-context-properties: fill;
+      fill: currentColor;
+    }
+  }
+
+  > .lumen-download-name {
+    min-width: 0;
+    margin: 0;
+  }
+
+  > .lumen-download-meta {
+    flex: none;
+    margin: 0;
+    font-size: 12px;
+    color: var(--lumen-text-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  > :is(.lumen-download-close, .lumen-download-folder) {
+    appearance: none;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border-radius: 8px;
+    display: none;
+    justify-content: center;
+    color: var(--lumen-text-2);
+    list-style-image: url("chrome://browser/skin/lumen/icons/x.svg");
+    -moz-context-properties: fill, stroke;
+    fill: currentColor;
+    stroke: currentColor;
+
+    > .toolbarbutton-icon {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+    }
+
+    > .toolbarbutton-text {
+      display: none;
+    }
+
+    &:hover {
+      color: var(--lumen-text);
+      background-color: var(--lumen-hover);
+    }
+  }
+
+  > .lumen-download-folder {
+    list-style-image: url("chrome://browser/skin/lumen/icons/folder.svg");
+  }
+
+  &:is(:hover, :focus-visible):is([lunera-download="done"], [lunera-download="failed"], [lunera-download="paused"]) > :is(.lumen-download-close, .lumen-download-folder:not([hidden])) {
+    display: flex;
+  }
+
+  &:is(:hover, :focus-visible):is([lunera-download="done"], [lunera-download="failed"], [lunera-download="paused"]) > .lumen-download-meta:not([hidden]) {
+    display: none;
+  }
+}
+
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) ~ #lumen-download-row,
+#nav-bar-customization-target > #lumen-download-row {
+  justify-content: center;
+  padding-inline: 0;
+
+  &:not(:hover) {
+    background-color: transparent;
+  }
+
+  > :not(.lumen-download-icon) {
+    display: none !important;
+  }
+}
+
+#nav-bar-customization-target > #lumen-download-row {
+  box-sizing: border-box;
+  width: 36px;
+  margin-block: 0;
+  margin-inline-end: 0;
+  align-self: center;
+
+  :root[customizing] & {
+    display: none;
+  }
+}
+
+/* Stand des Ladens: ein Ring um das Zeichen, an der Zeile und am eigenen Download-Knopf gleich */
+[lunera-download] > .lumen-download-icon,
+#downloads-button[lunera-download] #downloads-indicator-anchor {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+
+[lunera-download] > .lumen-download-icon > image,
+#downloads-button[lunera-download] #downloads-indicator-icon {
+  visibility: visible !important;
+  list-style-image: url("chrome://browser/skin/lumen/icons/download.svg");
+  fill: currentColor !important;
+}
+
+[lunera-download="done"] > .lumen-download-icon > image,
+#downloads-button[lunera-download="done"] #downloads-indicator-icon {
+  list-style-image: url("chrome://browser/skin/lumen/icons/check.svg");
+}
+
+[lunera-download="failed"] > .lumen-download-icon > image,
+#downloads-button[lunera-download="failed"] #downloads-indicator-icon {
+  list-style-image: url("chrome://browser/skin/lumen/icons/warn.svg");
+}
+
+[lunera-download="paused"] > .lumen-download-icon > image,
+#downloads-button[lunera-download="paused"] #downloads-indicator-icon {
+  list-style-image: url("chrome://browser/skin/lumen/icons/pause.svg");
+}
+
+:is([lunera-download="running"], [lunera-download="unknown"], [lunera-download="paused"]) > .lumen-download-icon > image,
+#downloads-button:is([lunera-download="running"], [lunera-download="unknown"], [lunera-download="paused"]) #downloads-indicator-icon {
+  width: 12px;
+  height: 12px;
+}
+
+#downloads-button[lunera-download] .toolbarbutton-animatable-box {
+  display: none !important;
+}
+
+:is([lunera-download="running"], [lunera-download="unknown"], [lunera-download="paused"]) > .lumen-download-icon::before,
+#downloads-button:is([lunera-download="running"], [lunera-download="unknown"], [lunera-download="paused"]) #downloads-indicator-anchor::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px;
+  border-radius: 50%;
+  background: conic-gradient(var(--lumen-accent) calc(max(var(--lunera-p), 3) * 1%), color-mix(in srgb, currentColor 18%, transparent) 0);
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  pointer-events: none;
+}
+
+[lunera-download="unknown"] > .lumen-download-icon::before,
+#downloads-button[lunera-download="unknown"] #downloads-indicator-anchor::before {
+  background: repeating-conic-gradient(var(--lumen-accent) 0 30deg, transparent 0 60deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [lunera-download="unknown"] > .lumen-download-icon::before,
+  #downloads-button[lunera-download="unknown"] #downloads-indicator-anchor::before {
+    background: conic-gradient(var(--lumen-accent) 25%, color-mix(in srgb, currentColor 18%, transparent) 0);
+    animation: lunera-download-spin 1.2s linear infinite;
+  }
+}
+
+@keyframes lunera-download-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Download-Fenster am Knopf (falls er in die Leiste gelegt wird): Zeilen wie in der Bibliothek */
+#downloadsPanel {
+  color: var(--lumen-text);
+
+  #downloadsListBox > richlistitem {
+    border-radius: var(--lumen-radius);
+  }
+
+  .downloadTarget {
+    font-size: 14px;
+  }
+
+  .downloadDetails {
+    font-size: 12px;
+    color: var(--lumen-text-2);
+    opacity: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .downloadButton {
+    border-radius: 8px;
+  }
+
+  #downloadsHistory {
+    font-size: 14px;
+  }
+}
+
+/* Dialoge: schwebende Ebene in Oberflaechenfarbe, der Inhalt darunter bleibt lesbar */
+.dialogBox:not(.spotlightBox) {
+  border-radius: 14px;
+  outline: 1px solid var(--lumen-edge);
+  box-shadow: 0 12px 36px var(--lumen-shadow);
+  background-color: var(--lumen-surface-strong);
+}
+
+.dialogOverlay[topmost="true"]:not([hideContent="true"]),
+#window-modal-dialog::backdrop {
+  background-color: light-dark(rgba(20, 26, 32, 0.28), rgba(0, 0, 0, 0.45));
+}

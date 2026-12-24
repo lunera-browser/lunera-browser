@@ -13,6 +13,7 @@ import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
 import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
 
 const lazy = XPCOMUtils.declareLazy({
+  LuneraStrings: "chrome://browser/content/LuneraStrings.sys.mjs",
   ConsoleAPI: "resource://gre/modules/Console.sys.mjs",
   PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
   SchemaRoot: "resource://gre/modules/Schemas.sys.mjs",
@@ -2210,7 +2211,7 @@ LocaleData.prototype = {
   },
 
   get uiLocale() {
-    return Services.locale.appLocaleAsBCP47;
+    return lazy.LuneraStrings.languageTag();
   },
 
   get availableLocales() {
@@ -2690,6 +2691,22 @@ class EventManager {
     }
   }
 
+  // Lunera: Aendert ein Update die Parameter eines Lauschers, passt der vorgemerkte nicht mehr dazu.
+  // Seine angehaltenen Anfragen gehen an den neuen, statt spaeter ungeprueft freigegeben zu werden.
+  static _adoptPendingEvents(extension, module, event, fire) {
+    if (!extension.updateReason) {
+      return;
+    }
+    const entry = extension.persistentListeners?.get(module).get(event);
+    for (const { listeners } of entry?.values() ?? []) {
+      for (const { primed } of listeners) {
+        for (const evt of primed?.pendingEvents.splice(0) ?? []) {
+          evt.resolve(fire.async(...evt.args));
+        }
+      }
+    }
+  }
+
   // Record the fact that there is a listener for the given event in
   // the given extension.  `args` is an Array containing any extra
   // arguments that were passed to addListener().
@@ -2905,6 +2922,9 @@ class EventManager {
 
     if (!unregister) {
       unregister = this.register(fire, ...args);
+      if (this.canPersistEvents && module === "webRequest") {
+        EventManager._adoptPendingEvents(extension, module, event, fire);
+      }
     }
 
     this.unregister.set(callback, unregister);
