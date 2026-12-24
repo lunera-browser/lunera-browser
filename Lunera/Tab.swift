@@ -117,6 +117,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     w.uiDelegate = self
     w.allowsBackForwardNavigationGestures = true
     w.isFindInteractionEnabled = true
+    // Statt des Hakens laesst sich die Tastatur nach unten wegziehen.
+    w.scrollView.keyboardDismissMode = .interactive
     if desktop { w.customUserAgent = Browser.desktopAgent }
     w.isOpaque = false
     w.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? Palette.of(.sturm).bgPair.dark.ui : .white }

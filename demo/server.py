@@ -25,6 +25,12 @@ i{position:absolute;top:0;left:0;width:1px;height:calc(100vh + 60px)}</style>
 # Dieselbe Seite bis zum Bildschirmrand, unten ein roter Streifen. Einmal mit Abstand fuer die sichere Zone, einmal ohne.
 COVER = INPUT.replace("<i></i>", "<u></u><script>setInterval(()=>{document.getElementById('z').textContent='Zone '+Math.round(document.querySelector('u').getBoundingClientRect().height)},300)</script>") \
     .replace("<p id=t>", "<p id=z>Zone</p><p id=t>").replace("<style>", "<meta name=viewport content='width=device-width,viewport-fit=cover'><style>main::after{content:'';position:fixed;left:0;right:0;bottom:0;height:24px;background:#e61a1a}u{position:absolute;top:0;width:1px;height:env(safe-area-inset-bottom)}")
+# Chat wie duck.ai: Das Feld mit Knoepfen darunter setzt sich selbst direkt ueber die Tastatur.
+BOX = """<meta name=viewport content='width=device-width,viewport-fit=cover'><style>html,body{background:#111;color:#eee;margin:0;padding:0;max-width:none;height:100%;overflow:hidden}
+main{padding:0 20px}form{position:fixed;left:12px;right:12px;bottom:0;margin-bottom:calc(12px + env(safe-area-inset-bottom));background:#333;border-radius:24px;padding:16px}form.auf{margin-bottom:12px}
+textarea{display:block;width:100%;box-sizing:border-box;height:52px;font:inherit;background:none;color:#fff;border:0;outline:0;resize:none}form button{margin:8px 0 0;height:40px}</style>
+<main><h1>Chatfeld</h1><p id=t>Noch nichts</p></main><form onsubmit="return false"><textarea aria-label="Nachricht" oninput="document.getElementById('t').textContent='Text '+this.value"></textarea><button type=button onclick="document.getElementById('t').textContent='Gesendet'">Senden</button></form>
+<script>const v=visualViewport,f=document.querySelector('form'),go=()=>{const k=innerHeight-v.height-v.offsetTop,a=v.height<innerHeight-100;f.className=a?'auf':'';f.style.bottom=(a?k:0)+'px'};v.onresize=v.onscroll=go;go()</script>"""
 FOOT = """<style>html,body{background:#111;color:#eee;margin:0;padding:0;max-width:none}
 div{height:calc(100dvh - 60px);overflow:hidden}p{margin:0;padding:0 20px;height:40px;line-height:40px}main{padding-bottom:80px}
 footer{position:fixed;left:0;right:0;bottom:0;height:60px;background:#444}footer button{margin:0;height:60px;width:100%}</style>
@@ -61,6 +67,7 @@ PAGES = {
     "/chat-vh": ("Chat", CHAT.replace("HOCH", "100vh")),
     # Eingabefeld fest am unteren Rand. Das Dokument ist 60 Punkte hoeher als sein Inhalt und weiss, der Inhalt dunkel.
     "/eingabe": ("Eingabe", INPUT),
+    "/chatfeld": ("Chatfeld", BOX),
     # Feste Leiste ueber dem Ende einer Seite, die nur wenig hoeher ist als der freie Platz. Die letzte Zeile muss sich darueber schieben lassen.
     "/fuss": ("Fuss", FOOT),
     "/cover": ("Cover", COVER.replace("bottom:12px", "bottom:calc(12px + env(safe-area-inset-bottom))")),

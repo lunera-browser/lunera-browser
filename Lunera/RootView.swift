@@ -394,6 +394,12 @@ final class PageView: WKWebView {
     return e
   }
 
+  // Die Pfeile und der Haken von iOS schweben seit iOS 26 ueber der Seite. Keine Seite weiss davon, sie laegen mitten auf dem Eingabefeld.
+  override var inputAccessoryView: UIView? {
+    if #available(iOS 26.0, *) { return nil }
+    return super.inputAccessoryView
+  }
+
   // Neue Groesse oder neue Raender.
   var moved: () -> Void = {}
 

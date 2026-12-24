@@ -1317,6 +1317,8 @@ final class AppTests: XCTestCase {
       input.typeText("a")
       need(text("Text " + typed))
       shot(tag + "-" + name + "-tastatur")
+      XCTAssertTrue(input.isHittable, "Bei offener Tastatur liegt etwas auf dem Feld, \(name)")
+      free(input.frame, name)
       // Absenden schliesst die Tastatur. Erst danach ist der Knopf oben sicher zu sehen.
       input.typeText("\n")
       _ = app.keyboards.firstMatch.waitForNonExistence(timeout: 5)
@@ -1324,6 +1326,37 @@ final class AppTests: XCTestCase {
       smooth(name + ", Tastatur zu, Farbe gewechselt")
       shot(tag + "-" + name + "-danach")
     }
+  }
+
+  // Ueber der Tastatur schwebt keine Leiste von iOS, und das Feld wird von ihr nicht angeschnitten.
+  private func free(_ frame: CGRect, _ what: String, line: UInt = #line) {
+    XCTAssertFalse(app.toolbars.buttons.firstMatch.exists, "Leiste von iOS ueber der Tastatur, \(what)", line: line)
+    let keys = app.keyboards.firstMatch
+    guard keys.exists else { return XCTFail("Keine Tastatur, \(what)", line: line) }
+    print("Ladezeit: Tastatur \(what), Feld \(frame), Tasten \(keys.frame)")
+    XCTAssertLessThanOrEqual(frame.maxY, keys.frame.minY + 1, "Tastatur verdeckt das Feld, \(what)", line: line)
+  }
+
+  // Chatfeld mit Knoepfen darunter: Beim Tippen ist alles frei, der Knopf geht, und die Tastatur laesst sich schliessen.
+  func testChatfeld() {
+    let pad = UIDevice.current.userInterfaceIdiom == .pad
+    start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner", "LUNERA_LOOK": "dark"])
+    type(base + "/chatfeld")
+    need(text("Noch nichts"), 60)
+    let input = need(app.webViews.textViews.firstMatch), send = need(app.webViews.buttons["Senden"])
+    XCTAssertLessThanOrEqual(send.frame.maxY, need(app.buttons["adressfeld"]).frame.minY - 18, "Knopf liegt hinter der Leiste")
+    input.tap()
+    input.typeText("Hallo")
+    need(text("Text Hallo"))
+    Thread.sleep(forTimeInterval: 1.5)
+    shot(pad ? "pad-chatfeld-tastatur" : "chatfeld-tastatur")
+    XCTAssertTrue(input.isHittable, "Auf dem Feld liegt etwas")
+    free(send.frame, "Chatfeld")
+    send.tap()
+    need(text("Gesendet"))
+    app.webViews.staticTexts["Chatfeld"].firstMatch.tap()
+    XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "Tastatur bleibt offen")
+    shot(pad ? "pad-chatfeld" : "chatfeld")
   }
 
   // Was eine Seite selbst verdeckt, bleibt durch Schieben erreichbar.
@@ -1442,6 +1475,14 @@ final class AppTests: XCTestCase {
     let last = colours(points)
     XCTAssertLessThanOrEqual(apart(last), 0.06, "Rand hat eine andere Farbe als die Seite")
     XCTAssertLessThanOrEqual(off, 1, "Rand war beim Laden zu sehen")
+    // Nur tippen, nichts abschicken.
+    let input = app.webViews.textViews.firstMatch
+    guard input.waitForExistence(timeout: 10), input.isHittable else { return print("Ladezeit: duck.ai ohne Eingabefeld") }
+    input.tap()
+    input.typeText("Hallo")
+    Thread.sleep(forTimeInterval: 2)
+    shot(pad ? "pad-duck-tastatur" : "duck-tastatur")
+    free(input.frame, "duck.ai")
   }
 
   // Startseite, Glas ueber der bunten Seite, Einklappen.
