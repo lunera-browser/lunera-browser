@@ -513,10 +513,9 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(a.cgImage?.height, 90 * 18)
     for p in Tint.allCases.map({ Palette.of($0) }) + [Palette.privat] {
       for dark in [false, true] {
-        let f = p.mosaic(dark: dark), t = p.textPair.value(dark: dark)
-        XCTAssertGreaterThanOrEqual(f, 0.5, "Mosaik kaum zu sehen")
+        let t = p.textPair.value(dark: dark)
         for g in Palette.steps([p.bgPair, p.fadePair ?? p.bgPair]) {
-          XCTAssertGreaterThanOrEqual(t.contrast(Palette.mixed(g.value(dark: dark), p.accentPair.value(dark: dark), Mosaic.most * f)), 4.5)
+          XCTAssertGreaterThanOrEqual(t.contrast(Palette.mixed(g.value(dark: dark), p.accentPair.value(dark: dark), Mosaic.most)), 4.5)
         }
       }
     }
@@ -686,6 +685,8 @@ final class CoreTests: XCTestCase {
         for g in Palette.steps([p.bgPair, end]) {
           for c in [p.textPair, p.text2Pair, p.text3Pair] { XCTAssertGreaterThanOrEqual(c.value(dark: dark).contrast(g.value(dark: dark)), 4.5, "\(t) dark=\(dark)") }
         }
+        let face = p.surfacePair.value(dark: dark)
+        XCTAssertGreaterThan(p.textPair.value(dark: dark).contrast(face), p.text2Pair.value(dark: dark).contrast(face) + 1, "Nebentext tritt nicht zurueck, \(t) dark=\(dark)")
         XCTAssertGreaterThanOrEqual(p.text2Pair.value(dark: dark).contrast(p.raisedPair.value(dark: dark)), 4.5, "\(t) aktiv dark=\(dark)")
         XCTAssertGreaterThanOrEqual(p.seamPair.value(dark: dark).contrast(end.value(dark: dark)), 1.3, "Linie \(t) dark=\(dark)")
       }

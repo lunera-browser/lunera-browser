@@ -181,7 +181,6 @@ struct Waves: View {
 // Vier Bahnen aus kleinen Kacheln, unten rechts. Das Bild wird je Groesse einmal gezeichnet und dann behalten.
 struct Stripes: View {
   @Environment(\.palette) private var p
-  @Environment(\.colorScheme) private var scheme
   @Environment(\.displayScale) private var scale
   // So hoch steht unten die Leiste, ohne sie laeuft das Muster ueber den Rand hinaus.
   var bar: CGFloat?
@@ -192,7 +191,6 @@ struct Stripes: View {
       if m.cell > 0 {
         Image(uiImage: Mosaic.image(cell: m.cell, scale: scale)).renderingMode(.template)
           .foregroundStyle(p.accent)
-          .opacity(p.mosaic(dark: scheme == .dark))
           .offset(x: m.origin.x, y: m.origin.y)
       }
     }
