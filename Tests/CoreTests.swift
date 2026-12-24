@@ -471,19 +471,17 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(Address.title(nil, URL(string: "http://localhost:8080/")), "localhost:8080")
   }
 
-  // Streifen sind nur bei neuen Installationen die Vorgabe, eine eigene Wahl bleibt.
+  // Ohne eigene Wahl gibt es Streifen, neu wie nach einem Update. Eine eigene Wahl bleibt.
   func testHintergrundWahl() {
     XCTAssertEqual(Backdrop.allCases, [.stripes, .stars, .waves, .plain])
     let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
     defer { d.removePersistentDomain(forName: name) }
-    XCTAssertEqual(Settings(store: d).backdrop, .stars)
-    XCTAssertEqual(Settings(store: d, fresh: true).backdrop, .stars, "Ein schon gemerkter Hintergrund aendert sich")
-    d.removePersistentDomain(forName: name)
-    XCTAssertEqual(Settings(store: d, fresh: true).backdrop, .stripes)
     XCTAssertEqual(Settings(store: d).backdrop, .stripes)
+    XCTAssertEqual(Settings(store: d, fresh: true).backdrop, .stripes)
+    XCTAssertNil(d.string(forKey: "backdrop"), "Die Vorgabe gilt sonst als eigene Wahl")
     for b in Backdrop.allCases {
       Settings(store: d).backdrop = b
-      XCTAssertEqual(Settings(store: d, fresh: true).backdrop, b)
+      XCTAssertEqual(Settings(store: d).backdrop, b)
     }
   }
 
@@ -494,7 +492,7 @@ final class CoreTests: XCTestCase {
       let n = level.split(separator: " ").compactMap { Int($0) }
       XCTAssertTrue(!n.isEmpty && n.count % 3 == 0)
       for i in stride(from: 0, to: n.count - 2, by: 3) {
-        XCTAssertTrue((Mosaic.first..<Mosaic.columns).contains(n[i]) && (0..<86).contains(n[i + 1]) && (40...90).contains(n[i + 2]))
+        XCTAssertTrue((Mosaic.first..<Mosaic.columns).contains(n[i]) && (0..<Mosaic.rows).contains(n[i + 1]) && (40...90).contains(n[i + 2]))
       }
     }
     for (size, bar, scale) in [(CGSize(width: 402, height: 874), 122, 3), (CGSize(width: 320, height: 568), 100, 2), (CGSize(width: 874, height: 402), 94, 3),
@@ -509,11 +507,11 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(Mosaic(size: .zero, bar: 122, scale: 3).cell, 0)
     let a = Mosaic.image(cell: 18, scale: 3)
     XCTAssertTrue(a === Mosaic.image(cell: 18, scale: 3), "Das Bild wird jedes Mal neu gezeichnet")
-    XCTAssertEqual(a.cgImage?.width, 55 * 18)
-    XCTAssertEqual(a.cgImage?.height, 90 * 18)
+    XCTAssertEqual(a.cgImage?.width, 49 * 18)
+    XCTAssertEqual(a.cgImage?.height, 80 * 18)
     for p in Tint.allCases.map({ Palette.of($0) }) + [Palette.privat] {
       for dark in [false, true] {
-        let t = p.textPair.value(dark: dark)
+        let t = p.text2Pair.value(dark: dark)
         for g in Palette.steps([p.bgPair, p.fadePair ?? p.bgPair]) {
           XCTAssertGreaterThanOrEqual(t.contrast(Palette.mixed(g.value(dark: dark), p.accentPair.value(dark: dark), Mosaic.most)), 4.5)
         }

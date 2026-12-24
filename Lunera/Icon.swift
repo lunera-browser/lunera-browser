@@ -178,7 +178,7 @@ struct Waves: View {
   }
 }
 
-// Vier Bahnen aus kleinen Kacheln, unten rechts. Das Bild wird je Groesse einmal gezeichnet und dann behalten.
+// Drei zarte Bahnen aus kleinen Kacheln, unten rechts. Das Bild wird je Groesse einmal gezeichnet und dann behalten.
 struct Stripes: View {
   @Environment(\.palette) private var p
   @Environment(\.displayScale) private var scale
@@ -201,9 +201,9 @@ struct Stripes: View {
 }
 
 struct Mosaic {
-  // Vorlage: 1400 auf 900 in Kacheln zu 10. Links von Spalte 85 ist sie leer.
-  static let first = 85, columns = 140, rows = 90, foot: CGFloat = 860
-  static let step = 0.034, most = 0.34
+  // Vorlage: 1400 auf 900 in Kacheln zu 10. Links von Spalte 91 und unter 800 ist sie leer.
+  static let first = 91, columns = 140, rows = 80, foot: CGFloat = 800
+  static let step = 0.016, most = 0.16
 
   // Kante einer Kachel in Pixeln, immer ganz, damit alle gleich scharf sind.
   let cell: Int

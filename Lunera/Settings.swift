@@ -102,10 +102,8 @@ enum TabLook: String, CaseIterable { case list, images }
 enum Backdrop: String, CaseIterable {
   case stripes, stars, waves, plain
 
-  // Neu beginnt Lunera mit den Streifen. Wer es schon hat und nie gewaehlt hat, behaelt die Sterne.
-  static func read(_ saved: String?, fresh: Bool) -> Backdrop {
-    saved.flatMap(Backdrop.init(rawValue:)) ?? (fresh ? .stripes : .stars)
-  }
+  // Gemerkt ist nur, was jemand selbst gewaehlt hat. Alle anderen sehen die Streifen, auch nach einem Update.
+  static func read(_ saved: String?) -> Backdrop { saved.flatMap(Backdrop.init(rawValue:)) ?? .stripes }
 }
 
 @MainActor
@@ -157,9 +155,7 @@ final class Settings: ObservableObject {
     let own = saved.isEmpty ? [first] : Array(saved)
     ownColors = own
     Palette.take(own)
-    let ground = Backdrop.read(store.string(forKey: "backdrop"), fresh: fresh)
-    backdrop = ground
-    store.set(ground.rawValue, forKey: "backdrop")
+    backdrop = Backdrop.read(store.string(forKey: "backdrop"))
     lang = Lang(rawValue: store.string(forKey: "lang") ?? "") ?? .auto
     let search = Engine(rawValue: store.string(forKey: "engine") ?? "") ?? .duckduckgo
     engine = search

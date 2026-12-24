@@ -682,8 +682,8 @@ struct StartScreen: View {
     .frame(maxWidth: .infinity, minHeight: size.height)
   }
 
-  // Auf dem Mosaik und auf hellen Sternen braucht kleine Schrift die volle Textfarbe.
-  private var ink: Color { s.backdrop == .stripes || s.backdrop == .stars ? p.text : p.text2 }
+  // Auf hellen Sternen braucht kleine Schrift die volle Textfarbe.
+  private var ink: Color { s.backdrop == .stars ? p.text : p.text2 }
 
   // Kurve in der linken Ecke: Ab dieser Breite haben Leiste und Bogen nebeneinander Platz.
   private func apart(_ size: CGSize) -> Bool { corner == .left && size.width >= 984 }
