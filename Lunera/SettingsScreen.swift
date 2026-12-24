@@ -21,7 +21,7 @@ struct SettingsScreen: View {
             label(s.t("Hell oder dunkel", "Light or dark"))
             Segments(options: [(.auto, s.t("Automatisch", "Automatic")), (.light, s.t("Hell", "Light")), (.dark, s.t("Dunkel", "Dark"))], value: $s.look)
             label(s.t("Farbton", "Color")).padding(.top, 8)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 8)], spacing: 8) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 90), spacing: 8)], spacing: 8) {
               ForEach(Tint.allCases, id: \.self) { swatch($0) }
             }
             if s.tint == .eigene { OwnColors() }
