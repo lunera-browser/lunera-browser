@@ -207,7 +207,7 @@ private struct MacPage: View {
         UIAction(title: store.bookmark(for: url) != nil ? s.t("Lesezeichen entfernen", "Remove bookmark") : s.t("Lesezeichen hinzufügen", "Add bookmark")) { _ in
           store.toggleBookmark(url, title: tab.title)
         },
-        UIAction(title: s.t("Auf der Seite suchen", "Find on page")) { _ in tab.find() },
+        UIAction(title: s.t("Auf der Seite suchen", "Find in page")) { _ in tab.find() },
       ]
       if s.blockAds || s.blockTrackers {
         let allowed = browser.isAllowed(url, in: tab)

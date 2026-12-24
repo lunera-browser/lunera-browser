@@ -22,7 +22,7 @@ struct MenuSheet: View {
 
   private var height: CGFloat {
     guard let tab = browser.current, tab.url != nil else { return browser.isPrivate ? 366 : 318 }
-    return 626 + 48 * CGFloat([size.narrow, steps && tab.canGoBack, steps && tab.canGoForward, offersTab].filter { $0 }.count)
+    return 674 + 48 * CGFloat([size.narrow, steps && tab.canGoBack, steps && tab.canGoForward, offersTab].filter { $0 }.count)
   }
 
   var body: some View {
@@ -45,7 +45,8 @@ struct MenuSheet: View {
             if let tile { store.removeShortcut(tile.id) } else { store.saveShortcut(Bookmark(url: url, title: tab.title)) }
           }
           row("upload", s.t("Seite teilen", "Share page"), after: true) { browser.share(url) }
-          row("search", s.t("Auf der Seite suchen", "Find on page"), after: true) { tab.find() }
+          row("print", s.t("Drucken", "Print"), after: true) { tab.print() }
+          row("search", s.t("Auf der Seite suchen", "Find in page"), after: true) { tab.find() }
           row("monitor", tab.desktop ? s.t("Mobile Ansicht", "Mobile site") : s.t("Computer-Ansicht", "Desktop site")) {
             tab.setDesktop(!tab.desktop)
           }
@@ -59,7 +60,7 @@ struct MenuSheet: View {
         Hairline().padding(.horizontal, 12).padding(.vertical, 8)
         row("bookmark", s.t("Lesezeichen", "Bookmarks"), id: "m-lesezeichen") { go(.bookmarks) }
         row("history", s.t("Verlauf", "History"), id: "m-verlauf") { go(.history) }
-        row("download", "Downloads", id: "m-downloads") { go(.downloads) }
+        row("download", s.t("Downloads", "Downloads"), id: "m-downloads") { go(.downloads) }
         row("settings", s.t("Einstellungen", "Settings"), id: "m-einstellungen") { go(.settings) }
       }
       .padding(.horizontal, 8).padding(.top, padMenu == nil ? 20 : 8).padding(.bottom, 8)

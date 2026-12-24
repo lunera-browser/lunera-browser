@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Weby mohou používat fotoaparát jen s tvým povolením, například pro fotky nebo videohovory.";
+"NSMicrophoneUsageDescription" = "Weby mohou používat mikrofon jen s tvým povolením, například pro hovory.";
+"NSLocationWhenInUseUsageDescription" = "Weby mohou používat tvou polohu jen s tvým povolením, například pro mapy.";
+"NSPhotoLibraryAddUsageDescription" = "Aby Lunera mohla ukládat obrázky z webů do tvých fotek.";

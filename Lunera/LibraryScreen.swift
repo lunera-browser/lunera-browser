@@ -67,7 +67,7 @@ struct LibraryScreen: View {
   var body: some View {
     VStack(spacing: 0) {
       HStack(spacing: 0) {
-        Segments(options: [(.history, s.t("Verlauf", "History")), (.bookmarks, s.t("Lesezeichen", "Bookmarks")), (.downloads, "Downloads")], value: $part)
+        Segments(options: [(.history, s.t("Verlauf", "History")), (.bookmarks, s.t("Lesezeichen", "Bookmarks")), (.downloads, s.t("Downloads", "Downloads"))], value: $part)
         if part == .history, !store.history.isEmpty {
           IconButton("trash", s.t("Verlauf löschen", "Clear history"), glass: true) { asking = true }
         }
@@ -83,6 +83,7 @@ struct LibraryScreen: View {
     .confirmationDialog(s.t("Verlauf löschen", "Clear history"), isPresented: $asking, titleVisibility: .visible) {
       Button(s.t("Letzte Stunde", "Last hour"), role: .destructive) { store.clearHistory(since: Date().addingTimeInterval(-3600)) }
       Button(s.t("Heute", "Today"), role: .destructive) { store.clearHistory(since: Calendar.current.startOfDay(for: Date())) }
+      Button(s.t("Letzte 7 Tage", "Last 7 days"), role: .destructive) { store.clearHistory(since: Date().addingTimeInterval(-7 * 86400)) }
       Button(s.t("Alles", "Everything"), role: .destructive) { store.clearHistory(since: nil) }
       Button(s.t("Abbrechen", "Cancel"), role: .cancel) {}
     }
@@ -95,7 +96,7 @@ struct LibraryScreen: View {
     case .history:
       let list = days
       if list.isEmpty {
-        Empty(query.isEmpty ? s.t("Kein Verlauf.", "No history.") : s.t("Nichts gefunden.", "Nothing found."))
+        Empty(query.isEmpty ? s.t("Kein Verlauf", "No history") : s.t("Nichts gefunden", "Nothing found"))
       } else {
         List {
           ForEach(list) { d in
@@ -114,7 +115,7 @@ struct LibraryScreen: View {
     case .bookmarks:
       let list = marks
       if list.isEmpty {
-        Empty(query.isEmpty ? s.t("Keine Lesezeichen.", "No bookmarks.") : s.t("Nichts gefunden.", "Nothing found."))
+        Empty(query.isEmpty ? s.t("Keine Lesezeichen", "No bookmarks") : s.t("Nichts gefunden", "Nothing found"))
       } else {
         List {
           ForEach(list) { b in
@@ -131,7 +132,7 @@ struct LibraryScreen: View {
     case .downloads:
       let list = files, jobs = query.isEmpty ? downloads.jobs : []
       if list.isEmpty, jobs.isEmpty {
-        Empty(query.isEmpty ? s.t("Keine Downloads.", "No downloads.") : s.t("Nichts gefunden.", "Nothing found."))
+        Empty(query.isEmpty ? s.t("Keine Downloads", "No downloads") : s.t("Nichts gefunden", "Nothing found"))
       } else {
         List {
           ForEach(jobs) { j in
@@ -270,7 +271,7 @@ struct BookmarkEditor: View {
         .padding(.horizontal, 8).padding(.top, 16)
       ScrollView {
         VStack(spacing: 16) {
-          field(save == nil ? s.t("Titel", "Title") : "Name", $title)
+          field(save == nil ? s.t("Titel", "Title") : s.t("Name", "Name"), $title)
           field(s.t("Adresse", "Address"), $address).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
           Button {
             guard let url else { return }

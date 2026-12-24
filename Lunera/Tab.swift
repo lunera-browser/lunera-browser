@@ -145,7 +145,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   // Nach unten lesen schiebt die Leisten weg, zurueckwischen holt sie wieder.
   private func scrolled() {
     guard let scroll = view?.scrollView else { return }
-    let on = browser.settings.hideBars && !Pad.on && !UIAccessibility.isVoiceOverRunning && failure == nil
+    let on = browser.settings.hideBars && !Pad.on && !UIAccessibility.isVoiceOverRunning && !UIAccessibility.isSwitchControlRunning && failure == nil
     if !on { return showBars() }
     let top: CGFloat = -scroll.adjustedContentInset.top
     let end: CGFloat = scroll.contentSize.height + scroll.adjustedContentInset.bottom - scroll.bounds.height
@@ -283,7 +283,9 @@ final class Tab: NSObject, ObservableObject, Identifiable {
 
   func retreat() {
     failure = nil
-    if let w = view, let u = w.url, u != Tab.blank, w.backForwardList.currentItem != nil {
+    // Kam sie erst beim Neuladen auf die Liste, steht sie selbst noch darunter.
+    if let w = view, browser.safety.warns(w.url), w.canGoBack { w.goBack(); return }
+    if let w = view, let u = w.url, u != Tab.blank, w.backForwardList.currentItem != nil, !browser.safety.warns(u) {
       url = u
       title = w.title ?? ""
     } else {
@@ -337,9 +339,9 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     page.addPrintFormatter(w.viewPrintFormatter(), startingAtPageAt: 0)
     c.printPageRenderer = page
     if Pad.on, let top = Browser.topController()?.view {
-      c.present(from: CGRect(x: top.bounds.midX, y: top.bounds.midY, width: 1, height: 1), in: top, animated: true)
+      c.present(from: CGRect(x: top.bounds.midX, y: top.bounds.midY, width: 1, height: 1), in: top, animated: true, completionHandler: nil)
     } else {
-      c.present(animated: true)
+      c.present(animated: true, completionHandler: nil)
     }
   }
 

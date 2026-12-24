@@ -11,6 +11,7 @@ struct RootView: View {
   @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
   @EnvironmentObject private var downloads: Downloads
+  @EnvironmentObject private var news: News
   @Environment(\.horizontalSizeClass) private var width
   @Environment(\.accessibilityReduceMotion) private var still
   @State private var panel: Panel?
@@ -128,7 +129,7 @@ struct RootView: View {
     let padMenu: PadMenu? = layout == .phone ? nil
       : PadMenu(open: $menuOpen, go: { n in next = n; atOnce { menuOpen = false } }, gone: menuGone)
     ZStack {
-      p.bg.ignoresSafeArea()
+      Ground(palette: p).ignoresSafeArea()
       if let tab = browser.current {
         TabScreen(tab: tab, layout: layout, side: sideWidth, panel: panelWidth, drip: drip, covered: open || (layout == .corner && searching), searching: searching,
                   search: { searching = true }, tabs: layout.header ? toggle : overview, menu: menu)
@@ -236,6 +237,11 @@ struct RootView: View {
           NoticeBar(text: s.t("Gespeichert in Dateien: \(name)", "Saved to Files: \(name)"), action: s.t("Öffnen", "Open")) { downloads.open(name) }
         case .failed: NoticeBar(text: s.t("Der Download ist fehlgeschlagen.", "The download failed."))
         }
+      } else if news.notice, let v = news.version {
+        NoticeBar(text: s.t("Lunera \(v) ist verfügbar", "Lunera \(v) is available"), action: s.t("Ansehen", "View")) {
+          news.hide()
+          browser.newTab(News.page)
+        }
       } else {
         DroppedNotice()
       }
@@ -295,18 +301,24 @@ struct TabScreen: View {
       } else if GlassMode.on {
         ZStack(alignment: .bottom) {
           // Auch die Tastatur zaehlt hier nicht, sonst wird die Seite beim Tippen niedriger und springt.
-          page(inset: size.inset(s.barLook)).ignoresSafeArea(.all, edges: .bottom)
-          foot
+          page(inset: size.inset(s.barLook), top: s.fieldTop ? TopField.high : 0).ignoresSafeArea(.all, edges: .bottom)
+          foot.modifier(Away(on: tab.reading, by: 180))
+          if s.fieldTop { head.modifier(Away(on: tab.reading, by: -140)).frame(maxHeight: .infinity, alignment: .top) }
         }
       } else {
         VStack(spacing: 0) {
+          if s.fieldTop { head }
           page(inset: 0)
-          foot
+          if !tab.reading { foot }
         }
       }
     }
     .ignoresSafeArea(.keyboard)
     .modifier(DuskWatch(tab: tab, layout: layout, side: side, covered: covered))
+  }
+
+  private var head: some View {
+    TopField(tab: tab, search: search).opacity(searching ? 0 : 1).animation(.easeOut(duration: 0.18), value: searching)
   }
 
   // Beim Suchen uebernimmt SearchLift das Feld.
@@ -326,15 +338,26 @@ struct TabScreen: View {
 
   private func page(inset: CGFloat, top: CGFloat = 0) -> some View {
     ZStack {
-      WebHost(view: tab.url == nil ? nil : tab.view, inset: inset, top: top)
+      WebHost(view: tab.url == nil ? nil : tab.view, inset: inset, top: top, reading: tab.reading)
       if tab.url == nil {
-        StartScreen(phone: layout == .phone, side: side ?? 0, bottom: inset == 0 ? 16 : inset + 38, searching: searching)
+        StartScreen(phone: layout == .phone, side: side ?? 0, top: Pad.on ? 0 : top, bottom: inset == 0 ? 16 : inset + 38, searching: searching)
           // Die Tastatur schiebt Kacheln und Hintergrund nicht hoch.
           .ignoresSafeArea(.keyboard, edges: .bottom)
       } else if let f = tab.failure {
         FailureScreen(tab: tab, failure: f, side: side ?? 0).id(f.url)
       }
     }
+  }
+}
+
+// Schiebt eine Leiste aus dem Bild, solange gelesen wird.
+private struct Away: ViewModifier {
+  @Environment(\.accessibilityReduceMotion) private var still
+  let on: Bool, by: CGFloat
+
+  func body(content: Content) -> some View {
+    content.offset(y: on ? by : 0).allowsHitTesting(!on).accessibilityHidden(on)
+      .animation(still ? nil : .easeOut(duration: 0.2), value: on)
   }
 }
 
@@ -402,11 +425,15 @@ struct WebHost: UIViewRepresentable {
   let view: WKWebView?
   let inset: CGFloat
   var top: CGFloat = 0
+  var reading = false
 
   // Verdeckt sind die Leiste und darunter der sichere Bereich des Bildschirms. Ohne Leiste unten reicht die Seite bis zum Rand.
   final class Container: UIView {
     weak var web: WKWebView?
     var top: CGFloat = 0, bar: CGFloat = 0
+    // Die Leisten sind weggeschoben: Was die Seite selbst unten oder oben festhaelt, rueckt an den Rand.
+    var reading = false
+    private var slid = false
     private let applied = NSMapTable<WKWebView, NSNumber>.weakToStrongObjects()
 
     override func didMoveToWindow() {
@@ -445,7 +472,15 @@ struct WebHost: UIViewRepresentable {
          web.minimumViewportInset != edges || web.maximumViewportInset != edges {
         web.setMinimumViewportInset(edges, maximumViewportInset: edges)
       }
+      let slide = reading && !full
+      let hidden = slide ? UIEdgeInsets(top: 0, left: 0, bottom: min(low, window.safeAreaInsets.bottom), right: 0) : edges
       let old = web.obscuredContentInsets
+      defer { slid = slide }
+      // Der freie Platz am Anfang und Ende bleibt, sonst spraenge die Seite beim Lesen.
+      if slide || slid {
+        if old != hidden { web.obscuredContentInsets = hidden }
+        return
+      }
       // Eine Seite mit voller Hoehe kann auch als erstes hierher kommen. Dann stimmen die Raender schon, nur iOS darf nichts dazurechnen.
       let loose = full && web.scrollView.contentInsetAdjustmentBehavior != .never
       guard old != edges || loose || turned else { return }
@@ -456,7 +491,7 @@ struct WebHost: UIViewRepresentable {
       web.obscuredContentInsets = edges
       page?.moved()
       // Wer ganz oben war, bleibt ganz oben, sonst laege der Anfang unter dem Feld.
-      if Pad.on, start, old.top != edges.top { scroll.contentOffset.y = -edges.top }
+      if start, old.top != edges.top { scroll.contentOffset.y = -edges.top }
     }
   }
 
@@ -469,6 +504,7 @@ struct WebHost: UIViewRepresentable {
   func updateUIView(_ c: Container, context: Context) {
     c.top = top
     c.bar = inset
+    c.reading = reading
     c.web = view
     if let view, view.superview !== c {
       view.frame = c.bounds
@@ -488,11 +524,19 @@ struct FailureScreen: View {
   var side: CGFloat = 0
   @State private var more = false
 
+  private var stop: Bool { failure.kind == .danger }
+
   private func plain(_ title: String, _ run: @escaping () -> Void) -> some View {
     Button(action: run) {
       Text(title).typo(.body, .medium).foregroundStyle(p.text).frame(minHeight: 44).contentShape(Rectangle())
     }
     .buttonStyle(Press())
+  }
+
+  private var danger: String {
+    let host = Safety.host(failure.url) ?? ""
+    return s.t("\(host) ist als Betrugs- oder Schadseite gemeldet. Dort könnten Passwörter oder Geld gestohlen werden. Lunera hat die Seite nicht geöffnet.",
+               "\(host) has been reported as a scam or malware site. Passwords or money could be stolen there. Lunera did not open the page.")
   }
 
   private var words: (String, String) {
@@ -503,6 +547,7 @@ struct FailureScreen: View {
     case .insecure: return (s.t("Keine sichere Verbindung", "No secure connection"),
                             s.t("Das Zertifikat dieser Seite ist ungültig. Lunera hat sie nicht geladen.",
                                 "This page’s certificate is not valid. Lunera did not load it."))
+    case .danger: return (s.t("Gefährliche Seite", "Dangerous page"), danger)
     case .other: return (s.t("Seite lädt nicht", "Page does not load"),
                          s.t("Der Server antwortet nicht.", "The server does not respond."))
     }
@@ -511,15 +556,17 @@ struct FailureScreen: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text(words.0).typo(.title, .semibold).foregroundStyle(p.text)
-      Text(Address.display(failure.url)).typo(.body).foregroundStyle(p.text2).lineLimit(2)
-      if !words.1.isEmpty { Text(words.1).typo(.body).foregroundStyle(p.text2) }
-      Button { tab.reload() } label: {
-        Text(s.t("Erneut versuchen", "Try again")).typo(.body, .semibold)
+      if !stop { Text(Address.display(failure.url)).typo(.body).foregroundStyle(p.text2).lineLimit(2) }
+      if !words.1.isEmpty { Text(words.1).typo(.body).foregroundStyle(p.text2).fixedSize(horizontal: false, vertical: true) }
+      Button { if stop { tab.goBack() } else { tab.reload() } } label: {
+        Text(stop ? s.t("Zurück", "Back") : s.t("Erneut versuchen", "Try again")).typo(.body, .semibold)
           .padding(.horizontal, 16).frame(minHeight: 44)
           .modifier(Strong(shape: RoundedRectangle(cornerRadius: 10, style: .continuous)))
       }
       .buttonStyle(.plain)
       .padding(.top, 12)
+      .accessibilityIdentifier("fehler-weiter")
+      if stop { plain(s.t("Trotzdem öffnen", "Open anyway")) { tab.openDanger(failure.url) } }
       if failure.kind == .insecure, tab.canTrust(failure.url) {
         if more {
           Text(s.t("Öffne die Seite nur, wenn das Gerät dir gehört, etwa ein Router oder Server zu Hause. Sonst kann jemand mitlesen, was du eingibst.",
@@ -547,6 +594,8 @@ struct StartScreen: View {
   let phone: Bool
   // Breite der Seitenleiste, die darueber schwebt.
   var side: CGFloat = 0
+  // Das Feld liegt oben darueber.
+  var top: CGFloat = 0
   let bottom: CGFloat
   var searching = false
   @State private var draft: Draft?
@@ -593,7 +642,7 @@ struct StartScreen: View {
       if !browser.isPrivate { browser.icons.want(store.shortcuts.map(\.url)) }
     }
     .sheet(item: $draft) { d in
-      BookmarkEditor(bookmark: d.mark, heading: d.mark == nil ? s.t("Neue Verknüpfung", "New shortcut") : s.t("Verknüpfung bearbeiten", "Edit shortcut")) { store.saveShortcut($0) }
+      BookmarkEditor(bookmark: d.mark, heading: d.mark == nil ? s.t("Verknüpfung hinzufügen", "Add shortcut") : s.t("Verknüpfung bearbeiten", "Edit shortcut")) { store.saveShortcut($0) }
         .data(browser).environment(\.palette, p).tint(p.accent)
     }
   }
@@ -605,21 +654,23 @@ struct StartScreen: View {
     let cell: CGFloat = min(88, room / CGFloat(fit) - 4)
     return VStack(spacing: 0) {
       // Kein Spacer: Der bekaeme erst Platz, wenn das Muster schon alles hat.
-      Color.clear.frame(minHeight: size.height * 0.08)
+      Color.clear.frame(minHeight: max(size.height * 0.08, top == 0 ? 0 : top + 8))
       centered(fit, cell)
-      if browser.isPrivate {
-        Text(s.t("Verlauf und Anmeldungen aus privaten Tabs werden beim Schließen verworfen.", "History and sign-ins from private tabs are discarded when you close them."))
-          .typo(.body).foregroundStyle(p.text2).multilineTextAlignment(.center)
-          .fixedSize(horizontal: false, vertical: true)
-          .frame(maxWidth: 520)
-          .padding(.horizontal, 24).padding(.top, 16)
-      }
+      if browser.isPrivate { secret.padding(.horizontal, 24).padding(.top, 16) }
       // Fester Abstand, damit stehen die Kacheln etwas ueber der Mitte.
       Color.clear.frame(height: 24)
       if s.backdrop == .stripes { Stripes() } else { Color.clear }
     }
     .padding(.bottom, bottom)
     .frame(maxWidth: .infinity, minHeight: size.height)
+  }
+
+  private var secret: some View {
+    Text(s.t("Verlauf, Cookies und Eingaben aus privaten Tabs werden beim Schließen gelöscht. Downloads und Lesezeichen bleiben.",
+             "History, cookies and form entries from private tabs are deleted when you close them. Downloads and bookmarks stay."))
+      .typo(.body).foregroundStyle(p.text2).multilineTextAlignment(.center)
+      .fixedSize(horizontal: false, vertical: true)
+      .frame(maxWidth: 520)
   }
 
   private func wide(_ size: CGSize) -> some View {
@@ -629,6 +680,7 @@ struct StartScreen: View {
     let cell: CGFloat = min(104, room / CGFloat(fit) - 8)
     return VStack(spacing: 24) {
       centered(fit, cell, gap: 8)
+      if browser.isPrivate { secret }
       if s.backdrop == .stripes { Stripes().padding(.trailing, -16) }
     }
     .frame(maxWidth: room)
@@ -713,6 +765,7 @@ struct SearchLift: View {
   private func home(_ width: CGFloat) -> (left: CGFloat, right: CGFloat, below: CGFloat) {
     let plus = tab.url != nil && !size.narrow
     let edge = Browser.edge
+    if s.fieldTop { return (12, 12, 0) }
     if s.barLook == .curve {
       let k = Kurve(size)
       return (k.leading, plus ? 152 : 104, edge + k.bottom)
@@ -736,12 +789,15 @@ struct SearchLift: View {
     let list: CGFloat = rows == 0 ? 0 : CGFloat(rows) * 52 + 12
     GeometryReader { g in
       let all = g.frame(in: .global), rest = home(g.size.width)
-      let below: CGFloat = keys.map { max(all.maxY - $0 + 8, 8) } ?? rest.below
-      let high: CGFloat = open ? max(46, min(46 + list, all.height - below - 8)) : 46
-      ZStack(alignment: .bottom) {
+      // Steht die Adresse oben, bleibt das Feld dort und die Vorschlaege klappen nach unten auf.
+      let above = s.fieldTop
+      let below: CGFloat = above ? 0 : keys.map { max(all.maxY - $0 + 8, 8) } ?? rest.below
+      let room: CGFloat = above ? (keys ?? all.maxY) - all.minY - 14 : all.height - below - 8
+      let high: CGFloat = open ? max(46, min(46 + list, room)) : 46
+      ZStack(alignment: above ? .top : .bottom) {
         Color.black.opacity(open ? 0.2 : 0).ignoresSafeArea().allowsHitTesting(false)
         Color.clear.contentShape(Rectangle()).ignoresSafeArea().onTapGesture(perform: close).accessibilityHidden(true)
-        SearchScreen(tab: tab, inline: true, low: true, rows: { rows = $0 }, close: close)
+        SearchScreen(tab: tab, inline: true, low: !above, rows: { rows = $0 }, close: close)
           .frame(height: high)
           .clipShape(shape)
           .modifier(BarGlass(shape: shape, cover: .sheet))
@@ -749,9 +805,9 @@ struct SearchLift: View {
           .animation(.easeOut(duration: open ? 0.12 : 0.3), value: open)
           .frame(maxWidth: open ? 640 : max(640, g.size.width))
           .padding(.leading, open ? 12 : rest.left).padding(.trailing, open ? 12 : rest.right)
-          .padding(.bottom, below)
+          .padding(.top, above ? 6 : 0).padding(.bottom, below)
       }
-      .frame(width: g.size.width, height: g.size.height, alignment: .bottom)
+      .frame(width: g.size.width, height: g.size.height, alignment: above ? .top : .bottom)
       .animation(.easeOut(duration: 0.18), value: rows)
       .animation(still ? nil : SearchLift.glide, value: open)
       .animation(SearchLift.glide, value: keys)
@@ -782,6 +838,7 @@ struct SearchScreen: View {
   @State private var original = ""
   @State private var hits: [Store.Hit] = []
   @State private var copied = false
+  @StateObject private var tips = Tips()
 
   init(tab: Tab, filled: @escaping (Bool) -> Void = { _ in }, inline: Bool = false, low: Bool = false, rows: @escaping (Int) -> Void = { _ in }, close: @escaping () -> Void) {
     self.tab = tab
@@ -847,13 +904,14 @@ struct SearchScreen: View {
     .onAppear(perform: lookForCopied)
     .onChange(of: text) { t in
       hits = t == original ? [] : store.suggestions(t)
+      tips.ask(t, on: s.suggest && !tab.isPrivate && t != original)
       filled(!query.isEmpty && t != original)
     }
     .onChange(of: rowCount) { rows($0) }
   }
 
   private var rowCount: Int {
-    var n = hits.count
+    var n = hits.count + tips.words.count
     if offersCopied { n += 1 }
     if offersSearch { n += 1 }
     return n
@@ -914,6 +972,18 @@ struct SearchScreen: View {
           }
           .buttonStyle(Press())
           .accessibilityIdentifier("suche-start")
+        }
+        ForEach(tips.words, id: \.self) { word in
+          Button { go(Address.search(word)) } label: {
+            HStack(spacing: 12) {
+              Icon("search", size: 20).foregroundStyle(p.text2).frame(width: 22)
+              Text(word).typo(.body).foregroundStyle(p.text).lineLimit(1)
+              Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 12).frame(minHeight: 52).contentShape(Rectangle())
+          }
+          .buttonStyle(Press())
+          .accessibilityIdentifier("vorschlag")
         }
         ForEach(hits) { h in
           Button { go(h.url) } label: {

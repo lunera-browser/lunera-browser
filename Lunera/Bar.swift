@@ -239,7 +239,7 @@ struct AddButton: View {
   private var sign: some View {
     HStack(spacing: 6) {
       Icon("plus", size: word ? 18 : 22)
-      if word { Text("Tab").typo(.body, .semibold).lineLimit(1).fixedSize() }
+      if word { Text(s.t("Tab", "Tab")).typo(.body, .semibold).lineLimit(1).fixedSize() }
     }
     .padding(.leading, word ? 11 : 0).padding(.trailing, word ? 14 : 0)
     .frame(minWidth: side).frame(height: side)
@@ -285,8 +285,12 @@ struct PageBar: View {
       CurveBar(loading: tab.loading) {
         // Liegt die Kurve links in der Ecke, steht das Feld auf der geraden Seite.
         let nested = corner != .left
-        AddressField(tab: tab, height: 46, lead: nested ? 18 : 12, search: search)
-          .modifier(Well(shape: NestShape(corner: nested ? Kurve(size).nest : 16)))
+        if s.fieldTop {
+          Spacer(minLength: 0)
+        } else {
+          AddressField(tab: tab, height: 46, lead: nested ? 18 : 12, search: search)
+            .modifier(Well(shape: NestShape(corner: nested ? Kurve(size).nest : 16)))
+        }
         // Auf dem iPhone waere Plus im leeren Tab ein zweites neben dem fuer Verknuepfungen.
         if !size.narrow, tab.url != nil || corner != nil { plus }
         overview(44)
@@ -295,13 +299,21 @@ struct PageBar: View {
     case .buttons:
       ButtonsBar {
         overview(size.tall).floating()
-        HStack(spacing: 0) {
-          AddressField(tab: tab, height: size.tall, search: search)
-          if tab.url != nil { plus }
+        if s.fieldTop {
+          Spacer(minLength: 0)
+          if tab.url != nil {
+            plus.frame(width: size.tall, height: size.tall).floating()
+            Spacer(minLength: 0)
+          }
+        } else {
+          HStack(spacing: 0) {
+            AddressField(tab: tab, height: size.tall, search: search)
+            if tab.url != nil { plus }
+          }
+          .padding(.trailing, 6)
+          .overlay(alignment: .bottom) { LoadBar(tab: tab) }
+          .floating()
         }
-        .padding(.trailing, 6)
-        .overlay(alignment: .bottom) { progress }
-        .floating()
         more(size.tall).floating()
       }
     }
@@ -338,9 +350,14 @@ struct PageBar: View {
       Button(s.t("Tab schließen", "Close tab")) { browser.close(tab) }
     }
   }
+}
 
-  @ViewBuilder
-  private var progress: some View {
+// Balken unter der Adresse, wo es keine Kurve gibt.
+private struct LoadBar: View {
+  @Environment(\.palette) private var p
+  @ObservedObject var tab: Tab
+
+  var body: some View {
     if tab.loading {
       GeometryReader { g in
         p.accent.frame(width: g.size.width * max(0.05, tab.progress), height: 2)
@@ -352,6 +369,30 @@ struct PageBar: View {
       .accessibilityHidden(true)
     }
   }
+}
+
+// iPhone: Die Adresse als eigenes Feld ueber der Seite, wenn sie oben stehen soll.
+struct TopField: View {
+  // Hoehe mit Rand.
+  static let high: CGFloat = 58
+  @EnvironmentObject private var s: Settings
+  @ObservedObject var tab: Tab
+  let search: () -> Void
+
+  var body: some View {
+    AddressField(tab: tab, height: 46, lead: 14, search: search)
+      .overlay(alignment: .bottom) { if s.barLook == .buttons { LoadBar(tab: tab) } }
+      // Hier misst niemand die Seite dahinter, deshalb das Glas, das ueber allem lesbar ist.
+      .modifier(BarGlass(shape: RoundedRectangle(cornerRadius: 20, style: .continuous), cover: .bar))
+      .frame(maxWidth: 640)
+      .padding(.horizontal, 12).padding(.vertical, 6)
+      .frame(maxWidth: .infinity)
+  }
+}
+
+private struct LockSpot: PreferenceKey {
+  static let defaultValue: Anchor<CGRect>? = nil
+  static func reduce(value: inout Anchor<CGRect>?, nextValue: () -> Anchor<CGRect>?) { value = value ?? nextValue() }
 }
 
 // Rechts Neu laden, beim Laden Anhalten. Bei schmaler Anzeige steht Neu laden im Menue.
@@ -375,7 +416,9 @@ struct AddressField: View {
       Button(action: search) {
         HStack(spacing: 6) {
           if centered { Spacer(minLength: 0) }
-          Icon(empty ? "search" : secure ? "lock" : "warn", size: 16).foregroundStyle(p.text)
+          // Mit Seite haelt es nur den Platz fuer das Schloss frei, das ein eigener Knopf ist.
+          Icon(empty ? "search" : "lock", size: 16).foregroundStyle(p.text).opacity(empty ? 1 : 0)
+            .anchorPreference(key: LockSpot.self, value: .bounds) { empty ? nil : $0 }
           Text(empty ? s.t("Suchen oder Adresse", "Search or address") : Address.display(tab.url)).typo(.body, .medium).foregroundStyle(p.text)
             .lineLimit(1).minimumScaleFactor(0.75).truncationMode(empty ? .tail : .head)
           Spacer(minLength: 0)
@@ -404,6 +447,11 @@ struct AddressField: View {
       }
     }
     .frame(height: height)
+    .overlayPreferenceValue(LockSpot.self) { spot in
+      GeometryReader { g in
+        if let spot { SiteButton(tab: tab, height: height).position(x: g[spot].midX, y: g[spot].midY) }
+      }
+    }
     .modifier(AddressSwipe(tab: tab))
   }
 }
@@ -455,11 +503,12 @@ struct AddressSwipe: ViewModifier {
 }
 
 struct SpaceChoices: View {
+  @EnvironmentObject private var s: Settings
   @EnvironmentObject private var browser: Browser
 
   var body: some View {
     if !browser.bare {
-      Section("Spaces") {
+      Section(s.t("Spaces", "Spaces")) {
         ForEach(browser.stops, id: \.self) { id in
           Button { browser.select(space: id) } label: {
             if id == browser.spaceID { Label(browser.stopName(id), systemImage: "checkmark") } else { Text(browser.stopName(id)) }
@@ -528,7 +577,9 @@ struct SpaceSlider: View {
                 .id(id)
             }
           }
-          plus
+          if browser.roomForSpace { plus } else {
+            Text(s.t("Höchstens 20 Spaces.", "Up to 20 spaces.")).typo(.meta).foregroundStyle(p.text).fixedSize().padding(.horizontal, 11)
+          }
         }
         .background(alignment: .leading) {
           if stops.count > 1, !browser.isPrivate {
@@ -562,7 +613,7 @@ struct SpaceSlider: View {
     return Button { edit(Space()) } label: {
       HStack(spacing: 6) {
         Icon(typeSize.isAccessibilitySize ? "layers" : "plus", size: 18).frame(width: 22)
-        if word { Text("Space").typo(.body, .medium).lineLimit(1).fixedSize() }
+        if word { Text(s.t("Space", "Space")).typo(.body, .medium).lineLimit(1).fixedSize() }
       }
       .foregroundStyle(p.text)
       .padding(.leading, 11).padding(.trailing, word ? 14 : 11)
@@ -638,7 +689,7 @@ struct SpacePager: View {
   var body: some View {
     let stops = browser.stops, at = stops.firstIndex(of: browser.spaceID) ?? 0
     let n = browser.spaceTabs.count, secret = browser.isPrivate, fixed = secret || browser.bare
-    let name = browser.bare && !secret ? (n == 1 ? "1 Tab" : s.t("\(n) Tabs", "\(n) tabs")) : browser.spaceName
+    let name = browser.bare && !secret ? (n == 1 ? s.t("1 Tab", "1 tab") : s.t("\(n) Tabs", "\(n) tabs")) : browser.spaceName
     let count = s.t("\(at + 1) von \(stops.count)", "\(at + 1) of \(stops.count)")
     VStack(spacing: 5) {
       Text(name).typo(.body, .semibold).monospacedDigit().foregroundStyle(p.text).lineLimit(1).minimumScaleFactor(0.75)
@@ -716,7 +767,11 @@ struct TabsBar: View {
           } else if !browser.bare {
             Button(s.t("Space bearbeiten …", "Edit space …")) { edit(browser.space) }
           }
-          Button(s.t("Neuer Space …", "New space …")) { edit(Space()) }
+          if browser.roomForSpace {
+            Button(s.t("Neuer Space …", "New space …")) { edit(Space()) }
+          } else {
+            Text(s.t("Höchstens 20 Spaces.", "Up to 20 spaces."))
+          }
         } label: {
           Icon("dots").foregroundStyle(p.text).frame(width: size.tall, height: size.tall).contentShape(Rectangle())
         }
@@ -748,6 +803,9 @@ struct BarChoice: View {
     return Button { s.barLook = look } label: {
       VStack(spacing: 8) {
         sketch(look).frame(height: 64).frame(maxWidth: .infinity)
+          .overlay(alignment: .top) {
+            if s.fieldTop { RoundedRectangle(cornerRadius: 5, style: .continuous).fill(p.text3).frame(height: 10).padding(.horizontal, 10).padding(.top, 8) }
+          }
           .background(p.bg).clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
         Text(name).typo(.body, .medium).foregroundStyle(on ? p.text : p.text2).lineLimit(1).minimumScaleFactor(0.75)
       }
@@ -768,7 +826,7 @@ struct BarChoice: View {
         CurveLine(radius: 26, width: 2).stroke(p.text3, lineWidth: 2).frame(height: 40)
         CurveShape(radius: 20).fill(p.surface).frame(height: 34).padding(.leading, 6)
         HStack(spacing: 5) {
-          RoundedRectangle(cornerRadius: 5).fill(p.text3).frame(height: 10)
+          RoundedRectangle(cornerRadius: 5).fill(s.fieldTop ? .clear : p.text3).frame(height: 10)
           dot
           dot
           dot
@@ -778,7 +836,7 @@ struct BarChoice: View {
     case .buttons:
       HStack(spacing: 5) {
         block.frame(width: 20)
-        block
+        if s.fieldTop { Spacer(minLength: 0); block.frame(width: 20); Spacer(minLength: 0) } else { block }
         block.frame(width: 20)
       }
       .padding(.horizontal, 10).padding(.bottom, 10).frame(maxHeight: .infinity, alignment: .bottom)

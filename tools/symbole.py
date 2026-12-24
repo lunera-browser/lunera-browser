@@ -12,7 +12,7 @@ NAMES = "back forward reload x tabs plus dots settings bookmark star history glo
 EXTRA = {"mask": '<path fill="none" d="M4 10H20M7 10L9 5H15L17 10M10.5 15H13.5"/><circle fill="none" cx="8" cy="15.5" r="2.5"/><circle fill="none" cx="16" cy="15.5" r="2.5"/>',
          "download": '<path fill="none" d="M12 4V15M8 11L12 15L16 11M5 19.5H19"/>',
          "print": '<path fill="none" d="M7 8.500V4H17V8.500"/><path fill="none" d="M7 17H6.200A2.700 2.700 0 0 1 3.500 14.300V11.200A2.700 2.700 0 0 1 6.200 8.500H17.800A2.700 2.700 0 0 1 20.500 11.200V14.300A2.700 2.700 0 0 1 17.800 17H17"/><path fill="none" d="M7 14H17V20.500H7Z"/>',
-         "sound": '<path fill="none" d="M4 9.500H7.500L12 5.500V18.500L7.500 14.500H4Z"/><path fill="none" d="M15.500 9C17.200 10.600 17.200 13.400 15.500 15"/><path fill="none" d="M18 6.500C21 9.500 21 14.500 18 17.500"/>',
+         "sound": '<path fill="none" d="M11.500 5.500L7.500 9H5A1.500 1.500 0 0 0 3.500 10.500V13.500A1.500 1.500 0 0 0 5 15H7.500L11.500 18.500Z"/><path fill="none" d="M15 9.200C16.600 10.800 16.600 13.200 15 14.800M17.700 6.500C20.800 9.600 20.800 14.400 17.700 17.500"/>',
          # Platz fuer die Zahl der Tabs, deshalb groesser als sheets.
          "tabs": '<rect fill="none" x="2.250" y="6.750" width="15" height="14.500" rx="3.750"/><path fill="none" d="M7.500 3h10.500a3.750 3.750 0 0 1 3.750 3.750v9"/>',
          "sheets": '<rect fill="none" x="3.5" y="7.5" width="13" height="13" rx="3.500"/><path fill="none" d="M8 3.750h8.750a3.500 3.500 0 0 1 3.500 3.500V16"/>'}

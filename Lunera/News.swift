@@ -9,6 +9,8 @@ final class News: ObservableObject {
   @Published private(set) var version: String?
   // Der Hinweis unten kommt je Fassung nur einmal, danach steht sie in den Einstellungen.
   @Published private(set) var notice = false
+  // So viele Sekunden steht er da.
+  static var stay = 12.0
   private let defaults: UserDefaults
   private var tried = Date.distantPast
 
@@ -39,7 +41,7 @@ final class News: ObservableObject {
     defaults.set(found, forKey: "newsSeen")
     notice = true
     Task { [weak self] in
-      try? await Task.sleep(nanoseconds: 12_000_000_000)
+      try? await Task.sleep(nanoseconds: UInt64(News.stay * 1_000_000_000))
       self?.hide()
     }
   }

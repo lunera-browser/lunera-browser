@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Strony mogą używać aparatu tylko za twoją zgodą, na przykład do zdjęć lub rozmów wideo.";
+"NSMicrophoneUsageDescription" = "Strony mogą używać mikrofonu tylko za twoją zgodą, na przykład do rozmów.";
+"NSLocationWhenInUseUsageDescription" = "Strony mogą korzystać z twojej lokalizacji tylko za twoją zgodą, na przykład w mapach.";
+"NSPhotoLibraryAddUsageDescription" = "Aby Lunera mogła zapisywać obrazy ze stron w twoich zdjęciach.";

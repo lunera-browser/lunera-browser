@@ -351,10 +351,16 @@ final class CoreTests: XCTestCase {
   // Menue, Boegen und Tab-Uebersicht: lesbar ueber schwarzen, weissen und bunten Seiten, auch mit eigenen Farben.
   func testGlasBoegen() {
     let before = Palette.own
-    defer { Palette.own = before }
+    defer {
+      Palette.own = before
+      Palette.more = []
+    }
     var all = Tint.allCases.filter { $0 != .eigene }.map { Palette.of($0) } + [Palette.privat]
     for hex: UInt32 in [0xFF0000, 0xFFFF00, 0x00FF00, 0x00FFFF, 0x0000FF, 0xFF00FF, 0xFFFFFF, 0x000000] {
       Palette.own = RGBA(hex: hex)
+      Palette.more = []
+      all.append(Palette.of(.eigene))
+      Palette.more = [RGBA(hex: ~hex & 0xFFFFFF), RGBA(hex: 0x3F6E8C), RGBA(hex: 0xFFFF00)]
       all.append(Palette.of(.eigene))
     }
     for p in all {
@@ -537,6 +543,178 @@ final class CoreTests: XCTestCase {
     }
   }
 
+  // Zwei bis vier eigene Farben: Schrift ist auf dem ganzen Verlauf und auf den Wellen darueber lesbar.
+  func testOwnColors() {
+    defer { Palette.take([Settings.ownStart]) }
+    let colors = [0xFF0000, 0xFFFF00, 0x00FF00, 0x00FFFF, 0x0000FF, 0xFF00FF, 0xFFFFFF, 0x000000, 0x3F6E8C]
+    for a in colors {
+      for b in colors {
+        Palette.take([a, b, 0x808080, a])
+        let p = Palette.of(.eigene)
+        XCTAssertEqual(p.grounds.count, 4)
+        for dark in [false, true] {
+          for g in Palette.steps(p.grounds) {
+            let ground = g.value(dark: dark), wave = Palette.waved(ground, Palette.markPair.value(dark: dark))
+            for c in [p.textPair, p.text2Pair] {
+              XCTAssertGreaterThanOrEqual(c.value(dark: dark).contrast(ground), 4.5, "\(a) \(b) dark=\(dark)")
+              XCTAssertGreaterThanOrEqual(c.value(dark: dark).contrast(wave), 4.5, "\(a) \(b) dark=\(dark)")
+            }
+          }
+          for c in [p.textPair, p.text2Pair, p.text3Pair] {
+            XCTAssertGreaterThanOrEqual(c.value(dark: dark).contrast(p.fieldPair.value(dark: dark)), 4.5, "\(a) \(b) dark=\(dark)")
+          }
+        }
+      }
+    }
+    Palette.take([0x3F6E8C])
+    XCTAssertTrue(Palette.of(.eigene).grounds.isEmpty, "Eine Farbe ist kein Verlauf")
+  }
+
+  // Wer frueher eine eigene Farbe hatte, behaelt sie. Neue Schalter sind ab Werk an.
+  func testNeueVorgaben() {
+    let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
+    defer {
+      d.removePersistentDomain(forName: name)
+      Palette.take([Settings.ownStart])
+      Address.engine = .duckduckgo
+    }
+    d.set(0xAA3355, forKey: "ownColor")
+    d.set("mojeek", forKey: "engine")
+    let s = Settings(store: d)
+    XCTAssertEqual(s.ownColors, [0xAA3355])
+    XCTAssertEqual(s.engine, .mojeek)
+    XCTAssertFalse(s.addressTop)
+    XCTAssertTrue(s.hideBars && s.suggest && s.warn && s.news)
+    s.ownColors = [1, 2, 3, 4]
+    XCTAssertEqual(Settings(store: d).ownColors, [1, 2, 3, 4])
+    d.set([1, 2, 3, 4, 5, 6], forKey: "ownColors")
+    XCTAssertEqual(Settings(store: d).ownColors.count, 4)
+    d.set([Int](), forKey: "ownColors")
+    XCTAssertEqual(Settings(store: d).ownColors, [0xAA3355])
+    XCTAssertEqual(Engine.offered(.duckduckgo).map(\.name), ["DuckDuckGo", "Startpage", "Ecosia", "Qwant", "Brave", "Google", "Bing", "Kagi"])
+    XCTAssertEqual(Engine.offered(.mojeek).last, .mojeek)
+  }
+
+  // Die Pruefzahlen stimmen mit denen am Computer ueberein.
+  func testWarnliste() throws {
+    XCTAssertEqual(Safety.mark("example.org"), 518513656182950)
+    XCTAssertEqual(Safety.mark("boese-seite.example"), 3799524207476454)
+    XCTAssertEqual(Safety.mark("xn--bcher-kva.example"), 4938613027119440)
+    XCTAssertEqual(Safety.parents("a.b.example.org"), ["a.b.example.org", "b.example.org", "example.org"])
+    XCTAssertTrue(Safety.parents("localhost").isEmpty)
+    let good = Data("# Kopf\nbetrug.example\r\n\nxn--bcher-kva.example\nboese-seite.example\n".utf8)
+    let marks = try XCTUnwrap(Safety.read(good))
+    XCTAssertEqual(marks.count, 3)
+    XCTAssertNil(Safety.read(Data("<!doctype html>\n<p>Fehler</p>\nbetrug.example\n".utf8)), "Eine Fehlerseite ist keine Liste")
+    for bad in ["ohnepunkt", ".vorn.example", "hinten.example.", "zwei..punkte", "GROSS.example", "mit leer.example"] {
+      XCTAssertNil(Safety.read(Data(bad.utf8)), bad)
+    }
+    let list = Safety.pack(marks)
+    XCTAssertEqual(list.count, 24)
+    for h in ["betrug.example", "xn--bcher-kva.example", "boese-seite.example"] { XCTAssertTrue(Safety.has(h, in: list), h) }
+    XCTAssertFalse(Safety.has("gut.example", in: list))
+    XCTAssertFalse(Safety.has("gut.example", in: Data()))
+    let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
+    defer { d.removePersistentDomain(forName: name) }
+    let s = Safety(directory: dir, defaults: d)
+    func u(_ t: String) throws -> URL { try XCTUnwrap(URL(string: t)) }
+    XCTAssertFalse(s.warns(try u("https://betrug.example/")), "Ohne Liste gibt es keine Warnung")
+    s.seed(["betrug.example", "lunera.lu", "192.168.1.1", "fritz.box"])
+    for t in ["https://betrug.example/", "http://www.BETRUG.example:8080/a?b", "https://betrug.example./"] { XCTAssertTrue(s.warns(try u(t)), t) }
+    for t in ["https://nichtbetrug.example/", "https://betrug.example.org/", "https://lunera.lu/", "http://192.168.1.1/", "http://fritz.box/", "about:blank"] { XCTAssertFalse(s.warns(try u(t)), t) }
+    s.allow(try u("https://betrug.example/a"))
+    XCTAssertFalse(s.warns(try u("https://betrug.example/b")))
+    XCTAssertTrue(s.warns(try u("https://www.betrug.example/")), "Die Ausnahme gilt nur fuer diesen Namen")
+  }
+
+  func testNeueFassung() {
+    for (a, b, new) in [("0.9.5", "0.9.4", true), ("0.10.0", "0.9.9", true), ("1.0", "0.9.9", true), ("0.9.4", "0.9.4", false), ("0.9.3", "0.9.4", false), ("1.0.0", "1.0", false), ("1.0", "1.0.0", false)] {
+      XCTAssertEqual(News.newer(a, than: b), new, "\(a) \(b)")
+    }
+    XCTAssertEqual(News.read(Data(#"{"version":"0.9.5"}"#.utf8)), "0.9.5")
+    for bad in [#"{"version":"0.9.5 <b>"}"#, #"{"version":"5"}"#, #"{"version":95}"#, "[]", "", "<html>"] { XCTAssertNil(News.read(Data(bad.utf8)), bad) }
+    let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
+    defer { d.removePersistentDomain(forName: name) }
+    let n = News(defaults: d)
+    n.take("99.0")
+    XCTAssertTrue(n.notice)
+    n.hide()
+    n.take("99.0")
+    XCTAssertFalse(n.notice, "Der Hinweis kommt je Fassung nur einmal")
+    XCTAssertEqual(News(defaults: d).version, "99.0")
+    n.take("0.0.1")
+    XCTAssertNil(News(defaults: d).version)
+  }
+
+  func testVorschlaege() {
+    let answer = Data(#"["Wetter",["wetter","wetter morgen","Wetter Lissabon","wetter morgen","regen","wetter a","wetter b","wetter c"],[],{}]"#.utf8)
+    XCTAssertEqual(Tips.read(answer, for: "wetter"), ["wetter morgen", "Wetter Lissabon", "wetter a", "wetter b"])
+    for bad in ["", "{}", "[]", #"["a"]"#, #"["a","b"]"#, #"["a",[1,2]]"#] { XCTAssertTrue(Tips.read(Data(bad.utf8), for: "a").isEmpty, bad) }
+    for t in ["wetter", "c++ lernen", "3.14"] { XCTAssertTrue(Tips.asks(t), t) }
+    for t in ["", "  ", "lunera.lu", "https://a.example/x", "jemand@example.org", "192.168.1.1", String(repeating: "a", count: 121)] { XCTAssertFalse(Tips.asks(t), t) }
+    for e in Engine.allCases where e != .mojeek { XCTAssertTrue(e.tips("a&b c")?.absoluteString.hasSuffix("=a%26b%20c") == true, e.name) }
+    XCTAssertNil(Engine.mojeek.tips("a"))
+  }
+
+  // Die Leisten gehen beim Lesen weg und kommen beim Zurueckwischen, oben und unten wieder.
+  func testLeistenBeimLesen() {
+    var g = Glide(), hidden = false
+    func go(_ y: CGFloat, hand: Bool = true, end: CGFloat = 3000) { hidden = g.step(y, top: 0, end: end, hand: hand, hidden: hidden) }
+    go(0); go(10); go(20)
+    XCTAssertFalse(hidden, "Kleine Bewegung")
+    go(40)
+    XCTAssertTrue(hidden)
+    go(500); go(490)
+    XCTAssertTrue(hidden)
+    go(480)
+    XCTAssertFalse(hidden, "Zurueckwischen holt sie nicht wieder")
+    go(700)
+    XCTAssertTrue(hidden)
+    go(0)
+    XCTAssertFalse(hidden, "Oben fehlen sie")
+    go(400); go(500)
+    XCTAssertTrue(hidden)
+    go(3000)
+    XCTAssertFalse(hidden, "Am Ende fehlen sie")
+    g = Glide(); hidden = false
+    go(100, hand: false); go(900, hand: false)
+    XCTAssertFalse(hidden, "Ein Sprung der Seite blendet sie aus")
+    g = Glide(); hidden = false
+    go(5, end: 200); go(60, end: 200)
+    XCTAssertFalse(hidden, "Kurze Seite")
+  }
+
+  // Hoechstens 20 Spaces, vorhandene bleiben alle.
+  func testSpaceGrenze() {
+    let suite = UserDefaults(suiteName: "lunera-test")!
+    suite.removePersistentDomain(forName: "lunera-test")
+    let app = AppState(defaults: suite, directory: dir, caches: dir.appendingPathComponent("i"), dataStore: .nonPersistent())
+    let b = app.browser
+    for i in 1..<30 { b.save(Space(name: "Space \(i)")) }
+    XCTAssertEqual(b.spaces.count, 20)
+    XCTAssertFalse(b.roomForSpace)
+    var one = b.spaces[3]
+    one.name = "Neuer Name"
+    b.save(one)
+    XCTAssertEqual(b.spaces[3].name, "Neuer Name", "Bearbeiten geht nicht mehr")
+    b.delete(b.spaces[5])
+    XCTAssertTrue(b.roomForSpace)
+  }
+
+  func testWorte() {
+    XCTAssertGreaterThan(Words.table.count, 200)
+    func marks(_ t: String) -> [String] { (0..<4).map { "{\($0)}" }.filter { t.contains($0) } }
+    for (key, row) in Words.table {
+      XCTAssertEqual(row.count, Words.order.count, key)
+      for t in row {
+        XCTAssertFalse(t.isEmpty, key)
+        XCTAssertEqual(marks(t), marks(key), t)
+      }
+    }
+    XCTAssertEqual(Words.text(.fr, "Einstellungen", "Settings"), Words.table["Settings"]?[1])
+    XCTAssertEqual(Words.text(.cs, "gibt es nicht", "not there"), "not there")
+  }
+
   func testLanguage() {
     XCTAssertEqual(Lang.system(["de-LU", "en-US"]), .de)
     XCTAssertEqual(Lang.system(["lb-LU", "de-LU"]), .de)
@@ -664,7 +842,7 @@ final class CoreTests: XCTestCase {
     b.newPrivateTab()
     XCTAssertFalse(jar === b.makeConfiguration(for: Browser.privateID).websiteDataStore, "Anmeldungen muessen weg sein")
     b.closePrivate()
-    XCTAssertEqual(b.tabs.count, 2)
+    XCTAssertEqual(b.tabs.count, Pad.on ? 2 : 1)
   }
 
   // Eine Ausnahme vom Werbeblocker aus einem privaten Tab steht nirgends auf dem Geraet und endet mit dem letzten privaten Tab.
@@ -676,8 +854,7 @@ final class CoreTests: XCTestCase {
     let page = URL(string: "https://www.geheim.example/a")!, sub = URL(string: "https://m.geheim.example/")!, other = URL(string: "https://ungeheim.example/")!
     b.newPrivateTab()
     let first = b.current!
-    b.newPrivateTab()
-    let second = b.current!
+    let second = b.insertTab(after: first)
     b.setAllowed(true, for: page, in: first)
     for t in [first, second] {
       XCTAssertTrue(b.isAllowed(page, in: t))
@@ -717,21 +894,30 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(b.settings.allowedHosts, [])
   }
 
-  // Jeder Druck auf Plus oeffnet einen weiteren Tab, auch wenn schon leere da sind.
+  // iPad: Jeder Druck auf Plus oeffnet einen weiteren Tab. iPhone: Ein leerer Tab wird wieder benutzt.
   func testNeueTabs() {
     let suite = UserDefaults(suiteName: "lunera-test")!
     suite.removePersistentDomain(forName: "lunera-test")
     let app = AppState(defaults: suite, directory: dir, caches: dir.appendingPathComponent("i"), dataStore: .nonPersistent())
     let b = app.browser
     for _ in 0..<3 { b.addTab() }
-    XCTAssertEqual(b.spaceTabs.count, 4)
+    XCTAssertEqual(b.spaceTabs.count, Pad.on ? 4 : 1)
     XCTAssertTrue(b.current === b.spaceTabs.last)
+    let page = b.insertTab(after: b.current!, url: URL(string: "https://a.example/")!), empty = b.spaceTabs[0]
+    if !Pad.on {
+      b.select(page)
+      b.addTab()
+      XCTAssertTrue(b.current === empty, "Der leere Tab wird nicht wieder benutzt")
+    }
+    let other = URL(string: "https://b.example/")!
+    b.newTab(other)
+    XCTAssertEqual(b.current?.url, other)
     b.newPrivateTab()
     b.addTab()
     XCTAssertTrue(b.isPrivate)
-    XCTAssertEqual(b.spaceTabs.count, 2)
+    XCTAssertEqual(b.spaceTabs.count, Pad.on ? 2 : 1)
     app.store.flush()
-    XCTAssertEqual(app.store.loadSession()?.tabs.count, 4)
+    XCTAssertEqual(app.store.loadSession()?.tabs.count, Pad.on ? 6 : 3)
   }
 
   // Beim ersten Start werden die ersten Lesezeichen uebernommen, danach sind beide Listen getrennt.

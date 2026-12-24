@@ -178,7 +178,7 @@ final class AppTests: XCTestCase {
     start()
     let opened = Date()
     menu("Verlauf")
-    need(text("Kein Verlauf."))
+    need(text("Kein Verlauf"))
     print("Ladezeit: leerer Verlauf nach \(Int(Date().timeIntervalSince(opened))) s")
     shot("leer-verlauf")
     close(); waitClosed()
@@ -274,7 +274,7 @@ final class AppTests: XCTestCase {
     let tag = look == "dark" ? "-dunkel" : "-hell"
     menu("Neuer privater Tab")
     needPrivate()
-    need(text("beim Schließen verworfen"))
+    need(text("beim Schließen gelöscht"))
     shot("privat-start" + tag)
     type(base + "/zweite")
     need(text("Seite zwei"))
@@ -723,11 +723,11 @@ final class AppTests: XCTestCase {
     let changed = need(button("Notiz"))
     changed.swipeLeft()
     need(app.buttons["Löschen"].firstMatch).tap()
-    need(text("Keine Lesezeichen."))
+    need(text("Keine Lesezeichen"))
     app.buttons["Verlauf"].firstMatch.tap()
     need(app.buttons["Verlauf löschen"]).tap()
     need(app.buttons["Alles"]).tap()
-    need(text("Kein Verlauf."))
+    need(text("Kein Verlauf"))
   }
 
   func testWerbeblocker() {
@@ -763,7 +763,7 @@ final class AppTests: XCTestCase {
     need(text("Tracker geladen"), 30)
     shot("werbeblocker-privat-aus")
     menu("Einstellungen")
-    _ = reach(app.buttons["Verlauf, Cookies und Cache löschen …"])
+    _ = reach(app.buttons["daten-loeschen"])
     XCTAssertFalse(app.buttons["Ausnahme entfernen"].exists, "Private Ausnahme steht in den Einstellungen")
     close(); waitClosed()
     need(app.buttons["tabs"]).tap()
@@ -795,6 +795,154 @@ final class AppTests: XCTestCase {
     shot("werbeblocker-fenster")
   }
 
+  // Neu in 0.9.4
+
+  // Das Schloss nennt Verbindung und Zahl der aufgehaltenen Anfragen. Fehlt die Zahl, meldet WebKit nichts mehr.
+  func testWebsiteInfos() { websiteInfos("light") }
+  func testWebsiteInfosDunkel() { websiteInfos("dark") }
+
+  private func websiteInfos(_ look: String) {
+    start(["LUNERA_LOOK": look])
+    type(base + "/werbung")
+    need(text("Werbung blockiert"), 30)
+    need(app.buttons["website-infos"]).tap()
+    need(text("nicht verschlüsselt"))
+    shot(small + "website-infos" + (look == "dark" ? "-dunkel" : ""))
+    let count = app.descendants(matching: .any)["blockiert"].firstMatch
+    XCTAssertTrue(count.exists, "WebKit meldet keine blockierten Anfragen")
+    print("Ladezeit: blockiert \(count.label)")
+    let toggle = need(app.switches["blocker-hier"].firstMatch)
+    toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+    need(text("Werbung geladen"), 30)
+    app.terminate()
+  }
+
+  func testWarnung() {
+    start(["LUNERA_DANGER": "betrug.example"])
+    type(base + "/zweite")
+    need(text("Seite zwei"))
+    type("https://www.betrug.example/anmelden")
+    need(text("Gefährliche Seite"))
+    need(text("www.betrug.example ist als Betrugs"))
+    shot(small + "warnung")
+    need(app.buttons["Trotzdem öffnen"])
+    need(app.buttons["fehler-weiter"]).tap()
+    need(text("Seite zwei"))
+    type("https://www.betrug.example/anmelden")
+    need(app.buttons["Trotzdem öffnen"]).tap()
+    need(text("Seite nicht gefunden"), 40)
+  }
+
+  func testAdresseOben() { adresseOben("curve", "light") }
+  func testAdresseObenKnoepfe() { adresseOben("buttons", "dark") }
+
+  // Feld oben, Knoepfe unten. Oben auf der Seite liegt nichts darunter, die Vorschlaege klappen nach unten auf.
+  private func adresseOben(_ bar: String, _ look: String) {
+    start(["LUNERA_ADDRESS": "top", "LUNERA_BAR": bar, "LUNERA_LOOK": look, "LUNERA_COUNT": "4", "LUNERA_TIPS": "wiki deutsch|wiki commons"])
+    let all = app.windows.firstMatch.frame, field = need(app.buttons["adressfeld"]).frame
+    XCTAssertLessThan(field.maxY, all.height * 0.25, "Adresse steht nicht oben")
+    XCTAssertGreaterThan(need(app.buttons["menue"]).frame.minY, all.height * 0.75)
+    shot(small + "oben-start-\(bar)")
+    type("wiki", go: false)
+    XCTAssertGreaterThan(need(app.buttons["suche-start"]).frame.minY, app.textFields["adresse"].frame.minY, "Vorschlaege stehen nicht darunter")
+    shot(small + "oben-suche-\(bar)")
+    app.buttons["leeren"].tap()
+    app.textFields["adresse"].typeText(base + "/artikel\n")
+    let head = need(app.staticTexts["Polarlicht über Tromsø"], 60)
+    XCTAssertGreaterThan(head.frame.minY, app.buttons["adressfeld"].frame.maxY - 1, "Anfang der Seite liegt unter der Adresse")
+    shot(small + "oben-seite-\(bar)")
+    type(base + "/bunt")
+    need(text("Streifen 1"), 60)
+    shot(small + "oben-bunt-\(bar)")
+    app.terminate()
+  }
+
+  // Beim Lesen verschwinden die Leisten, beim Zurueckwischen sind sie wieder da.
+  func testLesen() {
+    for place in ["bottom", "top"] {
+      start(["LUNERA_HIDE": "1", "LUNERA_ADDRESS": place])
+      type(base + "/bunt")
+      need(text("Streifen 1"), 60)
+      let menu = need(app.buttons["menue"])
+      XCTAssertTrue(menu.isHittable)
+      app.swipeUp(velocity: .slow)
+      Thread.sleep(forTimeInterval: 1)
+      shot(small + "lesen-weg-\(place)")
+      XCTAssertFalse(menu.exists && menu.isHittable, "Leiste ist beim Lesen noch da")
+      XCTAssertGreaterThan(need(app.buttons["Fuss der Seite"]).frame.maxY, app.windows.firstMatch.frame.height - 60, "Fester Fuss bleibt in der Luft stehen")
+      app.swipeDown(velocity: .slow)
+      Thread.sleep(forTimeInterval: 1)
+      shot(small + "lesen-da-\(place)")
+      XCTAssertTrue(menu.isHittable, "Leiste kommt nicht zurueck")
+      app.terminate()
+    }
+  }
+
+  func testVorschlaege() {
+    let tips = ["LUNERA_TIPS": "wetter morgen|wetter lissabon"]
+    start(tips)
+    type("wetter", go: false)
+    need(app.buttons["vorschlag"].firstMatch)
+    XCTAssertEqual(app.buttons.matching(identifier: "vorschlag").count, 2)
+    shot(small + "vorschlaege")
+    app.buttons["leeren"].tap()
+    need(app.buttons["abbrechen"]).tap()
+    waitGone(app.textFields["adresse"])
+    menu("Neuer privater Tab")
+    needPrivate()
+    type("wetter", go: false)
+    need(app.buttons["suche-start"])
+    XCTAssertFalse(app.buttons["vorschlag"].exists, "Vorschlaege in einem privaten Tab")
+  }
+
+  func testDatenLoeschen() {
+    start(["LUNERA_COUNT": "8", "LUNERA_NEWS": "99.0"])
+    need(text("Lunera 99.0 ist verfügbar"))
+    shot(small + "neue-fassung")
+    menu("Einstellungen")
+    reach(app.buttons["daten-loeschen"]).tap()
+    need(app.buttons["daten-los"])
+    shot(small + "daten-loeschen")
+    app.buttons["daten-los"].tap()
+    need(text("Browserdaten gelöscht"))
+    app.swipeUp()
+    shot(small + "einstellungen-ueber")
+    close(); waitClosed()
+    menu("Verlauf")
+    need(text("Kein Verlauf"))
+  }
+
+  func testEigeneFarben() {
+    for look in ["light", "dark"] {
+      start(["LUNERA_LOOK": look, "LUNERA_COUNT": "8", "LUNERA_COLORS": "FF3B30,FFCC00,007AFF"])
+      menu("Einstellungen")
+      reach(app.buttons["Eigene"]).tap()
+      reach(app.buttons["farbe-dazu"]).tap()
+      waitGone(app.buttons["farbe-dazu"])
+      need(app.buttons["Farbe 4 entfernen"]).tap()
+      need(app.buttons["farbe-dazu"])
+      shot(small + "farben-\(look)")
+      close(); waitClosed()
+      shot(small + "farben-start-\(look)")
+      app.terminate()
+    }
+  }
+
+  // Startseite, Menue und Einstellungen in den neuen Sprachen. Nur Bilder, damit nichts abgeschnitten ist.
+  func testSprachen() {
+    for lang in ["nl", "fr", "es", "ja", "pl", "zh", "cs"] {
+      start(["LUNERA_LANG": lang, "LUNERA_COUNT": "4"])
+      need(app.buttons["menue"]).tap()
+      need(app.buttons["m-einstellungen"])
+      shot(small + "sprache-\(lang)-menue")
+      app.buttons["m-einstellungen"].tap()
+      need(app.buttons["schliessen"])
+      app.swipeUp()
+      shot(small + "sprache-\(lang)-einstellungen")
+      app.terminate()
+    }
+  }
+
   func testSpacesUndNeustart() {
     start()
     type(base + "/artikel")
@@ -821,7 +969,8 @@ final class AppTests: XCTestCase {
     app.buttons["Dunkel"].tap()
     shot("ozean-dunkel")
     app.buttons["Hell"].tap()
-    reach(app.buttons["English"]).tap()
+    reach(app.buttons["sprache"]).tap()
+    need(app.buttons["English"]).tap()
     need(app.staticTexts["Settings"])
     close(); waitClosed()
 
@@ -849,10 +998,10 @@ final class AppTests: XCTestCase {
     start()
     shot("leer-start")
     menu("Verlauf")
-    need(text("Kein Verlauf."))
+    need(text("Kein Verlauf"))
     shot("leer-verlauf")
     app.buttons["Lesezeichen"].firstMatch.tap()
-    need(text("Keine Lesezeichen."))
+    need(text("Keine Lesezeichen"))
     shot("leer-lesezeichen")
     close(); waitClosed()
     app.buttons["tabs"].tap()

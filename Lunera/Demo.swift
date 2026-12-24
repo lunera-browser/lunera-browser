@@ -26,7 +26,8 @@ enum Demo {
       if let l = env["LUNERA_GLASS"].flatMap(Double.init) { defaults.set(l, forKey: "glass") }
       if env["LUNERA_TOP"] == "wide" { defaults.set(true, forKey: "topWide") }
       if env["LUNERA_ADDRESS"] == "top" { defaults.set(true, forKey: "addressTop") }
-      if let l = env["LUNERA_HIDE"] { defaults.set(l == "1", forKey: "hideBars") }
+      // Leisten, die beim Schieben verschwinden, stoeren die meisten Tests.
+      defaults.set(env["LUNERA_HIDE"] == "1", forKey: "hideBars")
       if let l = env["LUNERA_COLORS"] { defaults.set(l.split(separator: ",").compactMap { Int($0, radix: 16) }, forKey: "ownColors") }
     }
     if let path = env["LUNERA_TRACE"] { trace(path) }
@@ -38,7 +39,10 @@ enum Demo {
       seed(store, count, spaces: Int(env["LUNERA_SPACES"] ?? "0") ?? 0, links: Int(env["LUNERA_LINKS"] ?? "8") ?? 8)
     }
     if let l = env["LUNERA_DANGER"] { app.browser.safety.seed(l.split(separator: ",").map(String.init)) }
-    if let v = env["LUNERA_NEWS"] { app.browser.news.take(v) }
+    if let v = env["LUNERA_NEWS"] {
+      News.stay = 90
+      app.browser.news.take(v)
+    }
     return app
   }
 
