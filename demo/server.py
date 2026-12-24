@@ -80,8 +80,8 @@ PAGES = {
     "/bunt": ("Bunt", "<style>body{margin:0;max-width:none}div{height:60px}</style>" + "".join(f"<div style='background:hsl({i*37%360} 80% 50%)'>Streifen {i}</div>" for i in range(30)) + "<button style='position:fixed;left:20px;bottom:0;margin:0;font-size:20px' onclick=\"this.textContent='Fuss getroffen'\">Fuss der Seite</button>"),
     "/fenster": ("Fenster", """<h1>Fensterprobe</h1><button onclick="const w=window.open('/zweite');setTimeout(()=>{w.location='about:blank';setTimeout(()=>w.document.write('<h1>Selbst gefuellt</h1>'),800)},2500)">Fenster oeffnen</button>"""),
     # Adressanzeige beim Laden.
-    "/aufrufe": ("Aufrufe", """<h1>Adressprobe</h1><button onclick="const w=window.open('http://127.0.0.1:8080/langsam');setTimeout(()=>(w.document.body||w.document.documentElement).innerHTML='<h1>Inhalt eins</h1>',1500)">Fenster eins</button>
-<button onclick="const w=window.open('http://127.0.0.1:8080/langsam');setTimeout(()=>{w.document.write('<h1>Inhalt zwei</h1>');w.document.close()},1500)">Fenster zwei</button>
+    "/aufrufe": ("Aufrufe", """<h1>Adressprobe</h1><button onclick="const w=window.open('http://127.0.0.1:8080/langsam');setTimeout(()=>{try{(w.document.body||w.document.documentElement).innerHTML='<h1>Inhalt eins</h1>';document.title='Gefuellt eins'}catch(e){document.title=e.name}},1500)">Fenster eins</button>
+<button onclick="const w=window.open('http://127.0.0.1:8080/langsam');setTimeout(()=>{try{w.document.write('<h1>Inhalt zwei</h1>');w.document.close();document.title='Gefuellt zwei'}catch(e){document.title=e.name}},1500)">Fenster zwei</button>
 <button onclick="location='http://127.0.0.1:8080/langsam';setTimeout(()=>document.querySelector('h1').textContent='Inhalt drei',1500)">Weiter</button>
 <button onclick="location='http://127.0.0.1:8079/';setTimeout(()=>prompt('Name?'),2500)">Dialog</button>"""),
     "/nebenan": ("Nebenan", """<h1>Ursprungsseite</h1><a href="http://127.0.0.1:8080/werbung" target="_blank">Anderer Name</a><button onclick="n()">Nachladen</button><p id=n>Nachtrag wartet</p>

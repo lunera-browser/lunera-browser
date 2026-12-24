@@ -74,6 +74,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private struct Lifted { let turn: Int, at: Date, top: CGFloat, from: CGFloat, to: CGFloat }
   private var lifted: Lifted?
   private var stays: Int?
+  // Einmal je Feld zurueckgenommen, weil die Seite sich nach dem Schieben selbst umgestellt hat.
+  private var undone: (turn: Int, at: Date)?
   // Zusaetzlicher Platz unter der Seite und der Rand, der damit gesetzt wurde.
   private var extra: CGFloat = 0
   private var padded: CGFloat?
@@ -200,9 +202,17 @@ final class Tab: NSObject, ObservableObject, Identifiable {
       // So lange kann die letzte Bewegung noch laufen.
       if Date().timeIntervalSince(last.at) < 0.7 { return }
       lifted = nil
-      // Die Seite haelt ihr Feld selbst fest. Weiter zu schieben hilft nicht.
-      if hidden, abs(now - last.to) < 2, last.top - top < (last.to - last.from) / 2 { stays = turn }
+      // Das Feld liegt tiefer, als es nach dem Schieben muesste: Die Seite hat sich selbst umgestellt und rechnet jetzt mit unserem Schieben.
+      let due: CGFloat = last.top - (last.to - last.from)
+      if hidden, abs(now - last.to) < 2, top - due > 8 {
+        if undone?.turn != turn {
+          undone = (turn: turn, at: Date())
+          return giveBack(to: last.from)
+        }
+        stays = turn
+      }
     }
+    if let u = undone, u.turn == turn, Date().timeIntervalSince(u.at) < 0.5 { return }
     guard hidden, stays != turn, by > 4, by < w.bounds.height else { return }
     let to: CGFloat = now + by
     if to > end {
@@ -219,17 +229,23 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private func lower() {
     lifted = nil
     stays = nil
-    guard extra > 0 else { return }
+    undone = nil
+    if extra > 0 { giveBack() }
+  }
+
+  // Nimmt den zusaetzlichen Platz weg, mit to geht es dabei zurueck an diese Stelle.
+  private func giveBack(to: CGFloat? = nil) {
     let more: CGFloat = extra, mine = padded
     extra = 0
     padded = nil
     guard let scroll = view?.scrollView else { return }
     UIView.animate(withDuration: 0.25) {
       // Wurden die Raender inzwischen neu gesetzt, ist der Platz schon weg.
-      if scroll.contentInset.bottom == mine { scroll.contentInset.bottom -= more }
+      if more > 0, scroll.contentInset.bottom == mine { scroll.contentInset.bottom -= more }
       let edge: UIEdgeInsets = scroll.adjustedContentInset
       let end: CGFloat = max(-edge.top, scroll.contentSize.height + edge.bottom - scroll.bounds.height)
-      if scroll.contentOffset.y > end { scroll.contentOffset.y = end }
+      let want: CGFloat = min(to ?? scroll.contentOffset.y, end)
+      if scroll.contentOffset.y != want { scroll.contentOffset.y = want }
     }
   }
 
@@ -604,6 +620,7 @@ extension Tab: WKNavigationDelegate {
     // Die neue Seite zaehlt ihre Felder wieder von vorn.
     lifted = nil
     stays = nil
+    undone = nil
     // Innerhalb einer Website bleibt die Hoehe, bis die neue Seite sich meldet. Sonst springt sie bei jedem Laden.
     asked = false
     loads += 1

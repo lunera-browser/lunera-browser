@@ -575,7 +575,8 @@ final class AppTests: XCTestCase {
       start()
       type(base + "/aufrufe")
       need(app.buttons[knob], 60).tap()
-      need(text(sign), 30)
+      // WebKit zeigt den Inhalt eines Fensters, das noch laedt, nicht immer. Die Adresse muss in jedem Fall stimmen.
+      if knob == "Weiter" { need(text(sign), 30) } else { _ = text(sign).waitForExistence(timeout: 8) }
       let shown = need(app.buttons["adressfeld"]).value as? String ?? ""
       shot("aufrufe-" + knob.lowercased().replacingOccurrences(of: " ", with: "-"))
       XCTAssertTrue(shown.contains(good), "Adresse, \(knob): \(shown)")

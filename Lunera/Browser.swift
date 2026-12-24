@@ -778,8 +778,10 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     document.addEventListener('focusout', () => { born = Date.now(); ride(); }, true);
     // iOS schiebt ein Feld ueber die Tastatur, bevor sie ihre volle Hoehe hat. Was danach noch verdeckt ist, kommt hier hinterher.
     let turn = 0;
-    const lift = () => {
+    const lift = after => {
       const v = window.visualViewport;
+      // Solange WebKit die Tastatur nicht eingerechnet hat, stellt sich manche Seite noch selbst um. Kommt nichts, geht es spaeter ohne.
+      if (v && after < 1500 && v.height > innerHeight - 60) return;
       let e = document.activeElement;
       while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
       if (!v || !e || v.scale > 1.01 || !(e.isContentEditable || /^(input|textarea)$/i.test(e.tagName))) return;
@@ -790,7 +792,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       if (r.width > 1) webkit.messageHandlers.lunera.postMessage({ lift: turn, high: r.top - zero, low: r.bottom - zero, seen: [r.bottom, zero, v.offsetTop, v.height, innerHeight].map(Math.round).join(' ') });
     };
     let lifts = [];
-    const raise = () => { lifts.forEach(clearTimeout); lifts = [350, 900, 1500, 2300].map(t => setTimeout(lift, t)); };
+    const raise = () => { lifts.forEach(clearTimeout); lifts = [350, 900, 1500, 2300].map(t => setTimeout(() => lift(t), t)); };
     document.addEventListener('focusin', () => { turn++; raise(); }, true);
     document.addEventListener('input', raise, true);
     if (window.visualViewport) visualViewport.addEventListener('resize', raise);
