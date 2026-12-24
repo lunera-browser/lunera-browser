@@ -32,7 +32,11 @@ if (Test-Path $stand) {
 & $python .github/lunera/win/zeit.py $env:GITHUB_WORKSPACE
 if ((Invoke-Mach 'configure' @('configure') $ende) -ne 'fertig') { throw 'configure zu langsam' }
 & $python .github/lunera/win/zeit.py $env:MOZBUILD_STATE_PATH
-if ($NurEinrichten) { return }
+if ($NurEinrichten) {
+  '{0:n1} GB Werkzeuge, danach frei {1:n1} GB' -f ((Get-ChildItem $env:MOZBUILD_STATE_PATH -Recurse -File | Measure-Object Length -Sum).Sum / 1GB), ((Get-PSDrive $arbeit.Substring(0, 1)).Free / 1GB) | Add-Content "$arbeit/logs/system.txt"
+  '::notice title=Messwerte::' + ((Get-Content "$arbeit/logs/system.txt") -join ' | ') | Out-Host
+  return
+}
 
 if ((Invoke-Mach "bau-$(Get-Date -Format HHmm)" @('build') $ende) -eq 'zeit') {
   # Was beim Abbruch gerade geschrieben wurde, kann halb fertig sein
