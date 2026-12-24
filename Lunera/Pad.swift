@@ -917,7 +917,8 @@ struct Shortcuts: View {
   let tabs: () -> Void
 
   var body: some View {
-    Group {
+    // Ein Behaelter statt einer Gruppe: Sonst gilt das Ausblenden je Knopf, und VoiceOver faende sie doch.
+    ZStack {
       Group {
         Button(s.t("Neuer Tab", "New tab")) {
           browser.addTab()
@@ -948,6 +949,7 @@ struct Shortcuts: View {
     }
     .frame(width: 0, height: 0)
     .opacity(0)
+    .accessibilityElement(children: .ignore)
     .accessibilityHidden(true)
   }
 }

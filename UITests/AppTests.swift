@@ -944,7 +944,7 @@ final class AppTests: XCTestCase {
   private func fixedField(_ fixed: CGRect, _ why: String) {
     let now = need(app.buttons["adressfeld"]).frame
     // Das Feld reicht von Zurueck bis Neu laden. Die Adresse allein liegt darin nicht mittig.
-    let first = need(app.buttons["zurueck"]).frame, last = need(app.buttons["Neu laden"]).frame
+    let first = need(app.buttons["zurueck"]).frame, last = need(app.buttons["neu-laden"]).frame
     // Reicht die Adresse bis unter Neu laden, hat XCUITest einen alten Rahmen geliefert.
     print("Ladezeit: Rahmen vorher \(fixed), jetzt \(now), Neu laden \(last)")
     XCTAssertEqual((first.minX + last.maxX) / 2, app.windows.firstMatch.frame.midX, accuracy: 2, why + ", Adresse \(now), vorher \(fixed)")
@@ -1010,9 +1010,15 @@ final class AppTests: XCTestCase {
     shot("pad-quer-ohne-leiste" + tag)
     fixedField(fixed, "Suchleiste bewegt sich beim Einklappen")
     XCTAssertEqual(app.webViews.firstMatch.frame, page, "Seite verschiebt sich beim Einklappen")
+    // Die Streifen gehen ueber die ganze Breite, rechts muss dieselbe Farbe stehen wie in der Mitte.
+    let half = colour(CGPoint(x: page.midX, y: page.midY))
+    let right = colour(CGPoint(x: page.maxX - 60, y: page.midY), within: 30) { c in zip(c, half).allSatisfy { abs($0 - $1) < 0.05 } }
+    XCTAssertLessThan(half.min() ?? 1, 0.4, "Seite in der Mitte nicht gezeichnet")
+    for (a, b) in zip(right, half) { XCTAssertEqual(a, b, accuracy: 0.05, "Seite rechts nicht gezeichnet") }
     // Erst hier, damit das Einklappen auch gemessen ist, wenn die Seite nicht gezeichnet wurde.
     XCTAssertGreaterThan(strip[0], 0.7, "Leerer Streifen ueber der Seite")
     XCTAssertLessThan(max(strip[1], strip[2]), 0.4, "Leerer Streifen ueber der Seite")
+    XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == %@", "Neu laden")).count, 1, "Unsichtbare Tastenkuerzel sind fuer VoiceOver zu finden")
   }
 
   // Tabs als Karten, alle Tabs gross, Menue.

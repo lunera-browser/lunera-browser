@@ -397,6 +397,7 @@ struct AddressField: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(tab.loading ? s.t("Anhalten", "Stop") : s.t("Neu laden", "Reload"))
+        .accessibilityIdentifier("neu-laden")
       }
     }
     .frame(height: height)
