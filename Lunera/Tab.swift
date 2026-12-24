@@ -254,7 +254,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     guard !scroll.isTracking, !scroll.isDecelerating, !scroll.isZooming else { return }
     let edge: UIEdgeInsets = scroll.adjustedContentInset
     var low: CGFloat = edge.bottom
-    if #available(iOS 26.0, *), GlassMode.on, !reading { low = min(low, w.obscuredContentInsets.bottom) }
+    // Nur der Platz einer ganzen Tastatur ist uebrig geblieben. Eine schmale Leiste von iOS steht zu Recht noch da.
+    if #available(iOS 26.0, *), GlassMode.on, !reading, low - w.obscuredContentInsets.bottom > 100 { low = w.obscuredContentInsets.bottom }
     let end: CGFloat = max(-edge.top, scroll.contentSize.height + low - scroll.bounds.height)
     if scroll.contentOffset.y > end + 1 { scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: end), animated: false) }
   }

@@ -95,6 +95,7 @@ final class KurzTest: XCTestCase {
     let all = area ? app.webViews.textViews : app.webViews.textFields
     let input = try need(all.firstMatch)
     try settle(input)
+    let head = text(area ? "Chatfeld" : "Eingabeprobe"), rest: CGFloat = head.frame.minY
     input.tap()
     let keys = app.keyboards.firstMatch
     if !keys.waitForExistence(timeout: 8) {
@@ -130,10 +131,10 @@ final class KurzTest: XCTestCase {
     if area { return }
     input.typeText("\n")
     XCTAssertTrue(keys.waitForNonExistence(timeout: 8), "Tastatur bleibt offen")
-    let head = text("Eingabeprobe"), begin = Date()
-    while head.frame.minY < 0, Date().timeIntervalSince(begin) < 5 { Thread.sleep(forTimeInterval: 0.5) }
-    print("Ladezeit: \(name), Tastatur zu, Ueberschrift bei \(head.frame.minY)")
-    XCTAssertGreaterThanOrEqual(head.frame.minY, 0, "Seite bleibt nach der Tastatur verschoben")
+    let begin = Date()
+    while abs(head.frame.minY - rest) > 3, Date().timeIntervalSince(begin) < 5 { Thread.sleep(forTimeInterval: 0.5) }
+    print("Ladezeit: \(name), Tastatur zu, Ueberschrift bei \(head.frame.minY), vorher \(rest)")
+    XCTAssertEqual(head.frame.minY, rest, accuracy: 3, "Seite bleibt nach der Tastatur verschoben")
   }
 
   func testEinsHell() throws {
