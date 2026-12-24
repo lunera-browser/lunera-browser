@@ -21,10 +21,14 @@ section{height:100%;overflow:auto;padding:0 20px;box-sizing:border-box}form{posi
 input{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:0;border-radius:12px;background:#333;color:#fff}
 i{position:absolute;top:0;left:0;width:1px;height:calc(100vh + 60px)}</style>
 <main><section><h1>Eingabeprobe</h1><button onclick="document.querySelector('main').classList.toggle('hell')">Farbe wechseln</button><p id=t>Noch nichts</p><div style='height:1500px'></div></section>
-<form onsubmit="return false"><input placeholder="Antworten" aria-label="Antworten" oninput="document.getElementById('t').textContent='Text '+this.value"></form></main><i></i>"""
+<form onsubmit="document.activeElement.blur();return false"><input placeholder="Antworten" aria-label="Antworten" oninput="document.getElementById('t').textContent='Text '+this.value"></form></main><i></i>"""
 # Dieselbe Seite bis zum Bildschirmrand, unten ein roter Streifen. Einmal mit Abstand fuer die sichere Zone, einmal ohne.
 COVER = INPUT.replace("<i></i>", "<u></u><script>setInterval(()=>{document.getElementById('z').textContent='Zone '+Math.round(document.querySelector('u').getBoundingClientRect().height)},300)</script>") \
     .replace("<p id=t>", "<p id=z>Zone</p><p id=t>").replace("<style>", "<meta name=viewport content='width=device-width,viewport-fit=cover'><style>main::after{content:'';position:fixed;left:0;right:0;bottom:0;height:24px;background:#e61a1a}u{position:absolute;top:0;width:1px;height:env(safe-area-inset-bottom)}")
+FOOT = """<style>html,body{background:#111;color:#eee;margin:0;padding:0;max-width:none}
+div{height:calc(100dvh - 60px);overflow:hidden}p{margin:0;padding:0 20px;height:40px;line-height:40px}main{padding-bottom:80px}
+footer{position:fixed;left:0;right:0;bottom:0;height:60px;background:#444}footer button{margin:0;height:60px;width:100%}</style>
+<main><div><p>Fussprobe</p></div><p>Letzte Zeile</p></main><footer><button>Feste Leiste</button></footer>"""
 PAGES = {
     "/artikel": ("Polarlicht über Tromsø", """<h1>Polarlicht über Tromsø</h1><p>Polarlichter entstehen, wenn geladene Teilchen des Sonnenwinds auf die obere Atmosphäre treffen. In Nordnorwegen sind sie von September bis März zu sehen.</p>
 <p>Am häufigsten ist grünes Licht. Es stammt von Sauerstoff in rund hundert Kilometern Höhe.</p>
@@ -41,6 +45,8 @@ PAGES = {
     "/chat-vh": ("Chat", CHAT.replace("HOCH", "100vh")),
     # Eingabefeld fest am unteren Rand. Das Dokument ist 60 Punkte hoeher als sein Inhalt und weiss, der Inhalt dunkel.
     "/eingabe": ("Eingabe", INPUT),
+    # Feste Leiste ueber dem Ende einer Seite, die nur wenig hoeher ist als der freie Platz. Die letzte Zeile muss sich darueber schieben lassen.
+    "/fuss": ("Fuss", FOOT),
     "/cover": ("Cover", COVER.replace("bottom:12px", "bottom:calc(12px + env(safe-area-inset-bottom))")),
     "/cover-ohne": ("Cover ohne Abstand", COVER.replace("#e61a1a", "transparent")),
     "/bunt": ("Bunt", "<style>body{margin:0;max-width:none}div{height:60px}</style>" + "".join(f"<div style='background:hsl({i*37%360} 80% 50%)'>Streifen {i}</div>" for i in range(30)) + "<button style='position:fixed;left:20px;bottom:0;margin:0;font-size:20px' onclick=\"this.textContent='Fuss getroffen'\">Fuss der Seite</button>"),

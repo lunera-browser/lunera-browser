@@ -1149,12 +1149,30 @@ final class AppTests: XCTestCase {
       input.typeText("a")
       need(text("Text " + typed))
       shot(tag + "-" + name + "-tastatur")
-      // Eine Beruehrung neben dem Feld schliesst die Tastatur.
-      need(app.webViews.buttons["Farbe wechseln"]).tap()
+      // Absenden schliesst die Tastatur. Erst danach ist der Knopf oben sicher zu sehen.
+      input.typeText("\n")
       _ = app.keyboards.firstMatch.waitForNonExistence(timeout: 5)
+      need(app.webViews.buttons["Farbe wechseln"]).tap()
       smooth(name + ", Tastatur zu, Farbe gewechselt")
       shot(tag + "-" + name + "-danach")
     }
+  }
+
+  // Was eine Seite selbst verdeckt, bleibt durch Schieben erreichbar.
+  func testFuss() {
+    start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner"])
+    type(base + "/fuss")
+    need(text("Fussprobe"), 60)
+    Thread.sleep(forTimeInterval: 2)
+    let bar = need(app.webViews.buttons["Feste Leiste"]).frame
+    XCTAssertLessThanOrEqual(bar.maxY, need(app.buttons["adressfeld"]).frame.minY - 18, "Feste Leiste der Seite liegt hinter der Leiste")
+    app.webViews.firstMatch.swipeUp()
+    Thread.sleep(forTimeInterval: 2)
+    let line = need(text("Letzte Zeile")).frame, now = need(app.webViews.buttons["Feste Leiste"]).frame
+    print("Ladezeit: Fuss, letzte Zeile \(line), feste Leiste vorher \(bar), jetzt \(now)")
+    shot(UIDevice.current.userInterfaceIdiom == .pad ? "pad-fuss" : "fuss")
+    XCTAssertLessThanOrEqual(line.maxY, now.minY + 1, "Letzte Zeile bleibt hinter der festen Leiste")
+    XCTAssertTrue(app.webViews.buttons["Feste Leiste"].isHittable)
   }
 
   func testEingabe() { eingabe("light", pad: false) }

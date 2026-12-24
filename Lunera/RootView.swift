@@ -371,6 +371,14 @@ final class PageView: WKWebView {
     return e
   }
 
+  // Neue Groesse oder neue Raender.
+  var moved: () -> Void = {}
+
+  override func layoutSubviews() {
+    super.layoutSubviews()
+    moved()
+  }
+
   func reserve(_ height: CGFloat) {
     if height != zone {
       zone = height
@@ -446,7 +454,10 @@ struct WebHost: UIViewRepresentable {
       web.scrollView.contentInset = edges
       web.scrollView.verticalScrollIndicatorInsets = UIEdgeInsets(top: top, left: 0, bottom: low, right: 0)
       web.obscuredContentInsets = edges
-      if let page { page.scrollView.contentInset.bottom = page.spare }
+      if let page {
+        page.scrollView.contentInset.bottom = page.spare
+        page.moved()
+      }
       // Wer ganz oben war, bleibt ganz oben, sonst laege der Anfang unter dem Feld.
       if Pad.on, start, old.top != edges.top { scroll.contentOffset.y = -edges.top }
     }

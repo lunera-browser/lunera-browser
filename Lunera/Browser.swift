@@ -528,7 +528,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     }, true);
     if (window !== window.top) return;
     // Meldet, wenn die Seite oben oder unten eine andere Farbe bekommt.
-    let key = '', kept = -1, looked = 0, busy = 0, timer = 0, seen = 0, until = 0;
+    let key = '', kept = false, looked = 0, busy = 0, timer = 0, seen = 0, until = 0;
     // Die Farbe gilt nur, wenn sie sicher ist: deckend, ohne Bild, Verlauf oder Durchsicht darueber. Sonst entscheidet allein das Bild.
     const row = y => {
       let all = '', plain = true, first = null;
@@ -551,39 +551,48 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       return { all, color: plain && first ? first : '' };
     };
     // Manche Seiten passen genau in den freien Platz, ihr Dokument ist aber etwas hoeher. Unter dem Inhalt malt es dann nur seinen Grund, oft Weiss.
-    // Gibt die Stelle zurueck, an der der Inhalt endet, oder -1, wenn darunter noch etwas zu sehen ist.
+    // Sagt, ob es so eine Seite ist. Hinter der Leiste ist dann nichts zu sehen.
     const rest = () => {
       const doc = document.scrollingElement, body = document.body, edge = innerHeight;
-      if (!doc || !body || (window.visualViewport && Math.abs(visualViewport.scale - 1) > 0.01 && visualViewport.scale > 1)) return -1;
+      if (!doc || !body || (window.visualViewport && visualViewport.scale > 1.01)) return false;
       const more = doc.scrollHeight - edge;
-      if (more < 1 || more > 200) return -1;
-      // Verschoben ist die Seite nur bei offener Tastatur. Danach gilt wieder, was vorher galt.
+      if (more < 1 || more > 200) return false;
+      // Verschoben ist nicht mehr zu sehen, was vorher unter dem Rand lag. Es gilt weiter, was oben galt.
       if (scrollY > 1) return kept;
       // Viele Elemente anzusehen kostet Zeit, deshalb hoechstens zweimal je Sekunde.
       const now = Date.now();
       if (now - looked < 500) { until = Math.max(until, now + 300); return kept; }
       looked = now;
       let left = 3000, low = 0;
-      const seen = e => {
+      const words = n => {
+        for (const t of n.childNodes) {
+          if (t.nodeType !== 3 || !t.data.trim()) continue;
+          const r = document.createRange();
+          r.selectNodeContents(t);
+          for (const b of r.getClientRects()) low = Math.max(low, b.bottom);
+        }
+      };
+      const free = e => {
         for (const n of e.children) {
           if (--left < 0) return false;
           const c = getComputedStyle(n);
           if (c.display === 'none' || c.opacity === '0') continue;
           const r = n.getBoundingClientRect();
-          if (c.visibility === 'visible' && r.width >= 1 && r.height >= 1) {
-            const paints = !/^rgba\\(.*, 0\\)$|^transparent$/.test(c.backgroundColor) || c.backgroundImage !== 'none' || c.boxShadow !== 'none' || parseFloat(c.borderBottomWidth) > 0
-              || /^(img|svg|canvas|video|iframe|input|textarea|select|button|object|embed)$/i.test(n.tagName) || n.shadowRoot
-              || [...n.childNodes].some(t => t.nodeType === 3 && t.data.trim());
+          if (c.visibility === 'visible') {
+            const paints = r.width >= 1 && r.height >= 1 && (!/^rgba\\(.*, 0\\)$|^transparent$/.test(c.backgroundColor) || c.backgroundImage !== 'none' || c.boxShadow !== 'none' || parseFloat(c.borderBottomWidth) > 0
+              || /^(img|svg|canvas|video|iframe|input|textarea|select|button|object|embed)$/i.test(n.tagName) || n.shadowRoot);
             if (paints) low = Math.max(low, r.bottom);
+            words(n);
             if (low > edge + 2) return false;
           }
           // Was ein Behaelter abschneidet, ist darunter nicht zu sehen.
           if (c.overflowY !== 'visible' && r.bottom <= edge + 2) continue;
-          if (!seen(n)) return false;
+          if (!free(n)) return false;
         }
         return true;
       };
-      return seen(body) && low >= edge - 2 ? low : -1;
+      words(body);
+      return low <= edge + 2 && free(body) && low >= edge - 2;
     };
     // Seiten mit viewport-fit=cover reichen bis zum Bildschirmrand, die Leiste ist ihre sichere Zone.
     // Liegt trotzdem etwas Bedienbares oder Text laenger dahinter, meldet es die Seite und bekommt wieder die normale Hoehe.
@@ -650,10 +659,10 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       webkit.messageHandlers.lunera.postMessage({ tight: true });
     };
     // Nur wenn die Seite ganz unten steht, ist die unterste sichtbare Zeile auch ihre letzte.
-    const atEnd = end => {
+    const atEnd = () => {
       const zoomed = window.visualViewport && visualViewport.scale > 1.01;
       if (zoomed) return false;
-      return end > 0 ? scrollY <= 1 : document.scrollingElement.scrollHeight - innerHeight - scrollY <= 1;
+      return kept ? scrollY <= 1 : document.scrollingElement.scrollHeight - innerHeight - scrollY <= 1;
     };
     const check = () => {
       timer = 0;
@@ -663,10 +672,11 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       busy = seen - before < 700 ? busy + 1 : 0;
       fits();
       if (innerHeight > 20) {
-        const foot = row(innerHeight - 3), end = kept = rest(), now = row(1).all + '/' + foot.all + '/' + end;
+        kept = rest();
+        const foot = row(innerHeight - 3), now = row(1).all + '/' + foot.all + '/' + kept;
         if (now !== key) {
           key = now;
-          webkit.messageHandlers.lunera.postMessage({ painted: document.scrollingElement && atEnd(end) ? foot.color : '', end });
+          webkit.messageHandlers.lunera.postMessage({ painted: document.scrollingElement && atEnd() ? foot.color : '', bare: kept });
         }
       }
       if (seen < until) kick();
@@ -677,7 +687,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     new MutationObserver(kick).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open', 'data-theme', 'data-mode', 'data-color-mode', 'data-color-scheme', 'data-bs-theme'] });
     for (const n of ['load', 'transitionrun', 'transitionend', 'animationstart', 'animationend']) document.addEventListener(n, ride, { capture: true, passive: true });
     for (const n of ['load', 'pageshow', 'popstate', 'resize']) addEventListener(n, ride, { passive: true });
-    document.addEventListener('scroll', () => { if (kept > 0 || zone) kick(); }, { capture: true, passive: true });
+    document.addEventListener('scroll', () => { if (kept || zone) kick(); }, { capture: true, passive: true });
     document.addEventListener('touchend', ride, { capture: true, passive: true });
     document.addEventListener('focusout', () => { born = Date.now(); ride(); }, true);
     addEventListener('pageshow', e => { if (e.persisted) { key = ''; said = null; zone = 0; ride(); } });
@@ -721,7 +731,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     guard let body = message.body as? [String: Any], let w = message.webView,
           let tab = browser?.tabs.first(where: { $0.view === w }) else { return }
     if body["typed"] != nil { tab.typed = true }
-    if message.frameInfo.isMainFrame, let c = body["painted"] as? String { tab.repainted(c, end: body["end"] as? Double) }
+    if message.frameInfo.isMainFrame, let c = body["painted"] as? String { tab.repainted(c, bare: body["bare"] as? Bool ?? false) }
     if message.frameInfo.isMainFrame, let on = body["cover"] as? Bool { tab.cover(on) }
     if message.frameInfo.isMainFrame, body["tight"] != nil { tab.uncover() }
     if let i = body["image"] as? String { tab.touchedImage = i.count < 100_000 ? URL(string: i) : nil }
