@@ -47,6 +47,9 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private var crown: Crown?
   // Websites, die volle Hoehe wollen, aber etwas hinter der Leiste liegen lassen.
   private var tight: Set<String> = []
+  // Website, fuer die die volle Hoehe zuletzt gefragt war, und ob die jetzige Seite sich schon gemeldet hat.
+  private var covered: String?
+  private var asked = false
   let dusk = Dusk()
   private var pending: URL?
   unowned let browser: Browser
@@ -125,7 +128,10 @@ final class Tab: NSObject, ObservableObject, Identifiable {
 
   func cover(_ on: Bool) {
     guard let page = view as? PageView else { return }
-    page.cover = on && !tight.contains(page.url?.host ?? "")
+    let now = on && !tight.contains(page.url?.host ?? "")
+    asked = true
+    covered = page.url?.host
+    if now, page.cover { page.again() } else { page.cover = now }
   }
 
   func uncover() {
@@ -334,7 +340,9 @@ extension Tab: WKNavigationDelegate {
     Marks.add("Inhalt da")
     typed = false
     certificates = [:]
-    (w as? PageView)?.cover = false
+    // Innerhalb einer Website bleibt die Hoehe, bis die neue Seite sich meldet. Sonst springt sie bei jedem Laden.
+    asked = false
+    if w.url?.host != covered { (w as? PageView)?.cover = false }
     crown?.begin(w.url)
     dusk.begin()
     guard let u = w.url else { return }
@@ -352,6 +360,8 @@ extension Tab: WKNavigationDelegate {
   }
 
   func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
+    // Dateien wie PDF melden sich nie und brauchen die normale Hoehe.
+    if !asked { (w as? PageView)?.cover = false }
     crown?.look()
     dusk.look()
     if !isPrivate { browser.icons.fetch(from: w) }

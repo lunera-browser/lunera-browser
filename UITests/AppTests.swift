@@ -1177,6 +1177,38 @@ final class AppTests: XCTestCase {
 
   func testEingabe() { eingabe("light", pad: false) }
   func testEingabeDunkel() { eingabe("dark", pad: false) }
+  // Felder ohne eigenen Abstand landen auch dann ueber der Leiste, wenn sie den Fokus schon haben oder die Seite sich ein Stueck schieben laesst.
+  func testCoverFeld() {
+    start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner"])
+    for path in ["/cover-fokus", "/cover-absolut"] {
+      type(base + path)
+      need(text("Eingabeprobe"), 60)
+      Thread.sleep(forTimeInterval: 4)
+      let input = need(app.webViews.textFields.firstMatch).frame, bar = need(app.buttons["adressfeld"]).frame
+      print("Ladezeit: \(path), Feld \(input), Leiste \(bar)")
+      shot("\(UIDevice.current.userInterfaceIdiom == .pad ? "pad-" : "")\(path.dropFirst())")
+      XCTAssertLessThanOrEqual(input.maxY, bar.minY - 18, "Eingabefeld liegt hinter der Leiste, \(path)")
+    }
+  }
+
+  // Lange Seite mit eigener sicherer Zone: Am Ende bleibt ihre feste Leiste stehen, und die letzte Zeile liegt darueber.
+  func testCoverLang() {
+    start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner"])
+    type(base + "/cover-lang")
+    need(text("Langprobe"), 60)
+    Thread.sleep(forTimeInterval: 2)
+    let foot = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Zone '")).firstMatch
+    let old = need(foot).frame
+    for _ in 0..<5 { app.webViews.firstMatch.swipeUp(velocity: .fast) }
+    Thread.sleep(forTimeInterval: 2)
+    let now = need(foot).frame, line = need(text("Letzte Zeile")).frame, zone = Int(foot.label.dropFirst(5)) ?? -1
+    print("Ladezeit: Cover lang, Zone \(zone), Leiste vorher \(old), am Ende \(now), letzte Zeile \(line)")
+    shot(UIDevice.current.userInterfaceIdiom == .pad ? "pad-cover-lang" : "cover-lang")
+    XCTAssertGreaterThan(zone, 50, "Seite hat die volle Hoehe verloren")
+    XCTAssertEqual(now.maxY, old.maxY, accuracy: 1.5, "Feste Leiste hebt sich am Ende ab")
+    XCTAssertLessThanOrEqual(line.maxY, now.minY + 1, "Letzte Zeile liegt hinter der festen Leiste")
+  }
+
   func testCover() { eingabe("light", pad: false, path: "/cover", full: true) }
   func testCoverDunkel() { eingabe("dark", pad: false, path: "/cover", full: true) }
   func testCoverOhne() { eingabe("light", pad: false, path: "/cover-ohne") }

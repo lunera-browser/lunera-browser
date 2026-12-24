@@ -611,42 +611,58 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       }
       return e;
     };
-    const stuck = (e, x, top) => {
-      const tool = e.closest('input,textarea,select,button,a[href],label,summary,iframe,video,audio,[role=button],[role=link],[role=textbox],[role=tab],[onclick],[contenteditable]:not([contenteditable=false])')
-        || (e.tagName.includes('-') && !e.shadowRoot);
-      const words = () => [...e.childNodes].some(t => {
-        if (t.nodeType !== 3 || !t.data.trim()) return false;
-        const r = document.createRange();
-        r.selectNodeContents(t);
-        return [...r.getClientRects()].some(b => b.bottom > top && b.top < innerHeight && b.left <= x + 16 && b.right >= x - 16);
-      });
-      if (!tool && !words()) return false;
+    // Sagt, ob etwas hinter der Leiste bleibt, auch wenn man alles darunter hochschiebt.
+    const held = (e, low) => {
+      let over = low - (innerHeight - zone);
       for (let n = e; n && n !== document.documentElement; n = n.parentElement || (n.getRootNode().host || null)) {
         const c = getComputedStyle(n);
-        // Was sich noch hochschieben laesst, ist erreichbar.
-        if (n !== document.body && /auto|scroll/.test(c.overflowY) && n.scrollHeight - n.clientHeight - n.scrollTop > 2) return false;
-        if (c.position === 'fixed' || c.position === 'sticky') return true;
+        if (n !== document.body && /auto|scroll/.test(c.overflowY)) over -= c.flexDirection === 'column-reverse' ? -n.scrollTop : n.scrollHeight - n.clientHeight - n.scrollTop;
+        if (over <= 2) return false;
+        if (c.position === 'fixed' || (c.position === 'sticky' && c.bottom !== 'auto')) return true;
       }
-      return document.scrollingElement.scrollHeight <= innerHeight + 2;
+      const doc = document.scrollingElement, html = getComputedStyle(document.documentElement).overflowY, body = getComputedStyle(document.body).overflowY;
+      const still = /hidden|clip/.test(html) || (html === 'visible' && /hidden|clip/.test(body));
+      return over - (still ? 0 : doc.scrollHeight - innerHeight - scrollY) > 2;
+    };
+    const stuck = (e, x, top, hand) => {
+      const tool = e.closest('input,textarea,select,button,a[href],label,summary,iframe,video,audio,[role=button],[role=link],[role=textbox],[role=tab],[onclick],[contenteditable]:not([contenteditable=false])')
+        || ((e.tagName.includes('-') && !e.shadowRoot) || (hand && getComputedStyle(e).cursor === 'pointer') ? e : null);
+      if (tool && held(tool, tool.getBoundingClientRect().bottom)) return true;
+      let low = 0;
+      for (const t of e.childNodes) {
+        if (t.nodeType !== 3 || !t.data.trim()) continue;
+        const r = document.createRange();
+        r.selectNodeContents(t);
+        for (const b of r.getClientRects()) if (b.bottom > top && b.top < innerHeight && b.left <= x + 16 && b.right >= x - 16) low = Math.max(low, b.bottom);
+      }
+      return low > 0 && held(e, low);
     };
     const tight = () => {
-      const f = document.activeElement;
-      // Beim Tippen rueckt iOS die Seite selbst zurecht.
-      if (f && f.matches('input,textarea,[contenteditable]:not([contenteditable=false])')) return false;
+      const view = window.visualViewport;
+      // Vergroessert oder mit offener Tastatur rueckt iOS die Seite selbst zurecht. Der Fokus allein sagt nichts, die Tastatur kann trotzdem zu sein.
+      if (!document.body || (view && (view.scale > 1.01 || view.height < innerHeight - 100))) return false;
       if (Math.abs(innerHeight - full) > 3) {
         until = Math.max(until, Date.now() + 300);
         return Date.now() - born > 1500;
       }
       const top = innerHeight - zone + 6;
+      // Eingabefelder auch dann, wenn etwas Durchsichtiges darueber liegt.
+      for (const e of document.querySelectorAll('input:not([type=hidden]),textarea,select,[contenteditable]:not([contenteditable=false])')) {
+        const r = e.getBoundingClientRect();
+        if (r.width > 1 && r.height > 1 && r.bottom > top && r.top < innerHeight && r.right > 0 && r.left < innerWidth && getComputedStyle(e).visibility === 'visible' && held(e, r.bottom)) return true;
+      }
+      // Manche Seiten setzen den Zeiger fuer alles, dann sagt er nichts.
+      const hand = getComputedStyle(document.body).cursor !== 'pointer';
       for (let y = top; y < innerHeight - 2; y += 14) for (let x = 8; x < innerWidth; x += 16) {
         const e = hit(x, y);
-        if (e && stuck(e, x, top)) return true;
+        if (e && stuck(e, x, top, hand)) return true;
       }
       return false;
     };
     const fits = () => {
       const w = wants();
-      if (w !== said) {
+      // Vor dem Inhalt steht noch nicht fest, was die Seite will.
+      if (w !== said && (w || document.body)) {
         said = w;
         webkit.messageHandlers.lunera.postMessage({ cover: w });
       }

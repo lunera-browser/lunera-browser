@@ -92,9 +92,6 @@ final class Crown {
     let place = CGRect(x: -2000, y: y, width: size.width + 4000, height: 2000)
     if foot.frame != place { foot.frame = place }
     if foot.layer.zPosition != z { foot.layer.zPosition = z }
-    if #available(iOS 26.0, *), let page = web as? PageView, page.zone > 0, abs(scroll.contentInset.bottom - page.spare) > 0.5 {
-      scroll.contentInset.bottom = page.spare
-    }
   }
 
   // Eine andere Website beginnt ohne die Farbe der alten.

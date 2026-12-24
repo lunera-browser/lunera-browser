@@ -390,11 +390,10 @@ final class PageView: WKWebView {
     PageWatcher.tell(self, zone: zone, height: bounds.height)
   }
 
-  // Lange Seiten lassen sich bis ueber die Leiste schieben. Passt die Seite genau, bleibt sie stehen.
-  @available(iOS 26.0, *)
-  var spare: CGFloat {
-    guard zone > 0 else { return obscuredContentInsets.bottom }
-    return scrollView.contentSize.height > bounds.height + 1 ? zone : 0
+  // Eine neue Seite derselben Website kennt ihre Zone noch nicht.
+  func again() {
+    told = nil
+    (superview as? WebHost.Container)?.fit()
   }
 }
 
@@ -439,6 +438,7 @@ struct WebHost: UIViewRepresentable {
       let low: CGFloat = bar > 0 ? bar + window.safeAreaInsets.bottom : 0
       let full = page?.cover == true && low > 0
       let edges = UIEdgeInsets(top: top, left: 0, bottom: full ? 0 : low, right: 0)
+      let turned = page.map { $0.zone != (full ? low : 0) } ?? false
       page?.reserve(full ? low : 0)
       // Die Leiste ist immer gleich hoch: svh und lvh meinen beide den freien Platz. vh bleibt bei WebKit die ganze Flaeche.
       if web.bounds.height > edges.top + edges.bottom + 60, web.bounds.width > 60,
@@ -448,16 +448,13 @@ struct WebHost: UIViewRepresentable {
       let old = web.obscuredContentInsets
       // Eine Seite mit voller Hoehe kann auch als erstes hierher kommen. Dann stimmen die Raender schon, nur iOS darf nichts dazurechnen.
       let loose = full && web.scrollView.contentInsetAdjustmentBehavior != .never
-      guard old != edges || loose else { return }
+      guard old != edges || loose || turned else { return }
       let scroll = web.scrollView, start = scroll.contentOffset.y <= 1 - old.top
       web.scrollView.contentInsetAdjustmentBehavior = edges == .zero && !full ? .automatic : .never
       web.scrollView.contentInset = edges
       web.scrollView.verticalScrollIndicatorInsets = UIEdgeInsets(top: top, left: 0, bottom: low, right: 0)
       web.obscuredContentInsets = edges
-      if let page {
-        page.scrollView.contentInset.bottom = page.spare
-        page.moved()
-      }
+      page?.moved()
       // Wer ganz oben war, bleibt ganz oben, sonst laege der Anfang unter dem Feld.
       if Pad.on, start, old.top != edges.top { scroll.contentOffset.y = -edges.top }
     }
