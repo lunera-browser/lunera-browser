@@ -123,8 +123,9 @@ def aufnehmen(s, win, name, sekunden, handlung):
         return None
     ordner = os.path.join(s.work, "..", "bilder-" + name); shutil.rmtree(ordner, ignore_errors=True); os.makedirs(ordner)
     m, t0 = s.m, time.time(); u = Uhr(m, win, ordner)
-    m.run(SETUP)
+    # Vor SETUP: bei angehaltener Uhr kommt die Mausbewegung nie zurueck
     m.run(ZEIGER + " await sleep(400); return 1;")
+    m.run(SETUP)
     try:
         _schlaf(.5); u.foto(); u.bilder[0][1] = 1
         s.m, time.sleep = u, u.schlaf
