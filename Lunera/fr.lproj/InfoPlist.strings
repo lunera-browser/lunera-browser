@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Les sites web ne peuvent utiliser l’appareil photo que si tu l’autorises, par exemple pour des photos ou des appels vidéo.";
+"NSMicrophoneUsageDescription" = "Les sites web ne peuvent utiliser le micro que si tu l’autorises, par exemple pour des appels.";
+"NSLocationWhenInUseUsageDescription" = "Les sites web ne peuvent utiliser ta position que si tu l’autorises, par exemple pour des cartes.";
+"NSPhotoLibraryAddUsageDescription" = "Pour que Lunera puisse enregistrer des images de sites web dans tes photos.";

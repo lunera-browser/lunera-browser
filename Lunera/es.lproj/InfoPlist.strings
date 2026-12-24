@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Los sitios web solo pueden usar la cámara si lo permites, por ejemplo para fotos o videollamadas.";
+"NSMicrophoneUsageDescription" = "Los sitios web solo pueden usar el micrófono si lo permites, por ejemplo para llamadas.";
+"NSLocationWhenInUseUsageDescription" = "Los sitios web solo pueden usar tu ubicación si lo permites, por ejemplo para mapas.";
+"NSPhotoLibraryAddUsageDescription" = "Para que Lunera pueda guardar imágenes de sitios web en tus fotos.";

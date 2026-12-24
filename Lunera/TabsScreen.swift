@@ -51,7 +51,7 @@ struct TabsScreen: View {
   private var title: String {
     let n = browser.spaceTabs.count
     if browser.isPrivate { return n == 1 ? s.t("1 privater Tab", "1 private tab") : s.t("\(n) private Tabs", "\(n) private tabs") }
-    return n == 1 ? "1 Tab" : s.t("\(n) Tabs", "\(n) tabs")
+    return n == 1 ? s.t("1 Tab", "1 tab") : s.t("\(n) Tabs", "\(n) tabs")
   }
 
   private func finish() {
@@ -310,9 +310,13 @@ struct TabRow: View {
   var body: some View {
     HStack(spacing: 0) {
       Button { if !swipe.busy { open() } } label: {
-        SiteRow(url: tab.url, title: title, detail: Address.display(tab.url))
+        HStack(spacing: 0) {
+          SiteRow(url: tab.url, title: title, detail: Address.display(tab.url))
+          if tab.sounding { SoundMark() }
+        }
       }
       .buttonStyle(.plain)
+      .accessibilityValue(tab.sounding ? s.t("Ton läuft", "Playing sound") : "")
       .accessibilityAddTraits(selected ? .isSelected : [])
       Button { if !swipe.busy { close() } } label: {
         Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
@@ -324,6 +328,12 @@ struct TabRow: View {
     .modifier(TabActions(tab: tab))
     .modifier(SwipeAway(swipe: swipe, close: close))
   }
+}
+
+struct SoundMark: View {
+  @Environment(\.palette) private var p
+
+  var body: some View { Icon("sound", size: 18).foregroundStyle(p.text2).accessibilityHidden(true) }
 }
 
 struct TabTile: View {
@@ -345,9 +355,12 @@ struct TabTile: View {
   var body: some View {
     Button { if !swipe.busy { open() } } label: {
       VStack(spacing: 0) {
-        Text(title).typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1)
-          .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-          .padding(.leading, 14).padding(.trailing, 44)
+        HStack(spacing: 8) {
+          Text(title).typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1)
+          if tab.sounding { SoundMark() }
+        }
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .padding(.leading, 14).padding(.trailing, 44)
         picture
       }
       .background(head ?? p.surface)
@@ -356,6 +369,7 @@ struct TabTile: View {
     }
     .buttonStyle(.plain)
     .accessibilityLabel([title, Address.display(tab.url)].filter { !$0.isEmpty }.joined(separator: ", "))
+    .accessibilityValue(tab.sounding ? s.t("Ton läuft", "Playing sound") : "")
     .accessibilityAddTraits(selected ? .isSelected : [])
     .overlay(alignment: .topTrailing) {
       Button { if !swipe.busy { close() } } label: {
@@ -464,7 +478,7 @@ struct SpaceEditor: View {
             .typo(.body).foregroundStyle(p.text)
             .padding(.horizontal, 12).frame(minHeight: 46)
             .pane(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .accessibilityLabel("Name").accessibilityIdentifier("space-name")
+            .accessibilityLabel(s.t("Name", "Name")).accessibilityIdentifier("space-name")
           section(s.t("Symbol", "Icon")) {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {
               choice(on: space.icon.isEmpty, s.t("Anfangsbuchstabe", "First letter")) { space.icon = "" } content: {

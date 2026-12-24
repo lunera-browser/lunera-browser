@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "ウェブサイトは、許可した場合にのみカメラを使用できます（写真やビデオ通話など）。";
+"NSMicrophoneUsageDescription" = "ウェブサイトは、許可した場合にのみマイクを使用できます（通話など）。";
+"NSLocationWhenInUseUsageDescription" = "ウェブサイトは、許可した場合にのみ位置情報を使用できます（地図など）。";
+"NSPhotoLibraryAddUsageDescription" = "ウェブサイトの画像を写真に保存するために使用します。";

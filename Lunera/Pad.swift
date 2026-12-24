@@ -782,6 +782,7 @@ private struct SideRow: View {
           SiteIcon(url: tab.url, size: 24)
           Text(title).typo(.body, selected ? .semibold : .regular).foregroundStyle(p.text).lineLimit(1)
           Spacer(minLength: 0)
+          if tab.sounding { SoundMark() }
         }
         .padding(.leading, 12).padding(.trailing, selected || hover ? 0 : 12)
         .frame(minHeight: 48)
@@ -789,6 +790,7 @@ private struct SideRow: View {
       }
       .buttonStyle(.plain)
       .accessibilityLabel(title)
+      .accessibilityValue(tab.sounding ? s.t("Ton läuft", "Playing sound") : "")
       .accessibilityAddTraits(selected ? .isSelected : [])
       .accessibilityAction(named: s.t("Tab schließen", "Close tab"), close)
       if selected || hover {
@@ -946,7 +948,7 @@ struct Shortcuts: View {
         Button(s.t("Abbrechen", "Cancel")) { searching = false }.keyboardShortcut(.cancelAction).disabled(!searching)
       }
       ForEach(1..<10, id: \.self) { i in
-        Button("Tab \(i)") { browser.pick(i) }.keyboardShortcut(KeyEquivalent(Character("\(i)")))
+        Button(s.t("Tab \(i)", "Tab \(i)")) { browser.pick(i) }.keyboardShortcut(KeyEquivalent(Character("\(i)")))
       }
     }
     .frame(width: 0, height: 0)
