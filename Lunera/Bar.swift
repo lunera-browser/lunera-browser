@@ -435,7 +435,8 @@ struct AddressSwipe: ViewModifier {
         }
       }
       .clipped()
-      .contentShape(Rectangle())
+      // Nur fuer den Finger. Sonst bekaeme jeder Knopf darin fuer VoiceOver die Flaeche des ganzen Felds.
+      .contentShape(.interaction, Rectangle())
       .highPriorityGesture(
         DragGesture(minimumDistance: 12, coordinateSpace: .global)
           .updating($pull) { v, state, _ in

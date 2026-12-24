@@ -321,11 +321,24 @@ struct Empty: View {
 
 struct AddressInput: UIViewRepresentable {
   @Binding var text: String
-  let prompt: String, palette: Palette, submit: () -> Void
+  let prompt: String, palette: Palette
+  let cancel: () -> Void
+  let submit: () -> Void
   @Environment(\.glassy) private var glassy
 
   final class Field: UITextField {
+    var cancel: () -> Void = {}
     private var started = false
+
+    // Das Feld bekommt Esc zuerst und gibt es sonst nicht weiter.
+    override var keyCommands: [UIKeyCommand]? {
+      let c = UIKeyCommand(input: UIKeyCommand.inputEscape, modifierFlags: [], action: #selector(escape))
+      c.wantsPriorityOverSystemBehavior = true
+      return (super.keyCommands ?? []) + [c]
+    }
+
+    @objc private func escape() { cancel() }
+
     override func didMoveToWindow() {
       super.didMoveToWindow()
       guard window != nil, !started else { return }
@@ -374,6 +387,7 @@ struct AddressInput: UIViewRepresentable {
 
   func updateUIView(_ f: Field, context: Context) {
     context.coordinator.parent = self
+    f.cancel = cancel
     if f.text != text { f.text = text }
     f.font = UIFontMetrics.default.scaledFont(for: .systemFont(ofSize: 18), maximumPointSize: 26)
     f.textColor = UIColor(palette.text)

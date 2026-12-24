@@ -20,6 +20,9 @@ final class Crown {
   private let sheet = Sheet(), foot = UIView()
   private var watchers: [AnyCancellable] = []
   private var round = 0
+  private var looking: Task<Void, Never>?
+  // Die Seite steht ganz oben, nur dort ist die Farbe oben zu messen.
+  private var topped = false
   private var host: String?
   // Das Ende der Seite ist gerade zu sehen.
   private var ended = false
@@ -45,7 +48,10 @@ final class Crown {
         self?.ended = false
         self?.reach()
       },
-      w.scrollView.publisher(for: \.contentOffset).dropFirst().sink { [weak self] _ in self?.reach() },
+      w.scrollView.publisher(for: \.contentOffset).dropFirst().sink { [weak self] _ in
+        self?.reach()
+        self?.arrive()
+      },
       w.publisher(for: \.underPageBackgroundColor).sink { [weak self] color in
         guard let self else { return }
         // Ist das Ende zu sehen, zaehlt die gemessene Farbe. Sonst flackert es.
@@ -66,18 +72,28 @@ final class Crown {
     look()
   }
 
-  // Mehrmals, weil Kopfzeilen oft erst nachgeladen werden.
+  // Mehrmals, weil Kopfzeilen oft erst nachgeladen werden und WebKit manche Seiten erst lange nach dem Laden zeichnet.
+  // Gemessen wird nach 0,2, 0,9, 2,5, 6, 15 und 40 Sekunden.
   func look() {
     round += 1
     let mine = round
-    for wait in [0.2, 0.9, 2.5] {
-      Task { [weak self] in
+    looking?.cancel()
+    looking = Task { [weak self] in
+      for wait in [0.2, 0.7, 1.6, 3.5, 9, 25] {
         try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
-        guard let self, self.round == mine else { return }
+        guard !Task.isCancelled, let self, self.round == mine else { return }
         self.sample()
         self.sampleFoot()
       }
     }
+  }
+
+  // War die Seite beim Laden schon weitergescrollt, fehlt die Farbe oben noch.
+  private func arrive() {
+    let now = top != nil
+    guard now != topped else { return }
+    topped = now
+    if now { look() }
   }
 
   // Nach einer Beruehrung kann eine kurze Seite ganz anders aussehen, ohne dass sich ihr Mass aendert.
@@ -136,7 +152,10 @@ final class Crown {
     w.takeSnapshot(with: c) { [weak self] image, _ in
       MainActor.assumeIsolated {
         guard let self, self.round == mine, self.top != nil, let image = image?.cgImage else { return }
-        self.sheet.backgroundColor = Crown.color(Crown.pixels(image))
+        let color: UIColor? = Crown.color(Crown.pixels(image))
+        guard color != self.sheet.backgroundColor else { return }
+        self.sheet.backgroundColor = color
+        self.painted()
       }
     }
   }

@@ -111,11 +111,11 @@ final class Dusk: ObservableObject {
     look()
   }
 
-  // Mehrmals, weil Bilder oft erst nachgeladen werden.
+  // Mehrmals, weil Bilder oft erst nachgeladen werden und manche Seiten spaet gezeichnet werden.
   func look() {
     round += 1
     let mine = round
-    for wait in [0.1, 0.9, 3] {
+    for wait in [0.1, 0.9, 3, 8, 20, 41] {
       Task { [weak self] in
         try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
         guard let self, self.round == mine else { return }

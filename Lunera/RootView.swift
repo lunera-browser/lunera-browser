@@ -760,7 +760,7 @@ struct SearchScreen: View {
   private var slim: some View {
     HStack(spacing: 10) {
       Icon("search", size: 18).foregroundStyle(p.text2)
-      AddressInput(text: $text, prompt: s.t("Suchen oder Adresse", "Search or address"), palette: p) { go(Address.resolve(text)) }
+      AddressInput(text: $text, prompt: s.t("Suchen oder Adresse", "Search or address"), palette: p, cancel: close) { go(Address.resolve(text)) }
       Button { if text.isEmpty { close() } else { text = "" } } label: {
         Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
       }
@@ -806,7 +806,7 @@ struct SearchScreen: View {
     HStack(spacing: 4) {
       HStack(spacing: 10) {
         Icon("search", size: 18).foregroundStyle(glassy ? p.text2 : p.text3)
-        AddressInput(text: $text, prompt: s.t("Suchen oder Adresse", "Search or address"), palette: p) { go(Address.resolve(text)) }
+        AddressInput(text: $text, prompt: s.t("Suchen oder Adresse", "Search or address"), palette: p, cancel: close) { go(Address.resolve(text)) }
         if !text.isEmpty {
           Button { text = "" } label: {
             Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 36, height: 44).contentShape(Rectangle())

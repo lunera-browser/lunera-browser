@@ -953,8 +953,10 @@ final class AppTests: XCTestCase {
     let now = need(app.buttons["adressfeld"]).frame
     // Das Feld reicht von Zurueck bis Neu laden. Die Adresse allein liegt darin nicht mittig.
     let first = need(app.buttons["zurueck"]).frame, last = need(app.buttons["neu-laden"]).frame
-    // Reicht die Adresse bis unter Neu laden, hat XCUITest einen alten Rahmen geliefert.
+    // Jeder Knopf hat seine eigene Flaeche, auch fuer VoiceOver.
     print("Ladezeit: Rahmen vorher \(fixed), jetzt \(now), Neu laden \(last)")
+    XCTAssertLessThan(last.width, 60, "Neu laden meldet die Flaeche des ganzen Felds")
+    XCTAssertLessThanOrEqual(now.maxX, last.minX + 1, "Adresse liegt unter Neu laden")
     XCTAssertEqual((first.minX + last.maxX) / 2, app.windows.firstMatch.frame.midX, accuracy: 2, why + ", Adresse \(now), vorher \(fixed)")
     XCTAssertEqual(now.minX, fixed.minX, accuracy: 1, why)
     XCTAssertEqual(now.width, fixed.width, accuracy: 1, why)
@@ -1026,9 +1028,6 @@ final class AppTests: XCTestCase {
     // Erst hier, damit das Einklappen auch gemessen ist, wenn die Seite nicht gezeichnet wurde.
     XCTAssertGreaterThan(strip[0], 0.7, "Leerer Streifen ueber der Seite")
     XCTAssertLessThan(max(strip[1], strip[2]), 0.4, "Leerer Streifen ueber der Seite")
-    func count(_ label: String) -> Int { app.buttons.matching(NSPredicate(format: "label == %@", label)).count }
-    print("Ladezeit: Knoepfe Neu laden \(count("Neu laden")), Vorwaerts \(count("Vorwärts")), Tab 1 \(count("Tab 1"))")
-    XCTAssertEqual(count("Neu laden"), 1, "Unsichtbare Tastenkuerzel sind fuer VoiceOver zu finden")
   }
 
   // Tabs als Karten, alle Tabs gross, Menue.
@@ -1361,6 +1360,11 @@ final class AppTests: XCTestCase {
     app.typeKey("l", modifierFlags: .command)
     need(app.textFields["adresse"])
     shot("pad-suche")
+    // Gegenprobe: Beim Suchen ist die Seitenleiste fuer VoiceOver ausgeblendet, zu sehen ist sie weiter.
+    // Zaehlt XCUITest ihre Knoepfe trotzdem, sagt es nichts ueber VoiceOver aus. Sonst sind die Kuerzel wirklich zu finden.
+    func count(_ label: String) -> Int { app.buttons.matching(NSPredicate(format: "label == %@", label)).count }
+    let hidden = count("Verlauf zeigen"), keys = count("Tab 1")
+    print("Ladezeit: Knoepfe Verlauf ausgeblendet \(hidden), Kuerzel Tab 1 \(keys)")
     app.typeKey("\u{1B}", modifierFlags: [])
     waitGone(app.textFields["adresse"])
     type(base + "/artikel")
@@ -1383,6 +1387,7 @@ final class AppTests: XCTestCase {
     app.typeKey("w", modifierFlags: .command)
     need(text("Seite zwei"))
     menu("Seite teilen")
+    if hidden == 0 { XCTAssertEqual(keys, 0, "Unsichtbare Tastenkuerzel sind fuer VoiceOver zu finden") }
     Thread.sleep(forTimeInterval: 2)
     XCTAssertEqual(app.state, .runningForeground, "Teilen beendet die App")
     shot("pad-teilen")
