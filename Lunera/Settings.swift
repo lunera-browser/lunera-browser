@@ -116,7 +116,9 @@ final class Settings: ObservableObject {
   @Published var look: Look { didSet { store.set(look.rawValue, forKey: "look"); applyLook() } }
   @Published var tint: Tint { didSet { store.set(tint.rawValue, forKey: "tint") } }
   // Nur Farbton und Saettigung davon wirken.
-  @Published var ownColor: Int { didSet { store.set(ownColor, forKey: "ownColor"); Palette.own = RGBA(hex: UInt32(clamping: ownColor)) } }
+  // Die erste gibt Leisten und Flaechen ihren Ton, weitere machen aus dem Grund einen Verlauf.
+  @Published var ownColors: [Int] { didSet { store.set(ownColors, forKey: "ownColors"); Palette.take(ownColors) } }
+  static let ownStart = 0x3F6E8C, ownLimit = 4
   @Published var backdrop: Backdrop { didSet { store.set(backdrop.rawValue, forKey: "backdrop") } }
   @Published var lang: Lang { didSet { store.set(lang.rawValue, forKey: "lang") } }
   @Published var engine: Engine { didSet { store.set(engine.rawValue, forKey: "engine"); Address.engine = engine } }
@@ -124,6 +126,12 @@ final class Settings: ObservableObject {
   @Published var barLook: BarLook { didSet { store.set(barLook.rawValue, forKey: "barLook") } }
   // Regler fuer das Glas der Leisten, Menues und Boegen.
   @Published var glass: Double { didSet { store.set(glass, forKey: "glass") } }
+  // iPhone: Adresse oben statt in der Leiste, und ob die Leisten beim Lesen verschwinden.
+  @Published var addressTop: Bool { didSet { store.set(addressTop, forKey: "addressTop") } }
+  @Published var hideBars: Bool { didSet { store.set(hideBars, forKey: "hideBars") } }
+  @Published var suggest: Bool { didSet { store.set(suggest, forKey: "suggest") } }
+  @Published var warn: Bool { didSet { store.set(warn, forKey: "warn") } }
+  @Published var news: Bool { didSet { store.set(news, forKey: "news") } }
   @Published var tabLook: TabLook { didSet { store.set(tabLook.rawValue, forKey: "tabLook") } }
   // iPad: Aufteilung, Ecke der Kurve, Seitenleiste sichtbar und mit Karten.
   @Published var padLook: PadLook { didSet { store.set(padLook.rawValue, forKey: "padLook") } }
@@ -140,9 +148,12 @@ final class Settings: ObservableObject {
     self.store = store
     look = Look(rawValue: store.string(forKey: "look") ?? "") ?? .auto
     tint = Tint(rawValue: store.string(forKey: "tint") ?? "") ?? .sturm
-    let own = store.object(forKey: "ownColor") as? Int ?? 0x3F6E8C
-    ownColor = own
-    Palette.own = RGBA(hex: UInt32(clamping: own))
+    // Frueher gab es nur eine eigene Farbe, sie bleibt die erste.
+    let first = store.object(forKey: "ownColor") as? Int ?? Settings.ownStart
+    let saved = (store.array(forKey: "ownColors") as? [Int] ?? []).prefix(Settings.ownLimit)
+    let own = saved.isEmpty ? [first] : Array(saved)
+    ownColors = own
+    Palette.take(own)
     backdrop = Backdrop.read(store.string(forKey: "backdrop"), pad: Pad.on)
     lang = Lang(rawValue: store.string(forKey: "lang") ?? "") ?? .auto
     let search = Engine(rawValue: store.string(forKey: "engine") ?? "") ?? .duckduckgo
@@ -151,6 +162,11 @@ final class Settings: ObservableObject {
     pageText = PageText(rawValue: store.integer(forKey: "pageText")) ?? .normal
     barLook = BarLook.read(store.string(forKey: "barLook"), pad: Pad.on)
     glass = max(0, min(1, store.object(forKey: "glass") as? Double ?? Palette.glassStart))
+    addressTop = store.bool(forKey: "addressTop")
+    hideBars = store.object(forKey: "hideBars") as? Bool ?? true
+    suggest = store.object(forKey: "suggest") as? Bool ?? true
+    warn = store.object(forKey: "warn") as? Bool ?? true
+    news = store.object(forKey: "news") as? Bool ?? true
     tabLook = TabLook(rawValue: store.string(forKey: "tabLook") ?? "") ?? .images
     padLook = PadLook(rawValue: store.string(forKey: "padLook") ?? "") ?? .side
     cornerLeft = store.bool(forKey: "cornerLeft")
@@ -161,6 +177,9 @@ final class Settings: ObservableObject {
     blockTrackers = store.object(forKey: "blockTrackers") as? Bool ?? true
     allowedHosts = store.stringArray(forKey: "allowedHosts") ?? []
   }
+
+  // Das iPad hat dafuer eigene Aufteilungen.
+  var fieldTop: Bool { addressTop && !Pad.on }
 
   // Die Sprache, die gerade gilt, nie .auto.
   var tongue: Lang { lang == .auto ? Lang.system(Locale.preferredLanguages) : lang }

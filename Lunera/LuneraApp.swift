@@ -48,7 +48,7 @@ final class AppState: ObservableObject {
     self.store = store
     self.icons = icons
     browser = Browser(settings: settings, store: store, icons: icons,
-                      previews: Previews(directory: caches.appendingPathComponent("Tabs", isDirectory: true)), dataStore: dataStore)
+                      previews: Previews(directory: caches.appendingPathComponent("Tabs", isDirectory: true)), dataStore: dataStore, defaults: defaults)
   }
 
   static func make() -> AppState {
@@ -63,7 +63,9 @@ final class AppState: ObservableObject {
     #endif
     let support = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent(own, isDirectory: true)
     let caches = fm.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent(icons, isDirectory: true)
-    return AppState(defaults: .standard, directory: support, caches: caches, dataStore: .default())
+    let app = AppState(defaults: .standard, directory: support, caches: caches, dataStore: .default())
+    app.browser.watch()
+    return app
   }
 }
 
@@ -76,6 +78,7 @@ extension View {
       .environmentObject(b.icons)
       .environmentObject(b.downloads)
       .environmentObject(b.previews)
+      .environmentObject(b.news)
       .environmentObject(b)
   }
 }

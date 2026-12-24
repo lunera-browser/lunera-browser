@@ -13,6 +13,8 @@ final class Browser: ObservableObject {
   let icons: SiteIcons
   let downloads: Downloads
   let previews: Previews
+  let safety: Safety
+  let news: News
   private let dataStore: WKWebsiteDataStore
   static let privateID = "#privat"
   // Lebt nur, solange private Tabs offen sind, und wird nie gespeichert.
@@ -40,7 +42,9 @@ final class Browser: ObservableObject {
   }
   @Published private(set) var closed: Closed?
 
-  init(settings: Settings, store: Store, icons: SiteIcons, previews: Previews, dataStore: WKWebsiteDataStore) {
+  init(settings: Settings, store: Store, icons: SiteIcons, previews: Previews, dataStore: WKWebsiteDataStore, defaults: UserDefaults) {
+    safety = Safety(directory: store.directory, defaults: defaults)
+    news = News(defaults: defaults)
     self.settings = settings
     self.store = store
     self.icons = icons
@@ -75,6 +79,21 @@ final class Browser: ObservableObject {
         try? await Task.sleep(nanoseconds: 1_000_000_000)
         guard let self else { return }
         if UIApplication.shared.applicationState == .active { self.tabs.forEach { $0.listen() } }
+      }
+    }
+  }
+
+  // Warnliste und neue Fassungen. Nur in der echten App, nicht in Tests.
+  func watch() {
+    Task { @MainActor [weak self] in
+      try? await Task.sleep(nanoseconds: 20_000_000_000)
+      while true {
+        guard let self else { return }
+        if UIApplication.shared.applicationState == .active {
+          if self.settings.warn { await self.safety.refresh() }
+          if self.settings.news { await self.news.refresh() }
+        }
+        try? await Task.sleep(nanoseconds: 600_000_000_000)
       }
     }
   }
@@ -148,7 +167,19 @@ final class Browser: ObservableObject {
     }
   }
 
+  // iPhone: Steht schon ein leerer Tab offen, reicht der. Auf dem iPad oeffnet jeder Druck auf Plus einen weiteren.
+  private func reuse(in space: String) -> Bool {
+    #if targetEnvironment(macCatalyst)
+    return false
+    #else
+    guard !Pad.on, let t = tabs(in: space).last(where: { $0.url == nil }) else { return false }
+    select(t)
+    return true
+    #endif
+  }
+
   func newTab(_ url: URL? = nil) {
+    if url == nil, reuse(in: spaceID) { return }
     let t = Tab(browser: self, url: url, space: spaceID)
     tabs.append(t)
     select(t)
@@ -173,6 +204,7 @@ final class Browser: ObservableObject {
   func addTab() { if isPrivate { newPrivateTab() } else { newTab() } }
 
   func newPrivateTab() {
+    if reuse(in: Browser.privateID) { return }
     let t = Tab(browser: self, space: Browser.privateID)
     tabs.append(t)
     select(t)
@@ -302,11 +334,15 @@ final class Browser: ObservableObject {
     persist()
   }
 
+  // Wer schon mehr hat, behaelt sie alle.
+  static let spaceLimit = 20
+  var roomForSpace: Bool { spaces.count < Browser.spaceLimit }
+
   func save(_ s: Space) {
     if let i = spaces.firstIndex(where: { $0.id == s.id }) {
       spaces[i] = s
       persist()
-    } else {
+    } else if roomForSpace {
       spaces.append(s)
       select(space: s.id)
     }
@@ -449,15 +485,31 @@ final class Browser: ObservableObject {
     c.userContentController = own
   }
 
-  func clearData(done: @escaping () -> Void) {
-    store.clearHistory(since: nil)
-    icons.clear()
-    previews.clear()
+  struct Trash: OptionSet {
+    let rawValue: Int
+    static let history = Trash(rawValue: 1), cookies = Trash(rawValue: 2), cache = Trash(rawValue: 4), downloads = Trash(rawValue: 8)
+  }
+
+  static let cacheTypes: Set<String> = [WKWebsiteDataTypeDiskCache, WKWebsiteDataTypeMemoryCache, WKWebsiteDataTypeFetchCache]
+
+  // since ist leer fuer den gesamten Zeitraum.
+  func clear(_ what: Trash, since: Date?, done: @escaping () -> Void) {
+    if what.contains(.history) { store.clearHistory(since: since) }
+    // Symbole und Bilder der Tabs verraten besuchte Seiten. Sie entstehen von selbst neu.
+    if !what.isDisjoint(with: [.history, .cache]) {
+      icons.clear()
+      previews.clear()
+    }
+    if what.contains(.downloads) { downloads.forget(since: since) }
+    var types: Set<String> = []
+    if what.contains(.cache) { types.formUnion(Browser.cacheTypes) }
+    if what.contains(.cookies) { types.formUnion(WKWebsiteDataStore.allWebsiteDataTypes().subtracting(Browser.cacheTypes)) }
+    guard !types.isEmpty else { return done() }
     let all = [dataStore] + spaces.filter { $0.profile != nil }.map { cookies(for: $0.id) } + (privateStore.map { [$0] } ?? [])
     let group = DispatchGroup()
     for d in all {
       group.enter()
-      d.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast) { group.leave() }
+      d.removeData(ofTypes: types, modifiedSince: since ?? .distantPast) { group.leave() }
     }
     group.notify(queue: .main) { MainActor.assumeIsolated { done() } }
   }

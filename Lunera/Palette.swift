@@ -87,9 +87,13 @@ enum Tint: String, CaseIterable, Codable {
     case .terrakotta: return (14, 38, 60)
     case .pflaume: return (285, 32, 45)
     case .eigene:
-      let (h, s) = Palette.own.hueSaturation
-      return (h, s, min(s * 2.4, 62))
+      return Tint.values(of: Palette.own)
     }
+  }
+
+  static func values(of c: RGBA) -> (h: Double, s: Double, sl: Double) {
+    let (h, s) = c.hueSaturation
+    return (h: h, s: s, sl: min(s * 2.4, 62))
   }
 }
 
@@ -109,6 +113,9 @@ struct Pair {
 struct Palette {
   let bgPair, surfacePair, strongPair, fieldPair, raisedPair, edgePair, textPair, text2Pair, text3Pair, accentPair: Pair
 
+  // Grund der Startseite, mit mehreren eigenen Farben ein Verlauf.
+  let grounds: [Pair]
+
   let bg, surface, strong, field, raised, edge, text, text2, text3, accent, mark, danger: Color
 
   // So durchsichtig sind die Glasflaechen, aus den Einstellungen: 0 deckend, 1 ohne eigene Farbe.
@@ -126,6 +133,29 @@ struct Palette {
   static let privat = Palette(nil)
   static let dangerPair = Pair(0xA3231A, 0xFFA59C)
   static var own = RGBA(hex: 0x3F6E8C) { didSet { cache[.eigene] = nil } }
+  // Zweite bis vierte eigene Farbe.
+  static var more: [RGBA] = [] { didSet { cache[.eigene] = nil } }
+
+  static func take(_ colors: [Int]) {
+    let all = colors.map { RGBA(hex: UInt32(clamping: $0)) }
+    own = all.first ?? RGBA(hex: UInt32(Settings.ownStart))
+    more = Array(all.dropFirst())
+  }
+
+  // Gleich hell wie der Grund mit einer Farbe, damit die Schrift ueberall lesbar bleibt.
+  private static func ground(_ c: RGBA) -> Pair {
+    let v = Tint.values(of: c)
+    return Pair(RGBA(h: v.h, s: v.sl, l: 89), RGBA(h: v.h, s: v.s, l: 12))
+  }
+
+  // Der Verlauf in Schritten, auch zwischen zwei Farben muss Schrift lesbar sein.
+  static func steps(_ g: [Pair]) -> [Pair] {
+    guard g.count > 1 else { return g }
+    func mid(_ a: RGBA, _ b: RGBA, _ f: Double) -> RGBA { RGBA(a.r + (b.r - a.r) * f, a.g + (b.g - a.g) * f, a.b + (b.b - a.b) * f) }
+    return (0..<(g.count - 1)).flatMap { i in
+      [0, 0.25, 0.5, 0.75, 1].map { Pair(mid(g[i].light, g[i + 1].light, $0), mid(g[i].dark, g[i + 1].dark, $0)) }
+    }
+  }
   private static var cache: [Tint: Palette] = [:]
 
   static func of(_ tint: Tint) -> Palette {
@@ -149,6 +179,8 @@ struct Palette {
   init(_ tint: Tint?) {
     let (h, s, sl) = tint?.values ?? (h: 270, s: 30, sl: 45)
     func c(_ s: Double, _ l: Double) -> RGBA { RGBA(h: h, s: s, l: l) }
+    let all = tint == .eigene ? [Palette.own] + Palette.more : []
+    grounds = all.count > 1 ? all.map(Palette.ground) : []
     switch tint {
     case nil:
       bgPair = Pair(0xE7DDF1, 0x1E1527)
@@ -191,8 +223,9 @@ struct Palette {
       edgePair = Pair(RGBA(0, 0, 0, 0.12), RGBA(1, 1, 1, 0.10))
       textPair = Pair(c(12, 10), c(8, 93))
       if tint == .eigene {
-        let mark = Palette.markPair, waves = Pair(Palette.waved(bgPair.light, mark.light), Palette.waved(bgPair.dark, mark.dark))
-        let low = [bgPair, surfacePair, strongPair, fieldPair, waves]
+        let mark = Palette.markPair, floors: [Pair] = [bgPair] + Palette.steps(grounds)
+        let waves: [Pair] = floors.map { Pair(Palette.waved($0.light, mark.light), Palette.waved($0.dark, mark.dark)) }
+        let low: [Pair] = floors + waves + [surfacePair, strongPair, fieldPair]
         func clear(_ x: Pair) -> Pair {
           Pair(x.light.readable(on: low.map(\.light), towards: c(12, 10)), x.dark.readable(on: low.map(\.dark), towards: c(8, 93)))
         }
@@ -204,7 +237,9 @@ struct Palette {
         text2Pair = Pair(c(8, 28), c(6, 71))
         text3Pair = Pair(c(6, 31), c(5, 63))
       }
-      accentPair = Pair(c(min(sl * 1.2, 72), 36), c(min(s * 2.3, 60), 74))
+      // Der Akzent kommt von der kraeftigsten eigenen Farbe.
+      let vivid = all.map { Tint.values(of: $0) }.max { $0.s < $1.s } ?? (h: h, s: s, sl: sl)
+      accentPair = Pair(RGBA(h: vivid.h, s: min(vivid.sl * 1.2, 72), l: 36), RGBA(h: vivid.h, s: min(vivid.s * 2.3, 60), l: 74))
     }
     bg = bgPair.color
     surface = surfacePair.color
@@ -218,6 +253,20 @@ struct Palette {
     accent = accentPair.color
     mark = Palette.markPair.color
     danger = Palette.dangerPair.color
+  }
+}
+
+struct Ground: View {
+  @Environment(\.palette) private var outer
+  var palette: Palette?
+
+  var body: some View {
+    let p = palette ?? outer
+    if p.grounds.count > 1 {
+      LinearGradient(colors: p.grounds.map(\.color), startPoint: .topLeading, endPoint: .bottomTrailing)
+    } else {
+      p.bg
+    }
   }
 }
 

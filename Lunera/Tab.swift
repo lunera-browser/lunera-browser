@@ -5,8 +5,14 @@ import UIKit
 import WebKit
 
 struct LoadFailure: Equatable {
-  enum Kind { case offline, notFound, insecure, other }
+  enum Kind { case offline, notFound, insecure, danger, other }
   let url: URL, kind: Kind
+
+  // Steht auf der Liste gefaehrlicher Seiten.
+  init(danger url: URL) {
+    self.url = url
+    kind = .danger
+  }
 
   init(url: URL, code: Int) {
     self.url = url
@@ -35,6 +41,10 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   @Published private(set) var failure: LoadFailure?
   // Es laeuft gerade hoerbarer Ton. Stummes und Videos ohne Ton zaehlen nicht.
   @Published private(set) var sounding = false
+  // iPhone: Die Leisten sind beim Lesen weggeschoben.
+  @Published private(set) var reading = false
+  // Vom Werbeblocker auf dieser Seite aufgehaltene Anfragen. Null auch dann, wenn WebKit nichts dazu sagt.
+  private(set) var blocked = 0
   // Auf dem iPad kommen Seiten wie am Computer.
   @Published private(set) var desktop = Pad.on
 
@@ -47,6 +57,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private var interaction: Any?
   private var watchers: [AnyCancellable] = []
   private var crown: Crown?
+  private var glide = Glide()
   // Websites, die volle Hoehe wollen, aber etwas hinter der Leiste liegen lassen.
   private var tight: Set<String> = []
   // Website, fuer die die volle Hoehe zuletzt gefragt war, und ob die jetzige Seite sich schon gemeldet hat.
@@ -75,6 +86,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
 
   func activate() {
     lastUsed = Date()
+    showBars()
     crown?.look()
     dusk.look()
     guard view == nil, let url else { return }
@@ -125,8 +137,26 @@ final class Tab: NSObject, ObservableObject, Identifiable {
       w.publisher(for: \.canGoForward).sink { [weak self] in self?.canGoForward = $0 },
       w.publisher(for: \.title).dropFirst().sink { [weak self] in self?.retitled($0) },
       w.publisher(for: \.url).dropFirst().sink { [weak self] in self?.moved(to: $0) },
+      w.scrollView.publisher(for: \.contentOffset).dropFirst().sink { [weak self] _ in self?.scrolled() },
     ]
     return w
+  }
+
+  // Nach unten lesen schiebt die Leisten weg, zurueckwischen holt sie wieder.
+  private func scrolled() {
+    guard let scroll = view?.scrollView else { return }
+    let on = browser.settings.hideBars && !Pad.on && !UIAccessibility.isVoiceOverRunning && failure == nil
+    if !on { return showBars() }
+    let top: CGFloat = -scroll.adjustedContentInset.top
+    let end: CGFloat = scroll.contentSize.height + scroll.adjustedContentInset.bottom - scroll.bounds.height
+    let hand = scroll.isTracking || scroll.isDecelerating
+    let next = glide.step(scroll.contentOffset.y, top: top, end: end, hand: hand, hidden: reading)
+    if next != reading { reading = next }
+  }
+
+  func showBars() {
+    glide = Glide()
+    if reading { reading = false }
   }
 
   // host kommt von der Seite selbst. page.url ist waehrend eines Aufrufs schon die naechste Adresse.
@@ -171,6 +201,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   func sleep() {
     guard let w = view else { return }
     if sounding { sounding = false }
+    showBars()
     // Ohne geladene Seite gibt es nichts wiederherzustellen, dann zaehlt die Adresse.
     interaction = w.backForwardList.currentItem == nil ? nil : w.interactionState
     w.stopLoading()
@@ -244,8 +275,24 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   }
 
   func goBack() {
+    // Eine gefaehrliche Seite wurde nie geladen. Darunter steht noch die davor.
+    if failure?.kind == .danger { return retreat() }
     failure = nil
     view?.goBack()
+  }
+
+  func retreat() {
+    failure = nil
+    if let w = view, let u = w.url, u != Tab.blank, w.backForwardList.currentItem != nil {
+      url = u
+      title = w.title ?? ""
+    } else {
+      sleep()
+      interaction = nil
+      url = nil
+      title = ""
+    }
+    browser.persist()
   }
 
   func goForward() {
@@ -274,6 +321,28 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     reload()
   }
 
+  func openDanger(_ u: URL) {
+    browser.safety.allow(u)
+    reload()
+  }
+
+  func print() {
+    guard let w = view else { return }
+    let info = UIPrintInfo.printInfo()
+    info.outputType = .general
+    info.jobName = Address.title(title, url)
+    let c = UIPrintInteractionController.shared
+    c.printInfo = info
+    let page = UIPrintPageRenderer()
+    page.addPrintFormatter(w.viewPrintFormatter(), startingAtPageAt: 0)
+    c.printPageRenderer = page
+    if Pad.on, let top = Browser.topController()?.view {
+      c.present(from: CGRect(x: top.bounds.midX, y: top.bounds.midY, width: 1, height: 1), in: top, animated: true)
+    } else {
+      c.present(animated: true)
+    }
+  }
+
   func stop() {
     pending = nil
     view?.stopLoading()
@@ -295,7 +364,18 @@ final class Tab: NSObject, ObservableObject, Identifiable {
 
   func find() { view?.findInteraction?.presentFindNavigator(showingReplace: false) }
 
+  private func halt(_ u: URL) {
+    showBars()
+    failure = LoadFailure(danger: u)
+    url = u
+    title = ""
+    loading = false
+    browser.persist()
+  }
+
   private func failed(_ error: Error) {
+    // Das Anhalten einer gefaehrlichen Seite meldet WebKit noch einmal als Fehler.
+    if failure?.kind == .danger { return }
     let e = error as NSError
     if e.domain == "WebKitErrorDomain" && (e.code == 102 || e.code == 104 || e.code == 204) { return }
     if e.domain == NSURLErrorDomain && e.code == NSURLErrorCancelled { return }
@@ -309,9 +389,47 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   }
 }
 
+// Entscheidet beim Schieben der Seite, ob die Leisten zu sehen sind.
+struct Glide {
+  static let away: CGFloat = 28, back: CGFloat = 14, room: CGFloat = 280
+  private var turn: CGFloat?
+
+  // hand: Die Seite wird gerade von Hand geschoben oder laeuft aus. Spruenge der Seite selbst zaehlen nicht.
+  mutating func step(_ y: CGFloat, top: CGFloat, end: CGFloat, hand: Bool, hidden: Bool) -> Bool {
+    // Ganz oben und ganz unten sind sie immer da.
+    if y <= top + 1 || (hidden && y >= end - 1) {
+      turn = nil
+      return false
+    }
+    guard hand, let from = turn else {
+      turn = y
+      return hidden
+    }
+    if hidden {
+      if y > from { turn = y } else if from - y >= Glide.back {
+        turn = y
+        return false
+      }
+      return true
+    }
+    if y < from { turn = y } else if y - from >= Glide.away, end - y >= Glide.room {
+      turn = y
+      return true
+    }
+    return false
+  }
+}
+
 // MARK: - Navigation
 
 extension Tab: WKNavigationDelegate {
+  // Meldung von WebKit ueber jede aufgehaltene Anfrage. Sie steht nicht in der Anleitung von Apple. Faellt sie weg, fehlt nur die Zahl.
+  @objc(_webView:contentRuleListWithIdentifier:performedAction:forURL:)
+  func webView(_ w: WKWebView, ruleList: String, performed action: NSObject, for url: URL) {
+    guard w === view, action.responds(to: NSSelectorFromString("blockedLoad")), action.value(forKey: "blockedLoad") as? Bool == true else { return }
+    blocked += 1
+  }
+
   func webView(_ w: WKWebView, decidePolicyFor action: WKNavigationAction, preferences: WKWebpagePreferences,
                decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy, WKWebpagePreferences) -> Void) {
     #if targetEnvironment(macCatalyst)
@@ -322,7 +440,13 @@ extension Tab: WKNavigationDelegate {
     guard let u = action.request.url, let scheme = u.scheme?.lowercased() else { return decisionHandler(.cancel, preferences) }
     if action.shouldPerformDownload { return decisionHandler(.download, preferences) }
     if ["http", "https", "about", "data", "blob"].contains(scheme) {
-      if action.targetFrame?.isMainFrame == true { refitRules(for: u) }
+      if action.targetFrame?.isMainFrame == true {
+        if browser.settings.warn, browser.safety.warns(u) {
+          decisionHandler(.cancel, preferences)
+          return halt(u)
+        }
+        refitRules(for: u)
+      }
       return decisionHandler(.allow, preferences)
     }
     decisionHandler(.cancel, preferences)
@@ -361,6 +485,8 @@ extension Tab: WKNavigationDelegate {
     // Innerhalb einer Website bleibt die Hoehe, bis die neue Seite sich meldet. Sonst springt sie bei jedem Laden.
     asked = false
     loads += 1
+    blocked = 0
+    showBars()
     if (w.url?.host ?? "") != covered { (w as? PageView)?.cover = false }
     crown?.begin(w.url)
     dusk.begin()
@@ -523,11 +649,11 @@ extension Tab: WKUIDelegate {
         UIAction(title: s.t("In privatem Tab öffnen", "Open in private tab")) { _ in
           self.browser.select(self.browser.insertTab(after: self, url: link, private: true))
         },
-        UIAction(title: s.t("Adresse kopieren", "Copy address")) { _ in UIPasteboard.general.url = link },
+        UIAction(title: s.t("Link kopieren", "Copy link")) { _ in UIPasteboard.general.url = link },
         UIAction(title: s.t("Teilen", "Share")) { _ in self.browser.share(link) },
       ]
       if let image {
-        items.append(UIAction(title: s.t("Bild sichern", "Save image")) { _ in self.save(image) })
+        items.append(UIAction(title: s.t("Bild herunterladen", "Download image")) { _ in self.save(image) })
       }
       let name = link.absoluteString
       return UIMenu(title: name.count > 120 ? String(name.prefix(120)) + "…" : name, children: items)

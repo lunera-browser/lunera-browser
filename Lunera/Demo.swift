@@ -25,15 +25,21 @@ enum Demo {
       if let l = env["LUNERA_PAD"] { defaults.set(l, forKey: "padLook") }
       if let l = env["LUNERA_GLASS"].flatMap(Double.init) { defaults.set(l, forKey: "glass") }
       if env["LUNERA_TOP"] == "wide" { defaults.set(true, forKey: "topWide") }
+      if env["LUNERA_ADDRESS"] == "top" { defaults.set(true, forKey: "addressTop") }
+      if let l = env["LUNERA_HIDE"] { defaults.set(l == "1", forKey: "hideBars") }
+      if let l = env["LUNERA_COLORS"] { defaults.set(l.split(separator: ",").compactMap { Int($0, radix: 16) }, forKey: "ownColors") }
     }
     if let path = env["LUNERA_TRACE"] { trace(path) }
     if let n = env["LUNERA_UNDO"].flatMap(Double.init) { Browser.undoTime = n }
     let count = Int(env["LUNERA_COUNT"] ?? "0") ?? 0
-    return AppState(defaults: defaults, directory: dir, caches: dir.appendingPathComponent("symbole"), dataStore: .nonPersistent()) { _, store in
+    let app = AppState(defaults: defaults, directory: dir, caches: dir.appendingPathComponent("symbole"), dataStore: .nonPersistent()) { _, store in
       if !keep, env["LUNERA_FILM"] == "1" { return film(store) }
       guard !keep, count > 0 else { return }
       seed(store, count, spaces: Int(env["LUNERA_SPACES"] ?? "0") ?? 0, links: Int(env["LUNERA_LINKS"] ?? "8") ?? 8)
     }
+    if let l = env["LUNERA_DANGER"] { app.browser.safety.seed(l.split(separator: ",").map(String.init)) }
+    if let v = env["LUNERA_NEWS"] { app.browser.news.take(v) }
+    return app
   }
 
   // Schreibt alle 5 Sekunden, welche Bewegungen noch laufen. Kommt die App nicht zur Ruhe, steht hier der Grund.

@@ -1,7 +1,10 @@
 import Foundation
 
 enum Engine: String, CaseIterable {
-  case duckduckgo, startpage, ecosia, qwant, brave, google, bing, mojeek
+  case duckduckgo, startpage, ecosia, qwant, brave, google, bing, kagi, mojeek
+
+  // Mojeek gibt es nur noch fuer alle, die es schon eingestellt haben.
+  static func offered(_ now: Engine) -> [Engine] { allCases.filter { $0 != .mojeek || now == .mojeek } }
 
   var name: String {
     switch self {
@@ -12,6 +15,7 @@ enum Engine: String, CaseIterable {
     case .brave: return "Brave Search"
     case .google: return "Google"
     case .bing: return "Bing"
+    case .kagi: return "Kagi"
     case .mojeek: return "Mojeek"
     }
   }
@@ -25,8 +29,27 @@ enum Engine: String, CaseIterable {
     case .brave: return "https://search.brave.com/search"
     case .google: return "https://www.google.com/search"
     case .bing: return "https://www.bing.com/search"
+    case .kagi: return "https://kagi.com/search"
     case .mojeek: return "https://www.mojeek.com/search"
     }
+  }
+
+  // Hier fragt die Suche nach Vorschlaegen.
+  func tips(_ q: String) -> URL? {
+    let base: String
+    switch self {
+    case .duckduckgo: base = "https://duckduckgo.com/ac/?type=list&q="
+    case .startpage: base = "https://www.startpage.com/osuggestions?q="
+    case .ecosia: base = "https://ac.ecosia.org/autocomplete?type=list&q="
+    case .qwant: base = "https://api.qwant.com/api/suggest/?client=opensearch&q="
+    case .brave: base = "https://search.brave.com/api/suggest?q="
+    case .google: base = "https://www.google.com/complete/search?client=firefox&ie=utf-8&oe=utf-8&q="
+    case .bing: base = "https://www.bing.com/osjson.aspx?query="
+    case .kagi: base = "https://kagi.com/api/autosuggest?q="
+    case .mojeek: return nil
+    }
+    let plain = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~")
+    return q.addingPercentEncoding(withAllowedCharacters: plain).flatMap { URL(string: base + $0) }
   }
 }
 

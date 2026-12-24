@@ -144,6 +144,11 @@ final class Downloads: NSObject, ObservableObject, WKDownloadDelegate {
     FileManager.default.fileExists(atPath: Downloads.folder.appendingPathComponent(name).path)
   }
 
+  func forget(since: Date?) {
+    records.removeAll { since == nil || $0.date >= since! }
+    store.saveDownloads(records)
+  }
+
   // Die Datei selbst bleibt erhalten.
   func forget(_ id: UUID) {
     records.removeAll { $0.id == id }
