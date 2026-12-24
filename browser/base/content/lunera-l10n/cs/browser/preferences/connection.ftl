@@ -61,7 +61,7 @@ connection-proxy-reload =
 connection-proxy-autologin-checkbox =
     .label = Nevyžadovat ověření, pokud je heslo uloženo
     .accesskey = l
-    .tooltiptext = S touto volbou budete k proxy, pro které máte uložené údaje, přihlášeni bez dotazu. Pokud ověření selže, budete vyzváni.
+    .tooltiptext = S touto volbou budeš k proxy, pro které máš uložené údaje, přihlášen bez dotazu. Pokud ověření selže, budeš vyzván.
 connection-proxy-socks4-remote-dns =
     .label = DNS přes proxy při použití SOCKS v4
     .accesskey = 4
@@ -74,7 +74,7 @@ connection-dns-over-https-url-item-default =
 connection-dns-over-https-url-custom =
     .label = Vlastní
     .accesskey = V
-    .tooltiptext = Zadejte preferovanou URL pro překlad DNS přes HTTPS
+    .tooltiptext = Zadej preferovanou URL pro překlad DNS přes HTTPS
 
 ### en-US
 

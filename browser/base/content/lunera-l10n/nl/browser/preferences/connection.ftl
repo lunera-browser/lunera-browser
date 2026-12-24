@@ -55,7 +55,7 @@ connection-proxy-reload =
 connection-proxy-autologin-checkbox =
     .label = Niet om authenticatie vragen als het wachtwoord is opgeslagen
     .accesskey = i
-    .tooltiptext = Met deze optie wordt u ongemerkt bij proxy’s geauthenticeerd als u daarvoor aanmeldgegevens hebt opgeslagen. Als de authenticatie mislukt, wordt u erom gevraagd.
+    .tooltiptext = Met deze optie word je ongemerkt bij proxy’s geauthenticeerd als je daarvoor aanmeldgegevens hebt opgeslagen. Als de authenticatie mislukt, word je erom gevraagd.
 connection-proxy-socks4-remote-dns =
     .label = DNS via proxy bij SOCKS v4
     .accesskey = 4
@@ -68,7 +68,7 @@ connection-dns-over-https-url-item-default =
 connection-dns-over-https-url-custom =
     .label = Aangepast
     .accesskey = A
-    .tooltiptext = Voer de URL van uw voorkeur in om DNS over HTTPS op te lossen
+    .tooltiptext = Voer de URL van je voorkeur in om DNS over HTTPS op te lossen
 
 ### en-US
 

@@ -8,7 +8,7 @@ about-logins-login-filter2 =
     .key = F
 create-login-button =
     .title = Ajouter un mot de passe
-fxaccounts-sign-in-text = Retrouvez vos mots de passe sur vos autres appareils
+fxaccounts-sign-in-text = Retrouve tes mots de passe sur tes autres appareils
 fxaccounts-sign-in-sync-button = Se connecter pour synchroniser
 fxaccounts-avatar-button =
     .title = Gérer le compte
@@ -45,9 +45,9 @@ about-logins-login-list-alerts-option = Alertes
 login-list-last-changed-option = Dernière modification
 login-list-last-used-option = Dernière utilisation
 login-list-intro-title2 = Aucun mot de passe enregistré
-login-list-intro-description = Lorsque vous enregistrez un mot de passe dans { -brand-product-name }, il apparaît ici.
+login-list-intro-description = Lorsque tu enregistres un mot de passe dans { -brand-product-name }, il apparaît ici.
 about-logins-login-list-empty-search-title2 = Aucun mot de passe trouvé
-about-logins-login-list-empty-search-description = Aucun résultat ne correspond à votre recherche.
+about-logins-login-list-empty-search-description = Aucun résultat ne correspond à ta recherche.
 login-list-item-title-new-login2 = Ajouter un mot de passe
 login-list-item-subtitle-missing-username = (aucun nom d’utilisateur)
 about-logins-list-item-breach-icon =
@@ -60,19 +60,19 @@ about-logins-list-section-nothing = Aucune alerte
 about-logins-list-section-today = Aujourd’hui
 about-logins-list-section-yesterday = Hier
 about-logins-list-section-week = 7 derniers jours
-about-logins-login-intro-heading-message = Conservez vos mots de passe en lieu sûr
-login-intro-description2 = Tous les mots de passe enregistrés dans { -brand-product-name } sont chiffrés. De plus, nous surveillons les fuites de données et vous avertissons si vous êtes concerné. <a data-l10n-name="breach-alert-link">En savoir plus</a>
-login-intro-instructions-fxa2 = Créez un compte ou connectez-vous sur l’appareil où vos identifiants sont enregistrés.
-login-intro-instructions-fxa-settings = Allez dans Paramètres > Synchronisation > Activer la synchronisation… Cochez la case Identifiants et mots de passe.
-login-intro-instructions-fxa-passwords-help = Consultez l’<a data-l10n-name="passwords-help-link">assistance sur les mots de passe</a> pour plus d’aide.
-about-logins-intro-import3 = Sélectionnez le bouton plus ci-dessus pour ajouter un mot de passe. Vous pouvez aussi <a data-l10n-name="import-browser-link">importer des mots de passe depuis un autre navigateur</a> ou <a data-l10n-name="import-file-link">depuis un fichier</a>.
+about-logins-login-intro-heading-message = Conserve tes mots de passe en lieu sûr
+login-intro-description2 = Tous les mots de passe enregistrés dans { -brand-product-name } sont chiffrés. De plus, nous surveillons les fuites de données et t’avertissons si tu es concerné. <a data-l10n-name="breach-alert-link">En savoir plus</a>
+login-intro-instructions-fxa2 = Crée un compte ou connecte-toi sur l’appareil où tes identifiants sont enregistrés.
+login-intro-instructions-fxa-settings = Va dans Paramètres > Synchronisation > Activer la synchronisation… Coche la case Identifiants et mots de passe.
+login-intro-instructions-fxa-passwords-help = Consulte l’<a data-l10n-name="passwords-help-link">assistance sur les mots de passe</a> pour plus d’aide.
+about-logins-intro-import3 = Sélectionne le bouton plus ci-dessus pour ajouter un mot de passe. Tu peux aussi <a data-l10n-name="import-browser-link">importer des mots de passe depuis un autre navigateur</a> ou <a data-l10n-name="import-file-link">depuis un fichier</a>.
 about-logins-login-item-new-login-title = Ajouter un mot de passe
 login-item-edit-button = Modifier
 about-logins-login-item-remove-button = Supprimer
 login-item-origin-label = Adresse du site web
-about-logins-origin-tooltip2 = Saisissez l’adresse complète et vérifiez qu’elle correspond exactement à la page de connexion.
-about-logins-edit-password-tooltip = Vérifiez que vous enregistrez le mot de passe actuel de ce site. Le modifier ici ne le change pas sur { $webTitle }.
-about-logins-add-password-tooltip = Vérifiez que vous enregistrez le mot de passe actuel de ce site.
+about-logins-origin-tooltip2 = Saisis l’adresse complète et vérifie qu’elle correspond exactement à la page de connexion.
+about-logins-edit-password-tooltip = Vérifie que tu enregistres le mot de passe actuel de ce site. Le modifier ici ne le change pas sur { $webTitle }.
+about-logins-add-password-tooltip = Vérifie que tu enregistres le mot de passe actuel de ce site.
 login-item-username-label = Nom d’utilisateur
 about-logins-login-item-username =
     .placeholder = (aucun nom d’utilisateur)
@@ -95,17 +95,17 @@ about-logins-os-auth-dialog-caption = { -brand-full-name }
 about-logins-os-auth-dialog-message =
     { PLATFORM() ->
         [macos] modifier les paramètres des mots de passe
-       *[other] { -brand-short-name } tente de modifier les paramètres des mots de passe. Utilisez l’authentification de votre appareil pour l’autoriser.
+       *[other] { -brand-short-name } tente de modifier les paramètres des mots de passe. Utilise l’authentification de ton appareil pour l’autoriser.
     }
-about-logins-edit-login-os-auth-dialog-message2-win = Pour modifier votre mot de passe, saisissez vos identifiants de connexion Windows. Cela contribue à protéger la sécurité de vos comptes.
+about-logins-edit-login-os-auth-dialog-message2-win = Pour modifier ton mot de passe, saisis tes identifiants de connexion Windows. Cela contribue à protéger la sécurité de tes comptes.
 about-logins-edit-login-os-auth-dialog-message2-macosx = modifier le mot de passe enregistré
-about-logins-reveal-password-os-auth-dialog-message-win = Pour afficher votre mot de passe, saisissez vos identifiants de connexion Windows. Cela contribue à protéger la sécurité de vos comptes.
+about-logins-reveal-password-os-auth-dialog-message-win = Pour afficher ton mot de passe, saisis tes identifiants de connexion Windows. Cela contribue à protéger la sécurité de tes comptes.
 about-logins-reveal-password-os-auth-dialog-message-macosx = afficher le mot de passe enregistré
-about-logins-copy-password-os-auth-dialog-message-win = Pour copier votre mot de passe, saisissez vos identifiants de connexion Windows. Cela contribue à protéger la sécurité de vos comptes.
+about-logins-copy-password-os-auth-dialog-message-win = Pour copier ton mot de passe, saisis tes identifiants de connexion Windows. Cela contribue à protéger la sécurité de tes comptes.
 about-logins-copy-password-os-auth-dialog-message-macosx = copier le mot de passe enregistré
-about-logins-export-password-os-auth-dialog-message2-win = Pour exporter vos mots de passe, saisissez vos identifiants de connexion Windows. Cela contribue à protéger la sécurité de vos comptes.
+about-logins-export-password-os-auth-dialog-message2-win = Pour exporter tes mots de passe, saisis tes identifiants de connexion Windows. Cela contribue à protéger la sécurité de tes comptes.
 about-logins-export-password-os-auth-dialog-message2-macosx = exporter les mots de passe enregistrés
-about-logins-primary-password-notification-message = Veuillez saisir votre mot de passe principal pour voir les identifiants et mots de passe enregistrés
+about-logins-primary-password-notification-message = Saisis ton mot de passe principal pour voir les identifiants et mots de passe enregistrés
 master-password-reload-button =
     .label = Se connecter
     .accesskey = S
@@ -142,24 +142,24 @@ about-logins-confirm-remove-all-sync-dialog-title2 =
     }
 about-logins-confirm-remove-all-sync-dialog-message3 =
     { $count ->
-        [1] Le mot de passe enregistré dans { -brand-short-name } sera supprimé de tous vos appareils synchronisés. Les alertes de fuite affichées ici seront aussi supprimées. Cette action est irréversible.
-       *[other] Tous les mots de passe enregistrés dans { -brand-short-name } seront supprimés de tous vos appareils synchronisés. Les alertes de fuite affichées ici seront aussi supprimées. Cette action est irréversible.
+        [1] Le mot de passe enregistré dans { -brand-short-name } sera supprimé de tous tes appareils synchronisés. Les alertes de fuite affichées ici seront aussi supprimées. Cette action est irréversible.
+       *[other] Tous les mots de passe enregistrés dans { -brand-short-name } seront supprimés de tous tes appareils synchronisés. Les alertes de fuite affichées ici seront aussi supprimées. Cette action est irréversible.
     }
 about-logins-confirm-export-dialog-title2 = À propos de l’exportation des mots de passe
 about-logins-confirm-export-dialog-message2 =
-    Lors de l’exportation, vos mots de passe sont enregistrés dans un fichier au texte lisible.
-    Après utilisation, nous vous recommandons de supprimer ce fichier pour que les autres personnes utilisant cet appareil ne puissent pas voir vos mots de passe.
+    Lors de l’exportation, tes mots de passe sont enregistrés dans un fichier au texte lisible.
+    Après utilisation, nous te recommandons de supprimer ce fichier pour que les autres personnes utilisant cet appareil ne puissent pas voir tes mots de passe.
 about-logins-confirm-export-dialog-confirm-button2 = Poursuivre l’exportation
 about-logins-alert-import-message = Voir le résumé détaillé de l’importation
 confirm-discard-changes-dialog-title = Abandonner les modifications non enregistrées ?
 confirm-discard-changes-dialog-message = Toutes les modifications non enregistrées seront perdues.
 confirm-discard-changes-dialog-confirm-button = Abandonner
 about-logins-breach-alert-title = Fuite de données sur le site
-breach-alert-text = Des mots de passe ont fuité ou ont été volés sur ce site depuis la dernière mise à jour de vos identifiants. Changez de mot de passe pour protéger votre compte.
+breach-alert-text = Des mots de passe ont fuité ou ont été volés sur ce site depuis la dernière mise à jour de tes identifiants. Change de mot de passe pour protéger ton compte.
 about-logins-breach-alert-date = Cette fuite a eu lieu le { DATETIME($date, day: "numeric", month: "long", year: "numeric") }
 about-logins-breach-alert-link = Aller sur { $hostname }
 about-logins-vulnerable-alert-title = Mot de passe vulnérable
-about-logins-vulnerable-alert-text2 = Ce mot de passe a été utilisé sur un autre compte probablement touché par une fuite de données. Réutiliser des identifiants met tous vos comptes en danger. Changez ce mot de passe.
+about-logins-vulnerable-alert-text2 = Ce mot de passe a été utilisé sur un autre compte probablement touché par une fuite de données. Réutiliser des identifiants met tous tes comptes en danger. Change ce mot de passe.
 about-logins-vulnerable-alert-link = Aller sur { $hostname }
 about-logins-vulnerable-alert-learn-more-link = En savoir plus
 about-logins-error-message-duplicate-login-with-link = Une entrée avec ce nom d’utilisateur existe déjà pour { $loginTitle }. <a data-l10n-name="duplicate-link">Aller à l’entrée existante ?</a>
@@ -206,11 +206,11 @@ about-logins-import-dialog-error-title = Erreur d’importation
 about-logins-import-dialog-error-conflicting-values-title = Plusieurs valeurs contradictoires pour un identifiant
 about-logins-import-dialog-error-conflicting-values-description = Par exemple : plusieurs noms d’utilisateur, mots de passe, URL, etc. pour un même identifiant.
 about-logins-import-dialog-error-file-format-title = Problème de format de fichier
-about-logins-import-dialog-error-file-format-description = En-têtes de colonnes incorrects ou manquants. Vérifiez que le fichier contient des colonnes pour le nom d’utilisateur, le mot de passe et l’URL.
+about-logins-import-dialog-error-file-format-description = En-têtes de colonnes incorrects ou manquants. Vérifie que le fichier contient des colonnes pour le nom d’utilisateur, le mot de passe et l’URL.
 about-logins-import-dialog-error-file-permission-title = Impossible de lire le fichier
-about-logins-import-dialog-error-file-permission-description = { -brand-short-name } n’a pas l’autorisation de lire le fichier. Essayez de modifier les permissions du fichier.
+about-logins-import-dialog-error-file-permission-description = { -brand-short-name } n’a pas l’autorisation de lire le fichier. Essaie de modifier les permissions du fichier.
 about-logins-import-dialog-error-unable-to-read-title = Impossible d’analyser le fichier
-about-logins-import-dialog-error-unable-to-read-description = Vérifiez que vous avez sélectionné un fichier CSV ou TSV.
+about-logins-import-dialog-error-unable-to-read-description = Vérifie que tu as sélectionné un fichier CSV ou TSV.
 about-logins-import-dialog-error-no-logins-imported = Aucun identifiant n’a été importé
 about-logins-import-dialog-error-learn-more = En savoir plus
 about-logins-import-dialog-error-try-import-again = Réessayer l’importation…

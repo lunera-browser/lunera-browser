@@ -6,15 +6,15 @@ addons-page-title = Gestionnaire de modules complémentaires
 search-header =
     .placeholder = Rechercher sur addons.mozilla.org
     .searchbuttonlabel = Rechercher
-list-empty-get-extensions-message = Obtenez des extensions et des thèmes sur <a data-l10n-name="get-extensions">{ $domain }</a>
-list-empty-get-dictionaries-message = Obtenez des dictionnaires sur <a data-l10n-name="get-extensions">{ $domain }</a>
-list-empty-get-language-packs-message = Obtenez des paquetages linguistiques sur <a data-l10n-name="get-extensions">{ $domain }</a>
+list-empty-get-extensions-message = Obtiens des extensions et des thèmes sur <a data-l10n-name="get-extensions">{ $domain }</a>
+list-empty-get-dictionaries-message = Obtiens des dictionnaires sur <a data-l10n-name="get-extensions">{ $domain }</a>
+list-empty-get-language-packs-message = Obtiens des paquetages linguistiques sur <a data-l10n-name="get-extensions">{ $domain }</a>
 list-empty-installed =
     .value = Aucun module de ce type n’est installé
 list-empty-available-updates =
     .value = Aucune mise à jour trouvée
 list-empty-recent-updates =
-    .value = Vous n’avez mis à jour aucun module récemment
+    .value = Tu n’as mis à jour aucun module récemment
 list-empty-find-updates =
     .label = Rechercher des mises à jour
 list-empty-button =
@@ -33,7 +33,7 @@ detail-last-updated =
     .label = Dernière mise à jour
 addon-detail-description-expand = Afficher plus
 addon-detail-description-collapse = Afficher moins
-detail-contributions-description = Le développeur de ce module vous demande de soutenir la poursuite de son développement par une petite contribution.
+detail-contributions-description = Le développeur de ce module te demande de soutenir la poursuite de son développement par une petite contribution.
 detail-contributions-button = Contribuer
     .title = Contribuer au développement de ce module
     .accesskey = C
@@ -52,7 +52,7 @@ detail-private-browsing-label = Exécuter dans les fenêtres privées
 detail-private-disallowed-label = Non autorisé dans les fenêtres privées
 detail-private-disallowed-description2 = Cette extension ne fonctionne pas en navigation privée. <a data-l10n-name="learn-more">En savoir plus</a>
 detail-private-required-label = Nécessite l’accès aux fenêtres privées
-detail-private-required-description2 = Cette extension a accès à vos activités en ligne pendant la navigation privée. <a data-l10n-name="learn-more">En savoir plus</a>
+detail-private-required-description2 = Cette extension a accès à tes activités en ligne pendant la navigation privée. <a data-l10n-name="learn-more">En savoir plus</a>
 detail-private-browsing-on =
     .label = Autoriser
     .tooltiptext = Activer en navigation privée
@@ -94,9 +94,9 @@ addon-restart-now =
 disabled-unsigned-heading =
     .value = Certains modules ont été désactivés
 disabled-unsigned-description =
-    Les modules suivants n’ont pas été vérifiés pour être utilisés dans { -brand-short-name }. Vous pouvez
+    Les modules suivants n’ont pas été vérifiés pour être utilisés dans { -brand-short-name }. Tu peux
     <label data-l10n-name="find-addons">chercher des remplaçants</label> ou demander au développeur de les faire vérifier.
-disabled-unsigned-learn-more = En savoir plus sur nos efforts pour vous protéger en ligne.
+disabled-unsigned-learn-more = En savoir plus sur nos efforts pour te protéger en ligne.
 disabled-unsigned-devinfo =
     Les développeurs souhaitant faire vérifier leurs modules peuvent poursuivre en lisant notre
     <label data-l10n-name="learn-more">manuel</label>.
@@ -106,10 +106,10 @@ legacy-extensions =
     .value = Extensions héritées
 legacy-extensions-description = Ces extensions ne respectent pas les normes actuelles de { -brand-short-name } et ont donc été désactivées. <label data-l10n-name="legacy-learn-more">En savoir plus sur les changements concernant les modules</label>
 private-browsing-description2 =
-    { -brand-short-name } change le fonctionnement des extensions en navigation privée. Les nouvelles extensions que vous ajoutez à
+    { -brand-short-name } change le fonctionnement des extensions en navigation privée. Les nouvelles extensions que tu ajoutes à
     { -brand-short-name } ne s’exécutent pas par défaut dans les fenêtres privées. Sauf autorisation dans les paramètres,
-    l’extension ne fonctionne pas en navigation privée et n’a pas accès à vos activités en ligne.
-    Nous avons fait ce changement pour que votre navigation privée reste privée.
+    l’extension ne fonctionne pas en navigation privée et n’a pas accès à tes activités en ligne.
+    Nous avons fait ce changement pour que ta navigation privée reste privée.
     <label data-l10n-name="private-browsing-learn-more">Découvrir comment gérer les paramètres des extensions</label>
 aboutaddons-sidebar =
     .heading = Modules
@@ -138,15 +138,15 @@ addon-sitepermission-host = Permissions de site pour { $host }
 extensions-warning-safe-mode3 =
     .message = Tous les modules ont été désactivés par le mode de dépannage.
 extensions-warning-check-compatibility2 =
-    .message = La vérification de compatibilité des modules est désactivée. Vous avez peut-être des modules incompatibles.
+    .message = La vérification de compatibilité des modules est désactivée. Tu as peut-être des modules incompatibles.
 extensions-warning-check-compatibility-button = Activer
     .title = Activer la vérification de compatibilité des modules
 extensions-warning-update-security2 =
-    .message = La vérification de sécurité des mises à jour de modules est désactivée. Des mises à jour pourraient compromettre votre sécurité.
+    .message = La vérification de sécurité des mises à jour de modules est désactivée. Des mises à jour pourraient compromettre ta sécurité.
 extensions-warning-update-security-button = Activer
     .title = Activer la vérification de sécurité des mises à jour de modules
 extensions-warning-imported-addons2 =
-    .message = Veuillez terminer l’installation des extensions importées dans { -brand-short-name }.
+    .message = Termine l’installation des extensions importées dans { -brand-short-name }.
 extensions-warning-imported-addons-button = Installer les extensions
 addon-updates-check-for-updates = Rechercher des mises à jour
     .accesskey = R
@@ -159,7 +159,7 @@ addon-updates-reset-updates-to-automatic = Réactiver la mise à jour automatiqu
 addon-updates-reset-updates-to-manual = Passer tous les modules en mise à jour manuelle
     .accesskey = a
 addon-updates-updating = Mise à jour des modules
-addon-updates-installed = Vos modules ont été mis à jour.
+addon-updates-installed = Tes modules ont été mis à jour.
 addon-updates-none-found = Aucune mise à jour trouvée
 addon-updates-manual-updates-found = Voir les mises à jour disponibles
 addon-install-from-file = Installer un module depuis un fichier…
@@ -175,16 +175,16 @@ addon-manage-extensions-shortcuts = Gérer les raccourcis d’extensions
 shortcuts-no-addons = Aucune extension n’est activée.
 shortcuts-no-commands = Les extensions suivantes n’ont pas de raccourcis :
 shortcuts-input =
-    .placeholder = Saisissez un raccourci
+    .placeholder = Saisis un raccourci
 shortcuts-remove-button =
     .aria-label = Supprimer le raccourci
 shortcuts-browserAction2 = Activer le bouton de la barre d’outils
 shortcuts-pageAction = Activer l’action de page
 shortcuts-sidebarAction = Afficher/Masquer la barre latérale
-shortcuts-modifier-mac = Incluez Ctrl, Alt ou ⌘
-shortcuts-modifier-other = Incluez Ctrl ou Alt
+shortcuts-modifier-mac = Inclus Ctrl, Alt ou ⌘
+shortcuts-modifier-other = Inclus Ctrl ou Alt
 shortcuts-invalid = Combinaison non valide
-shortcuts-letter = Saisissez une lettre
+shortcuts-letter = Saisis une lettre
 shortcuts-system = Impossible de remplacer un raccourci de { -brand-short-name }
 shortcuts-duplicate = Raccourci en double
 shortcuts-duplicate-warning-message2 =
@@ -198,26 +198,26 @@ shortcuts-card-collapse-button = Afficher moins
 header-back-button =
     .title = Retour
 discopane-intro3 =
-    Les extensions et les thèmes permettent de personnaliser { -brand-product-name }. Ils peuvent protéger votre vie privée,
-    améliorer votre productivité, enrichir les médias, changer l’apparence de { -brand-product-name } et
+    Les extensions et les thèmes permettent de personnaliser { -brand-product-name }. Ils peuvent protéger ta vie privée,
+    améliorer ta productivité, enrichir les médias, changer l’apparence de { -brand-product-name } et
     bien plus encore. Ces petits programmes sont souvent développés par des tiers. Voici
     une sélection que { -brand-short-name } <a data-l10n-name="learn-more-trigger">recommande</a> pour
     sa sécurité, ses performances et ses fonctionnalités exceptionnelles.
 discopane-notice-recommendations2 =
     .message =
         Certaines de ces recommandations sont personnalisées. Elles s’appuient sur les autres
-        extensions que vous avez installées, les préférences de votre profil et des statistiques d’utilisation.
+        extensions que tu as installées, les préférences de ton profil et des statistiques d’utilisation.
 discopane-notice-learn-more = En savoir plus
 colorway-removal-notice-message =
-    .heading = Votre ou vos thèmes de coloris ont été supprimés.
+    .heading = Ton ou tes thèmes de coloris ont été supprimés.
     .message =
         { -brand-product-name } a mis à jour sa collection de coloris. Nous avons retiré
-        les anciennes versions de votre liste « Thèmes enregistrés ». Obtenez les nouvelles versions sur
+        les anciennes versions de ta liste « Thèmes enregistrés ». Obtiens les nouvelles versions sur
         le site des modules.
 colorway-removal-notice-learn-more = En savoir plus
 colorway-removal-notice-button = Obtenir les thèmes de coloris à jour
 forced-colors-theme-notice =
-    .message = Les paramètres de contraste de Windows remplacent les thèmes de { -brand-short-name }. Désactivez-les pour utiliser des thèmes dans { -brand-short-name }.
+    .message = Les paramètres de contraste de Windows remplacent les thèmes de { -brand-short-name }. Désactive-les pour utiliser des thèmes dans { -brand-short-name }.
 privacy-policy = Politique de confidentialité
 created-by-author = par <a data-l10n-name="author">{ $author }</a>
 user-count = Utilisateurs : { $dailyUsers }
@@ -280,11 +280,11 @@ addon-detail-update-check-label = Rechercher des mises à jour
 install-update-button = Mettre à jour
 addon-badge-private-browsing-allowed3 =
     .title = Autorisée dans les fenêtres privées
-addon-detail-private-browsing-help = Si elle est autorisée, l’extension aura accès à vos activités en ligne pendant la navigation privée. <a data-l10n-name="learn-more">En savoir plus</a>
+addon-detail-private-browsing-help = Si elle est autorisée, l’extension aura accès à tes activités en ligne pendant la navigation privée. <a data-l10n-name="learn-more">En savoir plus</a>
 addon-detail-private-browsing-allow = Autoriser
 addon-detail-private-browsing-disallow = Ne pas autoriser
 addon-detail-quarantined-domains-label = Exécuter sur les sites soumis à des restrictions
-addon-detail-quarantined-domains-help = Si elle est autorisée, l’extension aura accès aux sites restreints par { -vendor-short-name }. N’autorisez que si vous faites confiance à cette extension.
+addon-detail-quarantined-domains-help = Si elle est autorisée, l’extension aura accès aux sites restreints par { -vendor-short-name }. N’autorise que si tu fais confiance à cette extension.
 addon-detail-quarantined-domains-allow = Autoriser
 addon-detail-quarantined-domains-disallow = Ne pas autoriser
 addon-badge-recommended4 =
@@ -301,19 +301,19 @@ addon-permissions-empty2 = Cette extension ne nécessite aucune permission.
 addon-permissions-required-label = Requises :
 addon-permissions-optional-label = Facultatives :
 addon-permissions-learnmore = En savoir plus sur les permissions
-addon-permissions-managed-by-policy = Certaines permissions sont gérées par votre organisation.
+addon-permissions-managed-by-policy = Certaines permissions sont gérées par ton organisation.
 recommended-extensions-heading = Extensions recommandées
 recommended-themes-heading = Thèmes recommandés
 addon-sitepermissions-required = Accorde les capacités suivantes à <span data-l10n-name="hostname">{ $hostname }</span> :
-recommended-theme-1 = Envie de créativité ? <a data-l10n-name="link">Créez votre propre thème.</a>
-extension-heading = Gérez vos extensions
-theme-heading = Gérez vos thèmes
-plugin-heading = Gérez vos plugins
-dictionary-heading = Gérez vos dictionnaires
-locale-heading = Gérez vos langues
-updates-heading = Gérez vos mises à jour
-sitepermission-heading = Gérez vos permissions de sites
-discover-heading = Personnalisez { -brand-short-name }
+recommended-theme-1 = Envie de créativité ? <a data-l10n-name="link">Crée ton propre thème.</a>
+extension-heading = Gère tes extensions
+theme-heading = Gère tes thèmes
+plugin-heading = Gère tes plugins
+dictionary-heading = Gère tes dictionnaires
+locale-heading = Gère tes langues
+updates-heading = Gère tes mises à jour
+sitepermission-heading = Gère tes permissions de sites
+discover-heading = Personnalise { -brand-short-name }
 shortcuts-heading = Gérer les raccourcis d’extensions
 default-heading-search-label = Trouver d’autres modules
 addons-heading-search-input =
@@ -328,18 +328,18 @@ details-notification-incompatible2 =
 details-notification-unsigned-and-disabled2 =
     .message = { $name } n’a pas pu être vérifié pour une utilisation dans { -brand-short-name } et a été désactivé.
 details-notification-unsigned2 =
-    .message = { $name } n’a pas pu être vérifié pour une utilisation dans { -brand-short-name }. Soyez prudent.
+    .message = { $name } n’a pas pu être vérifié pour une utilisation dans { -brand-short-name }. Sois prudent.
 details-notification-hard-blocked-extension =
     .message = Cette extension est bloquée pour non-respect des règles applicables aux modules et a été désactivée.
 details-notification-hard-blocked-other =
     .message = Ce module est bloqué pour non-respect des règles applicables aux modules et a été désactivé.
 details-notification-blocked-link2 = Voir les détails
 details-notification-soft-blocked-extension-disabled2 =
-    .message = Cette extension est soumise à des restrictions et a été désactivée. Vous pouvez l’activer, mais cela peut être risqué.
+    .message = Cette extension est soumise à des restrictions et a été désactivée. Tu peux l’activer, mais cela peut être risqué.
 details-notification-soft-blocked-extension-enabled2 =
     .message = Cette extension est soumise à des restrictions. Son utilisation peut être risquée.
 details-notification-soft-blocked-other-disabled2 =
-    .message = Ce module est soumis à des restrictions et a été désactivé. Vous pouvez l’activer, mais cela peut être risqué.
+    .message = Ce module est soumis à des restrictions et a été désactivé. Tu peux l’activer, mais cela peut être risqué.
 details-notification-soft-blocked-other-enabled2 =
     .message = Ce module est soumis à des restrictions. Son utilisation peut être risquée.
 details-notification-softblocked-link2 = Voir les détails
@@ -348,9 +348,9 @@ details-notification-gmp-pending2 =
 plugins-gmp-license-info = Informations de licence
 plugins-gmp-privacy-info = Informations sur la vie privée
 plugins-openh264-name = Codec vidéo OpenH264 fourni par Cisco Systems, Inc.
-plugins-openh264-description = Ce plugin est installé automatiquement pour respecter la spécification WebRTC et permettre les appels WebRTC avec les appareils qui exigent le codec vidéo H.264. Consultez https://www.openh264.org/ pour voir le code source du codec et en savoir plus sur son implémentation.
+plugins-openh264-description = Ce plugin est installé automatiquement pour respecter la spécification WebRTC et permettre les appels WebRTC avec les appareils qui exigent le codec vidéo H.264. Consulte https://www.openh264.org/ pour voir le code source du codec et en savoir plus sur son implémentation.
 plugins-widevine-name = Module de déchiffrement de contenu Widevine fourni par Google Inc.
-plugins-widevine-description = Ce plugin permet la lecture de médias chiffrés conformément à la spécification Encrypted Media Extensions. Les sites utilisent généralement le chiffrement des médias pour empêcher la copie de contenus premium. Consultez https://www.w3.org/TR/encrypted-media/ pour en savoir plus sur Encrypted Media Extensions.
+plugins-widevine-description = Ce plugin permet la lecture de médias chiffrés conformément à la spécification Encrypted Media Extensions. Les sites utilisent généralement le chiffrement des médias pour empêcher la copie de contenus premium. Consulte https://www.w3.org/TR/encrypted-media/ pour en savoir plus sur Encrypted Media Extensions.
 addon-permissions-data-collection-heading = Collecte de données
 addon-permissions-data-collection-empty = D’après le développeur, cette extension ne nécessite aucune collecte de données.
 addon-data-collection-provided = Informations fournies par le développeur de l’extension
@@ -359,15 +359,15 @@ permissions-data-addon-button = Permissions et données
 mlmodel-extension-label = Utilisé par l’extension { $extensionName }
 mlmodel-about-inference = { -brand-short-name } l’utilise sur about:inference
 mlmodel-link-preview = { -brand-short-name } l’utilise pour générer les points clés lors de l’aperçu des liens
-mlmodel-pdfjs = { -brand-short-name } l’utilise pour créer un texte alternatif pour les images que vous ajoutez aux PDF
-mlmodel-smart-tab-topic-engine = { -brand-short-name } l’utilise pour suggérer des noms à vos dossiers d’onglets
-mlmodel-smart-tab-embedding-engine = { -brand-short-name } l’utilise pour suggérer des onglets pour vos dossiers d’onglets
+mlmodel-pdfjs = { -brand-short-name } l’utilise pour créer un texte alternatif pour les images que tu ajoutes aux PDF
+mlmodel-smart-tab-topic-engine = { -brand-short-name } l’utilise pour suggérer des noms à tes dossiers d’onglets
+mlmodel-smart-tab-embedding-engine = { -brand-short-name } l’utilise pour suggérer des onglets pour tes dossiers d’onglets
 mlmodel-formfill-engine = { -brand-short-name } l’utilise pour aider à remplir les formulaires d’adresse
 addon-category-mlmodel = IA sur l’appareil
 addon-category-mlmodel-title =
     .title = IA sur l’appareil
 mlmodel-heading = Gérer les modèles d’IA sur l’appareil
-mlmodel-description = Certaines fonctionnalités et extensions de { -brand-short-name } reposent sur des modèles d’IA qui fonctionnent localement sur votre appareil. Cette approche protège votre vie privée et améliore souvent les performances. <a data-l10n-name="learn-more">En savoir plus</a>
+mlmodel-description = Certaines fonctionnalités et extensions de { -brand-short-name } reposent sur des modèles d’IA qui fonctionnent localement sur ton appareil. Cette approche protège ta vie privée et améliore souvent les performances. <a data-l10n-name="learn-more">En savoir plus</a>
 mlmodel-remove-addon-button =
     .aria-label = Supprimer
 mlmodel-addon-detail-totalsize-label = Taille du fichier

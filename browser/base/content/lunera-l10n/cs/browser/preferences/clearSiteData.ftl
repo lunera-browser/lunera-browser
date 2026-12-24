@@ -5,14 +5,14 @@
 clear-site-data-window2 =
     .title = Vymazání dat
     .style = min-width: 35em
-clear-site-data-description = Vymazáním všech cookies a dat stránek uložených aplikací { -brand-short-name } můžete být odhlášeni z webů a přijdete o offline obsah. Vymazání mezipaměti vaše přihlášení neovlivní.
+clear-site-data-description = Vymazáním všech cookies a dat stránek uložených aplikací { -brand-short-name } můžeš být odhlášen z webů a přijdeš o offline obsah. Vymazání mezipaměti tvoje přihlášení neovlivní.
 clear-site-data-cookies-with-data =
     .label = Cookies a data stránek ({ $amount } { $unit })
     .accesskey = s
 clear-site-data-cookies-empty =
     .label = Cookies a data stránek
     .accesskey = s
-clear-site-data-cookies-info = Po vymazání můžete být odhlášeni z webů
+clear-site-data-cookies-info = Po vymazání můžeš být odhlášen z webů
 clear-site-data-cache-with-data =
     .label = Obsah webu v mezipaměti ({ $amount } { $unit })
     .accesskey = O

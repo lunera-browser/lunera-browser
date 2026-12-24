@@ -22,9 +22,9 @@ settings-update-applying =
     .label = Application de la mise à jour…
 update-failed = Échec de la mise à jour. <label data-l10n-name="failed-link">Télécharger la dernière version</label>
 update-failed-main = Échec de la mise à jour. <a data-l10n-name="failed-link-main">Télécharger la dernière version</a>
-update-policy-disabled = Mises à jour désactivées par votre organisation
+update-policy-disabled = Mises à jour désactivées par ton organisation
 settings-update-policy-disabled =
-    .label = Mises à jour désactivées par votre organisation
+    .label = Mises à jour désactivées par ton organisation
 update-noUpdatesFound = { -brand-short-name } est à jour
 settings-update-no-updates-found =
     .label = { -brand-short-name } est à jour
@@ -36,20 +36,20 @@ settings-update-other-instance-handling-updates =
     .label = { -brand-short-name } est en cours de mise à jour par une autre instance
 aboutdialog-update-manual-with-link = Mises à jour disponibles sur <label data-l10n-name="manual-link">{ $displayUrl }</label>
 settings-update-manual-with-link = Mises à jour disponibles sur <a data-l10n-name="manual-link">{ $displayUrl }</a>
-update-unsupported = Vous ne pouvez plus effectuer de mises à jour sur ce système. <label data-l10n-name="unsupported-link">En savoir plus</label>
-settings-update-unsupported = Vous ne pouvez plus effectuer de mises à jour sur ce système. <a data-l10n-name="unsupported-link">En savoir plus</a>
+update-unsupported = Tu ne peux plus effectuer de mises à jour sur ce système. <label data-l10n-name="unsupported-link">En savoir plus</label>
+settings-update-unsupported = Tu ne peux plus effectuer de mises à jour sur ce système. <a data-l10n-name="unsupported-link">En savoir plus</a>
 update-restarting = Redémarrage…
 settings-update-restarting =
     .label = Redémarrage…
 update-internal-error2 = Impossible de rechercher des mises à jour en raison d’une erreur interne. Mises à jour disponibles sur <label data-l10n-name="manual-link">{ $displayUrl }</label>
 settings-update-internal-error = Impossible de rechercher des mises à jour en raison d’une erreur interne. Mises à jour disponibles sur <a data-l10n-name="manual-link">{ $displayUrl }</a>
-aboutdialog-channel-description = Vous utilisez actuellement le canal de mise à jour <label data-l10n-name="current-channel">{ $channel }</label>.
+aboutdialog-channel-description = Tu utilises actuellement le canal de mise à jour <label data-l10n-name="current-channel">{ $channel }</label>.
 warningDesc-version = { -brand-short-name } est expérimental et peut être instable.
 aboutdialog-help-user = Aide de { -brand-product-name }
-aboutdialog-submit-feedback = Donner votre avis
+aboutdialog-submit-feedback = Donner ton avis
 community-exp = <label data-l10n-name="community-exp-mozillaLink">{ -vendor-short-name }</label> est une <label data-l10n-name="community-exp-creditsLink">communauté mondiale</label> qui œuvre pour que le Web reste ouvert, public et accessible à tous.
 community-2 = { -brand-short-name } est conçu par <label data-l10n-name="community-mozillaLink">{ -vendor-short-name }</label>, une <label data-l10n-name="community-creditsLink">communauté mondiale</label> qui œuvre pour que le Web reste ouvert, public et accessible à tous.
-helpus = Envie d’aider ? <label data-l10n-name="helpus-donateLink">Faites un don</label> ou <label data-l10n-name="helpus-getInvolvedLink">impliquez-vous.</label>
+helpus = Envie d’aider ? <label data-l10n-name="helpus-donateLink">Fais un don</label> ou <label data-l10n-name="helpus-getInvolvedLink">implique-toi.</label>
 bottomLinks-license = Informations de licence
 bottom-links-terms = Conditions d’utilisation
 bottom-links-privacy = Politique de confidentialité

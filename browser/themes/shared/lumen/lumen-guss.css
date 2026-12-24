@@ -138,6 +138,9 @@
 
   .urlbarView-results {
     padding: var(--lumen-pad);
+    max-height: min(475px, 60vh);
+    overflow-y: auto;
+    scrollbar-width: thin;
   }
 }
 
@@ -415,8 +418,14 @@ menupopup :is(menuitem, menu) > .menu-accel {
       border-radius: var(--lumen-radius);
     }
 
+    .findbar-container > checkbox {
+      order: 1;
+    }
+
     .found-matches,
     .findbar-find-status {
+      flex: none;
+      white-space: nowrap;
       color: var(--lumen-text-3);
       font-size: 12px;
       font-variant-numeric: tabular-nums;
@@ -698,7 +707,7 @@ menupopup :is(menuitem, menu) > .menu-accel {
   gap: 8px;
   min-height: var(--lumen-row-h);
   margin: 4px 9px 0;
-  padding-inline: 9px 5px;
+  padding-inline: 6px 5px;
   border-radius: var(--lumen-radius);
   background-color: var(--lumen-field);
   color: var(--lumen-text);
@@ -719,20 +728,16 @@ menupopup :is(menuitem, menu) > .menu-accel {
   }
 
   > .lumen-download-icon {
-    width: 16px;
-    height: 16px;
+    width: 22px;
+    height: 22px;
     flex: none;
-    list-style-image: url("chrome://browser/skin/lumen/icons/download.svg");
-    -moz-context-properties: fill;
-    fill: currentColor;
-  }
 
-  &[state="done"] > .lumen-download-icon {
-    list-style-image: url("chrome://browser/skin/lumen/icons/check.svg");
-  }
-
-  &[state="failed"] > .lumen-download-icon {
-    list-style-image: url("chrome://browser/skin/lumen/icons/warn.svg");
+    > image {
+      width: 16px;
+      height: 16px;
+      -moz-context-properties: fill;
+      fill: currentColor;
+    }
   }
 
   > .lumen-download-name {
@@ -748,7 +753,7 @@ menupopup :is(menuitem, menu) > .menu-accel {
     font-variant-numeric: tabular-nums;
   }
 
-  > .lumen-download-close {
+  > :is(.lumen-download-close, .lumen-download-folder) {
     appearance: none;
     flex: none;
     width: 24px;
@@ -760,8 +765,9 @@ menupopup :is(menuitem, menu) > .menu-accel {
     justify-content: center;
     color: var(--lumen-text-2);
     list-style-image: url("chrome://browser/skin/lumen/icons/x.svg");
-    -moz-context-properties: fill;
+    -moz-context-properties: fill, stroke;
     fill: currentColor;
+    stroke: currentColor;
 
     > .toolbarbutton-icon {
       width: 14px;
@@ -779,21 +785,115 @@ menupopup :is(menuitem, menu) > .menu-accel {
     }
   }
 
-  &:is(:hover, :focus-visible) > .lumen-download-close {
+  > .lumen-download-folder {
+    list-style-image: url("chrome://browser/skin/lumen/icons/folder.svg");
+  }
+
+  &:is(:hover, :focus-visible):is([lunera-download="done"], [lunera-download="failed"], [lunera-download="paused"]) > :is(.lumen-download-close, .lumen-download-folder:not([hidden])) {
     display: flex;
   }
 
-  &:is(:hover, :focus-visible) > .lumen-download-meta:not([hidden]) {
+  &:is(:hover, :focus-visible):is([lunera-download="done"], [lunera-download="failed"], [lunera-download="paused"]) > .lumen-download-meta:not([hidden]) {
     display: none;
   }
 }
 
-#tabbrowser-tabs[orient="vertical"]:not([expanded]) ~ #lumen-download-row {
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) ~ #lumen-download-row,
+#nav-bar-customization-target > #lumen-download-row {
   justify-content: center;
   padding-inline: 0;
 
+  &:not(:hover) {
+    background-color: transparent;
+  }
+
   > :not(.lumen-download-icon) {
+    display: none !important;
+  }
+}
+
+#nav-bar-customization-target > #lumen-download-row {
+  box-sizing: border-box;
+  width: 36px;
+  margin-block: 0;
+  margin-inline-end: 0;
+  align-self: center;
+
+  :root[customizing] & {
     display: none;
+  }
+}
+
+/* Stand des Ladens: ein Ring um das Zeichen, an der Zeile und am eigenen Download-Knopf gleich */
+[lunera-download] > .lumen-download-icon,
+#downloads-button[lunera-download] #downloads-indicator-anchor {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+
+[lunera-download] > .lumen-download-icon > image,
+#downloads-button[lunera-download] #downloads-indicator-icon {
+  visibility: visible !important;
+  list-style-image: url("chrome://browser/skin/lumen/icons/download.svg");
+  fill: currentColor !important;
+}
+
+[lunera-download="done"] > .lumen-download-icon > image,
+#downloads-button[lunera-download="done"] #downloads-indicator-icon {
+  list-style-image: url("chrome://browser/skin/lumen/icons/check.svg");
+}
+
+[lunera-download="failed"] > .lumen-download-icon > image,
+#downloads-button[lunera-download="failed"] #downloads-indicator-icon {
+  list-style-image: url("chrome://browser/skin/lumen/icons/warn.svg");
+}
+
+[lunera-download="paused"] > .lumen-download-icon > image,
+#downloads-button[lunera-download="paused"] #downloads-indicator-icon {
+  list-style-image: url("chrome://browser/skin/lumen/icons/pause.svg");
+}
+
+:is([lunera-download="running"], [lunera-download="unknown"], [lunera-download="paused"]) > .lumen-download-icon > image,
+#downloads-button:is([lunera-download="running"], [lunera-download="unknown"], [lunera-download="paused"]) #downloads-indicator-icon {
+  width: 12px;
+  height: 12px;
+}
+
+#downloads-button[lunera-download] .toolbarbutton-animatable-box {
+  display: none !important;
+}
+
+:is([lunera-download="running"], [lunera-download="unknown"], [lunera-download="paused"]) > .lumen-download-icon::before,
+#downloads-button:is([lunera-download="running"], [lunera-download="unknown"], [lunera-download="paused"]) #downloads-indicator-anchor::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px;
+  border-radius: 50%;
+  background: conic-gradient(var(--lumen-accent) calc(max(var(--lunera-p), 3) * 1%), color-mix(in srgb, currentColor 18%, transparent) 0);
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  pointer-events: none;
+}
+
+[lunera-download="unknown"] > .lumen-download-icon::before,
+#downloads-button[lunera-download="unknown"] #downloads-indicator-anchor::before {
+  background: repeating-conic-gradient(var(--lumen-accent) 0 30deg, transparent 0 60deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [lunera-download="unknown"] > .lumen-download-icon::before,
+  #downloads-button[lunera-download="unknown"] #downloads-indicator-anchor::before {
+    background: conic-gradient(var(--lumen-accent) 25%, color-mix(in srgb, currentColor 18%, transparent) 0);
+    animation: lunera-download-spin 1.2s linear infinite;
+  }
+}
+
+@keyframes lunera-download-spin {
+  to {
+    rotate: 1turn;
   }
 }
 

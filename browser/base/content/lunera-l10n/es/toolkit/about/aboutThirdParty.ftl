@@ -22,9 +22,9 @@ third-party-th-process = Proceso
 third-party-th-duration = Duración de la carga (ms)
 third-party-th-status = Estado
 third-party-tag-ime = IME
-    .title = Este tipo de módulo se carga cuando usa un IME de terceros.
+    .title = Este tipo de módulo se carga cuando usas un IME de terceros.
 third-party-tag-shellex = Extensión del shell
-    .title = Este tipo de módulo se carga cuando abre el cuadro de diálogo de archivos del sistema.
+    .title = Este tipo de módulo se carga cuando abres el cuadro de diálogo de archivos del sistema.
 third-party-tag-background = Segundo plano
     .title =
         Este módulo no bloqueó la aplicación porque se cargó
@@ -50,15 +50,15 @@ third-party-button-to-block-module = Bloquear este módulo
     .title = Bloquear este módulo
     .aria-label = Bloquear este módulo
 third-party-button-to-unblock-module = Desbloquear este módulo
-    .title = Bloqueado actualmente. Haga clic para desbloquearlo.
-    .aria-label = Bloqueado actualmente. Haga clic para desbloquearlo.
+    .title = Bloqueado actualmente. Haz clic para desbloquearlo.
+    .aria-label = Bloqueado actualmente. Haz clic para desbloquearlo.
 third-party-button-to-unblock-module-disabled = Desbloquear este módulo (lista de bloqueo desactivada)
     .title =
         Marcado como bloqueado, aunque la lista de bloqueo está desactivada en esta
-        ejecución de { -brand-short-name }. Haga clic para desbloquearlo.
+        ejecución de { -brand-short-name }. Haz clic para desbloquearlo.
     .aria-label =
         Marcado como bloqueado, aunque la lista de bloqueo está desactivada en esta
-        ejecución de { -brand-short-name }. Haga clic para desbloquearlo.
+        ejecución de { -brand-short-name }. Haz clic para desbloquearlo.
 third-party-button-expand =
     .title = Mostrar información detallada
 third-party-button-collapse =

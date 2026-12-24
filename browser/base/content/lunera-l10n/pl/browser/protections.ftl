@@ -16,7 +16,7 @@ graph-total-tracker-summary =
         [many] <b>{ $count }</b> elementów śledzących zablokowanych od { DATETIME($earliestDate, day: "numeric", month: "long", year: "numeric") }
        *[other] <b>{ $count }</b> elementu śledzącego zablokowanego od { DATETIME($earliestDate, day: "numeric", month: "long", year: "numeric") }
     }
-graph-private-window = { -brand-short-name } nadal blokuje elementy śledzące w oknach incognito, ale nie zapisuje, co zostało zablokowane.
+graph-private-window = { -brand-short-name } nadal blokuje elementy śledzące w oknach prywatnych, ale nie zapisuje, co zostało zablokowane.
 graph-week-summary-private-window = Elementy śledzące zablokowane w tym tygodniu przez program { -brand-short-name }
 protection-report-webpage-title = Panel ochrony
 protection-report-page-content-title = Panel ochrony
@@ -220,7 +220,7 @@ privacy-metrics-social =
 privacy-metrics-empty = W tym tygodniu nie zablokowano elementów śledzących. { -brand-short-name } chroni podczas przeglądania przed następującymi zagrożeniami.
 privacy-metrics-loading = Wczytywanie statystyk ochrony…
 privacy-metrics-error = Nie można wczytać statystyk ochrony.
-privacy-metrics-private-window = { -brand-short-name } nadal blokuje elementy śledzące w oknach incognito, ale nie zapisuje, co zostało zablokowane.
+privacy-metrics-private-window = { -brand-short-name } nadal blokuje elementy śledzące w oknach prywatnych, ale nie zapisuje, co zostało zablokowane.
 protections-vpn-title = Chroń prywatność także poza przeglądarką
 protections-vpn-header-content = Chroń całe urządzenie za pomocą { -mozilla-vpn-brand-name }. Jedno dotknięcie szyfruje cały ruch i ukrywa położenie.
 protections-get-vpn-link = Pobierz { -mozilla-vpn-brand-name }

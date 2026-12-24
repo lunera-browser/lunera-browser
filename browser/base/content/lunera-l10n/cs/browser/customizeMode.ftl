@@ -4,7 +4,7 @@
 
 customize-mode-restore-defaults =
     .label = Obnovit výchozí
-customize-mode-menu-and-toolbars-header = Přetáhněte oblíbené položky na lištu nebo do nabídky dalších nástrojů.
+customize-mode-menu-and-toolbars-header = Přetáhni oblíbené položky na lištu nebo do nabídky dalších nástrojů.
 customize-mode-overflow-list-title = Nabídka dalších nástrojů
 customize-mode-uidensity =
     .label = Hustota
@@ -20,7 +20,7 @@ customize-mode-uidensity-menu-touch =
     .tooltiptext = Dotyková
 customize-mode-uidensity-auto-touch-mode-checkbox =
     .label = V režimu tabletu použít dotykovou hustotu
-customize-mode-overflow-list-description = Přetáhněte sem položky, které chcete mít po ruce, ale ne na liště…
+customize-mode-overflow-list-description = Přetáhni sem položky, které chceš mít po ruce, ale ne na liště…
 customize-mode-uidensity-menu-normal =
     .label = Normální
     .accesskey = N

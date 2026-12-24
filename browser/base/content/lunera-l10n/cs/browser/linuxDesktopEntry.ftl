@@ -6,7 +6,7 @@ desktop-entry-comment-1 = Rychlý a soukromý prohlížeč
 desktop-entry-generic-name = Webový prohlížeč
 desktop-entry-keywords = Internet;WWW;Prohlížeč;Web;Explorer;
 desktop-action-new-window-name = Nové okno
-desktop-action-new-private-window-name = Nové anonymní okno
+desktop-action-new-private-window-name = Nové soukromé okno
 desktop-action-open-profile-manager = Otevřít správce profilů
 
 ### en-US

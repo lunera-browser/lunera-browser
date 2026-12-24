@@ -72,11 +72,50 @@ def helligkeit():
 
 
 def himmel():
+    s.m.run("const w = W(); const t = w.gBrowser.addTrustedTab(w.BROWSER_NEW_TAB_URL); w.gBrowser.selectedTab = t; await loaded(t, 2500); return 1;")
     s.m.run("Services.prefs.setStringPref('lumen.design.backdrop', 'sterne'); await sleep(1500); return 1;")
     ok("Himmel aktiv", s.m.run("return W().document.documentElement.hasAttribute('lunera-sky');")); bild("himmel-hell")
     osa('tell application "System Events" to tell appearance preferences to set dark mode to true'); time.sleep(3); bild("himmel-dunkel")
     osa('tell application "System Events" to tell appearance preferences to set dark mode to false'); time.sleep(2)
-    s.m.run("Services.prefs.clearUserPref('lumen.design.backdrop'); await sleep(800); return 1;")
+    s.m.run("Services.prefs.clearUserPref('lumen.design.backdrop'); W().gBrowser.removeCurrentTab(); await sleep(800); return 1;")
+
+
+MERKER = """const { PlacesUtils: P } = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
+  const b = await P.bookmarks.fetch({ url: args[0] }); return b ? [b.title, b.parentGuid] : null;"""
+
+
+def lesezeichen():
+    """Befehl D mit echter Taste: Fenster geht auf, nach der Eingabetaste ist die Seite gespeichert."""
+    url = s.m.run("const w = W(); const t = w.gBrowser.addTrustedTab('https://www.nutrition.gov/recipes/quick-and-easy-pizza'); w.gBrowser.selectedTab = t; await loaded(t, 3000); return w.gBrowser.currentURI.spec;")
+    ok("Lesezeichen vorher nicht da", s.m.run(MERKER, url) is None, url)
+    s.front(); taste(2, "command down"); time.sleep(2)
+    r = s.m.run("return [...W().document.querySelectorAll('panel')].filter(p => p.state == 'open').map(p => p.id);")
+    ok("Befehl D oeffnet das Fenster", "editBookmarkPanel" in r, r); bild("lesezeichen-fenster")
+    taste(36); time.sleep(3)
+    ok("Fenster nach der Eingabetaste zu", s.m.run("return W().document.getElementById('editBookmarkPanel')?.state != 'open';"))
+    r = s.m.run(MERKER, url); ok("Befehl D: Lesezeichen gespeichert", r, r); bild("lesezeichen-danach")
+    s.m.run("W().gBrowser.removeCurrentTab(); await sleep(800); return 1;")
+
+
+TABS = """const w = W(), S = w.gLumenSpaces; return { space: S.current(), sichtbar: w.gBrowser.visibleTabs.filter(t => !t.closing).length,
+  fremd: w.gBrowser.tabs.filter(t => !t.closing && S.tabSpace(t) == args[0]).map(t => t.linkedBrowser.currentURI.spec), seite: w.gBrowser.currentURI.spec };"""
+
+
+def letzter_tab():
+    """Befehl W mit echter Taste auf dem letzten Tab eines Space: das Fenster und die Tabs der anderen Spaces bleiben."""
+    alt, neu = s.m.run("""const w = W(), S = w.gLumenSpaces, g = w.gBrowser; if (!S.list().length) S.create("Alltag"); await sleep(1200); const alt = S.current(), neu = S.create("Reise").id;
+      S.switchTo(neu, { animate: false }); await sleep(800); const t = g.addTrustedTab("https://www.yr.no/en"); g.selectedTab = t; await loaded(t, 2500);
+      for (const x of g.visibleTabs.filter(x => x != t)) g.removeTab(x, { animate: false }); await sleep(800); return [alt, neu];""")
+    v = s.m.run(TABS, alt); ok("Befehl W: Ausgangslage", v["space"] == neu and v["sichtbar"] == 1 and v["fremd"], v)
+    for n in ("Seite", "Startseite"):
+        s.front(); taste(13, "command down"); time.sleep(3); bild("letzter-tab-" + n.lower())
+        try:
+            r = s.m.run(TABS, alt)
+        except Exception as e:
+            ok("Befehl W auf dem letzten Tab (%s): Fenster bleibt offen" % n, False, str(e)[:200]); s.stop(); neustart(); s.front(); return
+        ok("Befehl W auf dem letzten Tab (%s): Fenster bleibt offen" % n, r["fremd"] == v["fremd"] and r["sichtbar"] >= 1 and (n != "Seite" or "yr.no" not in r["seite"]), r)
+    s.m.run("const S = W().gLumenSpaces; S.switchTo(args[0], { animate: false }); await sleep(1000); return 1;", alt)
+    r = s.m.run(TABS, alt); ok("Zurueck im ersten Space", r["space"] == alt and r["sichtbar"] >= len(v["fremd"]), r)
 
 
 def erweiterungen():
@@ -84,7 +123,7 @@ def erweiterungen():
     s.m.run("const { CustomizableUI: C } = ChromeUtils.importESModule('moz-src:///browser/components/customizableui/CustomizableUI.sys.mjs'); C.addWidgetToArea(args[0], 'nav-bar'); await sleep(1500); return 1;", ID)
     knoepfe = ["#" + ID, "#unified-extensions-button", "#lock_lumen_browser-browser-action", "#lumen-account-button", "#PanelUI-menu-button"]
     lage = [(k, s.m.run(MITTE, k)) for k in knoepfe]; bild("erweiterungen")
-    da = [x[1] for x in lage if x[1]]
+    da = sorted((x[1] for x in lage if x[1]), key=lambda m: m[2])
     ok("Knoepfe rechts in einer Reihe, nichts ueberlappt", len(da) >= 4 and all(l[3] <= r[2] + 1 for l, r in zip(da, da[1:])), lage)
     s.front(); klick(dict(lage)["#" + ID]); time.sleep(2)
     r = s.m.run("return [...W().document.querySelectorAll('panel')].filter(p => p.state == 'open').map(p => p.id);")
@@ -124,7 +163,7 @@ try:
     s.m.cmd("WebDriver:SetWindowRect", {"x": 60, "y": 60, "width": 1280, "height": 820})
     s.m.run("const w = W(); const t = w.gBrowser.addTrustedTab('https://www.openstreetmap.org/#map=13/49.6110/6.1300'); w.gBrowser.selectedTab = t; await loaded(t, 3000); return 1;")
     s.front()
-    for n, f in (("Erweiterungen", erweiterungen), ("Himmel", himmel), ("Helligkeit", helligkeit), ("Tresor", tresor)):
+    for n, f in (("Lesezeichen", lesezeichen), ("Erweiterungen", erweiterungen), ("Himmel", himmel), ("Helligkeit", helligkeit), ("Letzter Tab eines Space", letzter_tab), ("Tresor", tresor)):
         teil(n, f)
 finally:
     s.stop()

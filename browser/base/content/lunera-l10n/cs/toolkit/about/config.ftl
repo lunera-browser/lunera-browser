@@ -2,7 +2,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-about-config-intro-warning-title = Postupujte opatrně
+about-config-intro-warning-title = Postupuj opatrně
 about-config-intro-warning-text = Změny pokročilých předvoleb mohou ovlivnit výkon nebo zabezpečení aplikace { -brand-short-name }.
 about-config-intro-warning-checkbox = Varovat při pokusu o přístup k těmto předvolbám
 about-config-intro-warning-button = Přijmout riziko a pokračovat

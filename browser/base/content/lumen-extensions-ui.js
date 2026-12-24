@@ -279,7 +279,7 @@ var gLumenExtensions = {
         if (upd.state == this.AM.STATE_POSTPONED) {
           upd.continuePostponedInstall();
         } else {
-          await upd.install();
+          await this.installUpdate(upd);
         }
       });
     } else if (a.permissions & this.AM.PERM_CAN_UPGRADE) {
@@ -303,13 +303,38 @@ var gLumenExtensions = {
     menu.openPopup(anchor, "after_end");
   },
 
+  // Verlangt das Update neue Rechte, wird vorher gefragt wie in der Add-on-Verwaltung
+  installUpdate(install) {
+    const target = gBrowser.selectedBrowser;
+    install.promptHandler = async ({ existingAddon, addon }) => {
+      const old = existingAddon?.userPermissions;
+      if (!old || Services.policies?.isAddonRequiredByPolicy(existingAddon.id)) {
+        return;
+      }
+      const { Extension } = ChromeUtils.importESModule("resource://gre/modules/Extension.sys.mjs");
+      const permissions = Extension.comparePermissions(old, addon.userPermissions);
+      const consented = !existingAddon.hasDataCollectionPermissions && install.addonHasPreviousConsent;
+      if (
+        !permissions.origins.length &&
+        !permissions.permissions.length &&
+        (consented || !permissions.data_collection.length)
+      ) {
+        return;
+      }
+      await new Promise((resolve, reject) => {
+        const info = { type: "update", addon, icon: addon.iconURL, install, permissions, resolve, reject };
+        Services.obs.notifyObservers({ wrappedJSObject: { target, info } }, "webextension-permission-prompt");
+      });
+    };
+    return install.install();
+  },
+
   checkUpdate(a) {
     return new Promise(resolve => {
       a.findUpdates(
         {
           onUpdateAvailable: (addon, install) => {
-            install.install();
-            resolve();
+            resolve(this.installUpdate(install));
           },
           onNoUpdateAvailable: () => {
             Services.prompt.alert(window, a.name || a.id, this.t("noUpdate"));

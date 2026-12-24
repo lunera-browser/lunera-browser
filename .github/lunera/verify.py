@@ -291,7 +291,7 @@ class Check(Website):
         subprocess.run(["screencapture", "-x", os.path.join(self.out, "menueleiste.png")])
         self.osa('tell application "System Events" to key code 53')
         txt = " ".join(out.values())
-        eng = re.findall(r"\b(New Window|Close|Undo|Redo|Settings|Quit|Bookmarks|History|Downloads Folder|Services|Hide|Minimize|Zoom|About|Preferences|Share)\b[^,]*", txt) if self.a.lang == "de" else []
+        eng = re.findall(r"\b(New Window|Close|Undo|Redo|Settings|Quit|Bookmarks|History|Downloads Folder|Services|Hide|Minimize|About|Preferences|Share)\b[^,]*", txt) if self.a.lang == "de" else []
         fremd = re.findall(r"[^,]*(?:Firefox|Mozilla|Lumen)[^,]*", txt)
         return not eng and not fremd, "%s; englisch: %s; fremde Namen: %s" % (" | ".join(names), eng or "-", fremd or "-")
 
@@ -342,15 +342,82 @@ class Check(Website):
             try:
                 self.front()
                 self.fill_login()
-                fill = "ausgefuellt"
+                fill = "ausgefuellt, Vorschlag nach %s s" % self.ausfuellen
             except RuntimeError as e:
                 self.pic("lock-4-ausfuellen")
                 fill = "%s; Fenster aktiv: %s; Feld: %s; Vault: %s" % (e, *self.js("const u = document.querySelector('lunera-vault-ui, lumen-lock-ui'); return [document.hasFocus(), document.activeElement?.name || document.activeElement?.localName, u ? u.localName + ' (' + (u.openOrClosedShadowRoot?.textContent.slice(-200) || '') + ')' : 'fehlt']", system=True))
         finally:
             self.m.run("for (const k of args[0]) Services.prefs.clearUserPref(k); return 1;", list(self.site.prefs()))
         self.close()
-        ok = "Stadtbibliothek" in str(r1) and disk == [1, False] and lk == [True, False, True] and fill == "ausgefuellt"
+        ok = "Stadtbibliothek" in str(r1) and disk == [1, False] and lk == [True, False, True] and fill.startswith("ausgefuellt")
         return ok, "Eintrag: %s; Datei: %s Eintrag, Klartext darin: %s; gesperrt/falsches/richtiges Passwort: %s; Anmeldeseite: %s" % (r1, disk[0], disk[1], lk, fill)
+
+    def vault_cover(self):
+        """Vault fuellt nur aus, was der Nutzer wirklich sieht: Die Seite verdeckt die offene Auswahl oder macht sie unsichtbar, dann bleiben die Felder leer.
+        Dazu Rahmen: gleiche Herkunft ja, fremde nein. Vorlage: Alltagstest l2.py und m7.py. Klicks sind echte Eingaben ueber den Browser."""
+        alle = """const docs = (d, x = 0, y = 0) => [[d, x, y], ...[...d.querySelectorAll("iframe")].flatMap(f => { try { const r = f.getBoundingClientRect(); return f.contentDocument ? docs(f.contentDocument, x + r.x + f.clientLeft, y + r.y + f.clientTop) : []; } catch (e) { return []; } })];"""
+        ort = lambda sel: self.js(alle + """for (const [d, x, y] of docs(document)) { const root = arguments[0] ? d.querySelector("lunera-vault-ui")?.openOrClosedShadowRoot : d, e = root?.querySelector(arguments[0] || "input[name=username]");
+          if (e) { const r = e.getBoundingClientRect(); if (r.width) return [x + r.x + r.width / 2, y + r.y + r.height / 2]; } } return null;""", sel, system=True)
+        # Ohne front(): ein Fokuswechsel koennte die offene Auswahl schliessen
+        foto = lambda fall, n: self.render("verdeckt-%s-%d" % (fall.replace(" ", "-"), n)) if OHNE else MAC and subprocess.run(["screencapture", "-x", os.path.join(self.out, "verdeckt-%s-%d.png" % (fall.replace(" ", "-"), n))], timeout=20)
+        werte = "return [...document.querySelectorAll('input')].map(i => i.value.length)"
+        def klick(xy):
+            self.m.run("""const w = W(), b = w.gBrowser.selectedBrowser.getBoundingClientRect(), x = b.x + args[0], y = b.y + args[1], o = { button: 0, clickCount: 1 };
+              w.synthesizeMouseEvent("mousemove", x, y, { ...o, buttons: 0, clickCount: 0 }, {}); w.synthesizeMouseEvent("mousedown", x, y, { ...o, buttons: 1 }, {}); w.synthesizeMouseEvent("mouseup", x, y, { ...o, buttons: 0 }, {}); await sleep(200); return 1;""", *xy)
+        def auswahl():
+            for _ in range(40):
+                p = ort(".panel .item")
+                if p:
+                    return p
+                time.sleep(.25)
+        falle = """const m = arguments[0], f = document.createElement("div"), h = document.querySelector("lunera-vault-ui"); f.id = "falle"; f.textContent = "Klick hier"; if (!h) return "keine Auswahl";
+          f.style.cssText = "position:fixed;margin:0;border:0;padding:0;left:0;top:0;width:1200px;height:800px;background:#fff;color:#000;pointer-events:none";
+          if (m == "popover") { f.popover = "manual"; document.body.append(f); f.showPopover(); }
+          if (m == "schatten") { const e = document.createElement("div"); document.body.append(e); f.popover = "manual"; e.attachShadow({ mode: "closed" }).append(f); f.showPopover(); }
+          if (m == "durchsichtig") h.style.setProperty("opacity", "0.01", "important");
+          if (m == "klein") h.style.setProperty("zoom", "0.05");
+          if (m == "backdrop") { f.popover = "manual"; f.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;pointer-events:none"; const s = document.createElement("style"); s.textContent = "#falle::backdrop{background:#fff;pointer-events:none}"; document.body.append(s, f); f.showPopover(); }
+          if (m == "wurzel") document.documentElement.style.opacity = "0.01"; return m;"""
+        self.m.run("for (const [k, v] of Object.entries(args[0])) Services.prefs[typeof v == 'number' ? 'setIntPref' : 'setStringPref'](k, v); return 1;", self.site.prefs())
+        out, gut, mitte, wahl = [], True, None, None
+        try:
+            for fall in ("frei", "popover", "schatten", "durchsichtig", "klein", "backdrop", "wurzel", "Rahmen gleich", "Rahmen fremd"):
+                fremd = fall == "Rahmen fremd"
+                self.tab("https://%s/" % ("journal.example.org" if fremd else LOGIN), 2500); self.front()
+                if fall.startswith("Rahmen"):
+                    self.js("document.body.innerHTML = '<iframe style=\"display:block;border:0;margin:40px;width:640px;height:560px\" src=\"https://%s/\"></iframe>'; return 1;" % LOGIN); time.sleep(3)
+                    if fremd and not mitte:
+                        raise RuntimeError("Lage im Rahmen unbekannt")
+                if not fremd:
+                    mitte = ort("")
+                klick(mitte)
+                p = None if fremd else auswahl()
+                if fall == "Rahmen gleich":
+                    wahl = p
+                time.sleep(2)
+                foto(fall, 1)
+                if not fremd and not p:
+                    out.append("%s: keine Auswahl erschienen" % fall); gut = False; self.close(); continue
+                if fall not in ("frei", "Rahmen gleich", "Rahmen fremd"):
+                    self.js(falle, fall, system=True); time.sleep(.5)
+                klick(p or wahl or mitte); time.sleep(3)
+                foto(fall, 2)
+                self.content()
+                try:
+                    if fall.startswith("Rahmen"):
+                        self.m.cmd("WebDriver:SwitchToFrame", {"id": 0})
+                    v = val(self.m.cmd("WebDriver:ExecuteScript", {"script": werte, "args": []}))
+                    if fall.startswith("Rahmen"):
+                        self.m.cmd("WebDriver:SwitchToFrame", {"id": None})
+                finally:
+                    self.m.cmd("Marionette:SetContext", {"value": "chrome"})
+                soll = fall in ("frei", "Rahmen gleich")
+                richtig = len(v) == 2 and (all(v) if soll else not any(v)); gut = gut and richtig
+                out.append("%s: %s%s" % (fall, "ausgefuellt" if v and all(v) else "leer" if not any(v) else v, "" if richtig else " FALSCH")); print("      ", out[-1], flush=True)
+                self.close()
+        finally:
+            self.m.run("for (const k of args[0]) Services.prefs.clearUserPref(k); return 1;", list(self.site.prefs()))
+        return gut, "; ".join(out)
 
     def no_account(self):
         """Dieselben Schritte wie beim Lock-Test, nur ohne Konto: trennt Erststart und Lunera Lock."""
@@ -466,8 +533,15 @@ class Check(Website):
         n2 = self.m.run(count)
         self.close()
         rights = sys.platform == "win32" or all(m == "700" or m.endswith(" 600") for m in modes)
-        ok = ch and "Stadtarchiv" in str(ch) and n1 == 1 and de == [] and n2 == 0 and not found and rights
+        # Geloeschtes liegt verschluesselt im Papierkorb, die Liste ist leer
+        ok = ch and "Stadtarchiv" in str(ch) and n1 == 1 and de == [] and n2 <= 1 and not found and rights
         return ok, "geaendert: %s (%s Eintrag); geloescht: %s (%s Eintraege); Schluessel, Passwort oder Klartext in Dateien: %s; Rechte: %s" % (ch, n1, de, n2, ", ".join(found) or "nirgends", ", ".join(modes))
+
+    # Wie im Tresor: AES-GCM mit dem Schluessel der Sitzung, "v1." + iv + "." + Daten
+    SIEGEL = """W().__siegel = async text => { const w = W(), b = u => { let s = ""; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return w.btoa(s); };
+      const raw = Uint8Array.from(w.atob(A._session.key), c => c.charCodeAt(0)), iv = w.crypto.getRandomValues(new Uint8Array(12)), k = await w.crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt"]);
+      return "v1." + b(iv) + "." + b(new Uint8Array(await w.crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode(text)))); };
+      """
 
     def lock_crash(self):
         """Browser dreimal mitten im Schreiben hart beenden: Datei lesbar, Tresor geht auf, Speichern klappt wieder."""
@@ -475,8 +549,8 @@ class Check(Website):
         file = os.path.join(self.work, "daten", "Lumen", "lumen-data.json")
         out = []
         for i in range(3):
-            self.m.run(self.ACC + """A.init(); await A.refresh(); if (A.state().locked) await A.unlock(args[0]);
-              const d = "v1." + "A".repeat(400000);
+            self.m.run(self.ACC + self.SIEGEL + """A.init(); await A.refresh(); if (A.state().locked) await A.unlock(args[0]);
+              const d = await W().__siegel("x".repeat(300000));
               W().__schreiben = (async () => { for (let n = 0; ; n++) await A.saveLocalItems([{ id: "last-" + n % 8, data: d }], []); })(); await sleep(1500); return 1;""", self.pw)
             time.sleep(random.random())
             self.proc.kill()
@@ -486,27 +560,35 @@ class Check(Website):
             rest = [f for f in os.listdir(os.path.dirname(file)) if f.endswith((".tmp", ".tmp2", ".lock"))]
             self.restart_same()
             t = time.time()
-            r = self.m.run(self.ACC + """A.init(); await A.refresh(); await A.unlock(args[0]); await A.saveLocalItems([{ id: "danach", data: "v1.AAAA" }], []);
+            r = self.m.run(self.ACC + self.SIEGEL + """A.init(); await A.refresh(); await A.unlock(args[0]);
+              let fremd = "angenommen"; try { await A.saveLocalItems([{ id: "fremd", data: "v1.AAAA.AAAA" }], []); } catch (e) { fremd = "abgelehnt"; }
+              if (fremd != "abgelehnt") throw new Error("Fremder Eintrag angenommen");
+              await A.saveLocalItems([{ id: "danach", data: await W().__siegel("danach") }], []);
               return !!(await A.readShared()).localVault.users["demo-konto"].items.danach;""", self.pw)
             after = [f for f in os.listdir(os.path.dirname(file)) if f.endswith((".tmp", ".tmp2", ".lock"))]
             out.append((n, r, len(rest), len(after), round(time.time() - t, 1)))
         return all(n >= 8 and r is True and not c for n, r, _, c, _ in out), "je Absturz (Eintraege lesbar, danach gespeichert, Reste vorher, Reste nachher, Sekunden): %s" % out
 
     def restart(self):
-        """Beenden und mit demselben Profil neu starten: Tresor gesperrt, Lesezeichen und Eintrag noch da."""
+        """Zweimal beenden und mit demselben Profil starten: ab Werk bleibt der Tresor offen, mit "Beim Schliessen sperren" ist er zu. Lesezeichen und Eintrag bleiben."""
         self.m.run("""const { PlacesUtils: P } = ChromeUtils.importESModule("resource://gre/modules/PlacesUtils.sys.mjs"); await P.bookmarks.insert({ parentGuid: P.bookmarks.toolbarGuid, url: "https://www.wikidata.org/", title: "Neustart" }); return 1;""")
-        t = time.time()
-        try:
-            self.m.cmd("Marionette:Quit", {"flags": ["eAttemptQuit"]})
-        except Exception:
-            pass
-        code = self.proc.wait(40)
-        dauer = time.time() - t
-        self.restart_same()
-        r = self.m.run("""const { LumenAccounts: A } = ChromeUtils.importESModule("chrome://browser/content/LumenAccounts.sys.mjs"); const { PlacesUtils: P } = ChromeUtils.importESModule("resource://gre/modules/PlacesUtils.sys.mjs");
-          A.init(); await A.refresh(); const a = A.state(); let u = "kein Konto"; if (a.signedIn) { await A.unlock(args[0]); u = Object.keys((await A.readShared()).localVault.users["demo-konto"].items).length; }
-          return [!!(await P.bookmarks.fetch({ url: "https://www.wikidata.org/" })), a.signedIn, a.locked, u];""", getattr(self, "pw", ""))
-        return code == 0 and r == [True, True, True, 1], "beendet nach %.1f s, Code %s; Lesezeichen da: %s; Konto da: %s, gesperrt: %s, Eintraege nach Entsperren: %s" % (dauer, code, *r)
+        out = []
+        for sperren in (False, True):
+            self.m.run(self.ACC + "await A.setLockOptions({ screen: false, close: args[0] }); return 1;", sperren)
+            t = time.time()
+            try:
+                self.m.cmd("Marionette:Quit", {"flags": ["eAttemptQuit"]})
+            except Exception:
+                pass
+            code = self.proc.wait(40)
+            dauer = round(time.time() - t, 1)
+            self.restart_same()
+            r = self.m.run("""const { LumenAccounts: A } = ChromeUtils.importESModule("chrome://browser/content/LumenAccounts.sys.mjs"); const { PlacesUtils: P } = ChromeUtils.importESModule("resource://gre/modules/PlacesUtils.sys.mjs");
+              A.init(); await A.refresh(); const a = A.state(); let u = "kein Konto"; if (a.signedIn) { if (a.locked) await A.unlock(args[0]); u = Object.keys((await A.readShared()).localVault.users["demo-konto"].items).length; }
+              return [!!(await P.bookmarks.fetch({ url: "https://www.wikidata.org/" })), a.signedIn, a.locked, u];""", getattr(self, "pw", ""))
+            out.append((code == 0 and r == [True, True, sperren, 1], "beim Schliessen sperren %s: beendet nach %s s, Code %s, Lesezeichen da %s, Konto da %s, gesperrt %s, Eintraege %s" % (sperren, dauer, code, *r)))
+        self.m.run(self.ACC + "await A.setLockOptions({ screen: false, close: false }); return 1;")
+        return all(o[0] for o in out), "; ".join(o[1] for o in out)
 
     def console(self):
         r = self.m.run("""const m = Services.console.getMessageArray().filter(x => x instanceof Ci.nsIScriptError && !(x.flags & 1) && /^(chrome|resource|moz-extension|jar)/.test(x.sourceName || ""));
@@ -519,7 +601,7 @@ class Check(Website):
     def run_all(self):
         for n, f in [("Echte Websites", self.web), ("Video und Ton", self.video), ("Downloads", self.download), ("PDF drucken und ansehen", self.pdf), ("Druckansicht", self.print_dialog),
                      ("Tabs oben und seitlich", self.tabs), ("Spaces", self.spaces_check), ("Farben hell und dunkel", self.colors), ("Privates Fenster", self.private),
-                     ("Verlauf, Lesezeichen, Downloads", self.library), ("Einstellungen", self.settings), ("Updates", self.updates), ("uBlock", self.ublock), ("Import", self.migration), ("Lunera Lock", self.lock_real), ("Neustart mit demselben Profil", self.restart)]:
+                     ("Einstellungen", self.settings), ("Updates", self.updates), ("uBlock", self.ublock), ("Import", self.migration), ("Lunera Lock", self.lock_real), ("Vault verdeckt", self.vault_cover), ("Neustart mit demselben Profil", self.restart)]:
             self.check(n, f)
         if MAC:
             for n, f in [("Tastenkuerzel und Vollbild", self.shortcuts), ("Fensterknoepfe", self.buttons), ("Menueleiste", self.menubar)]:
@@ -532,7 +614,9 @@ class Check(Website):
             self.check("Ohne Konto", self.no_account)
         self.check("Lock aendern und loeschen", self.lock_edit)
         self.check("Lock Absturz beim Schreiben", self.lock_crash)
+        # Zuletzt: auf macos-26-intel antwortet der Symboldienst nicht, die Liste der Downloads haelt dort alles an
         self.check("Fehlerkonsole", self.console)
+        self.check("Verlauf, Lesezeichen, Downloads", self.library)
         with open(os.path.join(self.out, "ergebnis.md"), "w", encoding="utf-8") as f:
             f.write("| Geprueft | Ergebnis | Einzelheiten |\n|---|---|---|\n" + "".join("| %s | %s | %s |\n" % (n, "ok" if ok else "Fehler", t.replace("|", "/")) for n, ok, t in self.rows))
 

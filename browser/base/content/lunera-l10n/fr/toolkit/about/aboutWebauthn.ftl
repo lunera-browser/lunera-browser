@@ -11,9 +11,9 @@ about-webauthn-credential-management-section-title = Gérer les identifiants
 about-webauthn-pin-required-section-title = Code PIN requis
 about-webauthn-confirm-deletion-section-title = Confirmer la suppression
 about-webauthn-bio-enrollment-section-title = Enregistrements biométriques
-about-webauthn-text-connect-device = Veuillez connecter une clé de sécurité.
-about-webauthn-text-select-device = Veuillez sélectionner la clé de sécurité voulue en touchant le périphérique.
-about-webauthn-text-non-ctap2-device = Impossible de gérer les options car votre clé de sécurité ne prend pas en charge CTAP2.
+about-webauthn-text-connect-device = Connecte une clé de sécurité.
+about-webauthn-text-select-device = Sélectionne la clé de sécurité voulue en touchant le périphérique.
+about-webauthn-text-non-ctap2-device = Impossible de gérer les options car ta clé de sécurité ne prend pas en charge CTAP2.
 about-webauthn-text-not-available = Non disponible sur cette plateforme.
 about-webauthn-bio-enrollment-list-subsection-title = Enregistrements :
 about-webauthn-add-bio-enrollment-section-title = Ajouter un enregistrement
@@ -21,25 +21,25 @@ about-webauthn-results-success = Opération réussie.
 about-webauthn-results-general-error = Erreur.
 about-webauthn-results-pin-invalid-error =
     { $retriesLeft ->
-        [0] Erreur : code PIN incorrect. Réessayez.
-        [one] Erreur : code PIN incorrect. Réessayez. Il vous reste une tentative.
-       *[other] Erreur : code PIN incorrect. Réessayez. Il vous reste { $retriesLeft } tentatives.
+        [0] Erreur : code PIN incorrect. Réessaie.
+        [one] Erreur : code PIN incorrect. Réessaie. Il te reste une tentative.
+       *[other] Erreur : code PIN incorrect. Réessaie. Il te reste { $retriesLeft } tentatives.
     }
-about-webauthn-results-pin-blocked-error = Erreur : il ne reste aucune tentative et votre périphérique a été verrouillé, car un code PIN erroné a été saisi trop de fois. Le périphérique doit être réinitialisé.
+about-webauthn-results-pin-blocked-error = Erreur : il ne reste aucune tentative et ton périphérique a été verrouillé, car un code PIN erroné a été saisi trop de fois. Le périphérique doit être réinitialisé.
 about-webauthn-results-pin-not-set-error = Erreur : code PIN non défini. Cette opération nécessite une protection par code PIN.
 about-webauthn-results-pin-too-short-error = Erreur : le code PIN saisi est trop court.
 about-webauthn-results-pin-too-long-error = Erreur : le code PIN saisi est trop long.
-about-webauthn-results-pin-auth-blocked-error = Erreur : trop de tentatives consécutives ont échoué et l’authentification par code PIN est temporairement bloquée. Votre périphérique doit être redémarré (débranchez-le puis rebranchez-le).
+about-webauthn-results-pin-auth-blocked-error = Erreur : trop de tentatives consécutives ont échoué et l’authentification par code PIN est temporairement bloquée. Ton périphérique doit être redémarré (débranche-le puis rebranche-le).
 about-webauthn-results-cancelled-by-user-error = Erreur : l’opération a été annulée par l’utilisateur.
 about-webauthn-new-pin-label = Nouveau code PIN :
 about-webauthn-repeat-pin-label = Répéter le nouveau code PIN :
 about-webauthn-current-pin-label = Code PIN actuel :
-about-webauthn-pin-required-label = Veuillez saisir votre code PIN :
+about-webauthn-pin-required-label = Saisis ton code PIN :
 about-webauthn-credential-list-subsection-title = Identifiants :
 about-webauthn-enrollment-name-label = Nom de l’enregistrement (facultatif) :
 about-webauthn-enrollment-list-empty = Aucun enregistrement trouvé sur le périphérique.
 about-webauthn-credential-list-empty = Aucun identifiant trouvé sur le périphérique.
-about-webauthn-confirm-deletion-label = Vous allez supprimer :
+about-webauthn-confirm-deletion-label = Tu vas supprimer :
 about-webauthn-current-set-pin-button = Définir le code PIN
 about-webauthn-current-change-pin-button = Modifier le code PIN
 about-webauthn-list-credentials-button = Lister les identifiants

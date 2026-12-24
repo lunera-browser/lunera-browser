@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 preonboarding-title = { -brand-product-name } einrichten
-preonboarding-subtitle = Wenn Sie fortfahren, stimmen Sie den Nutzungsbedingungen von { -brand-product-name } und unserem Datenschutzhinweis zu. Um den Browser zu verbessern, sendet { -brand-product-name } Diagnose- und Interaktionsdaten an { -vendor-short-name }.
+preonboarding-subtitle = Wenn du fortfährst, stimmst du den Nutzungsbedingungen von { -brand-product-name } und unserem Datenschutzhinweis zu. Um den Browser zu verbessern, sendet { -brand-product-name } Diagnose- und Interaktionsdaten an { -vendor-short-name }.
 preonboarding-primary-cta = Bestätigen und fortfahren
 preonboarding-primary-cta-v2 = Fortfahren
 preonboarding-manage-and-read-header = Einstellungen zur Datenerhebung verwalten und Nutzungsbedingungen und Datenschutzhinweis lesen
@@ -17,7 +17,7 @@ preonboarding-privacy-notice-header-button-title-b = Datenschutzhinweis von { -b
 preonboarding-privacy-notice-header-button-title-b-v2 = Datenschutzhinweis
 preonboarding-header-button-description = Mehr lesen
 preonboarding-checklist-interaction-data-label = Technische Daten und Interaktionsdaten an { -vendor-short-name } senden
-preonboarding-checklist-interaction-data-description = Daten über Ihr Gerät, die Hardwarekonfiguration und Ihre Nutzung von { -brand-product-name } helfen, Funktionen, Leistung und Stabilität für alle Nutzer zu verbessern.
+preonboarding-checklist-interaction-data-description = Daten über dein Gerät, die Hardwarekonfiguration und deine Nutzung von { -brand-product-name } helfen, Funktionen, Leistung und Stabilität für alle Nutzer zu verbessern.
 preonboarding-checklist-crash-reports-label = Absturzberichte automatisch senden
 preonboarding-checklist-crash-reports-description = Mit Absturzberichten können wir Probleme mit dem Browser erkennen und beheben. Berichte können persönliche oder sensible Daten enthalten.
 

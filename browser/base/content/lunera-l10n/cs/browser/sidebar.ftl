@@ -11,9 +11,9 @@ menu-view-open-tabs =
 sidebar-options-menu-button =
     .title = Otevřít nabídku
 sidebar-history-date-today =
-    .heading = Dnes - { DATETIME($date, dateStyle: "full") }
+    .heading = Dnes - { $date }
 sidebar-history-date-yesterday =
-    .heading = Včera - { DATETIME($date, dateStyle: "full") }
+    .heading = Včera - { $date }
 sidebar-history-site-localhost =
     .heading = (místní soubory)
 sidebar-history-delete =
@@ -60,7 +60,7 @@ sidebar-context-menu-open-in-container-tab =
 sidebar-context-menu-open-in-window =
     .label = Otevřít v novém okně
 sidebar-context-menu-open-in-private-window =
-    .label = Otevřít v novém anonymním okně
+    .label = Otevřít v novém soukromém okně
 sidebar-context-menu-forget-site =
     .label = Vymazat všechna data webu…
 sidebar-context-menu-bookmark-tab =
@@ -160,16 +160,16 @@ sidebar-widget-show-sidebar2 =
 sidebar-widget-hide-sidebar2 =
     .tooltiptext = Skrýt postranní lištu ({ $shortcut })
     .label = Postranní lišty
-sidebar-pins-promo-text = Přetáhněte sem důležité panely, ať je máte po ruce
+sidebar-pins-promo-text = Přetáhni sem důležité panely, ať je máš po ruce
 
 ### en-US
 
 ## Labels for sidebar history panel
 
 sidebar-history-date-this-month =
-  .heading = { DATETIME($date, dateStyle: "full") }
+  .heading = { $date }
 sidebar-history-date-prev-month =
-  .heading = { DATETIME($date, month: "long", year: "numeric") }
+  .heading = { $date }
 
 ## Labels for sidebar search
 

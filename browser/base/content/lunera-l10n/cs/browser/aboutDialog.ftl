@@ -22,9 +22,9 @@ settings-update-applying =
     .label = Instalace aktualizace…
 update-failed = Aktualizace se nezdařila. <label data-l10n-name="failed-link">Stáhnout nejnovější verzi</label>
 update-failed-main = Aktualizace se nezdařila. <a data-l10n-name="failed-link-main">Stáhnout nejnovější verzi</a>
-update-policy-disabled = Aktualizace zakázala vaše organizace
+update-policy-disabled = Aktualizace zakázala tvoje organizace
 settings-update-policy-disabled =
-    .label = Aktualizace zakázala vaše organizace
+    .label = Aktualizace zakázala tvoje organizace
 update-noUpdatesFound = { -brand-short-name } je aktuální
 settings-update-no-updates-found =
     .label = { -brand-short-name } je aktuální
@@ -43,13 +43,13 @@ settings-update-restarting =
     .label = Restartování…
 update-internal-error2 = Aktualizace nelze zkontrolovat kvůli vnitřní chybě. Aktualizace jsou dostupné na <label data-l10n-name="manual-link">{ $displayUrl }</label>
 settings-update-internal-error = Aktualizace nelze zkontrolovat kvůli vnitřní chybě. Aktualizace jsou dostupné na <a data-l10n-name="manual-link">{ $displayUrl }</a>
-aboutdialog-channel-description = Používáte aktualizační kanál <label data-l10n-name="current-channel">{ $channel }</label>.
+aboutdialog-channel-description = Používáš aktualizační kanál <label data-l10n-name="current-channel">{ $channel }</label>.
 warningDesc-version = { -brand-short-name } je experimentální a může být nestabilní.
 aboutdialog-help-user = Nápověda aplikace { -brand-product-name }
 aboutdialog-submit-feedback = Odeslat zpětnou vazbu
 community-exp = <label data-l10n-name="community-exp-mozillaLink">{ -vendor-short-name }</label> je <label data-l10n-name="community-exp-creditsLink">celosvětová komunita</label>, která společně usiluje o to, aby web zůstal otevřený, veřejný a přístupný všem.
 community-2 = { -brand-short-name } navrhuje <label data-l10n-name="community-mozillaLink">{ -vendor-short-name }</label>, <label data-l10n-name="community-creditsLink">celosvětová komunita</label>, která společně usiluje o to, aby web zůstal otevřený, veřejný a přístupný všem.
-helpus = Chcete pomoci? <label data-l10n-name="helpus-donateLink">Přispějte</label> nebo <label data-l10n-name="helpus-getInvolvedLink">se zapojte</label>.
+helpus = Chceš pomoci? <label data-l10n-name="helpus-donateLink">Přispěj</label> nebo <label data-l10n-name="helpus-getInvolvedLink">se zapoj</label>.
 bottomLinks-license = Licenční informace
 bottom-links-terms = Podmínky použití
 bottom-links-privacy = Zásady ochrany osobních údajů

@@ -11,9 +11,9 @@ about-webauthn-credential-management-section-title = Zugangsdaten verwalten
 about-webauthn-pin-required-section-title = PIN erforderlich
 about-webauthn-confirm-deletion-section-title = Löschen bestätigen
 about-webauthn-bio-enrollment-section-title = Biometrische Registrierungen
-about-webauthn-text-connect-device = Bitte schließen Sie einen Sicherheitsschlüssel an.
-about-webauthn-text-select-device = Bitte wählen Sie den gewünschten Sicherheitsschlüssel, indem Sie das Gerät berühren.
-about-webauthn-text-non-ctap2-device = Die Optionen können nicht verwaltet werden, da Ihr Sicherheitsschlüssel CTAP2 nicht unterstützt.
+about-webauthn-text-connect-device = Bitte schließe einen Sicherheitsschlüssel an.
+about-webauthn-text-select-device = Bitte wähle den gewünschten Sicherheitsschlüssel, indem du das Gerät berührst.
+about-webauthn-text-non-ctap2-device = Die Optionen können nicht verwaltet werden, da dein Sicherheitsschlüssel CTAP2 nicht unterstützt.
 about-webauthn-text-not-available = Auf dieser Plattform nicht verfügbar.
 about-webauthn-bio-enrollment-list-subsection-title = Registrierungen:
 about-webauthn-add-bio-enrollment-section-title = Neue Registrierung hinzufügen
@@ -21,20 +21,20 @@ about-webauthn-results-success = Erfolgreich
 about-webauthn-results-general-error = Fehler
 about-webauthn-results-pin-invalid-error =
     { $retriesLeft ->
-        [0] Fehler: Falsche PIN. Versuchen Sie es erneut.
-        [one] Fehler: Falsche PIN. Versuchen Sie es erneut. Sie haben noch einen Versuch.
-       *[other] Fehler: Falsche PIN. Versuchen Sie es erneut. Sie haben noch { $retriesLeft } Versuche.
+        [0] Fehler: Falsche PIN. Versuche es erneut.
+        [one] Fehler: Falsche PIN. Versuche es erneut. Du hast noch einen Versuch.
+       *[other] Fehler: Falsche PIN. Versuche es erneut. Du hast noch { $retriesLeft } Versuche.
     }
-about-webauthn-results-pin-blocked-error = Fehler: Es sind keine Versuche mehr übrig und Ihr Gerät wurde gesperrt, da zu oft die falsche PIN eingegeben wurde. Das Gerät muss zurückgesetzt werden.
+about-webauthn-results-pin-blocked-error = Fehler: Es sind keine Versuche mehr übrig und dein Gerät wurde gesperrt, da zu oft die falsche PIN eingegeben wurde. Das Gerät muss zurückgesetzt werden.
 about-webauthn-results-pin-not-set-error = Fehler: Keine PIN festgelegt. Dieser Vorgang erfordert PIN-Schutz.
 about-webauthn-results-pin-too-short-error = Fehler: Die eingegebene PIN ist zu kurz.
 about-webauthn-results-pin-too-long-error = Fehler: Die eingegebene PIN ist zu lang.
-about-webauthn-results-pin-auth-blocked-error = Fehler: Es gab zu viele fehlgeschlagene Versuche in Folge und die PIN-Authentifizierung wurde vorübergehend gesperrt. Ihr Gerät muss neu gestartet werden (abziehen und wieder einstecken).
+about-webauthn-results-pin-auth-blocked-error = Fehler: Es gab zu viele fehlgeschlagene Versuche in Folge und die PIN-Authentifizierung wurde vorübergehend gesperrt. Dein Gerät muss neu gestartet werden (abziehen und wieder einstecken).
 about-webauthn-results-cancelled-by-user-error = Fehler: Der Vorgang wurde vom Benutzer abgebrochen.
 about-webauthn-new-pin-label = Neue PIN:
 about-webauthn-repeat-pin-label = Neue PIN wiederholen:
 about-webauthn-current-pin-label = Aktuelle PIN:
-about-webauthn-pin-required-label = Bitte geben Sie Ihre PIN ein:
+about-webauthn-pin-required-label = Bitte gib deine PIN ein:
 about-webauthn-credential-list-subsection-title = Zugangsdaten:
 about-webauthn-enrollment-name-label = Name der Registrierung (optional):
 about-webauthn-enrollment-list-empty = Keine Registrierungen auf dem Gerät gefunden.

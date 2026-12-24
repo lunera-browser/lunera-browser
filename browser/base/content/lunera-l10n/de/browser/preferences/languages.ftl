@@ -5,7 +5,7 @@
 webpage-languages-window2 =
     .title = Spracheinstellungen für Webseiten
     .style = min-width: 40em
-languages-description = Manche Webseiten werden in mehreren Sprachen angeboten. Wählen Sie die Sprachen für die Anzeige dieser Webseiten in der bevorzugten Reihenfolge
+languages-description = Manche Webseiten werden in mehreren Sprachen angeboten. Wähle die Sprachen für die Anzeige dieser Webseiten in der bevorzugten Reihenfolge
 languages-customize-spoof-english =
     .label = Englische Versionen von Webseiten anfordern, um die Privatsphäre besser zu schützen
 languages-customize-moveup =
@@ -36,7 +36,7 @@ browser-languages-select-language =
     .placeholder = Sprache zum Hinzufügen auswählen…
 browser-languages-installed-label = Installierte Sprachen
 browser-languages-available-label = Verfügbare Sprachen
-browser-languages-error = { -brand-short-name } kann Ihre Sprachen derzeit nicht aktualisieren. Überprüfen Sie Ihre Internetverbindung oder versuchen Sie es erneut.
+browser-languages-error = { -brand-short-name } kann deine Sprachen derzeit nicht aktualisieren. Überprüfe deine Internetverbindung oder versuche es erneut.
 
 ### en-US
 

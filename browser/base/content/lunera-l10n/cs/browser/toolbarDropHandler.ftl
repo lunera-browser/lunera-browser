@@ -3,8 +3,8 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 toolbar-drop-on-home-title = Nastavit domovskou stránku
-toolbar-drop-on-home-msg = Chcete tento dokument nastavit jako novou domovskou stránku?
-toolbar-drop-on-home-msg-multiple = Chcete tyto dokumenty nastavit jako nové domovské stránky?
+toolbar-drop-on-home-msg = Chceš tento dokument nastavit jako novou domovskou stránku?
+toolbar-drop-on-home-msg-multiple = Chceš tyto dokumenty nastavit jako nové domovské stránky?
 
 ### en-US
 

@@ -8,7 +8,7 @@ about-logins-login-filter2 =
     .key = F
 create-login-button =
     .title = Přidat heslo
-fxaccounts-sign-in-text = Mějte svá hesla i na ostatních zařízeních
+fxaccounts-sign-in-text = Měj svá hesla i na ostatních zařízeních
 fxaccounts-sign-in-sync-button = Přihlásit se k synchronizaci
 fxaccounts-avatar-button =
     .title = Správa účtu
@@ -48,7 +48,7 @@ login-list-last-used-option = Posledního použití
 login-list-intro-title2 = Žádná uložená hesla
 login-list-intro-description = Hesla uložená v aplikaci { -brand-product-name } se zobrazí zde.
 about-logins-login-list-empty-search-title2 = Žádná hesla nenalezena
-about-logins-login-list-empty-search-description = Vašemu hledání neodpovídají žádné výsledky.
+about-logins-login-list-empty-search-description = Tvému hledání neodpovídají žádné výsledky.
 login-list-item-title-new-login2 = Přidat heslo
 login-list-item-subtitle-missing-username = (žádné uživatelské jméno)
 about-logins-list-item-breach-icon =
@@ -61,19 +61,19 @@ about-logins-list-section-nothing = Bez upozornění
 about-logins-list-section-today = Dnes
 about-logins-list-section-yesterday = Včera
 about-logins-list-section-week = Posledních 7 dní
-about-logins-login-intro-heading-message = Uložte si hesla na bezpečné místo
-login-intro-description2 = Všechna hesla uložená v aplikaci { -brand-product-name } jsou šifrovaná. Navíc sledujeme úniky dat a upozorníme vás, pokud se vás týkají. <a data-l10n-name="breach-alert-link">Zjistit více</a>
-login-intro-instructions-fxa2 = Vytvořte si účet nebo se k němu přihlaste na zařízení, kde máte přihlašovací údaje uložené.
-login-intro-instructions-fxa-settings = Přejděte do Nastavení > Synchronizace > Zapnout synchronizaci… Zaškrtněte políčko Přihlašovací údaje.
-login-intro-instructions-fxa-passwords-help = Další pomoc najdete v <a data-l10n-name="passwords-help-link">nápovědě k heslům</a>.
-about-logins-intro-import3 = Heslo přidáte tlačítkem plus výše. Můžete také <a data-l10n-name="import-browser-link">importovat hesla z jiného prohlížeče</a> nebo <a data-l10n-name="import-file-link">ze souboru</a>.
+about-logins-login-intro-heading-message = Ulož si hesla na bezpečné místo
+login-intro-description2 = Všechna hesla uložená v aplikaci { -brand-product-name } jsou šifrovaná. Navíc sledujeme úniky dat a upozorníme tě, pokud se tě týkají. <a data-l10n-name="breach-alert-link">Zjistit více</a>
+login-intro-instructions-fxa2 = Vytvoř si účet nebo se k němu přihlas na zařízení, kde máš přihlašovací údaje uložené.
+login-intro-instructions-fxa-settings = Přejdi do Nastavení > Synchronizace > Zapnout synchronizaci… Zaškrtni políčko Přihlašovací údaje.
+login-intro-instructions-fxa-passwords-help = Další pomoc najdeš v <a data-l10n-name="passwords-help-link">nápovědě k heslům</a>.
+about-logins-intro-import3 = Heslo přidáš tlačítkem plus výše. Můžeš také <a data-l10n-name="import-browser-link">importovat hesla z jiného prohlížeče</a> nebo <a data-l10n-name="import-file-link">ze souboru</a>.
 about-logins-login-item-new-login-title = Přidat heslo
 login-item-edit-button = Upravit
 about-logins-login-item-remove-button = Odstranit
 login-item-origin-label = Adresa webu
-about-logins-origin-tooltip2 = Zadejte celou adresu a ověřte, že přesně odpovídá té, kde se přihlašujete.
-about-logins-edit-password-tooltip = Ujistěte se, že ukládáte své aktuální heslo k tomuto webu. Změnou hesla zde se heslo na { $webTitle } nezmění.
-about-logins-add-password-tooltip = Ujistěte se, že ukládáte své aktuální heslo k tomuto webu.
+about-logins-origin-tooltip2 = Zadej celou adresu a ověř, že přesně odpovídá té, kde se přihlašuješ.
+about-logins-edit-password-tooltip = Ujisti se, že ukládáš své aktuální heslo k tomuto webu. Změnou hesla zde se heslo na { $webTitle } nezmění.
+about-logins-add-password-tooltip = Ujisti se, že ukládáš své aktuální heslo k tomuto webu.
 login-item-username-label = Uživatelské jméno
 about-logins-login-item-username =
     .placeholder = (žádné uživatelské jméno)
@@ -95,17 +95,17 @@ login-item-timeline-action-used = Použito
 about-logins-os-auth-dialog-message =
     { PLATFORM() ->
         [macos] změnit nastavení hesel
-       *[other] { -brand-short-name } se pokouší změnit nastavení hesel. Povolte to přihlášením do zařízení.
+       *[other] { -brand-short-name } se pokouší změnit nastavení hesel. Povol to přihlášením do zařízení.
     }
-about-logins-edit-login-os-auth-dialog-message2-win = Chcete-li upravit heslo, zadejte své přihlašovací údaje do Windows. Pomáhá to chránit vaše účty.
+about-logins-edit-login-os-auth-dialog-message2-win = Chceš-li upravit heslo, zadej své přihlašovací údaje do Windows. Pomáhá to chránit tvoje účty.
 about-logins-edit-login-os-auth-dialog-message2-macosx = upravit uložené heslo
-about-logins-reveal-password-os-auth-dialog-message-win = Chcete-li zobrazit heslo, zadejte své přihlašovací údaje do Windows. Pomáhá to chránit vaše účty.
+about-logins-reveal-password-os-auth-dialog-message-win = Chceš-li zobrazit heslo, zadej své přihlašovací údaje do Windows. Pomáhá to chránit tvoje účty.
 about-logins-reveal-password-os-auth-dialog-message-macosx = zobrazit uložené heslo
-about-logins-copy-password-os-auth-dialog-message-win = Chcete-li zkopírovat heslo, zadejte své přihlašovací údaje do Windows. Pomáhá to chránit vaše účty.
+about-logins-copy-password-os-auth-dialog-message-win = Chceš-li zkopírovat heslo, zadej své přihlašovací údaje do Windows. Pomáhá to chránit tvoje účty.
 about-logins-copy-password-os-auth-dialog-message-macosx = zkopírovat uložené heslo
-about-logins-export-password-os-auth-dialog-message2-win = Chcete-li exportovat hesla, zadejte své přihlašovací údaje do Windows. Pomáhá to chránit vaše účty.
+about-logins-export-password-os-auth-dialog-message2-win = Chceš-li exportovat hesla, zadej své přihlašovací údaje do Windows. Pomáhá to chránit tvoje účty.
 about-logins-export-password-os-auth-dialog-message2-macosx = exportovat uložená hesla
-about-logins-primary-password-notification-message = Pro zobrazení uložených přihlašovacích údajů a hesel zadejte hlavní heslo
+about-logins-primary-password-notification-message = Pro zobrazení uložených přihlašovacích údajů a hesel zadej hlavní heslo
 master-password-reload-button =
     .label = Přihlásit se
     .accesskey = P
@@ -150,18 +150,18 @@ about-logins-confirm-remove-all-sync-dialog-message3 =
 about-logins-confirm-export-dialog-title2 = Poznámka k exportu hesel
 about-logins-confirm-export-dialog-message2 =
     Při exportu se hesla uloží do souboru v čitelné podobě.
-    Až soubor nebudete potřebovat, doporučujeme ho smazat, aby vaše hesla neviděli ostatní uživatelé tohoto zařízení.
+    Až soubor nebudeš potřebovat, doporučujeme ho smazat, aby tvoje hesla neviděli ostatní uživatelé tohoto zařízení.
 about-logins-confirm-export-dialog-confirm-button2 = Pokračovat v exportu
 about-logins-alert-import-message = Zobrazit podrobný souhrn importu
 confirm-discard-changes-dialog-title = Zahodit neuložené změny?
 confirm-discard-changes-dialog-message = Všechny neuložené změny budou ztraceny.
 confirm-discard-changes-dialog-confirm-button = Zahodit
 about-logins-breach-alert-title = Únik dat z webu
-breach-alert-text = Od poslední aktualizace vašich přihlašovacích údajů z tohoto webu unikla nebo byla ukradena hesla. Změňte si heslo a ochraňte svůj účet.
+breach-alert-text = Od poslední aktualizace tvých přihlašovacích údajů z tohoto webu unikla nebo byla ukradena hesla. Změň si heslo a ochraň svůj účet.
 about-logins-breach-alert-date = K tomuto úniku došlo { DATETIME($date, day: "numeric", month: "long", year: "numeric") }
 about-logins-breach-alert-link = Přejít na { $hostname }
 about-logins-vulnerable-alert-title = Zranitelné heslo
-about-logins-vulnerable-alert-text2 = Toto heslo bylo použito u jiného účtu, který byl pravděpodobně součástí úniku dat. Opakované používání stejných údajů ohrožuje všechny vaše účty. Změňte toto heslo.
+about-logins-vulnerable-alert-text2 = Toto heslo bylo použito u jiného účtu, který byl pravděpodobně součástí úniku dat. Opakované používání stejných údajů ohrožuje všechny tvoje účty. Změň toto heslo.
 about-logins-vulnerable-alert-link = Přejít na { $hostname }
 about-logins-vulnerable-alert-learn-more-link = Zjistit více
 about-logins-error-message-duplicate-login-with-link = Záznam pro { $loginTitle } s tímto uživatelským jménem už existuje. <a data-l10n-name="duplicate-link">Přejít na existující záznam?</a>
@@ -208,11 +208,11 @@ about-logins-import-dialog-error-title = Chyba importu
 about-logins-import-dialog-error-conflicting-values-title = Několik protichůdných hodnot u jednoho přihlášení
 about-logins-import-dialog-error-conflicting-values-description = Například více uživatelských jmen, hesel, adres URL apod. u jednoho přihlášení.
 about-logins-import-dialog-error-file-format-title = Problém s formátem souboru
-about-logins-import-dialog-error-file-format-description = Nesprávná nebo chybějící záhlaví sloupců. Ověřte, že soubor obsahuje sloupce pro uživatelské jméno, heslo a URL.
+about-logins-import-dialog-error-file-format-description = Nesprávná nebo chybějící záhlaví sloupců. Ověř, že soubor obsahuje sloupce pro uživatelské jméno, heslo a URL.
 about-logins-import-dialog-error-file-permission-title = Soubor nelze přečíst
-about-logins-import-dialog-error-file-permission-description = { -brand-short-name } nemá oprávnění číst tento soubor. Zkuste změnit oprávnění k souboru.
+about-logins-import-dialog-error-file-permission-description = { -brand-short-name } nemá oprávnění číst tento soubor. Zkus změnit oprávnění k souboru.
 about-logins-import-dialog-error-unable-to-read-title = Soubor nelze zpracovat
-about-logins-import-dialog-error-unable-to-read-description = Ověřte, že jste vybrali soubor CSV nebo TSV.
+about-logins-import-dialog-error-unable-to-read-description = Ověř, že jsi vybral soubor CSV nebo TSV.
 about-logins-import-dialog-error-no-logins-imported = Žádné přihlašovací údaje nebyly importovány
 about-logins-import-dialog-error-learn-more = Zjistit více
 about-logins-import-dialog-error-try-import-again = Zkusit import znovu…

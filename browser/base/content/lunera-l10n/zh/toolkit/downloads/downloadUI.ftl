@@ -26,10 +26,10 @@ download-ui-confirm-offline-cancel-downloads =
 download-ui-dont-go-offline-button = 保持联机
 download-ui-confirm-leave-private-browsing-windows-cancel-downloads =
     { $downloadsCount ->
-        [1] 如果现在关闭所有无痕窗口，将取消 1 项下载。确定要退出无痕模式吗？
-       *[other] 如果现在关闭所有无痕窗口，将取消 { $downloadsCount } 项下载。确定要退出无痕模式吗？
+        [1] 如果现在关闭所有隐私窗口，将取消 1 项下载。确定要退出隐私模式吗？
+       *[other] 如果现在关闭所有隐私窗口，将取消 { $downloadsCount } 项下载。确定要退出隐私模式吗？
     }
-download-ui-dont-leave-private-browsing-button = 留在无痕模式
+download-ui-dont-leave-private-browsing-button = 留在隐私模式
 download-ui-cancel-downloads-ok =
     { $downloadsCount ->
         [1] 取消 1 项下载

@@ -10,11 +10,11 @@ list-empty-get-extensions-message = Download extensies en thema’s op <a data-l
 list-empty-get-dictionaries-message = Download woordenboeken op <a data-l10n-name="get-extensions">{ $domain }</a>
 list-empty-get-language-packs-message = Download taalpakketten op <a data-l10n-name="get-extensions">{ $domain }</a>
 list-empty-installed =
-    .value = U hebt geen add-ons van dit type geïnstalleerd
+    .value = Je hebt geen add-ons van dit type geïnstalleerd
 list-empty-available-updates =
     .value = Geen updates gevonden
 list-empty-recent-updates =
-    .value = U hebt onlangs geen add-ons bijgewerkt
+    .value = Je hebt onlangs geen add-ons bijgewerkt
 list-empty-find-updates =
     .label = Controleren op updates
 list-empty-button =
@@ -35,7 +35,7 @@ detail-last-updated =
     .label = Laatst bijgewerkt
 addon-detail-description-expand = Meer tonen
 addon-detail-description-collapse = Minder tonen
-detail-contributions-description = De ontwikkelaar van deze add-on vraagt u de verdere ontwikkeling te steunen met een kleine bijdrage.
+detail-contributions-description = De ontwikkelaar van deze add-on vraagt je de verdere ontwikkeling te steunen met een kleine bijdrage.
 detail-contributions-button = Bijdragen
     .title = Bijdragen aan de ontwikkeling van deze add-on
     .accesskey = B
@@ -50,17 +50,17 @@ detail-update-automatic =
 detail-update-manual =
     .label = Uit
     .tooltiptext = Updates niet automatisch installeren
-detail-private-browsing-label = Uitvoeren in incognitovensters
-detail-private-disallowed-label = Niet toegestaan in incognitovensters
-detail-private-disallowed-description2 = Deze extensie werkt niet in de incognitomodus. <a data-l10n-name="learn-more">Meer info</a>
-detail-private-required-label = Vereist toegang tot incognitovensters
-detail-private-required-description2 = Deze extensie heeft toegang tot uw online activiteiten in de incognitomodus. <a data-l10n-name="learn-more">Meer info</a>
+detail-private-browsing-label = Uitvoeren in privévensters
+detail-private-disallowed-label = Niet toegestaan in privévensters
+detail-private-disallowed-description2 = Deze extensie werkt niet in de privémodus. <a data-l10n-name="learn-more">Meer info</a>
+detail-private-required-label = Vereist toegang tot privévensters
+detail-private-required-description2 = Deze extensie heeft toegang tot je online activiteiten in de privémodus. <a data-l10n-name="learn-more">Meer info</a>
 detail-private-browsing-on =
     .label = Toestaan
-    .tooltiptext = Inschakelen in incognitomodus
+    .tooltiptext = Inschakelen in privémodus
 detail-private-browsing-off =
     .label = Niet toestaan
-    .tooltiptext = Uitschakelen in incognitomodus
+    .tooltiptext = Uitschakelen in privémodus
 detail-home =
     .label = Startpagina
 detail-home-value =
@@ -96,22 +96,22 @@ addon-restart-now =
 disabled-unsigned-heading =
     .value = Sommige add-ons zijn uitgeschakeld
 disabled-unsigned-description =
-    De volgende add-ons zijn niet geverifieerd voor gebruik in { -brand-short-name }. U kunt
+    De volgende add-ons zijn niet geverifieerd voor gebruik in { -brand-short-name }. Je kunt
     <label data-l10n-name="find-addons">vervangingen zoeken</label> of de ontwikkelaar vragen ze te laten verifiëren.
-disabled-unsigned-learn-more = Meer info over wat we doen om u online veilig te houden.
+disabled-unsigned-learn-more = Meer info over wat we doen om je online veilig te houden.
 disabled-unsigned-devinfo =
     Ontwikkelaars die hun add-ons willen laten verifiëren, kunnen verder lezen in onze
     <label data-l10n-name="learn-more">handleiding</label>.
-plugin-deprecation-description = Mist u iets? Sommige plug-ins worden niet meer ondersteund door { -brand-short-name }. <label data-l10n-name="learn-more">Meer info.</label>
+plugin-deprecation-description = Mis je iets? Sommige plug-ins worden niet meer ondersteund door { -brand-short-name }. <label data-l10n-name="learn-more">Meer info.</label>
 legacy-warning-show-legacy = Verouderde extensies tonen
 legacy-extensions =
     .value = Verouderde extensies
 legacy-extensions-description = Deze extensies voldoen niet aan de huidige standaarden van { -brand-short-name } en zijn daarom gedeactiveerd. <label data-l10n-name="legacy-learn-more">Meer info over de wijzigingen voor add-ons</label>
 private-browsing-description2 =
-    { -brand-short-name } verandert de werking van extensies in de incognitomodus. Nieuwe extensies die u aan
-    { -brand-short-name } toevoegt, werken standaard niet in incognitovensters. Tenzij u dit in de instellingen toestaat,
-    werkt de extensie niet in de incognitomodus en heeft deze daar geen toegang tot uw online
-    activiteiten. We hebben dit gewijzigd om uw incognitosessies privé te houden.
+    { -brand-short-name } verandert de werking van extensies in de privémodus. Nieuwe extensies die je aan
+    { -brand-short-name } toevoegt, werken standaard niet in privévensters. Tenzij je dit in de instellingen toestaat,
+    werkt de extensie niet in de privémodus en heeft deze daar geen toegang tot je online
+    activiteiten. We hebben dit gewijzigd om je privésessies afgeschermd te houden.
     <label data-l10n-name="private-browsing-learn-more">Meer info over het beheren van extensie-instellingen</label>
 aboutaddons-sidebar =
     .heading = Add-ons
@@ -146,11 +146,11 @@ addon-sitepermission-host = Websitemachtigingen voor { $host }
 extensions-warning-safe-mode3 =
     .message = Alle add-ons zijn uitgeschakeld door de probleemoplossingsmodus.
 extensions-warning-check-compatibility2 =
-    .message = De compatibiliteitscontrole van add-ons is uitgeschakeld. Mogelijk hebt u niet-compatibele add-ons.
+    .message = De compatibiliteitscontrole van add-ons is uitgeschakeld. Mogelijk heb je niet-compatibele add-ons.
 extensions-warning-check-compatibility-button = Inschakelen
     .title = Compatibiliteitscontrole van add-ons inschakelen
 extensions-warning-update-security2 =
-    .message = De beveiligingscontrole voor add-onupdates is uitgeschakeld. Updates kunnen uw beveiliging compromitteren.
+    .message = De beveiligingscontrole voor add-onupdates is uitgeschakeld. Updates kunnen je beveiliging compromitteren.
 extensions-warning-update-security-button = Inschakelen
     .title = Beveiligingscontrole voor add-onupdates inschakelen
 extensions-warning-imported-addons2 =
@@ -167,7 +167,7 @@ addon-updates-reset-updates-to-automatic = Alle add-ons instellen op automatisch
 addon-updates-reset-updates-to-manual = Alle add-ons instellen op handmatig bijwerken
     .accesskey = h
 addon-updates-updating = Add-ons bijwerken
-addon-updates-installed = Uw add-ons zijn bijgewerkt.
+addon-updates-installed = Je add-ons zijn bijgewerkt.
 addon-updates-none-found = Geen updates gevonden
 addon-updates-manual-updates-found = Beschikbare updates bekijken
 addon-install-from-file = Add-on uit bestand installeren…
@@ -180,7 +180,7 @@ addon-open-about-debugging = Add-ons debuggen
     .accesskey = g
 addon-manage-extensions-shortcuts = Sneltoetsen voor extensies beheren
     .accesskey = S
-shortcuts-no-addons = U hebt geen extensies ingeschakeld.
+shortcuts-no-addons = Je hebt geen extensies ingeschakeld.
 shortcuts-no-commands = De volgende extensies hebben geen sneltoetsen:
 shortcuts-input =
     .placeholder = Typ een sneltoets
@@ -206,7 +206,7 @@ shortcuts-card-collapse-button = Minder tonen
 header-back-button =
     .title = Teruggaan
 discopane-intro3 =
-    Met extensies en thema’s kunt u { -brand-product-name } aanpassen. Ze kunnen de privacy verbeteren,
+    Met extensies en thema’s kun je { -brand-product-name } aanpassen. Ze kunnen de privacy verbeteren,
     de productiviteit verhogen, media verbeteren, het uiterlijk van { -brand-product-name } veranderen en
     nog veel meer. Deze kleine softwareprogramma’s zijn vaak door een derde partij ontwikkeld. Hier is
     een selectie die { -brand-short-name } <a data-l10n-name="learn-more-trigger">aanbeveelt</a> vanwege
@@ -214,18 +214,18 @@ discopane-intro3 =
 discopane-notice-recommendations2 =
     .message =
         Sommige van deze aanbevelingen zijn gepersonaliseerd. Ze zijn gebaseerd op andere
-        extensies die u hebt geïnstalleerd, profielvoorkeuren en gebruiksstatistieken.
+        extensies die je hebt geïnstalleerd, profielvoorkeuren en gebruiksstatistieken.
 discopane-notice-learn-more = Meer info
 colorway-removal-notice-message =
-    .heading = Uw kleurstellingsthema(’s) zijn verwijderd.
+    .heading = Je kleurstellingsthema(’s) zijn verwijderd.
     .message =
         { -brand-product-name } heeft de collectie kleurstellingen bijgewerkt. We hebben
-        de oude versie(s) uit uw lijst ‘Opgeslagen thema’s’ verwijderd. Download nieuwe versies op
+        de oude versie(s) uit je lijst ‘Opgeslagen thema’s’ verwijderd. Download nieuwe versies op
         de add-onswebsite.
 colorway-removal-notice-learn-more = Meer info
 colorway-removal-notice-button = Bijgewerkte kleurstellingsthema’s ophalen
 forced-colors-theme-notice =
-    .message = Uw contrastinstellingen van Windows overschrijven de thema’s van { -brand-short-name }. Schakel deze instellingen uit om thema’s in { -brand-short-name } te gebruiken.
+    .message = Je contrastinstellingen van Windows overschrijven de thema’s van { -brand-short-name }. Schakel deze instellingen uit om thema’s in { -brand-short-name } te gebruiken.
 privacy-policy = Privacybeleid
 created-by-author = door <a data-l10n-name="author">{ $author }</a>
 user-count = Gebruikers: { $dailyUsers }
@@ -291,14 +291,14 @@ install-update-button = Bijwerken
 addon-detail-group-label-updates =
     .aria-label = { addon-detail-updates-label }
 addon-badge-private-browsing-allowed3 =
-    .title = Toegestaan in incognitovensters
-addon-detail-private-browsing-help = Als dit is toegestaan, heeft de extensie toegang tot uw online activiteiten in de incognitomodus. <a data-l10n-name="learn-more">Meer info</a>
+    .title = Toegestaan in privévensters
+addon-detail-private-browsing-help = Als dit is toegestaan, heeft de extensie toegang tot je online activiteiten in de privémodus. <a data-l10n-name="learn-more">Meer info</a>
 addon-detail-private-browsing-allow = Toestaan
 addon-detail-private-browsing-disallow = Niet toestaan
 addon-detail-group-label-private-browsing =
     .aria-label = { detail-private-browsing-label }
 addon-detail-quarantined-domains-label = Uitvoeren op websites met beperkingen
-addon-detail-quarantined-domains-help = Als dit is toegestaan, heeft de extensie toegang tot websites die door { -vendor-short-name } worden beperkt. Sta dit alleen toe als u deze extensie vertrouwt.
+addon-detail-quarantined-domains-help = Als dit is toegestaan, heeft de extensie toegang tot websites die door { -vendor-short-name } worden beperkt. Sta dit alleen toe als je deze extensie vertrouwt.
 addon-detail-quarantined-domains-allow = Toestaan
 addon-detail-quarantined-domains-disallow = Niet toestaan
 addon-detail-group-label-quarantined-domains =
@@ -318,19 +318,19 @@ addon-permissions-empty2 = Deze extensie vereist geen machtigingen.
 addon-permissions-required-label = Vereist:
 addon-permissions-optional-label = Optioneel:
 addon-permissions-learnmore = Meer info over machtigingen
-addon-permissions-managed-by-policy = Sommige machtigingen worden beheerd door uw organisatie.
+addon-permissions-managed-by-policy = Sommige machtigingen worden beheerd door je organisatie.
 recommended-extensions-heading = Aanbevolen extensies
 recommended-themes-heading = Aanbevolen thema’s
 addon-sitepermissions-required = Verleent de volgende mogelijkheden aan <span data-l10n-name="hostname">{ $hostname }</span>:
-recommended-theme-1 = Creatief? <a data-l10n-name="link">Maak uw eigen thema.</a>
-extension-heading = Uw extensies beheren
-theme-heading = Uw thema’s beheren
-plugin-heading = Uw plug-ins beheren
-dictionary-heading = Uw woordenboeken beheren
-locale-heading = Uw talen beheren
-updates-heading = Uw updates beheren
-sitepermission-heading = Uw websitemachtigingen beheren
-discover-heading = Personaliseer uw { -brand-short-name }
+recommended-theme-1 = Creatief? <a data-l10n-name="link">Maak je eigen thema.</a>
+extension-heading = Je extensies beheren
+theme-heading = Je thema’s beheren
+plugin-heading = Je plug-ins beheren
+dictionary-heading = Je woordenboeken beheren
+locale-heading = Je talen beheren
+updates-heading = Je updates beheren
+sitepermission-heading = Je websitemachtigingen beheren
+discover-heading = Personaliseer je { -brand-short-name }
 shortcuts-heading = Sneltoetsen voor extensies beheren
 default-heading-search-label = Meer add-ons zoeken
 addons-heading-search-input =
@@ -352,11 +352,11 @@ details-notification-hard-blocked-other =
     .message = Deze add-on is geblokkeerd wegens schending van het beleid van Mozilla en is uitgeschakeld.
 details-notification-blocked-link2 = Details bekijken
 details-notification-soft-blocked-extension-disabled2 =
-    .message = Deze extensie is beperkt en is uitgeschakeld. U kunt haar inschakelen, maar dit kan riskant zijn.
+    .message = Deze extensie is beperkt en is uitgeschakeld. Je kunt haar inschakelen, maar dit kan riskant zijn.
 details-notification-soft-blocked-extension-enabled2 =
     .message = Deze extensie is beperkt. Het gebruik ervan kan riskant zijn.
 details-notification-soft-blocked-other-disabled2 =
-    .message = Deze add-on is beperkt en is uitgeschakeld. U kunt deze inschakelen, maar dit kan riskant zijn.
+    .message = Deze add-on is beperkt en is uitgeschakeld. Je kunt deze inschakelen, maar dit kan riskant zijn.
 details-notification-soft-blocked-other-enabled2 =
     .message = Deze add-on is beperkt. Het gebruik ervan kan riskant zijn.
 details-notification-softblocked-link2 = Details bekijken
@@ -375,16 +375,16 @@ addon-data-collection-learnmore = Meer info over gegevensverzameling
 permissions-data-addon-button = Machtigingen en gegevens
 mlmodel-extension-label = Gebruikt door de extensie { $extensionName }
 mlmodel-about-inference = { -brand-short-name } gebruikt dit op about:inference
-mlmodel-link-preview = { -brand-short-name } gebruikt dit om kernpunten te genereren wanneer u een voorbeeld van koppelingen bekijkt
-mlmodel-pdfjs = { -brand-short-name } gebruikt dit om alt-tekst te maken voor afbeeldingen die u aan PDF’s toevoegt
-mlmodel-smart-tab-topic-engine = { -brand-short-name } gebruikt dit om namen voor uw mappen voor te stellen
-mlmodel-smart-tab-embedding-engine = { -brand-short-name } gebruikt dit om tabbladen voor uw mappen voor te stellen
+mlmodel-link-preview = { -brand-short-name } gebruikt dit om kernpunten te genereren wanneer je een voorbeeld van koppelingen bekijkt
+mlmodel-pdfjs = { -brand-short-name } gebruikt dit om alt-tekst te maken voor afbeeldingen die je aan PDF’s toevoegt
+mlmodel-smart-tab-topic-engine = { -brand-short-name } gebruikt dit om namen voor je mappen voor te stellen
+mlmodel-smart-tab-embedding-engine = { -brand-short-name } gebruikt dit om tabbladen voor je mappen voor te stellen
 mlmodel-formfill-engine = { -brand-short-name } gebruikt dit om te helpen bij het invullen van adresformulieren
 addon-category-mlmodel = AI op het apparaat
 addon-category-mlmodel-title =
     .title = AI op het apparaat
 mlmodel-heading = AI-modellen op het apparaat beheren
-mlmodel-description = Sommige functies en extensies in { -brand-short-name } werken met AI-modellen die lokaal op uw apparaat draaien. Deze aanpak beschermt uw privacy en verbetert in veel gevallen de prestaties. <a data-l10n-name="learn-more">Meer info</a>
+mlmodel-description = Sommige functies en extensies in { -brand-short-name } werken met AI-modellen die lokaal op je apparaat draaien. Deze aanpak beschermt je privacy en verbetert in veel gevallen de prestaties. <a data-l10n-name="learn-more">Meer info</a>
 mlmodel-remove-addon-button =
     .aria-label = Verwijderen
 mlmodel-addon-detail-totalsize-label = Bestandsgrootte

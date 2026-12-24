@@ -9,10 +9,10 @@ about-unloads-intro =
     nespadla. Který panel se uvolní jako další, se
     určuje podle několika vlastností. Tato stránka ukazuje,
     jak { -brand-short-name } panely řadí a který panel uvolní,
-    až se uvolňování spustí. Uvolnění panelu můžete spustit
+    až se uvolňování spustí. Uvolnění panelu můžeš spustit
     i ručně tlačítkem <em>Uvolnit</em> níže.
 about-unloads-learn-more =
-    Více o této funkci a stránce se dozvíte v článku
+    Více o této funkci a stránce se dozvíš v článku
     <a data-l10n-name="doc-link">Tab Unloading</a>.
 about-unloads-last-updated = Poslední aktualizace: { DATETIME($date, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hour12: "false") }
 about-unloads-button-unload = Uvolnit

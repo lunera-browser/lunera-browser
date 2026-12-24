@@ -88,9 +88,24 @@ async function engineState() {
 
 const EN = () => {
   const w = window.browsingContext?.topChromeWindow;
-  return w?.lumenUiGerman ? !w.lumenUiGerman() : Prefs.getStringPref("lumen.ui.lang", "de") !== "de";
+  return w?.lumenUiGerman ? !w.lumenUiGerman() : ChromeUtils.importESModule("chrome://browser/content/LuneraStrings.sys.mjs").LuneraStrings.lang !== "de";
 };
-const uboState = () => AM().getAddonByID(UBO_ID).then(x => ({ installed: !!x, on: !!(x && x.isActive) }));
+const uboFile = () => {
+  const f = Services.dirsvc.get("XREAppDist", Ci.nsIFile);
+  f.append("extensions");
+  f.append(UBO_ID + ".xpi");
+  return f;
+};
+const uboCanInstall = () => { try { return uboFile().exists(); } catch { return false; } };
+const uboState = () => AM().getAddonByID(UBO_ID).then(x => ({ installed: !!x, on: !!(x && x.isActive), canInstall: uboCanInstall() }));
+async function uboInstall() {
+  const fail = () => new Error(EN() ? "The ad blocker could not be installed." : "Der Werbeblocker konnte nicht installiert werden.");
+  if (!uboCanInstall()) throw fail();
+  const install = await AM().getInstallForFile(uboFile(), null, { source: "distribution" });
+  if (!install || install.error) throw fail();
+  try { await install.install(); } catch { throw fail(); }
+  return uboState();
+}
 async function installFromFile() {
   const fp = Cc["@mozilla.org/filepicker;1"].createInstance(Ci.nsIFilePicker);
   fp.init(window.browsingContext, EN() ? "Install extension from file" : "Erweiterung aus Datei installieren", Ci.nsIFilePicker.modeOpen);
@@ -132,7 +147,7 @@ if (Prefs) {
       return AM().getAddonsByTypes(["extension"]).then(all => Promise.all(all
         .filter(x => !x.isBuiltin && !x.isSystem && !x.hidden && x.id !== SHIELD_ID)
         .sort((x, y) => String(x.name).localeCompare(String(y.name)))
-        .map(async x => ({ id: x.id, name: x.name, enabled: x.isActive, icon: await addonIcon(x) }))));
+        .map(async x => ({ id: x.id, name: x.name, enabled: x.isActive, bundled: x.id === UBO_ID, icon: await addonIcon(x) }))));
     }
     if (c === "ext-remove" && a && a.ext) {
       return AM().getAddonByID(a.ext).then(x => (x ? x.uninstall().then(() => true) : false));
@@ -154,6 +169,7 @@ if (Prefs) {
     if (c === "ext-install-file") return installFromFile();
     // Mitgeliefertes uBlock Origin: echter Zustand und Ein/Aus ueber die Erweiterungsverwaltung
     if (c === "ubo-state") return uboState();
+    if (c === "ubo-install") return uboInstall();
     if (c === "ubo-set") {
       return AM().getAddonByID(UBO_ID).then(x => (x ? (a && a.on ? x.enable() : x.disable()) : null)).then(uboState);
     }
@@ -176,7 +192,7 @@ if (Prefs) {
   let engTimer = 0;
   const refresh = () => { clearTimeout(engTimer); engTimer = setTimeout(() => engineState().then(r => window.__lumenEngineView && window.__lumenEngineView(r)).catch(console.error), 300); };
   const uboRefresh = () => uboState().then(r => window.__lumenUboView && window.__lumenUboView(r)).catch(console.error);
-  const both = x => { refresh(); if (!x || x.id === UBO_ID) uboRefresh(); };
+  const both = x => { refresh(); if (!x || x.id === UBO_ID) uboRefresh(); if (window.__lumenExtView) window.__lumenExtView(); };
   const listener = { onInstalled: both, onUninstalled: both, onEnabled: both, onDisabled: both };
   AM().addAddonListener(listener);
   window.addEventListener("unload", () => AM().removeAddonListener(listener));

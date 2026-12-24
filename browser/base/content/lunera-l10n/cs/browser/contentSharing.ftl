@@ -24,11 +24,11 @@ content-sharing-modal-link-copied =
     .label = Odkaz zkopírován
 content-sharing-modal-sign-in-2 =
     .label = Přihlásit se a sdílet
-content-sharing-modal-title-2 = Sdílejte tyto stránky s kýmkoli
-content-sharing-modal-title-signed-in = Vaše odkazy jsou připravené ke sdílení
-content-sharing-modal-description-2 = Po přihlášení vytvoříte stránku s odkazy, kterou snadno nasdílíte. Nelze ji upravit ani smazat a její platnost vyprší po 7 dnech.
-content-sharing-modal-description-signed-in = Vytvořili jsme stránku s vašimi odkazy, kterou snadno nasdílíte. Nelze ji upravit ani smazat a její platnost vyprší po 7 dnech.
-content-sharing-modal-policy = Sdílením souhlasíte s našimi <a data-l10n-name="aup-link">zásadami přijatelného užívání</a>
+content-sharing-modal-title-2 = Sdílej tyto stránky s kýmkoli
+content-sharing-modal-title-signed-in = Tvoje odkazy jsou připravené ke sdílení
+content-sharing-modal-description-2 = Po přihlášení vytvoříš stránku s odkazy, kterou snadno nasdílíš. Nelze ji upravit ani smazat a její platnost vyprší po 7 dnech.
+content-sharing-modal-description-signed-in = Vytvořili jsme stránku s tvými odkazy, kterou snadno nasdílíš. Nelze ji upravit ani smazat a její platnost vyprší po 7 dnech.
+content-sharing-modal-policy = Sdílením souhlasíš s našimi <a data-l10n-name="aup-link">zásadami přijatelného užívání</a>
 content-sharing-modal-too-many-links-2 =
     { $count ->
         [one] Zahrne se jen { $count } odkaz
@@ -41,15 +41,15 @@ content-sharing-modal-no-shareable-links =
 content-sharing-modal-too-many-pages =
     .heading =
         { $count ->
-            [one] Sdíleli jste { $count } stránku
-            [few] Sdíleli jste { $count } stránky
-           *[other] Sdíleli jste { $count } stránek
+            [one] Sdílel jsi { $count } stránku
+            [few] Sdílel jsi { $count } stránky
+           *[other] Sdílel jsi { $count } stránek
         }
-    .message = Zkuste to znovu, až některé z vašich stránek vyprší platnost.
+    .message = Zkus to znovu, až některé z tvých stránek vyprší platnost.
 content-sharing-modal-some-invalid-links = Některé odkazy nelze sdílet.
 content-sharing-modal-generic-error-2 =
     .heading = Něco se pokazilo
-    .message = Sdílenou stránku se tentokrát nepodařilo vytvořit. Zkuste to později.
+    .message = Sdílenou stránku se tentokrát nepodařilo vytvořit. Zkus to později.
 
 ### en-US
 

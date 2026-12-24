@@ -18,13 +18,13 @@ contextual-manager-passwords-command-export = Passwörter exportieren
 contextual-manager-passwords-command-remove-all = Alle Passwörter entfernen
 contextual-manager-passwords-command-options = Einstellungen
 contextual-manager-passwords-command-help = Hilfe
-contextual-manager-passwords-export-os-auth-dialog-message-win = Geben Sie Ihre Windows-Zugangsdaten ein, um Ihre Passwörter zu exportieren. Dies trägt zur Sicherheit Ihrer Konten bei.
+contextual-manager-passwords-export-os-auth-dialog-message-win = Gib deine Windows-Zugangsdaten ein, um deine Passwörter zu exportieren. Dies trägt zur Sicherheit deiner Konten bei.
 contextual-manager-passwords-export-os-auth-dialog-message-macosx = gespeicherte Passwörter zu exportieren
-contextual-manager-passwords-reveal-password-os-auth-dialog-message-win = Geben Sie Ihre Windows-Zugangsdaten ein, um Ihr Passwort anzuzeigen. Dies trägt zur Sicherheit Ihrer Konten bei.
+contextual-manager-passwords-reveal-password-os-auth-dialog-message-win = Gib deine Windows-Zugangsdaten ein, um dein Passwort anzuzeigen. Dies trägt zur Sicherheit deiner Konten bei.
 contextual-manager-passwords-reveal-password-os-auth-dialog-message-macosx = das gespeicherte Passwort anzuzeigen
-contextual-manager-passwords-edit-password-os-auth-dialog-message-win = Geben Sie Ihre Windows-Zugangsdaten ein, um Ihr Passwort zu bearbeiten. Dies trägt zur Sicherheit Ihrer Konten bei.
+contextual-manager-passwords-edit-password-os-auth-dialog-message-win = Gib deine Windows-Zugangsdaten ein, um dein Passwort zu bearbeiten. Dies trägt zur Sicherheit deiner Konten bei.
 contextual-manager-passwords-edit-password-os-auth-dialog-message-macosx = das gespeicherte Passwort zu bearbeiten
-contextual-manager-passwords-copy-password-os-auth-dialog-message-win = Geben Sie Ihre Windows-Zugangsdaten ein, um Ihr Passwort zu kopieren. Dies trägt zur Sicherheit Ihrer Konten bei.
+contextual-manager-passwords-copy-password-os-auth-dialog-message-win = Gib deine Windows-Zugangsdaten ein, um dein Passwort zu kopieren. Dies trägt zur Sicherheit deiner Konten bei.
 contextual-manager-passwords-copy-password-os-auth-dialog-message-macosx = das gespeicherte Passwort zu kopieren
 contextual-manager-passwords-import-file-picker-title = Passwörter importieren
 contextual-manager-passwords-import-file-picker-import-button = Importieren
@@ -45,7 +45,7 @@ contextual-manager-passwords-import-detailed-report = Detaillierten Bericht anze
 contextual-manager-passwords-import-success-button = Fertig
 contextual-manager-passwords-import-error-heading-and-message =
     .heading = Passwörter konnten nicht importiert werden
-    .message = Stellen Sie sicher, dass Ihre Datei Spalten für Websites, Benutzernamen und Passwörter enthält.
+    .message = Stelle sicher, dass deine Datei Spalten für Websites, Benutzernamen und Passwörter enthält.
 contextual-manager-passwords-import-error-button-try-again = Erneut versuchen
 contextual-manager-passwords-import-error-button-cancel = Abbrechen
 contextual-manager-passwords-import-learn-more = Weitere Informationen zum Importieren von Passwörtern
@@ -53,7 +53,7 @@ contextual-manager-passwords-export-success-heading =
     .heading = Passwörter exportiert
 contextual-manager-passwords-export-success-button = Fertig
 contextual-manager-export-passwords-dialog-title = Passwörter in Datei exportieren?
-contextual-manager-export-passwords-dialog-message = Löschen Sie die Datei nach der Verwendung, damit andere Benutzer dieses Geräts Ihre Passwörter nicht sehen können.
+contextual-manager-export-passwords-dialog-message = Lösche die Datei nach der Verwendung, damit andere Benutzer dieses Geräts deine Passwörter nicht sehen können.
 contextual-manager-export-passwords-dialog-confirm-button = Export fortsetzen
 contextual-manager-passwords-export-file-picker-title = Passwörter aus { -brand-short-name } exportieren
 contextual-manager-passwords-export-file-picker-default-filename = passwoerter
@@ -80,7 +80,7 @@ contextual-manager-passwords-remove-all-confirm-button =
     }
 contextual-manager-passwords-remove-all-message =
     { $total ->
-        [1] Dadurch werden Ihr in { -brand-short-name } gespeichertes Passwort sowie alle Warnungen zu Datenlecks entfernt. Diese Aktion kann nicht rückgängig gemacht werden.
+        [1] Dadurch werden dein in { -brand-short-name } gespeichertes Passwort sowie alle Warnungen zu Datenlecks entfernt. Diese Aktion kann nicht rückgängig gemacht werden.
        *[other] Dadurch werden die in { -brand-short-name } gespeicherten Passwörter sowie alle Warnungen zu Datenlecks entfernt. Diese Aktion kann nicht rückgängig gemacht werden.
     }
 contextual-manager-passwords-remove-all-message-sync =
@@ -128,16 +128,16 @@ contextual-manager-passwords-alert-list =
     .aria-label = Liste der Warnungen
 contextual-manager-passwords-breached-origin-heading-and-message =
     .heading = Passwortänderung empfohlen
-    .message = Passwörter dieser Website wurden als gestohlen oder veröffentlicht gemeldet. Ändern Sie Ihr Passwort, um Ihr Konto zu schützen.
+    .message = Passwörter dieser Website wurden als gestohlen oder veröffentlicht gemeldet. Ändere dein Passwort, um dein Konto zu schützen.
 contextual-manager-passwords-breached-origin-link-message = Woher weiß { -brand-product-name } von Datenlecks?
 contextual-manager-passwords-change-password-button = Passwort ändern
 contextual-manager-passwords-vulnerable-password-heading-and-message =
     .heading = Passwortänderung empfohlen
-    .message = Dieses Passwort ist leicht zu erraten. Ändern Sie Ihr Passwort, um Ihr Konto zu schützen.
+    .message = Dieses Passwort ist leicht zu erraten. Ändere dein Passwort, um dein Konto zu schützen.
 contextual-manager-passwords-vulnerable-password-link-message = Woher weiß { -brand-product-name } von schwachen Passwörtern?
 contextual-manager-passwords-no-username-heading-and-message =
     .heading = Benutzernamen hinzufügen
-    .message = Fügen Sie einen hinzu, um sich schneller anzumelden.
+    .message = Füge einen hinzu, um dich schneller anzumelden.
 contextual-manager-passwords-add-username-button = Benutzernamen hinzufügen
 contextual-manager-passwords-create-label =
     .label = Passwort hinzufügen
@@ -145,9 +145,9 @@ contextual-manager-passwords-update-label =
     .label = Passwort aktualisieren
 contextual-manager-passwords-remove-label =
     .title = Passwort entfernen
-contextual-manager-passwords-origin-tooltip = Geben Sie die genaue Adresse ein, unter der Sie sich bei dieser Website anmelden.
-contextual-manager-passwords-username-tooltip = Geben Sie den Benutzernamen, die E-Mail-Adresse oder die Kontonummer ein, mit der Sie sich anmelden.
-contextual-manager-passwords-password-tooltip-2 = Geben Sie das Passwort ein, mit dem Sie sich bei diesem Konto anmelden.
+contextual-manager-passwords-origin-tooltip = Gib die genaue Adresse ein, unter der du dich bei dieser Website anmeldest.
+contextual-manager-passwords-username-tooltip = Gib den Benutzernamen, die E-Mail-Adresse oder die Kontonummer ein, mit der du dich anmeldest.
+contextual-manager-passwords-password-tooltip-2 = Gib das Passwort ein, mit dem du dich bei diesem Konto anmeldest.
 contextual-manager-passwords-list-label =
     .aria-label = Passwörter
 contextual-manager-website-icon =
@@ -200,14 +200,14 @@ contextual-manager-hide-password-button =
     .title = Passwort verbergen
 contextual-manager-passwords-no-passwords-found-header =
     .heading = Keine Passwörter gefunden
-contextual-manager-passwords-no-passwords-found-message-2 = Versuchen Sie es mit einem anderen Suchbegriff.
+contextual-manager-passwords-no-passwords-found-message-2 = Versuche es mit einem anderen Suchbegriff.
 contextual-manager-passwords-no-passwords-header-2 = Passwörter an einem sicheren Ort speichern
-contextual-manager-passwords-no-passwords-message = Alle Passwörter werden verschlüsselt. Außerdem wird auf Datenlecks geachtet und Sie werden gewarnt, falls Sie betroffen sind.
-contextual-manager-passwords-no-passwords-get-started-message = Fügen Sie hier Ihre ersten Passwörter hinzu.
+contextual-manager-passwords-no-passwords-message = Alle Passwörter werden verschlüsselt. Außerdem wird auf Datenlecks geachtet und du wirst gewarnt, falls du betroffen bist.
+contextual-manager-passwords-no-passwords-get-started-message = Füge hier deine ersten Passwörter hinzu.
 contextual-manager-passwords-add-manually = Manuell hinzufügen
 contextual-manager-passwords-discard-changes-heading-and-message =
     .heading = Schließen ohne zu speichern?
-    .message = Ihre Änderungen werden nicht gespeichert.
+    .message = Deine Änderungen werden nicht gespeichert.
 contextual-manager-passwords-discard-changes-close-button = Schließen
 contextual-manager-passwords-discard-changes-go-back-button = Zurück
 contextual-manager-passwords-remove-all-passwords-checkbox =
@@ -215,7 +215,7 @@ contextual-manager-passwords-remove-all-passwords-checkbox =
         [1] Ja, Passwort entfernen
        *[other] Ja, Passwörter entfernen
     }
-contextual-manager-primary-password-reauth-header = Geben Sie Ihr Hauptpasswort ein, um gespeicherte Passwörter anzuzeigen.
+contextual-manager-primary-password-reauth-header = Gib dein Hauptpasswort ein, um gespeicherte Passwörter anzuzeigen.
 contextual-manager-primary-password-reauth-button = Hauptpasswort eingeben
 contextual-manager-primary-password-learn-more-link = Weitere Informationen
 

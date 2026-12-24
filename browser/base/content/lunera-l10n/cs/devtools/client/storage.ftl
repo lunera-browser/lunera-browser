@@ -3,12 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 storage-table-empty-text = Pro vybraného hostitele nejsou žádná data
-storage-table-type-cookies-hint = Výběrem hostitele zobrazíte a upravíte cookies. <a data-l10n-name="learn-more-link">Zjistit více</a>
-storage-table-type-localstorage-hint = Výběrem hostitele zobrazíte a upravíte místní úložiště. <a data-l10n-name="learn-more-link">Zjistit více</a>
-storage-table-type-sessionstorage-hint = Výběrem hostitele zobrazíte a upravíte úložiště relace. <a data-l10n-name="learn-more-link">Zjistit více</a>
-storage-table-type-indexeddb-hint = Výběrem databáze zobrazíte a smažete položky IndexedDB. <a data-l10n-name="learn-more-link">Zjistit více</a>
-storage-table-type-cache-hint = Výběrem úložiště zobrazíte a smažete položky úložiště mezipaměti. <a data-l10n-name="learn-more-link">Zjistit více</a>
-storage-table-type-extensionstorage-hint = Výběrem hostitele zobrazíte a upravíte úložiště rozšíření. <a data-l10n-name="learn-more-link">Zjistit více</a>
+storage-table-type-cookies-hint = Výběrem hostitele zobrazíš a upravíš cookies. <a data-l10n-name="learn-more-link">Zjistit více</a>
+storage-table-type-localstorage-hint = Výběrem hostitele zobrazíš a upravíš místní úložiště. <a data-l10n-name="learn-more-link">Zjistit více</a>
+storage-table-type-sessionstorage-hint = Výběrem hostitele zobrazíš a upravíš úložiště relace. <a data-l10n-name="learn-more-link">Zjistit více</a>
+storage-table-type-indexeddb-hint = Výběrem databáze zobrazíš a smažeš položky IndexedDB. <a data-l10n-name="learn-more-link">Zjistit více</a>
+storage-table-type-cache-hint = Výběrem úložiště zobrazíš a smažeš položky úložiště mezipaměti. <a data-l10n-name="learn-more-link">Zjistit více</a>
+storage-table-type-extensionstorage-hint = Výběrem hostitele zobrazíš a upravíš úložiště rozšíření. <a data-l10n-name="learn-more-link">Zjistit více</a>
 storage-search-box =
     .placeholder = Filtrovat položky
 storage-variable-view-search-box =

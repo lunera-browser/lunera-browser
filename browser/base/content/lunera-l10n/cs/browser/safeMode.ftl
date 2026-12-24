@@ -9,9 +9,9 @@ start-troubleshoot-mode =
     .label = Otevřít
 refresh-profile =
     .label = Obnovit { -brand-short-name }
-troubleshoot-mode-description = Tento zvláštní režim aplikace { -brand-short-name } použijte ke zjištění příčiny potíží. Vaše rozšíření a úpravy budou dočasně vypnuty.
-skip-troubleshoot-refresh-profile = Můžete také řešení potíží přeskočit a místo toho obnovit { -brand-short-name }.
-auto-safe-mode-description = { -brand-short-name } se při spouštění neočekávaně ukončil. Mohou za to doplňky nebo jiné potíže. Problém můžete zkusit vyřešit v nouzovém režimu.
+troubleshoot-mode-description = Tento zvláštní režim aplikace { -brand-short-name } použij ke zjištění příčiny potíží. Tvoje rozšíření a úpravy budou dočasně vypnuty.
+skip-troubleshoot-refresh-profile = Můžeš také řešení potíží přeskočit a místo toho obnovit { -brand-short-name }.
+auto-safe-mode-description = { -brand-short-name } se při spouštění neočekávaně ukončil. Mohou za to doplňky nebo jiné potíže. Problém můžeš zkusit vyřešit v nouzovém režimu.
 
 ### en-US
 

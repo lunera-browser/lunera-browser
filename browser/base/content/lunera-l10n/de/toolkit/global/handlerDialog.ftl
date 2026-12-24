@@ -13,11 +13,11 @@ permission-dialog-description-extension-app = Der Erweiterung { $extension } erl
 permission-dialog-description-system-app = Den { $scheme }-Link mit { $appName } öffnen?
 permission-dialog-description-system-noapp = Den { $scheme }-Link öffnen?
 wallet-custom-scheme-warning-heading =
-    .heading = Dieser Website erlauben, Ihre digitale Brieftasche zu öffnen?
-wallet-custom-scheme-warning-host-app = Durch das Öffnen eines <strong>{ $scheme }</strong>-Links kann <strong>{ $host }</strong> Ihre echte Identität über <strong>{ $appName }</strong> anfordern. Fahren Sie nur fort, wenn Sie dieser Website vertrauen.
-wallet-custom-scheme-warning-app = Durch das Öffnen eines <strong>{ $scheme }</strong>-Links kann diese Website Ihre echte Identität über <strong>{ $appName }</strong> anfordern. Fahren Sie nur fort, wenn Sie dieser Website vertrauen.
-wallet-custom-scheme-warning-host = Durch das Öffnen eines <strong>{ $scheme }</strong>-Links kann <strong>{ $host }</strong> Ihre echte Identität aus Ihrer digitalen Brieftasche anfordern. Fahren Sie nur fort, wenn Sie dieser Website vertrauen.
-wallet-custom-scheme-warning = Durch das Öffnen eines <strong>{ $scheme }</strong>-Links kann diese Website Ihre echte Identität aus Ihrer digitalen Brieftasche anfordern. Fahren Sie nur fort, wenn Sie dieser Website vertrauen.
+    .heading = Dieser Website erlauben, deine digitale Brieftasche zu öffnen?
+wallet-custom-scheme-warning-host-app = Durch das Öffnen eines <strong>{ $scheme }</strong>-Links kann <strong>{ $host }</strong> deine echte Identität über <strong>{ $appName }</strong> anfordern. Fahre nur fort, wenn du dieser Website vertraust.
+wallet-custom-scheme-warning-app = Durch das Öffnen eines <strong>{ $scheme }</strong>-Links kann diese Website deine echte Identität über <strong>{ $appName }</strong> anfordern. Fahre nur fort, wenn du dieser Website vertraust.
+wallet-custom-scheme-warning-host = Durch das Öffnen eines <strong>{ $scheme }</strong>-Links kann <strong>{ $host }</strong> deine echte Identität aus deiner digitalen Brieftasche anfordern. Fahre nur fort, wenn du dieser Website vertraust.
+wallet-custom-scheme-warning = Durch das Öffnen eines <strong>{ $scheme }</strong>-Links kann diese Website deine echte Identität aus deiner digitalen Brieftasche anfordern. Fahre nur fort, wenn du dieser Website vertraust.
 permission-dialog-remember = <strong>{ $host }</strong> immer erlauben, <strong>{ $scheme }</strong>-Links zu öffnen
 permission-dialog-remember-file = Dieser Datei immer erlauben, <strong>{ $scheme }</strong>-Links zu öffnen
 permission-dialog-remember-extension = Dieser Erweiterung immer erlauben, <strong>{ $scheme }</strong>-Links zu öffnen
@@ -27,7 +27,7 @@ permission-dialog-btn-open-link =
 permission-dialog-btn-choose-app =
     .label = Anwendung auswählen
     .accessKey = A
-permission-dialog-unset-description = Sie müssen eine Anwendung auswählen.
+permission-dialog-unset-description = Du musst eine Anwendung auswählen.
 permission-dialog-set-change-app-link = Andere Anwendung auswählen
 chooser-window =
     .title = Anwendung auswählen
@@ -35,7 +35,7 @@ chooser-window =
 chooser-dialog =
     .buttonlabelaccept = Link öffnen
     .buttonaccesskeyaccept = f
-chooser-dialog-description = Wählen Sie eine Anwendung zum Öffnen des { $scheme }-Links.
+chooser-dialog-description = Wähle eine Anwendung zum Öffnen des { $scheme }-Links.
 chooser-dialog-remember = Immer diese Anwendung zum Öffnen von <strong>{ $scheme }</strong>-Links verwenden
 chooser-dialog-remember-extra =
     { PLATFORM() ->
@@ -47,7 +47,7 @@ choose-app-btn =
     .label = Auswählen…
     .accessKey = A
 choose-other-app-window-title = Andere Anwendung…
-choose-dialog-privatebrowsing-disabled = In Inkognito-Fenstern deaktiviert
+choose-dialog-privatebrowsing-disabled = In privaten Fenstern deaktiviert
 
 ### en-US
 

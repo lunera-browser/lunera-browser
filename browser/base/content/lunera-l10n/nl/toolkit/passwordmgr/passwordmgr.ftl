@@ -23,10 +23,10 @@ password-manager-password-password-button-allow =
 password-manager-update-password-button-deny =
     .label = Niet bijwerken
     .accesskey = N
-primary-password-prompt-message = Voer uw hoofdwachtwoord in.
+primary-password-prompt-message = Voer je hoofdwachtwoord in.
 password-manager-no-username-placeholder = Geen gebruikersnaam
 password-manager-confirm-password-change = Wachtwoordwijziging bevestigen
-password-manager-select-username = Selecteer welke aanmelding u wilt bijwerken:
+password-manager-select-username = Selecteer welke aanmelding je wilt bijwerken:
 
 ### en-US
 

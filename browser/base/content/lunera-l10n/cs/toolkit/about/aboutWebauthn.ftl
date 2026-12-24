@@ -11,9 +11,9 @@ about-webauthn-credential-management-section-title = Správa přihlašovacích �
 about-webauthn-pin-required-section-title = Je vyžadován PIN
 about-webauthn-confirm-deletion-section-title = Potvrzení smazání
 about-webauthn-bio-enrollment-section-title = Biometrické záznamy
-about-webauthn-text-connect-device = Připojte prosím bezpečnostní klíč.
-about-webauthn-text-select-device = Vyberte požadovaný bezpečnostní klíč tím, že se zařízení dotknete.
-about-webauthn-text-non-ctap2-device = Volby nelze spravovat, protože váš bezpečnostní klíč nepodporuje CTAP2.
+about-webauthn-text-connect-device = Připoj prosím bezpečnostní klíč.
+about-webauthn-text-select-device = Vyber požadovaný bezpečnostní klíč tím, že se zařízení dotkneš.
+about-webauthn-text-non-ctap2-device = Volby nelze spravovat, protože tvůj bezpečnostní klíč nepodporuje CTAP2.
 about-webauthn-text-not-available = Na této platformě není dostupné.
 about-webauthn-bio-enrollment-list-subsection-title = Záznamy:
 about-webauthn-add-bio-enrollment-section-title = Přidat nový záznam
@@ -21,12 +21,12 @@ about-webauthn-results-success = Úspěch!
 about-webauthn-results-general-error = Chyba!
 about-webauthn-results-pin-invalid-error =
     { $retriesLeft ->
-        [0] Chyba: Nesprávný PIN. Zkuste to znovu.
-        [one] Chyba: Nesprávný PIN. Zkuste to znovu. Zbývá vám jeden pokus.
-        [few] Chyba: Nesprávný PIN. Zkuste to znovu. Zbývají vám { $retriesLeft } pokusy.
-       *[other] Chyba: Nesprávný PIN. Zkuste to znovu. Zbývá vám { $retriesLeft } pokusů.
+        [0] Chyba: Nesprávný PIN. Zkus to znovu.
+        [one] Chyba: Nesprávný PIN. Zkus to znovu. Zbývá ti jeden pokus.
+        [few] Chyba: Nesprávný PIN. Zkus to znovu. Zbývají ti { $retriesLeft } pokusy.
+       *[other] Chyba: Nesprávný PIN. Zkus to znovu. Zbývá ti { $retriesLeft } pokusů.
     }
-about-webauthn-results-pin-blocked-error = Chyba: Nezbývají žádné pokusy a vaše zařízení bylo zablokováno, protože byl příliš mnohokrát zadán nesprávný PIN. Zařízení je potřeba resetovat.
+about-webauthn-results-pin-blocked-error = Chyba: Nezbývají žádné pokusy a tvoje zařízení bylo zablokováno, protože byl příliš mnohokrát zadán nesprávný PIN. Zařízení je potřeba resetovat.
 about-webauthn-results-pin-not-set-error = Chyba: PIN není nastaven. Tato operace vyžaduje ochranu PINem.
 about-webauthn-results-pin-too-short-error = Chyba: Zadaný PIN je příliš krátký.
 about-webauthn-results-pin-too-long-error = Chyba: Zadaný PIN je příliš dlouhý.
@@ -35,12 +35,12 @@ about-webauthn-results-cancelled-by-user-error = Chyba: Operaci zrušil uživate
 about-webauthn-new-pin-label = Nový PIN:
 about-webauthn-repeat-pin-label = Nový PIN znovu:
 about-webauthn-current-pin-label = Současný PIN:
-about-webauthn-pin-required-label = Zadejte prosím svůj PIN:
+about-webauthn-pin-required-label = Zadej prosím svůj PIN:
 about-webauthn-credential-list-subsection-title = Přihlašovací údaje:
 about-webauthn-enrollment-name-label = Název záznamu (volitelné):
 about-webauthn-enrollment-list-empty = V zařízení nebyly nalezeny žádné záznamy.
 about-webauthn-credential-list-empty = V zařízení nebyly nalezeny žádné přihlašovací údaje.
-about-webauthn-confirm-deletion-label = Chystáte se smazat:
+about-webauthn-confirm-deletion-label = Chystáš se smazat:
 about-webauthn-current-set-pin-button = Nastavit PIN
 about-webauthn-current-change-pin-button = Změnit PIN
 about-webauthn-list-credentials-button = Vypsat přihlašovací údaje

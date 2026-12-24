@@ -28,9 +28,9 @@ toolbar-context-menu-reopen-closed-tabs =
         }
     .accesskey = o
 toolbar-context-turn-on-vertical-tabs =
-    .label = Activer les onglets verticaux
+    .label = Afficher les onglets sur le côté
 toolbar-context-turn-off-vertical-tabs =
-    .label = Désactiver les onglets verticaux
+    .label = Afficher les onglets en haut
 toolbar-context-customize-sidebar =
     .label = Personnaliser la barre latérale
 toolbar-context-menu-manage-extension =

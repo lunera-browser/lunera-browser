@@ -11,15 +11,14 @@
 }
 
 .lumen-warning strong {
+  overflow-wrap: anywhere;
   color: var(--lo-text);
-}
-
-.lumen-warning-hint {
-  font-size: 12.5px;
 }
 
 .lumen-warning-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
   margin-top: 8px;
 }

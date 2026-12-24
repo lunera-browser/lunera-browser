@@ -23,10 +23,10 @@ password-manager-password-password-button-allow =
 password-manager-update-password-button-deny =
     .label = No actualizar
     .accesskey = N
-primary-password-prompt-message = Introduzca su contraseña maestra.
+primary-password-prompt-message = Introduce tu contraseña maestra.
 password-manager-no-username-placeholder = Sin nombre de usuario
 password-manager-confirm-password-change = Confirmar cambio de contraseña
-password-manager-select-username = Seleccione qué inicio de sesión actualizar:
+password-manager-select-username = Selecciona qué inicio de sesión actualizar:
 
 ### en-US
 

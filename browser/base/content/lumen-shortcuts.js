@@ -7,15 +7,15 @@ const { LumenPages } = ChromeUtils.importESModule(
 );
 
 const TEXT = {
-  de: ["Tippe einen Namen in die Adressleiste und drücke Enter.", "Seiten", "Einstellungen", "Befehle"],
-  en: ["Type a name in the address bar and press Enter.", "Pages", "Settings", "Commands"],
-  nl: ["Typ een naam in de adresbalk en druk op Enter.", "Pagina’s", "Instellingen", "Opdrachten"],
-  fr: ["Tapez un nom dans la barre d’adresse et appuyez sur Entrée.", "Pages", "Paramètres", "Commandes"],
-  es: ["Escribe un nombre en la barra de direcciones y pulsa Intro.", "Páginas", "Ajustes", "Comandos"],
-  ja: ["アドレスバーに名前を入力して Enter キーを押します。", "ページ", "設定", "コマンド"],
-  pl: ["Wpisz nazwę w pasku adresu i naciśnij Enter.", "Strony", "Ustawienia", "Polecenia"],
-  zh: ["在地址栏中输入名称，然后按回车键。", "页面", "设置", "命令"],
-  cs: ["Napište název do adresního řádku a stiskněte Enter.", "Stránky", "Nastavení", "Příkazy"],
+  de: ["Tippe einen Namen in die Adressleiste und drücke Enter.", "Seiten", "Einstellungen", "Aktionen"],
+  en: ["Type a name in the address bar and press Enter.", "Pages", "Settings", "Actions"],
+  nl: ["Typ een naam in de adresbalk en druk op Enter.", "Pagina’s", "Instellingen", "Acties"],
+  fr: ["Tapez un nom dans la barre d’adresse et appuyez sur Entrée.", "Pages", "Paramètres", "Actions"],
+  es: ["Escribe un nombre en la barra de direcciones y pulsa Intro.", "Páginas", "Ajustes", "Acciones"],
+  ja: ["アドレスバーに名前を入力して Enter キーを押します。", "ページ", "設定", "操作"],
+  pl: ["Wpisz nazwę w pasku adresu i naciśnij Enter.", "Strony", "Ustawienia", "Działania"],
+  zh: ["在地址栏中输入名称，然后按回车键。", "页面", "设置", "操作"],
+  cs: ["Napište název do adresního řádku a stiskněte Enter.", "Stránky", "Nastavení", "Akce"],
 };
 
 function render() {

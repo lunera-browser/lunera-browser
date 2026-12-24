@@ -127,7 +127,7 @@ tab-context-send-to-device =
         }
     .accesskey = a
 tab-context-send-to-device2 =
-    .label = Poslat do vašich zařízení
+    .label = Poslat do tvých zařízení
     .accesskey = a
 tab-context-send-to-mobile =
     .label =

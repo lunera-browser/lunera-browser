@@ -28,9 +28,9 @@ toolbar-context-menu-reopen-closed-tabs =
         }
     .accesskey = o
 toolbar-context-turn-on-vertical-tabs =
-    .label = Verticale tabbladen inschakelen
+    .label = Tabbladen aan de zijkant tonen
 toolbar-context-turn-off-vertical-tabs =
-    .label = Verticale tabbladen uitschakelen
+    .label = Tabbladen bovenaan tonen
 toolbar-context-customize-sidebar =
     .label = Zijbalk aanpassen
 toolbar-context-menu-manage-extension =

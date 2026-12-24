@@ -4,8 +4,8 @@
 
 restart-required-title = Neustart erforderlich
 restart-required-heading = Neu starten, um { -brand-short-name } weiter zu verwenden
-restart-required-intro = Im Hintergrund wurde ein Update von { -brand-short-name } gestartet. Starten Sie neu, um das Update abzuschließen.
-window-restoration-info = Ihre Fenster und Tabs werden schnell wiederhergestellt, Inkognito-Fenster jedoch nicht.
+restart-required-intro = Im Hintergrund wurde ein Update von { -brand-short-name } gestartet. Starte neu, um das Update abzuschließen.
+window-restoration-info = Deine Fenster und Tabs werden schnell wiederhergestellt, private Fenster jedoch nicht.
 restart-button-label = { -brand-short-name } neu starten
 
 ### en-US

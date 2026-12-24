@@ -3,11 +3,11 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 datetime-picker-label =
-    .aria-label = Vyberte datum a čas
+    .aria-label = Vyber datum a čas
 date-picker-label =
-    .aria-label = Vyberte datum
+    .aria-label = Vyber datum
 date-spinner-label =
-    .aria-label = Vyberte měsíc a rok
+    .aria-label = Vyber měsíc a rok
 date-picker-clear-button = Vymazat
 date-picker-previous =
     .aria-label = Předchozí měsíc
@@ -26,7 +26,7 @@ date-spinner-year-previous =
 date-spinner-year-next =
     .aria-label = Následující rok
 time-picker-label =
-    .aria-label = Vyberte čas
+    .aria-label = Vyber čas
 time-spinner-hour-label =
     .aria-label = Hodina
 time-spinner-minute-label =

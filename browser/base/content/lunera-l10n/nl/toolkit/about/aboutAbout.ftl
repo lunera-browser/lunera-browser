@@ -4,7 +4,7 @@
 
 about-about-title = Over About
 about-about-note =
-    Voor uw gemak is dit een lijst met ‘about’-pagina’s.<br/>
+    Voor je gemak is dit een lijst met ‘about’-pagina’s.<br/>
     Sommige kunnen verwarrend zijn. Sommige zijn alleen voor diagnose bedoeld.<br/>
     En sommige zijn weggelaten omdat ze queryreeksen vereisen.
 

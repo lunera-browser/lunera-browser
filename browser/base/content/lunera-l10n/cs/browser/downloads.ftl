@@ -87,8 +87,8 @@ downloads-history =
 downloads-details =
     .title = Podrobnosti stahování
 downloads-private-browsing-details =
-    .title = Soubory zůstávají ve vašem zařízení
-downloads-private-browsing-message = Kdokoli, kdo používá toto zařízení, může stažené soubory vidět, i když zavřete všechna anonymní okna.
+    .title = Soubory zůstávají ve tvém zařízení
+downloads-private-browsing-message = Kdokoli, kdo používá toto zařízení, může stažené soubory vidět, i když zavřeš všechna soukromá okna.
 downloads-private-browsing-delete-button =
     .label = Mazat soubory automaticky
     .accesskey = M
@@ -102,7 +102,7 @@ downloads-files-not-downloaded =
        *[other] { $num } souborů nebylo staženo.
     }
 downloads-blocked-from-url = Stahování ze serveru { $url } bylo zablokováno.
-downloads-blocked-download-detailed-info = Server { $url } se pokusil automaticky stáhnout více souborů. Stránka může být rozbitá nebo se snaží uložit do vašeho zařízení nevyžádané soubory.
+downloads-blocked-download-detailed-info = Server { $url } se pokusil automaticky stáhnout více souborů. Stránka může být rozbitá nebo se snaží uložit do tvého zařízení nevyžádané soubory.
 downloads-clear-downloads-button =
     .label = Vymazat stahování
     .tooltiptext = Vymaže dokončená, zrušená a neúspěšná stahování
@@ -117,7 +117,7 @@ downloads-error-extension = Stahovaný soubor nelze uložit, protože jej blokuj
 downloads-error-generic =
     Stahovaný soubor nelze uložit kvůli neznámé chybě.
     
-    Zkuste to prosím znovu.
+    Zkus to prosím znovu.
 
 ### en-US
 

@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 smartwindow-themes-notice =
-    .message = Smart Window heeft eigen ingebouwde lichte en donkere thema’s die uw systeeminstellingen volgen.
+    .message = Smart Window heeft eigen ingebouwde lichte en donkere thema’s die je systeeminstellingen volgen.
 
 ### en-US
 

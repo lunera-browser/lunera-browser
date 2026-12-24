@@ -3,15 +3,15 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 autofill-use-payment-method-os-prompt-macos = použít uložené údaje o platební metodě
-autofill-use-payment-method-os-prompt-windows = { -brand-short-name } se pokouší použít uložené údaje o platební metodě. Potvrďte níže přístup k tomuto účtu Windows.
+autofill-use-payment-method-os-prompt-windows = { -brand-short-name } se pokouší použít uložené údaje o platební metodě. Potvrď níže přístup k tomuto účtu Windows.
 autofill-use-payment-method-os-prompt-other = { -brand-short-name } se pokouší použít uložené údaje o platební metodě.
 autofill-edit-payment-method-os-prompt-macos = zobrazit uložené údaje o platební metodě
-autofill-edit-payment-method-os-prompt-windows = { -brand-short-name } se pokouší zobrazit uložené údaje o platební metodě. Potvrďte níže přístup k tomuto účtu Windows.
+autofill-edit-payment-method-os-prompt-windows = { -brand-short-name } se pokouší zobrazit uložené údaje o platební metodě. Potvrď níže přístup k tomuto účtu Windows.
 autofill-edit-payment-method-os-prompt-other = { -brand-short-name } se pokouší zobrazit uložené údaje o platební metodě.
 autofill-options-link = Možnosti automatického vyplňování formulářů
 credit-card-doorhanger-credit-cards-sync-checkbox = Synchronizovat všechny uložené karty mezi mými zařízeními
 credit-card-save-doorhanger-header = Bezpečně uložit tuto kartu?
-credit-card-save-doorhanger-description = { -brand-short-name } číslo vaší karty šifruje. Bezpečnostní kód uložen nebude.
+credit-card-save-doorhanger-description = { -brand-short-name } číslo tvojí karty šifruje. Bezpečnostní kód uložen nebude.
 credit-card-capture-save-button =
     .label = Uložit
     .accessKey = U

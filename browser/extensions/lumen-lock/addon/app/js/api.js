@@ -72,6 +72,7 @@ export class Api {
   putItem(id, data) { return this.req('PUT', '/api/items/' + encodeURIComponent(id), { data }); }
   deleteItem(id) { return this.req('DELETE', '/api/items/' + encodeURIComponent(id)); }
   putItems(put) { return this.req('POST', '/api/items/batch', { put }); }
+  batch(put, del) { return this.req('POST', '/api/items/batch', { put, delete: del }); }
 
   usernameAvailable(username) { return this.req('POST', '/api/account/username-available', { username }); }
   renameAccount(username) { return this.req('POST', '/api/account/rename', { username }); }

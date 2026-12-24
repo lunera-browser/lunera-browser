@@ -4,15 +4,15 @@
 
 firefox-relay-mask-generation-failed = { -relay-brand-name } kon geen nieuw masker genereren. HTTP-foutcode: { $status }.
 firefox-relay-get-reusable-masks-failed = { -relay-brand-name } kon geen herbruikbare maskers vinden. HTTP-foutcode: { $status }.
-firefox-relay-must-login-to-account = Meld u aan bij uw account om uw { -relay-brand-name }-e-mailmaskers te gebruiken.
+firefox-relay-must-login-to-account = Meld je aan bij je account om je { -relay-brand-name }-e-mailmaskers te gebruiken.
 firefox-relay-get-unlimited-masks =
     .label = Maskers beheren
     .accesskey = M
 firefox-relay-reuse-masks-header =
     { $count ->
-       *[other] U hebt alle { $count } gratis e-mailmaskers gebruikt
+       *[other] Je hebt alle { $count } gratis e-mailmaskers gebruikt
     }
-firefox-relay-reuse-masks-description-v2 = U kunt er een opnieuw gebruiken of alle maskers bekijken om een ander te kiezen.
+firefox-relay-reuse-masks-description-v2 = Je kunt er een opnieuw gebruiken of alle maskers bekijken om een ander te kiezen.
 firefox-relay-reuse-masks-select-label = Selecteer een recent masker
 firefox-relay-see-all-masks =
     .label = Alle maskers bekijken
@@ -20,12 +20,12 @@ firefox-relay-see-all-masks =
 firefox-relay-dismiss =
     .label = Sluiten
     .accesskey = S
-firefox-relay-opt-in-title-1 = Bescherm uw e-mailadres:
+firefox-relay-opt-in-title-1 = Bescherm je e-mailadres:
 firefox-relay-opt-in-subtitle-1 = { -relay-brand-name }-e-mailmasker gebruiken
 firefox-relay-use-mask-title-1 = Een e-mailmasker gebruiken
 firefox-relay-use-mask-title = { -relay-brand-name }-e-mailmasker gebruiken
 firefox-relay-opt-in-title-b = Ontvang een gratis e-mailmasker
-firefox-relay-opt-in-subtitle-b = Bescherm uw inbox tegen spam
+firefox-relay-opt-in-subtitle-b = Bescherm je inbox tegen spam
 firefox-relay-opt-in-confirmation-enable-button =
     .label = E-mailmasker gebruiken
     .accesskey = g
@@ -42,9 +42,9 @@ firefox-relay-and-fxa-opt-in-confirmation-postpone =
     .label = Niet nu
     .accesskey = N
 firefox-relay-and-fxa-popup-notification-header-with-domain = Ontvang een gratis e-mailmasker
-firefox-relay-and-fxa-popup-notification-first-sentence = Bescherm uw inbox tegen spam met een gratis <label data-l10n-name="firefox-relay-learn-more-url">{ -relay-brand-name }-e-mailmasker</label> dat uw echte adres verbergt. E-mails van <label data-l10n-name="firefox-fxa-and-relay-offer-domain">deze website</label> komen nog steeds in uw inbox, maar met uw e-mailadres verborgen.
-firefox-relay-offer-why-to-use-relay-1 = Bescherm uw inbox tegen spam met een gratis <label data-l10n-name="firefox-relay-learn-more-url">{ -relay-brand-name }-e-mailmasker</label> dat uw echte adres verbergt. E-mails van <label data-l10n-name="firefox-fxa-and-relay-offer-domain">deze website</label> komen nog steeds in uw inbox, maar met uw e-mailadres verborgen.
-firefox-relay-and-fxa-popup-notification-second-sentence-with-domain-and-value-prop = Registreer u eerst of meld u aan bij uw account om een e-mailmasker te gebruiken.
+firefox-relay-and-fxa-popup-notification-first-sentence = Bescherm je inbox tegen spam met een gratis <label data-l10n-name="firefox-relay-learn-more-url">{ -relay-brand-name }-e-mailmasker</label> dat je echte adres verbergt. E-mails van <label data-l10n-name="firefox-fxa-and-relay-offer-domain">deze website</label> komen nog steeds in je inbox, maar met je e-mailadres verborgen.
+firefox-relay-offer-why-to-use-relay-1 = Bescherm je inbox tegen spam met een gratis <label data-l10n-name="firefox-relay-learn-more-url">{ -relay-brand-name }-e-mailmasker</label> dat je echte adres verbergt. E-mails van <label data-l10n-name="firefox-fxa-and-relay-offer-domain">deze website</label> komen nog steeds in je inbox, maar met je e-mailadres verborgen.
+firefox-relay-and-fxa-popup-notification-second-sentence-with-domain-and-value-prop = Registreer je eerst of meld je aan bij je account om een e-mailmasker te gebruiken.
 firefox-relay-and-fxa-opt-in-confirmation-enable-button-with-domain-and-value-prop =
     .label = Volgende
     .accesskey = V

@@ -10,9 +10,9 @@ input-file-and-more-files =
     }
 form-post-secure-to-insecure-warning-title = Bezpečnostní varování
 form-post-secure-to-insecure-warning-message =
-    Informace, které jste zadali na této stránce, budou odeslány přes nezabezpečené připojení a mohla by si je přečíst třetí strana.
+    Informace, které jsi zadal na této stránce, budou odeslány přes nezabezpečené připojení a mohla by si je přečíst třetí strana.
     
-    Opravdu chcete tyto informace odeslat?
+    Opravdu chceš tyto informace odeslat?
 form-post-secure-to-insecure-warning-continue = Pokračovat
 
 ### en-US

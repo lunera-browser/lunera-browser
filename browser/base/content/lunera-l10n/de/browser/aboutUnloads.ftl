@@ -10,9 +10,9 @@ about-unloads-intro =
     wird, hängt von mehreren Eigenschaften ab. Diese Seite zeigt, wie
     { -brand-short-name } Tabs priorisiert und welcher Tab beim nächsten
     Entladen betroffen ist. Mit der Schaltfläche <em>Entladen</em> unten
-    können Sie das Entladen von Tabs manuell auslösen.
+    kannst du das Entladen von Tabs manuell auslösen.
 about-unloads-learn-more =
-    Weitere Informationen über die Funktion und diese Seite finden Sie unter
+    Weitere Informationen über die Funktion und diese Seite findest du unter
     <a data-l10n-name="doc-link">Entladen von Tabs</a>.
 about-unloads-last-updated = Letzte Aktualisierung: { DATETIME($date, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hour12: "false") }
 about-unloads-button-unload = Entladen

@@ -14,6 +14,7 @@ const P = {
   key: '<circle cx="7.5" cy="15.5" r="4"/><path d="M10.4 12.6L19.5 3.5M16.5 6.5l2.5 2.5M14 9l2 2"/>',
   shield: '<path d="M12 3l7.5 2.8v5.6c0 4.4-3.1 8.3-7.5 9.3-4.4-1-7.5-4.9-7.5-9.3V5.8z"/>',
   shieldCheck: '<path d="M12 3l7.5 2.8v5.6c0 4.4-3.1 8.3-7.5 9.3-4.4-1-7.5-4.9-7.5-9.3V5.8z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/>',
+  sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   lock: '<rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.5 11V7.8a3.5 3.5 0 0 1 7 0V11"/>',
   warn: '<path d="M10.3 4.2L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/>',
   dots: '<circle cx="5.5" cy="12" r="1.3" class="f"/><circle cx="12" cy="12" r="1.3" class="f"/><circle cx="18.5" cy="12" r="1.3" class="f"/>',

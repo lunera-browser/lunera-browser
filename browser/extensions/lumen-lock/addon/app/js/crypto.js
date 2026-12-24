@@ -102,6 +102,18 @@ export async function unwrapVaultKey(protectedKey, encKey) {
   }
 }
 
+// Wiederherstellungsschlüssel: 160 Bit Zufall als 32 Zeichen, umschließt wie das Master-Passwort nur den Tresor-Schlüssel
+const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+export function newRecoveryCode() {
+  const bits = Array.from(randomBytes(20), b => b.toString(2).padStart(8, '0')).join('');
+  return bits.match(/.{5}/g).map(x => B32[parseInt(x, 2)]).join('').match(/.{4}/g).join(' ');
+}
+export function cleanRecoveryCode(input) {
+  const code = String(input || '').toUpperCase().replace(/0/g, 'O').replace(/1/g, 'I').replace(/8/g, 'B').replace(/[^A-Z2-7]/g, '');
+  if (code.length !== 32) throw new Error('Der Wiederherstellungsschlüssel hat 32 Zeichen.');
+  return code;
+}
+
 export async function encryptJson(key, obj) {
   return seal(key, te.encode(JSON.stringify(obj)));
 }
@@ -145,16 +157,4 @@ export function generatePassword({ length = 20, lower = true, upper = true, digi
   return chars.join('');
 }
 
-export function passwordStrength(pw) {
-  if (!pw) return { bits: 0, label: '–', level: 0 };
-  let pool = 0;
-  if (/[a-z]/.test(pw)) pool += 26;
-  if (/[A-Z]/.test(pw)) pool += 26;
-  if (/[0-9]/.test(pw)) pool += 10;
-  if (/[^a-zA-Z0-9]/.test(pw)) pool += 30;
-  let bits = Math.round(pw.length * Math.log2(Math.max(pool, 2)));
-  if (/^(.)\1+$/.test(pw)) bits = Math.min(bits, 10);
-  const level = bits < 40 ? 1 : bits < 60 ? 2 : bits < 80 ? 3 : 4;
-  const label = ['–', 'Schwach', 'Mittel', 'Stark', 'Sehr stark'][level];
-  return { bits, label, level };
-}
+export { passwordStrength } from './strength.js';

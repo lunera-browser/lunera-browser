@@ -5,8 +5,8 @@
 navbar-tooltip-instruction =
     .value =
         { PLATFORM() ->
-            [macos] Arrastre hacia abajo para ver el historial
-           *[other] Haga clic derecho o arrastre hacia abajo para ver el historial
+            [macos] Arrastra hacia abajo para ver el historial
+           *[other] Haz clic derecho o arrastra hacia abajo para ver el historial
         }
 main-context-menu-back-2 =
     .tooltiptext = Retroceder una página ({ $shortcut })
@@ -78,7 +78,7 @@ main-context-menu-open-link-new-window =
     .label = Abrir enlace en una nueva ventana
     .accesskey = n
 main-context-menu-open-link-new-private-window =
-    .label = Abrir enlace en una nueva ventana de incógnito
+    .label = Abrir enlace en una nueva ventana privada
     .accesskey = i
 main-context-menu-bookmark-link-2 =
     .label = Añadir enlace a marcadores…
@@ -198,9 +198,9 @@ main-context-menu-send-to-mobile-2 =
     .label = Enviar al móvil
     .accesskey = n
 main-context-menu-send-to-mobile-sign-in = Iniciar sesión para enviar pestañas
-main-context-menu-send-to-mobile-enable-sync2 = Active la sincronización para enviar una pestaña
-main-context-menu-send-to-mobile-connect-phone2 = Conecte su teléfono
-main-context-menu-send-to-mobile-device-missing2 = ¿No ve su dispositivo?
+main-context-menu-send-to-mobile-enable-sync2 = Activa la sincronización para enviar una pestaña
+main-context-menu-send-to-mobile-connect-phone2 = Conecta tu teléfono
+main-context-menu-send-to-mobile-device-missing2 = ¿No ves tu dispositivo?
 main-context-menu-send-to-mobile-sign-in-from-link = Iniciar sesión para enviar un enlace
 main-context-menu-send-to-mobile-sign-in-from-page = Iniciar sesión para enviar una página
 main-context-menu-send-to-mobile-enable-sync3 = Activar sincronización para enviar pestañas

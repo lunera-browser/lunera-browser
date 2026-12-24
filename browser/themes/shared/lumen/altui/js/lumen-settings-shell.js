@@ -30,7 +30,7 @@ const both = map => {
   for (const [k, v] of Object.entries(map)) { out[k] = v; out[translate(k)] = v; }
   return out;
 };
-const SPACE_SECTIONS = new Set(["Design", "Start und neuer Tab"].flatMap(k => [k, translate(k)]));
+const SPACE_SECTIONS = both({ "Design": "Farbton und Hintergrund gelten nur im Space „%s“.", "Startseite": "Gilt nur im Space „%s“." });
 function spaceName() {
   try {
     const list = JSON.parse(Services.prefs.getStringPref("lumen.spaces", "[]"));
@@ -41,6 +41,22 @@ function spaceName() {
     return name.length > 40 ? name.slice(0, 39) + "…" : name;
   } catch { return ""; }
 }
+// Nach einem Update steht bei „Über“ ein Punkt, bis der Bereich angeklickt wurde
+const NEWS_PREF = "lunera.news.seen";
+const newsVersion = typeof Services === "undefined" ? "" : Services.prefs.getStringPref("lunera.version", "");
+let news = false;
+if (newsVersion) {
+  const seen = Services.prefs.getStringPref(NEWS_PREF, "");
+  if (!seen) Services.prefs.setStringPref(NEWS_PREF, newsVersion);
+  news = !!seen && seen !== newsVersion;
+}
+window.__lumenNewsSeen = () => {
+  if (!news) return;
+  news = false;
+  Services.prefs.setStringPref(NEWS_PREF, newsVersion);
+  document.querySelector(".lumen-nav-dot")?.remove();
+};
+const ABOUT = new Set(["Über", translate("Über")]);
 function decorate() {
   const groups = both(GROUPS);
   const space = typeof Services === "undefined" ? "" : spaceName();
@@ -54,10 +70,19 @@ function decorate() {
       g.textContent = group;
       item.before(g);
     }
+    if (news && ABOUT.has(label) && !item.querySelector(".lumen-nav-dot")) {
+      const dot = document.createElement("i");
+      dot.className = "lumen-nav-dot";
+      dot.setAttribute("role", "img");
+      dot.setAttribute("aria-label", translate("Neuerungen"));
+      dot.title = translate("Neuerungen");
+      item.append(dot);
+      item.addEventListener("click", window.__lumenNewsSeen, { once: true });
+    }
   }
   for (const h of document.querySelectorAll(".set-sec-h")) {
     const title = h.textContent.trim();
-    const text = space && SPACE_SECTIONS.has(title) ? translate("Gilt nur im Space „%s“.").replace("%s", () => space) : "";
+    const text = space && SPACE_SECTIONS[title] ? translate(SPACE_SECTIONS[title]).replace("%s", () => space) : "";
     const next = h.nextElementSibling;
     if (text && next && next.classList.contains("lumen-sec-sub")) {
       if (next.textContent !== text) next.textContent = text;
@@ -118,10 +143,10 @@ function makePalette(input) {
   const field = el("div", "lumen-cp-field");
   const knob = el("i", "lumen-cp-knob");
   field.append(knob);
-  const light = el("input", "lumen-cp-light", { type: "range", min: 0, max: 100 });
+  const light = el("input", "lumen-cp-light", { type: "range", min: 0, max: 100, autocomplete: "off" });
   light.setAttribute("aria-label", translate("Helligkeit"));
   const prev = el("span", "lumen-cp-prev");
-  const hex = el("input", "input lumen-cp-hex", { spellcheck: false, maxLength: 7 });
+  const hex = el("input", "input lumen-cp-hex", { spellcheck: false, maxLength: 7, autocomplete: "off" });
   hex.setAttribute("aria-label", "Hex");
 
   const paint = (fromHex = false, silent = false) => {
@@ -197,7 +222,7 @@ function pickField(input) {
     palette.box.classList.add("inline");
     palette.box.setAttribute("role", "group");
     box.append(palette.box);
-    box.addEventListener("lumen-colors", () => palette.load());
+    box.addEventListener("lumen-colors", () => pickField(box.querySelector(".cc-input[aria-current]") || box.querySelector(".cc-input")));
     palettes.set(box, palette);
   }
   palette.load(input);

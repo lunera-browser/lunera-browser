@@ -14,7 +14,7 @@ default-bookmarks-nightly-blog = Nightly-blog
 default-bookmarks-bugzilla = Bugtracker
 default-bookmarks-mdn = Documentatie voor webontwikkelaars
 default-bookmarks-nightly-tester-tools = Hulpmiddelen voor Nightly-testers
-default-bookmarks-crashes = Al uw crashes
+default-bookmarks-crashes = Al je crashes
 
 ### en-US
 

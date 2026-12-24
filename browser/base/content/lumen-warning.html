@@ -7,7 +7,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src chrome:; object-src 'none'">
   <meta name="color-scheme" content="dark light">
-  <title>Suspicious page</title>
+  <title>Dangerous page</title>
   <link rel="stylesheet" href="chrome://global/skin/lumen-offline.css">
   <link rel="stylesheet" href="chrome://browser/content/lumen-warning.css">
   <script src="chrome://browser/content/lumen-warning.js"></script>
@@ -15,10 +15,10 @@
 <body class="lumen-offline-body">
   <main class="lumen-offline lumen-warning">
     <div class="lumen-offline-mark" aria-hidden="true"></div>
-    <h1>Suspicious page</h1>
-    <p><strong id="host"></strong> is on your warning list, so Lunera did not open it.</p>
+    <h1>Dangerous page</h1>
+    <p id="text"></p>
     <div class="lumen-warning-actions">
-      <button type="button" id="back" class="primary">Go back</button>
+      <button type="button" id="back" class="primary">Back</button>
       <button type="button" id="open">Open anyway</button>
     </div>
   </main>

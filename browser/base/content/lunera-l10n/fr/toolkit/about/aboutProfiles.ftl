@@ -3,14 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 profiles-title = À propos des profils
-profiles-subtitle = Cette page vous aide à gérer vos profils. Chaque profil est un monde à part avec son propre historique, ses marque-pages, ses paramètres et ses modules.
+profiles-subtitle = Cette page t’aide à gérer tes profils. Chaque profil est un monde à part avec son propre historique, ses marque-pages, ses paramètres et ses modules.
 profiles-create = Créer un nouveau profil
 profiles-restart-title = Redémarrer
 profiles-restart-in-safe-mode = Redémarrer avec les modules désactivés…
 profiles-restart-normal = Redémarrer normalement…
-profiles-conflict = Une autre copie de { -brand-product-name } a modifié les profils. Vous devez redémarrer { -brand-short-name } avant d’apporter d’autres modifications.
+profiles-conflict = Une autre copie de { -brand-product-name } a modifié les profils. Tu dois redémarrer { -brand-short-name } avant d’apporter d’autres modifications.
 profiles-flush-fail-title = Modifications non enregistrées
-profiles-flush-failed = Une erreur inattendue a empêché l’enregistrement de vos modifications.
+profiles-flush-failed = Une erreur inattendue a empêché l’enregistrement de tes modifications.
 profiles-flush-restart-button = Redémarrer { -brand-short-name }
 profiles-name = Profil : { $name }
 profiles-is-default = Profil par défaut
@@ -34,8 +34,8 @@ profiles-invalid-profile-name = Le nom de profil « { $name } » n’est pas a
 profiles-delete-profile-title = Supprimer le profil
 profiles-delete-profile-confirm =
     La suppression d’un profil le retire de la liste des profils disponibles et est irréversible.
-    Vous pouvez aussi supprimer les fichiers de données du profil, dont vos paramètres, certificats et autres données personnelles. Cette option supprime le dossier « { $dir } » et est irréversible.
-    Voulez-vous supprimer les fichiers de données du profil ?
+    Tu peux aussi supprimer les fichiers de données du profil, dont tes paramètres, certificats et autres données personnelles. Cette option supprime le dossier « { $dir } » et est irréversible.
+    Veux-tu supprimer les fichiers de données du profil ?
 profiles-delete-files = Supprimer les fichiers
 profiles-dont-delete-files = Conserver les fichiers
 profiles-delete-profile-failed-title = Erreur

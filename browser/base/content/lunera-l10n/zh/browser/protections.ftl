@@ -10,7 +10,7 @@ graph-total-tracker-summary =
     { $count ->
        *[other] 自 { DATETIME($earliestDate, day: "numeric", month: "long", year: "numeric") }起已拦截 <b>{ $count }</b> 个跟踪器
     }
-graph-private-window = { -brand-short-name } 会继续在无痕窗口中拦截跟踪器，但不记录拦截内容。
+graph-private-window = { -brand-short-name } 会继续在隐私窗口中拦截跟踪器，但不记录拦截内容。
 graph-week-summary-private-window = { -brand-short-name } 本周拦截的跟踪器
 protection-report-webpage-title = 保护面板
 protection-report-page-content-title = 保护面板
@@ -165,7 +165,7 @@ privacy-metrics-social =
 privacy-metrics-empty = 本周未拦截任何跟踪器。{ -brand-short-name } 会在您浏览时保护您免受以下威胁。
 privacy-metrics-loading = 正在载入保护统计…
 privacy-metrics-error = 无法载入保护统计。
-privacy-metrics-private-window = { -brand-short-name } 会继续在无痕窗口中拦截跟踪器，但不记录拦截内容。
+privacy-metrics-private-window = { -brand-short-name } 会继续在隐私窗口中拦截跟踪器，但不记录拦截内容。
 protections-vpn-title = 将隐私保护扩展到浏览器之外
 protections-vpn-header-content = 使用 { -mozilla-vpn-brand-name } 保护整个设备。一键加密所有流量并隐藏您的位置。
 protections-get-vpn-link = 获取 { -mozilla-vpn-brand-name }

@@ -17,6 +17,7 @@ if lsof -nP -iTCP:8080 -sTCP:LISTEN >/dev/null 2>&1; then echo "Port 8080 ist be
 git clone -q --depth 1 -b ios-quelle "$quelle" "$arbeit/ios" || exit 1
 cd "$arbeit/ios" || exit 1
 mkdir -p aus/log aus/bilder aus/ipa aus/macprobe
+git log -1 --format="Stand: %h %s" | tee aus/log/ergebnis.txt
 ablegen() {
   mkdir -p "$ziel/$2"; cp -R "aus/$2/." "$ziel/$2/"
   if [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ]; then bash tools/ablegen.sh "$1" "aus/$2" || echo "Nicht abgelegt: $1"; fi

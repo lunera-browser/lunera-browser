@@ -40,6 +40,11 @@ const OVERRIDES = [
   ["chrome://global/locale/appstrings.properties", "appstrings.properties"],
   ["chrome://global/locale/nsWebBrowserPersist.properties", "nsWebBrowserPersist.properties"],
   ["chrome://global/locale/printing.properties", "printing.properties"],
+  ["chrome://global/locale/dom/dom.properties", "dom.properties"],
+  ["chrome://browser/locale/taskbar.properties", "taskbar.properties"],
+  ["chrome://alerts/locale/alert.properties", "alert.properties"],
+  ["chrome://necko/locale/necko.properties", "necko.properties"],
+  ["chrome://pippki/locale/pippki.properties", "pippki.properties"],
 ];
 // OVERRIDES-END
 
@@ -77,6 +82,9 @@ const PATHS = [
   "browser/editBookmarkOverlay.ftl",
   "browser/extensionsUI.ftl",
   "browser/firefoxRelay.ftl",
+  "browser/firefoxView.ftl",
+  "browser/fxviewTabList.ftl",
+  "browser/genai.ftl",
   "browser/identityCredentialNotification.ftl",
   "browser/linuxDesktopEntry.ftl",
   "browser/lumen.ftl",
@@ -257,6 +265,7 @@ const CLOSE = ["Schließen", "Sluiten", "Fermer", "Cerrar", "閉じる", "Zamkni
 const DOWNLOAD_STATES = {
   stateStarting: ["Wird gestartet …", "Starten…", "Démarrage…", "Iniciando…", "開始中…", "Rozpoczynanie…", "正在开始…", "Spouštění…"],
   stateFailed: ["Fehlgeschlagen", "Mislukt", "Échec", "Fallida", "失敗", "Niepowodzenie", "失败", "Selhalo"],
+  stateBlocked: ["Gesperrt", "Geblokkeerd", "Bloqué", "Bloqueada", "ブロック済み", "Zablokowano", "已拦截", "Zablokováno"],
   statePaused: ["Angehalten", "Gepauzeerd", "En pause", "En pausa", "一時停止中", "Wstrzymano", "已暂停", "Pozastaveno"],
   stateCanceled: ["Abgebrochen", "Geannuleerd", "Annulé", "Cancelada", "キャンセル", "Anulowano", "已取消", "Zrušeno"],
   stateCompleted: ["Abgeschlossen", "Voltooid", "Terminé", "Completada", "完了", "Ukończono", "已完成", "Dokončeno"],
@@ -292,11 +301,11 @@ const PROPERTIES = {
     EnterLoginForRealm3: ["%2$S verlangt Benutzername und Passwort. Die Seite meldet: „%1$S“", "%2$S vraagt om uw gebruikersnaam en wachtwoord. De website meldt: ‘%1$S’", "%2$S demande un nom d’utilisateur et un mot de passe. Le site indique : « %1$S »", "%2$S solicita su nombre de usuario y contraseña. El sitio dice: «%1$S»", "%2$S がユーザー名とパスワードを求めています。サイトからのメッセージ: “%1$S”", "%2$S prosi o nazwę użytkownika i hasło. Komunikat witryny: „%1$S”", "%2$S 要求输入用户名和密码。网站提示：“%1$S”", "%2$S vyžaduje uživatelské jméno a heslo. Sdělení serveru: „%1$S“"],
     EnterLoginForProxy3: ["Der Proxy %2$S verlangt Benutzername und Passwort. Die Seite meldet: „%1$S“", "De proxy %2$S vraagt om een gebruikersnaam en wachtwoord. De website meldt: ‘%1$S’", "Le proxy %2$S demande un nom d’utilisateur et un mot de passe. Le site indique : « %1$S »", "El proxy %2$S solicita un nombre de usuario y una contraseña. El sitio dice: «%1$S»", "プロキシー %2$S がユーザー名とパスワードを求めています。サイトからのメッセージ: “%1$S”", "Serwer proxy %2$S prosi o nazwę użytkownika i hasło. Komunikat witryny: „%1$S”", "代理 %2$S 要求输入用户名和密码。网站提示：“%1$S”", "Proxy %2$S vyžaduje uživatelské jméno a heslo. Sdělení serveru: „%1$S“"],
     EnterUserPasswordFor2: ["%1$S verlangt Benutzername und Passwort.", "%1$S vraagt om uw gebruikersnaam en wachtwoord.", "%1$S demande un nom d’utilisateur et un mot de passe.", "%1$S solicita su nombre de usuario y contraseña.", "%1$S がユーザー名とパスワードを求めています。", "%1$S prosi o nazwę użytkownika i hasło.", "%1$S 要求输入用户名和密码。", "%1$S vyžaduje uživatelské jméno a heslo."],
-    EnterUserPasswordForCrossOrigin2: ["%1$S verlangt Benutzername und Passwort. Achtung: Ihr Passwort geht nicht an die Website, die Sie gerade besuchen!", "%1$S vraagt om uw gebruikersnaam en wachtwoord. Let op: uw wachtwoord wordt niet verzonden naar de website die u nu bezoekt!", "%1$S demande un nom d’utilisateur et un mot de passe. Attention : votre mot de passe ne sera pas envoyé au site que vous visitez actuellement !", "%1$S solicita su nombre de usuario y contraseña. Atención: su contraseña no se enviará al sitio web que está visitando.", "%1$S がユーザー名とパスワードを求めています。警告: パスワードは現在表示しているサイトには送信されません。", "%1$S prosi o nazwę użytkownika i hasło. Uwaga: hasło nie zostanie wysłane do obecnie odwiedzanej witryny!", "%1$S 要求输入用户名和密码。警告：您的密码不会发送到当前访问的网站！", "%1$S vyžaduje uživatelské jméno a heslo. Pozor: heslo nebude odesláno webu, který právě navštěvujete!"],
+    EnterUserPasswordForCrossOrigin2: ["%1$S verlangt Benutzername und Passwort. Achtung: Dein Passwort geht nicht an die Website, die du gerade besuchst!", "%1$S vraagt om uw gebruikersnaam en wachtwoord. Let op: uw wachtwoord wordt niet verzonden naar de website die u nu bezoekt!", "%1$S demande un nom d’utilisateur et un mot de passe. Attention : votre mot de passe ne sera pas envoyé au site que vous visitez actuellement !", "%1$S solicita su nombre de usuario y contraseña. Atención: su contraseña no se enviará al sitio web que está visitando.", "%1$S がユーザー名とパスワードを求めています。警告: パスワードは現在表示しているサイトには送信されません。", "%1$S prosi o nazwę użytkownika i hasło. Uwaga: hasło nie zostanie wysłane do obecnie odwiedzanej witryny!", "%1$S 要求输入用户名和密码。警告：您的密码不会发送到当前访问的网站！", "%1$S vyžaduje uživatelské jméno a heslo. Pozor: heslo nebude odesláno webu, který právě navštěvujete!"],
     EnterPasswordFor: ["Passwort für %1$S auf %2$S eingeben", "Voer het wachtwoord in voor %1$S op %2$S", "Saisissez le mot de passe de %1$S sur %2$S", "Introduzca la contraseña de %1$S en %2$S", "%2$S の %1$S のパスワードを入力してください", "Podaj hasło użytkownika %1$S na %2$S", "输入 %1$S 在 %2$S 上的密码", "Zadejte heslo pro %1$S na %2$S"],
-    EnterCredentials: ["Diese Seite bittet um Ihre Anmeldung.", "Deze website vraagt u zich aan te melden.", "Ce site vous demande de vous connecter.", "Este sitio le pide que inicie sesión.", "このサイトはログインを求めています。", "Ta witryna prosi o zalogowanie.", "此网站要求您登录。", "Tento web vás žádá o přihlášení."],
-    EnterPasswordOnlyFor: ["Diese Seite bittet um Ihre Anmeldung als %S.", "Deze website vraagt u zich aan te melden als %S.", "Ce site vous demande de vous connecter en tant que %S.", "Este sitio le pide que inicie sesión como %S.", "このサイトは %S としてのログインを求めています。", "Ta witryna prosi o zalogowanie jako %S.", "此网站要求您以 %S 的身份登录。", "Tento web vás žádá o přihlášení jako %S."],
-    EnterCredentialsCrossOrigin: ["Diese Seite bittet um Ihre Anmeldung. Achtung: Ihre Zugangsdaten gehen an %S, nicht an die Website, die Sie gerade besuchen.", "Deze website vraagt u zich aan te melden. Let op: uw aanmeldgegevens worden gedeeld met %S, niet met de website die u nu bezoekt.", "Ce site vous demande de vous connecter. Attention : vos identifiants seront transmis à %S et non au site que vous visitez actuellement.", "Este sitio le pide que inicie sesión. Atención: sus datos de acceso se compartirán con %S, no con el sitio web que está visitando.", "このサイトはログインを求めています。警告: ログイン情報は現在表示しているサイトではなく %S と共有されます。", "Ta witryna prosi o zalogowanie. Uwaga: dane logowania zostaną przekazane do %S, a nie do obecnie odwiedzanej witryny.", "此网站要求您登录。警告：您的登录信息将发送给 %S，而不是当前访问的网站。", "Tento web vás žádá o přihlášení. Pozor: přihlašovací údaje budou sdíleny s %S, ne s webem, který právě navštěvujete."],
+    EnterCredentials: ["Diese Seite bittet dich, dich anzumelden.", "Deze website vraagt u zich aan te melden.", "Ce site vous demande de vous connecter.", "Este sitio le pide que inicie sesión.", "このサイトはログインを求めています。", "Ta witryna prosi o zalogowanie.", "此网站要求您登录。", "Tento web vás žádá o přihlášení."],
+    EnterPasswordOnlyFor: ["Diese Seite bittet dich, dich als %S anzumelden.", "Deze website vraagt u zich aan te melden als %S.", "Ce site vous demande de vous connecter en tant que %S.", "Este sitio le pide que inicie sesión como %S.", "このサイトは %S としてのログインを求めています。", "Ta witryna prosi o zalogowanie jako %S.", "此网站要求您以 %S 的身份登录。", "Tento web vás žádá o přihlášení jako %S."],
+    EnterCredentialsCrossOrigin: ["Diese Seite bittet dich, dich anzumelden. Achtung: Deine Zugangsdaten gehen an %S, nicht an die Website, die du gerade besuchst.", "Deze website vraagt u zich aan te melden. Let op: uw aanmeldgegevens worden gedeeld met %S, niet met de website die u nu bezoekt.", "Ce site vous demande de vous connecter. Attention : vos identifiants seront transmis à %S et non au site que vous visitez actuellement.", "Este sitio le pide que inicie sesión. Atención: sus datos de acceso se compartirán con %S, no con el sitio web que está visitando.", "このサイトはログインを求めています。警告: ログイン情報は現在表示しているサイトではなく %S と共有されます。", "Ta witryna prosi o zalogowanie. Uwaga: dane logowania zostaną przekazane do %S, a nie do obecnie odwiedzanej witryny.", "此网站要求您登录。警告：您的登录信息将发送给 %S，而不是当前访问的网站。", "Tento web vás žádá o přihlášení. Pozor: přihlašovací údaje budou sdíleny s %S, ne s webem, který právě navštěvujete."],
     SignIn: ["Anmelden", "Aanmelden", "Connexion", "Iniciar sesión", "ログイン", "Zaloguj", "登录", "Přihlásit"],
   },
   dialog: {
@@ -331,7 +340,100 @@ function resolve(pref = Services.prefs.getStringPref("lumen.ui.lang", "de")) {
   return "en";
 }
 
+const DICTIONARIES = { cs: "cs-CZ", de: "de-DE", nl: "nl", fr: "fr", es: "es-ES", pl: "pl" };
+
+const WEB_LANGUAGES = {
+  de: "de-DE, de, en-US, en",
+  en: "en-US, en",
+  nl: "nl, en-US, en",
+  fr: "fr-FR, fr, en-US, en",
+  es: "es-ES, es, en-US, en",
+  ja: "ja, en-US, en",
+  pl: "pl, en-US, en",
+  zh: "zh-CN, zh, en-US, en",
+  cs: "cs, en-US, en",
+};
+
+// Werte, die Lunera beim Start selbst setzt, zaehlen nicht als eingerichtet.
+const FRESH = "lumen.profile.fresh";
+const OWN_PREFS = ["lumen.spaces.", "lumen.spacesettings.", "lumen.lock.", "lumen.vault.", "lumen.safety.", "lumen.ui.lang"];
+
 export const LuneraStrings = {
+  _new: null,
+
+  // Steht einmal fest, bevor Lunera beim ersten Start etwas schreibt, und gilt bis zur Einfuehrung.
+  isNewProfile() {
+    if (this._new === null) {
+      const { prefs } = Services;
+      this._new =
+        !prefs.getBoolPref("lumen.onboarded", false) &&
+        (prefs.getBoolPref(FRESH, false) ||
+          !prefs
+            .getChildList("lumen.")
+            .some(name => prefs.prefHasUserValue(name) && !OWN_PREFS.some(own => name.startsWith(own))));
+      if (this._new) {
+        prefs.setBoolPref(FRESH, true);
+      }
+    }
+    return this._new;
+  },
+
+  onboarded() {
+    Services.prefs.setBoolPref("lumen.onboarded", true);
+    Services.prefs.clearUserPref(FRESH);
+  },
+
+  // Neues Profil: Sprache aus dem Installer (defaults/pref/lunera-installer.js), sonst die des Rechners.
+  chooseFirstLanguage() {
+    if (Services.prefs.prefHasUserValue("lumen.ui.lang") || !this.isNewProfile()) {
+      return;
+    }
+    const chosen = Services.prefs.getStringPref("lumen.installer.lang", "");
+    Services.prefs.setStringPref("lumen.ui.lang", chosen in WEB_LANGUAGES ? chosen : "auto");
+    this.setWebLanguages();
+  },
+
+  setWebLanguages() {
+    Services.prefs.setStringPref("intl.accept_languages", WEB_LANGUAGES[resolve()]);
+  },
+
+  language() {
+    return resolve();
+  },
+
+  languageTag() {
+    const lang = resolve();
+    return { en: "en-US", zh: "zh-CN" }[lang] ?? lang;
+  },
+
+  // Nur die Vorgabe, eine eigene Wahl hat Vorrang. Gecko liest die Vorgabe als Adresse einer .properties-Datei
+  setDictionary() {
+    const dictionary = DICTIONARIES[resolve()] ?? "en-US";
+    Services.prefs
+      .getDefaultBranch("")
+      .setStringPref("spellchecker.dictionary", `data:text/plain,spellchecker.dictionary=${dictionary}`);
+  },
+
+  // Ohne Woerterbuch der eingestellten Sprache waere jeder Text rot unterringelt
+  setSpellcheck() {
+    const list = Cc["@mozilla.org/spellchecker/engine;1"]
+      .getService(Ci.mozISpellCheckingEngine)
+      .getDictionaryList();
+    const has =
+      Services.prefs.prefHasUserValue("spellchecker.dictionary") ||
+      list.some(tag => tag.toLowerCase().split(/[-_]/)[0] == resolve());
+    Services.prefs.getDefaultBranch("").setIntPref("layout.spellcheckDefault", has ? 1 : 0);
+  },
+
+  dateLocale() {
+    const lang = resolve();
+    const [region] = Cc["@mozilla.org/intl/ospreferences;1"].getService(Ci.mozIOSPreferences).regionalPrefsLocales;
+    if (region?.toLowerCase().split("-")[0] == lang) {
+      return region;
+    }
+    return lang == "en" ? "en-GB" : WEB_LANGUAGES[lang].split(",")[0];
+  },
+
   _started: false,
   _lang: null,
 
@@ -340,7 +442,21 @@ export const LuneraStrings = {
       return;
     }
     this._started = true;
+    this.isNewProfile();
+    ChromeUtils.idleDispatch(() => this.setSpellcheck());
+    Services.obs.addObserver(() => this.setSpellcheck(), "spellcheck-dictionary-update");
+    Services.prefs.addObserver("spellchecker.dictionary", () => this.setSpellcheck());
+    this.chooseFirstLanguage();
+    if (
+      Services.prefs.getStringPref("lumen.ui.lang", "") == "auto" &&
+      !Services.prefs.prefHasUserValue("intl.accept_languages")
+    ) {
+      this.setWebLanguages();
+    }
+    this.setDictionary();
     Services.prefs.addObserver("lumen.ui.lang", () => {
+      this.setDictionary();
+      this.setSpellcheck();
       if (this.apply()) {
         Services.obs.notifyObservers(null, "startupcache-invalidate");
         for (const win of Services.wm.getEnumerator("navigator:browser")) {
@@ -422,6 +538,25 @@ export const LuneraStrings = {
     return this._own[text] || text;
   },
 
+  // Eine Umleitung auf eine fehlende Datei laesst den Hauptprozess endlos wachsen
+  _propsFor(lang) {
+    try {
+      const uri = Cc["@mozilla.org/chrome/chrome-registry;1"]
+        .getService(Ci.nsIChromeRegistry)
+        .convertChromeURL(Services.io.newURI(`chrome://browser/content/lunera-l10n/${lang}/props/`));
+      const names =
+        uri instanceof Ci.nsIFileURL
+          ? uri.file.directoryEntries
+          : Cc["@mozilla.org/addons/addon-manager-startup;1"]
+              .getService(Ci.amIAddonManagerStartup)
+              .enumerateJARSubtree(uri);
+      return new Set(Array.from(names, entry => entry.leafName ?? entry.split("/").at(-1)));
+    } catch (e) {
+      console.error(e);
+      return new Set();
+    }
+  },
+
   apply() {
     const lang = resolve();
     if (lang == this._lang) {
@@ -435,12 +570,13 @@ export const LuneraStrings = {
     }
     this._chrome?.destruct();
     this._chrome = null;
-    if (LANGS.includes(lang)) {
+    const props = LANGS.includes(lang) ? this._propsFor(lang) : new Set();
+    if (props.size) {
       this._chrome = Cc["@mozilla.org/addons/addon-manager-startup;1"]
         .getService(Ci.amIAddonManagerStartup)
         .registerChrome(
           Services.io.newFileURI(Services.dirsvc.get("GreD", Ci.nsIFile)),
-          OVERRIDES.map(([url, file]) => ["override", url, `chrome://browser/content/lunera-l10n/${lang}/props/${file}`])
+          OVERRIDES.filter(([, file]) => props.has(file)).map(([url, file]) => ["override", url, `chrome://browser/content/lunera-l10n/${lang}/props/${file}`])
         );
     }
     Services.strings.flushBundles();

@@ -5,7 +5,7 @@
 third-party-page-title = Informations sur les modules tiers
 third-party-section-title = Liste des modules tiers dans { -brand-short-name }
 third-party-intro =
-    Cette page affiche les modules tiers qui ont été injectés dans votre
+    Cette page affiche les modules tiers qui ont été injectés dans ton
     { -brand-short-name }. Tout module non signé par Microsoft ou
     { -vendor-short-name } est considéré comme un module tiers.
 third-party-message-empty = Aucun module tiers détecté.
@@ -22,9 +22,9 @@ third-party-th-process = Processus
 third-party-th-duration = Durée de chargement (ms)
 third-party-th-status = État
 third-party-tag-ime = IME
-    .title = Ce type de module est chargé lorsque vous utilisez un IME tiers.
+    .title = Ce type de module est chargé lorsque tu utilises un IME tiers.
 third-party-tag-shellex = Extension du shell
-    .title = Ce type de module est chargé lorsque vous ouvrez la boîte de dialogue de fichiers du système.
+    .title = Ce type de module est chargé lorsque tu ouvres la boîte de dialogue de fichiers du système.
 third-party-tag-background = Arrière-plan
     .title =
         Ce module n’a pas bloqué l’application car il a été chargé
@@ -50,15 +50,15 @@ third-party-button-to-block-module = Bloquer ce module
     .title = Bloquer ce module
     .aria-label = Bloquer ce module
 third-party-button-to-unblock-module = Débloquer ce module
-    .title = Actuellement bloqué. Cliquez pour le débloquer.
-    .aria-label = Actuellement bloqué. Cliquez pour le débloquer.
+    .title = Actuellement bloqué. Clique pour le débloquer.
+    .aria-label = Actuellement bloqué. Clique pour le débloquer.
 third-party-button-to-unblock-module-disabled = Débloquer ce module (liste de blocage désactivée)
     .title =
         Actuellement marqué comme bloqué, bien que la liste de blocage soit désactivée pour cette session
-        de { -brand-short-name }. Cliquez pour le débloquer.
+        de { -brand-short-name }. Clique pour le débloquer.
     .aria-label =
         Actuellement marqué comme bloqué, bien que la liste de blocage soit désactivée pour cette session
-        de { -brand-short-name }. Cliquez pour le débloquer.
+        de { -brand-short-name }. Clique pour le débloquer.
 third-party-button-expand =
     .title = Afficher les informations détaillées
 third-party-button-collapse =

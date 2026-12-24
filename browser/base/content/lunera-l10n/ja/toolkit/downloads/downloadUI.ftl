@@ -26,10 +26,10 @@ download-ui-confirm-offline-cancel-downloads =
 download-ui-dont-go-offline-button = オンラインのままにする
 download-ui-confirm-leave-private-browsing-windows-cancel-downloads =
     { $downloadsCount ->
-        [1] 今すべてのシークレットウィンドウを閉じると、1 件のダウンロードがキャンセルされます。シークレットモードを終了してもよろしいですか?
-       *[other] 今すべてのシークレットウィンドウを閉じると、{ $downloadsCount } 件のダウンロードがキャンセルされます。シークレットモードを終了してもよろしいですか?
+        [1] 今すべてのプライベートウィンドウを閉じると、1 件のダウンロードがキャンセルされます。プライベートモードを終了してもよろしいですか?
+       *[other] 今すべてのプライベートウィンドウを閉じると、{ $downloadsCount } 件のダウンロードがキャンセルされます。プライベートモードを終了してもよろしいですか?
     }
-download-ui-dont-leave-private-browsing-button = シークレットモードを続ける
+download-ui-dont-leave-private-browsing-button = プライベートモードを続ける
 download-ui-cancel-downloads-ok =
     { $downloadsCount ->
         [1] 1 件のダウンロードをキャンセル

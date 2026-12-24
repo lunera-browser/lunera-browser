@@ -29,7 +29,7 @@ lumen-appmenu-new-tab =
 lumen-appmenu-new-window =
     .label = Nové okno
 lumen-appmenu-new-private-window =
-    .label = Nové anonymní okno
+    .label = Nové soukromé okno
 lumen-appmenu-history =
     .label = Historie
 lumen-appmenu-bookmarks =
@@ -93,16 +93,19 @@ lumen-appmenu-permissions =
 lumen-siteinfo-key-connection = Připojení
 lumen-siteinfo-key-cert = Certifikát
 lumen-siteinfo-key-trackers = Zablokované sledovače
-lumen-siteinfo-key-rules = Vlastní pravidla
+lumen-siteinfo-key-rules = Vlastní filtry
 lumen-siteinfo-internal = Interní stránka
 lumen-siteinfo-encrypted = Šifrované (HTTPS)
 lumen-siteinfo-unencrypted = Nešifrované
+lumen-siteinfo-local = Na tomto zařízení, nešifrované
+lumen-siteinfo-connection-local = Místní připojení
 lumen-siteinfo-cert-issuer = { $issuer }, platný do { $date }
 lumen-siteinfo-cert-until = Platný do { $date }
 lumen-siteinfo-none = Žádný
 lumen-siteinfo-protection-off = Ochrana vypnuta
 lumen-siteinfo-rules-count = Zablokováno: { $count }
 lumen-siteinfo-rules-none = Nic nezablokováno
+lumen-address-copied = Adresa zkopírována
 
 ### en-US
 

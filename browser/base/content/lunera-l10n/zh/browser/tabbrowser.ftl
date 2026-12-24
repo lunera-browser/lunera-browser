@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 tabbrowser-empty-tab-title = 新标签页
-tabbrowser-empty-private-tab-title = 新建无痕标签页
+tabbrowser-empty-private-tab-title = 新建隐私标签页
 tabbrowser-menuitem-close-tab =
     .label = 关闭标签页
 tabbrowser-menuitem-close =

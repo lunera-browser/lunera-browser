@@ -3,8 +3,8 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 toolbar-drop-on-home-title = Startpagina instellen
-toolbar-drop-on-home-msg = Wilt u dit document als uw nieuwe startpagina instellen?
-toolbar-drop-on-home-msg-multiple = Wilt u deze documenten als uw nieuwe startpagina’s instellen?
+toolbar-drop-on-home-msg = Wil je dit document als je nieuwe startpagina instellen?
+toolbar-drop-on-home-msg-multiple = Wil je deze documenten als je nieuwe startpagina’s instellen?
 
 ### en-US
 

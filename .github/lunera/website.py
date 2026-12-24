@@ -120,9 +120,9 @@ class Website(Shooter):
           for (const w of Services.wm.getEnumerator("navigator:browser")) w.document.documentElement.removeAttribute("remotecontrol");
           await sleep(500); return 1;
         """)
-        if not self.main_window():
-            if OHNE:
-                self.render(name + self.suffix)
+        if OHNE:
+            self.render(name + self.suffix)
+        if OHNE or not self.main_window():
             return
         for proc in ("UserNotificationCenter", "CoreServicesUIAgent"):
             subprocess.run(["osascript", "-e", 'tell application "System Events" to tell process "%s" to click (first button of window 1 whose name starts with "Don")' % proc],
@@ -412,7 +412,7 @@ class Website(Shooter):
             time.sleep(1.2)
             click(None)
             time.sleep(1.4)
-            click(".panel .item")
+            t0 = time.time(); click(".panel .item", 75); self.ausfuellen = round(time.time() - t0 + 1.4, 1)
             time.sleep(1.8)
             v = m.cmd("WebDriver:ExecuteScript", {"script": "return [...document.querySelectorAll('input')].map(i => i.value.length)", "args": []})
             v = v.get("value") if isinstance(v, dict) else v

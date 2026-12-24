@@ -5,7 +5,7 @@
 print-setup =
     .title = Vzhled stránky
 custom-prompt-title = Vlastní…
-custom-prompt-prompt = Zadejte vlastní text záhlaví/zápatí
+custom-prompt-prompt = Zadej vlastní text záhlaví/zápatí
 basic-tab =
     .label = Formát a možnosti
 advanced-tab =

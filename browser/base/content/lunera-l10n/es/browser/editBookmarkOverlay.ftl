@@ -23,7 +23,7 @@ bookmark-overlay-tags-2 =
     .value = Etiquetas
     .accesskey = E
 bookmark-overlay-tags-empty-description =
-    .placeholder = Separe las etiquetas con comas
+    .placeholder = Separa las etiquetas con comas
 bookmark-overlay-tags-expander2 =
     .tooltiptext = Mostrar todas las etiquetas
 bookmark-overlay-tags-expander-hide =
@@ -31,8 +31,8 @@ bookmark-overlay-tags-expander-hide =
 bookmark-overlay-keyword-2 =
     .value = Palabra clave
     .accesskey = P
-bookmark-overlay-tags-caption-label = Use etiquetas para organizar y buscar marcadores desde la barra de direcciones
-bookmark-overlay-keyword-caption-label-2 = Use una sola palabra clave para abrir marcadores directamente desde la barra de direcciones
+bookmark-overlay-tags-caption-label = Usa etiquetas para organizar y buscar marcadores desde la barra de direcciones
+bookmark-overlay-keyword-caption-label-2 = Usa una sola palabra clave para abrir marcadores directamente desde la barra de direcciones
 
 ### en-US
 

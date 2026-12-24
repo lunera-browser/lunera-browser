@@ -5,7 +5,7 @@
 perftools-intro-title = Ajustes del perfilador
 perftools-intro-description =
     Las grabaciones abren profiler.firefox.com en una pestaña nueva. Todos los datos
-    se guardan localmente, pero puede optar por subirlos para compartirlos.
+    se guardan localmente, pero puedes optar por subirlos para compartirlos.
 perftools-heading-settings = Todos los ajustes
 perftools-heading-buffer = Ajustes del búfer
 perftools-heading-features = Funciones
@@ -17,10 +17,10 @@ perftools-heading-threads-jvm = Hilos de la JVM
 perftools-heading-local-build = Compilación local
 perftools-description-intro =
     Las grabaciones abren <a>profiler.firefox.com</a> en una pestaña nueva. Todos los datos
-    se guardan localmente, pero puede optar por subirlos para compartirlos.
+    se guardan localmente, pero puedes optar por subirlos para compartirlos.
 perftools-description-local-build =
-    Si está perfilando una compilación que ha creado usted en este
-    equipo, añada el objdir de la compilación a la lista siguiente para
+    Si estás perfilando una compilación que has creado tú en este
+    equipo, añade el objdir de la compilación a la lista siguiente para
     poder usarlo al buscar información de símbolos.
 perftools-pick-local-build-directory = Elegir directorio de compilación
 perftools-range-interval-label = Intervalo de muestreo:
@@ -30,7 +30,7 @@ perftools-devtools-interval-label = Intervalo:
 perftools-devtools-threads-label = Hilos:
 perftools-devtools-settings-label = Ajustes
 perftools-status-recording-stopped-by-another-tool = Otra herramienta ha detenido la grabación.
-perftools-status-restart-required = Debe reiniciar el navegador para activar esta función.
+perftools-status-restart-required = Debes reiniciar el navegador para activar esta función.
 perftools-request-to-stop-profiler = Deteniendo grabación
 perftools-request-to-get-profile-and-stop-profiler = Capturando perfil
 perftools-button-start-recording = Iniciar grabación
@@ -102,7 +102,7 @@ perftools-presets-networking-description = Preajuste para investigar errores de 
 perftools-presets-power-label = Energía
 perftools-presets-power-description = Preajuste para investigar errores de consumo de energía en { -brand-shorter-name }, con poca sobrecarga.
 perftools-presets-debug-label = Depuración
-perftools-presets-debug-description = Preajuste para depurar en { -brand-shorter-name }. Tiene mucha sobrecarga; no lo use para medir el rendimiento, sino para comprender el comportamiento del navegador.
+perftools-presets-debug-description = Preajuste para depurar en { -brand-shorter-name }. Tiene mucha sobrecarga; no lo uses para medir el rendimiento, sino para comprender el comportamiento del navegador.
 perftools-presets-web-compat-label = Compatibilidad web
 perftools-presets-web-compat-description = Preajuste recomendado para depurar problemas de compatibilidad en sitios web, más que para analizar el rendimiento.
 perftools-presets-custom-label = Personalizado

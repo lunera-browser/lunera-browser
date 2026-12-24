@@ -27,6 +27,13 @@ function inviteCode() {
   return s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8, 12);
 }
 
+// Vermerk, was hier gelöscht wurde: beim Zusammenführen mit der Datei bleibt es sonst erhalten (LuneraVault.cs MergeUser)
+function noteDeleted(u, ids) {
+  const limit = new Date(Date.now() - 7 * 864e5).toISOString(), now = new Date().toISOString();
+  const kept = Object.entries(u.deletedItems || {}).filter(([id, at]) => at > limit && !u.items[id]);
+  u.deletedItems = Object.fromEntries([...kept, ...ids.map(id => [String(id), now])]);
+}
+
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 class MemoryBackend {
@@ -134,11 +141,13 @@ class MemoryBackend {
       const updatedAt = new Date().toISOString(), out = {};
       for (const p of put) { u.items[p.id] = { data: p.data, updatedAt }; out[p.id] = updatedAt; }
       for (const id of del) delete u.items[String(id)];
+      noteDeleted(u, del);
       return { updatedAt: out };
     }
     if (key === 'DELETE /api/items/:id') {
       const u = this.user(token);
       delete u.items[id];
+      noteDeleted(u, [id]);
       return { ok: true };
     }
 
@@ -165,7 +174,7 @@ class MemoryBackend {
     if (method === 'POST' && path === '/api/account/password') {
       const u = this.user(token);
       if (u.authHash !== b.authHash) this.fail(403, 'Aktuelles Master-Passwort falsch.');
-      Object.assign(u, { authHash: b.newAuthHash, salt: b.newSalt, iterations: b.newIterations, protectedKey: b.newProtectedKey });
+      Object.assign(u, { authHash: b.newAuthHash, salt: b.newSalt, iterations: b.newIterations, protectedKey: b.newProtectedKey, keyAt: new Date().toISOString() });
       return { ok: true };
     }
     if (method === 'POST' && path === '/api/account/2fa/setup') {
@@ -307,6 +316,29 @@ export class LocalBackend extends MemoryBackend {
     // Zusammengeführter Stand der Datei (enthält z. B. Konten, die gerade im Lunera-Browser angelegt wurden)
     if (merged && typeof merged === 'object' && merged.users) this.adopt(merged);
     this.good = this.snapshot();
+  }
+
+  // Nicht über handle(): die Schnittstelle für andere Programme darf hier nie heran
+  setRecovery(name, authHash, recovery) {
+    return vaultQueue(async () => {
+      const u = this.users[name];
+      if (!u || u.authHash !== authHash) this.fail(403, 'Master-Passwort falsch.');
+      const had = !!u.recovery;
+      delete u.recovery;
+      if (recovery) u.recovery = recovery;
+      u.recoveryAt = new Date().toISOString();
+      await this.save();
+      if (had) await this.save();   // damit auch die .bak den alten Schlüssel nicht mehr kennt
+    });
+  }
+
+  recover(name, before, keys) {
+    return vaultQueue(async () => {
+      const u = this.users[name];
+      if (!u || !u.recovery || u.recovery.protectedKey !== before) this.fail(403, 'Der Wiederherstellungsschlüssel ist falsch.');
+      Object.assign(u, keys, { keyAt: new Date().toISOString() });
+      await this.save();
+    });
   }
 
   handle(method, path, body, token) {

@@ -6,15 +6,15 @@ addons-page-title = Administrador de complementos
 search-header =
     .placeholder = Buscar en addons.mozilla.org
     .searchbuttonlabel = Buscar
-list-empty-get-extensions-message = Obtenga extensiones y temas en <a data-l10n-name="get-extensions">{ $domain }</a>
-list-empty-get-dictionaries-message = Obtenga diccionarios en <a data-l10n-name="get-extensions">{ $domain }</a>
-list-empty-get-language-packs-message = Obtenga paquetes de idioma en <a data-l10n-name="get-extensions">{ $domain }</a>
+list-empty-get-extensions-message = Obtén extensiones y temas en <a data-l10n-name="get-extensions">{ $domain }</a>
+list-empty-get-dictionaries-message = Obtén diccionarios en <a data-l10n-name="get-extensions">{ $domain }</a>
+list-empty-get-language-packs-message = Obtén paquetes de idioma en <a data-l10n-name="get-extensions">{ $domain }</a>
 list-empty-installed =
-    .value = No tiene instalado ningún complemento de este tipo
+    .value = No tienes instalado ningún complemento de este tipo
 list-empty-available-updates =
     .value = No se han encontrado actualizaciones
 list-empty-recent-updates =
-    .value = No ha actualizado ningún complemento recientemente
+    .value = No has actualizado ningún complemento recientemente
 list-empty-find-updates =
     .label = Buscar actualizaciones
 list-empty-button =
@@ -35,7 +35,7 @@ detail-last-updated =
     .label = Última actualización
 addon-detail-description-expand = Mostrar más
 addon-detail-description-collapse = Mostrar menos
-detail-contributions-description = El desarrollador de este complemento le pide que apoye su desarrollo continuado con una pequeña contribución.
+detail-contributions-description = El desarrollador de este complemento te pide que apoyes su desarrollo continuado con una pequeña contribución.
 detail-contributions-button = Contribuir
     .title = Contribuir al desarrollo de este complemento
     .accesskey = C
@@ -50,17 +50,17 @@ detail-update-automatic =
 detail-update-manual =
     .label = No
     .tooltiptext = No instalar actualizaciones automáticamente
-detail-private-browsing-label = Ejecutar en ventanas de incógnito
-detail-private-disallowed-label = No permitido en ventanas de incógnito
-detail-private-disallowed-description2 = Esta extensión no se ejecuta en modo incógnito. <a data-l10n-name="learn-more">Más información</a>
-detail-private-required-label = Requiere acceso a las ventanas de incógnito
-detail-private-required-description2 = Esta extensión tiene acceso a sus actividades en línea en modo incógnito. <a data-l10n-name="learn-more">Más información</a>
+detail-private-browsing-label = Ejecutar en ventanas privadas
+detail-private-disallowed-label = No permitido en ventanas privadas
+detail-private-disallowed-description2 = Esta extensión no se ejecuta en la navegación privada. <a data-l10n-name="learn-more">Más información</a>
+detail-private-required-label = Requiere acceso a las ventanas privadas
+detail-private-required-description2 = Esta extensión tiene acceso a tus actividades en línea en la navegación privada. <a data-l10n-name="learn-more">Más información</a>
 detail-private-browsing-on =
     .label = Permitir
-    .tooltiptext = Activar en modo incógnito
+    .tooltiptext = Activar en la navegación privada
 detail-private-browsing-off =
     .label = No permitir
-    .tooltiptext = Desactivar en modo incógnito
+    .tooltiptext = Desactivar en la navegación privada
 detail-home =
     .label = Página de inicio
 detail-home-value =
@@ -96,9 +96,9 @@ addon-restart-now =
 disabled-unsigned-heading =
     .value = Se han desactivado algunos complementos
 disabled-unsigned-description =
-    Los siguientes complementos no se han verificado para su uso en { -brand-short-name }. Puede
+    Los siguientes complementos no se han verificado para su uso en { -brand-short-name }. Puedes
     <label data-l10n-name="find-addons">buscar sustitutos</label> o pedir al desarrollador que los verifique.
-disabled-unsigned-learn-more = Más información sobre nuestro trabajo para ayudarle a estar seguro en línea.
+disabled-unsigned-learn-more = Más información sobre nuestro trabajo para ayudarte a estar seguro en línea.
 disabled-unsigned-devinfo =
     Los desarrolladores interesados en verificar sus complementos pueden continuar leyendo nuestro
     <label data-l10n-name="learn-more">manual</label>.
@@ -108,10 +108,10 @@ legacy-extensions =
     .value = Extensiones antiguas
 legacy-extensions-description = Estas extensiones no cumplen los estándares actuales de { -brand-short-name }, por lo que se han desactivado. <label data-l10n-name="legacy-learn-more">Más información sobre los cambios en los complementos</label>
 private-browsing-description2 =
-    { -brand-short-name } está cambiando el funcionamiento de las extensiones en el modo incógnito. Las extensiones nuevas que añada a
-    { -brand-short-name } no se ejecutarán de forma predeterminada en las ventanas de incógnito. A menos que lo permita en los ajustes, la
-    extensión no funcionará en modo incógnito ni tendrá acceso a sus actividades en línea
-    en ese modo. Hemos hecho este cambio para que su navegación de incógnito siga siendo privada.
+    { -brand-short-name } está cambiando el funcionamiento de las extensiones en la navegación privada. Las extensiones nuevas que añadas a
+    { -brand-short-name } no se ejecutarán de forma predeterminada en las ventanas privadas. A menos que lo permitas en los ajustes, la
+    extensión no funcionará en la navegación privada ni tendrá acceso a tus actividades en línea
+    en ese modo. Hemos hecho este cambio para que tu navegación privada lo siga siendo.
     <label data-l10n-name="private-browsing-learn-more">Cómo administrar los ajustes de las extensiones</label>
 aboutaddons-sidebar =
     .heading = Complementos
@@ -143,15 +143,15 @@ addon-sitepermission-host = Permisos de sitios para { $host }
 extensions-warning-safe-mode3 =
     .message = El modo de solución de problemas ha desactivado todos los complementos.
 extensions-warning-check-compatibility2 =
-    .message = La comprobación de compatibilidad de complementos está desactivada. Puede que tenga complementos incompatibles.
+    .message = La comprobación de compatibilidad de complementos está desactivada. Puede que tengas complementos incompatibles.
 extensions-warning-check-compatibility-button = Activar
     .title = Activar la comprobación de compatibilidad de complementos
 extensions-warning-update-security2 =
-    .message = La comprobación de seguridad de las actualizaciones de complementos está desactivada. Las actualizaciones podrían comprometer su seguridad.
+    .message = La comprobación de seguridad de las actualizaciones de complementos está desactivada. Las actualizaciones podrían comprometer tu seguridad.
 extensions-warning-update-security-button = Activar
     .title = Activar la comprobación de seguridad de las actualizaciones de complementos
 extensions-warning-imported-addons2 =
-    .message = Finalice la instalación de las extensiones importadas a { -brand-short-name }.
+    .message = Finaliza la instalación de las extensiones importadas a { -brand-short-name }.
 extensions-warning-imported-addons-button = Instalar extensiones
 addon-updates-check-for-updates = Buscar actualizaciones
     .accesskey = B
@@ -164,32 +164,32 @@ addon-updates-reset-updates-to-automatic = Restablecer todos los complementos a 
 addon-updates-reset-updates-to-manual = Restablecer todos los complementos a actualización manual
     .accesskey = R
 addon-updates-updating = Actualizando complementos
-addon-updates-installed = Sus complementos se han actualizado.
+addon-updates-installed = Tus complementos se han actualizado.
 addon-updates-none-found = No se han encontrado actualizaciones
 addon-updates-manual-updates-found = Ver actualizaciones disponibles
 addon-install-from-file = Instalar complemento desde archivo…
     .accesskey = I
 addon-install-or-update-from-file = Instalar o actualizar complemento desde archivo…
     .accesskey = I
-addon-install-from-file-dialog-title = Seleccione el complemento que instalar
+addon-install-from-file-dialog-title = Selecciona el complemento que instalar
 addon-install-from-file-filter-name = Complementos
 addon-open-about-debugging = Depurar complementos
     .accesskey = D
 addon-manage-extensions-shortcuts = Administrar atajos de extensiones
     .accesskey = j
-shortcuts-no-addons = No tiene ninguna extensión activada.
+shortcuts-no-addons = No tienes ninguna extensión activada.
 shortcuts-no-commands = Las siguientes extensiones no tienen atajos:
 shortcuts-input =
-    .placeholder = Teclee un atajo
+    .placeholder = Teclea un atajo
 shortcuts-remove-button =
     .aria-label = Eliminar atajo
 shortcuts-browserAction2 = Activar botón de la barra de herramientas
 shortcuts-pageAction = Activar acción de página
 shortcuts-sidebarAction = Mostrar u ocultar la barra lateral
-shortcuts-modifier-mac = Incluya Ctrl, Alt o ⌘
-shortcuts-modifier-other = Incluya Ctrl o Alt
+shortcuts-modifier-mac = Incluye Ctrl, Alt o ⌘
+shortcuts-modifier-other = Incluye Ctrl o Alt
 shortcuts-invalid = Combinación no válida
-shortcuts-letter = Teclee una letra
+shortcuts-letter = Teclea una letra
 shortcuts-system = No se puede sustituir un atajo de { -brand-short-name }
 shortcuts-duplicate = Atajo duplicado
 shortcuts-duplicate-warning-message2 =
@@ -203,7 +203,7 @@ shortcuts-card-collapse-button = Mostrar menos
 header-back-button =
     .title = Volver
 discopane-intro3 =
-    Las extensiones y los temas le permiten personalizar { -brand-product-name }. Pueden mejorar la privacidad,
+    Las extensiones y los temas te permiten personalizar { -brand-product-name }. Pueden mejorar la privacidad,
     aumentar la productividad, mejorar el contenido multimedia, cambiar el aspecto de { -brand-product-name } y
     mucho más. Estos pequeños programas suelen estar desarrollados por terceros. Esta es
     una selección que { -brand-short-name } <a data-l10n-name="learn-more-trigger">recomienda</a> por su
@@ -211,18 +211,18 @@ discopane-intro3 =
 discopane-notice-recommendations2 =
     .message =
         Algunas de estas recomendaciones son personalizadas. Se basan en otras
-        extensiones que ha instalado, en las preferencias del perfil y en estadísticas de uso.
+        extensiones que has instalado, en las preferencias del perfil y en estadísticas de uso.
 discopane-notice-learn-more = Más información
 colorway-removal-notice-message =
-    .heading = Se han eliminado sus temas de colores.
+    .heading = Se han eliminado tus temas de colores.
     .message =
         { -brand-product-name } ha actualizado su colección de colores. Hemos eliminado
-        las versiones antiguas de su lista «Temas guardados». Consiga las nuevas en
+        las versiones antiguas de tu lista «Temas guardados». Consigue las nuevas en
         el sitio de complementos.
 colorway-removal-notice-learn-more = Más información
 colorway-removal-notice-button = Obtener temas de colores actualizados
 forced-colors-theme-notice =
-    .message = Los ajustes de contraste de Windows se imponen a los temas de { -brand-short-name }. Desactívelos para usar temas en { -brand-short-name }.
+    .message = Los ajustes de contraste de Windows se imponen a los temas de { -brand-short-name }. Desactívalos para usar temas en { -brand-short-name }.
 privacy-policy = Política de privacidad
 created-by-author = de <a data-l10n-name="author">{ $author }</a>
 user-count = Usuarios: { $dailyUsers }
@@ -288,14 +288,14 @@ install-update-button = Actualizar
 addon-detail-group-label-updates =
     .aria-label = { addon-detail-updates-label }
 addon-badge-private-browsing-allowed3 =
-    .title = Permitido en ventanas de incógnito
-addon-detail-private-browsing-help = Si se permite, la extensión tendrá acceso a sus actividades en línea en modo incógnito. <a data-l10n-name="learn-more">Más información</a>
+    .title = Permitido en ventanas privadas
+addon-detail-private-browsing-help = Si se permite, la extensión tendrá acceso a tus actividades en línea en la navegación privada. <a data-l10n-name="learn-more">Más información</a>
 addon-detail-private-browsing-allow = Permitir
 addon-detail-private-browsing-disallow = No permitir
 addon-detail-group-label-private-browsing =
     .aria-label = { detail-private-browsing-label }
 addon-detail-quarantined-domains-label = Ejecutar en sitios con restricciones
-addon-detail-quarantined-domains-help = Si se permite, la extensión tendrá acceso a los sitios restringidos por { -vendor-short-name }. Permítalo solo si confía en esta extensión.
+addon-detail-quarantined-domains-help = Si se permite, la extensión tendrá acceso a los sitios restringidos por { -vendor-short-name }. Permítelo solo si confías en esta extensión.
 addon-detail-quarantined-domains-allow = Permitir
 addon-detail-quarantined-domains-disallow = No permitir
 addon-detail-group-label-quarantined-domains =
@@ -315,19 +315,19 @@ addon-permissions-empty2 = Esta extensión no necesita ningún permiso.
 addon-permissions-required-label = Necesarios:
 addon-permissions-optional-label = Opcionales:
 addon-permissions-learnmore = Más información sobre los permisos
-addon-permissions-managed-by-policy = Su organización administra algunos permisos.
+addon-permissions-managed-by-policy = Tu organización administra algunos permisos.
 recommended-extensions-heading = Extensiones recomendadas
 recommended-themes-heading = Temas recomendados
 addon-sitepermissions-required = Concede las siguientes capacidades a <span data-l10n-name="hostname">{ $hostname }</span>:
-recommended-theme-1 = ¿Con ganas de crear? <a data-l10n-name="link">Diseñe su propio tema.</a>
-extension-heading = Administrar sus extensiones
-theme-heading = Administrar sus temas
-plugin-heading = Administrar sus plugins
-dictionary-heading = Administrar sus diccionarios
-locale-heading = Administrar sus idiomas
-updates-heading = Administrar sus actualizaciones
-sitepermission-heading = Administrar sus permisos de sitios
-discover-heading = Personalice su { -brand-short-name }
+recommended-theme-1 = ¿Con ganas de crear? <a data-l10n-name="link">Diseña tu propio tema.</a>
+extension-heading = Administrar tus extensiones
+theme-heading = Administrar tus temas
+plugin-heading = Administrar tus plugins
+dictionary-heading = Administrar tus diccionarios
+locale-heading = Administrar tus idiomas
+updates-heading = Administrar tus actualizaciones
+sitepermission-heading = Administrar tus permisos de sitios
+discover-heading = Personaliza tu { -brand-short-name }
 shortcuts-heading = Administrar atajos de extensiones
 default-heading-search-label = Buscar más complementos
 addons-heading-search-input =
@@ -342,18 +342,18 @@ details-notification-incompatible2 =
 details-notification-unsigned-and-disabled2 =
     .message = No se ha podido verificar { $name } para su uso en { -brand-short-name } y se ha desactivado.
 details-notification-unsigned2 =
-    .message = No se ha podido verificar { $name } para su uso en { -brand-short-name }. Proceda con precaución.
+    .message = No se ha podido verificar { $name } para su uso en { -brand-short-name }. Procede con precaución.
 details-notification-hard-blocked-extension =
     .message = Esta extensión está bloqueada por infringir las políticas de Mozilla y se ha desactivado.
 details-notification-hard-blocked-other =
     .message = Este complemento está bloqueado por infringir las políticas de Mozilla y se ha desactivado.
 details-notification-blocked-link2 = Ver detalles
 details-notification-soft-blocked-extension-disabled2 =
-    .message = Esta extensión está restringida y se ha desactivado. Puede activarla, pero podría ser arriesgado.
+    .message = Esta extensión está restringida y se ha desactivado. Puedes activarla, pero podría ser arriesgado.
 details-notification-soft-blocked-extension-enabled2 =
     .message = Esta extensión está restringida. Usarla puede ser arriesgado.
 details-notification-soft-blocked-other-disabled2 =
-    .message = Este complemento está restringido y se ha desactivado. Puede activarlo, pero podría ser arriesgado.
+    .message = Este complemento está restringido y se ha desactivado. Puedes activarlo, pero podría ser arriesgado.
 details-notification-soft-blocked-other-enabled2 =
     .message = Este complemento está restringido. Usarlo puede ser arriesgado.
 details-notification-softblocked-link2 = Ver detalles
@@ -362,9 +362,9 @@ details-notification-gmp-pending2 =
 plugins-gmp-license-info = Información de licencia
 plugins-gmp-privacy-info = Información de privacidad
 plugins-openh264-name = Códec de vídeo OpenH264 proporcionado por Cisco Systems, Inc.
-plugins-openh264-description = Mozilla instala automáticamente este plugin para cumplir la especificación WebRTC y permitir llamadas WebRTC con dispositivos que requieren el códec de vídeo H.264. Visite https://www.openh264.org/ para ver el código fuente del códec y obtener más información sobre la implementación.
+plugins-openh264-description = Mozilla instala automáticamente este plugin para cumplir la especificación WebRTC y permitir llamadas WebRTC con dispositivos que requieren el códec de vídeo H.264. Visita https://www.openh264.org/ para ver el código fuente del códec y obtener más información sobre la implementación.
 plugins-widevine-name = Módulo de descifrado de contenido Widevine proporcionado por Google Inc.
-plugins-widevine-description = Este plugin permite reproducir contenido multimedia cifrado según la especificación Encrypted Media Extensions. Los sitios suelen usar contenido multimedia cifrado para evitar la copia de contenido de pago. Visite https://www.w3.org/TR/encrypted-media/ para obtener más información sobre Encrypted Media Extensions.
+plugins-widevine-description = Este plugin permite reproducir contenido multimedia cifrado según la especificación Encrypted Media Extensions. Los sitios suelen usar contenido multimedia cifrado para evitar la copia de contenido de pago. Visita https://www.w3.org/TR/encrypted-media/ para obtener más información sobre Encrypted Media Extensions.
 addon-permissions-data-collection-heading = Recopilación de datos
 addon-permissions-data-collection-empty = El desarrollador indica que esta extensión no necesita recopilar datos.
 addon-data-collection-provided = Información proporcionada por el desarrollador de la extensión
@@ -373,15 +373,15 @@ permissions-data-addon-button = Permisos y datos
 mlmodel-extension-label = Usado por la extensión { $extensionName }
 mlmodel-about-inference = { -brand-short-name } lo usa en about:inference
 mlmodel-link-preview = { -brand-short-name } lo usa para generar puntos clave al previsualizar enlaces
-mlmodel-pdfjs = { -brand-short-name } lo usa para crear texto alternativo para las imágenes que añade a los PDF
-mlmodel-smart-tab-topic-engine = { -brand-short-name } lo usa para sugerir nombres para sus carpetas
-mlmodel-smart-tab-embedding-engine = { -brand-short-name } lo usa para sugerir pestañas para sus carpetas
+mlmodel-pdfjs = { -brand-short-name } lo usa para crear texto alternativo para las imágenes que añades a los PDF
+mlmodel-smart-tab-topic-engine = { -brand-short-name } lo usa para sugerir nombres para tus carpetas
+mlmodel-smart-tab-embedding-engine = { -brand-short-name } lo usa para sugerir pestañas para tus carpetas
 mlmodel-formfill-engine = { -brand-short-name } lo usa para ayudar a rellenar formularios de direcciones
 addon-category-mlmodel = IA en el dispositivo
 addon-category-mlmodel-title =
     .title = IA en el dispositivo
 mlmodel-heading = Administrar modelos de IA en el dispositivo
-mlmodel-description = Algunas funciones y extensiones de { -brand-short-name } usan modelos de IA que funcionan localmente en su dispositivo. Esto protege su privacidad y, en muchos casos, mejora el rendimiento. <a data-l10n-name="learn-more">Más información</a>
+mlmodel-description = Algunas funciones y extensiones de { -brand-short-name } usan modelos de IA que funcionan localmente en tu dispositivo. Esto protege tu privacidad y, en muchos casos, mejora el rendimiento. <a data-l10n-name="learn-more">Más información</a>
 mlmodel-remove-addon-button =
     .aria-label = Eliminar
 mlmodel-addon-detail-totalsize-label = Tamaño de archivo

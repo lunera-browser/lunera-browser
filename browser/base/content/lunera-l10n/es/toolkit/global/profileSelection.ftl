@@ -17,8 +17,8 @@ profile-selection-rename-button =
 profile-selection-delete-button =
     .label = Eliminar perfil…
     .accesskey = E
-profile-selection-conflict-message = Otra copia de { -brand-product-name } ha realizado cambios en los perfiles. Debe reiniciar { -brand-short-name } antes de hacer más cambios.
-profile-manager-description = { -brand-short-name } almacena la información sobre sus ajustes, preferencias y otros elementos en su perfil de usuario.
+profile-selection-conflict-message = Otra copia de { -brand-product-name } ha realizado cambios en los perfiles. Debes reiniciar { -brand-short-name } antes de hacer más cambios.
+profile-manager-description = { -brand-short-name } almacena la información sobre tus ajustes, preferencias y otros elementos en tu perfil de usuario.
 profile-manager-work-offline =
     .label = Trabajar sin conexión
     .accesskey = T
@@ -26,7 +26,7 @@ profile-manager-use-selected =
     .label = Usar el perfil seleccionado sin preguntar al iniciar
     .accesskey = U
 profile-has-selectable-profiles-title = No se puede eliminar un perfil vinculado a otros perfiles
-profile-has-selectable-profiles-message = Para eliminar este perfil, ábralo y seleccione «Administrar perfiles» en la sección de perfiles del menú de { -brand-short-name }. Cuando haya eliminado los perfiles adicionales que creó allí, podrá volver a about:profiles y eliminar este perfil.
+profile-has-selectable-profiles-message = Para eliminar este perfil, ábrelo y selecciona «Administrar perfiles» en la sección de perfiles del menú de { -brand-short-name }. Cuando hayas eliminado los perfiles adicionales que creaste allí, podrás volver a about:profiles y eliminar este perfil.
 
 ### en-US
 

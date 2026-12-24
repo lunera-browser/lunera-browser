@@ -1,0 +1,13 @@
+/* macOS 26: Menues und Popover liegen auf dem Glas des Systems (Menuematerial, Radius 12 wie dort), der Farbton
+   haelt den Text lesbar. Ohne Transparenz oder mit mehr Kontrast bleiben sie deckend. Arbeitsflaechen sind immer deckend. */
+@media (-moz-platform: macos) and (-moz-mac-tahoe-theme) and (not (prefers-reduced-transparency)) and (not (prefers-contrast)) {
+  :root:not([lwtheme]) :is(panel[type="arrow"], menupopup:not(#ContentSelectDropdown > menupopup)) {
+    appearance: auto;
+    --panel-background-color: color-mix(in srgb, var(--lumen-surface) 60%, transparent) !important;
+    --panel-border-color: transparent !important;
+    --panel-border-radius: 12px !important;
+    --arrowpanel-border-radius: 12px !important;
+    --lumen-text-2: var(--lumen-text);
+    --lumen-text-3: var(--lumen-text);
+  }
+}

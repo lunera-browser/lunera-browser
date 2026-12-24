@@ -22,11 +22,11 @@ content-sharing-modal-link-copied =
     .label = Enlace copiado
 content-sharing-modal-sign-in-2 =
     .label = Iniciar sesión para compartir
-content-sharing-modal-title-2 = Comparta estas páginas con cualquiera
-content-sharing-modal-title-signed-in = Sus enlaces están listos para compartir
-content-sharing-modal-description-2 = Inicie sesión para crear una página de enlaces fácil de compartir. No se puede editar ni eliminar y caduca a los 7 días.
-content-sharing-modal-description-signed-in = Hemos creado una página fácil de compartir con sus enlaces. No se puede editar ni eliminar y caduca a los 7 días.
-content-sharing-modal-policy = Al compartir, acepta nuestra <a data-l10n-name="aup-link">política de uso aceptable</a>
+content-sharing-modal-title-2 = Comparte estas páginas con cualquiera
+content-sharing-modal-title-signed-in = Tus enlaces están listos para compartir
+content-sharing-modal-description-2 = Inicia sesión para crear una página de enlaces fácil de compartir. No se puede editar ni eliminar y caduca a los 7 días.
+content-sharing-modal-description-signed-in = Hemos creado una página fácil de compartir con tus enlaces. No se puede editar ni eliminar y caduca a los 7 días.
+content-sharing-modal-policy = Al compartir, aceptas nuestra <a data-l10n-name="aup-link">política de uso aceptable</a>
 content-sharing-modal-too-many-links-2 =
     { $count ->
         [one] Solo se incluirá { $count } enlace
@@ -38,14 +38,14 @@ content-sharing-modal-no-shareable-links =
 content-sharing-modal-too-many-pages =
     .heading =
         { $count ->
-            [one] Ha compartido { $count } página
-           *[other] Ha compartido { $count } páginas
+            [one] Has compartido { $count } página
+           *[other] Has compartido { $count } páginas
         }
-    .message = Vuelva a intentarlo cuando caduque una de sus páginas.
+    .message = Vuelve a intentarlo cuando caduque una de tus páginas.
 content-sharing-modal-some-invalid-links = Algunos enlaces no se pueden compartir.
 content-sharing-modal-generic-error-2 =
     .heading = Algo ha salido mal
-    .message = No se ha podido crear su página compartida. Inténtelo de nuevo más tarde.
+    .message = No se ha podido crear tu página compartida. Inténtalo de nuevo más tarde.
 
 ### en-US
 

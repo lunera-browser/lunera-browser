@@ -7,7 +7,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import website  # noqa: E402
 
-ALL = ["kacheln", "tabs", "spaces", "start", "video", "geteilt", "suche", "spaces-wechsel", "lock-funktionen", "lock-vorschlag", "farbtoene"]
+ALL = ["kacheln", "tabs", "spaces", "start", "video", "geteilt", "suche", "spaces-wechsel", "lock-funktionen", "lock-vorschlag", "farbtoene", "aussehen"]
 TINTS = ["sturm", "ruhe", "nacht", "grau", "schiefer", "ozean", "salbei", "wald", "sand", "terrakotta", "pflaume"]
 SITE = {
     "film": "https://video.blender.org/w/23f3ef79-15dc-44c5-aa45-cf92e78a4509?start=61s",
@@ -219,6 +219,8 @@ class Alltag(website.Website):
         time.sleep(6)
         if not self.m.run("return W().fullScreen;"):
             raise RuntimeError("Vollbild nicht aktiv")
+        # screencapture zeigt auf den Leihrechnern nur das alte Fenster: das Vollbild zeichnet der Browser selbst
+        website.OHNE = True
         self.map_ready()
         self.screen("vollbild-reise")
         self.go(0)
@@ -294,12 +296,25 @@ class Alltag(website.Website):
         self.newtab()
         self.shot("start")
 
-    def tints(self):
+    def look(self):
+        """Einstellungen, Bereich Design, dazu die Startseite in zwei Farbtoenen."""
+        self.open(["pizza", "weather", "map"])
+        self.m.run("""
+          const w = W(); const t = w.gBrowser.addTab("chrome://browser/content/lumen/altui/settings.html", { triggeringPrincipal: SYS });
+          w.gBrowser.selectedTab = t; await loaded(t, 3000);
+          const item = [...settingsDoc().querySelectorAll(".set-nav-item:not(.lumen-acc-nav)")].find(e => /^(Design|Appearance)$/.test(e.textContent.trim()));
+          item.click(); await sleep(1500); for (const e of settingsDoc().querySelectorAll("*")) if (e.scrollTop > 100) e.scrollBy({ top: -28, behavior: "instant" });
+          await sleep(600); return 1;
+        """)
+        self.shot("einstellungen-aussehen")
+        self.tints(["salbei", "terrakotta"])
+
+    def tints(self, names=TINTS):
         """Leere Startseite in jedem Farbton."""
         self.open(["pizza", "weather", "map"])
         self.newtab()
         try:
-            for t in TINTS:
+            for t in names:
                 self.m.run("Services.prefs.setStringPref('lumen.design.tint', args[0]); await sleep(700); W().gBrowser.reload(); await sleep(2500); W().gURLBar.blur(); return 1;", t)
                 self.shot("start-" + t)
         finally:
@@ -311,8 +326,8 @@ class Alltag(website.Website):
             self.spaces()
             self.clip("spaces-wechsel", 7, self.switch_spaces)
             self.tall(lambda: self.clip("spaces-wechsel-hoch", 7, self.switch_spaces))
-        for n, f in (("kacheln", self.tiles), ("tabs", self.tabs), ("video", self.film), ("start", self.begin), ("geteilt", self.split), ("suche", self.search), ("spaces-wechsel", switch), ("spaces", self.space_views), ("vollbild", self.full),
-                     ("farbtoene", self.tints), ("lock-funktionen", self.lock_views), ("lock-vorschlag", self.offer)):
+        for n, f in (("kacheln", self.tiles), ("tabs", self.tabs), ("video", self.film), ("start", self.begin), ("geteilt", self.split), ("suche", self.search), ("spaces-wechsel", switch), ("spaces", self.space_views), ("farbtoene", self.tints), ("aussehen", self.look),
+                     ("lock-funktionen", self.lock_views), ("lock-vorschlag", self.offer), ("vollbild", self.full)):
             if n in self.motifs:
                 self.step(n, f)
 

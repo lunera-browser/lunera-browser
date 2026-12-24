@@ -8,13 +8,13 @@ unknowncontenttype-handleinternally =
 unknowncontenttype-settingschange =
     .value =
         { PLATFORM() ->
-            [windows] Puede cambiarlo en las opciones de { -brand-short-name }.
-           *[other] Puede cambiarlo en las preferencias de { -brand-short-name }.
+            [windows] Puedes cambiarlo en las opciones de { -brand-short-name }.
+           *[other] Puedes cambiarlo en las preferencias de { -brand-short-name }.
         }
-unknowncontenttype-intro = Ha elegido abrir:
+unknowncontenttype-intro = Has elegido abrir:
 unknowncontenttype-which-is = que es:
 unknowncontenttype-from = de:
-unknowncontenttype-prompt = ¿Quiere guardar este archivo?
+unknowncontenttype-prompt = ¿Quieres guardar este archivo?
 unknowncontenttype-action-question = ¿Qué debería hacer { -brand-short-name } con este archivo?
 unknowncontenttype-open-with =
     .label = Abrir con

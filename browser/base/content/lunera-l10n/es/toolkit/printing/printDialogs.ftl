@@ -5,7 +5,7 @@
 print-setup =
     .title = Configurar página
 custom-prompt-title = Personalizado…
-custom-prompt-prompt = Introduzca el texto personalizado del encabezado o pie de página
+custom-prompt-prompt = Introduce el texto personalizado del encabezado o pie de página
 basic-tab =
     .label = Formato y opciones
 advanced-tab =

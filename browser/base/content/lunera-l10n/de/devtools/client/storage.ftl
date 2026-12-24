@@ -3,12 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 storage-table-empty-text = Keine Daten für den ausgewählten Host vorhanden
-storage-table-type-cookies-hint = Wählen Sie einen Host aus, um Cookies anzuzeigen und zu bearbeiten. <a data-l10n-name="learn-more-link">Weitere Informationen</a>
-storage-table-type-localstorage-hint = Wählen Sie einen Host aus, um den lokalen Speicher anzuzeigen und zu bearbeiten. <a data-l10n-name="learn-more-link">Weitere Informationen</a>
-storage-table-type-sessionstorage-hint = Wählen Sie einen Host aus, um den Sitzungsspeicher anzuzeigen und zu bearbeiten. <a data-l10n-name="learn-more-link">Weitere Informationen</a>
-storage-table-type-indexeddb-hint = Wählen Sie eine Datenbank aus, um IndexedDB-Einträge anzuzeigen und zu löschen. <a data-l10n-name="learn-more-link">Weitere Informationen</a>
-storage-table-type-cache-hint = Wählen Sie einen Speicher aus, um die Einträge des Cache-Speichers anzuzeigen und zu löschen. <a data-l10n-name="learn-more-link">Weitere Informationen</a>
-storage-table-type-extensionstorage-hint = Wählen Sie einen Host aus, um den Erweiterungsspeicher anzuzeigen und zu bearbeiten. <a data-l10n-name="learn-more-link">Weitere Informationen</a>
+storage-table-type-cookies-hint = Wähle einen Host aus, um Cookies anzuzeigen und zu bearbeiten. <a data-l10n-name="learn-more-link">Weitere Informationen</a>
+storage-table-type-localstorage-hint = Wähle einen Host aus, um den lokalen Speicher anzuzeigen und zu bearbeiten. <a data-l10n-name="learn-more-link">Weitere Informationen</a>
+storage-table-type-sessionstorage-hint = Wähle einen Host aus, um den Sitzungsspeicher anzuzeigen und zu bearbeiten. <a data-l10n-name="learn-more-link">Weitere Informationen</a>
+storage-table-type-indexeddb-hint = Wähle eine Datenbank aus, um IndexedDB-Einträge anzuzeigen und zu löschen. <a data-l10n-name="learn-more-link">Weitere Informationen</a>
+storage-table-type-cache-hint = Wähle einen Speicher aus, um die Einträge des Cache-Speichers anzuzeigen und zu löschen. <a data-l10n-name="learn-more-link">Weitere Informationen</a>
+storage-table-type-extensionstorage-hint = Wähle einen Host aus, um den Erweiterungsspeicher anzuzeigen und zu bearbeiten. <a data-l10n-name="learn-more-link">Weitere Informationen</a>
 storage-search-box =
     .placeholder = Einträge filtern
 storage-variable-view-search-box =

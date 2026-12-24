@@ -16,40 +16,40 @@ graph-total-tracker-summary =
         [many] <b>{ $count }</b> zablokovaného sledovacího prvku od { DATETIME($earliestDate, day: "numeric", month: "long", year: "numeric") }
        *[other] <b>{ $count }</b> zablokovaných sledovacích prvků od { DATETIME($earliestDate, day: "numeric", month: "long", year: "numeric") }
     }
-graph-private-window = { -brand-short-name } v anonymních oknech sledovací prvky dál blokuje, ale nevede záznam o tom, co zablokoval.
+graph-private-window = { -brand-short-name } v soukromých oknech sledovací prvky dál blokuje, ale nevede záznam o tom, co zablokoval.
 graph-week-summary-private-window = Sledovací prvky, které { -brand-short-name } tento týden zablokoval
 protection-report-webpage-title = Přehled ochrany
 protection-report-page-content-title = Přehled ochrany
-protection-report-page-summary = { -brand-short-name } dokáže během prohlížení na pozadí chránit vaše soukromí. Toto je váš osobní přehled této ochrany včetně nástrojů, se kterými získáte kontrolu nad svým zabezpečením online.
-protection-report-page-summary-default = { -brand-short-name } během prohlížení na pozadí chrání vaše soukromí. Toto je váš osobní přehled této ochrany včetně nástrojů, se kterými získáte kontrolu nad svým zabezpečením online.
+protection-report-page-summary = { -brand-short-name } dokáže během prohlížení na pozadí chránit tvoje soukromí. Toto je tvůj osobní přehled této ochrany včetně nástrojů, se kterými získáš kontrolu nad svým zabezpečením online.
+protection-report-page-summary-default = { -brand-short-name } během prohlížení na pozadí chrání tvoje soukromí. Toto je tvůj osobní přehled této ochrany včetně nástrojů, se kterými získáš kontrolu nad svým zabezpečením online.
 protection-report-settings-link = Spravovat nastavení soukromí a zabezpečení
 etp-card-title-always = Rozšířená ochrana proti sledování: vždy zapnuta
 etp-card-title-custom-not-blocking = Rozšířená ochrana proti sledování: VYPNUTA
-etp-card-content-description = { -brand-short-name } automaticky brání firmám, aby vás na webu tajně sledovaly.
-protection-report-etp-card-content-custom-not-blocking = Veškerá ochrana je teď vypnutá. V nastavení ochrany aplikace { -brand-short-name } vyberte, které sledovací prvky blokovat.
+etp-card-content-description = { -brand-short-name } automaticky brání firmám, aby tě na webu tajně sledovaly.
+protection-report-etp-card-content-custom-not-blocking = Veškerá ochrana je teď vypnutá. V nastavení ochrany aplikace { -brand-short-name } vyber, které sledovací prvky blokovat.
 protection-report-manage-protections = Spravovat nastavení
 graph-today = Dnes
 graph-legend-description = Graf s celkovým počtem jednotlivých druhů sledovacích prvků zablokovaných tento týden.
 social-tab-title = Sledovací prvky sociálních sítí
-social-tab-contant = Sociální sítě umisťují na jiné webové stránky sledovací prvky, aby viděly, co na internetu děláte a sledujete. Provozovatelé sociálních sítí se tak o vás dozvědí víc, než co sami sdílíte na svých profilech. <a data-l10n-name="learn-more-link">Zjistit více</a>
+social-tab-contant = Sociální sítě umisťují na jiné webové stránky sledovací prvky, aby viděly, co na internetu děláš a sleduješ. Provozovatelé sociálních sítí se tak o tobě dozvědí víc, než co sám sdílíš na svých profilech. <a data-l10n-name="learn-more-link">Zjistit více</a>
 cookie-tab-title = Sledovací cookies napříč stránkami
-cookie-tab-content = Tyto cookies vás sledují ze stránky na stránku a sbírají údaje o tom, co na internetu děláte. Nastavují je třetí strany, například inzerenti a analytické firmy. Blokováním sledovacích cookies omezíte počet reklam, které vás pronásledují. <a data-l10n-name="learn-more-link">Zjistit více</a>
+cookie-tab-content = Tyto cookies tě sledují ze stránky na stránku a sbírají údaje o tom, co na internetu děláš. Nastavují je třetí strany, například inzerenti a analytické firmy. Blokováním sledovacích cookies omezíš počet reklam, které tě pronásledují. <a data-l10n-name="learn-more-link">Zjistit více</a>
 tracker-tab-title = Sledující obsah
 tracker-tab-description = Webové stránky mohou načítat externí reklamy, videa a další obsah se sledovacím kódem. Blokování sledujícího obsahu může zrychlit načítání stránek, některá tlačítka, formuláře a přihlašovací pole ale nemusí fungovat. <a data-l10n-name="learn-more-link">Zjistit více</a>
 fingerprinter-tab-title = Vytváření otisku prohlížeče
-fingerprinter-tab-content = Tyto skripty sbírají nastavení vašeho prohlížeče a počítače a vytvářejí z nich váš profil. Pomocí tohoto digitálního otisku vás mohou sledovat napříč webovými stránkami. <a data-l10n-name="learn-more-link">Zjistit více</a>
+fingerprinter-tab-content = Tyto skripty sbírají nastavení tvého prohlížeče a počítače a vytvářejí z nich tvůj profil. Pomocí tohoto digitálního otisku tě mohou sledovat napříč webovými stránkami. <a data-l10n-name="learn-more-link">Zjistit více</a>
 cryptominer-tab-title = Těžaři kryptoměn
-cryptominer-tab-content = Těžaři kryptoměn využívají výkon vašeho systému k těžbě digitálních peněz. Těžební skripty vybíjejí baterii, zpomalují počítač a mohou zvýšit účet za elektřinu. <a data-l10n-name="learn-more-link">Zjistit více</a>
+cryptominer-tab-content = Těžaři kryptoměn využívají výkon tvého systému k těžbě digitálních peněz. Těžební skripty vybíjejí baterii, zpomalují počítač a mohou zvýšit účet za elektřinu. <a data-l10n-name="learn-more-link">Zjistit více</a>
 protections-close-button2 =
     .aria-label = Zavřít
     .title = Zavřít
-mobile-app-title = Blokujte reklamní sledovací prvky na více zařízeních
-mobile-app-card-content = Používejte mobilní prohlížeč s vestavěnou ochranou proti sledování reklamou.
+mobile-app-title = Blokuj reklamní sledovací prvky na více zařízeních
+mobile-app-card-content = Používej mobilní prohlížeč s vestavěnou ochranou proti sledování reklamou.
 mobile-app-links = Prohlížeč { -brand-product-name } pro <a data-l10n-name="android-mobile-inline-link">Android</a> a <a data-l10n-name="ios-mobile-inline-link">iOS</a>
-lockwise-title = Už nikdy nezapomeňte heslo
-passwords-title-logged-in = Spravujte svá hesla
-passwords-header-content = { -brand-product-name } bezpečně ukládá vaše hesla v prohlížeči.
-lockwise-header-content-logged-in = Bezpečně ukládejte hesla a synchronizujte je na všechna svá zařízení.
+lockwise-title = Už nikdy nezapomeň heslo
+passwords-title-logged-in = Spravuj svá hesla
+passwords-header-content = { -brand-product-name } bezpečně ukládá tvoje hesla v prohlížeči.
+lockwise-header-content-logged-in = Bezpečně ukládej hesla a synchronizuj je na všechna svá zařízení.
 protection-report-passwords-save-passwords-button = Ukládat hesla
     .title = Ukládat hesla
 protection-report-passwords-manage-passwords-button = Spravovat hesla
@@ -64,13 +64,13 @@ lockwise-scanned-text-breached-logins =
 lockwise-scanned-text-no-breached-logins =
     { $count ->
         [one] 1 heslo je bezpečně uloženo.
-       *[other] Vaše hesla jsou bezpečně uložena.
+       *[other] Tvoje hesla jsou bezpečně uložena.
     }
 lockwise-how-it-works-link = Jak to funguje
-monitor-title = Mějte přehled o únicích dat
+monitor-title = Měj přehled o únicích dat
 monitor-link = Jak to funguje
-monitor-header-content-no-account = Zkontrolujte pomocí služby { -monitor-brand-name }, jestli jste nebyli součástí známého úniku dat, a získávejte upozornění na nové úniky.
-monitor-header-content-signed-in = { -monitor-brand-name } vás upozorní, pokud se vaše údaje objeví ve známém úniku dat.
+monitor-header-content-no-account = Zkontroluj pomocí služby { -monitor-brand-name }, jestli jsi nebyl součástí známého úniku dat, a získávej upozornění na nové úniky.
+monitor-header-content-signed-in = { -monitor-brand-name } tě upozorní, pokud se tvoje údaje objeví ve známém úniku dat.
 monitor-sign-up-link = Zaregistrovat se k upozorněním na úniky
     .title = Zaregistrovat se k upozorněním na úniky ve službě { -monitor-brand-name }
 auto-scan = Dnes automaticky zkontrolováno
@@ -89,10 +89,10 @@ info-monitored-emails =
     }
 info-known-breaches-found =
     { $count ->
-        [one] Známý únik dat, který odhalil vaše údaje
-        [few] Známé úniky dat, které odhalily vaše údaje
-        [many] Známého úniku dat, který odhalil vaše údaje
-       *[other] Známých úniků dat, které odhalily vaše údaje
+        [one] Známý únik dat, který odhalil tvoje údaje
+        [few] Známé úniky dat, které odhalily tvoje údaje
+        [many] Známého úniku dat, který odhalil tvoje údaje
+       *[other] Známých úniků dat, které odhalily tvoje údaje
     }
 info-known-breaches-resolved =
     { $count ->
@@ -116,15 +116,15 @@ info-exposed-passwords-resolved =
        *[other] Hesel odhalených v nevyřešených únicích
     }
 monitor-no-breaches-title = Dobrá zpráva
-monitor-no-breaches-description = Nemáte žádné známé úniky. Pokud se to změní, dáme vám vědět.
+monitor-no-breaches-description = Nemáš žádné známé úniky. Pokud se to změní, dáme ti vědět.
 monitor-view-report-link = Zobrazit zprávu
     .title = Vyřešit úniky ve službě { -monitor-brand-short-name }
-monitor-breaches-unresolved-title = Vyřešte své úniky
-monitor-breaches-unresolved-description = Až si projdete podrobnosti o úniku a podniknete kroky k ochraně svých údajů, můžete úniky označit jako vyřešené.
+monitor-breaches-unresolved-title = Vyřeš své úniky
+monitor-breaches-unresolved-description = Až si projdeš podrobnosti o úniku a podnikneš kroky k ochraně svých údajů, můžeš úniky označit jako vyřešené.
 monitor-manage-breaches-link = Spravovat úniky
     .title = Spravovat úniky ve službě { -monitor-brand-short-name }
-monitor-breaches-resolved-title = Všechny známé úniky máte vyřešené.
-monitor-breaches-resolved-description = Pokud se váš e-mail objeví v nějakém novém úniku, dáme vám vědět.
+monitor-breaches-resolved-title = Všechny známé úniky máš vyřešené.
+monitor-breaches-resolved-description = Pokud se tvůj e-mail objeví v nějakém novém úniku, dáme ti vědět.
 monitor-partial-breaches-title =
     { $numBreaches ->
        *[other] Vyřešené úniky: { $numBreachesResolved } z { $numBreaches }
@@ -133,7 +133,7 @@ monitor-partial-breaches-percentage = Dokončeno { $percentageResolved } %
 monitor-partial-breaches-motivation-title-start = Skvělý začátek
 monitor-partial-breaches-motivation-title-middle = Jen tak dál
 monitor-partial-breaches-motivation-title-end = Už skoro hotovo. Jen tak dál.
-monitor-partial-breaches-motivation-description = Vyřešte zbývající úniky ve službě { -monitor-brand-short-name }.
+monitor-partial-breaches-motivation-description = Vyřeš zbývající úniky ve službě { -monitor-brand-short-name }.
 monitor-resolve-breaches-link = Vyřešit úniky
     .title = Vyřešit úniky ve službě { -monitor-brand-short-name }
 bar-tooltip-social =
@@ -217,20 +217,20 @@ privacy-metrics-social =
         [many] { $count } prvku sociálních sítí
        *[other] { $count } prvků sociálních sítí
     }
-privacy-metrics-empty = Tento týden nebyly zablokovány žádné sledovací prvky. { -brand-short-name } vás při prohlížení chrání před těmito hrozbami.
+privacy-metrics-empty = Tento týden nebyly zablokovány žádné sledovací prvky. { -brand-short-name } tě při prohlížení chrání před těmito hrozbami.
 privacy-metrics-loading = Načítání statistik ochrany…
 privacy-metrics-error = Statistiky ochrany se nepodařilo načíst.
-privacy-metrics-private-window = { -brand-short-name } v anonymních oknech sledovací prvky dál blokuje, ale nevede záznam o tom, co zablokoval.
+privacy-metrics-private-window = { -brand-short-name } v soukromých oknech sledovací prvky dál blokuje, ale nevede záznam o tom, co zablokoval.
 protections-vpn-title = Ochrana soukromí i mimo prohlížeč
-protections-vpn-header-content = Chraňte celé zařízení pomocí služby { -mozilla-vpn-brand-name }. Jedním klepnutím zašifrujete veškerý provoz a skryjete svou polohu.
+protections-vpn-header-content = Chraň celé zařízení pomocí služby { -mozilla-vpn-brand-name }. Jedním klepnutím zašifruješ veškerý provoz a skryješ svou polohu.
 protections-get-vpn-link = Získat { -mozilla-vpn-brand-name }
 protections-vpn-title-subscribed = VPN: předplaceno
 protections-vpn-header-content-subscribed =
     { $count ->
-       *[other] Služba { -mozilla-vpn-brand-name } šifruje veškerý váš provoz a skrývá vaši polohu – až na { $count } zařízeních. Využijte předplatné naplno a přidejte si ji z obchodu <a data-l10n-name="playstore-link">Google Play</a> nebo <a data-l10n-name="appstore-link">Apple App Store</a>.
+       *[other] Služba { -mozilla-vpn-brand-name } šifruje veškerý tvůj provoz a skrývá tvoji polohu – až na { $count } zařízeních. Využij předplatné naplno a přidej si ji z obchodu <a data-l10n-name="playstore-link">Google Play</a> nebo <a data-l10n-name="appstore-link">Apple App Store</a>.
     }
 protections-vpn-banner-header = Ochrana, která sahá i za prohlížeč
-protections-vpn-banner-content = Vyzkoušejte { -mozilla-vpn-brand-name } bez rizika a zjistěte, proč TechRadar říká: „Díky rychlosti, jednoduchosti a nízké měsíční ceně stojí za pozornost.“
+protections-vpn-banner-content = Vyzkoušej { -mozilla-vpn-brand-name } bez rizika a zjisti, proč TechRadar říká: „Díky rychlosti, jednoduchosti a nízké měsíční ceně stojí za pozornost.“
 protections-vpn-banner-link = Získat { -mozilla-vpn-brand-name }
 
 ### en-US

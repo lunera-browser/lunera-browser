@@ -10,7 +10,7 @@ error-long-desc3 = Roboty to Twój plastikowy kumpel, z którym fajnie się prze
 error-long-desc4 = Roboty mają błyszczące metalowe tyłki, których nie należy gryźć.
 error-trailer-desc-text = I mają plan.
 error-try-again = Spróbuj ponownie
-    .label2 = Proszę więcej nie naciskać tego przycisku.
+    .label2 = Nie naciskaj więcej tego przycisku.
 
 ### en-US
 

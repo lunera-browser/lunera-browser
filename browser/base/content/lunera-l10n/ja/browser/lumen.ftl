@@ -30,7 +30,7 @@ lumen-appmenu-new-tab =
 lumen-appmenu-new-window =
     .label = 新しいウィンドウ
 lumen-appmenu-new-private-window =
-    .label = 新しいシークレットウィンドウ
+    .label = 新しいプライベートウィンドウ
 lumen-appmenu-history =
     .label = 履歴
 lumen-appmenu-bookmarks =
@@ -94,16 +94,19 @@ lumen-appmenu-permissions =
 lumen-siteinfo-key-connection = 接続
 lumen-siteinfo-key-cert = 証明書
 lumen-siteinfo-key-trackers = ブロックしたトラッカー
-lumen-siteinfo-key-rules = カスタムルール
+lumen-siteinfo-key-rules = カスタムフィルター
 lumen-siteinfo-internal = 内部ページ
 lumen-siteinfo-encrypted = 暗号化 (HTTPS)
 lumen-siteinfo-unencrypted = 暗号化なし
+lumen-siteinfo-local = このデバイス上、暗号化なし
+lumen-siteinfo-connection-local = ローカル接続
 lumen-siteinfo-cert-issuer = { $issuer }、有効期限 { $date }
 lumen-siteinfo-cert-until = 有効期限 { $date }
 lumen-siteinfo-none = なし
 lumen-siteinfo-protection-off = 保護オフ
 lumen-siteinfo-rules-count = { $count } 件をブロック
 lumen-siteinfo-rules-none = ブロックなし
+lumen-address-copied = アドレスをコピーしました
 
 ### en-US
 

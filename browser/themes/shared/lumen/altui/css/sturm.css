@@ -6,13 +6,37 @@
 .backdrop { transition: none; }
 
 /* Unbekannte und alte Werte zeigen die Streifen */
-@media (not -moz-pref("lumen.design.backdrop", "sterne")) and (not -moz-pref("lumen.design.backdrop", "ruhig")) {
+@media (not -moz-pref("lumen.design.backdrop", "sterne")) and (not -moz-pref("lumen.design.backdrop", "wellen")) and (not -moz-pref("lumen.design.backdrop", "ruhig")) {
   html.flat body .backdrop, html body.flat .backdrop { background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271400%27 height=%27900%27 viewBox=%270 0 1400 900%27%3E%3Cg fill=%27none%27 stroke-width=%2717%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M1040,420 V560 A110,110 0 0 0 1150,670 H1440%27 stroke=%27%23B9C3CA%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M998,372 V560 A152,152 0 0 0 1150,712 H1440%27 stroke=%27%23B9C3CA%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M956,324 V560 A194,194 0 0 0 1150,754 H1440%27 stroke=%27%23B9C3CA%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M914,276 V560 A236,236 0 0 0 1150,796 H1440%27 stroke=%27%23B9C3CA%27 stroke-opacity=%270.1%27/%3E%3C/g%3E%3C/svg%3E") !important; background-size: var(--streifen) auto !important; background-position: right -40px bottom -30px !important; background-repeat: no-repeat !important; }
   html[data-theme="light"].flat body .backdrop, html[data-theme="light"] body.flat .backdrop { background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271400%27 height=%27900%27 viewBox=%270 0 1400 900%27%3E%3Cg fill=%27none%27 stroke-width=%2717%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M1040,420 V560 A110,110 0 0 0 1150,670 H1440%27 stroke=%27%233F4A52%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M998,372 V560 A152,152 0 0 0 1150,712 H1440%27 stroke=%27%233F4A52%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M956,324 V560 A194,194 0 0 0 1150,754 H1440%27 stroke=%27%233F4A52%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M914,276 V560 A236,236 0 0 0 1150,796 H1440%27 stroke=%27%233F4A52%27 stroke-opacity=%270.1%27/%3E%3C/g%3E%3C/svg%3E") !important; background-size: var(--streifen) auto !important; background-position: right -40px bottom -30px !important; background-repeat: no-repeat !important; }
 }
 @media -moz-pref("lumen.design.backdrop", "ruhig") {
   html.flat body .backdrop, html body.flat .backdrop { background-image: none !important; }
 }
+
+/* Wellen: Form und Masse kommen aus dem Fenster (gLuneraStartPage.waves), die Farbe aus dem Farbdesign */
+.wellen { display: none; }
+html.flat.lunera-wellen body .backdrop {
+  inset: auto;
+  left: var(--sky-x);
+  top: var(--sky-y);
+  width: var(--sky-w);
+  height: var(--sky-h);
+  background-image: none !important;
+}
+.lunera-wellen .wellen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--lp-text-2, var(--text-2));
+  fill-opacity: 0.055;
+}
+/* Verlauf aus eigenen Farben: ueber den Wellen reicht die gedaempfte Schrift nicht fuer 4,5:1 */
+html.flat.lumen-verlauf.lunera-wellen :is(.tile > span, .private-note) { color: var(--lp-text); }
+.wellen path:nth-child(1) { d: var(--welle-0); }
+.wellen path:nth-child(2) { d: var(--welle-1); }
+.wellen path:nth-child(3) { d: var(--welle-2); }
+.wellen path:nth-child(4) { d: var(--welle-3); }
 
 /* Sterne: ein Himmel fuer Leiste und Startseite, Masse und Bild kommen aus dem Fenster (gLuneraStartPage.sky) */
 html.flat.lunera-sky body .backdrop {
@@ -34,3 +58,11 @@ html.flat.lunera-sky body .backdrop {
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+
+/* Eigene Farben mit Verlauf: die Startseite zeigt den Verlauf des Fensters an derselben Stelle weiter */
+html.flat.lumen-verlauf,
+html.flat.themed.lumen-chrome-colors.lumen-verlauf {
+  background: var(--sky-image) var(--sky-x) var(--sky-y) / var(--sky-w) var(--sky-h) no-repeat fixed, var(--sky-color) !important;
+}
+html.flat.lumen-verlauf body { background: transparent !important; }
+html.flat.lumen-verlauf body .backdrop { background-color: transparent !important; }

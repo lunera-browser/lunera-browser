@@ -34,7 +34,7 @@ devmgr-button-disable-fips =
     .accesskey = F
 load-device =
     .title = Charger un pilote de périphérique PKCS#11
-load-device-info = Saisissez les informations du module à ajouter.
+load-device-info = Saisis les informations du module à ajouter.
 load-device-modname =
     .value = Nom du module
     .accesskey = N
@@ -73,7 +73,7 @@ devinfo-label =
     .label = Libellé
 devinfo-serialnum =
     .label = Numéro de série
-fips-nonempty-primary-password-required = Le mode FIPS exige qu’un mot de passe principal soit défini pour chaque périphérique de sécurité. Définissez le mot de passe avant d’activer le mode FIPS.
+fips-nonempty-primary-password-required = Le mode FIPS exige qu’un mot de passe principal soit défini pour chaque périphérique de sécurité. Définis le mot de passe avant d’activer le mode FIPS.
 unable-to-toggle-fips = Impossible de changer le mode FIPS du périphérique de sécurité. Il est recommandé de quitter puis de redémarrer cette application.
 load-pk11-module-file-picker-title = Choisir un pilote de périphérique PKCS#11 à charger
 load-module-help-empty-module-name =
@@ -81,7 +81,7 @@ load-module-help-empty-module-name =
 load-module-help-root-certs-module-name =
     .value = « Root Certs » est réservé et ne peut pas être utilisé comme nom de module.
 add-module-failure = Impossible d’ajouter le module
-del-module-warning = Voulez-vous vraiment supprimer ce module de sécurité ?
+del-module-warning = Veux-tu vraiment supprimer ce module de sécurité ?
 del-module-error = Impossible de supprimer le module
 
 ### en-US

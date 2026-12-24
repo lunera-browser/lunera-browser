@@ -7,7 +7,7 @@ webconsole-commands-usage-trace3 =
     
     Schakelt de JavaScript-tracer in of uit.
     
-    De tracer toont alle functies die door uw pagina worden aangeroepen.
+    De tracer toont alle functies die door je pagina worden aangeroepen.
     
       De volgende argumenten worden ondersteund:
         --logMethod, in te stellen op ‘console’ om naar de webconsole te loggen (standaard), of ‘stdout’ om naar de standaarduitvoer te loggen.
@@ -19,7 +19,7 @@ webconsole-commands-usage-trace3 =
         --on-next-interaction Optionele vlag; indien ingesteld, start de tracer pas bij de volgende mousedown- of keydown-gebeurtenis.
     
         --dom-mutations Optionele vlag; indien ingesteld, logt de tracer alle DOM-mutaties.
-                        Als u een waarde meegeeft, kunt u met een door komma’s gescheiden lijst beperken tot een bepaald type mutatie:
+                        Als je een waarde meegeeft, kun je met een door komma’s gescheiden lijst beperken tot een bepaald type mutatie:
                          - ‘add’ volgt alleen toegevoegde DOM-knooppunten,
                          - ‘attributes’ volgt alleen DOM-knooppunten waarvan attributen zijn gewijzigd,
                          - ‘remove’ volgt alleen verwijderde DOM-knooppunten.

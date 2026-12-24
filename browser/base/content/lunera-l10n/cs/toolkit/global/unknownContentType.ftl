@@ -11,10 +11,10 @@ unknowncontenttype-settingschange =
             [windows] Nastavení lze změnit v možnostech aplikace { -brand-short-name }.
            *[other] Nastavení lze změnit v předvolbách aplikace { -brand-short-name }.
         }
-unknowncontenttype-intro = Zvolili jste otevření souboru:
+unknowncontenttype-intro = Zvolil jsi otevření souboru:
 unknowncontenttype-which-is = což je:
 unknowncontenttype-from = z:
-unknowncontenttype-prompt = Chcete tento soubor uložit?
+unknowncontenttype-prompt = Chceš tento soubor uložit?
 unknowncontenttype-action-question = Co má { -brand-short-name } s tímto souborem udělat?
 unknowncontenttype-open-with =
     .label = Otevřít pomocí

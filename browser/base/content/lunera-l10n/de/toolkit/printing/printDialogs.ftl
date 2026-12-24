@@ -5,7 +5,7 @@
 print-setup =
     .title = Seite einrichten
 custom-prompt-title = Benutzerdefiniert…
-custom-prompt-prompt = Geben Sie Ihren Text für die Kopf-/Fußzeile ein
+custom-prompt-prompt = Gib deinen Text für die Kopf-/Fußzeile ein
 basic-tab =
     .label = Format & Optionen
 advanced-tab =

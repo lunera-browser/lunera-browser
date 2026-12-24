@@ -5,7 +5,7 @@
 refresh-profile-dialog-title = { -brand-short-name } auf die Standardeinstellungen zurücksetzen?
 refresh-profile-dialog-button =
     .label = { -brand-short-name } bereinigen
-refresh-profile-dialog-description = Beginnen Sie neu, um Leistungsprobleme zu beheben. Dabei werden Ihre Erweiterungen und Anpassungen entfernt. Wichtige Daten wie Lesezeichen und Passwörter bleiben erhalten.
+refresh-profile-dialog-description = Beginne neu, um Leistungsprobleme zu beheben. Dabei werden deine Erweiterungen und Anpassungen entfernt. Wichtige Daten wie Lesezeichen und Passwörter bleiben erhalten.
 refresh-profile = { -brand-short-name } wieder flottmachen
 refresh-profile-button = { -brand-short-name } bereinigen…
 refresh-profile-learn-more = Weitere Informationen

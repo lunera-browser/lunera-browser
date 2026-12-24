@@ -5,7 +5,7 @@
 webpage-languages-window2 =
     .title = Paramètres de langue des pages web
     .style = min-width: 40em
-languages-description = Les pages web sont parfois proposées en plusieurs langues. Choisissez les langues d’affichage de ces pages, par ordre de préférence
+languages-description = Les pages web sont parfois proposées en plusieurs langues. Choisis les langues d’affichage de ces pages, par ordre de préférence
 languages-customize-spoof-english =
     .label = Demander les versions anglaises des pages web pour plus de confidentialité
 languages-customize-moveup =
@@ -36,7 +36,7 @@ browser-languages-select-language =
     .placeholder = Sélectionner une langue à ajouter…
 browser-languages-installed-label = Langues installées
 browser-languages-available-label = Langues disponibles
-browser-languages-error = { -brand-short-name } ne peut pas mettre à jour vos langues pour le moment. Vérifiez votre connexion à Internet ou réessayez.
+browser-languages-error = { -brand-short-name } ne peut pas mettre à jour tes langues pour le moment. Vérifie ta connexion à Internet ou réessaie.
 
 ### en-US
 

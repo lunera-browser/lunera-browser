@@ -32,7 +32,7 @@ devmgr-button-disable-fips =
     .accesskey = F
 load-device =
     .title = PKCS#11-Gerätetreiber laden
-load-device-info = Geben Sie die Informationen für das Modul ein, das Sie hinzufügen möchten.
+load-device-info = Gib die Informationen für das Modul ein, das du hinzufügen möchtest.
 load-device-modname =
     .value = Modulname
     .accesskey = M
@@ -73,7 +73,7 @@ devinfo-label =
     .label = Bezeichnung
 devinfo-serialnum =
     .label = Seriennummer
-fips-nonempty-primary-password-required = Der FIPS-Modus erfordert, dass für jedes Kryptographie-Modul ein Hauptpasswort festgelegt ist. Bitte legen Sie das Passwort fest, bevor Sie den FIPS-Modus aktivieren.
+fips-nonempty-primary-password-required = Der FIPS-Modus erfordert, dass für jedes Kryptographie-Modul ein Hauptpasswort festgelegt ist. Bitte lege das Passwort fest, bevor du den FIPS-Modus aktivierst.
 unable-to-toggle-fips = Der FIPS-Modus des Kryptographie-Moduls konnte nicht geändert werden. Es wird empfohlen, diese Anwendung zu beenden und neu zu starten.
 load-pk11-module-file-picker-title = Zu ladenden PKCS#11-Gerätetreiber auswählen
 load-module-help-empty-module-name =
@@ -81,7 +81,7 @@ load-module-help-empty-module-name =
 load-module-help-root-certs-module-name =
     .value = ‚Root Certs‘ ist reserviert und kann nicht als Modulname verwendet werden.
 add-module-failure = Modul konnte nicht hinzugefügt werden
-del-module-warning = Möchten Sie dieses Kryptographie-Modul wirklich löschen?
+del-module-warning = Möchtest du dieses Kryptographie-Modul wirklich löschen?
 del-module-error = Modul konnte nicht gelöscht werden
 
 ### en-US

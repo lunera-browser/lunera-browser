@@ -6,7 +6,7 @@ report-broken-site-mainview-title = Nahlásit nefunkční stránku
 report-broken-site-panel-header =
     .label = Nahlásit nefunkční stránku
     .title = Nahlásit nefunkční stránku
-report-broken-site-panel-intro-text = Vaše hlášení nám pomáhá pochopit a opravit problémy v aplikaci { -brand-product-name }, aby byla lepší pro všechny.
+report-broken-site-panel-intro-text = Tvoje hlášení nám pomáhá pochopit a opravit problémy v aplikaci { -brand-product-name }, aby byla lepší pro všechny.
 report-broken-site-panel-learn-more-link = Zjistit více
 report-broken-site-panel-url-label = Adresa URL nefunkční stránky
 report-broken-site-panel-reason-intro-text = Co nefunguje?
@@ -30,10 +30,10 @@ report-broken-site-panel-reason-deceptive-moz-box-button =
     .label = Stránka je podvodná
 report-broken-site-panel-reason-other-moz-box-button =
     .label = Něco jiného
-report-broken-site-panel-instructions-other = Popište problém podrobně, abychom ho mohli prozkoumat.
-report-broken-site-panel-instructions-other-optional = Popište problém podrobně, abychom ho mohli prozkoumat. (nepovinné)
+report-broken-site-panel-instructions-other = Popiš problém podrobně, abychom ho mohli prozkoumat.
+report-broken-site-panel-instructions-other-optional = Popiš problém podrobně, abychom ho mohli prozkoumat. (nepovinné)
 report-broken-site-panel-description2 =
-    .placeholder = Co se stalo? Co jste očekávali? Popište prosím kroky, jak problém vyvolat.
+    .placeholder = Co se stalo? Co jsi očekával? Popiš prosím kroky, jak problém vyvolat.
 report-broken-site-panel-send-more-info-button =
     .label = Odeslat další informace
 report-broken-site-panel-button-cancel =
@@ -42,18 +42,18 @@ report-broken-site-panel-button-okay =
     .label = OK
 report-broken-site-panel-button-send-report =
     .label = Odeslat hlášení
-report-broken-site-panel-report-sent-label = Vaše hlášení bylo odesláno
+report-broken-site-panel-report-sent-label = Tvoje hlášení bylo odesláno
 report-broken-site-panel-report-sent-header =
-    .label = Vaše hlášení bylo odesláno
-    .title = Vaše hlášení bylo odesláno
-report-broken-site-panel-report-sent-text = Děkujeme, že pomáháte aplikaci { -brand-product-name } dělat web otevřenější, přístupnější a lepší pro všechny.
-report-broken-site-panel-invalid-url-label = Zadejte prosím platnou adresu URL
+    .label = Tvoje hlášení bylo odesláno
+    .title = Tvoje hlášení bylo odesláno
+report-broken-site-panel-report-sent-text = Děkujeme, že pomáháš aplikaci { -brand-product-name } dělat web otevřenější, přístupnější a lepší pro všechny.
+report-broken-site-panel-invalid-url-label = Zadej prosím platnou adresu URL
 report-broken-site-panel-invalid-description-label =
     { $minLength ->
-        [one] Zadejte prosím alespoň { $minLength } znak
-        [few] Zadejte prosím alespoň { $minLength } znaky
-        [many] Zadejte prosím alespoň { $minLength } znaku
-       *[other] Zadejte prosím alespoň { $minLength } znaků
+        [one] Zadej prosím alespoň { $minLength } znak
+        [few] Zadej prosím alespoň { $minLength } znaky
+        [many] Zadej prosím alespoň { $minLength } znaku
+       *[other] Zadej prosím alespoň { $minLength } znaků
     }
 report-broken-site-panel-screenshot-label =
     .label = Odeslat snímek obrazovky

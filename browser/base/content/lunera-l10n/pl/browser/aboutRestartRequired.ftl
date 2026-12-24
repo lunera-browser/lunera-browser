@@ -5,7 +5,7 @@
 restart-required-title = Wymagane ponowne uruchomienie
 restart-required-heading = Uruchom ponownie, aby dalej korzystać z programu { -brand-short-name }
 restart-required-intro = W tle rozpoczęła się aktualizacja programu { -brand-short-name }. Aby ją dokończyć, trzeba uruchomić go ponownie.
-window-restoration-info = Okna i karty zostaną szybko przywrócone, ale okna i karty incognito nie.
+window-restoration-info = Okna i karty zostaną szybko przywrócone, ale okna i karty prywatne nie.
 restart-button-label = Uruchom ponownie { -brand-short-name }
 
 ### en-US

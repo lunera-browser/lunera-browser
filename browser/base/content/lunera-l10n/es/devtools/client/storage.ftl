@@ -3,12 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 storage-table-empty-text = No hay datos para el host seleccionado
-storage-table-type-cookies-hint = Seleccione un host para ver y editar las cookies. <a data-l10n-name="learn-more-link">Más información</a>
-storage-table-type-localstorage-hint = Seleccione un host para ver y editar el almacenamiento local. <a data-l10n-name="learn-more-link">Más información</a>
-storage-table-type-sessionstorage-hint = Seleccione un host para ver y editar el almacenamiento de sesión. <a data-l10n-name="learn-more-link">Más información</a>
-storage-table-type-indexeddb-hint = Seleccione una base de datos para ver y eliminar entradas de IndexedDB. <a data-l10n-name="learn-more-link">Más información</a>
-storage-table-type-cache-hint = Seleccione un almacenamiento para ver y eliminar las entradas del almacenamiento en caché. <a data-l10n-name="learn-more-link">Más información</a>
-storage-table-type-extensionstorage-hint = Seleccione un host para ver y editar el almacenamiento de extensiones. <a data-l10n-name="learn-more-link">Más información</a>
+storage-table-type-cookies-hint = Selecciona un host para ver y editar las cookies. <a data-l10n-name="learn-more-link">Más información</a>
+storage-table-type-localstorage-hint = Selecciona un host para ver y editar el almacenamiento local. <a data-l10n-name="learn-more-link">Más información</a>
+storage-table-type-sessionstorage-hint = Selecciona un host para ver y editar el almacenamiento de sesión. <a data-l10n-name="learn-more-link">Más información</a>
+storage-table-type-indexeddb-hint = Selecciona una base de datos para ver y eliminar entradas de IndexedDB. <a data-l10n-name="learn-more-link">Más información</a>
+storage-table-type-cache-hint = Selecciona un almacenamiento para ver y eliminar las entradas del almacenamiento en caché. <a data-l10n-name="learn-more-link">Más información</a>
+storage-table-type-extensionstorage-hint = Selecciona un host para ver y editar el almacenamiento de extensiones. <a data-l10n-name="learn-more-link">Más información</a>
 storage-search-box =
     .placeholder = Filtrar elementos
 storage-variable-view-search-box =

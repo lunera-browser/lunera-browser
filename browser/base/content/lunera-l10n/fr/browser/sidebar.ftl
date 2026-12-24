@@ -11,9 +11,9 @@ menu-view-open-tabs =
 sidebar-options-menu-button =
     .title = Ouvrir le menu
 sidebar-history-date-today =
-    .heading = Aujourd’hui - { DATETIME($date, dateStyle: "full") }
+    .heading = Aujourd’hui - { $date }
 sidebar-history-date-yesterday =
-    .heading = Hier - { DATETIME($date, dateStyle: "full") }
+    .heading = Hier - { $date }
 sidebar-history-site-localhost =
     .heading = (fichiers locaux)
 sidebar-history-delete =
@@ -155,16 +155,16 @@ sidebar-widget-show-sidebar2 =
 sidebar-widget-hide-sidebar2 =
     .tooltiptext = Masquer la barre latérale ({ $shortcut })
     .label = Barres latérales
-sidebar-pins-promo-text = Faites glisser ici les onglets importants pour les garder à portée de main
+sidebar-pins-promo-text = Fais glisser ici les onglets importants pour les garder à portée de main
 
 ### en-US
 
 ## Labels for sidebar history panel
 
 sidebar-history-date-this-month =
-  .heading = { DATETIME($date, dateStyle: "full") }
+  .heading = { $date }
 sidebar-history-date-prev-month =
-  .heading = { DATETIME($date, month: "long", year: "numeric") }
+  .heading = { $date }
 
 sidebar-history-sort-option-date =
   .label = Date

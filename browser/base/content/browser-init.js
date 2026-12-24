@@ -178,6 +178,7 @@ var gBrowserInit = {
         document.documentElement.setAttribute("sizemode", "maximized");
       }
     }
+    this.lumenInitWelcome();
     {
       const toolbarMenubar = document.getElementById("toolbar-menubar");
       const nativeMenubar = Services.appinfo.nativeMenubar;
@@ -329,40 +330,19 @@ var gBrowserInit = {
     }
     const root = document.documentElement;
     root.toggleAttribute("lumenminimal", minimal);
-    const custom =
-      Services.prefs.getStringPref("lumen.design.tint", "") == "farben";
-    const vars = {
-      "--lumen-custom-bg1": "lumen.design.customBg1",
-      "--lumen-custom-bg2": "lumen.design.customBg2",
-      "--lumen-custom-acc1": "lumen.design.customAcc1",
-      "--lumen-custom-acc2": "lumen.design.customAcc2",
-    };
-    for (const [cssVar, pref] of Object.entries(vars)) {
-      const value = custom ? Services.prefs.getStringPref(pref, "") : "";
-      if (value) {
-        root.style.setProperty(cssVar, value);
-      } else {
-        root.style.removeProperty(cssVar);
-      }
-    }
     if (!Services.prefs.prefIsLocked("browser.ml.linkPreview.optin")) {
       Services.prefs
         .getDefaultBranch("")
         .setBoolPref("browser.ml.linkPreview.optin", false);
       Services.prefs.lockPref("browser.ml.linkPreview.optin");
     }
-    const previewWanted = Services.prefs.getBoolPref(
+    for (const pref of [
+      "browser.ml.linkPreview.enabled",
       "lumen.linkpreview.enabled",
-      true
-    );
-    if (
-      Services.prefs.getBoolPref("browser.ml.linkPreview.enabled", false) !=
-      previewWanted
-    ) {
-      Services.prefs.setBoolPref(
-        "browser.ml.linkPreview.enabled",
-        previewWanted
-      );
+    ]) {
+      if (Services.prefs.getBoolPref(pref, false)) {
+        Services.prefs.setBoolPref(pref, false);
+      }
     }
     const tabsToolbar = document.getElementById("TabsToolbar");
     if (tabsToolbar) {
@@ -387,6 +367,14 @@ var gBrowserInit = {
   lumenApplyUrlbarArea() {
     const url = document.getElementById("urlbar-container");
     if (!url) {
+      return;
+    }
+    if (!window.toolbar.visible) {
+      // Pop-up-Fenster haben keine Seitenleiste, die Adresse muss trotzdem zu sehen sein
+      const nav = document.getElementById("nav-bar-customization-target");
+      if (url.parentNode != nav) {
+        nav.prepend(url);
+      }
       return;
     }
     const wantSidebar =
@@ -524,6 +512,7 @@ var gBrowserInit = {
   async lumenApplyAdblock() {
     // Oeffentliche Ausgabe: mitgeliefertes uBlock Origin, Lunera schaltet keine Werbeblocker um.
     if (!Services.prefs.getBoolPref("lunera.private.edition", false)) {
+      await this.lumenUboRestore();
       await this.lumenUboPrivateWindows();
       return;
     }
@@ -567,6 +556,19 @@ var gBrowserInit = {
     const ubo = await AddonManager.getAddonByID(id);
     if (ubo && ubo.isActive) {
       Services.prefs.setStringPref("lumen.adblock.engine", "ext:" + id);
+    }
+  },
+
+  // Baut die Basis eine beschaedigte Erweiterungsliste neu auf, gilt das mitgelieferte uBlock Origin als
+  // fremd und bleibt aus. "seen" ist nur dann falsch: vom Nutzer ausgeschaltet bleibt ausgeschaltet.
+  async lumenUboRestore() {
+    const { AddonManager } = ChromeUtils.importESModule(
+      "resource://gre/modules/AddonManager.sys.mjs"
+    );
+    const addon = await AddonManager.getAddonByID("uBlock0@raymondhill.net");
+    if (addon?.userDisabled && !addon.seen) {
+      await addon.enable();
+      addon.markAsSeen();
     }
   },
 
@@ -952,26 +954,132 @@ var gBrowserInit = {
     }
   },
 
-  // Einfuehrung beim ersten Start: Einstellungsseite mit #welcome in einem Tab (nur im ersten normalen Fenster, nur einmal)
+  // Einfuehrung beim ersten Start, nur im ersten normalen Fenster und nur einmal. Solange "lumen-welcome" gesetzt ist,
+  // ist das Fenster klein und zeigt nur die Einfuehrung, Minimieren und Schliessen (lumen-ruhe.css)
   lumenInitWelcome() {
     if (Services.prefs.getBoolPref("lumen.onboarded", false) || PrivateBrowsingUtils.isWindowPrivate(window)) {
       return;
     }
-    if ([...Services.wm.getEnumerator("navigator:browser")].length > 1) {
+    if (!window.toolbar.visible || [...Services.wm.getEnumerator("navigator:browser")].length > 1) {
       return;
     }
     // bestehendes Profil (schon etwas eingestellt): nach einem Update keine Einfuehrung mehr
-    const used = Services.prefs.getChildList("lumen.").some(p => Services.prefs.prefHasUserValue(p));
-    Services.prefs.setBoolPref("lumen.onboarded", true);
-    if (used) {
+    const { LuneraStrings } = ChromeUtils.importESModule("chrome://browser/content/LuneraStrings.sys.mjs");
+    const isNew = LuneraStrings.isNewProfile();
+    LuneraStrings.onboarded();
+    if (!isNew) {
       return;
     }
-    setTimeout(() => {
-      if (window.closed) {
-        return;
+    const root = document.documentElement;
+    root.setAttribute("lumen-welcome", "true");
+    // die kleine Groesse gilt nur fuer die Einfuehrung
+    root.removeAttribute("persist");
+    root.setAttribute("sizemode", "normal");
+    root.setAttribute("width", Math.min(screen.availWidth, 720));
+    root.setAttribute("height", Math.min(screen.availHeight, 640));
+    delayedStartupPromise.then(() => {
+      // Windows uebernimmt vom letzten Start die maximierte Groesse, auch bei einem neuen Profil
+      if (window.windowState == window.STATE_MAXIMIZED) {
+        this.lumenShrinkWelcome();
       }
-      gBrowser.selectedTab = gBrowser.addTrustedTab("chrome://browser/content/lumen/altui/settings.html#welcome");
-    }, 1200);
+      this._lumenWelcomeSelect = () => {
+        if (gBrowser.selectedTab != this._lumenWelcomeTab) {
+          this.lumenEndWelcome();
+        }
+      };
+      gBrowser.tabContainer.addEventListener("TabSelect", this._lumenWelcomeSelect);
+      this._lumenWelcomeTab = gBrowser.selectedTab;
+      this._callWithURIToLoad(uri => this.lumenShowWelcome(uri));
+      // Laedt die Einfuehrung nicht, darf das Fenster nicht leer bleiben
+      setTimeout(() => {
+        const browser = this._lumenWelcomeTab?.linkedBrowser;
+        if (browser && !browser.contentDocument?.querySelector(".panel.welcome")) {
+          this.lumenFinishWelcome(browser);
+        }
+      }, 15000);
+    });
+  },
+
+  lumenShrinkWelcome() {
+    const { availLeft, availTop, availWidth, availHeight } = screen;
+    const width = Math.min(availWidth, 720);
+    const height = Math.min(availHeight, 640);
+    window.restore();
+    window.resizeTo(width, height);
+    window.moveTo(availLeft + (availWidth - width) / 2, availTop + (availHeight - height) / 2);
+  },
+
+  lumenShowWelcome(uriToLoad) {
+    if (window.closed || !this._lumenWelcomeTab) {
+      return;
+    }
+    const url = "chrome://browser/content/lumen/altui/settings.html#welcome";
+    // Mit einem Link gestartet: die Seite wartet in ihrem Tab, bis die Einfuehrung fertig ist
+    const link =
+      uriToLoad &&
+      (Array.isArray(uriToLoad)
+        ? uriToLoad
+        : String(uriToLoad).split("|")
+      ).some(u => !isBlankPageURL(u) && u != HomePage.get());
+    if (link) {
+      this._lumenWelcomeTab = gBrowser.addTrustedTab(url);
+      gBrowser.selectedTab = this._lumenWelcomeTab;
+    } else {
+      this.lumenLoadInPlace(gBrowser.selectedBrowser, url);
+    }
+  },
+
+  lumenLoadInPlace(browser, url) {
+    browser.fixupAndLoadURIString(url, {
+      triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+      loadFlags: Ci.nsIWebNavigation.LOAD_FLAGS_REPLACE_HISTORY,
+    });
+  },
+
+  // Einfuehrung fertig oder uebersprungen: weiter auf der Startseite, bildschirmfuellend
+  lumenFinishWelcome(browser) {
+    const tab = gBrowser.getTabForBrowser(browser);
+    this.lumenEndWelcome();
+    if (!tab || tab.closing) {
+      return;
+    }
+    if (gBrowser.visibleTabs.length > 1) {
+      gBrowser.removeTab(tab, { skipSessionStore: true });
+    } else {
+      this.lumenLoadInPlace(tab.linkedBrowser, BROWSER_NEW_TAB_URL);
+    }
+  },
+
+  lumenEndWelcome() {
+    const root = document.documentElement;
+    if (!root.hasAttribute("lumen-welcome")) {
+      return;
+    }
+    root.removeAttribute("lumen-welcome");
+    gBrowser.tabContainer.removeEventListener("TabSelect", this._lumenWelcomeSelect);
+    this._lumenWelcomeTab = this._lumenWelcomeSelect = null;
+    // macOS: nach dem gruenen Knopf ist das Fenster im Vollbild, dann erst beim Verlassen vergroessern
+    if (AppConstants.platform == "macosx" && window.windowState == window.STATE_FULLSCREEN) {
+      const onSize = () => {
+        if (![window.STATE_FULLSCREEN, window.STATE_MINIMIZED].includes(window.windowState)) {
+          window.removeEventListener("sizemodechange", onSize);
+          setTimeout(() => this.lumenGrowWindow(), 0);
+        }
+      };
+      window.addEventListener("sizemodechange", onSize);
+      return;
+    }
+    this.lumenGrowWindow();
+  },
+
+  lumenGrowWindow() {
+    document.documentElement.setAttribute("persist", "screenX screenY width height sizemode");
+    const { availLeft, availTop, availWidth, availHeight } = screen;
+    const width = Math.round(Math.min(availWidth * 0.9, 1280));
+    const height = Math.round(Math.min(availHeight * 0.9, 1040));
+    window.moveTo(availLeft + (availWidth - width) / 2, availTop + (availHeight - height) / 2);
+    window.resizeTo(width, height);
+    window.maximize();
   },
 
   // Die schwebende Adressleiste gibt es nicht mehr: alte Profile fallen auf "oben" zurueck.
@@ -1018,7 +1126,6 @@ var gBrowserInit = {
         }
       }, 0);
     });
-    this.lumenInitWelcome();
     gLumenWorkspaces.init();
     gLumenAppMenu.init();
     try {
@@ -1378,13 +1485,6 @@ var gBrowserInit = {
 
     if (AppConstants.MOZ_DATA_REPORTING) {
       gDataNotificationInfoBar.init();
-    }
-
-    if (
-      !AppConstants.MOZILLA_OFFICIAL &&
-      AppConstants.platform != "macosx"
-    ) {
-      DevelopmentHelpers.init();
     }
 
     gExtensionsNotifications.init();
@@ -2143,11 +2243,80 @@ var gLumenAppMenu = {
 
   SETTINGS_URL: "chrome://browser/content/lumen/altui/settings.html",
 
-  openSettings() {
-    switchToTabHavingURI(this.SETTINGS_URL, true, {
+  openSettings(hash = "") {
+    switchToTabHavingURI(this.SETTINGS_URL + hash, true, {
       ignoreFragment: "whenComparingAndReplace",
       triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
     });
+  },
+
+  VPN_STATES: {
+    off: ["Aus", "Off"],
+    connecting: ["Verbindet …", "Connecting …"],
+    connected: ["Verbunden", "Connected"],
+    down: ["Keine Verbindung", "No connection"],
+    stalled: ["Keine Verbindung", "No connection"],
+    none: ["Nicht eingerichtet", "Not set up"],
+  },
+
+  vpn() {
+    return ChromeUtils.importESModule("chrome://browser/content/LuneraVpn.sys.mjs").LuneraVpn;
+  },
+
+  async showVpn() {
+    if (!Services.prefs.getBoolPref("lunera.private.edition", false)) {
+      return;
+    }
+    const before = document.getElementById("lumen-appMenu-theme");
+    if (!before) {
+      return;
+    }
+    let row = document.getElementById("lumen-appMenu-vpn");
+    if (!row) {
+      row = document.createXULElement("toolbaritem");
+      row.id = "lumen-appMenu-vpn";
+      row.className = "subviewbutton toolbaritem-combined-buttons";
+      row.setAttribute("closemenu", "none");
+      const name = document.createXULElement("label");
+      name.className = "toolbarbutton-text";
+      name.setAttribute("value", "VPN");
+      const state = document.createXULElement("label");
+      state.id = "lumen-appMenu-vpn-state";
+      const toggle = document.createElement("moz-toggle");
+      toggle.id = "lumen-appMenu-vpn-toggle";
+      toggle.setAttribute("aria-label", "VPN");
+      toggle.addEventListener("toggle", async () => {
+        try {
+          await this.vpn().setEnabled(toggle.pressed);
+        } catch (e) {}
+        this.showVpn();
+      });
+      const setup = document.createXULElement("toolbarbutton");
+      setup.id = "lumen-appMenu-vpn-setup";
+      setup.className = "subviewbutton";
+      setup.addEventListener("command", () => {
+        PanelUI.hide();
+        this.openSettings("#vpn");
+      });
+      row.append(name, state, toggle, setup);
+      before.before(row);
+      Services.obs.addObserver(() => {
+        if (PanelUI.panel?.state == "open") {
+          this.showVpn();
+        }
+      }, "lunera-vpn-changed");
+    }
+    const st = await this.vpn().status();
+    row.hidden = !st.available;
+    const key = st.configured ? st.state : "none";
+    const state = document.getElementById("lumen-appMenu-vpn-state");
+    state.setAttribute("value", lumenUiText(this.VPN_STATES[key] || this.VPN_STATES.off));
+    const toggle = document.getElementById("lumen-appMenu-vpn-toggle");
+    toggle.hidden = !st.configured;
+    toggle.pressed = !!st.enabled;
+    const setup = document.getElementById("lumen-appMenu-vpn-setup");
+    setup.hidden = st.configured;
+    setup.setAttribute("label", lumenUiText(["Einrichten", "Set up"]));
   },
 
   onCommand(event) {
@@ -2184,6 +2353,7 @@ var gLumenAppMenu = {
       event => {
         if (event.target.id === "appMenu-mainView") {
           this.showTheme();
+          this.showVpn();
         }
       },
       true

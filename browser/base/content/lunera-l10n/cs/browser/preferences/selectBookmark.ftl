@@ -5,7 +5,7 @@
 select-bookmark-window2 =
     .title = Nastavení domovské stránky
     .style = min-width: 32em;
-select-bookmark-desc = Vyberte záložku, která bude vaší domovskou stránkou. Pokud vyberete složku, záložky v ní se otevřou v panelech.
+select-bookmark-desc = Vyber záložku, která bude tvojí domovskou stránkou. Pokud vybereš složku, záložky v ní se otevřou v panelech.
 
 ### en-US
 

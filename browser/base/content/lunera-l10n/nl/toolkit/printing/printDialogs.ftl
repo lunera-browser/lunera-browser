@@ -5,7 +5,7 @@
 print-setup =
     .title = Pagina-instelling
 custom-prompt-title = Aangepast…
-custom-prompt-prompt = Voer uw aangepaste kop-/voettekst in
+custom-prompt-prompt = Voer je aangepaste kop-/voettekst in
 basic-tab =
     .label = Indeling en opties
 advanced-tab =

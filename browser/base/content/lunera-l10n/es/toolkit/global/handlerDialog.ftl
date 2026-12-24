@@ -13,11 +13,11 @@ permission-dialog-description-extension-app = ¿Permitir que la extensión { $ex
 permission-dialog-description-system-app = ¿Abrir el enlace { $scheme } con { $appName }?
 permission-dialog-description-system-noapp = ¿Abrir el enlace { $scheme }?
 wallet-custom-scheme-warning-heading =
-    .heading = ¿Permitir que este sitio abra su cartera digital?
-wallet-custom-scheme-warning-host-app = Abrir un enlace <strong>{ $scheme }</strong> permite que <strong>{ $host }</strong> solicite su identidad real con <strong>{ $appName }</strong>. Continúe solo si confía en este sitio.
-wallet-custom-scheme-warning-app = Abrir un enlace <strong>{ $scheme }</strong> permite que este sitio solicite su identidad real con <strong>{ $appName }</strong>. Continúe solo si confía en este sitio.
-wallet-custom-scheme-warning-host = Abrir un enlace <strong>{ $scheme }</strong> permite que <strong>{ $host }</strong> solicite su identidad real a su cartera digital. Continúe solo si confía en este sitio.
-wallet-custom-scheme-warning = Abrir un enlace <strong>{ $scheme }</strong> permite que este sitio solicite su identidad real a su cartera digital. Continúe solo si confía en este sitio.
+    .heading = ¿Permitir que este sitio abra tu cartera digital?
+wallet-custom-scheme-warning-host-app = Abrir un enlace <strong>{ $scheme }</strong> permite que <strong>{ $host }</strong> solicite tu identidad real con <strong>{ $appName }</strong>. Continúa solo si confías en este sitio.
+wallet-custom-scheme-warning-app = Abrir un enlace <strong>{ $scheme }</strong> permite que este sitio solicite tu identidad real con <strong>{ $appName }</strong>. Continúa solo si confías en este sitio.
+wallet-custom-scheme-warning-host = Abrir un enlace <strong>{ $scheme }</strong> permite que <strong>{ $host }</strong> solicite tu identidad real a tu cartera digital. Continúa solo si confías en este sitio.
+wallet-custom-scheme-warning = Abrir un enlace <strong>{ $scheme }</strong> permite que este sitio solicite tu identidad real a tu cartera digital. Continúa solo si confías en este sitio.
 permission-dialog-remember = Permitir siempre que <strong>{ $host }</strong> abra enlaces <strong>{ $scheme }</strong>
 permission-dialog-remember-file = Permitir siempre que este archivo abra enlaces <strong>{ $scheme }</strong>
 permission-dialog-remember-extension = Permitir siempre que esta extensión abra enlaces <strong>{ $scheme }</strong>
@@ -27,7 +27,7 @@ permission-dialog-btn-open-link =
 permission-dialog-btn-choose-app =
     .label = Elegir aplicación
     .accessKey = E
-permission-dialog-unset-description = Tendrá que elegir una aplicación.
+permission-dialog-unset-description = Tendrás que elegir una aplicación.
 permission-dialog-set-change-app-link = Elegir otra aplicación.
 chooser-window =
     .title = Elegir aplicación
@@ -35,19 +35,19 @@ chooser-window =
 chooser-dialog =
     .buttonlabelaccept = Abrir enlace
     .buttonaccesskeyaccept = A
-chooser-dialog-description = Elija una aplicación para abrir el enlace { $scheme }.
+chooser-dialog-description = Elige una aplicación para abrir el enlace { $scheme }.
 chooser-dialog-remember = Usar siempre esta aplicación para abrir enlaces <strong>{ $scheme }</strong>
 chooser-dialog-remember-extra =
     { PLATFORM() ->
-        [windows] Puede cambiarlo en las opciones de { -brand-short-name }.
-       *[other] Puede cambiarlo en las preferencias de { -brand-short-name }.
+        [windows] Puedes cambiarlo en las opciones de { -brand-short-name }.
+       *[other] Puedes cambiarlo en las preferencias de { -brand-short-name }.
     }
 choose-other-app-description = Elegir otra aplicación
 choose-app-btn =
     .label = Elegir…
     .accessKey = E
 choose-other-app-window-title = Otra aplicación…
-choose-dialog-privatebrowsing-disabled = Desactivado en ventanas de incógnito
+choose-dialog-privatebrowsing-disabled = Desactivado en ventanas privadas
 
 ### en-US
 

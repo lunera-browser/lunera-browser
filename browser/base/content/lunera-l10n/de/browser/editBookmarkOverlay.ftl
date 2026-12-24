@@ -34,8 +34,8 @@ bookmark-overlay-tags-expander-hide =
 bookmark-overlay-keyword-2 =
     .value = Kürzel
     .accesskey = K
-bookmark-overlay-tags-caption-label = Mit Schlagwörtern ordnen Sie Lesezeichen und finden sie über die Adressleiste
-bookmark-overlay-keyword-caption-label-2 = Mit einem einzelnen Kürzel öffnen Sie Lesezeichen direkt über die Adressleiste
+bookmark-overlay-tags-caption-label = Mit Schlagwörtern ordnest du Lesezeichen und findest sie über die Adressleiste
+bookmark-overlay-keyword-caption-label-2 = Mit einem einzelnen Kürzel öffnest du Lesezeichen direkt über die Adressleiste
 
 ### en-US
 

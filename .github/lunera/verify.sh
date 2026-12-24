@@ -21,13 +21,14 @@ hdiutil() { lim 90 /usr/bin/hdiutil "$@"; }
 syspolicy_check() { lim 90 /usr/bin/syspolicy_check "$@"; }
 n=0
 pic() { n=$((n + 1)); screencapture -x "$V/$(printf %02d $n)-$1.png"; }
-if [ "$T" = kurz ]; then
+if [ "$T" = kurz ] || [ "$T" = glas ]; then
   h "Kurzer Startauftrag"; sw_vers; uname -m; sysctl -n machdep.cpu.brand_string; shasum -a 256 "$DMG"
   bash "$HERE/display.sh"
   xattr -w com.apple.quarantine "0083;$(printf %x $(date +%s));Safari;$(uuidgen)" "$DMG"
   mkdir -p mnt; /usr/bin/hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$PWD/mnt" > /dev/null || { xattr -d com.apple.quarantine "$DMG"; /usr/bin/hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$PWD/mnt" > /dev/null; }
   APP=/Applications/Lunera.app; ditto mnt/Lunera.app "$APP"; /usr/bin/hdiutil detach mnt -quiet
   lipo -archs "$APP/Contents/MacOS/lumen" "$APP/Contents/MacOS/XUL" 2>/dev/null || for f in lumen XUL; do lipo -archs "$APP/Contents/MacOS/$f"; done
+  python3 -I "$HERE/pruefe-sprachdateien.py" "$APP/Contents/Resources/browser/omni.ja"
   codesign --verify --deep --strict --verbose=1 "$APP"; echo "codesign: $?"
   for c in x86_64 arm64; do codesign --verify --deep --strict --arch $c "$APP"; echo "codesign $c: $?"; done
   xattr -dr com.apple.quarantine "$APP"; sleep 3
@@ -37,6 +38,8 @@ if [ "$T" = kurz ]; then
     [ -n "$PID" ] && lim 60 /usr/bin/vmmap --summary "$PID" 2>/dev/null | grep "Code Type"
     osascript -e "tell application \"$APP\" to quit" || pkill -TERM -f "$APP/Contents/MacOS/lumen"; sleep 8; pgrep -f "$APP/Contents/MacOS" > /dev/null && echo "laeuft noch" || echo "sauber beendet"
   done
+  [ "$T" = glas ] && { perl -e 'alarm shift; exec @ARGV' 1500 python3 -u "$HERE/mac_glas.py" --bin "$APP/Contents/MacOS/lumen" --out "$V/glas" --work "$PWD/glas-work/w"; echo "Ende: $?"; pkill -f "$APP/Contents/MacOS"
+    F=$(grep -cE "^FEHLER|^Traceback|^(Ende|codesign): [1-9]" "$V/protokoll.txt"); echo "Fehlerzeilen: $F"; [ "$F" = 0 ]; exit; }
   for L in ${KURZ_LANGS:-de en}; do
     h "Funktionen kurz $L"; perl -e 'alarm shift; exec @ARGV' 700 python3 -u "$HERE/verify.py" --bin "$APP/Contents/MacOS/lumen" --lang $L --out "$V/kurz-$L" --work "$PWD/kurz-work-$L" --only "Echte Websites,Lunera Lock,Neustart,Menuesprache,Fehlerkonsole"; echo "Ende: $?"; pkill -f "$APP/Contents/MacOS"; sleep 3
   done
@@ -44,7 +47,7 @@ if [ "$T" = kurz ]; then
   rm -rf "$V"/kurz-*/ohne-schatten "$V"/kurz-*/render-2x; exit 0
 fi
 pgrep -x vdisplay >/dev/null || bash "$HERE/display.sh"
-[ "$T" = einf ] && { . "$HERE/einf.sh"; exit 0; }
+[ "$T" = einf ] && { . "$HERE/einf.sh"; sleep 2; F=$(grep -cE "^FEHLER|^Traceback|^(Ende|[a-z][a-z]|codesign): [1-9]" "$V/protokoll.txt"); echo "Fehlerzeilen: $F"; [ "$F" = 0 ]; exit; }
 cat > winlist.swift <<'S'
 import CoreGraphics
 import Foundation
@@ -77,14 +80,14 @@ h "Gatekeeper-Zustand des Rechners"; spctl --status; sudo spctl --status --verbo
 
 funk() {
   for L in "$@"; do
-    h "Funktionen $L"; perl -e 'alarm shift; exec @ARGV' 1700 python3 -u "$HERE/verify.py" --bin "$APP/Contents/MacOS/lumen" --lang $L --out "$V/funktionen-$L" --work "$PWD/verify-work-$L"; echo "Ende: $?"; pkill -f "$APP/Contents/MacOS"; sleep 3
+    h "Funktionen $L"; perl -e 'alarm shift; exec @ARGV' 1700 python3 -u "$HERE/verify.py" --bin "$APP/Contents/MacOS/lumen" --lang $L --out "$V/funktionen-$L" --work "$PWD/verify-work-$L" ${NUR:+--only "$NUR"}; echo "Ende: $?"; pkill -f "$APP/Contents/MacOS"; sleep 3
   done
   ls "$HOME/Library/Logs/DiagnosticReports" 2>/dev/null
   rm -f "$V"/funktionen-*/druck.pdf; rm -rf "$V"/funktionen-*/ohne-schatten "$V"/funktionen-*/render-2x
 }
-if [ "$T" = de ] || [ "$T" = en ]; then
+if [ "$T" = de ] || [ "$T" = en ] || [ "$T" = vault ] || [ "$T" = rest ]; then
   mkdir -p mnt; hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$PWD/mnt" >/dev/null; ditto mnt/Lunera.app /Applications/Lunera.app; hdiutil detach mnt -quiet
-  APP=/Applications/Lunera.app; funk "$T"; exit 0
+  APP=/Applications/Lunera.app; [ "$T" = rest ] && { NUR="Echte Websites,PDF,Spaces,Einstellungen,uBlock,Lunera Lock,Neustart,Lock,Tastenkuerzel,Fensterknoepfe,Menueleiste,Fehlerkonsole"; T=de; }; [ "$T" = vault ] && { NUR="Echte Websites,Einstellungen,uBlock,Lunera Lock,Vault verdeckt,Neustart,Lock,Fehlerkonsole"; T=en; }; funk "$T"; exit 0
 fi
 
 h "Als Download markieren und oeffnen"

@@ -11,7 +11,7 @@ form-post-secure-to-insecure-warning-title = Avertissement de sécurité
 form-post-secure-to-insecure-warning-message =
     Les informations saisies sur cette page seront envoyées via une connexion non sécurisée et pourraient être lues par un tiers.
     
-    Voulez-vous vraiment envoyer ces informations ?
+    Veux-tu vraiment envoyer ces informations ?
 form-post-secure-to-insecure-warning-continue = Continuer
 
 ### en-US

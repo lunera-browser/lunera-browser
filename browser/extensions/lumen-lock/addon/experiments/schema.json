@@ -28,8 +28,163 @@
               "properties": { "id": { "type": "string" }, "data": { "type": "string" } }
             }
           },
-          { "name": "del", "type": "array", "items": { "type": "string" } }
+          { "name": "del", "type": "array", "items": { "type": "string" } },
+          { "name": "force", "type": "boolean", "optional": true }
         ]
+      },
+      {
+        "name": "changePassword",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "current", "type": "string" },
+          { "name": "next", "type": "string" }
+        ]
+      },
+      {
+        "name": "savedLoginCount",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "takeLogins",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "remove", "type": "boolean" }
+        ]
+      },
+      {
+        "name": "recoveryAccounts",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "setRecovery",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "password", "type": "string" },
+          { "name": "make", "type": "boolean" }
+        ]
+      },
+      {
+        "name": "recover",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "username", "type": "string" },
+          { "name": "code", "type": "string" },
+          { "name": "next", "type": "string" }
+        ]
+      },
+      {
+        "name": "printPage",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "frameAllowed",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "tabId", "type": "integer" },
+          { "name": "frameId", "type": "integer" }
+        ]
+      },
+      {
+        "name": "passwordChanged",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "meta",
+            "type": "object",
+            "properties": {
+              "salt": { "type": "string" },
+              "iterations": { "type": "integer" },
+              "protectedKey": { "type": "string" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "checkPassword",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "password", "type": "string" }]
+      },
+      {
+        "name": "lastUsed",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "lockOptions",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "setLockOptions",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "options",
+            "type": "object",
+            "properties": {
+              "screen": { "type": "boolean" },
+              "close": { "type": "boolean" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "siteIcon",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "url", "type": "string" }]
+      },
+      {
+        "name": "copySecret",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "value", "type": "string" }]
+      },
+      {
+        "name": "hasAccounts",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "dataUnreadable",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "confirmFill",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "tabId", "type": "integer" }, { "name": "text", "type": "string" }]
+      },
+      {
+        "name": "openAccountSettings",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "openPopup",
+        "type": "function",
+        "async": true,
+        "parameters": []
       },
       {
         "name": "unlock",
@@ -78,6 +233,15 @@
         "parameters": [
           { "name": "text", "type": "string" },
           { "name": "seconds", "type": "integer" }
+        ]
+      },
+      {
+        "name": "claimSave",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "tabId", "type": "integer" },
+          { "name": "submittedAt", "type": "number" }
         ]
       },
       {

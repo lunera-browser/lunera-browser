@@ -5,9 +5,9 @@
 moz-box-link-anchor =
     .title = Se abre en una pestaña nueva
 moz-box-item-reorder-handle =
-    .aria-label = Reordene el elemento con Ctrl+Mayús+Flecha arriba o Ctrl+Mayús+Flecha abajo
+    .aria-label = Reordena el elemento con Ctrl+Mayús+Flecha arriba o Ctrl+Mayús+Flecha abajo
 moz-box-item-reorder-handle-named =
-    .aria-label = Reordene { $item } con Ctrl+Mayús+Flecha arriba o Ctrl+Mayús+Flecha abajo
+    .aria-label = Reordena { $item } con Ctrl+Mayús+Flecha arriba o Ctrl+Mayús+Flecha abajo
 
 ### en-US
 

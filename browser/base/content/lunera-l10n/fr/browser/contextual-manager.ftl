@@ -19,13 +19,13 @@ contextual-manager-passwords-command-remove-all = Supprimer tous les mots de pas
 contextual-manager-passwords-command-options = Options
 contextual-manager-passwords-command-help = Aide
 contextual-manager-passwords-os-auth-dialog-caption = { -brand-full-name }
-contextual-manager-passwords-export-os-auth-dialog-message-win = Pour exporter vos mots de passe, saisissez vos identifiants de connexion Windows. Cela contribue à protéger la sécurité de vos comptes.
+contextual-manager-passwords-export-os-auth-dialog-message-win = Pour exporter tes mots de passe, saisis tes identifiants de connexion Windows. Cela contribue à protéger la sécurité de tes comptes.
 contextual-manager-passwords-export-os-auth-dialog-message-macosx = exporter les mots de passe enregistrés
-contextual-manager-passwords-reveal-password-os-auth-dialog-message-win = Pour afficher votre mot de passe, saisissez vos identifiants de connexion Windows. Cela contribue à protéger la sécurité de vos comptes.
+contextual-manager-passwords-reveal-password-os-auth-dialog-message-win = Pour afficher ton mot de passe, saisis tes identifiants de connexion Windows. Cela contribue à protéger la sécurité de tes comptes.
 contextual-manager-passwords-reveal-password-os-auth-dialog-message-macosx = afficher le mot de passe enregistré
-contextual-manager-passwords-edit-password-os-auth-dialog-message-win = Pour modifier votre mot de passe, saisissez vos identifiants de connexion Windows. Cela contribue à protéger la sécurité de vos comptes.
+contextual-manager-passwords-edit-password-os-auth-dialog-message-win = Pour modifier ton mot de passe, saisis tes identifiants de connexion Windows. Cela contribue à protéger la sécurité de tes comptes.
 contextual-manager-passwords-edit-password-os-auth-dialog-message-macosx = modifier le mot de passe enregistré
-contextual-manager-passwords-copy-password-os-auth-dialog-message-win = Pour copier votre mot de passe, saisissez vos identifiants de connexion Windows. Cela contribue à protéger la sécurité de vos comptes.
+contextual-manager-passwords-copy-password-os-auth-dialog-message-win = Pour copier ton mot de passe, saisis tes identifiants de connexion Windows. Cela contribue à protéger la sécurité de tes comptes.
 contextual-manager-passwords-copy-password-os-auth-dialog-message-macosx = copier le mot de passe enregistré
 contextual-manager-passwords-import-file-picker-title = Importer des mots de passe
 contextual-manager-passwords-import-file-picker-import-button = Importer
@@ -46,7 +46,7 @@ contextual-manager-passwords-import-detailed-report = Voir le rapport détaillé
 contextual-manager-passwords-import-success-button = Terminé
 contextual-manager-passwords-import-error-heading-and-message =
     .heading = Impossible d’importer les mots de passe
-    .message = Vérifiez que votre fichier contient une colonne pour les sites web, les noms d’utilisateur et les mots de passe.
+    .message = Vérifie que ton fichier contient une colonne pour les sites web, les noms d’utilisateur et les mots de passe.
 contextual-manager-passwords-import-error-button-try-again = Réessayer
 contextual-manager-passwords-import-error-button-cancel = Annuler
 contextual-manager-passwords-import-learn-more = En savoir plus sur l’importation de mots de passe
@@ -54,7 +54,7 @@ contextual-manager-passwords-export-success-heading =
     .heading = Mots de passe exportés
 contextual-manager-passwords-export-success-button = Terminé
 contextual-manager-export-passwords-dialog-title = Exporter les mots de passe dans un fichier ?
-contextual-manager-export-passwords-dialog-message = Après l’exportation, nous vous recommandons de supprimer le fichier pour que les autres personnes utilisant cet appareil ne puissent pas voir vos mots de passe.
+contextual-manager-export-passwords-dialog-message = Après l’exportation, nous te recommandons de supprimer le fichier pour que les autres personnes utilisant cet appareil ne puissent pas voir tes mots de passe.
 contextual-manager-export-passwords-dialog-confirm-button = Poursuivre l’exportation
 contextual-manager-passwords-export-file-picker-title = Exporter les mots de passe de { -brand-short-name }
 contextual-manager-passwords-export-file-picker-default-filename = mots-de-passe
@@ -81,13 +81,13 @@ contextual-manager-passwords-remove-all-confirm-button =
     }
 contextual-manager-passwords-remove-all-message =
     { $total ->
-        [1] Votre mot de passe enregistré dans { -brand-short-name } et les alertes de fuite seront supprimés. Cette action est irréversible.
+        [1] Ton mot de passe enregistré dans { -brand-short-name } et les alertes de fuite seront supprimés. Cette action est irréversible.
        *[other] Les mots de passe enregistrés dans { -brand-short-name } et les alertes de fuite seront supprimés. Cette action est irréversible.
     }
 contextual-manager-passwords-remove-all-message-sync =
     { $total ->
-        [1] Le mot de passe enregistré dans { -brand-short-name } sera supprimé de tous vos appareils synchronisés, ainsi que les alertes de fuite. Cette action est irréversible.
-       *[other] Tous les mots de passe enregistrés dans { -brand-short-name } seront supprimés de tous vos appareils synchronisés, ainsi que les alertes de fuite. Cette action est irréversible.
+        [1] Le mot de passe enregistré dans { -brand-short-name } sera supprimé de tous tes appareils synchronisés, ainsi que les alertes de fuite. Cette action est irréversible.
+       *[other] Tous les mots de passe enregistrés dans { -brand-short-name } seront supprimés de tous tes appareils synchronisés, ainsi que les alertes de fuite. Cette action est irréversible.
     }
 contextual-manager-passwords-origin-label = Site web
 contextual-manager-passwords-username-label = Nom d’utilisateur
@@ -129,16 +129,16 @@ contextual-manager-passwords-alert-list =
     .aria-label = Liste des alertes
 contextual-manager-passwords-breached-origin-heading-and-message =
     .heading = Changement de mot de passe recommandé
-    .message = Des mots de passe de ce site ont été signalés comme volés ou divulgués. Changez de mot de passe pour protéger votre compte.
+    .message = Des mots de passe de ce site ont été signalés comme volés ou divulgués. Change de mot de passe pour protéger ton compte.
 contextual-manager-passwords-breached-origin-link-message = Comment { -brand-product-name } a-t-il connaissance des fuites ?
 contextual-manager-passwords-change-password-button = Changer le mot de passe
 contextual-manager-passwords-vulnerable-password-heading-and-message =
     .heading = Changement de mot de passe recommandé
-    .message = Ce mot de passe est facile à deviner. Changez-le pour protéger votre compte.
+    .message = Ce mot de passe est facile à deviner. Change-le pour protéger ton compte.
 contextual-manager-passwords-vulnerable-password-link-message = Comment { -brand-product-name } repère-t-il les mots de passe faibles ?
 contextual-manager-passwords-no-username-heading-and-message =
-    .heading = Ajoutez un nom d’utilisateur
-    .message = Ajoutez-en un pour vous connecter plus vite.
+    .heading = Ajoute un nom d’utilisateur
+    .message = Ajoutes-en un pour te connecter plus vite.
 contextual-manager-passwords-add-username-button = Ajouter un nom d’utilisateur
 contextual-manager-passwords-create-label =
     .label = Ajouter un mot de passe
@@ -146,9 +146,9 @@ contextual-manager-passwords-update-label =
     .label = Mettre à jour le mot de passe
 contextual-manager-passwords-remove-label =
     .title = Supprimer le mot de passe
-contextual-manager-passwords-origin-tooltip = Saisissez l’adresse exacte à laquelle vous vous connecterez à ce site.
-contextual-manager-passwords-username-tooltip = Saisissez le nom d’utilisateur, l’adresse e-mail ou le numéro de compte que vous utilisez pour vous connecter.
-contextual-manager-passwords-password-tooltip-2 = Saisissez le mot de passe pour vous connecter à ce compte.
+contextual-manager-passwords-origin-tooltip = Saisis l’adresse exacte à laquelle tu te connecteras à ce site.
+contextual-manager-passwords-username-tooltip = Saisis le nom d’utilisateur, l’adresse e-mail ou le numéro de compte que tu utilises pour te connecter.
+contextual-manager-passwords-password-tooltip-2 = Saisis le mot de passe pour te connecter à ce compte.
 contextual-manager-passwords-list-label =
     .aria-label = Mots de passe
 contextual-manager-website-icon =
@@ -201,14 +201,14 @@ contextual-manager-hide-password-button =
     .title = Masquer le mot de passe
 contextual-manager-passwords-no-passwords-found-header =
     .heading = Aucun mot de passe trouvé
-contextual-manager-passwords-no-passwords-found-message-2 = Essayez un autre terme et relancez la recherche.
-contextual-manager-passwords-no-passwords-header-2 = Conservez vos mots de passe en lieu sûr
-contextual-manager-passwords-no-passwords-message = Tous les mots de passe sont chiffrés, et nous surveillons les fuites de données pour vous avertir si vous êtes concerné.
-contextual-manager-passwords-no-passwords-get-started-message = Ajoutez-les ici pour commencer.
+contextual-manager-passwords-no-passwords-found-message-2 = Essaie un autre terme et relance la recherche.
+contextual-manager-passwords-no-passwords-header-2 = Conserve tes mots de passe en lieu sûr
+contextual-manager-passwords-no-passwords-message = Tous les mots de passe sont chiffrés, et nous surveillons les fuites de données pour t’avertir si tu es concerné.
+contextual-manager-passwords-no-passwords-get-started-message = Ajoute-les ici pour commencer.
 contextual-manager-passwords-add-manually = Ajouter manuellement
 contextual-manager-passwords-discard-changes-heading-and-message =
     .heading = Fermer sans enregistrer ?
-    .message = Vos modifications ne seront pas enregistrées.
+    .message = Tes modifications ne seront pas enregistrées.
 contextual-manager-passwords-discard-changes-close-button = Fermer
 contextual-manager-passwords-discard-changes-go-back-button = Retour
 contextual-manager-passwords-remove-all-passwords-checkbox =
@@ -216,7 +216,7 @@ contextual-manager-passwords-remove-all-passwords-checkbox =
         [1] Oui, supprimer le mot de passe
        *[other] Oui, supprimer les mots de passe
     }
-contextual-manager-primary-password-reauth-header = Pour voir vos mots de passe enregistrés, saisissez votre mot de passe principal.
+contextual-manager-primary-password-reauth-header = Pour voir tes mots de passe enregistrés, saisis ton mot de passe principal.
 contextual-manager-primary-password-reauth-button = Saisir le mot de passe principal
 contextual-manager-primary-password-learn-more-link = En savoir plus
 

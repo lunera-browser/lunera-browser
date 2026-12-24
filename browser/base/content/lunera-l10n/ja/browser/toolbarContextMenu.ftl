@@ -28,9 +28,9 @@ toolbar-context-menu-reopen-closed-tabs =
         }
     .accesskey = o
 toolbar-context-turn-on-vertical-tabs =
-    .label = 垂直タブをオンにする
+    .label = タブを横に表示
 toolbar-context-turn-off-vertical-tabs =
-    .label = 垂直タブをオフにする
+    .label = タブを上に表示
 toolbar-context-customize-sidebar =
     .label = サイドバーをカスタマイズ
 toolbar-context-menu-manage-extension =

@@ -11,7 +11,7 @@ account-verify = Ověřit { $email }
 account-send-to-all-devices-titlecase = Odeslat do všech zařízení
 account-manage-devices-titlecase = Spravovat zařízení…
 account-send-tab-to-device-verify-status = Účet není ověřen
-account-send-tab-to-device-verify2 = Ověřte svůj účet
+account-send-tab-to-device-verify2 = Ověř svůj účet
 account-connection-title-2 = Účet
 account-connection-connected-with = Tento počítač je nyní propojen se zařízením { $deviceName }.
 account-connection-connected-with-noname = Tento počítač je nyní propojen s novým zařízením.
@@ -28,9 +28,9 @@ account-multiple-tabs-arriving-from-single-device =
     }
 account-multiple-tabs-arriving-from-multiple-devices =
     { $tabCount ->
-        [one] Z vašich připojených zařízení dorazil { $tabCount } panel
-        [few] Z vašich připojených zařízení dorazily { $tabCount } panely
-       *[other] Z vašich připojených zařízení dorazilo { $tabCount } panelů
+        [one] Z tvých připojených zařízení dorazil { $tabCount } panel
+        [few] Z tvých připojených zařízení dorazily { $tabCount } panely
+       *[other] Z tvých připojených zařízení dorazilo { $tabCount } panelů
     }
 account-multiple-tabs-arriving-from-unknown-device =
     { $tabCount ->

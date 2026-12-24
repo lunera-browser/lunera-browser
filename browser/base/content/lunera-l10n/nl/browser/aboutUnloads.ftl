@@ -9,7 +9,7 @@ about-unloads-intro =
     wanneer het beschikbare systeemgeheugen laag is. Welk tabblad als volgende wordt ontladen,
     wordt bepaald op basis van meerdere kenmerken. Deze pagina toont hoe
     { -brand-short-name } tabbladen prioriteert en welk tabblad wordt ontladen
-    wanneer het ontladen wordt geactiveerd. U kunt dit handmatig activeren
+    wanneer het ontladen wordt geactiveerd. Je kunt dit handmatig activeren
     door op de onderstaande knop <em>Ontladen</em> te klikken.
 about-unloads-learn-more =
     Zie <a data-l10n-name="doc-link">Tab Unloading</a> voor meer informatie over

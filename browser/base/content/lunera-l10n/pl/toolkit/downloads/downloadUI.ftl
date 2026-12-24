@@ -29,11 +29,11 @@ download-ui-confirm-offline-cancel-downloads =
 download-ui-dont-go-offline-button = Pozostań online
 download-ui-confirm-leave-private-browsing-windows-cancel-downloads =
     { $downloadsCount ->
-        [1] Zamknięcie teraz wszystkich okien incognito spowoduje anulowanie 1 pobierania. Czy na pewno opuścić tryb incognito?
-        [few] Zamknięcie teraz wszystkich okien incognito spowoduje anulowanie { $downloadsCount } pobierań. Czy na pewno opuścić tryb incognito?
-       *[many] Zamknięcie teraz wszystkich okien incognito spowoduje anulowanie { $downloadsCount } pobierań. Czy na pewno opuścić tryb incognito?
+        [1] Zamknięcie teraz wszystkich okien prywatnych spowoduje anulowanie 1 pobierania. Czy na pewno opuścić tryb prywatny?
+        [few] Zamknięcie teraz wszystkich okien prywatnych spowoduje anulowanie { $downloadsCount } pobierań. Czy na pewno opuścić tryb prywatny?
+       *[many] Zamknięcie teraz wszystkich okien prywatnych spowoduje anulowanie { $downloadsCount } pobierań. Czy na pewno opuścić tryb prywatny?
     }
-download-ui-dont-leave-private-browsing-button = Pozostań w trybie incognito
+download-ui-dont-leave-private-browsing-button = Pozostań w trybie prywatnym
 download-ui-cancel-downloads-ok =
     { $downloadsCount ->
         [1] Anuluj 1 pobieranie

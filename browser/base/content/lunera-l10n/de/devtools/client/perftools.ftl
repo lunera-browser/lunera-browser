@@ -5,7 +5,7 @@
 perftools-intro-title = Profiler-Einstellungen
 perftools-intro-description =
     Aufzeichnungen öffnen profiler.firefox.com in einem neuen Tab. Alle Daten werden
-    lokal gespeichert, Sie können sie aber zum Teilen hochladen.
+    lokal gespeichert, du kannst sie aber zum Teilen hochladen.
 perftools-heading-settings = Alle Einstellungen
 perftools-heading-buffer = Puffer-Einstellungen
 perftools-heading-features = Funktionen
@@ -16,10 +16,10 @@ perftools-heading-threads-jvm = JVM-Threads
 perftools-heading-local-build = Lokaler Build
 perftools-description-intro =
     Aufzeichnungen öffnen <a>profiler.firefox.com</a> in einem neuen Tab. Alle Daten werden
-    lokal gespeichert, Sie können sie aber zum Teilen hochladen.
+    lokal gespeichert, du kannst sie aber zum Teilen hochladen.
 perftools-description-local-build =
-    Wenn Sie einen Build analysieren, den Sie selbst auf diesem Computer
-    kompiliert haben, fügen Sie bitte das objdir Ihres Builds zur folgenden Liste
+    Wenn du einen Build analysierst, den du selbst auf diesem Computer
+    kompiliert hast, füge bitte das objdir deines Builds zur folgenden Liste
     hinzu, damit darin nach Symbolinformationen gesucht werden kann.
 perftools-pick-local-build-directory = Build-Verzeichnis auswählen
 perftools-range-interval-label = Abtastintervall:

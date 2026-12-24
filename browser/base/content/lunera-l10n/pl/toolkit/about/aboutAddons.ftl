@@ -50,17 +50,17 @@ detail-update-automatic =
 detail-update-manual =
     .label = Wyłączone
     .tooltiptext = Nie instaluj aktualizacji automatycznie
-detail-private-browsing-label = Działanie w oknach incognito
-detail-private-disallowed-label = Niedozwolone w oknach incognito
-detail-private-disallowed-description2 = To rozszerzenie nie działa w trybie incognito. <a data-l10n-name="learn-more">Więcej informacji</a>
-detail-private-required-label = Wymaga dostępu do okien incognito
-detail-private-required-description2 = To rozszerzenie ma dostęp do działań w sieci w trybie incognito. <a data-l10n-name="learn-more">Więcej informacji</a>
+detail-private-browsing-label = Działanie w oknach prywatnych
+detail-private-disallowed-label = Niedozwolone w oknach prywatnych
+detail-private-disallowed-description2 = To rozszerzenie nie działa w trybie prywatnym. <a data-l10n-name="learn-more">Więcej informacji</a>
+detail-private-required-label = Wymaga dostępu do okien prywatnych
+detail-private-required-description2 = To rozszerzenie ma dostęp do działań w sieci w trybie prywatnym. <a data-l10n-name="learn-more">Więcej informacji</a>
 detail-private-browsing-on =
     .label = Zezwól
-    .tooltiptext = Włącz w trybie incognito
+    .tooltiptext = Włącz w trybie prywatnym
 detail-private-browsing-off =
     .label = Nie zezwalaj
-    .tooltiptext = Wyłącz w trybie incognito
+    .tooltiptext = Wyłącz w trybie prywatnym
 detail-home =
     .label = Strona domowa
 detail-home-value =
@@ -108,10 +108,10 @@ legacy-extensions =
     .value = Przestarzałe rozszerzenia
 legacy-extensions-description = Te rozszerzenia nie spełniają obecnych standardów programu { -brand-short-name }, więc zostały dezaktywowane. <label data-l10n-name="legacy-learn-more">Więcej o zmianach w dodatkach</label>
 private-browsing-description2 =
-    { -brand-short-name } zmienia sposób działania rozszerzeń w trybie incognito. Nowo dodawane rozszerzenia
-    domyślnie nie będą działać w oknach incognito. Bez zezwolenia w ustawieniach
-    rozszerzenie nie będzie działać w trybie incognito ani nie będzie mieć dostępu do działań w sieci
-    w tym trybie. Ta zmiana chroni prywatność przeglądania w trybie incognito.
+    { -brand-short-name } zmienia sposób działania rozszerzeń w trybie prywatnym. Nowo dodawane rozszerzenia
+    domyślnie nie będą działać w oknach prywatnych. Bez zezwolenia w ustawieniach
+    rozszerzenie nie będzie działać w trybie prywatnym ani nie będzie mieć dostępu do działań w sieci
+    w tym trybie. Ta zmiana chroni prywatność przeglądania w trybie prywatnym.
     <label data-l10n-name="private-browsing-learn-more">Jak zarządzać ustawieniami rozszerzeń</label>
 aboutaddons-sidebar =
     .heading = Dodatki
@@ -292,8 +292,8 @@ install-update-button = Zaktualizuj
 addon-detail-group-label-updates =
     .aria-label = { addon-detail-updates-label }
 addon-badge-private-browsing-allowed3 =
-    .title = Dozwolone w oknach incognito
-addon-detail-private-browsing-help = Po zezwoleniu rozszerzenie będzie mieć dostęp do działań w sieci w trybie incognito. <a data-l10n-name="learn-more">Więcej informacji</a>
+    .title = Dozwolone w oknach prywatnych
+addon-detail-private-browsing-help = Po zezwoleniu rozszerzenie będzie mieć dostęp do działań w sieci w trybie prywatnym. <a data-l10n-name="learn-more">Więcej informacji</a>
 addon-detail-private-browsing-allow = Zezwól
 addon-detail-private-browsing-disallow = Nie zezwalaj
 addon-detail-group-label-private-browsing =

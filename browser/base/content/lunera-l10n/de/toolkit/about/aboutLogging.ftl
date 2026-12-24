@@ -9,7 +9,7 @@ about-logging-new-log-file = Neue Protokolldatei:
 about-logging-currently-enabled-log-modules = Derzeit aktivierte Protokollmodule:
 about-logging-log-tutorial =
     Unter <a data-l10n-name="logging">HTTP-Protokollierung</a>
-    finden Sie eine Anleitung zur Verwendung dieses Werkzeugs.
+    findest du eine Anleitung zur Verwendung dieses Werkzeugs.
 about-logging-open-log-file-dir = Verzeichnis öffnen
 about-logging-set-log-file = Protokolldatei festlegen
 about-logging-set-log-modules = Protokollmodule festlegen
@@ -63,7 +63,7 @@ about-logging-configuration-url-ignored = Konfigurations-URL ignoriert
 about-logging-file-and-profiler-override = Dateiausgabe und Überschreiben der Profiler-Optionen sind nicht gleichzeitig möglich
 about-logging-unknown-error = Ein Fehler ist aufgetreten: { $errorText }
 about-logging-configured-via-url = Option über URL konfiguriert
-about-logging-upload-question = Die Profildaten wurden erfasst. Möchten Sie sie speichern oder hochladen?
+about-logging-upload-question = Die Profildaten wurden erfasst. Möchtest du sie speichern oder hochladen?
 about-logging-save-button = Speichern
 about-logging-upload-button = Hochladen
 about-logging-saved = Gespeichert unter { $path }
@@ -79,7 +79,7 @@ about-logging-no-uploaded-profiles = Es wurden noch keine Profile hochgeladen.
 about-logging-delete-uploaded-profile = Löschen
 about-logging-view-uploaded-profile = Profil ansehen
 about-logging-delete-profile-confirm-title = Profil löschen
-about-logging-delete-profile-confirm = Möchten Sie das Profil „{ $profileName }“ wirklich löschen? Dies kann nicht rückgängig gemacht werden.
+about-logging-delete-profile-confirm = Möchtest du das Profil „{ $profileName }“ wirklich löschen? Dies kann nicht rückgängig gemacht werden.
 about-logging-deleting-profile = Wird gelöscht…
 
 ### en-US

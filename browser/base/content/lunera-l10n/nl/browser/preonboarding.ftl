@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 preonboarding-title = Welkom bij { -brand-product-name }
-preonboarding-subtitle = Door verder te gaan, gaat u akkoord met de Gebruiksvoorwaarden van { -brand-product-name } en onze Privacyverklaring. Om de browser te helpen verbeteren, verzendt { -brand-product-name } diagnostische en interactiegegevens naar { -vendor-short-name }.
+preonboarding-subtitle = Door verder te gaan, ga je akkoord met de Gebruiksvoorwaarden van { -brand-product-name } en onze Privacyverklaring. Om de browser te helpen verbeteren, verzendt { -brand-product-name } diagnostische en interactiegegevens naar { -vendor-short-name }.
 preonboarding-primary-cta = Bevestigen en doorgaan
 preonboarding-primary-cta-v2 = Doorgaan
 preonboarding-manage-and-read-header = Instellingen voor gegevensverzameling beheren en onze Gebruiksvoorwaarden en Privacyverklaring lezen
@@ -17,7 +17,7 @@ preonboarding-privacy-notice-header-button-title-b = Privacyverklaring van { -br
 preonboarding-privacy-notice-header-button-title-b-v2 = Privacyverklaring
 preonboarding-header-button-description = Meer lezen
 preonboarding-checklist-interaction-data-label = Technische en interactiegegevens naar { -vendor-short-name } verzenden
-preonboarding-checklist-interaction-data-description = Gegevens over uw apparaat, hardwareconfiguratie en hoe u { -brand-product-name } gebruikt, helpen de functies, prestaties en stabiliteit voor gebruikers overal te verbeteren.
+preonboarding-checklist-interaction-data-description = Gegevens over je apparaat, hardwareconfiguratie en hoe je { -brand-product-name } gebruikt, helpen de functies, prestaties en stabiliteit voor gebruikers overal te verbeteren.
 preonboarding-checklist-crash-reports-label = Crashrapporten automatisch verzenden
 preonboarding-checklist-crash-reports-description = Met crashrapporten kunnen we problemen met de browser onderzoeken en oplossen. Rapporten kunnen persoonlijke of gevoelige gegevens bevatten.
 

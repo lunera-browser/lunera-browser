@@ -50,17 +50,17 @@ detail-update-automatic =
 detail-update-manual =
     .label = オフ
     .tooltiptext = 更新を自動でインストールしません
-detail-private-browsing-label = シークレットウィンドウでの実行
-detail-private-disallowed-label = シークレットウィンドウでは使用不可
-detail-private-disallowed-description2 = この拡張機能はシークレットモードでは動作しません。<a data-l10n-name="learn-more">詳細</a>
-detail-private-required-label = シークレットウィンドウへのアクセスが必要
-detail-private-required-description2 = この拡張機能は、シークレットモードでのオンライン上の行動にアクセスできます。<a data-l10n-name="learn-more">詳細</a>
+detail-private-browsing-label = プライベートウィンドウでの実行
+detail-private-disallowed-label = プライベートウィンドウでは使用不可
+detail-private-disallowed-description2 = この拡張機能はプライベートモードでは動作しません。<a data-l10n-name="learn-more">詳細</a>
+detail-private-required-label = プライベートウィンドウへのアクセスが必要
+detail-private-required-description2 = この拡張機能は、プライベートモードでのオンライン上の行動にアクセスできます。<a data-l10n-name="learn-more">詳細</a>
 detail-private-browsing-on =
     .label = 許可する
-    .tooltiptext = シークレットモードで有効にします
+    .tooltiptext = プライベートモードで有効にします
 detail-private-browsing-off =
     .label = 許可しない
-    .tooltiptext = シークレットモードで無効にします
+    .tooltiptext = プライベートモードで無効にします
 detail-home =
     .label = ホームページ
 detail-home-value =
@@ -108,10 +108,10 @@ legacy-extensions =
     .value = 旧式の拡張機能
 legacy-extensions-description = これらの拡張機能は現在の { -brand-short-name } の基準を満たしていないため、無効になっています。<label data-l10n-name="legacy-learn-more">アドオンの変更点の詳細</label>
 private-browsing-description2 =
-    { -brand-short-name } では、シークレットモードでの拡張機能の扱いが変わります。新しく
-    { -brand-short-name } に追加した拡張機能は、既定ではシークレットウィンドウで動作しません。設定で許可しない限り、
-    拡張機能はシークレットモードでは動作せず、そこでのオンライン上の行動にも
-    アクセスできません。この変更は、シークレットモードのプライバシーを守るためのものです。
+    { -brand-short-name } では、プライベートモードでの拡張機能の扱いが変わります。新しく
+    { -brand-short-name } に追加した拡張機能は、既定ではプライベートウィンドウで動作しません。設定で許可しない限り、
+    拡張機能はプライベートモードでは動作せず、そこでのオンライン上の行動にも
+    アクセスできません。この変更は、プライベートモードのプライバシーを守るためのものです。
     <label data-l10n-name="private-browsing-learn-more">拡張機能の設定の管理方法</label>
 aboutaddons-sidebar =
     .heading = アドオン
@@ -290,8 +290,8 @@ install-update-button = 更新
 addon-detail-group-label-updates =
     .aria-label = { addon-detail-updates-label }
 addon-badge-private-browsing-allowed3 =
-    .title = シークレットウィンドウで許可
-addon-detail-private-browsing-help = 許可すると、この拡張機能はシークレットモードでのオンライン上の行動にアクセスできます。<a data-l10n-name="learn-more">詳細</a>
+    .title = プライベートウィンドウで許可
+addon-detail-private-browsing-help = 許可すると、この拡張機能はプライベートモードでのオンライン上の行動にアクセスできます。<a data-l10n-name="learn-more">詳細</a>
 addon-detail-private-browsing-allow = 許可する
 addon-detail-private-browsing-disallow = 許可しない
 addon-detail-group-label-private-browsing =

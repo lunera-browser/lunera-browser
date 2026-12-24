@@ -88,7 +88,7 @@ downloads-details =
     .title = Szczegóły pobierania
 downloads-private-browsing-details =
     .title = Pliki zostają na urządzeniu
-downloads-private-browsing-message = Każdy, kto używa tego urządzenia, może zobaczyć pobrane pliki, nawet po zamknięciu wszystkich okien incognito.
+downloads-private-browsing-message = Każdy, kto używa tego urządzenia, może zobaczyć pobrane pliki, nawet po zamknięciu wszystkich okien prywatnych.
 downloads-private-browsing-delete-button =
     .label = Usuwaj pliki automatycznie
     .accesskey = U
@@ -117,7 +117,7 @@ downloads-error-extension = Nie można zapisać pobieranego pliku, ponieważ blo
 downloads-error-generic =
     Nie można zapisać pobieranego pliku, ponieważ wystąpił nieznany błąd.
     
-    Proszę spróbować ponownie.
+    Spróbuj ponownie.
 
 ### en-US
 

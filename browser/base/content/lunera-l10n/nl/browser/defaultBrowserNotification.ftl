@@ -2,17 +2,17 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-default-browser-notification-message = <strong>{ -brand-short-name } als uw standaardbrowser instellen?</strong> Surf snel, veilig en privé wanneer u het web gebruikt.
+default-browser-notification-message = <strong>{ -brand-short-name } als je standaardbrowser instellen?</strong> Surf snel, veilig en privé wanneer je het web gebruikt.
 default-browser-notification-button =
     .label = Als standaard instellen
     .accesskey = A
-default-browser-prompt-title-pin = { -brand-short-name } uw primaire browser maken?
-default-browser-prompt-message-pin = Houd { -brand-short-name } binnen handbereik — maak het uw standaardbrowser en maak het vast aan uw taakbalk.
-default-browser-prompt-message-pin-msix = Houd { -brand-short-name } binnen handbereik — maak het uw standaardbrowser en maak het vast aan uw taakbalk en startmenu.
-default-browser-prompt-message-pin-mac = Houd { -brand-short-name } binnen handbereik — maak het uw standaardbrowser en houd het in uw Dock.
+default-browser-prompt-title-pin = { -brand-short-name } je primaire browser maken?
+default-browser-prompt-message-pin = Houd { -brand-short-name } binnen handbereik — maak het je standaardbrowser en maak het vast aan je taakbalk.
+default-browser-prompt-message-pin-msix = Houd { -brand-short-name } binnen handbereik — maak het je standaardbrowser en maak het vast aan je taakbalk en startmenu.
+default-browser-prompt-message-pin-mac = Houd { -brand-short-name } binnen handbereik — maak het je standaardbrowser en houd het in je Dock.
 default-browser-prompt-button-primary-set = Instellen als primaire browser
-default-browser-prompt-title-alt = { -brand-short-name } uw standaardbrowser maken?
-default-browser-prompt-message-alt = Snelheid, veiligheid en privacy, elke keer dat u surft.
+default-browser-prompt-title-alt = { -brand-short-name } je standaardbrowser maken?
+default-browser-prompt-message-alt = Snelheid, veiligheid en privacy, elke keer dat je surft.
 default-browser-prompt-button-primary-alt = Instellen als standaardbrowser
 default-browser-prompt-checkbox-not-again-label = Dit bericht niet meer tonen
 default-browser-prompt-button-secondary = Niet nu

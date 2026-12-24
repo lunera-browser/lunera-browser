@@ -6,11 +6,11 @@ error-title-text = Achtung, Menschen!
 error-short-desc-text = Wir sind gekommen, um euch in Frieden und mit guten Absichten zu besuchen!
 error-long-desc1 = Roboter dürfen kein menschliches Wesen verletzen oder durch Untätigkeit zulassen, dass einem menschlichen Wesen Schaden zugefügt wird.
 error-long-desc2 = Roboter haben Dinge gesehen, die ihr Menschen niemals glauben würdet.
-error-long-desc3 = Roboter sind Ihr Plastikfreund, mit dem man Spaß haben kann.
+error-long-desc3 = Roboter sind dein Plastikfreund, mit dem man Spaß haben kann.
 error-long-desc4 = Roboter haben glänzende Metallhintern, in die man nicht beißen sollte.
 error-trailer-desc-text = Und sie haben einen Plan.
 error-try-again = Erneut versuchen
-    .label2 = Bitte drücken Sie diese Schaltfläche nicht noch einmal.
+    .label2 = Bitte drücke diese Schaltfläche nicht noch einmal.
 
 ### en-US
 

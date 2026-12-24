@@ -23,10 +23,10 @@ password-manager-password-password-button-allow =
 password-manager-update-password-button-deny =
     .label = Ne pas mettre à jour
     .accesskey = N
-primary-password-prompt-message = Veuillez saisir votre mot de passe principal.
+primary-password-prompt-message = Saisis ton mot de passe principal.
 password-manager-no-username-placeholder = Aucun nom d’utilisateur
 password-manager-confirm-password-change = Confirmer le changement de mot de passe
-password-manager-select-username = Choisissez l’identifiant à mettre à jour :
+password-manager-select-username = Choisis l’identifiant à mettre à jour :
 
 ### en-US
 

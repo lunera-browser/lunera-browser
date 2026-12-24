@@ -3,8 +3,8 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 toolbar-drop-on-home-title = Startseite festlegen
-toolbar-drop-on-home-msg = Soll dieses Dokument Ihre neue Startseite werden?
-toolbar-drop-on-home-msg-multiple = Sollen diese Dokumente Ihre neuen Startseiten werden?
+toolbar-drop-on-home-msg = Soll dieses Dokument deine neue Startseite werden?
+toolbar-drop-on-home-msg-multiple = Sollen diese Dokumente deine neuen Startseiten werden?
 
 ### en-US
 

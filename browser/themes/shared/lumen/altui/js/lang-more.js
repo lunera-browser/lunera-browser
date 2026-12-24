@@ -47,7 +47,7 @@ export const MORE = {
  },
  "There is no Lunera account on this PC yet. Create one.": {
   "nl": "Er is nog geen Lunera-account op deze pc. Maak er een aan.",
-  "fr": "Il n’existe pas encore de compte Lunera sur ce PC. Créez-en un.",
+  "fr": "Il n’existe pas encore de compte Lunera sur ce PC. Crée-en un.",
   "es": "Todavía no hay ninguna cuenta de Lunera en este PC. Cree una.",
   "ja": "この PC にはまだ Lunera アカウントがありません。作成してください。",
   "pl": "Na tym komputerze nie ma jeszcze konta Lunera. Należy je utworzyć.",
@@ -109,22 +109,22 @@ export const MORE = {
   "cs": "Nastavení"
  },
  "The current state is backed up first, so you can always go back.": {
-  "nl": "Eerst wordt een back-up van de huidige toestand gemaakt, zodat u altijd terug kunt.",
-  "fr": "L’état actuel est d’abord sauvegardé, vous pouvez donc toujours revenir en arrière.",
-  "es": "Antes se guarda una copia del estado actual, así siempre puede volver atrás.",
+  "nl": "Eerst wordt een back-up van de huidige toestand gemaakt, zodat je altijd terug kunt.",
+  "fr": "L’état actuel est d’abord sauvegardé, tu peux donc toujours revenir en arrière.",
+  "es": "Antes se guarda una copia del estado actual, así siempre puedes volver atrás.",
   "ja": "先に現在の状態がバックアップされるので、いつでも元に戻せます。",
   "pl": "Najpierw powstaje kopia bieżącego stanu, więc zawsze można wrócić.",
   "zh": "当前状态会先备份，因此随时可以恢复。",
-  "cs": "Současný stav se nejprve zazálohuje, takže se můžete kdykoli vrátit."
+  "cs": "Současný stav se nejprve zazálohuje, takže se můžeš kdykoli vrátit."
  },
  "These are the default shortcuts. You can set your own on a separate page.": {
-  "nl": "Dit zijn de standaardsneltoetsen. Op een aparte pagina kunt u uw eigen sneltoetsen instellen.",
-  "fr": "Voici les raccourcis par défaut. Vous pouvez définir les vôtres sur une page séparée.",
-  "es": "Estos son los atajos predeterminados. Puede definir los suyos en una página aparte.",
+  "nl": "Dit zijn de standaardsneltoetsen. Op een aparte pagina kun je je eigen sneltoetsen instellen.",
+  "fr": "Voici les raccourcis par défaut. Tu peux définir les tiens sur une page séparée.",
+  "es": "Estos son los atajos predeterminados. Puedes definir los tuyos en una página aparte.",
   "ja": "これらは標準のショートカットです。独自の割り当ては別のページで設定できます。",
   "pl": "To domyślne skróty. Własne można ustawić na osobnej stronie.",
   "zh": "这些是默认快捷键。可以在单独的页面上设置自己的快捷键。",
-  "cs": "Toto jsou výchozí zkratky. Vlastní si můžete nastavit na samostatné stránce."
+  "cs": "Toto jsou výchozí zkratky. Vlastní si můžeš nastavit na samostatné stránce."
  },
  "Customize shortcuts …": {
   "nl": "Sneltoetsen aanpassen …",
@@ -145,13 +145,13 @@ export const MORE = {
   "cs": "Nahoře, dole nebo v postranní liště se všemi tlačítky. V postranní liště sahá stránka až k hornímu okraji a zadávací pole se vznáší uprostřed nad stránkou."
  },
  "Pages on the internet are always loaded encrypted. If that fails, Lunera warns you. On your home network (e.g. your router), http stays allowed.": {
-  "nl": "Pagina’s op internet worden altijd versleuteld geladen. Lukt dat niet, dan waarschuwt Lunera. In uw thuisnetwerk (bijv. router) blijft http toegestaan.",
-  "fr": "Les pages sur Internet sont toujours chargées de façon chiffrée. En cas d’échec, Lunera vous avertit. Sur votre réseau domestique (p. ex. le routeur), http reste autorisé.",
-  "es": "Las páginas de Internet se cargan siempre cifradas. Si no es posible, Lunera le avisa. En su red doméstica (p. ej., el router) se sigue permitiendo http.",
+  "nl": "Pagina’s op internet worden altijd versleuteld geladen. Lukt dat niet, dan waarschuwt Lunera. In je thuisnetwerk (bijv. router) blijft http toegestaan.",
+  "fr": "Les pages sur Internet sont toujours chargées de façon chiffrée. En cas d’échec, Lunera t’avertit. Sur ton réseau domestique (p. ex. le routeur), http reste autorisé.",
+  "es": "Las páginas de Internet se cargan siempre cifradas. Si no es posible, Lunera te avisa. En tu red doméstica (p. ej., el router) se sigue permitiendo http.",
   "ja": "インターネット上のページは常に暗号化して読み込みます。できない場合は Lunera が警告します。ホームネットワーク（ルーターなど）では http を引き続き使用できます。",
   "pl": "Strony w internecie są zawsze wczytywane z szyfrowaniem. Jeśli to się nie uda, Lunera ostrzega. W sieci domowej (np. router) http pozostaje dozwolone.",
   "zh": "互联网上的页面始终以加密方式加载。如果无法加密，Lunera 会发出警告。在家庭网络中（例如路由器）仍允许使用 http。",
-  "cs": "Stránky na internetu se vždy načítají šifrovaně. Pokud to nejde, Lunera vás upozorní. V domácí síti (např. router) zůstává http povoleno."
+  "cs": "Stránky na internetu se vždy načítají šifrovaně. Pokud to nejde, Lunera tě upozorní. V domácí síti (např. router) zůstává http povoleno."
  },
  "Warn about suspicious pages": {
   "nl": "Waarschuwen bij verdachte pagina’s",
@@ -163,13 +163,13 @@ export const MORE = {
   "cs": "Upozorňovat na podezřelé stránky"
  },
  "Lunera checks addresses on your device against a warning list and warns about known dangers. No addresses are sent to third parties.": {
-  "nl": "Lunera vergelijkt adressen op uw apparaat met een waarschuwingslijst en waarschuwt voor bekende gevaren. Er worden geen adressen naar derden gestuurd.",
-  "fr": "Lunera compare les adresses sur votre appareil avec une liste d’alerte et signale les dangers connus. Aucune adresse n’est envoyée à des tiers.",
-  "es": "Lunera compara las direcciones en su dispositivo con una lista de advertencias y avisa de peligros conocidos. No se envían direcciones a terceros.",
+  "nl": "Lunera vergelijkt adressen op je apparaat met een waarschuwingslijst en waarschuwt voor bekende gevaren. Er worden geen adressen naar derden gestuurd.",
+  "fr": "Lunera compare les adresses sur ton appareil avec une liste d’alerte et signale les dangers connus. Aucune adresse n’est envoyée à des tiers.",
+  "es": "Lunera compara las direcciones en tu dispositivo con una lista de advertencias y avisa de peligros conocidos. No se envían direcciones a terceros.",
   "ja": "Lunera は端末上でアドレスを警告リストと照合し、既知の危険を知らせます。アドレスが第三者に送信されることはありません。",
   "pl": "Lunera porównuje adresy na urządzeniu z listą ostrzeżeń i ostrzega przed znanymi zagrożeniami. Adresy nie są wysyłane do osób trzecich.",
   "zh": "Lunera 在您的设备上将网址与警告列表进行比对，并对已知危险发出警告。网址不会发送给第三方。",
-  "cs": "Lunera porovnává adresy ve vašem zařízení se seznamem varování a upozorňuje na známá nebezpečí. Žádné adresy se neposílají třetím stranám."
+  "cs": "Lunera porovnává adresy v tvém zařízení se seznamem varování a upozorňuje na známá nebezpečí. Žádné adresy se neposílají třetím stranám."
  },
  "Link preview": {
   "nl": "Linkvoorbeeld",
@@ -182,7 +182,7 @@ export const MORE = {
  },
  "Point at a link briefly: a small preview with title and address appears.": {
   "nl": "Wijs even naar een link: er verschijnt een klein voorbeeld met titel en adres.",
-  "fr": "Pointez brièvement un lien : un petit aperçu avec le titre et l’adresse apparaît.",
+  "fr": "Pointe brièvement un lien : un petit aperçu avec le titre et l’adresse apparaît.",
   "es": "Señale un enlace un momento: aparece una pequeña vista previa con el título y la dirección.",
   "ja": "リンクにしばらくポインターを合わせると、タイトルとアドレスの小さなプレビューが表示されます。",
   "pl": "Po krótkim wskazaniu linku pojawia się mały podgląd z tytułem i adresem.",
@@ -200,12 +200,12 @@ export const MORE = {
  },
  "Hold the left mouse button on a free spot of the bars or on the edge around the page and drag. The tab list stays free for sorting tabs.": {
   "nl": "Houd de linkermuisknop ingedrukt op een vrije plek van de balken of op de rand rond de pagina en sleep. De tabbladlijst blijft vrij voor het sorteren van tabbladen.",
-  "fr": "Maintenez le bouton gauche de la souris sur un espace libre des barres ou sur le bord autour de la page, puis faites glisser. La liste des onglets reste réservée au tri des onglets.",
+  "fr": "Maintiens le bouton gauche de la souris sur un espace libre des barres ou sur le bord autour de la page, puis fais glisser. La liste des onglets reste réservée au tri des onglets.",
   "es": "Mantenga pulsado el botón izquierdo del ratón en un hueco libre de las barras o en el borde alrededor de la página y arrastre. La lista de pestañas queda libre para ordenar las pestañas.",
   "ja": "バーの空いている場所、またはページ周囲の縁でマウスの左ボタンを押したままドラッグします。タブの一覧はタブの並べ替え用のままです。",
   "pl": "Przytrzymaj lewy przycisk myszy na wolnym miejscu pasków lub na krawędzi wokół strony i przeciągnij. Lista kart pozostaje wolna do sortowania kart.",
   "zh": "在工具栏的空白处或页面周围的边缘按住鼠标左键并拖动。标签页列表仍用于排列标签页。",
-  "cs": "Podržte levé tlačítko myši na volném místě lišt nebo na okraji kolem stránky a táhněte. Seznam panelů zůstává volný pro řazení panelů."
+  "cs": "Podrž levé tlačítko myši na volném místě lišt nebo na okraji kolem stránky a táhni. Seznam panelů zůstává volný pro řazení panelů."
  },
  "Set up Lunera": {
   "nl": "Lunera instellen",
@@ -254,12 +254,12 @@ export const MORE = {
  },
  "Hold Ctrl, click anywhere in the window and drag to move the whole window.": {
   "nl": "Houd Ctrl ingedrukt, klik ergens in het venster en sleep om het hele venster te verplaatsen.",
-  "fr": "Maintenez Ctrl, cliquez n’importe où dans la fenêtre et faites glisser pour déplacer toute la fenêtre.",
-  "es": "Mantenga pulsada la tecla Ctrl, haga clic en cualquier punto de la ventana y arrastre para mover toda la ventana.",
+  "fr": "Maintiens Ctrl, clique n’importe où dans la fenêtre et fais glisser pour déplacer toute la fenêtre.",
+  "es": "Mantén pulsada la tecla Ctrl, haz clic en cualquier punto de la ventana y arrastra para mover toda la ventana.",
   "ja": "Ctrl を押したままウィンドウ内の任意の場所をクリックしてドラッグすると、ウィンドウ全体を移動できます。",
   "pl": "Przytrzymaj Ctrl, kliknij w dowolnym miejscu okna i przeciągnij, aby przesunąć całe okno.",
   "zh": "按住 Ctrl，在窗口任意位置点击并拖动，即可移动整个窗口。",
-  "cs": "Podržte Ctrl, klikněte kamkoli do okna a tažením přesuňte celé okno."
+  "cs": "Podrž Ctrl, klikni kamkoli do okna a tažením přesuň celé okno."
  },
  "Unused tabs sleep after just 5 minutes and are fully unloaded after 15 minutes. Hidden tabs free memory right away. Websites share processes, only pages with a sign-in get their own: uses about a quarter less memory.": {
   "nl": "Ongebruikte tabbladen slapen al na 5 minuten en worden na 15 minuten volledig uit het geheugen gehaald. Verborgen tabbladen geven direct geheugen vrij. Websites delen processen, alleen pagina’s met een aanmelding krijgen een eigen proces: gebruikt ongeveer een kwart minder geheugen.",
@@ -282,11 +282,11 @@ export const MORE = {
  "New private window": {
   "nl": "Nieuw privévenster",
   "fr": "Nouvelle fenêtre privée",
-  "es": "Nueva ventana de incógnito",
-  "ja": "新しいシークレットウィンドウ",
-  "pl": "Nowe okno incognito",
-  "zh": "新建无痕窗口",
-  "cs": "Nové anonymní okno"
+  "es": "Nueva ventana privada",
+  "ja": "新しいプライベートウィンドウ",
+  "pl": "Nowe okno prywatne",
+  "zh": "新建隐私窗口",
+  "cs": "Nové soukromé okno"
  },
  "Move tab left or right": {
   "nl": "Tabblad naar links of rechts verplaatsen",
@@ -443,16 +443,16 @@ export const MORE = {
  },
  "Camera, microphone, location and notifications. Change or remove what a site may do here.": {
   "nl": "Camera, microfoon, locatie en meldingen. Wijzig of verwijder hier wat een website mag.",
-  "fr": "Caméra, microphone, position et notifications. Modifiez ou retirez ici ce qu’un site peut faire.",
-  "es": "Cámara, micrófono, ubicación y notificaciones. Cambie o quite aquí lo que puede hacer un sitio.",
+  "fr": "Caméra, microphone, position et notifications. Modifie ou retire ici ce qu’un site peut faire.",
+  "es": "Cámara, micrófono, ubicación y notificaciones. Cambia o quita aquí lo que puede hacer un sitio.",
   "ja": "カメラ、マイク、位置情報、通知。サイトに許可する内容をここで変更または削除できます。",
   "pl": "Kamera, mikrofon, lokalizacja i powiadomienia. Tutaj można zmienić lub usunąć uprawnienia witryny.",
   "zh": "摄像头、麦克风、位置和通知。可在此更改或移除网站的权限。",
-  "cs": "Kamera, mikrofon, poloha a oznámení. Zde můžete změnit nebo odebrat, co web smí."
+  "cs": "Kamera, mikrofon, poloha a oznámení. Zde můžeš změnit nebo odebrat, co web smí."
  },
  "Not saved, please try again.": {
   "nl": "Niet opgeslagen, probeer het opnieuw.",
-  "fr": "Non enregistré, veuillez réessayer.",
+  "fr": "Non enregistré, réessaie.",
   "es": "No se ha guardado, inténtelo de nuevo.",
   "ja": "保存できませんでした。もう一度お試しください。",
   "pl": "Nie zapisano, spróbuj ponownie.",
@@ -469,13 +469,13 @@ export const MORE = {
   "cs": "Data Lunery se nepodařilo načíst, nic nebylo uloženo."
  },
  "Unused tabs free their memory and reload when you click them. Pinned tabs, tabs with sound, video or a call, tabs with form input and private tabs stay awake.": {
-  "nl": "Ongebruikte tabbladen geven geheugen vrij en laden opnieuw wanneer u erop klikt. Vastgezette tabbladen, tabbladen met geluid, video of een gesprek, tabbladen met formulierinvoer en privétabbladen blijven wakker.",
-  "fr": "Les onglets inutilisés libèrent leur mémoire et se rechargent quand vous cliquez dessus. Les onglets épinglés, les onglets avec son, vidéo ou appel, les onglets avec des formulaires remplis et les onglets privés restent actifs.",
-  "es": "Las pestañas sin usar liberan su memoria y se vuelven a cargar al hacer clic en ellas. Las pestañas fijadas, las que tienen sonido, vídeo o una llamada, las que tienen formularios rellenados y las de incógnito permanecen activas.",
-  "ja": "使っていないタブはメモリを解放し、クリックすると再読み込みします。ピン留めしたタブ、音声・動画・通話のあるタブ、フォームに入力中のタブ、シークレットタブはスリープしません。",
-  "pl": "Nieużywane karty zwalniają pamięć i wczytują się ponownie po kliknięciu. Przypięte karty, karty z dźwiękiem, wideo lub rozmową, karty z wypełnionymi formularzami i karty incognito pozostają aktywne.",
-  "zh": "未使用的标签页会释放内存，点击时重新加载。固定的标签页、正在播放声音、视频或通话的标签页、填写了表单的标签页以及无痕标签页保持活动。",
-  "cs": "Nepoužívané panely uvolní paměť a po kliknutí se znovu načtou. Připnuté panely, panely se zvukem, videem nebo hovorem, panely s vyplněnými formuláři a anonymní panely zůstávají aktivní."
+  "nl": "Ongebruikte tabbladen geven geheugen vrij en laden opnieuw wanneer je erop klikt. Vastgezette tabbladen, tabbladen met geluid, video of een gesprek, tabbladen met formulierinvoer en privétabbladen blijven wakker.",
+  "fr": "Les onglets inutilisés libèrent leur mémoire et se rechargent quand tu cliques dessus. Les onglets épinglés, les onglets avec son, vidéo ou appel, les onglets avec des formulaires remplis et les onglets privés restent actifs.",
+  "es": "Las pestañas sin usar liberan su memoria y se vuelven a cargar al hacer clic en ellas. Las pestañas fijadas, las que tienen sonido, vídeo o una llamada, las que tienen formularios rellenados y las privadas permanecen activas.",
+  "ja": "使っていないタブはメモリを解放し、クリックすると再読み込みします。ピン留めしたタブ、音声・動画・通話のあるタブ、フォームに入力中のタブ、プライベートタブはスリープしません。",
+  "pl": "Nieużywane karty zwalniają pamięć i wczytują się ponownie po kliknięciu. Przypięte karty, karty z dźwiękiem, wideo lub rozmową, karty z wypełnionymi formularzami i karty prywatne pozostają aktywne.",
+  "zh": "未使用的标签页会释放内存，点击时重新加载。固定的标签页、正在播放声音、视频或通话的标签页、填写了表单的标签页以及隐私标签页保持活动。",
+  "cs": "Nepoužívané panely uvolní paměť a po kliknutí se znovu načtou. Připnuté panely, panely se zvukem, videem nebo hovorem, panely s vyplněnými formuláři a soukromé panely zůstávají aktivní."
  },
  "Freed so far: about {n} MB": {
   "nl": "Tot nu toe vrijgemaakt: ongeveer {n} MB",
@@ -539,13 +539,13 @@ export const MORE = {
   "cs": "Předem se připojovat k odkazům"
  },
  "When the pointer rests on a link, Lunera already opens the connection to its target. Only to secure targets or the same site, never in private windows and not on mobile networks. The page itself loads when you click.": {
-  "nl": "Als de aanwijzer op een link rust, maakt Lunera alvast verbinding met het doel. Alleen met beveiligde doelen of dezelfde website, nooit in privévensters en niet op mobiele netwerken. De pagina zelf wordt pas geladen wanneer u klikt.",
+  "nl": "Als de aanwijzer op een link rust, maakt Lunera alvast verbinding met het doel. Alleen met beveiligde doelen of dezelfde website, nooit in privévensters en niet op mobiele netwerken. De pagina zelf wordt pas geladen wanneer je klikt.",
   "fr": "Quand le pointeur reste sur un lien, Lunera ouvre déjà la connexion vers sa cible. Uniquement vers des cibles sécurisées ou le même site, jamais dans les fenêtres privées ni sur les réseaux mobiles. La page elle-même ne se charge qu’au clic.",
-  "es": "Cuando el puntero se detiene sobre un enlace, Lunera abre ya la conexión con su destino. Solo con destinos seguros o el mismo sitio, nunca en ventanas de incógnito ni en redes móviles. La página se carga al hacer clic.",
-  "ja": "ポインターがリンク上で止まると、Lunera は接続先への接続を先に開きます。安全な接続先か同じサイトに限り、シークレットウィンドウやモバイル回線では行いません。ページ自体はクリックしたときに読み込まれます。",
-  "pl": "Gdy wskaźnik zatrzyma się na linku, Lunera już otwiera połączenie z jego celem. Tylko z bezpiecznymi celami lub tą samą witryną, nigdy w oknach incognito ani w sieciach komórkowych. Sama strona wczytuje się po kliknięciu.",
-  "zh": "当指针停留在链接上时，Lunera 会提前与目标建立连接。仅限安全的目标或同一网站，在无痕窗口和移动网络中从不进行。页面本身在点击后才加载。",
-  "cs": "Když ukazatel spočine na odkazu, Lunera už naváže spojení s jeho cílem. Jen se zabezpečenými cíli nebo se stejným webem, nikdy v anonymních oknech ani v mobilních sítích. Samotná stránka se načte až po kliknutí."
+  "es": "Cuando el puntero se detiene sobre un enlace, Lunera abre ya la conexión con su destino. Solo con destinos seguros o el mismo sitio, nunca en ventanas privadas ni en redes móviles. La página se carga al hacer clic.",
+  "ja": "ポインターがリンク上で止まると、Lunera は接続先への接続を先に開きます。安全な接続先か同じサイトに限り、プライベートウィンドウやモバイル回線では行いません。ページ自体はクリックしたときに読み込まれます。",
+  "pl": "Gdy wskaźnik zatrzyma się na linku, Lunera już otwiera połączenie z jego celem. Tylko z bezpiecznymi celami lub tą samą witryną, nigdy w oknach prywatnych ani w sieciach komórkowych. Sama strona wczytuje się po kliknięciu.",
+  "zh": "当指针停留在链接上时，Lunera 会提前与目标建立连接。仅限安全的目标或同一网站，在隐私窗口和移动网络中从不进行。页面本身在点击后才加载。",
+  "cs": "Když ukazatel spočine na odkazu, Lunera už naváže spojení s jeho cílem. Jen se zabezpečenými cíli nebo se stejným webem, nikdy v soukromých oknech ani v mobilních sítích. Samotná stránka se načte až po kliknutí."
  },
  "Websites share processes, only pages with a sign-in get their own. Smaller cache. Uses about a quarter less memory.": {
   "nl": "Websites delen processen, alleen pagina’s met een aanmelding krijgen een eigen proces. Kleinere cache. Gebruikt ongeveer een kwart minder geheugen.",
@@ -566,8 +566,8 @@ export const MORE = {
   "cs": "Chyba v ukázkovém serveru"
  },
  "Unused tabs free memory and reload when you click them. Tabs with sound, input or a pin stay awake.": {
-  "nl": "Ongebruikte tabbladen geven geheugen vrij en laden opnieuw wanneer u erop klikt. Tabbladen met geluid, invoer of vastgezet blijven wakker.",
-  "fr": "Les onglets inutilisés libèrent de la mémoire et se rechargent quand vous cliquez dessus. Les onglets avec son, saisie ou épinglés restent actifs.",
+  "nl": "Ongebruikte tabbladen geven geheugen vrij en laden opnieuw wanneer je erop klikt. Tabbladen met geluid, invoer of vastgezet blijven wakker.",
+  "fr": "Les onglets inutilisés libèrent de la mémoire et se rechargent quand tu cliques dessus. Les onglets avec son, saisie ou épinglés restent actifs.",
   "es": "Las pestañas sin usar liberan memoria y se vuelven a cargar al hacer clic en ellas. Las pestañas con sonido, datos escritos o fijadas permanecen activas.",
   "ja": "使っていないタブはメモリを解放し、クリックすると再読み込みします。音声や入力のあるタブ、ピン留めしたタブはスリープしません。",
   "pl": "Nieużywane karty zwalniają pamięć i wczytują się ponownie po kliknięciu. Karty z dźwiękiem, wpisanymi danymi lub przypięte pozostają aktywne.",
@@ -620,13 +620,13 @@ export const MORE = {
   "cs": "Zamčeno"
  },
  "Unlock with your master password to fill in passwords.": {
-  "nl": "Ontgrendel met uw hoofdwachtwoord om wachtwoorden in te vullen.",
-  "fr": "Déverrouillez avec votre mot de passe principal pour remplir les mots de passe.",
-  "es": "Desbloquee con su contraseña maestra para rellenar contraseñas.",
+  "nl": "Ontgrendel met je hoofdwachtwoord om wachtwoorden in te vullen.",
+  "fr": "Déverrouille avec ton mot de passe principal pour remplir les mots de passe.",
+  "es": "Desbloquea con tu contraseña maestra para rellenar contraseñas.",
   "ja": "パスワードを入力するには、マスターパスワードでロックを解除してください。",
   "pl": "Aby wypełnić hasła, odblokuj hasłem głównym.",
   "zh": "请用主密码解锁以填充密码。",
-  "cs": "Pro vyplnění hesel odemkněte hlavním heslem."
+  "cs": "Pro vyplnění hesel odemkni hlavním heslem."
  },
  "Unlocking …": {
   "nl": "Ontgrendelen …",
@@ -646,23 +646,14 @@ export const MORE = {
   "zh": "解锁",
   "cs": "Odemknout"
  },
- "The add-in and Lunera Vault are signed in with this account automatically.": {
-  "nl": "De add-in en Lunera Vault zijn automatisch met dit account aangemeld.",
-  "fr": "Le complément et Lunera Vault sont connectés automatiquement avec ce compte.",
-  "es": "El complemento y Lunera Vault inician sesión automáticamente con esta cuenta.",
-  "ja": "アドインと Lunera Vault は、このアカウントで自動的にログインします。",
-  "pl": "Dodatek i Lunera Vault logują się na to konto automatycznie.",
-  "zh": "加载项和 Lunera Vault 会自动用此账户登录。",
-  "cs": "Doplněk a Lunera Vault se k tomuto účtu přihlašují automaticky."
- },
- "The add-in is signed in with this account automatically.": {
-  "nl": "De add-in is automatisch met dit account aangemeld.",
-  "fr": "Le complément est connecté automatiquement avec ce compte.",
-  "es": "El complemento inicia sesión automáticamente con esta cuenta.",
-  "ja": "アドインは、このアカウントで自動的にログインします。",
-  "pl": "Dodatek loguje się na to konto automatycznie.",
-  "zh": "加载项会自动用此账户登录。",
-  "cs": "Doplněk se k tomuto účtu přihlašuje automaticky."
+ "Lunera Vault is signed in with this account automatically.": {
+  "nl": "Lunera Vault is automatisch met dit account aangemeld.",
+  "fr": "Lunera Vault est connecté automatiquement avec ce compte.",
+  "es": "Lunera Vault inicia sesión automáticamente con esta cuenta.",
+  "ja": "Lunera Vault は、このアカウントで自動的にログインします。",
+  "pl": "Lunera Vault loguje się na to konto automatycznie.",
+  "zh": "Lunera Vault 会自动用此账户登录。",
+  "cs": "Lunera Vault se k tomuto účtu přihlašuje automaticky."
  },
  "Open Lunera Vault": {
   "nl": "Lunera Vault openen",
@@ -738,7 +729,7 @@ export const MORE = {
  },
  "Please confirm the note about the master password.": {
   "nl": "Bevestig de opmerking over het hoofdwachtwoord.",
-  "fr": "Veuillez confirmer la remarque sur le mot de passe principal.",
+  "fr": "Confirme la remarque sur le mot de passe principal.",
   "es": "Confirme la advertencia sobre la contraseña maestra.",
   "ja": "マスターパスワードに関する注意を確認してください。",
   "pl": "Potwierdź informację o haśle głównym.",
@@ -772,14 +763,14 @@ export const MORE = {
   "zh": "新账户",
   "cs": "Nový účet"
  },
- "The account is stored encrypted on this device and works for the browser, Lunera Vault and the add-in.": {
-  "nl": "Het account wordt versleuteld op dit apparaat opgeslagen en geldt voor de browser, Lunera Vault en de add-in.",
-  "fr": "Le compte est stocké chiffré sur cet appareil et sert pour le navigateur, Lunera Vault et le complément.",
-  "es": "La cuenta se guarda cifrada en este dispositivo y sirve para el navegador, Lunera Vault y el complemento.",
-  "ja": "アカウントはこの端末に暗号化して保存され、ブラウザー、Lunera Vault、アドインで使えます。",
-  "pl": "Konto jest przechowywane w postaci zaszyfrowanej na tym urządzeniu i działa w przeglądarce, Lunera Vault i dodatku.",
-  "zh": "账户加密保存在此设备上，适用于浏览器、Lunera Vault 和加载项。",
-  "cs": "Účet je uložen zašifrovaně v tomto zařízení a platí pro prohlížeč, Lunera Vault i doplněk."
+ "The account is stored encrypted on this device and works for the browser and Lunera Vault.": {
+  "nl": "Het account wordt versleuteld op dit apparaat opgeslagen en geldt voor de browser en Lunera Vault.",
+  "fr": "Le compte est stocké chiffré sur cet appareil et sert pour le navigateur et Lunera Vault.",
+  "es": "La cuenta se guarda cifrada en este dispositivo y sirve para el navegador y Lunera Vault.",
+  "ja": "アカウントはこの端末に暗号化して保存され、ブラウザーと Lunera Vault で使えます。",
+  "pl": "Konto jest przechowywane w postaci zaszyfrowanej na tym urządzeniu i działa w przeglądarce i Lunera Vault.",
+  "zh": "账户加密保存在此设备上，适用于浏览器和 Lunera Vault。",
+  "cs": "Účet je uložen zašifrovaně v tomto zařízení a platí pro prohlížeč i Lunera Vault."
  },
  "I understand: if I forget the master password, the data is lost.": {
   "nl": "Ik begrijp het: als ik het hoofdwachtwoord vergeet, zijn de gegevens verloren.",
@@ -826,14 +817,14 @@ export const MORE = {
   "zh": "未登录",
   "cs": "Nepřihlášeno"
  },
- "Sign in with your Lunera account. Browser, Lunera Vault and the add-in share the sign-in.": {
-  "nl": "Meld u aan met uw Lunera-account. Browser, Lunera Vault en de add-in delen de aanmelding.",
-  "fr": "Connectez-vous avec votre compte Lunera. Le navigateur, Lunera Vault et le complément partagent la connexion.",
-  "es": "Inicie sesión con su cuenta de Lunera. El navegador, Lunera Vault y el complemento comparten la sesión.",
-  "ja": "Lunera アカウントでログインしてください。ブラウザー、Lunera Vault、アドインはログインを共有します。",
-  "pl": "Zaloguj się na konto Lunera. Przeglądarka, Lunera Vault i dodatek korzystają ze wspólnego logowania.",
-  "zh": "请用 Lunera 账户登录。浏览器、Lunera Vault 和加载项共用此登录。",
-  "cs": "Přihlaste se svým účtem Lunera. Prohlížeč, Lunera Vault a doplněk sdílejí přihlášení."
+ "Sign in with your Lunera account. Browser and Lunera Vault share the sign-in.": {
+  "nl": "Meld je aan met je Lunera-account. Browser en Lunera Vault delen de aanmelding.",
+  "fr": "Connecte-toi avec ton compte Lunera. Le navigateur et Lunera Vault partagent la connexion.",
+  "es": "Inicia sesión con tu cuenta de Lunera. El navegador y Lunera Vault comparten la sesión.",
+  "ja": "Lunera アカウントでログインしてください。ブラウザーと Lunera Vault はログインを共有します。",
+  "pl": "Zaloguj się na konto Lunera. Przeglądarka i Lunera Vault korzystają ze wspólnego logowania.",
+  "zh": "请用 Lunera 账户登录。浏览器和 Lunera Vault 共用此登录。",
+  "cs": "Přihlaste se svým účtem Lunera. Prohlížeč a Lunera Vault sdílejí přihlášení."
  },
  "Signing in …": {
   "nl": "Aanmelden …",
@@ -962,7 +953,7 @@ export const MORE = {
  "Its tabs stay open and Lunera goes back to having no spaces.": {
   "nl": "De tabbladen ervan blijven open en Lunera werkt weer zonder spaces.",
   "fr": "Ses onglets restent ouverts et Lunera revient à un fonctionnement sans spaces.",
-  "es": "Sus pestañas siguen abiertas y Lunera vuelve a funcionar sin spaces.",
+  "es": "Tus pestañas siguen abiertas y Lunera vuelve a funcionar sin spaces.",
   "ja": "そのタブは開いたままで、Lunera はスペースのない状態に戻ります。",
   "pl": "Jego karty pozostaną otwarte, a Lunera wróci do pracy bez space.",
   "zh": "其中的标签页会保持打开，Lunera 恢复为不使用空间。",

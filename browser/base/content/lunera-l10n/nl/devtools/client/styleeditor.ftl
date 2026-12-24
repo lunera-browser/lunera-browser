@@ -22,7 +22,7 @@ styleeditor-options-button =
     .tooltiptext = Opties van stijleditor
 styleeditor-at-rules = At-regels
 styleeditor-no-stylesheet = Deze pagina heeft geen stylesheet.
-styleeditor-no-stylesheet-tip = Wilt u <a data-l10n-name="append-new-stylesheet">een nieuwe stylesheet toevoegen</a>?
+styleeditor-no-stylesheet-tip = Wil je <a data-l10n-name="append-new-stylesheet">een nieuwe stylesheet toevoegen</a>?
 styleeditor-open-link-new-tab =
     .label = Koppeling openen in nieuw tabblad
 styleeditor-copy-url =

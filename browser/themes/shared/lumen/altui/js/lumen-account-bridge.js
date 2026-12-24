@@ -1,7 +1,7 @@
 // Lunera: Konto in den Einstellungen (Anmelden, Profil, Abmelden). Die Anmeldung gilt fuer Browser,
-// Lunera Vault und das Lunera Vault Add-in gemeinsam (LumenAccounts.sys.mjs, Datei active-session.dat).
+// Lunera Vault gemeinsam (LumenAccounts.sys.mjs, Datei active-session.dat).
 import { icon } from "./icons.js";
-import { IS_WIN } from "./platform.js";
+import { translate, currentLanguage } from "./i18n-browser.js";
 
 const Prefs = typeof Services !== "undefined" ? Services.prefs : null;
 
@@ -9,9 +9,10 @@ if (Prefs) {
   const { LumenAccounts } = ChromeUtils.importESModule("chrome://browser/content/LumenAccounts.sys.mjs");
   const en = () => {
     const w = window.browsingContext?.topChromeWindow;
-    return w?.lumenUiGerman ? !w.lumenUiGerman() : Prefs.getStringPref("lumen.ui.lang", "de") !== "de";
+    return w?.lumenUiGerman ? !w.lumenUiGerman() : ChromeUtils.importESModule("chrome://browser/content/LuneraStrings.sys.mjs").LuneraStrings.lang !== "de";
   };
-  const tr = (de, e) => (en() ? e : de);
+  const bare = s => s.replace(/[-–—,\s]/g, "");
+  const tr = (de, e) => { const t = translate(de); return !en() || bare(t) !== bare(de) ? t : e; };
 
   const make = (tag, attrs, ...kids) => {
     const el = document.createElement(tag);
@@ -27,9 +28,14 @@ if (Prefs) {
     return el;
   };
 
+  const field = (label, input, name) => {
+    input.setAttribute("name", name);
+    return make("label", { class: "lumen-acc-field" }, make("span", null, label), input);
+  };
+
   const privat = Prefs.getBoolPref("lunera.private.edition", false);
   const homeServer = () => Prefs.getStringPref("lunera.private.homeServer", "").trim();
-  const view = { accounts: [], profile: null, error: "", busy: false, need2fa: false, pick: null, create: false, other: privat && !!homeServer() };
+  const view = { accounts: [], profile: null, error: "", busy: false, need2fa: false, pick: null, create: false, other: privat && !!homeServer(), pw: "", server: null, focus: null };
 
   const avatar = (p, size) => {
     const a = make("div", { class: "avatar lumen-acc-avatar", style: `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px` });
@@ -60,13 +66,14 @@ if (Prefs) {
 
   // Angemeldet, aber der Tresorschluessel fehlt (nach Neustart oder Anmeldung in Lunera Vault)
   const unlockRow = () => {
-    const pw = make("input", { class: "input", type: "password", autocomplete: "off", placeholder: tr("Master Passwort", "Master password") });
+    const pw = make("input", { class: "input", type: "password", autocomplete: "off" });
     const go = async () => {
       if (view.busy) return;
       view.busy = true; view.error = "";
+      const secret = pw.value;
       render();
       try {
-        await LumenAccounts.unlock(pw.value);
+        await LumenAccounts.unlock(secret);
       } catch (e) {
         view.error = e.message || String(e);
       }
@@ -78,8 +85,8 @@ if (Prefs) {
       make("div", { class: "srow" },
         make("div", { class: "txt" },
           make("b", null, tr("Gesperrt", "Locked")),
-          make("span", null, tr("Zum Ausfüllen von Passwörtern bitte mit dem Master Passwort entsperren.", "Unlock with your master password to fill in passwords.")))),
-      pw,
+          make("span", null, tr("Zum Ausfüllen von Passwörtern bitte mit dem Master-Passwort entsperren.", "Unlock with your master password to fill in passwords.")))),
+      field(tr("Master-Passwort", "Master password"), pw, "unlock"),
       view.error ? make("div", { class: "lumen-acc-error", role: "alert" }, view.error) : null,
       make("div", { class: "lumen-acc-actions" },
         make("button", { class: "btn btn-primary btn-sm", type: "button", disabled: view.busy ? "" : null, onclick: go }, view.busy ? tr("Entsperren …", "Unlocking …") : tr("Entsperren", "Unlock"))));
@@ -94,34 +101,31 @@ if (Prefs) {
           make("b", { translate: "no" }, name),
           make("span", null, make("span", { translate: "no" }, p.username), ` · ${scopeLabel(p.scope)}${p.role ? " · " + p.role : ""}`)),
         make("button", { class: "btn btn-sm", type: "button", onclick: openProfile }, tr("Profil bearbeiten", "Edit profile"))),
-      LumenAccounts.state().locked ? unlockRow() : null,
+      LumenAccounts.state().locked ? unlockRow() : view.transfer,
       make("div", { class: "srow" },
         make("div", { class: "txt" },
           make("b", null, tr("Lunera Vault", "Lunera Vault")),
-          make("span", null, IS_WIN
-            ? tr("Das Add-in und Lunera Vault sind automatisch mit diesem Konto angemeldet.", "The add-in and Lunera Vault are signed in with this account automatically.")
-            : tr("Das Add-in ist automatisch mit diesem Konto angemeldet.", "The add-in is signed in with this account automatically."))),
+          make("span", null, tr("Lunera Vault ist automatisch mit diesem Konto angemeldet.", "Lunera Vault is signed in with this account automatically."))),
         make("div", { class: "lumen-acc-actions" },
           make("button", { class: "btn btn-sm", type: "button", onclick: () => LumenAccounts.openLock() }, tr("Lunera Vault öffnen", "Open Lunera Vault")),
           make("button", { class: "btn btn-sm", type: "button", onclick: async () => { await LumenAccounts.signOut(); await refresh(); } }, tr("Abmelden", "Sign out")))),
     ];
   };
 
-  const strength = pw => {
-    let pool = 0;
-    if (/[a-z]/.test(pw)) pool += 26;
-    if (/[A-Z]/.test(pw)) pool += 26;
-    if (/[0-9]/.test(pw)) pool += 10;
-    if (/[^a-zA-Z0-9]/.test(pw)) pool += 30;
-    let bits = Math.round(pw.length * Math.log2(Math.max(pool, 2)));
-    if (/^(.)\1+$/.test(pw)) bits = Math.min(bits, 10);
-    return bits;
+  const { transferBox } = ChromeUtils.importESModule("resource://builtin-addons/lumen-lock/app/js/transfer.js");
+  // Nach dem Anlegen eines Kontos: vom Browser gespeicherte Passwoerter anbieten. Das Element bleibt beim Neuzeichnen dasselbe.
+  const offerTransfer = async () => {
+    const count = await LumenAccounts.savedLoginCount().catch(() => 0);
+    view.transfer = count ? transferBox(document, count, currentLanguage(), remove => LumenAccounts.takeLogins(remove),
+      () => { view.transfer = null; render(); }, "btn-sm") : null;
   };
 
+  const { passwordStrength } = ChromeUtils.importESModule("resource://builtin-addons/lumen-lock/app/js/strength.js");
+
   const createForm = () => {
-    const user = make("input", { class: "input", type: "text", autocomplete: "off", spellcheck: "false", maxlength: "32", placeholder: tr("Benutzername", "Username"), value: view.pick || "" });
-    const pw = make("input", { class: "input", type: "password", autocomplete: "new-password", placeholder: tr("Master Passwort", "Master password") });
-    const pw2 = make("input", { class: "input", type: "password", autocomplete: "new-password", placeholder: tr("Master Passwort wiederholen", "Repeat master password") });
+    const user = make("input", { class: "input", type: "text", autocomplete: "off", spellcheck: "false", maxlength: "32", value: view.pick || "" });
+    const pw = make("input", { class: "input", type: "password", autocomplete: "new-password" });
+    const pw2 = make("input", { class: "input", type: "password", autocomplete: "new-password" });
     const ack = make("input", { type: "checkbox" });
     const go = async () => {
       if (view.busy) return;
@@ -129,10 +133,10 @@ if (Prefs) {
       view.pick = user.value;
       const p = pw.value;
       if (!/^[a-z0-9._-]{3,32}$/.test(user.value.trim().toLowerCase())) view.error = tr("Benutzername: 3 bis 32 Zeichen, nur a bis z, 0 bis 9, Punkt, Minus, Unterstrich.", "Username: 3 to 32 characters, only a to z, 0 to 9, dot, minus, underscore.");
-      else if (p.length < 10) view.error = tr("Das Master Passwort braucht mindestens 10 Zeichen.", "The master password needs at least 10 characters.");
-      else if (strength(p) < 40) view.error = tr("Das Master Passwort ist zu schwach.", "The master password is too weak.");
+      else if (p.length < 10) view.error = tr("Das Master-Passwort braucht mindestens 10 Zeichen.", "The master password needs at least 10 characters.");
+      else if (passwordStrength(p, [user.value]).bits < 40) view.error = tr("Das Master-Passwort ist zu schwach.", "The master password is too weak.");
       else if (p !== pw2.value) view.error = tr("Die Passwörter stimmen nicht überein.", "The passwords do not match.");
-      else if (!ack.checked) view.error = tr("Bitte den Hinweis zum Master Passwort bestätigen.", "Please confirm the note about the master password.");
+      else if (!ack.checked) view.error = tr("Bitte den Hinweis zum Master-Passwort bestätigen.", "Please confirm the note about the master password.");
       err.textContent = view.error;
       if (view.error) return;
       view.busy = true;
@@ -142,6 +146,7 @@ if (Prefs) {
         await LumenAccounts.createLocalAccount({ username: user.value, password: p });
         view.create = false; view.pick = null;
         view.busy = false;
+        await offerTransfer();
         await refresh();
       } catch (e) {
         view.busy = false;
@@ -158,10 +163,13 @@ if (Prefs) {
       make("div", { class: "srow" },
         make("div", { class: "txt" },
           make("b", null, tr("Neues Konto", "New account")),
-          make("span", null, tr("Das Konto liegt verschlüsselt auf diesem Gerät und gilt für Browser, Lunera Vault und das Add-in.", "The account is stored encrypted on this device and works for the browser, Lunera Vault and the add-in.")))),
-      make("div", { class: "lumen-acc-form" }, user, pw, pw2,
+          make("span", null, tr("Das Konto liegt verschlüsselt auf diesem Gerät und gilt für den Browser und Lunera Vault.", "The account is stored encrypted on this device and works for the browser and Lunera Vault.")))),
+      make("div", { class: "lumen-acc-form" },
+        field(tr("Benutzername", "Username"), user, "user"),
+        field(tr("Master-Passwort", "Master password"), pw, "pw"),
+        field(tr("Master-Passwort wiederholen", "Repeat master password"), pw2, "pw2"),
         make("label", { class: "lumen-acc-check" }, ack,
-          make("span", null, tr("Ich weiß: Vergesse ich das Master Passwort, sind die Daten verloren.", "I understand: if I forget the master password, the data is lost."))),
+          make("span", null, tr("Ich weiß: Vergesse ich das Master-Passwort, sind die Daten verloren.", "I understand: if I forget the master password, the data is lost."))),
         err,
         make("div", { class: "lumen-acc-actions" }, submit,
           make("button", { class: "btn btn-sm", type: "button", onclick: () => { if (!view.busy) { view.create = false; view.error = ""; render(); } } }, tr("Abbrechen", "Cancel")))),
@@ -170,24 +178,23 @@ if (Prefs) {
 
   const signedOut = () => {
     if (view.create) return createForm();
-    const user = make("input", { class: "input", type: "text", autocomplete: "off", spellcheck: "false", placeholder: tr("Benutzername", "Username"), value: view.pick || "" });
-    const pw = make("input", { class: "input", type: "password", autocomplete: "off", placeholder: tr("Master Passwort", "Master password") });
-    const code = view.need2fa ? make("input", { class: "input", type: "text", inputmode: "numeric", autocomplete: "off", placeholder: tr("2FA Code", "2FA code"), maxlength: "7" }) : null;
-    const server = view.other ? make("input", { class: "input", type: "text", autocomplete: "off", spellcheck: "false", placeholder: tr("Adresse des Homeservers", "Home server address"), value: homeServer() }) : null;
+    const user = make("input", { class: "input", type: "text", autocomplete: "off", spellcheck: "false", value: view.pick || "" });
+    const pw = make("input", { class: "input", type: "password", autocomplete: "off", value: view.pw });
+    const code = view.need2fa ? make("input", { class: "input", type: "text", inputmode: "numeric", autocomplete: "off", maxlength: "7" }) : null;
+    const server = view.other ? make("input", { class: "input", type: "text", autocomplete: "off", spellcheck: "false", value: view.server ?? homeServer() }) : null;
     const go = async () => {
       if (view.busy) return;
       view.busy = true; view.error = "";
+      const input = { scope: server && server.value.trim() ? server.value.trim() : "local", username: user.value, password: pw.value, code: code ? code.value : "" };
+      view.pick = user.value; view.pw = pw.value; view.server = server ? server.value : view.server;
       render();
       try {
-        await LumenAccounts.signIn({
-          scope: server && server.value.trim() ? server.value.trim() : "local",
-          username: user.value, password: pw.value, code: code ? code.value : "",
-        });
-        view.need2fa = false; view.pick = null;
+        await LumenAccounts.signIn(input);
+        view.need2fa = false; view.pick = null; view.pw = ""; view.server = null; view.focus = null;
       } catch (e) {
         view.error = e.message || String(e);
         view.need2fa = !!e.twoFactorRequired;
-        view.pick = user.value;
+        if (view.need2fa) view.focus = "code"; else { view.pw = ""; view.focus = "pw"; }
       }
       view.busy = false;
       await refresh();
@@ -196,20 +203,24 @@ if (Prefs) {
     for (const f of [user, pw, code, server]) if (f) f.addEventListener("keydown", keys);
     const chips = view.accounts.filter(a => a.scope === "local").map(a => make("button", {
       class: "lumen-acc-chip" + (view.pick === a.username ? " active" : ""), type: "button",
-      onclick: () => { view.pick = a.username; render(); },
+      onclick: () => { view.pick = a.username; view.pw = pw.value; render(); },
     }, avatar(a, 22), make("span", { translate: "no" }, a.displayName)));
     return [
       make("div", { class: "srow" },
         make("div", { class: "txt" },
           make("b", null, tr("Nicht angemeldet", "Not signed in")),
-          make("span", null, tr("Melde dich mit deinem Lunera Konto an. Browser, Lunera Vault und das Add-in teilen sich die Anmeldung.", "Sign in with your Lunera account. Browser, Lunera Vault and the add-in share the sign-in.")))),
+          make("span", null, tr("Melde dich mit deinem Lunera-Konto an. Browser und Lunera Vault teilen sich die Anmeldung.", "Sign in with your Lunera account. Browser and Lunera Vault share the sign-in.")))),
       chips.length ? make("div", { class: "lumen-acc-chips" }, chips) : null,
-      make("div", { class: "lumen-acc-form" }, user, pw, code, server,
+      make("div", { class: "lumen-acc-form" },
+        field(tr("Benutzername", "Username"), user, "user"),
+        field(tr("Master-Passwort", "Master password"), pw, "pw"),
+        code ? field(tr("Code", "Code"), code, "code") : null,
+        server ? field(tr("Adresse des Homeservers", "Home server address"), server, "server") : null,
         view.error ? make("div", { class: "lumen-acc-error", role: "alert" }, view.error) : null,
         make("div", { class: "lumen-acc-actions" },
           make("button", { class: "btn btn-primary btn-sm", type: "button", disabled: view.busy ? "" : null, onclick: go }, view.busy ? tr("Anmelden …", "Signing in …") : tr("Anmelden", "Sign in")),
-          make("button", { class: "btn btn-sm", type: "button", onclick: () => { view.create = true; view.error = ""; view.pick = null; render(); } }, tr("Konto erstellen", "Create account")),
-          privat ? make("button", { class: "btn btn-sm", type: "button", onclick: () => { view.other = !view.other; render(); } },
+          make("button", { class: "btn btn-sm", type: "button", onclick: () => { view.create = true; view.error = ""; view.pick = null; view.pw = ""; view.need2fa = false; render(); } }, tr("Konto erstellen", "Create account")),
+          privat ? make("button", { class: "btn btn-sm", type: "button", onclick: () => { view.other = !view.other; view.pick = user.value; view.pw = pw.value; render(); } },
             view.other ? tr("Nur dieses Gerät", "This device only") : tr("Homeserver", "Home server")) : null)),
     ];
   };
@@ -242,15 +253,18 @@ if (Prefs) {
     if (!page || !list || rendering) return;
     rendering = true;
     try {
-      const wasFocused = document.activeElement && document.activeElement.closest(".lumen-account") ? document.activeElement.placeholder : null;
+      const wasFocused = view.focus || (document.activeElement && document.activeElement.closest(".lumen-account") ? document.activeElement.getAttribute("name") : null);
+      if (!view.busy) view.focus = null;
       const keep = view.create && !view.profile && page.querySelector(".lumen-account .lumen-acc-check");
       if (!keep) {
-        page.querySelector(".lumen-account")?.remove();
-        page.prepend(sectionEl());
+        const old = page.querySelector(".lumen-account");
+        const sec = sectionEl();
+        if (old) { sec.hidden = old.hidden; old.remove(); }
+        page.prepend(sec);
       }
       list.querySelector(".lumen-acc-nav")?.remove();
       list.prepend(navEl());
-      if (wasFocused) page.querySelector(`.lumen-account input[placeholder="${wasFocused}"]`)?.focus();
+      if (wasFocused) page.querySelector(`.lumen-account input[name="${wasFocused}"]`)?.focus();
     } finally {
       rendering = false;
     }
@@ -260,6 +274,7 @@ if (Prefs) {
     LumenAccounts.init();
     view.accounts = await LumenAccounts.accounts();
     view.profile = await LumenAccounts.profile();
+    if (!view.profile) view.transfer = null;
     render();
   }
 
@@ -288,8 +303,13 @@ if (Prefs) {
   await refresh();
   // settings.html#konto zeigt das Konto, #profil oeffnet gleich den Profil-Dialog (Kontomenue im Browserfenster)
   const openFromHash = async () => {
-    if (location.hash !== "#konto" && location.hash !== "#profil") return;
+    if (!["#konto", "#konto-neu", "#profil"].includes(location.hash)) return;
     const edit = location.hash === "#profil";
+    if (location.hash === "#konto-neu" && !view.profile) {
+      view.create = true;
+      view.error = "";
+      render();
+    }
     history.replaceState(null, "", location.pathname);
     document.getElementById("set-sec-account")?.scrollIntoView({ block: "start" });
     if (edit) {

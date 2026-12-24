@@ -11,9 +11,9 @@ about-webauthn-credential-management-section-title = Gestionar credenciales
 about-webauthn-pin-required-section-title = Se requiere PIN
 about-webauthn-confirm-deletion-section-title = Confirmar eliminación
 about-webauthn-bio-enrollment-section-title = Registros biométricos
-about-webauthn-text-connect-device = Conecte una llave de seguridad.
-about-webauthn-text-select-device = Toque el dispositivo de la llave de seguridad que quiera seleccionar.
-about-webauthn-text-non-ctap2-device = No se pueden gestionar las opciones porque su llave de seguridad no admite CTAP2.
+about-webauthn-text-connect-device = Conecta una llave de seguridad.
+about-webauthn-text-select-device = Toca el dispositivo de la llave de seguridad que quieras seleccionar.
+about-webauthn-text-non-ctap2-device = No se pueden gestionar las opciones porque tu llave de seguridad no admite CTAP2.
 about-webauthn-text-not-available = No disponible en esta plataforma.
 about-webauthn-bio-enrollment-list-subsection-title = Registros:
 about-webauthn-add-bio-enrollment-section-title = Añadir nuevo registro
@@ -21,25 +21,25 @@ about-webauthn-results-success = Correcto.
 about-webauthn-results-general-error = Error.
 about-webauthn-results-pin-invalid-error =
     { $retriesLeft ->
-        [0] Error: PIN incorrecto. Inténtelo de nuevo.
-        [one] Error: PIN incorrecto. Inténtelo de nuevo. Le queda un intento.
-       *[other] Error: PIN incorrecto. Inténtelo de nuevo. Le quedan { $retriesLeft } intentos.
+        [0] Error: PIN incorrecto. Inténtalo de nuevo.
+        [one] Error: PIN incorrecto. Inténtalo de nuevo. Te queda un intento.
+       *[other] Error: PIN incorrecto. Inténtalo de nuevo. Te quedan { $retriesLeft } intentos.
     }
 about-webauthn-results-pin-blocked-error = Error: no quedan intentos y el dispositivo se ha bloqueado porque se introdujo un PIN erróneo demasiadas veces. Es necesario restablecer el dispositivo.
 about-webauthn-results-pin-not-set-error = Error: PIN no establecido. Esta operación requiere protección con PIN.
 about-webauthn-results-pin-too-short-error = Error: el PIN indicado es demasiado corto.
 about-webauthn-results-pin-too-long-error = Error: el PIN indicado es demasiado largo.
-about-webauthn-results-pin-auth-blocked-error = Error: ha habido demasiados intentos fallidos seguidos y la autenticación con PIN se ha bloqueado temporalmente. Debe reiniciar el dispositivo (desconéctelo y vuelva a conectarlo).
+about-webauthn-results-pin-auth-blocked-error = Error: ha habido demasiados intentos fallidos seguidos y la autenticación con PIN se ha bloqueado temporalmente. Debes reiniciar el dispositivo (desconéctalo y vuelve a conectarlo).
 about-webauthn-results-cancelled-by-user-error = Error: el usuario ha cancelado la operación.
 about-webauthn-new-pin-label = PIN nuevo:
-about-webauthn-repeat-pin-label = Repita el PIN nuevo:
+about-webauthn-repeat-pin-label = Repite el PIN nuevo:
 about-webauthn-current-pin-label = PIN actual:
-about-webauthn-pin-required-label = Introduzca su PIN:
+about-webauthn-pin-required-label = Introduce tu PIN:
 about-webauthn-credential-list-subsection-title = Credenciales:
 about-webauthn-enrollment-name-label = Nombre del registro (opcional):
 about-webauthn-enrollment-list-empty = No se han encontrado registros en el dispositivo.
 about-webauthn-credential-list-empty = No se han encontrado credenciales en el dispositivo.
-about-webauthn-confirm-deletion-label = Está a punto de eliminar:
+about-webauthn-confirm-deletion-label = Estás a punto de eliminar:
 about-webauthn-current-set-pin-button = Establecer PIN
 about-webauthn-current-change-pin-button = Cambiar PIN
 about-webauthn-list-credentials-button = Mostrar credenciales

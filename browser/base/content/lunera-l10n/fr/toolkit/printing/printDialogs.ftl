@@ -5,7 +5,7 @@
 print-setup =
     .title = Mise en page
 custom-prompt-title = Personnalisé…
-custom-prompt-prompt = Saisissez le texte de votre en-tête ou pied de page
+custom-prompt-prompt = Saisis le texte de ton en-tête ou pied de page
 basic-tab =
     .label = Format et options
 advanced-tab =

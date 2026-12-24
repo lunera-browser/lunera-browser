@@ -22,10 +22,10 @@ content-sharing-modal-link-copied =
 content-sharing-modal-sign-in-2 =
     .label = Zum Teilen anmelden
 content-sharing-modal-title-2 = Diese Seiten mit anderen teilen
-content-sharing-modal-title-signed-in = Ihre Links können geteilt werden
-content-sharing-modal-description-2 = Melden Sie sich an, um eine einfach zu teilende Seite mit Links zu erstellen. Sie kann nicht bearbeitet oder gelöscht werden und läuft nach 7 Tagen ab.
-content-sharing-modal-description-signed-in = Eine einfach zu teilende Seite mit Ihren Links wurde erstellt. Sie kann nicht bearbeitet oder gelöscht werden und läuft nach 7 Tagen ab.
-content-sharing-modal-policy = Durch das Teilen stimmen Sie unseren <a data-l10n-name="aup-link">Regeln zur akzeptablen Nutzung</a> zu
+content-sharing-modal-title-signed-in = Deine Links können geteilt werden
+content-sharing-modal-description-2 = Melde dich an, um eine einfach zu teilende Seite mit Links zu erstellen. Sie kann nicht bearbeitet oder gelöscht werden und läuft nach 7 Tagen ab.
+content-sharing-modal-description-signed-in = Eine einfach zu teilende Seite mit deinen Links wurde erstellt. Sie kann nicht bearbeitet oder gelöscht werden und läuft nach 7 Tagen ab.
+content-sharing-modal-policy = Durch das Teilen stimmst du unseren <a data-l10n-name="aup-link">Regeln zur akzeptablen Nutzung</a> zu
 content-sharing-modal-too-many-links-2 =
     { $count ->
        *[other] Nur { $count } Links werden aufgenommen
@@ -36,14 +36,14 @@ content-sharing-modal-no-shareable-links =
 content-sharing-modal-too-many-pages =
     .heading =
         { $count ->
-            [one] Sie haben { $count } Seite geteilt
-           *[other] Sie haben { $count } Seiten geteilt
+            [one] Du hast { $count } Seite geteilt
+           *[other] Du hast { $count } Seiten geteilt
         }
-    .message = Versuchen Sie es erneut, sobald eine Ihrer Seiten abgelaufen ist.
+    .message = Versuche es erneut, sobald eine deiner Seiten abgelaufen ist.
 content-sharing-modal-some-invalid-links = Einige Links können nicht geteilt werden.
 content-sharing-modal-generic-error-2 =
     .heading = Etwas ist schiefgelaufen
-    .message = Ihre geteilte Seite konnte nicht erstellt werden. Versuchen Sie es später erneut.
+    .message = Deine geteilte Seite konnte nicht erstellt werden. Versuche es später erneut.
 
 ### en-US
 

@@ -11,10 +11,10 @@ unknowncontenttype-settingschange =
             [windows] Ce choix peut être modifié dans les options de { -brand-short-name }.
            *[other] Ce choix peut être modifié dans les préférences de { -brand-short-name }.
         }
-unknowncontenttype-intro = Vous avez choisi d’ouvrir :
+unknowncontenttype-intro = Tu as choisi d’ouvrir :
 unknowncontenttype-which-is = qui est de type :
 unknowncontenttype-from = à partir de :
-unknowncontenttype-prompt = Voulez-vous enregistrer ce fichier ?
+unknowncontenttype-prompt = Veux-tu enregistrer ce fichier ?
 unknowncontenttype-action-question = Que doit faire { -brand-short-name } avec ce fichier ?
 unknowncontenttype-open-with =
     .label = Ouvrir avec

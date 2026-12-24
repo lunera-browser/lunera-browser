@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 tabbrowser-empty-tab-title = Neuer Tab
-tabbrowser-empty-private-tab-title = Neuer Inkognito-Tab
+tabbrowser-empty-private-tab-title = Neuer privater Tab
 tabbrowser-menuitem-close-tab =
     .label = Tab schließen
 tabbrowser-menuitem-close =
@@ -66,7 +66,7 @@ tabbrowser-confirm-open-multiple-tabs-message = Es werden { $tabCount } Tabs ge�
 tabbrowser-confirm-open-multiple-tabs-button = Tabs öffnen
 tabbrowser-confirm-open-multiple-tabs-checkbox = Warnen, wenn das Öffnen vieler Tabs { -brand-short-name } verlangsamen könnte
 tabbrowser-confirm-caretbrowsing-title = Textcursor-Navigation
-tabbrowser-confirm-caretbrowsing-message = F7 schaltet die Textcursor-Navigation ein oder aus. Diese Funktion platziert einen beweglichen Cursor in Webseiten, mit dem Sie Text per Tastatur auswählen können. Möchten Sie die Textcursor-Navigation einschalten?
+tabbrowser-confirm-caretbrowsing-message = F7 schaltet die Textcursor-Navigation ein oder aus. Diese Funktion platziert einen beweglichen Cursor in Webseiten, mit dem du Text per Tastatur auswählen kannst. Möchtest du die Textcursor-Navigation einschalten?
 tabbrowser-confirm-caretbrowsing-checkbox = Diesen Dialog nicht mehr anzeigen.
 tabbrowser-confirm-close-all-duplicate-tabs-title = Doppelte Tabs schließen?
 tabbrowser-confirm-close-all-duplicate-tabs-text = Doppelte Tabs in diesem Fenster werden geschlossen. Der zuletzt aktive Tab bleibt offen.
@@ -206,7 +206,7 @@ tab-context-ungroup-tab =
     .label = Aus Ordner entfernen
 tab-groups-list-create-group-button = Neuer Ordner
 tab-groups-list-empty-header = Tabs aufräumen
-tab-groups-list-empty-description = Ziehen Sie einen Tab auf einen anderen oder klicken Sie mit der rechten Maustaste auf einen Tab, um mit dem Ordnen zu beginnen. Ihre Ordner werden hier gespeichert, damit Sie sie später leicht wiederfinden.
+tab-groups-list-empty-description = Ziehe einen Tab auf einen anderen oder klicke mit der rechten Maustaste auf einen Tab, um mit dem Ordnen zu beginnen. Deine Ordner werden hier gespeichert, damit du sie später leicht wiederfindest.
 tab-groups-list-empty-button = Ordner erstellen
 tab-group-context-move-to-new-window =
     .label = Ordner in neues Fenster verschieben
@@ -230,7 +230,7 @@ tab-context-delete-note =
 tab-note-editor-title-create = Notiz hinzufügen
 tab-note-editor-title-edit = Notiz bearbeiten
 tab-note-editor-text-field =
-    .placeholder = Was möchten Sie sich zu diesem Tab merken?
+    .placeholder = Was möchtest du dir zu diesem Tab merken?
 tab-note-editor-button-cancel =
     .label = Abbrechen
     .accesskey = A

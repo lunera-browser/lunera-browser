@@ -22,7 +22,7 @@ styleeditor-options-button =
     .tooltiptext = Options de l’éditeur de style
 styleeditor-at-rules = Règles @
 styleeditor-no-stylesheet = Cette page ne possède aucune feuille de style.
-styleeditor-no-stylesheet-tip = Voulez-vous <a data-l10n-name="append-new-stylesheet">ajouter une nouvelle feuille de style</a> ?
+styleeditor-no-stylesheet-tip = Veux-tu <a data-l10n-name="append-new-stylesheet">ajouter une nouvelle feuille de style</a> ?
 styleeditor-open-link-new-tab =
     .label = Ouvrir le lien dans un nouvel onglet
 styleeditor-copy-url =

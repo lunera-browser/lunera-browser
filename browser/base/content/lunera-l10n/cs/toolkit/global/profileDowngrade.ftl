@@ -3,12 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 profiledowngrade-window2 =
-    .title = Spustili jste starší verzi aplikace { -brand-product-name }
+    .title = Spustil jsi starší verzi aplikace { -brand-product-name }
     .style = min-width: 490px;
 profiledowngrade-window-create =
     .label = Vytvořit nový profil
-profiledowngrade-sync2 = Používání starší verze aplikace { -brand-product-name } může poškodit záložky a historii prohlížení už uložené v existujícím profilu aplikace { -brand-product-name }. V zájmu ochrany svých údajů vytvořte pro tuto instalaci aplikace { -brand-short-name } nový profil. K synchronizaci záložek a historie prohlížení mezi profily se můžete kdykoli přihlásit k účtu.
-profiledowngrade-nosync = Používání starší verze aplikace { -brand-product-name } může poškodit záložky a historii prohlížení už uložené v existujícím profilu aplikace { -brand-product-name }. V zájmu ochrany svých údajů vytvořte pro tuto instalaci aplikace { -brand-short-name } nový profil.
+profiledowngrade-sync2 = Používání starší verze aplikace { -brand-product-name } může poškodit záložky a historii prohlížení už uložené v existujícím profilu aplikace { -brand-product-name }. V zájmu ochrany svých údajů vytvoř pro tuto instalaci aplikace { -brand-short-name } nový profil. K synchronizaci záložek a historie prohlížení mezi profily se můžeš kdykoli přihlásit k účtu.
+profiledowngrade-nosync = Používání starší verze aplikace { -brand-product-name } může poškodit záložky a historii prohlížení už uložené v existujícím profilu aplikace { -brand-product-name }. V zájmu ochrany svých údajů vytvoř pro tuto instalaci aplikace { -brand-short-name } nový profil.
 profiledowngrade-quit =
     .label =
         { PLATFORM() ->

@@ -5,7 +5,7 @@
 webpage-languages-window2 =
     .title = Idioma de las páginas web
     .style = min-width: 40em
-languages-description = A veces las páginas web se ofrecen en más de un idioma. Elija los idiomas para mostrarlas, en orden de preferencia
+languages-description = A veces las páginas web se ofrecen en más de un idioma. Elige los idiomas para mostrarlas, en orden de preferencia
 languages-customize-spoof-english =
     .label = Solicitar las páginas web en inglés para mayor privacidad
 languages-customize-moveup =
@@ -18,7 +18,7 @@ languages-customize-remove =
     .label = Eliminar
     .accesskey = E
 languages-customize-select-language =
-    .placeholder = Seleccione un idioma para añadir…
+    .placeholder = Selecciona un idioma para añadir…
 languages-customize-add =
     .label = Añadir
     .accesskey = A
@@ -32,11 +32,11 @@ browser-languages-searching =
 browser-languages-downloading =
     .label = Descargando…
 browser-languages-select-language =
-    .label = Seleccione un idioma para añadir…
-    .placeholder = Seleccione un idioma para añadir…
+    .label = Selecciona un idioma para añadir…
+    .placeholder = Selecciona un idioma para añadir…
 browser-languages-installed-label = Idiomas instalados
 browser-languages-available-label = Idiomas disponibles
-browser-languages-error = { -brand-short-name } no puede actualizar sus idiomas ahora. Compruebe su conexión a Internet o inténtelo de nuevo.
+browser-languages-error = { -brand-short-name } no puede actualizar tus idiomas ahora. Comprueba tu conexión a Internet o inténtalo de nuevo.
 
 ### en-US
 

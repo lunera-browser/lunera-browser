@@ -5,7 +5,7 @@
 third-party-page-title = Informationen zu Drittanbieter-Modulen
 third-party-section-title = Liste der Drittanbieter-Module in { -brand-short-name }
 third-party-intro =
-    Diese Seite zeigt die Drittanbieter-Module, die in Ihren
+    Diese Seite zeigt die Drittanbieter-Module, die in deinen
     { -brand-short-name } eingeschleust wurden. Jedes Modul, das nicht von Microsoft oder
     { -vendor-short-name } signiert ist, gilt als Drittanbieter-Modul.
 third-party-message-empty = Es wurden keine Drittanbieter-Module erkannt.
@@ -21,9 +21,9 @@ third-party-detail-publisher = Herausgeber
 third-party-th-process = Prozess
 third-party-th-duration = Ladedauer (ms)
 third-party-tag-ime = IME
-    .title = Diese Art von Modul wird geladen, wenn Sie einen Eingabemethoden-Editor (IME) eines Drittanbieters verwenden.
+    .title = Diese Art von Modul wird geladen, wenn du einen Eingabemethoden-Editor (IME) eines Drittanbieters verwendest.
 third-party-tag-shellex = Shell-Erweiterung
-    .title = Diese Art von Modul wird geladen, wenn Sie den Dateidialog des Systems öffnen.
+    .title = Diese Art von Modul wird geladen, wenn du den Dateidialog des Systems öffnest.
 third-party-tag-background = Hintergrund
     .title =
         Dieses Modul hat die Anwendung nicht blockiert, da es
@@ -49,15 +49,15 @@ third-party-button-to-block-module = Dieses Modul blockieren
     .title = Dieses Modul blockieren
     .aria-label = Dieses Modul blockieren
 third-party-button-to-unblock-module = Blockierung dieses Moduls aufheben
-    .title = Derzeit blockiert. Klicken Sie, um die Blockierung aufzuheben.
-    .aria-label = Derzeit blockiert. Klicken Sie, um die Blockierung aufzuheben.
+    .title = Derzeit blockiert. Klicke, um die Blockierung aufzuheben.
+    .aria-label = Derzeit blockiert. Klicke, um die Blockierung aufzuheben.
 third-party-button-to-unblock-module-disabled = Blockierung dieses Moduls aufheben (Sperrliste derzeit deaktiviert)
     .title =
         Derzeit als blockiert markiert, obwohl die Sperrliste für diese Sitzung
-        von { -brand-short-name } deaktiviert ist. Klicken Sie, um die Blockierung aufzuheben.
+        von { -brand-short-name } deaktiviert ist. Klicke, um die Blockierung aufzuheben.
     .aria-label =
         Derzeit als blockiert markiert, obwohl die Sperrliste für diese Sitzung
-        von { -brand-short-name } deaktiviert ist. Klicken Sie, um die Blockierung aufzuheben.
+        von { -brand-short-name } deaktiviert ist. Klicke, um die Blockierung aufzuheben.
 third-party-button-expand =
     .title = Detaillierte Informationen anzeigen
 third-party-button-collapse =

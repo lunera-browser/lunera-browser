@@ -16,9 +16,6 @@
   if (AppConstants.MOZ_DATA_REPORTING) {
     Services.scriptloader.loadSubScript("chrome://browser/content/browser-data-submission-info-bar.js", this);
   }
-  if (!AppConstants.MOZILLA_OFFICIAL) {
-    Services.scriptloader.loadSubScript("chrome://browser/content/browser-development-helpers.js", this);
-  }
   Services.scriptloader.loadSubScript("chrome://browser/content/browser-pageActions.js", this);
   Services.scriptloader.loadSubScript("chrome://browser/content/sidebar/browser-sidebar.js", this);
   Services.scriptloader.loadSubScript("chrome://browser/content/browser-customtitlebar.js", this);

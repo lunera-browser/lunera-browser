@@ -11,9 +11,9 @@ menu-view-open-tabs =
 sidebar-options-menu-button =
     .title = Menu openen
 sidebar-history-date-today =
-    .heading = Vandaag - { DATETIME($date, dateStyle: "full") }
+    .heading = Vandaag - { $date }
 sidebar-history-date-yesterday =
-    .heading = Gisteren - { DATETIME($date, dateStyle: "full") }
+    .heading = Gisteren - { $date }
 sidebar-history-site-localhost =
     .heading = (lokale bestanden)
 sidebar-history-delete =
@@ -60,7 +60,7 @@ sidebar-context-menu-open-in-container-tab =
 sidebar-context-menu-open-in-window =
     .label = Openen in nieuw venster
 sidebar-context-menu-open-in-private-window =
-    .label = Openen in nieuw incognitovenster
+    .label = Openen in nieuw privévenster
 sidebar-context-menu-forget-site =
     .label = Alle gegevens van website wissen…
 sidebar-context-menu-bookmark-tab =
@@ -167,9 +167,9 @@ sidebar-pins-promo-text = Sleep belangrijke tabbladen hierheen om ze binnen hand
 ## Labels for sidebar history panel
 
 sidebar-history-date-this-month =
-  .heading = { DATETIME($date, dateStyle: "full") }
+  .heading = { $date }
 sidebar-history-date-prev-month =
-  .heading = { DATETIME($date, month: "long", year: "numeric") }
+  .heading = { $date }
 
 ## Labels for sidebar search
 

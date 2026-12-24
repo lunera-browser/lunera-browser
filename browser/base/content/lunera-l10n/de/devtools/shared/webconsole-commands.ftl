@@ -8,7 +8,7 @@ webconsole-commands-usage-block =
     Blockieren von Netzwerkanfragen starten
     
       Akzeptiert nur ein Argument URL_STRING, eine Zeichenfolge ohne Anführungszeichen. Alle Anfragen, deren URL diese Zeichenfolge enthält, werden blockiert.
-      Verwenden Sie :unblock oder die Seitenleiste zum Blockieren von Anfragen in der Netzwerkanalyse, um dies rückgängig zu machen.
+      Verwende :unblock oder die Seitenleiste zum Blockieren von Anfragen in der Netzwerkanalyse, um dies rückgängig zu machen.
 webconsole-commands-usage-unblock =
     :unblock URL_STRING
     

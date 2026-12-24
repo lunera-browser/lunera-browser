@@ -2,9 +2,9 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-crashed-subframe-message = <strong>Ein Teil dieser Seite ist abgestürzt.</strong> Bitte senden Sie einen Bericht, damit { -brand-product-name } von dem Problem erfährt und es schneller behoben wird.
+crashed-subframe-message = <strong>Ein Teil dieser Seite ist abgestürzt.</strong> Bitte sende einen Bericht, damit { -brand-product-name } von dem Problem erfährt und es schneller behoben wird.
 crashed-subframe-title =
-    .title = Ein Teil dieser Seite ist abgestürzt. Bitte senden Sie einen Bericht, damit { -brand-product-name } von dem Problem erfährt und es schneller behoben wird.
+    .title = Ein Teil dieser Seite ist abgestürzt. Bitte sende einen Bericht, damit { -brand-product-name } von dem Problem erfährt und es schneller behoben wird.
 crashed-subframe-learnmore-link =
     .value = Weitere Informationen
 crashed-subframe-submit =
@@ -23,8 +23,8 @@ pending-crash-reports-always-send =
     .label = Immer senden
 requested-crash-reports-message-new =
     { $reportCount ->
-        [one] Es gibt einen nicht gesendeten Absturzbericht zu derzeit untersuchten Abstürzen. Wenn Sie ihn senden, helfen Sie, { -brand-product-name } zu verbessern. Wenn Sie diese Benachrichtigung schließen, wird der Bericht ignoriert.
-       *[other] Es gibt { $reportCount } nicht gesendete Absturzberichte zu derzeit untersuchten Abstürzen. Wenn Sie sie senden, helfen Sie, { -brand-product-name } zu verbessern. Wenn Sie diese Benachrichtigung schließen, werden die Berichte ignoriert.
+        [one] Es gibt einen nicht gesendeten Absturzbericht zu derzeit untersuchten Abstürzen. Wenn du ihn sendest, hilfst du, { -brand-product-name } zu verbessern. Wenn du diese Benachrichtigung schließt, wird der Bericht ignoriert.
+       *[other] Es gibt { $reportCount } nicht gesendete Absturzberichte zu derzeit untersuchten Abstürzen. Wenn du sie sendest, hilfst du, { -brand-product-name } zu verbessern. Wenn du diese Benachrichtigung schließt, werden die Berichte ignoriert.
     }
 requested-crash-reports-dont-show-again =
     .label = Nicht mehr anzeigen

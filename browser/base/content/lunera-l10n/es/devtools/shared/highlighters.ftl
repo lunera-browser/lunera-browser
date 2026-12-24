@@ -10,10 +10,10 @@ flextype-container = Contenedor flex
 flextype-item = Elemento flex
 flextype-dual = Contenedor/elemento flex
 remote-node-picker-notice = Selector de nodos de las DevTools activado. { $action }
-remote-node-picker-notice-action-desktop = Haga clic en un elemento para seleccionarlo en el Inspector
-remote-node-picker-notice-action-touch = Toque un elemento para seleccionarlo en el Inspector
+remote-node-picker-notice-action-desktop = Haz clic en un elemento para seleccionarlo en el Inspector
+remote-node-picker-notice-action-touch = Toca un elemento para seleccionarlo en el Inspector
 remote-node-picker-notice-hide-button = Ocultar
-simple-highlighters-message = Si prefers-reduced-motion está activado, puede activar un resaltado más sencillo en el panel de ajustes para evitar destellos de color.
+simple-highlighters-message = Si prefers-reduced-motion está activado, puedes activar un resaltado más sencillo en el panel de ajustes para evitar destellos de color.
 simple-highlighters-settings-button = Abrir ajustes
 
 ### en-US

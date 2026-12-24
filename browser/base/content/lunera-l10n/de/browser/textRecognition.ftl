@@ -4,7 +4,7 @@
 
 text-recognition-modal-searching-title = Grafik wird nach Text durchsucht…
 text-recognition-modal-results-title = Text aus Grafik kopiert
-text-recognition-modal-no-results-title = Es konnte kein Text extrahiert werden. Versuchen Sie eine andere Grafik. <a data-l10n-name="error-link">Weitere Informationen</a>.
+text-recognition-modal-no-results-title = Es konnte kein Text extrahiert werden. Versuche eine andere Grafik. <a data-l10n-name="error-link">Weitere Informationen</a>.
 text-recognition-modal-close-button = Schließen
 text-recognition-modal-accessible-modal-title = Ergebnisse der Texterkennung
 

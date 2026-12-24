@@ -4,7 +4,7 @@
 
 text-recognition-modal-searching-title = Hledání textu v obrázku…
 text-recognition-modal-results-title = Text zkopírován z obrázku
-text-recognition-modal-no-results-title = Nepodařilo se získat žádný text. Zkuste jiný obrázek. <a data-l10n-name="error-link">Zjistit více</a>.
+text-recognition-modal-no-results-title = Nepodařilo se získat žádný text. Zkus jiný obrázek. <a data-l10n-name="error-link">Zjistit více</a>.
 text-recognition-modal-close-button = Zavřít
 text-recognition-modal-accessible-modal-title = Výsledky rozpoznání textu
 

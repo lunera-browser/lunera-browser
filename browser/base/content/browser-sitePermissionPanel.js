@@ -275,8 +275,17 @@ var gPermissionPanel = {
     }
 
     // Now open the popup, anchored off the primary chrome element
-    PanelMultiView.openPopup(this._permissionPopup, this._popupAnchor, {
-      position: this._popupPosition,
+    let anchor = this._popupAnchor;
+    let position = this._popupPosition;
+    if (!anchor?.checkVisibility()) {
+      anchor = document.getElementById("trust-icon-container");
+      if (!anchor?.checkVisibility()) {
+        anchor = document.getElementById("PanelUI-menu-button");
+        position = "bottomright topright";
+      }
+    }
+    PanelMultiView.openPopup(this._permissionPopup, anchor, {
+      position,
       triggerEvent: event,
     }).catch(console.error);
   },

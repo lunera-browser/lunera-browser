@@ -30,7 +30,7 @@ lumen-appmenu-new-tab =
 lumen-appmenu-new-window =
     .label = 新建窗口
 lumen-appmenu-new-private-window =
-    .label = 新建无痕窗口
+    .label = 新建隐私窗口
 lumen-appmenu-history =
     .label = 历史记录
 lumen-appmenu-bookmarks =
@@ -94,16 +94,19 @@ lumen-appmenu-permissions =
 lumen-siteinfo-key-connection = 连接
 lumen-siteinfo-key-cert = 证书
 lumen-siteinfo-key-trackers = 已拦截的跟踪器
-lumen-siteinfo-key-rules = 自定义规则
+lumen-siteinfo-key-rules = 自定义过滤器
 lumen-siteinfo-internal = 内部页面
 lumen-siteinfo-encrypted = 已加密 (HTTPS)
 lumen-siteinfo-unencrypted = 未加密
+lumen-siteinfo-local = 在此设备上，未加密
+lumen-siteinfo-connection-local = 本地连接
 lumen-siteinfo-cert-issuer = { $issuer }，有效期至 { $date }
 lumen-siteinfo-cert-until = 有效期至 { $date }
 lumen-siteinfo-none = 无
 lumen-siteinfo-protection-off = 保护已关闭
 lumen-siteinfo-rules-count = 已拦截 { $count } 项
 lumen-siteinfo-rules-none = 未拦截任何内容
+lumen-address-copied = 已复制地址
 
 ### en-US
 

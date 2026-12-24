@@ -3,15 +3,15 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 autofill-use-payment-method-os-prompt-macos = gespeicherte Zahlungsdaten zu verwenden
-autofill-use-payment-method-os-prompt-windows = { -brand-short-name } versucht, gespeicherte Zahlungsdaten zu verwenden. Bestätigen Sie unten den Zugriff auf dieses Windows-Konto.
+autofill-use-payment-method-os-prompt-windows = { -brand-short-name } versucht, gespeicherte Zahlungsdaten zu verwenden. Bestätige unten den Zugriff auf dieses Windows-Konto.
 autofill-use-payment-method-os-prompt-other = { -brand-short-name } versucht, gespeicherte Zahlungsdaten zu verwenden.
 autofill-edit-payment-method-os-prompt-macos = gespeicherte Zahlungsdaten anzuzeigen
-autofill-edit-payment-method-os-prompt-windows = { -brand-short-name } versucht, gespeicherte Zahlungsdaten anzuzeigen. Bestätigen Sie unten den Zugriff auf dieses Windows-Konto.
+autofill-edit-payment-method-os-prompt-windows = { -brand-short-name } versucht, gespeicherte Zahlungsdaten anzuzeigen. Bestätige unten den Zugriff auf dieses Windows-Konto.
 autofill-edit-payment-method-os-prompt-other = { -brand-short-name } versucht, gespeicherte Zahlungsdaten anzuzeigen.
 autofill-options-link = Einstellungen für automatisches Ausfüllen
 credit-card-doorhanger-credit-cards-sync-checkbox = Alle gespeicherten Karten auf meinen Geräten synchronisieren
 credit-card-save-doorhanger-header = Diese Karte sicher speichern?
-credit-card-save-doorhanger-description = { -brand-short-name } verschlüsselt Ihre Kartennummer. Der Sicherheitscode wird nicht gespeichert.
+credit-card-save-doorhanger-description = { -brand-short-name } verschlüsselt deine Kartennummer. Der Sicherheitscode wird nicht gespeichert.
 credit-card-capture-save-button =
     .label = Speichern
     .accessKey = S

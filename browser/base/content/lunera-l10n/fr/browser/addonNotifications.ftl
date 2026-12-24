@@ -2,11 +2,11 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-xpinstall-prompt = { -brand-short-name } a empêché ce site de vous demander d’installer un logiciel sur votre ordinateur.
+xpinstall-prompt = { -brand-short-name } a empêché ce site de te demander d’installer un logiciel sur ton ordinateur.
 xpinstall-prompt-header = Autoriser { $host } à installer un module ?
-xpinstall-prompt-message = Vous essayez d’installer un module depuis { $host }. Assurez-vous de faire confiance à ce site avant de continuer.
+xpinstall-prompt-message = Tu essaies d’installer un module depuis { $host }. Assure-toi de faire confiance à ce site avant de continuer.
 xpinstall-prompt-header-unknown = Autoriser un site inconnu à installer un module ?
-xpinstall-prompt-message-unknown = Vous essayez d’installer un module depuis un site inconnu. Assurez-vous de faire confiance à ce site avant de continuer.
+xpinstall-prompt-message-unknown = Tu essaies d’installer un module depuis un site inconnu. Assure-toi de faire confiance à ce site avant de continuer.
 xpinstall-prompt-dont-allow =
     .label = Ne pas autoriser
     .accesskey = N
@@ -19,17 +19,17 @@ xpinstall-prompt-never-allow-and-report =
 xpinstall-prompt-install =
     .label = Continuer l’installation
     .accesskey = C
-site-permission-install-first-prompt-midi-header = Ce site demande à accéder à vos périphériques MIDI (Musical Instrument Digital Interface). L’accès peut être activé en installant un module.
-site-permission-install-first-prompt-midi-message = La sécurité de cet accès n’est pas garantie. Ne continuez que si vous faites confiance à ce site.
-site-permission-install-first-prompt-serial-header = Ce site demande à accéder à vos périphériques série. L’accès peut être activé en installant un module.
-site-permission-install-first-prompt-serial-message = La sécurité de cet accès n’est pas garantie. Ne continuez que si vous faites confiance à ce site.
-xpinstall-disabled-by-policy = L’installation de logiciels a été désactivée par votre organisation.
-xpinstall-disabled = L’installation de logiciels est actuellement désactivée. Cliquez sur Activer et réessayez.
+site-permission-install-first-prompt-midi-header = Ce site demande à accéder à tes périphériques MIDI (Musical Instrument Digital Interface). L’accès peut être activé en installant un module.
+site-permission-install-first-prompt-midi-message = La sécurité de cet accès n’est pas garantie. Ne continue que si tu fais confiance à ce site.
+site-permission-install-first-prompt-serial-header = Ce site demande à accéder à tes périphériques série. L’accès peut être activé en installant un module.
+site-permission-install-first-prompt-serial-message = La sécurité de cet accès n’est pas garantie. Ne continue que si tu fais confiance à ce site.
+xpinstall-disabled-by-policy = L’installation de logiciels a été désactivée par ton organisation.
+xpinstall-disabled = L’installation de logiciels est actuellement désactivée. Clique sur Activer et réessaie.
 xpinstall-disabled-button =
     .label = Activer
     .accesskey = v
-addon-installation-blocked-by-policy = { $addonName } ({ $addonId }) est bloqué par votre organisation.
-addon-install-domain-blocked-by-policy = Votre organisation a empêché ce site de vous demander d’installer un logiciel sur votre ordinateur.
+addon-installation-blocked-by-policy = { $addonName } ({ $addonId }) est bloqué par ton organisation.
+addon-install-domain-blocked-by-policy = Ton organisation a empêché ce site de te demander d’installer un logiciel sur ton ordinateur.
 addon-install-full-screen-blocked = L’installation de modules n’est pas autorisée en mode plein écran ni au moment d’y passer.
 webext-perms-sideload-menu-item = { $addonName } ajouté à { -brand-short-name }
 webext-perms-update-menu-item = { $addonName } requiert de nouvelles permissions
@@ -37,7 +37,7 @@ webext-imported-addons = Terminer l’installation des extensions importées dan
 addon-removal-title = Supprimer { $name } ?
 addon-removal-button = Supprimer
 addon-removal-abuse-report-checkbox = Signaler cette extension à { -vendor-short-name }
-addon-mlmodel-removal-body = Si vous utilisez les fonctionnalités ou les extensions qui font appel à ce modèle, il sera de nouveau ajouté.
+addon-mlmodel-removal-body = Si tu utilises les fonctionnalités ou les extensions qui font appel à ce modèle, il sera de nouveau ajouté.
 addon-downloading-and-verifying =
     { $addonCount ->
         [1] Téléchargement et vérification du module…
@@ -57,12 +57,12 @@ addon-confirm-install-message =
     }
 addon-confirm-install-unsigned-message =
     { $addonCount ->
-        [1] Attention : ce site souhaite installer un module non vérifié dans { -brand-short-name }. Continuez à vos risques et périls.
-       *[other] Attention : ce site souhaite installer { $addonCount } modules non vérifiés dans { -brand-short-name }. Continuez à vos risques et périls.
+        [1] Attention : ce site souhaite installer un module non vérifié dans { -brand-short-name }. Continue à tes risques et périls.
+       *[other] Attention : ce site souhaite installer { $addonCount } modules non vérifiés dans { -brand-short-name }. Continue à tes risques et périls.
     }
 addon-confirm-install-some-unsigned-message =
     { $addonCount ->
-       *[other] Attention : ce site souhaite installer { $addonCount } modules dans { -brand-short-name }, dont certains ne sont pas vérifiés. Continuez à vos risques et périls.
+       *[other] Attention : ce site souhaite installer { $addonCount } modules dans { -brand-short-name }, dont certains ne sont pas vérifiés. Continue à tes risques et périls.
     }
 addon-install-error-network-failure = Le module n’a pas pu être téléchargé en raison d’un échec de connexion.
 addon-install-error-incorrect-hash = Le module n’a pas pu être installé, car il ne correspond pas au module attendu par { -brand-short-name }.
@@ -80,7 +80,7 @@ addon-local-install-no-addon-name-error-file-access = Le module n’a pas pu êt
 addon-install-error-incompatible = { $addonName } n’a pas pu être installé, car il n’est pas compatible avec { -brand-short-name } { $appVersion }.
 addon-install-error-hard-blocked = { $addonName } enfreint les politiques relatives aux modules et ne peut pas être installé sur { -brand-short-name }.
 addon-install-error-soft-blocked2 = { $addonName } fait l’objet de restrictions et ne peut pas être installé sur { -brand-short-name }.
-addon-install-error-admin-install-only = Vous ne pouvez pas installer { $addonName } en tant qu’utilisateur final ; seule une organisation utilisant les stratégies d’entreprise peut l’installer.
+addon-install-error-admin-install-only = Tu ne peux pas installer { $addonName } en tant qu’utilisateur final ; seule une organisation utilisant les stratégies d’entreprise peut l’installer.
 
 ### en-US
 

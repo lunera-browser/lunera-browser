@@ -28,21 +28,21 @@ settings-data-create-backup-error = Beim Erstellen der Sicherung ist ein Fehler 
 settings-data-backup-last-backup-filename = Dateiname: { $fileName }
 settings-data-backup-restore-scheduled-on =
     .label = Daten wiederherstellen
-    .description = Stellen Sie Ihre Daten von { -brand-product-name } aus der letzten Sicherung wieder her.
+    .description = Stelle deine Daten von { -brand-product-name } aus der letzten Sicherung wieder her.
 settings-data-backup-restore-scheduled-off =
     .label = Daten wiederherstellen
-    .description = Verwenden Sie eine Sicherung von { -brand-product-name } von einem anderen Gerät, um Ihre Daten wiederherzustellen.
+    .description = Verwende eine Sicherung von { -brand-product-name } von einem anderen Gerät, um deine Daten wiederherzustellen.
 settings-sensitive-data =
     .label = Sensible Daten
-settings-sensitive-data-encryption-description = Sichern Sie Passwörter und Zahlungsmethoden und schützen Sie alle Daten durch Verschlüsselung.
+settings-sensitive-data-encryption-description = Sichere Passwörter und Zahlungsmethoden und schütze alle Daten durch Verschlüsselung.
 settings-data-toggle-encryption-label2 =
     .label = Sensible Daten sichern
-    .description = Sichern Sie Passwörter und Zahlungsmethoden und schützen Sie alle Daten durch Verschlüsselung.
+    .description = Sichere Passwörter und Zahlungsmethoden und schütze alle Daten durch Verschlüsselung.
 settings-data-toggle-encryption-support-link = Weitere Informationen
 settings-data-change-password2 =
     .label = Passwort ändern
 turn-on-scheduled-backups-header = Datensicherung aktivieren
-turn-on-scheduled-backups-description = { -brand-short-name } erstellt alle 24 Stunden eine Momentaufnahme Ihrer Daten. Sie können sie bei einem Problem oder auf einem neuen Gerät wiederherstellen.
+turn-on-scheduled-backups-description = { -brand-short-name } erstellt alle 24 Stunden eine Momentaufnahme deiner Daten. Du kannst sie bei einem Problem oder auf einem neuen Gerät wiederherstellen.
 turn-on-scheduled-backups-support-link = Was wird gesichert?
 turn-on-scheduled-backups-location-label = Speicherort
 turn-on-scheduled-backups-location-default-folder =
@@ -57,7 +57,7 @@ turn-on-scheduled-backups-encryption-create-password-label = Passwort
 turn-on-scheduled-backups-encryption-repeat-password-label = Passwort wiederholen
 turn-on-scheduled-backups-cancel-button = Abbrechen
 turn-on-scheduled-backups-confirm-button = Datensicherung aktivieren
-turn-on-scheduled-backups-error-file-system = Es gab ein Problem mit dem ausgewählten Sicherungsordner. Wählen Sie einen anderen Ordner und versuchen Sie es erneut.
+turn-on-scheduled-backups-error-file-system = Es gab ein Problem mit dem ausgewählten Sicherungsordner. Wähle einen anderen Ordner und versuche es erneut.
 backup-error-file-system = Beim Sichern von { -brand-short-name } gab es ein Problem mit dem ausgewählten Sicherungsordner.
 turn-off-scheduled-backups-header = Datensicherung deaktivieren?
 turn-off-scheduled-backups-description = Dadurch werden auch alle Sicherungsdaten gelöscht. Dies kann nicht rückgängig gemacht werden.
@@ -74,7 +74,7 @@ restore-from-backup-file-choose-button =
        *[other] Durchsuchen…
     }
 restore-from-backup-password-label = Passwort
-restore-from-backup-password-description = Damit wird Ihre verschlüsselte Sicherung entsperrt.
+restore-from-backup-password-description = Damit wird deine verschlüsselte Sicherung entsperrt.
 restore-from-backup-cancel-button = Abbrechen
 restore-from-backup-confirm-button = Wiederherstellen und neu starten
 restore-from-backup-restoring-button = Wird wiederhergestellt…
@@ -84,23 +84,23 @@ restore-from-backup-type-replace =
     .label = Alle Daten durch diese Sicherung ersetzen
 restore-from-backup-type-add =
     .label = Daten behalten und neues Profil erstellen
-restore-from-backup-profiles-disabled-message = Dadurch werden alle aktuellen Daten von { -brand-short-name } durch Ihre Sicherung ersetzt.
-backup-service-error-incorrect-password = Falsches Passwort. <a data-l10n-name="incorrect-password-support-link">Haben Sie weiterhin Probleme?</a>
+restore-from-backup-profiles-disabled-message = Dadurch werden alle aktuellen Daten von { -brand-short-name } durch deine Sicherung ersetzt.
+backup-service-error-incorrect-password = Falsches Passwort. <a data-l10n-name="incorrect-password-support-link">Hast du weiterhin Probleme?</a>
 backup-service-error-corrupt-file =
     .heading = Diese Datei funktioniert nicht
-    .message = Es gab ein Problem mit Ihrer Sicherungsdatei. Wählen Sie eine andere Datei und versuchen Sie es erneut.
+    .message = Es gab ein Problem mit deiner Sicherungsdatei. Wähle eine andere Datei und versuche es erneut.
 backup-service-error-unsupported-version =
     .heading = Diese Datei funktioniert nicht
-    .message = Die ausgewählte Datei ist nicht mit dieser Version von { -brand-short-name } kompatibel. Wählen Sie eine andere Datei und versuchen Sie es erneut.
+    .message = Die ausgewählte Datei ist nicht mit dieser Version von { -brand-short-name } kompatibel. Wähle eine andere Datei und versuche es erneut.
 backup-service-error-unsupported-application =
     .heading = Diese Datei funktioniert nicht
-    .message = Die ausgewählte Datei wurde nicht von { -brand-short-name } erstellt. Wählen Sie eine andere Datei und versuchen Sie es erneut.
+    .message = Die ausgewählte Datei wurde nicht von { -brand-short-name } erstellt. Wähle eine andere Datei und versuche es erneut.
 backup-service-error-recovery-failed =
     .heading = { -brand-short-name } konnte nicht wiederhergestellt werden
-    .message = Starten Sie { -brand-short-name } neu und versuchen Sie erneut, Ihre Sicherung wiederherzustellen.
+    .message = Starte { -brand-short-name } neu und versuche erneut, deine Sicherung wiederherzustellen.
 backup-service-error-went-wrong2 =
     .heading = Beim Sichern ist ein Problem aufgetreten.
-    .message = Versuchen Sie es in einigen Minuten erneut.
+    .message = Versuche es in einigen Minuten erneut.
 enable-backup-encryption-header = Sensible Daten sichern
 enable-backup-encryption-support-link = Weitere Informationen
 enable-backup-encryption-create-password-label = Passwort
@@ -110,8 +110,8 @@ enable-backup-encryption-confirm-button = Speichern
 change-backup-encryption-header = Passwort der Sicherung ändern
 password-rules-header = Passwortanforderungen
 password-rules-length-description = Mindestens 8 Zeichen
-password-rules-email-description = Nicht Ihre E-Mail-Adresse
-password-rules-disclaimer = Verwenden Sie Passwörter aus Sicherheitsgründen nicht mehrfach. Weitere Tipps zum <a data-l10n-name="password-support-link">Erstellen starker Passwörter</a>.
+password-rules-email-description = Nicht deine E-Mail-Adresse
+password-rules-disclaimer = Verwende Passwörter aus Sicherheitsgründen nicht mehrfach. Weitere Tipps zum <a data-l10n-name="password-support-link">Erstellen starker Passwörter</a>.
 password-validity-has-email = Darf keine E-Mail-Adresse sein
 password-validity-do-not-match = Passwörter stimmen nicht überein
 password-rules-a11y-success =
@@ -119,30 +119,30 @@ password-rules-a11y-success =
 password-rules-a11y-warning =
     .alt = Warnung
 disable-backup-encryption-header = Passwortschutz entfernen
-disable-backup-encryption-description2 = Ihre gespeicherten Passwörter und Zahlungsmethoden werden dann ebenfalls nicht mehr gesichert.
+disable-backup-encryption-description2 = Deine gespeicherten Passwörter und Zahlungsmethoden werden dann ebenfalls nicht mehr gesichert.
 disable-backup-encryption-support-link = Was wird gesichert?
 disable-backup-encryption-cancel-button = Abbrechen
 disable-backup-encryption-confirm-button = Passwort entfernen
-backup-error-password-requirements = Ihr Passwort erfüllt die Anforderungen nicht. Bitte versuchen Sie es mit einem anderen Passwort.
-backup-error-retry = Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.
+backup-error-password-requirements = Dein Passwort erfüllt die Anforderungen nicht. Bitte versuche es mit einem anderen Passwort.
+backup-error-retry = Etwas ist schiefgelaufen. Bitte versuche es erneut.
 backup-file-header = { -brand-short-name } kann wiederhergestellt werden
 backup-file-title = { -brand-short-name } wiederherstellen
-backup-file-intro = Surfen Sie weiter und stellen Sie Lesezeichen, Verlauf und andere Daten wieder her. <a data-l10n-name="backup-file-support-link">Weitere Informationen</a>
+backup-file-intro = Surfe weiter und stelle Lesezeichen, Verlauf und andere Daten wieder her. <a data-l10n-name="backup-file-support-link">Weitere Informationen</a>
 backup-file-path-label = Sicherungsdatei:
 backup-file-encryption-state-label = Verschlüsselt:
 backup-file-encryption-state-value-encrypted = Ja
 backup-file-encryption-state-value-not-encrypted = Nein
 backup-file-creation-device-label = Gerät:
 backup-file-creation-date-label = Erstellt:
-backup-file-how-to-restore-header = So stellen Sie die Daten wieder her:
-backup-file-moz-browser-restore-step-1 = Öffnen Sie das Anwendungsmenü ☰ und gehen Sie zu Einstellungen > Synchronisation
-backup-file-moz-browser-restore-step-2-1 = Klicken Sie auf „Daten wiederherstellen“ und wählen Sie diese Datei aus
-backup-file-moz-browser-restore-step-3 = Starten Sie { -brand-short-name } neu, wenn Sie dazu aufgefordert werden
-backup-file-other-browser-restore-step-1 = Laden Sie { -brand-short-name } herunter und installieren Sie es
+backup-file-how-to-restore-header = So stellst du die Daten wieder her:
+backup-file-moz-browser-restore-step-1 = Öffne das Anwendungsmenü ☰ und gehe zu Einstellungen > Synchronisation
+backup-file-moz-browser-restore-step-2-1 = Klicke auf „Daten wiederherstellen“ und wähle diese Datei aus
+backup-file-moz-browser-restore-step-3 = Starte { -brand-short-name } neu, wenn du dazu aufgefordert wirst
+backup-file-other-browser-restore-step-1 = Lade { -brand-short-name } herunter und installiere es
 backup-file-download-moz-browser-button = Herunterladen
-backup-file-other-browser-restore-step-2 = Starten Sie { -brand-short-name }, öffnen Sie das Anwendungsmenü ☰ und gehen Sie zu Einstellungen > Synchronisation
-backup-file-other-browser-restore-step-3-1 = Klicken Sie auf „Daten wiederherstellen“ und wählen Sie diese Datei aus
-backup-file-other-browser-restore-step-4 = Starten Sie { -brand-short-name } neu, wenn Sie dazu aufgefordert werden
+backup-file-other-browser-restore-step-2 = Starte { -brand-short-name }, öffne das Anwendungsmenü ☰ und gehe zu Einstellungen > Synchronisation
+backup-file-other-browser-restore-step-3-1 = Klicke auf „Daten wiederherstellen“ und wähle diese Datei aus
+backup-file-other-browser-restore-step-4 = Starte { -brand-short-name } neu, wenn du dazu aufgefordert wirst
 other-backup-files-founds =
     { $numberOfOtherBackupsFound ->
         [one] <b>Hinweis:</b> { $numberOfOtherBackupsFound } weitere Sicherungsdatei gefunden
@@ -150,7 +150,7 @@ other-backup-files-founds =
     }
 backup-file-creation-metadata2 = <b>{ $profileName }</b> erstellt am { DATETIME($date, year: "numeric", month: "numeric", day: "numeric") } auf { $machineName }
 backup-restored-profile-name = Wiederhergestellt von { $deviceName } am { DATETIME($date, year: "numeric", month: "numeric", day: "numeric") } um { DATETIME($date, hour: "2-digit", minute: "2-digit") }
-backup-file-restore-file-validation-error = Diese Datei funktioniert nicht. Wählen Sie eine andere Datei aus. <a data-l10n-name="restore-problems">Haben Sie weiterhin Probleme?</a>
+backup-file-restore-file-validation-error = Diese Datei funktioniert nicht. Wähle eine andere Datei aus. <a data-l10n-name="restore-problems">Hast du weiterhin Probleme?</a>
 restore-from-backup-filepicker-input =
     .placeholder = Keine Datei ausgewählt
 

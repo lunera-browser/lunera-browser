@@ -6,9 +6,9 @@ windows-messages-page-title = Informationen zu Windows-Nachrichten
 windows-messages-intro =
     Diese Seite zeigt die neuesten Nachrichten, die Windows
     an die Browserfenster von { -brand-short-name } gesendet hat. Der
-    fett gedruckte Eintrag steht für dieses Fenster. Beachten Sie, dass diese Seite
+    fett gedruckte Eintrag steht für dieses Fenster. Beachte, dass diese Seite
     die neuesten Nachrichten zum Zeitpunkt des Ladens zeigt;
-    um die aktuellen zu sehen, müssen Sie die Seite neu laden.
+    um die aktuellen zu sehen, musst du die Seite neu laden.
 windows-messages-copy-to-clipboard = In die Zwischenablage kopieren
 
 ### en-US

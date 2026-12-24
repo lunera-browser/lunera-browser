@@ -6,7 +6,7 @@ report-broken-site-mainview-title = Signaler un site défaillant
 report-broken-site-panel-header =
     .label = Signaler un site défaillant
     .title = Signaler un site défaillant
-report-broken-site-panel-intro-text = Votre signalement nous aide à comprendre et à corriger les problèmes de { -brand-product-name } pour l’améliorer pour tout le monde.
+report-broken-site-panel-intro-text = Ton signalement nous aide à comprendre et à corriger les problèmes de { -brand-product-name } pour l’améliorer pour tout le monde.
 report-broken-site-panel-learn-more-link = En savoir plus
 report-broken-site-panel-url-label = Adresse du site défaillant
 report-broken-site-panel-reason-intro-text = Qu’est-ce qui ne fonctionne pas ?
@@ -30,10 +30,10 @@ report-broken-site-panel-reason-deceptive-moz-box-button =
     .label = Le site est trompeur
 report-broken-site-panel-reason-other-moz-box-button =
     .label = Autre chose
-report-broken-site-panel-instructions-other = Décrivez le problème en détail pour nous aider à l’examiner.
-report-broken-site-panel-instructions-other-optional = Décrivez le problème en détail pour nous aider à l’examiner. (facultatif)
+report-broken-site-panel-instructions-other = Décris le problème en détail pour nous aider à l’examiner.
+report-broken-site-panel-instructions-other-optional = Décris le problème en détail pour nous aider à l’examiner. (facultatif)
 report-broken-site-panel-description2 =
-    .placeholder = Que s’est-il passé ? Qu’attendiez-vous ? Indiquez les étapes pour reproduire le problème.
+    .placeholder = Que s’est-il passé ? Qu’attendais-tu ? Indique les étapes pour reproduire le problème.
 report-broken-site-panel-send-more-info-button =
     .label = Envoyer plus d’informations
 report-broken-site-panel-button-cancel =
@@ -42,15 +42,15 @@ report-broken-site-panel-button-okay =
     .label = OK
 report-broken-site-panel-button-send-report =
     .label = Envoyer le signalement
-report-broken-site-panel-report-sent-label = Votre signalement a été envoyé
+report-broken-site-panel-report-sent-label = Ton signalement a été envoyé
 report-broken-site-panel-report-sent-header =
-    .label = Votre signalement a été envoyé
-    .title = Votre signalement a été envoyé
+    .label = Ton signalement a été envoyé
+    .title = Ton signalement a été envoyé
 report-broken-site-panel-report-sent-text = Merci d’aider { -brand-product-name } à rendre le Web plus ouvert, accessible et meilleur pour tout le monde.
-report-broken-site-panel-invalid-url-label = Veuillez saisir une adresse valide
+report-broken-site-panel-invalid-url-label = Saisis une adresse valide
 report-broken-site-panel-invalid-description-label =
     { $minLength ->
-       *[other] Veuillez saisir au moins { $minLength } caractères
+       *[other] Saisis au moins { $minLength } caractères
     }
 report-broken-site-panel-screenshot-label =
     .label = Envoyer une capture d’écran

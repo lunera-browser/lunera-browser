@@ -29,7 +29,10 @@
   const saveIcons = () => {
     const f = iconFile();
     if (!f) return;
-    const keep = Object.fromEntries(tiles().filter(t => t.url in icons).map(t => [t.url, icons[t.url]]));
+    // Auch die Symbole der anderen Spaces behalten, sonst werden sie nach jedem Wechsel neu aus dem Netz geholt
+    const d = spaceStore();
+    const all = tiles().concat(...Object.keys(d).map(id => spaceTiles(d, id)));
+    const keep = Object.fromEntries(all.filter(t => t.url in icons).map(t => [t.url, icons[t.url]]));
     keep.__v = icons.__v;
     icons = keep;
     IOUtils.writeJSON(f, keep, { tmpPath: f + ".tmp" }).catch(console.error);
@@ -161,23 +164,35 @@
       .map(s => ({ id: s.id, name: String(s.name || "").slice(0, 40), count: spaceTiles(d, s.id).length }))
       .filter(s => s.count > 0);
   };
+  let lastDel = null;
   const saveTiles = t => { try { P && P.setStringPref("lumen.newtab.tiles", JSON.stringify(t)); } catch { /* ohne Prefs nur fuer diese Seite */ } };
-  const looksLikeUrl = s => !/\s/.test(s) && (/^[a-z][a-z0-9+.-]*:\/\//i.test(s) || /^localhost(:\d+)?(\/|$)/i.test(s) || /^[^\s/:]+\.[a-z]{2,24}(:\d+)?([/?#].*)?$/i.test(s));
   // Suche mit der in den Einstellungen gewaehlten Suchmaschine (Standardsuchmaschine von Gecko)
   const defEngine = () => {
     try { return ChromeUtils.importESModule("moz-src:///toolkit/components/search/SearchService.sys.mjs").SearchService.defaultEngine || null; }
     catch { return null; }
   };
+  // Adressen erkennen wie in der Adressleiste, auch IP-Adressen, Rechnernamen mit Port und about:
+  const address = q => {
+    if (/^\s*(javascript|data|blob|view-source):/i.test(q)) return null;
+    try {
+      const F = Ci.nsIURIFixup;
+      const info = Services.uriFixup.getFixupURIInfo(q, F.FIXUP_FLAG_FIX_SCHEME_TYPOS | F.FIXUP_FLAG_ALLOW_KEYWORD_LOOKUP);
+      return info.keywordAsSent ? null : info.preferredURI?.spec;
+    } catch { return null; }
+  };
   const target = q => {
-    if (looksLikeUrl(q)) return /^[a-z][a-z0-9+.-]*:\/\//i.test(q) ? q : "https://" + q;
+    const url = address(q);
+    if (url) return !/^\s*https?:/i.test(q) && /^http:\/\/[^/:]+\.[a-z][^/.:]+[/:]/i.test(url) ? url.replace("http:", "https:") : url;
     try { const e = defEngine(); if (e) return e.getSubmission(q).uri.spec; } catch { /* Rueckfall */ }
     return "https://duckduckgo.com/?q=" + encodeURIComponent(q);
   };
   const uiLang = () => ChromeUtils.importESModule("chrome://browser/content/LuneraStrings.sys.mjs").LuneraStrings.lang;
+  // Wie das Fenster, nicht wie die Vorgabe fuer Webseiten
+  const darkQuery = (window.browsingContext?.topChromeWindow || window).matchMedia("(prefers-color-scheme: dark)");
   const data = () => {
-    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    const dark = darkQuery.matches;
     const key = getStr("lumen.design.tint", "sturm");
-    const tint = key === "eigene" ? hexTint(getStr("lumen.design.tintColor", "")) : key === "farben" ? hexTint(getStr("lumen.design.customBg1", "")) : key === "ruhe" && dark ? [222, 13] : TINTS[key] || TINTS.sturm;
+    const tint = key === "farben" ? hexTint(getStr("lumen.design.customColors", "").split(",")[0] || getStr("lumen.design.customBg1", "")) : key === "ruhe" && dark ? [222, 13] : TINTS[key] || TINTS.sturm;
     let name = "";
     let priv = false;
     try {
@@ -222,11 +237,73 @@
   sky();
   window.addEventListener("resize", sky);
   document.addEventListener("visibilitychange", sky);
+  const isPrivate = () => { try { const w = chromeWin(); return !!w && ChromeUtils.importESModule("resource://gre/modules/PrivateBrowsingUtils.sys.mjs").PrivateBrowsingUtils.isWindowPrivate(w); } catch { return false; } };
+  const lumenPages = () => ChromeUtils.importESModule("moz-src:///browser/components/urlbar/UrlbarProviderLumenPages.sys.mjs").LumenPages;
+  const command = q => { try { const w = chromeWin(), L = lumenPages(), page = L.lookup(q); return !!(w && page && L.open(w, page)); } catch { return false; } };
+  let query = null;
+  const stopQuery = () => { if (query) { try { query.manager.cancelQuery(query.context); } catch { /* schon fertig */ } query = null; } };
+  const suggestIcon = r => {
+    const i = r.payload.icon;
+    if (typeof i == "string" && /^(chrome:\/\/browser\/|data:image\/|page-icon:)/.test(i)) return i;
+    return r.payload.url && /^https?:/i.test(r.payload.url) ? "page-icon:" + r.payload.url : "";
+  };
+  const suggestRows = (ctx, typed) => {
+    const { UrlbarUtils } = ChromeUtils.importESModule("moz-src:///browser/components/urlbar/UrlbarUtils.sys.mjs");
+    const T = UrlbarUtils.RESULT_TYPE, rows = [], seen = new Set();
+    for (const r of ctx.results) {
+      const p = r.payload || {};
+      let row = null;
+      if (r.providerName.startsWith("UrlbarProviderLumen")) row = { kind: "command", title: p.title, sub: p.url, value: p.url, icon: p.icon };
+      else if (r.heuristic) continue;
+      else if (r.type == T.SEARCH && p.suggestion) row = { kind: "search", title: p.suggestion, value: p.suggestion };
+      else if (r.type == T.TAB_SWITCH && p.url) row = { kind: "tab", title: p.title || p.url, sub: p.url, value: p.url, icon: suggestIcon(r) };
+      else if (r.type == T.URL && p.url) row = { kind: r.source == UrlbarUtils.RESULT_SOURCE.BOOKMARKS ? "bookmark" : "url", title: p.title || p.url, sub: p.url, value: p.url, icon: suggestIcon(r) };
+      if (!row || seen.has(row.kind + row.value) || row.value == typed) continue;
+      seen.add(row.kind + row.value);
+      rows.push(row);
+      if (rows.length == 6) break;
+    }
+    return rows;
+  };
+  const suggest = async m => {
+    stopQuery();
+    const q = String(m.q || "").trim(), w = chromeWin();
+    const reply = rows => listeners.forEach(fn => fn({ data: { type: "suggest", id: m.id, rows } }));
+    if (!q || !w || !w.gBrowser) { reply([]); return; }
+    try {
+      const { UrlbarQueryContext } = ChromeUtils.importESModule("moz-src:///browser/components/urlbar/UrlbarUtils.sys.mjs");
+      const { ProvidersManager } = ChromeUtils.importESModule("moz-src:///browser/components/urlbar/UrlbarProvidersManager.sys.mjs");
+      const manager = ProvidersManager.getInstanceForSap("urlbar");
+      const context = new UrlbarQueryContext({
+        allowAutofill: false, isPrivate: isPrivate(), maxResults: 10, sapName: "urlbar", searchString: q,
+        userContextId: parseInt(w.gBrowser.selectedBrowser.getAttribute("usercontextid") || 0),
+      });
+      const mine = query = { manager, context };
+      await manager.startQuery(context, { receiveResults: ctx => { if (query === mine) reply(suggestRows(ctx, q)); } });
+      if (query === mine && !context.results.length) reply([]);
+    } catch (e) { console.error(e); reply([]); }
+  };
+  const pick = m => {
+    const w = chromeWin();
+    if (!w) return;
+    if (m.kind == "command") { command(m.value); return; }
+    if (m.kind == "tab") { w.switchToTabHavingURI(m.value, true, { adoptIntoActiveWindow: false }); return; }
+    go({ q: m.value, newTab: m.newTab });
+  };
+  const go = m => {
+    if (!m.newTab && command(m.q)) return;
+    const url = target(m.q); const w = chromeWin();
+    if (m.newTab && w) w.openTrustedLinkIn(url, "tab"); else location.assign(url);
+  };
   const handlers = {
     ready: send,
-    go: m => { const url = target(m.q); const w = chromeWin(); if (m.newTab && w) w.openTrustedLinkIn(url, "tab"); else location.assign(url); },
+    go,
+    suggest,
+    "suggest-stop": stopQuery,
+    pick,
     "focus-omni": () => { const w = chromeWin(); if (w && w.gURLBar) w.gURLBar.focus(); },
     "fav-add": m => {
+      if (isPrivate()) return;
       const url = normUrl(m.url);
       if (!webUrl(url)) return;
       const t = tiles().filter(x => x.url !== url);
@@ -234,6 +311,7 @@
       saveTiles(t); send(); enrich(url);
     },
     "fav-edit": m => {
+      if (isPrivate()) return;
       const url = normUrl(m.url);
       if (!webUrl(url)) return;
       const t = tiles().filter(x => x.url === m.old || x.url !== url)
@@ -243,13 +321,29 @@
       send(); enrich(url);
     },
     "fav-import": m => {
+      if (isPrivate()) return;
       const have = new Set(tiles().map(x => x.url));
       const add = spaceTiles(spaceStore(), m.id).filter(x => !have.has(x.url));
       if (add.length) saveTiles(tiles().concat(add));
       send();
     },
-    "fav-del": m => { saveTiles(tiles().filter(x => x.url !== m.url)); send(); },
-    "fav-move": m => { const t = tiles(); const i = t.findIndex(x => x.url === m.url); if (i >= 0) { const [x] = t.splice(i, 1); t.splice(m.to, 0, x); saveTiles(t); send(); } },
+    "fav-del": m => {
+      if (isPrivate()) return;
+      const t = tiles(), i = t.findIndex(x => x.url === m.url);
+      if (i < 0) return;
+      lastDel = { tile: t[i], at: i };
+      t.splice(i, 1);
+      saveTiles(t); send();
+    },
+    "fav-undo": () => {
+      if (isPrivate() || !lastDel) return;
+      const t = tiles(), d = lastDel;
+      lastDel = null;
+      if (t.some(x => x.url === d.tile.url)) return;
+      t.splice(Math.min(d.at, t.length), 0, d.tile);
+      saveTiles(t); send();
+    },
+    "fav-move": m => { if (isPrivate()) return; const t = tiles(); const i = t.findIndex(x => x.url === m.url); if (i >= 0) { const [x] = t.splice(i, 1); t.splice(m.to, 0, x); saveTiles(t); send(); } },
   };
   window.chrome = window.chrome || {};
   window.chrome.webview = {
@@ -259,7 +353,8 @@
   // Hell/Dunkel und Design live uebernehmen, auch wenn die Seite schon offen ist (kurz warten, bis die Oberflaeche umgefaerbt ist)
   let resendTimer = 0;
   const resend = () => { clearTimeout(resendTimer); resendTimer = setTimeout(send, 150); };
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", resend);
+  darkQuery.addEventListener("change", resend);
+  window.addEventListener("unload", () => darkQuery.removeEventListener("change", resend), { once: true });
   if (P) {
     const branches = ["ui.systemUsesDarkTheme", "lumen.design.", "lumen.newtab.", "lumen.ui.lang", "lumen.urlbar.position", "sidebar.position_start"];
     const obs = { observe: resend };

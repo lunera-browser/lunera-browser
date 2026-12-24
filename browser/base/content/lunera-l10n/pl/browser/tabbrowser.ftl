@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 tabbrowser-empty-tab-title = Nowa karta
-tabbrowser-empty-private-tab-title = Nowa karta incognito
+tabbrowser-empty-private-tab-title = Nowa karta prywatna
 tabbrowser-menuitem-close-tab =
     .label = Zamknij kartę
 tabbrowser-menuitem-close =

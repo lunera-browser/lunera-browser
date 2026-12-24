@@ -8,7 +8,7 @@ about-logging-current-log-file = Fichier journal actuel :
 about-logging-new-log-file = Nouveau fichier journal :
 about-logging-currently-enabled-log-modules = Modules de journalisation activés :
 about-logging-log-tutorial =
-    Consultez <a data-l10n-name="logging">la journalisation HTTP</a>
+    Consulte <a data-l10n-name="logging">la journalisation HTTP</a>
     pour savoir comment utiliser cet outil.
 about-logging-open-log-file-dir = Ouvrir le dossier
 about-logging-set-log-file = Définir le fichier journal
@@ -63,7 +63,7 @@ about-logging-configuration-url-ignored = URL de configuration ignorée
 about-logging-file-and-profiler-override = Impossible de forcer la sortie dans un fichier et de remplacer les options du profileur en même temps
 about-logging-unknown-error = Une erreur s’est produite : { $errorText }
 about-logging-configured-via-url = Option configurée par URL
-about-logging-upload-question = Les données du profil ont été capturées. Voulez-vous les enregistrer ou les envoyer ?
+about-logging-upload-question = Les données du profil ont été capturées. Veux-tu les enregistrer ou les envoyer ?
 about-logging-save-button = Enregistrer
 about-logging-upload-button = Envoyer
 about-logging-saved = Enregistré dans { $path }
@@ -79,7 +79,7 @@ about-logging-no-uploaded-profiles = Aucun profil envoyé pour l’instant.
 about-logging-delete-uploaded-profile = Supprimer
 about-logging-view-uploaded-profile = Voir le profil
 about-logging-delete-profile-confirm-title = Supprimer le profil
-about-logging-delete-profile-confirm = Voulez-vous vraiment supprimer le profil « { $profileName } » ? Cette action est irréversible.
+about-logging-delete-profile-confirm = Veux-tu vraiment supprimer le profil « { $profileName } » ? Cette action est irréversible.
 about-logging-deleting-profile = Suppression…
 
 ### en-US

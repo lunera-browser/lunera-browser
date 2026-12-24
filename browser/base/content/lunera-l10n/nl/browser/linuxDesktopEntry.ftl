@@ -5,7 +5,7 @@
 desktop-entry-comment-1 = Snelle en privébrowser
 desktop-entry-generic-name = Webbrowser
 desktop-action-new-window-name = Nieuw venster
-desktop-action-new-private-window-name = Nieuw incognitovenster
+desktop-action-new-private-window-name = Nieuw privévenster
 desktop-action-open-profile-manager = Profielbeheerder openen
 
 ### en-US

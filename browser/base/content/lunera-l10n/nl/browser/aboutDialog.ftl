@@ -22,9 +22,9 @@ settings-update-applying =
     .label = Update toepassen…
 update-failed = Bijwerken mislukt. <label data-l10n-name="failed-link">Download de nieuwste versie</label>
 update-failed-main = Bijwerken mislukt. <a data-l10n-name="failed-link-main">Download de nieuwste versie</a>
-update-policy-disabled = Updates uitgeschakeld door uw organisatie
+update-policy-disabled = Updates uitgeschakeld door je organisatie
 settings-update-policy-disabled =
-    .label = Updates uitgeschakeld door uw organisatie
+    .label = Updates uitgeschakeld door je organisatie
 update-noUpdatesFound = { -brand-short-name } is up-to-date
 settings-update-no-updates-found =
     .label = { -brand-short-name } is up-to-date
@@ -36,20 +36,20 @@ settings-update-other-instance-handling-updates =
     .label = { -brand-short-name } wordt door een ander exemplaar bijgewerkt
 aboutdialog-update-manual-with-link = Updates beschikbaar op <label data-l10n-name="manual-link">{ $displayUrl }</label>
 settings-update-manual-with-link = Updates beschikbaar op <a data-l10n-name="manual-link">{ $displayUrl }</a>
-update-unsupported = U kunt op dit systeem geen verdere updates uitvoeren. <label data-l10n-name="unsupported-link">Meer info</label>
-settings-update-unsupported = U kunt op dit systeem geen verdere updates uitvoeren. <a data-l10n-name="unsupported-link">Meer info</a>
+update-unsupported = Je kunt op dit systeem geen verdere updates uitvoeren. <label data-l10n-name="unsupported-link">Meer info</label>
+settings-update-unsupported = Je kunt op dit systeem geen verdere updates uitvoeren. <a data-l10n-name="unsupported-link">Meer info</a>
 update-restarting = Herstarten…
 settings-update-restarting =
     .label = Herstarten…
 update-internal-error2 = Kan niet op updates controleren door een interne fout. Updates beschikbaar op <label data-l10n-name="manual-link">{ $displayUrl }</label>
 settings-update-internal-error = Kan niet op updates controleren door een interne fout. Updates beschikbaar op <a data-l10n-name="manual-link">{ $displayUrl }</a>
-aboutdialog-channel-description = U gebruikt momenteel het updatekanaal <label data-l10n-name="current-channel">{ $channel }</label>.
+aboutdialog-channel-description = Je gebruikt momenteel het updatekanaal <label data-l10n-name="current-channel">{ $channel }</label>.
 warningDesc-version = { -brand-short-name } is experimenteel en kan instabiel zijn.
 aboutdialog-help-user = Help voor { -brand-product-name }
 aboutdialog-submit-feedback = Feedback verzenden
 community-exp = <label data-l10n-name="community-exp-mozillaLink">{ -vendor-short-name }</label> is een <label data-l10n-name="community-exp-creditsLink">wereldwijde gemeenschap</label> die samenwerkt om het web open, openbaar en voor iedereen toegankelijk te houden.
 community-2 = { -brand-short-name } is ontworpen door <label data-l10n-name="community-mozillaLink">{ -vendor-short-name }</label>, een <label data-l10n-name="community-creditsLink">wereldwijde gemeenschap</label> die samenwerkt om het web open, openbaar en voor iedereen toegankelijk te houden.
-helpus = Wilt u helpen? <label data-l10n-name="helpus-donateLink">Doneer</label> of <label data-l10n-name="helpus-getInvolvedLink">doe mee!</label>
+helpus = Wil je helpen? <label data-l10n-name="helpus-donateLink">Doneer</label> of <label data-l10n-name="helpus-getInvolvedLink">doe mee!</label>
 bottomLinks-license = Licentie-informatie
 bottom-links-terms = Gebruiksvoorwaarden
 bottom-links-privacy = Privacyverklaring

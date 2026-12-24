@@ -7,10 +7,10 @@ webconsole-commands-usage-trace3 =
     
     Zapne nebo vypne trasování JavaScriptu.
     
-    Trasování zobrazí všechny funkce volané vaší stránkou.
+    Trasování zobrazí všechny funkce volané tvojí stránkou.
     
       Podporuje tyto argumenty:
-        --logMethod nastavte na ‘console’ pro výpis do webové konzole (výchozí), nebo na ‘stdout’ pro výpis na standardní výstup.
+        --logMethod nastav na ‘console’ pro výpis do webové konzole (výchozí), nebo na ‘stdout’ pro výpis na standardní výstup.
     
         --return Volitelný přepínač, který vypisuje i návraty z funkcí.
     

@@ -11,9 +11,9 @@ menu-view-open-tabs =
 sidebar-options-menu-button =
     .title = Abrir menú
 sidebar-history-date-today =
-    .heading = Hoy - { DATETIME($date, dateStyle: "full") }
+    .heading = Hoy - { $date }
 sidebar-history-date-yesterday =
-    .heading = Ayer - { DATETIME($date, dateStyle: "full") }
+    .heading = Ayer - { $date }
 sidebar-history-site-localhost =
     .heading = (archivos locales)
 sidebar-history-delete =
@@ -60,7 +60,7 @@ sidebar-context-menu-open-in-container-tab =
 sidebar-context-menu-open-in-window =
     .label = Abrir en una nueva ventana
 sidebar-context-menu-open-in-private-window =
-    .label = Abrir en una nueva ventana de incógnito
+    .label = Abrir en una nueva ventana privada
 sidebar-context-menu-forget-site =
     .label = Borrar todos los datos del sitio web…
 sidebar-context-menu-bookmark-tab =
@@ -160,16 +160,16 @@ sidebar-widget-show-sidebar2 =
 sidebar-widget-hide-sidebar2 =
     .tooltiptext = Ocultar barra lateral ({ $shortcut })
     .label = Barras laterales
-sidebar-pins-promo-text = Arrastre aquí las pestañas importantes para tenerlas a mano
+sidebar-pins-promo-text = Arrastra aquí las pestañas importantes para tenerlas a mano
 
 ### en-US
 
 ## Labels for sidebar history panel
 
 sidebar-history-date-this-month =
-  .heading = { DATETIME($date, dateStyle: "full") }
+  .heading = { $date }
 sidebar-history-date-prev-month =
-  .heading = { DATETIME($date, month: "long", year: "numeric") }
+  .heading = { $date }
 
 ## Labels for sidebar search
 

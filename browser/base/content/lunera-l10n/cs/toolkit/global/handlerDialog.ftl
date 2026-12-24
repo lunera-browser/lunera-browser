@@ -13,11 +13,11 @@ permission-dialog-description-extension-app = Povolit rozšíření { $extension
 permission-dialog-description-system-app = Otevřít odkaz { $scheme } v aplikaci { $appName }?
 permission-dialog-description-system-noapp = Otevřít odkaz { $scheme }?
 wallet-custom-scheme-warning-heading =
-    .heading = Povolit tomuto serveru otevřít vaši digitální peněženku?
-wallet-custom-scheme-warning-host-app = Otevření odkazu <strong>{ $scheme }</strong> umožní serveru <strong>{ $host }</strong> vyžádat si vaši skutečnou identitu prostřednictvím aplikace <strong>{ $appName }</strong>. Pokračujte, pouze pokud tomuto serveru důvěřujete.
-wallet-custom-scheme-warning-app = Otevření odkazu <strong>{ $scheme }</strong> umožní tomuto serveru vyžádat si vaši skutečnou identitu prostřednictvím aplikace <strong>{ $appName }</strong>. Pokračujte, pouze pokud tomuto serveru důvěřujete.
-wallet-custom-scheme-warning-host = Otevření odkazu <strong>{ $scheme }</strong> umožní serveru <strong>{ $host }</strong> vyžádat si vaši skutečnou identitu z vaší digitální peněženky. Pokračujte, pouze pokud tomuto serveru důvěřujete.
-wallet-custom-scheme-warning = Otevření odkazu <strong>{ $scheme }</strong> umožní tomuto serveru vyžádat si vaši skutečnou identitu z vaší digitální peněženky. Pokračujte, pouze pokud tomuto serveru důvěřujete.
+    .heading = Povolit tomuto serveru otevřít tvoji digitální peněženku?
+wallet-custom-scheme-warning-host-app = Otevření odkazu <strong>{ $scheme }</strong> umožní serveru <strong>{ $host }</strong> vyžádat si tvoji skutečnou identitu prostřednictvím aplikace <strong>{ $appName }</strong>. Pokračuj, pouze pokud tomuto serveru důvěřuješ.
+wallet-custom-scheme-warning-app = Otevření odkazu <strong>{ $scheme }</strong> umožní tomuto serveru vyžádat si tvoji skutečnou identitu prostřednictvím aplikace <strong>{ $appName }</strong>. Pokračuj, pouze pokud tomuto serveru důvěřuješ.
+wallet-custom-scheme-warning-host = Otevření odkazu <strong>{ $scheme }</strong> umožní serveru <strong>{ $host }</strong> vyžádat si tvoji skutečnou identitu z tvojí digitální peněženky. Pokračuj, pouze pokud tomuto serveru důvěřuješ.
+wallet-custom-scheme-warning = Otevření odkazu <strong>{ $scheme }</strong> umožní tomuto serveru vyžádat si tvoji skutečnou identitu z tvojí digitální peněženky. Pokračuj, pouze pokud tomuto serveru důvěřuješ.
 permission-dialog-remember = Vždy povolit serveru <strong>{ $host }</strong> otevírat odkazy <strong>{ $scheme }</strong>
 permission-dialog-remember-file = Vždy povolit tomuto souboru otevírat odkazy <strong>{ $scheme }</strong>
 permission-dialog-remember-extension = Vždy povolit tomuto rozšíření otevírat odkazy <strong>{ $scheme }</strong>
@@ -35,19 +35,19 @@ chooser-window =
 chooser-dialog =
     .buttonlabelaccept = Otevřít odkaz
     .buttonaccesskeyaccept = O
-chooser-dialog-description = Vyberte aplikaci, ve které se má odkaz { $scheme } otevřít.
+chooser-dialog-description = Vyber aplikaci, ve které se má odkaz { $scheme } otevřít.
 chooser-dialog-remember = K otevírání odkazů <strong>{ $scheme }</strong> vždy používat tuto aplikaci
 chooser-dialog-remember-extra =
     { PLATFORM() ->
         [windows] Toto lze změnit v možnostech aplikace { -brand-short-name }.
        *[other] Toto lze změnit v předvolbách aplikace { -brand-short-name }.
     }
-choose-other-app-description = Vyberte jinou aplikaci
+choose-other-app-description = Vyber jinou aplikaci
 choose-app-btn =
     .label = Vybrat…
     .accessKey = V
 choose-other-app-window-title = Jiná aplikace…
-choose-dialog-privatebrowsing-disabled = V anonymních oknech zakázáno
+choose-dialog-privatebrowsing-disabled = V soukromých oknech zakázáno
 
 ### en-US
 

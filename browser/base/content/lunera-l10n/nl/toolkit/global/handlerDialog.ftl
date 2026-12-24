@@ -13,11 +13,11 @@ permission-dialog-description-extension-app = De extensie { $extension } toestaa
 permission-dialog-description-system-app = De { $scheme }-koppeling met { $appName } openen?
 permission-dialog-description-system-noapp = De { $scheme }-koppeling openen?
 wallet-custom-scheme-warning-heading =
-    .heading = Deze website toestaan uw digitale portemonnee te openen?
-wallet-custom-scheme-warning-host-app = Door een <strong>{ $scheme }</strong>-koppeling te openen kan <strong>{ $host }</strong> uw echte identiteit opvragen bij <strong>{ $appName }</strong>. Ga alleen door als u deze website vertrouwt.
-wallet-custom-scheme-warning-app = Door een <strong>{ $scheme }</strong>-koppeling te openen kan deze website uw echte identiteit opvragen bij <strong>{ $appName }</strong>. Ga alleen door als u deze website vertrouwt.
-wallet-custom-scheme-warning-host = Door een <strong>{ $scheme }</strong>-koppeling te openen kan <strong>{ $host }</strong> uw echte identiteit opvragen uit uw digitale portemonnee. Ga alleen door als u deze website vertrouwt.
-wallet-custom-scheme-warning = Door een <strong>{ $scheme }</strong>-koppeling te openen kan deze website uw echte identiteit opvragen uit uw digitale portemonnee. Ga alleen door als u deze website vertrouwt.
+    .heading = Deze website toestaan je digitale portemonnee te openen?
+wallet-custom-scheme-warning-host-app = Door een <strong>{ $scheme }</strong>-koppeling te openen kan <strong>{ $host }</strong> je echte identiteit opvragen bij <strong>{ $appName }</strong>. Ga alleen door als je deze website vertrouwt.
+wallet-custom-scheme-warning-app = Door een <strong>{ $scheme }</strong>-koppeling te openen kan deze website je echte identiteit opvragen bij <strong>{ $appName }</strong>. Ga alleen door als je deze website vertrouwt.
+wallet-custom-scheme-warning-host = Door een <strong>{ $scheme }</strong>-koppeling te openen kan <strong>{ $host }</strong> je echte identiteit opvragen uit je digitale portemonnee. Ga alleen door als je deze website vertrouwt.
+wallet-custom-scheme-warning = Door een <strong>{ $scheme }</strong>-koppeling te openen kan deze website je echte identiteit opvragen uit je digitale portemonnee. Ga alleen door als je deze website vertrouwt.
 permission-dialog-remember = <strong>{ $host }</strong> altijd toestaan <strong>{ $scheme }</strong>-koppelingen te openen
 permission-dialog-remember-file = Dit bestand altijd toestaan <strong>{ $scheme }</strong>-koppelingen te openen
 permission-dialog-remember-extension = Deze extensie altijd toestaan <strong>{ $scheme }</strong>-koppelingen te openen
@@ -27,7 +27,7 @@ permission-dialog-btn-open-link =
 permission-dialog-btn-choose-app =
     .label = Toepassing kiezen
     .accessKey = T
-permission-dialog-unset-description = U moet een toepassing kiezen.
+permission-dialog-unset-description = Je moet een toepassing kiezen.
 permission-dialog-set-change-app-link = Een andere toepassing kiezen.
 chooser-window =
     .title = Toepassing kiezen
@@ -47,7 +47,7 @@ choose-app-btn =
     .label = Kiezen…
     .accessKey = K
 choose-other-app-window-title = Andere toepassing…
-choose-dialog-privatebrowsing-disabled = Uitgeschakeld in incognitovensters
+choose-dialog-privatebrowsing-disabled = Uitgeschakeld in privévensters
 
 ### en-US
 

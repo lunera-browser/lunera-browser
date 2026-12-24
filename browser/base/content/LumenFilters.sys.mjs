@@ -12,10 +12,11 @@
 //   ##.selector            hide elements on all sites
 //   example.com##.selector hide elements on example.com
 
+import { LuneraSafety } from "chrome://browser/content/LuneraSafety.sys.mjs";
+
 const FILE_NAME = "lumen-filters.txt";
 const WARN_FILE_NAME = "lumen-warnliste.txt";
 const PREF_ENABLED = "lumen.filters.enabled";
-const PREF_WARN = "lumen.warnlist.enabled";
 const WARN_PAGE = "chrome://browser/content/lumen-warning.html";
 const WARN_OLD_HEADER = `! Lunera: Warnliste fuer verdaechtige Seiten (nur lokal, kein externer Dienst)
 ! Eine Domain pro Zeile, Subdomains sind eingeschlossen. Beispiel:
@@ -143,10 +144,6 @@ export const LumenFilters = {
     return Services.prefs.getBoolPref(PREF_ENABLED, true);
   },
 
-  get warnEnabled() {
-    return Services.prefs.getBoolPref(PREF_WARN, true);
-  },
-
   get warnPath() {
     return PathUtils.join(PathUtils.profileDir, WARN_FILE_NAME);
   },
@@ -158,6 +155,7 @@ export const LumenFilters = {
     this._initialized = true;
     Services.prefs.addObserver(PREF_ENABLED, this);
     await this.reload();
+    await LuneraSafety.init(() => this._watchRequests());
   },
 
   async _readFile(path, fallback) {
@@ -190,9 +188,9 @@ export const LumenFilters = {
 
   isWarned(host) {
     return (
-      this.warnEnabled &&
+      LuneraSafety.enabled &&
       !!host &&
-      matches(this._warn, host) &&
+      (matches(this._warn, host) || LuneraSafety.has(host)) &&
       !matches(this._allowOnce, host)
     );
   },
@@ -236,7 +234,7 @@ export const LumenFilters = {
 
   // Ohne eigene Regeln (Normalfall) laeuft bei den Anfragen gar kein Lunera-Code mit
   _watchRequests() {
-    const want = this._warn.size > 0 || (this.enabled && this._rules.block.size > 0);
+    const want = this._warn.size > 0 || LuneraSafety.size > 0 || (this.enabled && this._rules.block.size > 0);
     if (want == this._watching) {
       return;
     }
@@ -341,7 +339,7 @@ export const LumenFilters = {
     ) {
       let host = "";
       try {
-        host = channel.URI.host.toLowerCase();
+        host = channel.URI.asciiHost.toLowerCase();
       } catch (e) {}
       if (this.isWarned(host)) {
         channel.cancel(Cr.NS_ERROR_BLOCKED_BY_POLICY);
@@ -358,7 +356,7 @@ export const LumenFilters = {
         return;
       }
     }
-    if (!loadInfo || loadInfo.loadingPrincipal?.isSystemPrincipal) {
+    if (!this._rules.block.size || !loadInfo || loadInfo.loadingPrincipal?.isSystemPrincipal) {
       return;
     }
     let host = "";

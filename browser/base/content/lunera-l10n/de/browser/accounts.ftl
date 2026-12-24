@@ -15,7 +15,7 @@ account-send-tab-to-device-verify2 = Konto bestätigen
 account-connection-title-2 = Konto
 account-connection-connected-with = Dieser Computer ist jetzt mit { $deviceName } verbunden.
 account-connection-connected-with-noname = Dieser Computer ist jetzt mit einem neuen Gerät verbunden.
-account-connection-connected = Sie haben sich erfolgreich angemeldet
+account-connection-connected = Du hast dich erfolgreich angemeldet
 account-connection-disconnected = Dieser Computer wurde getrennt.
 account-single-tab-arriving-title = Tab empfangen
 account-single-tab-arriving-from-device-title = Tab von { $deviceName }
@@ -27,8 +27,8 @@ account-multiple-tabs-arriving-from-single-device =
     }
 account-multiple-tabs-arriving-from-multiple-devices =
     { $tabCount ->
-        [one] { $tabCount } Tab von Ihren verbundenen Geräten empfangen
-       *[other] { $tabCount } Tabs von Ihren verbundenen Geräten empfangen
+        [one] { $tabCount } Tab von deinen verbundenen Geräten empfangen
+       *[other] { $tabCount } Tabs von deinen verbundenen Geräten empfangen
     }
 account-multiple-tabs-arriving-from-unknown-device =
     { $tabCount ->

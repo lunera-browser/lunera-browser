@@ -92,16 +92,19 @@ lumen-appmenu-permissions =
 lumen-siteinfo-key-connection = Connexion
 lumen-siteinfo-key-cert = Certificat
 lumen-siteinfo-key-trackers = Traqueurs bloqués
-lumen-siteinfo-key-rules = Règles personnalisées
+lumen-siteinfo-key-rules = Filtres personnalisés
 lumen-siteinfo-internal = Page interne
 lumen-siteinfo-encrypted = Chiffrée (HTTPS)
 lumen-siteinfo-unencrypted = Non chiffrée
+lumen-siteinfo-local = Sur cet appareil, non chiffrée
+lumen-siteinfo-connection-local = Connexion locale
 lumen-siteinfo-cert-issuer = { $issuer }, valide jusqu’au { $date }
 lumen-siteinfo-cert-until = Valide jusqu’au { $date }
 lumen-siteinfo-none = Aucun
 lumen-siteinfo-protection-off = Protection désactivée
 lumen-siteinfo-rules-count = { $count } bloqués
 lumen-siteinfo-rules-none = Rien de bloqué
+lumen-address-copied = Adresse copiée
 
 ### en-US
 

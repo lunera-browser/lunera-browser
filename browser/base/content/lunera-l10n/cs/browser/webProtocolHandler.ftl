@@ -4,8 +4,8 @@
 
 protocolhandler-mailto-os-handler-yes-button = Nastavit jako výchozí
 protocolhandler-mailto-os-handler-no-button = Teď ne
-protocolhandler-mailto-handler-set = Otevírat pomocí <strong>{ -brand-short-name } web { $url }</strong> pokaždé, když klepnete na odkaz pro otevření e-mailu?
-protocolhandler-mailto-handler-confirm = <strong>{ -brand-short-name } otevře { $url }</strong> pokaždé, když klepnete na odkaz pro odeslání e-mailu.
+protocolhandler-mailto-handler-set = Otevírat pomocí <strong>{ -brand-short-name } web { $url }</strong> pokaždé, když klepneš na odkaz pro otevření e-mailu?
+protocolhandler-mailto-handler-confirm = <strong>{ -brand-short-name } otevře { $url }</strong> pokaždé, když klepneš na odkaz pro odeslání e-mailu.
 
 ### en-US
 

@@ -6,7 +6,7 @@ desktop-entry-comment-1 = Navegador rápido y privado
 desktop-entry-generic-name = Navegador web
 desktop-entry-keywords = Internet;WWW;Navegador;Web;Explorador;
 desktop-action-new-window-name = Nueva ventana
-desktop-action-new-private-window-name = Nueva ventana de incógnito
+desktop-action-new-private-window-name = Nueva ventana privada
 desktop-action-open-profile-manager = Abrir el administrador de perfiles
 
 ### en-US

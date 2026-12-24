@@ -9,8 +9,8 @@ about-webrtc-closed-peerconnection-disclosure-hide-msg = Geschlossene PeerConnec
 about-webrtc-aec-logging-msg-label = AEC-Protokollierung
 about-webrtc-aec-logging-off-state-label = AEC-Protokollierung starten
 about-webrtc-aec-logging-on-state-label = AEC-Protokollierung beenden
-about-webrtc-aec-logging-toggled-on-state-msg = AEC-Protokollierung aktiv (sprechen Sie einige Minuten mit dem Anrufer und beenden Sie dann die Aufzeichnung)
-about-webrtc-aec-logging-unavailable-sandbox = Zum Exportieren von AEC-Protokollen ist die Umgebungsvariable MOZ_DISABLE_CONTENT_SANDBOX=1 erforderlich. Setzen Sie diese Variable nur, wenn Sie die möglichen Risiken verstehen.
+about-webrtc-aec-logging-toggled-on-state-msg = AEC-Protokollierung aktiv (sprich einige Minuten mit dem Anrufer und beende dann die Aufzeichnung)
+about-webrtc-aec-logging-unavailable-sandbox = Zum Exportieren von AEC-Protokollen ist die Umgebungsvariable MOZ_DISABLE_CONTENT_SANDBOX=1 erforderlich. Setze diese Variable nur, wenn du die möglichen Risiken verstehst.
 about-webrtc-aec-logging-toggled-off-state-msg = Die aufgezeichneten Protokolldateien befinden sich in: { $path }
 about-webrtc-auto-refresh-label = Automatisch aktualisieren
 about-webrtc-force-refresh-button = Aktualisieren

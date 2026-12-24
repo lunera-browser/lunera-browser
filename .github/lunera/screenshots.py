@@ -6,6 +6,7 @@ Marionette vor und nimmt sie auf. Auf macOS mit screencapture (Fenster mit und o
 zusaetzlich auf jeder Plattform eine scharfe 2x-Wiedergabe des Fensterinhalts (ohne Systemrahmen und Ampel).
 Nur Python-Standardbibliothek.
 """
+import atexit
 import argparse
 import base64
 import json
@@ -14,6 +15,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 
 MAC = sys.platform == "darwin"
@@ -150,6 +152,9 @@ class Shooter:
         self.m = None
         self.winid = None
         self.log = []
+        # Am PC das Testprofil nach dem Ende sofort entfernen, der Platz auf D: ist knapp
+        if sys.platform == "win32":
+            atexit.register(shutil.rmtree, self.work, ignore_errors=True)
         for sub in ("", "ohne-schatten", "render-2x"):
             os.makedirs(os.path.join(self.out, sub), exist_ok=True)
         if MAC and not OHNE:
@@ -195,6 +200,8 @@ class Shooter:
         prefs.update(getattr(self, "extra_prefs", {}))
         with open(os.path.join(prof, "user.js"), "w", encoding="utf-8") as f:
             for k, v in prefs.items():
+                if v is None:  # Vorgabe von Lunera lassen
+                    continue
                 f.write("user_pref(%s, %s);\n" % (json.dumps(k), json.dumps(v)))
         if MAC:
             if dark:
@@ -212,7 +219,8 @@ class Shooter:
           await sleep(3000);
           return 1;
         """)
-        self.m.cmd("WebDriver:SetWindowRect", {"x": 60, "y": 40, "width": W, "height": H})
+        if not getattr(self, "groesse_lassen", False):
+            self.m.cmd("WebDriver:SetWindowRect", {"x": 60, "y": 40, "width": W, "height": H})
         time.sleep(1.5)
 
     def stop(self):
@@ -235,6 +243,33 @@ class Shooter:
             if len(p) == 6:
                 out.append(dict(zip(("id", "layer", "x", "y", "w", "h"), map(int, p))))
         return out
+
+    def kann_minimieren(self):
+        """Gegenprobe mit TextEdit: Kann dieser Rechner ueberhaupt Fenster minimieren? AXMinimized allein luegt, wenn das Dock nicht geht. Ergebnis gilt fuer den ganzen Lauf."""
+        merk = os.path.join(tempfile.gettempdir(), "lunera-minimieren.txt")
+        if os.path.exists(merk):
+            return open(merk).read() == "ja"
+        txt = os.path.join(tempfile.gettempdir(), "probe.txt"); open(txt, "w").write("Probe\n")
+        subprocess.run(["open", "-a", "TextEdit", txt], timeout=60); time.sleep(8)
+        pid = subprocess.run(["pgrep", "-x", "TextEdit"], capture_output=True, text=True).stdout.split()
+        zahl = lambda: sum(l.split()[1] == "0" for l in subprocess.run([self.winid, pid[0]], capture_output=True, text=True).stdout.splitlines() if len(l.split()) == 6)
+        setzen = lambda v: subprocess.run(["osascript", "-e", 'tell application "System Events" to tell process "TextEdit" to set value of attribute "AXMinimized" of window 1 to %s' % v], timeout=60, capture_output=True)
+        def bis(f):
+            t0 = time.time()
+            while time.time() - t0 < 25 and not f():
+                time.sleep(0.5)
+            return f(), round(time.time() - t0, 1)
+        ja, info = False, "TextEdit nicht pruefbar"
+        try:
+            n = zahl()
+            if n:
+                setzen("true"); weg = bis(lambda: zahl() < n); setzen("false"); da = bis(lambda: zahl() >= n)
+                ja, info = weg[0] and da[0], "weg %s nach %s s, wieder da %s nach %s s" % (weg + da)
+        except (IndexError, subprocess.TimeoutExpired) as e:
+            info = str(e)
+        subprocess.run(["pkill", "-x", "TextEdit"]); open(merk, "w").write("ja" if ja else "nein")
+        print("GEGENPROBE Minimieren mit TextEdit:", "geht" if ja else "geht auf diesem Rechner nicht", info, flush=True)
+        return ja
 
     def front(self):
         self.m.run("W().focus(); await sleep(300); return 1;")

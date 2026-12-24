@@ -3,21 +3,21 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 about-translations-title = { -brand-short-name }-vertalingen
-about-translations-description = Directe vertalingen die uw privacy respecteren.
+about-translations-description = Directe vertalingen die je privacy respecteren.
 about-translations-learn-more-link = Meer info
 about-translations-unsupported-info-message-2 =
     .heading = Vertalen is niet beschikbaar op dit apparaat
     .message = Probeer een ander apparaat.
 about-translations-policy-disabled-info-message =
-    .heading = Vertalingen zijn niet beschikbaar voor uw organisatie
-    .message = Dit is een beleid dat uw beheerder heeft ingesteld.
+    .heading = Vertalingen zijn niet beschikbaar voor je organisatie
+    .message = Dit is een beleid dat je beheerder heeft ingesteld.
 about-translations-feature-blocked-info-message =
     .heading = Deblokkeer deze functie om tekst te vertalen
-    .message = U hebt deze functie blijkbaar geblokkeerd via de AI-instellingen. U kunt haar op elk moment deblokkeren om haar te gebruiken.
+    .message = Je hebt deze functie blijkbaar geblokkeerd via de AI-instellingen. Je kunt haar op elk moment deblokkeren om haar te gebruiken.
 about-translations-feature-blocked-unblock-button = Deblokkeren
 about-translations-language-load-error-message-2 =
     .heading = Talen konden niet worden geladen
-    .message = Controleer uw internetverbinding en probeer het opnieuw.
+    .message = Controleer je internetverbinding en probeer het opnieuw.
 about-translations-language-load-error-button = Opnieuw proberen
 about-translations-translation-error-heading = Er is een probleem opgetreden bij het vertalen
 about-translations-translation-error-subtext = Probeer het opnieuw.

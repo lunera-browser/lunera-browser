@@ -5,9 +5,9 @@
 moz-box-link-anchor =
     .title = Otevře se v novém panelu
 moz-box-item-reorder-handle =
-    .aria-label = Pořadí položky změníte pomocí Ctrl+Shift+šipka nahoru nebo Ctrl+Shift+šipka dolů
+    .aria-label = Pořadí položky změníš pomocí Ctrl+Shift+šipka nahoru nebo Ctrl+Shift+šipka dolů
 moz-box-item-reorder-handle-named =
-    .aria-label = Pořadí položky { $item } změníte pomocí Ctrl+Shift+šipka nahoru nebo Ctrl+Shift+šipka dolů
+    .aria-label = Pořadí položky { $item } změníš pomocí Ctrl+Shift+šipka nahoru nebo Ctrl+Shift+šipka dolů
 
 ### en-US
 

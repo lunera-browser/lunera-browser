@@ -10,7 +10,7 @@ graph-total-tracker-summary =
     { $count ->
        *[other] { DATETIME($earliestDate, day: "numeric", month: "long", year: "numeric") }以降に <b>{ $count }</b> 個のトラッカーをブロックしました
     }
-graph-private-window = { -brand-short-name } はシークレットウィンドウでもトラッカーをブロックし続けますが、ブロックした内容は記録しません。
+graph-private-window = { -brand-short-name } はプライベートウィンドウでもトラッカーをブロックし続けますが、ブロックした内容は記録しません。
 graph-week-summary-private-window = { -brand-short-name } が今週ブロックしたトラッカー
 protection-report-webpage-title = 保護ダッシュボード
 protection-report-page-content-title = 保護ダッシュボード
@@ -165,7 +165,7 @@ privacy-metrics-social =
 privacy-metrics-empty = 今週ブロックしたトラッカーはありません。{ -brand-short-name } は閲覧中、次の脅威から保護します。
 privacy-metrics-loading = 保護の統計を読み込み中…
 privacy-metrics-error = 保護の統計を読み込めません。
-privacy-metrics-private-window = { -brand-short-name } はシークレットウィンドウでもトラッカーをブロックし続けますが、ブロックした内容は記録しません。
+privacy-metrics-private-window = { -brand-short-name } はプライベートウィンドウでもトラッカーをブロックし続けますが、ブロックした内容は記録しません。
 protections-vpn-title = ブラウザーの外でもプライバシーを保護
 protections-vpn-header-content = { -mozilla-vpn-brand-name } で端末全体を保護します。ワンタップですべての通信を暗号化し、現在地を隠します。
 protections-get-vpn-link = { -mozilla-vpn-brand-name } を入手

@@ -3,13 +3,13 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 autocomplete-import-logins-chrome =
-    <div data-l10n-name="line1">Uw aanmelding uit een andere browser importeren</div>
+    <div data-l10n-name="line1">Je aanmelding uit een andere browser importeren</div>
     <div data-l10n-name="line2">voor { $host } en andere websites</div>
 autocomplete-import-logins-chromium =
-    <div data-l10n-name="line1">Uw aanmelding uit een andere browser importeren</div>
+    <div data-l10n-name="line1">Je aanmelding uit een andere browser importeren</div>
     <div data-l10n-name="line2">voor { $host } en andere websites</div>
 autocomplete-import-logins-chromium-edge =
-    <div data-l10n-name="line1">Uw aanmelding uit een andere browser importeren</div>
+    <div data-l10n-name="line1">Je aanmelding uit een andere browser importeren</div>
     <div data-l10n-name="line2">voor { $host } en andere websites</div>
 autocomplete-import-learn-more = Meer info
 

@@ -87,8 +87,8 @@ downloads-history =
 downloads-details =
     .title = Downloaddetails
 downloads-private-browsing-details =
-    .title = Bestanden blijven op uw apparaat
-downloads-private-browsing-message = Iedereen die dit apparaat gebruikt, kan downloads zien, ook nadat u alle incognitovensters hebt gesloten.
+    .title = Bestanden blijven op je apparaat
+downloads-private-browsing-message = Iedereen die dit apparaat gebruikt, kan downloads zien, ook nadat je alle privévensters hebt gesloten.
 downloads-private-browsing-delete-button =
     .label = Bestanden automatisch verwijderen
     .accesskey = v
@@ -101,7 +101,7 @@ downloads-files-not-downloaded =
        *[other] { $num } bestanden niet gedownload.
     }
 downloads-blocked-from-url = Downloads van { $url } geblokkeerd.
-downloads-blocked-download-detailed-info = { $url } probeerde automatisch meerdere bestanden te downloaden. De website kan defect zijn of proberen spambestanden op uw apparaat op te slaan.
+downloads-blocked-download-detailed-info = { $url } probeerde automatisch meerdere bestanden te downloaden. De website kan defect zijn of proberen spambestanden op je apparaat op te slaan.
 downloads-clear-downloads-button =
     .label = Downloads wissen
     .tooltiptext = Wist voltooide, geannuleerde en mislukte downloads

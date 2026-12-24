@@ -87,7 +87,7 @@ downloads-history =
 downloads-details =
     .title = Détails du téléchargement
 downloads-private-browsing-details =
-    .title = Les fichiers restent sur votre appareil
+    .title = Les fichiers restent sur ton appareil
 downloads-private-browsing-message = Toute personne utilisant cet appareil peut voir les téléchargements, même après la fermeture de toutes les fenêtres privées.
 downloads-private-browsing-delete-button =
     .label = Supprimer les fichiers automatiquement
@@ -101,7 +101,7 @@ downloads-files-not-downloaded =
        *[other] { $num } fichiers non téléchargés.
     }
 downloads-blocked-from-url = Téléchargements bloqués depuis { $url }.
-downloads-blocked-download-detailed-info = { $url } a tenté de télécharger automatiquement plusieurs fichiers. Le site est peut-être défaillant ou essaie d’enregistrer des fichiers indésirables sur votre appareil.
+downloads-blocked-download-detailed-info = { $url } a tenté de télécharger automatiquement plusieurs fichiers. Le site est peut-être défaillant ou essaie d’enregistrer des fichiers indésirables sur ton appareil.
 downloads-clear-downloads-button =
     .label = Vider les téléchargements
     .tooltiptext = Efface les téléchargements terminés, annulés et échoués
@@ -116,7 +116,7 @@ downloads-error-extension = Impossible d’enregistrer le téléchargement, car 
 downloads-error-generic =
     Impossible d’enregistrer le téléchargement, car une erreur inconnue s’est produite.
     
-    Veuillez réessayer.
+    Réessaie.
 
 ### en-US
 

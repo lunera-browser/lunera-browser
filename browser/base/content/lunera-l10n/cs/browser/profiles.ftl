@@ -2,11 +2,11 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-profile-window-title-2 = { -brand-short-name } - Vyberte profil
+profile-window-title-2 = { -brand-short-name } - Vyber profil
 profile-window-logo =
     .alt = Logo { -brand-short-name }
-profile-window-heading = Vyberte profil aplikace { -brand-short-name }
-profile-window-body = Oddělte pracovní a osobní prohlížení včetně hesel a záložek. Nebo vytvořte profil pro každého, kdo toto zařízení používá.
+profile-window-heading = Vyber profil aplikace { -brand-short-name }
+profile-window-body = Odděl pracovní a osobní prohlížení včetně hesel a záložek. Nebo vytvoř profil pro každého, kdo toto zařízení používá.
 profile-window-checkbox-label-2 =
     .label = Vybrat profil při spuštění aplikace { -brand-short-name }
 profile-window-checkbox-subcopy = { -brand-short-name } se otevře s naposledy použitým profilem.
@@ -23,7 +23,7 @@ profile-card =
 default-profile-name = Profil { $number }
 original-profile-name = Původní profil
 edit-profile-page-title = Upravit profil
-edit-profile-page-header = Upravte svůj profil
+edit-profile-page-header = Uprav svůj profil
 edit-profile-page-profile-name-label = Název profilu
 edit-profile-page-theme-header-2 =
     .label = Motiv vzhledu
@@ -41,23 +41,23 @@ avatar-selector-cancel-button =
 avatar-selector-save-button =
     .label = Uložit
 avatar-selector-upload-file = Nahrát soubor
-avatar-selector-drag-file = Nebo sem přetáhněte soubor
+avatar-selector-drag-file = Nebo sem přetáhni soubor
 avatar-selector-add-image = Přidat obrázek
 avatar-selector-crop = Oříznout
-edit-profile-page-no-name = Pojmenujte profil, abyste ho později snadno našli. Název můžete kdykoli změnit.
-edit-profile-page-duplicate-name = Tento název profilu už se používá. Zkuste jiný.
+edit-profile-page-no-name = Pojmenuj profil, abys ho později snadno našel. Název můžeš kdykoli změnit.
+edit-profile-page-duplicate-name = Tento název profilu už se používá. Zkus jiný.
 edit-profile-page-profile-saved = Uloženo
 new-profile-page-title = Nový profil
-new-profile-page-header = Přizpůsobte si nový profil
+new-profile-page-header = Přizpůsob si nový profil
 new-profile-page-header-description = Každý profil má vlastní historii prohlížení a nastavení, oddělené od ostatních profilů. Silná ochrana soukromí aplikace { -brand-short-name } je navíc ve výchozím stavu zapnutá.
 new-profile-page-learn-more = Zjistit více
 new-profile-page-input-placeholder =
-    .placeholder = Zvolte název, například „Práce“ nebo „Osobní“
+    .placeholder = Zvol název, například „Práce“ nebo „Osobní“
 new-profile-page-done-button =
     .label = Dokončit úpravy
-copied-profile-page-header-2 = Vaši kopii profilu „{ $profilename }“ si můžete přizpůsobit
-copied-profile-page-header-description = Zkopírovali jsme vaše data a nastavení do nového profilu. Teď ho pojmenujte, vyberte vzhled a upravte si ho podle sebe.
-restored-profile-page-header = Přizpůsobte si obnovený profil
+copied-profile-page-header-2 = Tvoji kopii profilu „{ $profilename }“ si můžeš přizpůsobit
+copied-profile-page-header-description = Zkopírovali jsme tvoje data a nastavení do nového profilu. Teď ho pojmenuj, vyber vzhled a uprav si ho podle sebe.
+restored-profile-page-header = Přizpůsob si obnovený profil
 restored-profile-page-header-description = Každý profil má vlastní historii prohlížení a nastavení, oddělené od ostatních profilů. Silná ochrana soukromí aplikace { -brand-short-name } je navíc ve výchozím stavu zapnutá.
 restored-profile-page-learn-more = Zjistit více
 delete-profile-page-title-2 = Smazání profilu „{ $profilename }“
@@ -260,8 +260,8 @@ custom-avatar-crop-area =
     .aria-label = Upravit oblast oříznutí
 custom-avatar-drag-handle =
     .aria-label = Změnit velikost oblasti oříznutí
-profiles-appmenu-callout-tour-title = Váš nový profil je připraven
-profiles-appmenu-callout-tour-subtitle = V nabídce ☰ klepněte na název profilu a vytvořte další, upravte tento nebo přepínejte mezi svými digitálními životy.
+profiles-appmenu-callout-tour-title = Tvůj nový profil je připraven
+profiles-appmenu-callout-tour-subtitle = V nabídce ☰ klepni na název profilu a vytvoř další, uprav tento nebo přepínej mezi svými digitálními životy.
 profiles-appmenu-callout-tour-primary-button = Ukázat jak
 
 ### en-US

@@ -89,8 +89,8 @@ tab-context-share-url =
 tab-context-reopen-closed-tabs =
     .label =
         { $tabCount ->
-            [1] Geschlossenen Tab wiederherstellen
-           *[other] Geschlossene Tabs wiederherstellen
+            [1] Geschlossenen Tab wieder öffnen
+           *[other] Geschlossene Tabs wieder öffnen
         }
 tab-context-close-n-tabs =
     .label =
@@ -126,7 +126,7 @@ tab-context-send-to-device =
         }
     .accesskey = G
 tab-context-send-to-device2 =
-    .label = An Ihre Geräte senden
+    .label = An deine Geräte senden
     .accesskey = G
 tab-context-send-to-mobile =
     .label =

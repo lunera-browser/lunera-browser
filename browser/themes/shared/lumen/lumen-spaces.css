@@ -283,3 +283,57 @@ menuitem[lumen-space-icon] > .menu-icon {
     }
   }
 }
+
+.lsd-sites {
+  display: flex;
+  flex-direction: column;
+  max-height: 132px;
+  overflow-y: auto;
+}
+
+.lsd-site {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding-inline-start: 10px;
+  border-radius: 10px;
+
+  &:hover {
+    background: var(--lumen-hover);
+  }
+}
+
+.lsd-site-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--lumen-text);
+}
+
+.lsd-site-x {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--lumen-text-2);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--lumen-hover);
+    color: var(--lumen-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lumen-focus);
+    outline-offset: 0;
+  }
+}

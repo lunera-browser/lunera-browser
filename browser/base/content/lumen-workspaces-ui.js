@@ -93,13 +93,27 @@ var gLumenSpaces = {
     colorDesign: ["Farbe des Designs", "Design color"],
     del: ["Space löschen …", "Delete space …"],
     delPrompt: [
-      "Space „{name}“ löschen? Seine Tabs bleiben offen und wandern nach „{target}“.",
-      "Delete space “{name}”? Its tabs stay open and move to “{target}”.",
+      "Space „{name}“ löschen? Seine Tabs können nach „{target}“ umziehen oder geschlossen werden.",
+      "Delete space “{name}”? Its tabs can move to “{target}” or be closed.",
     ],
     delLast: [
-      "Space „{name}“ löschen? Seine Tabs bleiben offen, Lunera ist dann wieder ohne Spaces.",
-      "Delete space “{name}”? Its tabs stay open and Lunera goes back to having no spaces.",
+      "Space „{name}“ löschen? Lunera ist dann wieder ohne Spaces. Seine Tabs können offen bleiben oder geschlossen werden.",
+      "Delete space “{name}”? Lunera goes back to having no spaces. Its tabs can stay open or be closed.",
     ],
+    delProfile: [
+      "Dieser Space hat ein eigenes Profil. Seine Anmeldungen und Websitedaten bleiben erhalten, solange das Häkchen nicht gesetzt ist. Mit Häkchen werden sie endgültig gelöscht; Tabs, die offen bleiben, werden dann ohne Anmeldung neu geladen, und angefangene Eingaben darin gehen verloren.",
+      "This space has its own profile. Its sign-ins and website data are kept unless the box is ticked. With the box ticked they are deleted for good; tabs that stay open are then reloaded signed out, and anything you started typing in them is lost.",
+    ],
+    delProfileCheck: [
+      "Anmeldungen und Websitedaten dieses Space löschen (nicht rückgängig zu machen)",
+      "Delete this space’s sign-ins and website data (cannot be undone)",
+    ],
+    delKeep: ["Tabs behalten", "Keep tabs"],
+    delClose: ["Tabs schließen", "Close tabs"],
+    limit: ["Mehr als 100 Spaces sind nicht möglich.", "You can have up to 100 spaces."],
+    siteAlways: ["Diese Website immer in diesem Space öffnen", "Always open this website in this space"],
+    sites: ["Websites, die immer hier öffnen", "Websites that always open here"],
+    siteRemove: ["{site} entfernen", "Remove {site}"],
     move: ["In Space verschieben", "Move to space"],
     always: ["Immer da (in allen Spaces)", "Always there (in every space)"],
     key: ["Strg+Alt+{n}", "Ctrl+Alt+{n}"],
@@ -127,24 +141,43 @@ var gLumenSpaces = {
 
   // ------------------------------------------------------------------ data
   list() {
-    let list = [];
-    try {
-      list = JSON.parse(Services.prefs.getStringPref(this.PREF_LIST, "[]"));
-    } catch (e) {}
-    return Array.isArray(list) ? list.filter(s => s && s.id) : [];
+    const raw = Services.prefs.getStringPref(this.PREF_LIST, "[]");
+    if (raw != this._raw) {
+      this._clean = JSON.stringify(this.cleanList(raw));
+      this._raw = raw;
+    }
+    return JSON.parse(this._clean);
   },
 
-  // Ohne selbst angelegten Space gibt es keine Spaces: alle Tabs sichtbar, nichts davon in der Leiste
+  // Beschaedigte Angaben duerfen den Start nicht aufhalten; ein Name nur aus unsichtbaren Zeichen gilt als keiner
+  cleanList(raw) {
+    let list = [];
+    try {
+      list = JSON.parse(raw);
+    } catch (e) {}
+    if (!Array.isArray(list)) {
+      return [];
+    }
+    const seen = new Set([this.ALWAYS]);
+    const text = v => (typeof v == "string" ? v : "");
+    return list
+      .filter(s => s?.id && typeof s.id == "string" && !seen.has(s.id) && seen.add(s.id))
+      .map(s => ({ ...s, name: /[\p{L}\p{N}\p{P}\p{S}]/u.test(text(s.name)) ? s.name : "", icon: text(s.icon), color: text(s.color), ...(s.sites && { sites: [s.sites].flat().filter(x => x && typeof x == "string") }) }));
+  },
+
+  // Ohne selbst angelegten Space und in Pop-up-Fenstern gibt es keine Spaces: alle Tabs sichtbar, nichts davon in der Leiste
   active() {
-    return this.list().length > 0;
+    return window.toolbar.visible && this.list().length > 0;
   },
 
   privat() {
     return { id: "privat", name: "", icon: "🏠", color: "", profile: null };
   },
 
+  MAX: 100,
+
   saveList(list) {
-    Services.prefs.setStringPref(this.PREF_LIST, JSON.stringify(list.slice(0, 20)));
+    Services.prefs.setStringPref(this.PREF_LIST, JSON.stringify(list.slice(0, this.MAX)));
   },
 
   find(id) {
@@ -168,8 +201,10 @@ var gLumenSpaces = {
     return this.EMOJI_ICONS[v] || "";
   },
 
+  CLOSE_ICON: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+
   iconSvg(key, size = 20) {
-    const p = this.ICONS[key]?.[1] || "";
+    const p = key == "close" ? this.CLOSE_ICON : this.ICONS[key]?.[1] || "";
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   },
 
@@ -290,6 +325,15 @@ var gLumenSpaces = {
     }
   },
 
+  hasTabsElsewhere() {
+    return this.active() && gBrowser.tabs.some(
+      t =>
+        (t.hidden || t.hasAttribute("lumen-space-hidden")) &&
+        !t.closing &&
+        ![this.ALWAYS, this.current()].includes(this.tabSpace(t))
+    );
+  },
+
   // ------------------------------------------------------------------ showing and switching
   apply() {
     if (!this.active()) {
@@ -301,6 +345,7 @@ var gLumenSpaces = {
           gBrowser.showTab(tab);
         }
       }
+      gBrowser.tabContainer._invalidateCachedVisibleTabs();
       this.paint();
       return;
     }
@@ -345,6 +390,7 @@ var gLumenSpaces = {
         }
       }
     }
+    gBrowser.tabContainer._invalidateCachedVisibleTabs();
     this.paint();
   },
 
@@ -410,8 +456,11 @@ var gLumenSpaces = {
   create(name, { icon, color, profile } = {}) {
     const list = this.list();
     const n = list.length;
+    if (n >= this.MAX) {
+      return null;
+    }
     const space = {
-      id: "s" + Date.now().toString(36),
+      id: "s" + (Math.max(Date.now(), ...list.map(x => parseInt(String(x.id).slice(1), 36) + 1 || 0))).toString(36),
       name: name || "",
       icon: icon || "",
       color: color ?? this.COLORS[n % this.COLORS.length][1],
@@ -440,39 +489,191 @@ var gLumenSpaces = {
     this.saveList(this.list().map(s => (s.id == id ? { ...s, ...changes } : s)));
   },
 
-  remove(id) {
+  // Profil, das mit dem Space verschwindet: nur wenn kein anderer Space es nutzt
+  ownProfile(id) {
+    const list = this.list();
+    const s = list.find(x => x.id == id);
+    if (!s?.profile || !(s.profile > 0) || list.some(x => x.id != id && x.profile == s.profile)) {
+      return 0;
+    }
+    const elsewhere = this.windows().some(win =>
+      win.gBrowser.tabs.some(t => !t.closing && t.userContextId == s.profile && win.gLumenSpaces.tabSpace(t) != id)
+    );
+    return elsewhere ? 0 : s.profile;
+  },
+
+  remove(id, { closeTabs = false, dropProfile = false } = {}) {
     const list = this.list();
     const rest = list.filter(s => s.id != id);
     if (rest.length == list.length) {
       return;
     }
-    if (!rest.length) {
-      // letzter Space geloescht: wieder ohne Spaces, alle Tabs bleiben offen
-      this.saveList([]);
-      Services.prefs.clearUserPref(this.PREF_CURRENT);
-      return;
-    }
-    const target = rest[0].id;
+    const target = rest[0]?.id || "";
+    const profile = dropProfile ? this.ownProfile(id) : 0;
+    const profileOf = sid => rest.find(s => s.id == sid)?.profile || 0;
     for (const win of this.windows()) {
-      for (const tab of win.gBrowser.tabs) {
-        if (win.gLumenSpaces.tabSpace(tab) == id) {
-          win.gLumenSpaces.setTabSpace(tab, target);
+      const sp = win.gLumenSpaces;
+      const gb = win.gBrowser;
+      const here = sp.current() == id;
+      sp._opening = true;
+      try {
+        const doomed = [];
+        for (const tab of gb.tabs.filter(t => !t.closing)) {
+          const space = sp.tabSpace(tab);
+          const mine = space == id;
+          if (mine && closeTabs) {
+            doomed.push(tab);
+            continue;
+          }
+          const dest = mine ? target : space;
+          if (profile && tab.userContextId == profile) {
+            const url = tab.linkedBrowser.currentURI.spec;
+            const fresh = gb.addTab(/^https?:/i.test(url) ? url : win.BROWSER_NEW_TAB_URL, {
+              userContextId: dest == this.ALWAYS ? 0 : profileOf(dest),
+              triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+              tabIndex: tab._tPos + 1,
+              pinned: tab.pinned,
+              skipAnimation: true,
+            });
+            sp.setTabSpace(fresh, dest);
+            if (tab.selected) {
+              gb.selectedTab = fresh;
+            }
+            doomed.push(tab);
+          } else if (mine && target) {
+            sp.setTabSpace(tab, target);
+          }
         }
+        if (doomed.length && !gb.tabs.some(t => !t.closing && !doomed.includes(t))) {
+          const fresh = gb.addTab(win.BROWSER_NEW_TAB_URL, {
+            userContextId: profileOf(target),
+            triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+            skipAnimation: true,
+          });
+          sp.setTabSpace(fresh, target);
+        }
+        if (doomed.some(t => t.selected)) {
+          const next = gb.tabs
+            .filter(t => !t.closing && !doomed.includes(t) && (!target || [target, this.ALWAYS].includes(sp.tabSpace(t)) || !here))
+            .sort((x, y) => (y.lastAccessed || 0) - (x.lastAccessed || 0))[0];
+          if (next) {
+            if (next.hidden) {
+              gb.showTab(next);
+            }
+            gb.selectedTab = next;
+          }
+        }
+        for (const tab of doomed) {
+          gb.removeTab(tab, { animate: false, skipPermitUnload: true });
+        }
+      } finally {
+        sp._opening = false;
       }
       // Fenster, die im geloeschten Space stehen, ausdruecklich in den Ziel-Space wechseln: nur so werden
       // dessen Einstellungen angewendet und nicht spaeter mit denen des geloeschten ueberschrieben
-      if (win.gLumenSpaces.current() == id) {
-        win.gLumenSpaces.setCurrent(target);
+      if (here && target) {
+        sp.setCurrent(target);
       }
     }
     this.saveList(rest);
-    if (Services.prefs.getStringPref(this.PREF_CURRENT, "") == id) {
+    if (!rest.length) {
+      Services.prefs.clearUserPref(this.PREF_CURRENT);
+    } else if (Services.prefs.getStringPref(this.PREF_CURRENT, "") == id) {
       Services.prefs.setStringPref(this.PREF_CURRENT, target);
+    }
+    if (profile) {
+      try {
+        ChromeUtils.importESModule("resource://gre/modules/ContextualIdentityService.sys.mjs").ContextualIdentityService.remove(profile);
+      } catch (e) {
+        console.error("Lunera Space Profil", e);
+      }
+    }
+  },
+
+  // ------------------------------------------------------------------ websites bound to a space
+  siteOf(uri) {
+    try {
+      return /^https?$/.test(uri.scheme) ? uri.host.replace(/^www\./, "").toLowerCase() : "";
+    } catch (e) {
+      return "";
+    }
+  },
+
+  siteSpace(site) {
+    if (!site) {
+      return null;
+    }
+    let best = null;
+    for (const s of this.list()) {
+      for (const x of s.sites || []) {
+        if ((site == x || site.endsWith("." + x)) && (!best || x.length > best.site.length)) {
+          best = { id: s.id, site: x };
+        }
+      }
+    }
+    return best;
+  },
+
+  // id null: Zuordnung loeschen
+  setSite(site, id) {
+    if (!site) {
+      return;
+    }
+    this.saveList(
+      this.list().map(s => {
+        const sites = (s.sites || []).filter(x => x != site);
+        if (s.id == id) {
+          sites.push(site);
+        }
+        const { sites: _old, ...rest } = s;
+        return sites.length ? { ...rest, sites: sites.slice(-200) } : rest;
+      })
+    );
+  },
+
+  routeTab(tab, uri) {
+    if (!this.active() || tab.closing || PrivateBrowsingUtils.isWindowPrivate(window)) {
+      return;
+    }
+    const hit = this.siteSpace(this.siteOf(uri));
+    const from = this.tabSpace(tab);
+    if (!hit || hit.id == from || from == this.ALWAYS) {
+      return;
+    }
+    const profile = this.find(hit.id)?.profile || 0;
+    let target = tab;
+    if ((tab.userContextId || 0) != profile) {
+      this._opening = true;
+      try {
+        target = gBrowser.addTab(uri.spec, {
+          userContextId: profile,
+          triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+          tabIndex: tab._tPos + 1,
+          skipAnimation: true,
+        });
+        this.setTabSpace(target, hit.id);
+        if (tab.selected) {
+          gBrowser.selectedTab = target;
+        }
+        gBrowser.removeTab(tab, { animate: false, skipPermitUnload: true });
+      } finally {
+        this._opening = false;
+      }
+    } else {
+      this.setTabSpace(tab, hit.id);
+    }
+    if (target.selected) {
+      this.setCurrent(hit.id);
+      this.apply();
+      this.animate(1);
+    } else {
+      this.apply();
     }
   },
 
   moveTabs(tabs, id) {
-    for (const tab of tabs) {
+    // eine geteilte Ansicht wandert immer ganz
+    for (const tab of new Set(tabs.flatMap(t => t.splitview?.tabs ?? [t]))) {
       this.setTabSpace(tab, id);
     }
     this.apply();
@@ -555,12 +756,22 @@ var gLumenSpaces = {
         e.preventDefault();
         this.openSpaceMenu(s, e.screenX, e.screenY);
       });
+      b.addEventListener("dragstart", e => {
+        e.dataTransfer.mozSetDataAt(this.SPACE_DROP_TYPE, s.id, 0);
+        e.dataTransfer.effectAllowed = "move";
+        e.stopPropagation();
+      });
       b.addEventListener("dragover", e => this.onDragOver(e, b));
-      b.addEventListener("dragleave", () => b.removeAttribute("lumen-drop"));
+      b.addEventListener("dragleave", () => this.clearDrop(b));
       b.addEventListener("drop", e => this.onDrop(e, s.id, b));
       sw.append(b);
     });
     sw.append(this.plusButton());
+    if (list.length > 6) {
+      requestAnimationFrame(() =>
+        sw.querySelector("[lumen-current]")?.scrollIntoView({ block: "nearest", behavior: "instant" })
+      );
+    }
   },
 
   plusButton() {
@@ -594,7 +805,45 @@ var gLumenSpaces = {
   },
 
   // ------------------------------------------------------------------ dragging tabs onto a space
+  SPACE_DROP_TYPE: "application/x-lumen-space",
+
+  clearDrop(b) {
+    b.removeAttribute("lumen-drop");
+    b.removeAttribute("lumen-drop-side");
+  },
+
+  // Seite des Knopfs, auf der ein gezogener Space landet
+  dropSide(e, b) {
+    const r = b.getBoundingClientRect();
+    const after = e.clientX > r.left + r.width / 2;
+    return after != (document.documentElement.matches(":-moz-locale-dir(rtl)")) ? "after" : "before";
+  },
+
+  move(id, toId, side) {
+    const list = this.list();
+    const s = list.find(x => x.id == id);
+    if (!s || id == toId) {
+      return;
+    }
+    const rest = list.filter(x => x.id != id);
+    const i = rest.findIndex(x => x.id == toId);
+    if (i < 0) {
+      return;
+    }
+    rest.splice(i + (side == "after" ? 1 : 0), 0, s);
+    if (rest.some((x, n) => x.id != list[n].id)) {
+      this.saveList(rest);
+    }
+  },
+
   onDragOver(e, b) {
+    if (e.dataTransfer.types.includes(this.SPACE_DROP_TYPE)) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.dataTransfer.dropEffect = "move";
+      b.setAttribute("lumen-drop-side", this.dropSide(e, b));
+      return;
+    }
     if (e.dataTransfer.types.includes(this.TAB_DROP_TYPE)) {
       e.preventDefault();
       e.stopPropagation();
@@ -604,7 +853,13 @@ var gLumenSpaces = {
   },
 
   onDrop(e, id, b) {
-    b.removeAttribute("lumen-drop");
+    this.clearDrop(b);
+    if (e.dataTransfer.types.includes(this.SPACE_DROP_TYPE)) {
+      e.preventDefault();
+      e.stopPropagation();
+      this.move(e.dataTransfer.mozGetDataAt(this.SPACE_DROP_TYPE, 0), id, this.dropSide(e, b));
+      return;
+    }
     const tab = e.dataTransfer.mozGetDataAt(this.TAB_DROP_TYPE, 0);
     if (!tab || !gBrowser.tabs.includes(tab)) {
       return;
@@ -653,36 +908,6 @@ var gLumenSpaces = {
 
   editItems(s) {
     const out = [this.item(this.t("edit"), () => this.openEditor({ space: s })), this.item(this.t("rename"), () => this.promptRename(s))];
-    const emo = document.createXULElement("menu");
-    emo.setAttribute("label", this.t("symbol"));
-    const ep = document.createXULElement("menupopup");
-    const curKey = this.iconKey(s);
-    ep.append(this.item(this.t("noSymbol"), () => this.update(s.id, { icon: "" }), { "lumen-current": !curKey }));
-    for (const [key, [emoji]] of Object.entries(this.ICONS)) {
-      const it = this.item(this.t("icon_" + key), () => this.update(s.id, { icon: emoji }), {
-        class: "menuitem-iconic",
-        "lumen-current": curKey == key,
-      });
-      this.markIcon(it, key);
-      ep.append(it);
-    }
-    emo.append(ep);
-    out.push(emo);
-    const col = document.createXULElement("menu");
-    col.setAttribute("label", this.t("color"));
-    const cp = document.createXULElement("menupopup");
-    cp.append(this.item(this.t("colorDesign"), () => this.update(s.id, { color: "" }), { "lumen-current": !this.colorOf(s) }));
-    for (const [key, hex] of this.COLORS) {
-      cp.append(
-        this.item(this.t(key), () => this.update(s.id, { color: hex }), {
-          class: "menuitem-iconic",
-          image: this.dot(hex),
-          "lumen-current": this.colorOf(s) == hex,
-        })
-      );
-    }
-    col.append(cp);
-    out.push(col);
     out.push(document.createXULElement("menuseparator"));
     out.push(this.item(this.t("del"), () => this.confirmDelete(s)));
     return out;
@@ -928,17 +1153,52 @@ var gLumenSpaces = {
     const ok = el("button", "lsd-btn lsd-primary", this.t(editing ? "saveBtn" : "createBtn"));
     ok.type = "button";
     actions.append(cancel, ok);
-    box.append(title, name, icons.wrap, colors.wrap, prof, select, actions);
+    box.append(title, name, icons.wrap, colors.wrap, prof, select);
+    if (editing && space.sites?.length) {
+      const wrap = el("div", "lsd-section");
+      const list = el("div", "lsd-sites");
+      list.setAttribute("role", "list");
+      list.setAttribute("aria-label", this.t("sites"));
+      for (const site of space.sites) {
+        const row = el("div", "lsd-site");
+        row.setAttribute("role", "listitem");
+        const x = el("button", "lsd-site-x");
+        x.type = "button";
+        x.title = this.t("siteRemove", { site });
+        x.setAttribute("aria-label", x.title);
+        x.append(this.iconNode("close", 16));
+        x.addEventListener("click", () => {
+          this.setSite(site, null);
+          const next = row.nextElementSibling?.querySelector("button") || row.previousElementSibling?.querySelector("button") || name;
+          row.remove();
+          if (!list.childElementCount) {
+            wrap.remove();
+          }
+          next.focus();
+        });
+        row.append(el("span", "lsd-site-name", site), x);
+        list.append(row);
+      }
+      wrap.append(el("div", "lsd-label", this.t("sites")), list);
+      box.append(wrap);
+    }
+    box.append(actions);
     panel.append(box);
 
+    const full = !editing && this.list().length >= this.MAX;
+    if (full) {
+      const note = el("div", "lsd-hint", this.t("limit"));
+      note.setAttribute("role", "status");
+      actions.before(note);
+    }
     const paint = () => {
       letterBtn.textContent = letterOf();
-      ok.disabled = !name.value.trim();
+      ok.disabled = full || !name.value.trim();
     };
     name.addEventListener("input", paint);
     const submit = () => {
       const n = name.value.trim();
-      if (!n) {
+      if (!n || full) {
         name.focus();
         return;
       }
@@ -950,7 +1210,9 @@ var gLumenSpaces = {
         done?.(this.find(space.id));
       } else {
         const made = this.create(n, { icon, color: st.color, profile: st.profile });
-        done?.(made);
+        if (made) {
+          done?.(made);
+        }
       }
     };
     ok.addEventListener("click", submit);
@@ -1041,11 +1303,42 @@ var gLumenSpaces = {
 
   confirmDelete(s) {
     const rest = this.list().filter(x => x.id != s.id);
-    const text = rest.length
+    let text = rest.length
       ? this.t("delPrompt", { name: this.spaceName(s), target: this.spaceName(rest[0]) })
       : this.t("delLast", { name: this.spaceName(s) });
-    if (Services.prompt.confirm(window, this.t("del").replace(/\s*…$/, ""), text)) {
-      this.remove(s.id);
+    const own = !!this.ownProfile(s.id);
+    if (own) {
+      text += "\n\n" + this.t("delProfile");
+    }
+    const P = Services.prompt;
+    const flags =
+      P.BUTTON_POS_0 * P.BUTTON_TITLE_IS_STRING +
+      P.BUTTON_POS_1 * P.BUTTON_TITLE_CANCEL +
+      P.BUTTON_POS_2 * P.BUTTON_TITLE_IS_STRING +
+      P.BUTTON_POS_1_DEFAULT;
+    const check = { value: own };
+    const choice = P.confirmEx(
+      window,
+      this.t("del").replace(/\s*…$/, ""),
+      text,
+      flags,
+      this.t("delKeep"),
+      null,
+      this.t("delClose"),
+      own ? this.t("delProfileCheck") : null,
+      check
+    );
+    if (choice != 1) {
+      this.remove(s.id, { closeTabs: choice == 2, dropProfile: own && check.value });
+    }
+  },
+
+  startTiles() {
+    try {
+      const t = JSON.parse(Services.prefs.getStringPref("lumen.newtab.tiles", "[]"));
+      return Array.isArray(t) ? t : [];
+    } catch (e) {
+      return [];
     }
   },
 
@@ -1065,12 +1358,30 @@ var gLumenSpaces = {
     const create = document.createXULElement("menuitem");
     create.id = "context_lumenNewSpace";
     create.addEventListener("command", () => this.promptCreate(true));
-    anchor.after(menu, always, create);
+    const bind = document.createXULElement("menuitem");
+    bind.id = "context_lumenSiteSpace";
+    bind.setAttribute("type", "checkbox");
+    anchor.after(menu, always, bind, create);
+    const start = document.createXULElement("menuitem");
+    start.id = "context_lumenToStart";
+    (document.getElementById("context_pinTab") || anchor).before(start);
     ctx.addEventListener("popupshowing", e => {
       if (e.target != ctx) {
         return;
       }
       const tabs = TabContextMenu.contextTabs || [TabContextMenu.contextTab];
+      const page = tabs.length == 1 ? tabs[0].linkedBrowser.currentURI : null;
+      const tiles = this.startTiles();
+      start.hidden =
+        !page ||
+        !/^https?$/.test(page.scheme) ||
+        PrivateBrowsingUtils.isWindowPrivate(window) ||
+        tiles.some(x => x?.url == page.spec);
+      start.setAttribute("label", lumenUiText(["Auf die Startseite legen", "Add to start page"]));
+      start.oncommand = () => {
+        const title = (tabs[0].label || "").trim().slice(0, 200);
+        Services.prefs.setStringPref("lumen.newtab.tiles", JSON.stringify([...tiles, { title, url: page.spec, auto: !title }]));
+      };
       // ohne Spaces: nur "Neuer Space …" anbieten
       const on = this.active();
       menu.hidden = !on;
@@ -1083,6 +1394,16 @@ var gLumenSpaces = {
       always.toggleAttribute("checked", allAlways);
       always.onclick = null;
       always.oncommand = () => this.setAlways(tabs, !allAlways);
+      const site = tabs.length == 1 ? this.siteOf(tabs[0].linkedBrowser.currentURI) : "";
+      const space = site ? this.tabSpace(tabs[0]) : "";
+      bind.hidden = !on || !site || space == this.ALWAYS || PrivateBrowsingUtils.isWindowPrivate(window);
+      if (!bind.hidden) {
+        const bound = this.siteSpace(site);
+        const mine = bound?.id == space && bound.site == site;
+        bind.setAttribute("label", this.t("siteAlways"));
+        bind.toggleAttribute("checked", mine);
+        bind.oncommand = () => this.setSite(site, mine ? null : space);
+      }
       popup.replaceChildren(
         ...this.spaceItems(id => this.moveTabs(tabs, id), tabs.length == 1 ? this.tabSpace(tabs[0]) : null)
       );
@@ -1180,7 +1501,11 @@ var gLumenSpaces = {
 
     gBrowser.tabContainer.addEventListener("TabOpen", e => {
       if (!e.target.pinned) {
-        this.setTabSpace(e.target, this.current());
+        // von einer Seite geoeffnet: der neue Tab gehoert in deren Space, auch wenn gerade ein anderer vorn ist
+        const parent = e.detail?.openerBrowser;
+        const opener = parent && gBrowser.getTabForBrowser(parent);
+        const space = opener && this.tabSpace(opener);
+        this.setTabSpace(e.target, space && space != this.ALWAYS ? space : this.current());
       }
     });
     gBrowser.tabContainer.addEventListener("TabPinned", e => {
@@ -1205,9 +1530,38 @@ var gLumenSpaces = {
         this.animate(1);
       }
     });
+    // wieder geoeffneter Tab: zurueck in seinen Space; gibt es den nicht mehr, bleibt er hier
+    gBrowser.tabContainer.addEventListener("SSTabRestoring", e => {
+      const tab = e.target;
+      if (this._restoring || !this.active() || tab.closing) {
+        return;
+      }
+      const v = SessionStore.getCustomTabValue(tab, this.KEY);
+      if (v != this.ALWAYS && !this.list().some(s => s.id == v)) {
+        this.setTabSpace(tab, this.current());
+      } else if (v != this.ALWAYS && v != this.current() && tab.selected) {
+        this.setCurrent(v);
+      }
+      this.apply();
+    });
+    window.addEventListener("SSWindowRestoring", () => {
+      this._restoring = true;
+    });
     window.addEventListener("SSWindowRestored", () => {
+      this._restoring = false;
       this._current = "";
       this.apply();
+    });
+    gBrowser.addTabsProgressListener({
+      onLocationChange: (browser, progress, request, uri, flags) => {
+        if (!progress.isTopLevel || flags & Ci.nsIWebProgressListener.LOCATION_CHANGE_SAME_DOCUMENT) {
+          return;
+        }
+        const tab = gBrowser.getTabForBrowser(browser);
+        if (tab && !this._opening && this.siteSpace(this.siteOf(uri))) {
+          this.routeTab(tab, uri);
+        }
+      },
     });
     window.addEventListener("keydown", e => this.onKey(e), true);
     for (const p of [this.PREF_LIST, "sidebar.verticalTabs", "lumen.ui.lang"]) {
@@ -1223,23 +1577,300 @@ var gLumenSpaces = {
     }
     this.initTabContextMenu();
     this.initBarContextMenu();
+    gLuneraTabMenu.init();
+    gLuneraTabSound.init();
     this.apply();
+    ChromeUtils.importESModule("chrome://browser/content/LuneraSpacesBackup.sys.mjs")
+      .LuneraSpacesBackup.start()
+      .then(restored => {
+        if (restored && !window.closed && this.active()) {
+          gLuneraSpaceSettings.switchTo("", this.current());
+        }
+      })
+      .catch(console.error);
   },
 };
 
 // Einstellungen pro Space: Darstellung, Startseite, Suche und Leistenanordnung gelten nur im aktuellen Space.
+// Rechtsklick auf einen Tab: was gerade nicht geht, wird ausgeblendet, Seltenes steht unter "Mehr"
+var gLuneraTabMenu = {
+  RARE: ["context_selectAllTabs", "context_unloadTab", "context_closeDuplicateTabs", "context_lumenNewSpace"],
+
+  init() {
+    const ctx = document.getElementById("tabContextMenu");
+    const close = document.getElementById("context_closeTab");
+    if (!ctx || !close || document.getElementById("context_lumenMore")) {
+      return;
+    }
+    const more = document.createXULElement("menu");
+    more.id = "context_lumenMore";
+    const popup = document.createXULElement("menupopup");
+    more.append(popup);
+    for (const id of this.RARE) {
+      const item = document.getElementById(id);
+      if (item) {
+        popup.append(item);
+      }
+    }
+    const sep = document.createXULElement("menuseparator");
+    ctx.insertBefore(more, close.previousElementSibling?.localName == "menuseparator" ? close.previousElementSibling : close);
+    more.after(sep);
+    const off = n =>
+      n.disabled ||
+      (n.hasAttribute("disabled") && n.getAttribute("disabled") != "false") ||
+      !!document.getElementById(n.getAttribute("command") || "")?.hasAttribute("disabled");
+    const hide = n => {
+      n.hidden = true;
+      n.setAttribute("lumen-tidied", "true");
+    };
+    const tidy = box => {
+      for (const n of box.children) {
+        if (n.localName == "menu" && n.menupopup && !n.hidden) {
+          tidy(n.menupopup);
+          if (![...n.menupopup.children].some(c => !c.hidden && c.localName != "menuseparator")) {
+            hide(n);
+          }
+        } else if (n.localName == "menuitem" && !n.hidden && off(n)) {
+          hide(n);
+        }
+      }
+      let last = null;
+      let lead = true;
+      for (const n of box.children) {
+        if (n.hidden || getComputedStyle(n).display == "none") {
+          continue;
+        }
+        if (n.localName == "menuseparator") {
+          if (lead || last?.localName == "menuseparator") {
+            hide(n);
+            continue;
+          }
+        }
+        lead = false;
+        last = n;
+      }
+      if (last?.localName == "menuseparator") {
+        hide(last);
+      }
+    };
+    // am Dokument: laeuft erst, wenn alle anderen das Menue vorbereitet haben
+    document.addEventListener("popupshowing", e => {
+      if (e.target != ctx) {
+        return;
+      }
+      more.setAttribute("label", lumenUiText(["Mehr", "More"]));
+      tidy(ctx);
+    });
+    ctx.addEventListener("popuphidden", e => {
+      if (e.target != ctx) {
+        return;
+      }
+      for (const n of ctx.querySelectorAll("[lumen-tidied]")) {
+        n.hidden = false;
+        n.removeAttribute("lumen-tidied");
+      }
+    });
+  },
+};
+
+var gLuneraTabSound = {
+  init() {
+    gBrowser.tabContainer.addEventListener("TabAttrModified", e => {
+      if (e.detail.changed.some(a => a == "muted" || a == "soundplaying")) {
+        this.name(e.target);
+      }
+    });
+    gBrowser.tabContainer.addEventListener("TabOpen", e => this.name(e.target));
+    gBrowser.tabs.forEach(t => this.name(t));
+  },
+
+  name(tab) {
+    const text = tab.hasAttribute("muted")
+      ? lumenUiText(["Ton wieder einschalten", "Turn sound back on"])
+      : tab.hasAttribute("soundplaying")
+        ? lumenUiText(["Tab stummschalten", "Mute tab"])
+        : "";
+    const button = tab.querySelector(".tab-audio-button");
+    const overlay = tab.querySelector(".tab-icon-overlay");
+    if (button) {
+      if (text) {
+        button.setAttribute("aria-label", text);
+      } else {
+        button.removeAttribute("aria-label");
+      }
+    }
+    if (overlay) {
+      overlay.setAttribute("role", text ? "button" : "presentation");
+      if (text) {
+        overlay.setAttribute("aria-label", text);
+      } else {
+        overlay.removeAttribute("aria-label");
+      }
+    }
+  },
+};
+
+var gLuneraTranslate = {
+  PREF: "browser.translations.enable",
+  _loading: new WeakSet(),
+
+  async open() {
+    if (!Services.prefs.getBoolPref(this.PREF, false)) {
+      const P = Services.prompt;
+      const flags =
+        P.BUTTON_POS_0 * P.BUTTON_TITLE_IS_STRING + P.BUTTON_POS_1 * P.BUTTON_TITLE_CANCEL + P.BUTTON_POS_1_DEFAULT;
+      const choice = P.confirmEx(
+        window,
+        lumenUiText(["Seite übersetzen", "Translate page"]),
+        lumenUiText([
+          "Lunera übersetzt auf diesem Gerät, der Text der Seite wird nirgendwohin geschickt. Dafür wird je Sprache einmal ein Sprachpaket geladen, meist 20 bis 60 MB. Die genaue Größe steht vor dem Übersetzen da, vorher wird kein Sprachpaket geladen.",
+          "Lunera translates on this device, the text of the page is not sent anywhere. For each language a language pack is downloaded once, usually 20 to 60 MB. The exact size is shown before translating, no language pack is downloaded earlier.",
+        ]),
+        flags,
+        lumenUiText(["Einschalten", "Turn on"]),
+        null,
+        null,
+        null,
+        {}
+      );
+      if (choice != 0) {
+        return;
+      }
+      Services.prefs.setBoolPref(this.PREF, true);
+      const lang = ChromeUtils.importESModule("chrome://browser/content/LuneraStrings.sys.mjs").LuneraStrings.lang;
+      if (!Services.prefs.getStringPref("browser.translations.mostRecentTargetLanguages", "")) {
+        Services.prefs.setStringPref("browser.translations.mostRecentTargetLanguages", lang == "zh" ? "zh-Hans" : lang);
+      }
+    }
+    try {
+      await TranslationsParent.getSupportedLanguages();
+    } catch (e) {
+      Services.prompt.alert(
+        window,
+        lumenUiText(["Seite übersetzen", "Translate page"]),
+        lumenUiText([
+          "Die Liste der Sprachen ließ sich nicht laden. Prüfe die Verbindung und versuche es noch einmal.",
+          "The list of languages could not be loaded. Check the connection and try again.",
+        ])
+      );
+      return;
+    }
+    FullPageTranslationsPanel.open(new Event("command"));
+  },
+
+  async sizeNote(from, to) {
+    const box = document.getElementById("full-page-translations-panel-lang-selection");
+    if (!box) {
+      return;
+    }
+    let note = document.getElementById("lumen-translations-size");
+    if (!note) {
+      note = document.createXULElement("description");
+      note.id = "lumen-translations-size";
+      box.append(note);
+    }
+    const key = from + ">" + to;
+    this._key = key;
+    note.hidden = true;
+    if (!from || !to || from == to) {
+      return;
+    }
+    let size = 0;
+    try {
+      size = Number(await TranslationsParent.getExpectedTranslationDownloadSize(from, to)) || 0;
+    } catch (e) {}
+    if (this._key != key || !size) {
+      return;
+    }
+    note.textContent = lumenUiText(["Sprachpaket: {size}, wird einmal geladen", "Language pack: {size}, downloaded once"]).replace(
+      "{size}",
+      Math.max(1, Math.round(size / 1048576)) + " MB"
+    );
+    note.hidden = false;
+  },
+
+  async loading(actor) {
+    const browser = actor.browsingContext?.top?.embedderElement;
+    if (!browser || !gBrowser.getTabForBrowser(browser)) {
+      return;
+    }
+    const NAME = "lunera-translate-loading";
+    const box = gBrowser.getNotificationBox(browser);
+    const pair = () => {
+      try {
+        const s = actor.languageState;
+        return s.isEngineReady || s.error ? null : s.requestedLanguagePair;
+      } catch (e) {
+        return null;
+      }
+    };
+    const clear = () => {
+      const old = box.getNotificationWithValue(NAME);
+      if (old) {
+        box.removeNotification(old);
+      }
+    };
+    const { sourceLanguage: from, targetLanguage: to } = pair() || {};
+    if (!from) {
+      clear();
+      return;
+    }
+    if (this._loading.has(browser)) {
+      return;
+    }
+    this._loading.add(browser);
+    try {
+      const size = Number(await TranslationsParent.getExpectedTranslationDownloadSize(from, to)) || 0;
+      if (size && pair() && !box.getNotificationWithValue(NAME)) {
+        await box.appendNotification(NAME, {
+          label: lumenUiText([
+            "Sprachpaket wird geladen. Danach wird die Seite übersetzt.",
+            "Downloading the language pack. The page will be translated afterwards.",
+          ]),
+          priority: box.PRIORITY_INFO_MEDIUM,
+        });
+      }
+    } catch (e) {
+    } finally {
+      this._loading.delete(browser);
+    }
+    if (!pair()) {
+      clear();
+    }
+  },
+};
+
 var gLuneraSpaceSettings = {
   PREF: "lumen.spacesettings",
   BASE: "__base",
   KEYS: [
-    "lumen.design.style", "lumen.design.tint", "lumen.design.tintColor", "lumen.design.scheme",
+    "lumen.design.style", "lumen.design.tint", "lumen.design.tintColor",
     "lumen.design.tone", "lumen.design.customBg1", "lumen.design.customBg2",
-    "lumen.design.customAcc1", "lumen.design.customAcc2",
+    "lumen.design.customAcc1", "lumen.design.customAcc2", "lumen.design.customColors",
     "lumen.design.liquid", "lumen.design.backdrop", "lumen.newtab.layout", "lumen.newtab.logo", "lumen.newtab.mode",
     "lumen.newtab.tiles", "lumen.urlbar.position", "lumen.urlbar.compact",
-    "lumen.tabbar.position", "lumen.toolbar.minimal", "lumen.layout.card", "ui.systemUsesDarkTheme",
+    "lumen.tabbar.position", "lumen.toolbar.minimal", "lumen.layout.card",
   ],
+  APPLIED: "lumen.spacesettings.applied",
   _applying: false,
+
+  applied() {
+    const id = Services.prefs.getStringPref(this.APPLIED, "");
+    return gLumenSpaces.list().some(s => s.id == id) ? id : "";
+  },
+
+  // Fenster kommt nach vorn: seine Einstellungen gelten, gespeichert wird unter dem zuletzt angewendeten Space
+  sync() {
+    if (!gLumenSpaces.active()) {
+      return;
+    }
+    const cur = gLumenSpaces.current();
+    const applied = this.applied();
+    if (cur && applied && cur != applied) {
+      this.switchTo(applied, cur);
+      Services.prefs.setStringPref(gLumenSpaces.PREF_CURRENT, cur);
+    }
+  },
 
   read() {
     try {
@@ -1298,12 +1929,17 @@ var gLuneraSpaceSettings = {
   },
 
   switchTo(from, to) {
-    if (!to || from == to || !gLumenSpaces.active()) {
+    if (!to || !gLumenSpaces.active()) {
+      return;
+    }
+    const src = this.applied() || from || this.BASE;
+    Services.prefs.setStringPref(this.APPLIED, to);
+    if (src == to) {
       return;
     }
     const d = this.read();
-    d[from || this.BASE] = this.snapshot();
-    const target = d[to] || Object.assign({}, d[from || this.BASE], { "lumen.newtab.tiles": { t: "s", v: "[]" } });
+    d[src] = this.snapshot();
+    const target = d[to] || Object.assign({}, d[src], { "lumen.newtab.tiles": { t: "s", v: "[]" } });
     d[to] = target;
     this._applying = true;
     try {
@@ -1323,7 +1959,7 @@ var gLuneraSpaceSettings = {
     if (this._applying || !gLumenSpaces.active()) {
       return;
     }
-    const id = gLumenSpaces._current;
+    const id = this.applied() || gLumenSpaces._current;
     if (!id || id == gLumenSpaces.ALWAYS) {
       return;
     }
@@ -1358,6 +1994,25 @@ var gLuneraSpaceSettings = {
     }
   },
 
+  // Hell und Dunkel gelten fuer alle Spaces. Es bleibt der Wert, der gerade gilt, also der des zuletzt benutzten Space.
+  migrateScheme() {
+    const KEYS = ["lumen.design.scheme", "ui.systemUsesDarkTheme"];
+    const d = this.read();
+    const old = {};
+    for (const [id, s] of Object.entries(d)) {
+      for (const k of KEYS) {
+        if (s?.[k]) {
+          (old[id] ||= {})[k] = s[k];
+          delete s[k];
+        }
+      }
+    }
+    if (Object.keys(old).length) {
+      Services.prefs.setStringPref("lumen.spacesettings.schemeBackup", JSON.stringify(old));
+      this.write(d);
+    }
+  },
+
   // Entfallene Hintergruende auch aus den gespeicherten Spaces nehmen, dort gilt dann der Standard
   migrateBackdrop() {
     const d = this.read();
@@ -1376,9 +2031,11 @@ var gLuneraSpaceSettings = {
   init() {
     this.migrateColors();
     this.migrateBackdrop();
+    this.migrateScheme();
     for (const k of this.KEYS) {
       Services.prefs.addObserver(k, this);
     }
+    window.addEventListener("activate", () => this.sync());
     window.addEventListener("unload", () => {
       for (const k of this.KEYS) {
         Services.prefs.removeObserver(k, this);
@@ -1399,51 +2056,107 @@ var gLuneraDownloadRow = {
     row.setAttribute("role", "button");
     row.setAttribute("tabindex", "0");
     row.setAttribute("skipintoolbarset", "true");
+    row.setAttribute("overflows", "false");
     row.hidden = true;
-    const icon = document.createXULElement("image");
+    const icon = document.createXULElement("hbox");
     icon.className = "lumen-download-icon";
+    icon.append(document.createXULElement("image"));
     const name = document.createXULElement("label");
     name.className = "lumen-download-name";
     name.setAttribute("crop", "end");
     name.setAttribute("flex", "1");
     const meta = document.createXULElement("label");
     meta.className = "lumen-download-meta";
+    const folder = document.createXULElement("toolbarbutton");
+    folder.className = "lumen-download-folder";
     const close = document.createXULElement("toolbarbutton");
     close.className = "lumen-download-close";
-    row.append(icon, name, meta, close);
+    row.append(icon, name, meta, folder, close);
     row.addEventListener("click", e => {
       if (e.button != 0) {
         return;
       }
-      if (!e.target.closest(".lumen-download-close")) {
-        BrowserCommands.downloadsUI();
+      if (e.target.closest(".lumen-download-folder")) {
+        this.finished()?.showContainingDirectory().catch(console.error);
+        return;
       }
+      if (e.target.closest(".lumen-download-close")) {
+        this.clear(true);
+        return;
+      }
+      this.open();
       this.clear();
     });
     row.addEventListener("keydown", e => {
       if (e.key == "Enter" || e.key == " ") {
-        BrowserCommands.downloadsUI();
+        this.open();
         this.clear();
       } else if (e.key == "Delete" || e.key == "Escape") {
-        this.clear();
+        this.clear(true);
       }
     });
     this.row = row;
-    this.icon = icon;
     this.name = name;
     this.meta = meta;
+    this.folder = folder;
     this.close = close;
+  },
+
+  // der eine fertige Download, den die Zeile zeigt
+  finished() {
+    const all = [...this.items];
+    return all.length == 1 && all[0].succeeded && all[0].target?.exists !== false ? all[0] : null;
+  },
+
+  open() {
+    const download = this.finished();
+    if (download) {
+      ChromeUtils.importESModule("moz-src:///browser/components/downloads/DownloadsCommon.sys.mjs").DownloadsCommon.openDownload(download);
+    } else {
+      BrowserCommands.downloadsUI();
+    }
+  },
+
+  // Eigener Download-Knopf in der Leiste (Anpassen): er zeigt den Stand, die Zeile bleibt weg
+  toolbarButton() {
+    const button = document.getElementById("downloads-button");
+    return button?.closest("#nav-bar, #TabsToolbar, #PersonalToolbar") && button.getBoundingClientRect().width > 0
+      ? button
+      : null;
   },
 
   place() {
     const sw = document.getElementById("lumen-space-switcher");
-    if (sw?.parentNode && sw.previousElementSibling != this.row) {
-      sw.parentNode.insertBefore(this.row, sw);
+    const overlay = Services.prefs.getStringPref("sidebar.visibility", "") == "expand-on-hover";
+    if (!overlay && sw?.parentNode?.getBoundingClientRect().width > 0) {
+      if (sw.previousElementSibling != this.row) {
+        sw.before(this.row);
+      }
+      return;
+    }
+    const bar = document.getElementById("nav-bar-customization-target");
+    const next = bar.querySelector(
+      ':scope > :is(#unified-extensions-button, .unified-extensions-item, [id$="-browser-action"])'
+    );
+    if (this.row.parentNode != bar || this.row.nextElementSibling != next) {
+      bar.insertBefore(this.row, next);
     }
   },
 
-  clear() {
-    this.items.clear();
+  isPaused(download) {
+    return download.canceled && download.hasPartialData;
+  },
+
+  isRunning(download) {
+    return !download.stopped || (!download.succeeded && !download.error && !download.canceled);
+  },
+
+  clear(withPaused = false) {
+    for (const d of this.items) {
+      if (!this.isRunning(d) && (withPaused || !this.isPaused(d))) {
+        this.items.delete(d);
+      }
+    }
     this.paint();
   },
 
@@ -1452,48 +2165,137 @@ var gLuneraDownloadRow = {
     return path.split(/[\\/]/).pop() || download.source?.url || "";
   },
 
+  // Anteil ueber alle Dateien, null solange eine Groesse fehlt
+  percent(downloads) {
+    let loaded = 0;
+    let total = 0;
+    for (const d of downloads) {
+      if (!d.succeeded && !d.hasProgress) {
+        return null;
+      }
+      loaded += d.currentBytes;
+      total += d.succeeded ? d.currentBytes : d.totalBytes;
+    }
+    return total ? Math.min(100, Math.floor((loaded / total) * 100)) : null;
+  },
+
+  bytes(downloads) {
+    const sum = downloads.reduce((n, d) => n + d.currentBytes, 0);
+    if (!sum) {
+      return "…";
+    }
+    const units = ["B", "KB", "MB", "GB", "TB"];
+    const i = Math.min(units.length - 1, Math.floor(Math.log2(sum) / 10));
+    const { lang } = ChromeUtils.importESModule("chrome://browser/content/LuneraStrings.sys.mjs").LuneraStrings;
+    const value = sum / 1024 ** i;
+    return value.toLocaleString(lang, { maximumFractionDigits: i > 1 && value < 100 ? 1 : 0 }) + " " + units[i];
+  },
+
+  mark(node, state, percent) {
+    if (state) {
+      node.setAttribute("lunera-download", state);
+      node.style.setProperty("--lunera-p", percent ?? 0);
+    } else {
+      node.removeAttribute("lunera-download");
+      node.style.removeProperty("--lunera-p");
+    }
+  },
+
   paint() {
     const all = [...this.items];
+    const button = this.toolbarButton();
     if (!all.length) {
       this.row.hidden = true;
+      this.state = "";
+      if (button) {
+        this.mark(button, "");
+        button.removeAttribute("aria-description");
+      }
       return;
     }
-    this.place();
     const strings = ChromeUtils.importESModule("chrome://browser/content/LuneraStrings.sys.mjs").LuneraStrings;
     const states = strings.downloadStates();
-    const running = all.filter(d => !d.stopped);
+    const running = all.filter(d => this.isRunning(d));
+    const paused = all.filter(d => this.isPaused(d));
     const failed = all.filter(d => d.error && !d.canceled);
-    const shown = running.length ? running : all;
+    const open = running.length ? running : paused;
+    const shown = open.length ? open : all;
     const last = shown[shown.length - 1];
     let state = "done";
     let meta = "";
-    if (running.length) {
-      state = "running";
-      const known = running.filter(d => d.hasProgress);
-      if (known.length) {
-        const sum = known.reduce((n, d) => n + d.progress, 0);
-        meta = Math.round(sum / known.length) + " %";
+    let spoken = states.stateCompleted || "Completed";
+    let percent = null;
+    if (open.length) {
+      percent = this.percent(all.filter(d => d.succeeded || open.includes(d)));
+      const amount = percent === null ? this.bytes(open) : percent + " %";
+      if (running.length) {
+        state = percent === null ? "unknown" : "running";
+        meta = spoken = amount;
       } else {
-        meta = "…";
+        state = "paused";
+        meta = states.statePaused || "Paused";
+        spoken = meta + ", " + amount;
       }
     } else if (failed.length) {
       state = "failed";
-      meta = states.stateFailed || "Failed";
+      const blocked = failed.every(d => d.hasBlockedData || d.error.becauseBlocked);
+      meta = blocked ? states.stateBlocked || "Blocked" : states.stateFailed || "Failed";
+      if (all.length > 1 && !blocked) {
+        meta = lumenUiText(["{n} von {all} fehlgeschlagen", "{n} of {all} failed"]).replace("{n}", failed.length).replace("{all}", all.length);
+      }
+      spoken = meta;
     }
     const title = strings.word("downloads");
-    this.name.value = shown.length > 1 ? shown.length + " " + title : this.fileName(last);
+    const name = shown.length > 1 ? (state == "failed" ? title : shown.length + " " + title) : this.fileName(last);
+    const label = (shown.length > 1 ? name : title + ": " + name) + ", " + spoken;
+    const phase = open.length ? "open" : state;
+    if (phase != this.state && Services.focus.activeWindow == window) {
+      A11yUtils.announce({ raw: label.replace(/, …$/, "") }).catch(console.error);
+    }
+    this.state = phase;
+    if (button) {
+      this.row.hidden = true;
+      this.mark(button, state, percent);
+      button.setAttribute("aria-description", label);
+      return;
+    }
+    this.place();
+    this.mark(this.row, state, percent);
+    this.name.value = name;
     this.meta.value = meta;
     this.meta.hidden = !meta;
-    this.row.setAttribute("state", state);
-    const tip = shown.length > 1 ? shown.map(d => this.fileName(d)).join("\n") : this.fileName(last);
-    if (shown.length > 1 || tip.length > 22) {
+    const names = shown.slice(0, 10).map(d => this.fileName(d));
+    if (shown.length > names.length) {
+      names.push("…");
+    }
+    const compact = this.row.parentNode.id != "vertical-tabs" || !gBrowser.tabContainer.hasAttribute("expanded");
+    if (compact) {
+      names.push(spoken);
+    }
+    const tip = names.join("\n");
+    if (compact || shown.length > 1 || tip.length > 22) {
       this.row.setAttribute("tooltiptext", tip);
     } else {
       this.row.removeAttribute("tooltiptext");
     }
-    this.row.setAttribute("aria-label", title + ": " + this.name.value + (meta ? ", " + meta : ""));
+    this.row.setAttribute("aria-label", label);
     this.close.setAttribute("tooltiptext", strings.word("close"));
+    this.folder.hidden = !this.finished();
+    this.folder.setAttribute("tooltiptext", lumenUiText(["Ordner öffnen", "Open folder"]));
+    this.row.toggleAttribute("lumen-file", !this.folder.hidden);
     this.row.hidden = false;
+  },
+
+  add(download) {
+    if ([...this.items].every(d => !this.isRunning(d) && !this.isPaused(d))) {
+      for (const d of this.items) {
+        if (d.succeeded) {
+          this.items.delete(d);
+        }
+      }
+    }
+    this.items.add(download);
+    this.paint();
   },
 
   async init() {
@@ -1507,17 +2309,18 @@ var gLuneraDownloadRow = {
     );
     const view = {
       onDownloadAdded: download => {
-        if (this.ready) {
-          this.items.add(download);
-          this.paint();
+        if (this.ready || !download.stopped) {
+          this.add(download);
         }
       },
       onDownloadChanged: download => {
         if (this.items.has(download)) {
-          if (download.canceled) {
+          if (download.canceled && !download.hasPartialData) {
             this.items.delete(download);
           }
           this.paint();
+        } else if (!download.stopped) {
+          this.add(download);
         }
       },
       onDownloadRemoved: download => {
@@ -1528,8 +2331,15 @@ var gLuneraDownloadRow = {
     };
     await list.addView(view);
     this.ready = true;
+    const watch = new ResizeObserver(() => this.items.size && this.paint());
+    watch.observe(document.getElementById("vertical-tabs"));
     gBrowser.tabContainer.addEventListener("TabSelect", () => {
       if (this.items.size && gBrowser.selectedBrowser.currentURI.spec.endsWith("library.html#downloads")) {
+        this.clear();
+      }
+    });
+    document.getElementById("mainPopupSet").addEventListener("popupshown", e => {
+      if (e.target.id == "downloadsPanel") {
         this.clear();
       }
     });

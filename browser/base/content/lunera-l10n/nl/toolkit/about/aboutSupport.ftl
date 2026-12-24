@@ -4,8 +4,8 @@
 
 page-title = Probleemoplossingsinformatie
 page-subtitle =
-    Deze pagina bevat technische informatie die nuttig kan zijn wanneer u een
-    probleem probeert op te lossen. Als u antwoorden zoekt op veelgestelde vragen
+    Deze pagina bevat technische informatie die nuttig kan zijn wanneer je een
+    probleem probeert op te lossen. Als je antwoorden zoekt op veelgestelde vragen
     over { -brand-short-name }, bezoek dan onze <a data-l10n-name="support-link">ondersteuningswebsite</a>.
 crashes-title = Crashrapporten
 crashes-id = Rapport-ID
@@ -75,7 +75,7 @@ modified-key-prefs-title = Belangrijke gewijzigde voorkeuren
 modified-prefs-name = Naam
 modified-prefs-value = Waarde
 user-js-title = Voorkeuren in user.js
-user-js-description = Uw profielmap bevat een <a data-l10n-name="user-js-link">user.js-bestand</a>, met voorkeuren die niet door { -brand-short-name } zijn gemaakt.
+user-js-description = Je profielmap bevat een <a data-l10n-name="user-js-link">user.js-bestand</a>, met voorkeuren die niet door { -brand-short-name } zijn gemaakt.
 locked-key-prefs-title = Belangrijke vergrendelde voorkeuren
 locked-prefs-name = Naam
 locked-prefs-value = Waarde
@@ -121,7 +121,7 @@ restart-in-troubleshoot-mode-label = Probleemoplossingsmodus…
 clear-startup-cache-title = Probeer de opstartcache te wissen
 clear-startup-cache-label = Opstartcache wissen…
 startup-cache-dialog-title2 = { -brand-short-name } opnieuw starten om de opstartcache te wissen?
-startup-cache-dialog-body2 = Dit verandert uw instellingen niet en verwijdert geen extensies.
+startup-cache-dialog-body2 = Dit verandert je instellingen niet en verwijdert geen extensies.
 restart-button-label = Opnieuw starten
 audio-backend = Audiobackend
 max-audio-channels = Maximaal aantal kanalen
@@ -148,7 +148,7 @@ media-codec-support-hw-encoding = Hardwarecodering
 media-codec-support-codec-name = Codecnaam
 media-codec-support-supported = Ondersteund
 media-codec-support-unsupported = Niet ondersteund
-media-codec-support-error = Informatie over codecondersteuning is niet beschikbaar. Probeer het opnieuw nadat u een mediabestand hebt afgespeeld.
+media-codec-support-error = Informatie over codecondersteuning is niet beschikbaar. Probeer het opnieuw nadat je een mediabestand hebt afgespeeld.
 media-codec-support-lack-of-extension = Extensie installeren
 media-content-decryption-modules-title = Informatie over Content Decryption Modules
 media-key-system-name = Naam van sleutelsysteem
@@ -193,11 +193,11 @@ pending-reports =
     }
 raw-data-copied = Onbewerkte gegevens naar klembord gekopieerd
 text-copied = Tekst naar klembord gekopieerd
-blocked-driver = Geblokkeerd voor uw versie van het grafische stuurprogramma.
-blocked-gfx-card = Geblokkeerd voor uw grafische kaart vanwege onopgeloste stuurprogrammaproblemen.
-blocked-os-version = Geblokkeerd voor uw versie van het besturingssysteem.
-blocked-mismatched-version = Geblokkeerd omdat de versie van uw grafische stuurprogramma in het register en de DLL niet overeenkomt.
-try-newer-driver = Geblokkeerd voor uw versie van het grafische stuurprogramma. Probeer uw grafische stuurprogramma bij te werken naar versie { $driverVersion } of nieuwer.
+blocked-driver = Geblokkeerd voor je versie van het grafische stuurprogramma.
+blocked-gfx-card = Geblokkeerd voor je grafische kaart vanwege onopgeloste stuurprogrammaproblemen.
+blocked-os-version = Geblokkeerd voor je versie van het besturingssysteem.
+blocked-mismatched-version = Geblokkeerd omdat de versie van je grafische stuurprogramma in het register en de DLL niet overeenkomt.
+try-newer-driver = Geblokkeerd voor je versie van het grafische stuurprogramma. Probeer je grafische stuurprogramma bij te werken naar versie { $driverVersion } of nieuwer.
 clear-type-parameters = ClearType-parameters
 support-font-determination = Foutopsporingsinfo voor lettertypezichtbaarheid
 hardware-h264 = Hardwarematige H264-decodering
@@ -248,7 +248,7 @@ has-seccomp-bpf = Seccomp-BPF (filteren van systeemaanroepen)
 has-seccomp-tsync = Seccomp-threadsynchronisatie
 has-user-namespaces = Gebruikersnaamruimten
 has-privileged-user-namespaces = Gebruikersnaamruimten voor bevoorrechte processen
-support-user-namespaces-unavailable = { $status } — Deze functie is niet toegestaan door uw systeem. Dit kan beveiligingsfuncties van { -brand-short-name } beperken.
+support-user-namespaces-unavailable = { $status } — Deze functie is niet toegestaan door je systeem. Dit kan beveiligingsfuncties van { -brand-short-name } beperken.
 can-sandbox-content = Sandboxing van inhoudsprocessen
 can-sandbox-media = Sandboxing van mediaplug-ins
 content-sandbox-level = Sandboxniveau van inhoudsproces
@@ -308,7 +308,7 @@ support-remote-settings-sync-history-infos = Info
 support-remote-experiments-title = Experimenten op afstand
 support-remote-experiments-name = Naam
 support-remote-experiments-branch = Experimenttak
-support-remote-experiments-see-about-studies = Zie <a data-l10n-name="support-about-studies-link">about:studies</a> voor meer informatie, waaronder hoe u afzonderlijke experimenten uitschakelt of voorkomt dat { -brand-short-name } dit soort experimenten in de toekomst uitvoert.
+support-remote-experiments-see-about-studies = Zie <a data-l10n-name="support-about-studies-link">about:studies</a> voor meer informatie, waaronder hoe je afzonderlijke experimenten uitschakelt of voorkomt dat { -brand-short-name } dit soort experimenten in de toekomst uitvoert.
 support-remote-features-title = Functies op afstand
 support-remote-features-name = Naam
 support-remote-features-status = Status

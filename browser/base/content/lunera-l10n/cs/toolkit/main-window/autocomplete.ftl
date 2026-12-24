@@ -3,13 +3,13 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 autocomplete-import-logins-chrome =
-    <div data-l10n-name="line1">Importujte přihlašovací údaje z jiného prohlížeče</div>
+    <div data-l10n-name="line1">Importuj přihlašovací údaje z jiného prohlížeče</div>
     <div data-l10n-name="line2">pro { $host } a další servery</div>
 autocomplete-import-logins-chromium =
-    <div data-l10n-name="line1">Importujte přihlašovací údaje z jiného prohlížeče</div>
+    <div data-l10n-name="line1">Importuj přihlašovací údaje z jiného prohlížeče</div>
     <div data-l10n-name="line2">pro { $host } a další servery</div>
 autocomplete-import-logins-chromium-edge =
-    <div data-l10n-name="line1">Importujte přihlašovací údaje z jiného prohlížeče</div>
+    <div data-l10n-name="line1">Importuj přihlašovací údaje z jiného prohlížeče</div>
     <div data-l10n-name="line2">pro { $host } a další servery</div>
 autocomplete-import-learn-more = Zjistit více
 

@@ -5,8 +5,8 @@
 navbar-tooltip-instruction =
     .value =
         { PLATFORM() ->
-            [macos] Tažením dolů zobrazíte historii
-           *[other] Kliknutím pravým tlačítkem nebo tažením dolů zobrazíte historii
+            [macos] Tažením dolů zobrazíš historii
+           *[other] Kliknutím pravým tlačítkem nebo tažením dolů zobrazíš historii
         }
 main-context-menu-back-2 =
     .tooltiptext = O stránku zpět ({ $shortcut })
@@ -78,8 +78,8 @@ main-context-menu-open-link-new-window =
     .label = Otevřít odkaz v novém okně
     .accesskey = n
 main-context-menu-open-link-new-private-window =
-    .label = Otevřít odkaz v novém anonymním okně
-    .accesskey = a
+    .label = Otevřít odkaz v novém soukromém okně
+    .accesskey = m
 main-context-menu-bookmark-link-2 =
     .label = Přidat odkaz do záložek…
     .accesskey = d
@@ -197,18 +197,18 @@ main-context-menu-send-to-device-2 =
 main-context-menu-send-to-mobile-2 =
     .label = Poslat do mobilu
     .accesskey = m
-main-context-menu-send-to-mobile-sign-in = Přihlaste se a posílejte panely
-main-context-menu-send-to-mobile-enable-sync2 = Pro odeslání panelu zapněte synchronizaci
+main-context-menu-send-to-mobile-sign-in = Přihlas se a posílej panely
+main-context-menu-send-to-mobile-enable-sync2 = Pro odeslání panelu zapni synchronizaci
 main-context-menu-send-to-mobile-connect-phone2 = Připojit telefon
-main-context-menu-send-to-mobile-device-missing2 = Nevidíte své zařízení?
-main-context-menu-send-to-mobile-sign-in-from-link = Přihlaste se a pošlete odkaz
-main-context-menu-send-to-mobile-sign-in-from-page = Přihlaste se a pošlete stránku
-main-context-menu-send-to-mobile-enable-sync3 = Zapněte synchronizaci a posílejte panely
-main-context-menu-send-to-mobile-enable-sync-from-link = Zapněte synchronizaci a pošlete odkaz
-main-context-menu-send-to-mobile-enable-sync-from-page = Zapněte synchronizaci a pošlete stránku
-main-context-menu-send-to-mobile-connect-phone3 = Připojte zařízení a posílejte panely
-main-context-menu-send-to-mobile-connect-phone-from-link = Připojte zařízení a pošlete odkaz
-main-context-menu-send-to-mobile-connect-phone-from-page = Připojte zařízení a pošlete stránku
+main-context-menu-send-to-mobile-device-missing2 = Nevidíš své zařízení?
+main-context-menu-send-to-mobile-sign-in-from-link = Přihlas se a pošli odkaz
+main-context-menu-send-to-mobile-sign-in-from-page = Přihlas se a pošli stránku
+main-context-menu-send-to-mobile-enable-sync3 = Zapni synchronizaci a posílej panely
+main-context-menu-send-to-mobile-enable-sync-from-link = Zapni synchronizaci a pošli odkaz
+main-context-menu-send-to-mobile-enable-sync-from-page = Zapni synchronizaci a pošli stránku
+main-context-menu-send-to-mobile-connect-phone3 = Připoj zařízení a posílej panely
+main-context-menu-send-to-mobile-connect-phone-from-link = Připoj zařízení a pošli odkaz
+main-context-menu-send-to-mobile-connect-phone-from-page = Připoj zařízení a pošli stránku
 main-context-menu-use-saved-password =
     .label = Použít uložené heslo
     .accesskey = u

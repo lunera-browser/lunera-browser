@@ -5,14 +5,14 @@
 clear-site-data-window2 =
     .title = Gegevens wissen
     .style = min-width: 35em
-clear-site-data-description = Als u alle cookies en websitegegevens wist die door { -brand-short-name } zijn opgeslagen, wordt u mogelijk bij websites afgemeld en wordt offline webinhoud verwijderd. Het wissen van buffergegevens heeft geen invloed op uw aanmeldingen.
+clear-site-data-description = Als je alle cookies en websitegegevens wist die door { -brand-short-name } zijn opgeslagen, word je mogelijk bij websites afgemeld en wordt offline webinhoud verwijderd. Het wissen van buffergegevens heeft geen invloed op je aanmeldingen.
 clear-site-data-cookies-with-data =
     .label = Cookies en websitegegevens ({ $amount } { $unit })
     .accesskey = s
 clear-site-data-cookies-empty =
     .label = Cookies en websitegegevens
     .accesskey = s
-clear-site-data-cookies-info = U wordt mogelijk bij websites afgemeld als u dit wist
+clear-site-data-cookies-info = Je wordt mogelijk bij websites afgemeld als je dit wist
 clear-site-data-cache-with-data =
     .label = Gebufferde webinhoud ({ $amount } { $unit })
     .accesskey = w

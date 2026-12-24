@@ -3,12 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 storage-table-empty-text = Aucune donnée pour l’hôte sélectionné
-storage-table-type-cookies-hint = Affichez et modifiez les cookies en sélectionnant un hôte. <a data-l10n-name="learn-more-link">En savoir plus</a>
-storage-table-type-localstorage-hint = Affichez et modifiez le stockage local en sélectionnant un hôte. <a data-l10n-name="learn-more-link">En savoir plus</a>
-storage-table-type-sessionstorage-hint = Affichez et modifiez le stockage de session en sélectionnant un hôte. <a data-l10n-name="learn-more-link">En savoir plus</a>
-storage-table-type-indexeddb-hint = Affichez et supprimez les entrées IndexedDB en sélectionnant une base de données. <a data-l10n-name="learn-more-link">En savoir plus</a>
-storage-table-type-cache-hint = Affichez et supprimez les entrées du stockage de cache en sélectionnant un stockage. <a data-l10n-name="learn-more-link">En savoir plus</a>
-storage-table-type-extensionstorage-hint = Affichez et modifiez le stockage des extensions en sélectionnant un hôte. <a data-l10n-name="learn-more-link">En savoir plus</a>
+storage-table-type-cookies-hint = Affiche et modifie les cookies en sélectionnant un hôte. <a data-l10n-name="learn-more-link">En savoir plus</a>
+storage-table-type-localstorage-hint = Affiche et modifie le stockage local en sélectionnant un hôte. <a data-l10n-name="learn-more-link">En savoir plus</a>
+storage-table-type-sessionstorage-hint = Affiche et modifie le stockage de session en sélectionnant un hôte. <a data-l10n-name="learn-more-link">En savoir plus</a>
+storage-table-type-indexeddb-hint = Affiche et supprime les entrées IndexedDB en sélectionnant une base de données. <a data-l10n-name="learn-more-link">En savoir plus</a>
+storage-table-type-cache-hint = Affiche et supprime les entrées du stockage de cache en sélectionnant un stockage. <a data-l10n-name="learn-more-link">En savoir plus</a>
+storage-table-type-extensionstorage-hint = Affiche et modifie le stockage des extensions en sélectionnant un hôte. <a data-l10n-name="learn-more-link">En savoir plus</a>
 storage-search-box =
     .placeholder = Filtrer les éléments
 storage-variable-view-search-box =

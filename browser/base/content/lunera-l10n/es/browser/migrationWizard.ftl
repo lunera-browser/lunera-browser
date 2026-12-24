@@ -3,15 +3,15 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 migration-wizard-selection-header = Importar datos del navegador
-migration-wizard-selection-list = Seleccione los datos que quiere importar.
+migration-wizard-selection-list = Selecciona los datos que quieres importar.
 migration-wizard-migrator-display-name-file-password-csv = Contraseñas desde archivo CSV
 migration-wizard-migrator-display-name-file-bookmarks = Marcadores desde archivo HTML
 migration-imported-safari-reading-list = Lista de lectura (de Safari)
 migration-imported-edge-reading-list = Lista de lectura (de Edge)
 migration-no-permissions-message = { -brand-short-name } no tiene acceso a los perfiles de otros navegadores instalados en este dispositivo.
-migration-no-permissions-instructions = Para seguir importando datos de otro navegador, conceda a { -brand-short-name } acceso a su carpeta de perfil.
-migration-no-permissions-instructions-step1 = Seleccione “Continuar”
-migration-no-permissions-instructions-step2 = En el selector de archivos, vaya a <code>{ $permissionsPath }</code> y elija “Seleccionar”
+migration-no-permissions-instructions = Para seguir importando datos de otro navegador, concede a { -brand-short-name } acceso a su carpeta de perfil.
+migration-no-permissions-instructions-step1 = Selecciona “Continuar”
+migration-no-permissions-instructions-step2 = En el selector de archivos, ve a <code>{ $permissionsPath }</code> y elige “Seleccionar”
 migration-all-available-data-label = Importar todos los datos disponibles
 migration-no-selected-data-label = No hay datos seleccionados para importar
 migration-selected-data-label = Importar los datos seleccionados
@@ -30,7 +30,7 @@ migration-passwords-from-file-success-header = Contraseñas importadas correctam
 migration-passwords-from-file = Buscando contraseñas en el archivo
 migration-passwords-new = Contraseñas nuevas
 migration-passwords-updated = Contraseñas existentes
-migration-passwords-from-file-no-valid-data = El archivo no incluye datos de contraseñas válidos. Elija otro archivo.
+migration-passwords-from-file-no-valid-data = El archivo no incluye datos de contraseñas válidos. Elige otro archivo.
 migration-passwords-from-file-picker-title = Importar archivo de contraseñas
 migration-passwords-from-file-csv-filter-title =
     { PLATFORM() ->
@@ -56,7 +56,7 @@ migration-bookmarks-from-file-picker-title = Importar archivo de marcadores
 migration-bookmarks-from-file-progress-header = Importando marcadores
 migration-bookmarks-from-file = Marcadores
 migration-bookmarks-from-file-success-header = Marcadores importados correctamente
-migration-bookmarks-from-file-no-valid-data = El archivo no incluye ningún marcador. Elija otro archivo.
+migration-bookmarks-from-file-no-valid-data = El archivo no incluye ningún marcador. Elige otro archivo.
 migration-bookmarks-from-file-html-filter-title =
     { PLATFORM() ->
         [macos] Documento HTML
@@ -91,21 +91,21 @@ migration-wizard-progress-icon-in-progress =
 migration-wizard-progress-icon-completed =
     .aria-label = Completado
 migration-safari-password-import-header = Importar contraseñas de Safari
-migration-safari-password-import-post-sequoia-step1 = Abra la <a data-l10n-name="macos-passwords-app">app Contraseñas</a> en su Mac
-migration-safari-password-import-post-sequoia-step2 = En la barra de menús de la parte superior de la pantalla, elija Archivo > Exportar todas las contraseñas a un archivo…
-migration-safari-password-import-post-sequoia-step3 = Guarde el archivo
-migration-safari-password-import-post-sequoia-step4 = Seleccione el archivo que ha guardado
+migration-safari-password-import-post-sequoia-step1 = Abre la <a data-l10n-name="macos-passwords-app">app Contraseñas</a> en tu Mac
+migration-safari-password-import-post-sequoia-step2 = En la barra de menús de la parte superior de la pantalla, elige Archivo > Exportar todas las contraseñas a un archivo…
+migration-safari-password-import-post-sequoia-step3 = Guarda el archivo
+migration-safari-password-import-post-sequoia-step4 = Selecciona el archivo que has guardado
 migration-safari-password-import-steps-header = Para importar las contraseñas de Safari:
-migration-safari-password-import-step1 = En Safari, abra el menú “Safari” y vaya a Preferencias > Contraseñas
-migration-safari-password-import-step2 = Seleccione el botón <img data-l10n-name="safari-icon-3dots"/> y elija “Exportar todas las contraseñas”
-migration-safari-password-import-step3 = Guarde el archivo de contraseñas
-migration-safari-password-import-step4 = Use “Seleccionar archivo” más abajo para elegir el archivo de contraseñas que ha guardado
+migration-safari-password-import-step1 = En Safari, abre el menú “Safari” y ve a Preferencias > Contraseñas
+migration-safari-password-import-step2 = Selecciona el botón <img data-l10n-name="safari-icon-3dots"/> y elige “Exportar todas las contraseñas”
+migration-safari-password-import-step3 = Guarda el archivo de contraseñas
+migration-safari-password-import-step4 = Usa “Seleccionar archivo” más abajo para elegir el archivo de contraseñas que has guardado
 migration-chrome-windows-password-import-header = Cómo importar contraseñas de Chrome
 migration-chrome-windows-password-import-steps-header = En Chrome:
-migration-chrome-windows-password-import-step1 = Abra el menú principal <img data-l10n-name="chrome-icon-3dots"/> y vaya a Contraseñas y autocompletar > Gestor de contraseñas de Google.
-migration-chrome-windows-password-import-step2 = Seleccione “Ajustes” en el menú.
-migration-chrome-windows-password-import-step3 = Elija “Descargar archivo” y guárdelo en su dispositivo.
-migration-chrome-windows-password-import-step4 = Vuelva aquí y use “Seleccionar archivo” para terminar la importación.
+migration-chrome-windows-password-import-step1 = Abre el menú principal <img data-l10n-name="chrome-icon-3dots"/> y ve a Contraseñas y autocompletar > Gestor de contraseñas de Google.
+migration-chrome-windows-password-import-step2 = Selecciona “Ajustes” en el menú.
+migration-chrome-windows-password-import-step3 = Elige “Descargar archivo” y guárdalo en tu dispositivo.
+migration-chrome-windows-password-import-step4 = Vuelve aquí y usa “Seleccionar archivo” para terminar la importación.
 migration-manual-password-import-skip-button = Omitir
 migration-manual-password-import-cancel-button = Cancelar
 migration-manual-password-import-select-button = Seleccionar archivo
@@ -145,8 +145,8 @@ migration-wizard-progress-success-payment-methods =
        *[other] { $quantity } métodos de pago
     }
 migration-wizard-safari-permissions-sub-header = Para importar los marcadores y el historial de navegación de Safari:
-migration-wizard-safari-instructions-continue = Seleccione “Continuar”
-migration-wizard-safari-instructions-folder = Seleccione la carpeta Safari en la lista y elija “Abrir”
+migration-wizard-safari-instructions-continue = Selecciona “Continuar”
+migration-wizard-safari-instructions-folder = Selecciona la carpeta Safari en la lista y elige “Abrir”
 
 ### en-US
 

@@ -438,6 +438,7 @@ body.fs #content { margin: 0; border-radius: 0; }
    Ausnahme: Einstellung „Glas-Effekt: stark verschwommen“. */
 html:not([data-glass="blur"]) .panel, html:not([data-glass="blur"]) .panel .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .panel { will-change: transform, opacity; }
+.panel:focus { outline: none; }
 .panel-head { display: flex; align-items: center; gap: 12px; padding: 20px 22px 12px; flex: none; }
 .panel-head h2 { flex: 1; font-size: 20px; }
 .panel-head .logo { width: 30px; height: 30px; }
@@ -485,9 +486,9 @@ html:not([data-glass="blur"]) .panel, html:not([data-glass="blur"]) .panel .glas
 .wl-stage { position: relative; flex: 1; display: grid; min-height: 0; }
 .wl-view { max-height: 100%; overflow-y: auto; overflow-x: hidden; min-width: 0; width: 100%; box-sizing: border-box; }
 /* lange Texte umbrechen und mittig halten (nie links abgeschnitten) */
-.wl-view :is(h1, h2, p, .wl-sub, .wl-kicker) { max-width: 100%; min-width: 0; overflow-wrap: anywhere; white-space: normal; text-wrap: balance; box-sizing: border-box; }
-.wl-hero, .wl-feature { min-width: 0; width: 100%; box-sizing: border-box; }
-.wl-hero p, .wl-feature .wl-sub { margin-left: auto; margin-right: auto; }
+.wl-view :is(h1, h2, p, .wl-sub) { max-width: 100%; min-width: 0; overflow-wrap: anywhere; white-space: normal; text-wrap: balance; box-sizing: border-box; }
+.wl-hero { min-width: 0; width: 100%; box-sizing: border-box; }
+.wl-hero p { margin-left: auto; margin-right: auto; }
 .wl-view { grid-area: 1 / 1; align-self: center; animation: wl-in .32s cubic-bezier(.2, .8, .2, 1) both; will-change: transform, opacity; }
 .wl-view.out { animation: wl-out .22s cubic-bezier(.4, 0, 1, 1) both; pointer-events: none; }
 @keyframes wl-in { from { opacity: 0; transform: translateX(var(--from, 36px)); } to { opacity: 1; transform: none; } }
@@ -516,13 +517,10 @@ html:not([data-glass="blur"]) .panel, html:not([data-glass="blur"]) .panel .glas
 .wl-illu.vertical.mac i:nth-child(1) { top: 26px; } .wl-illu.vertical.mac i:nth-child(2) { top: 43px; } .wl-illu.vertical.mac i:nth-child(3) { top: 60px; }
 .wl-illu.horizontal.mac i { width: 22%; top: 7px; } .wl-illu.horizontal.mac i:nth-child(1) { left: 50px; } .wl-illu.horizontal.mac i:nth-child(2) { left: calc(50px + 25%); } .wl-illu.horizontal.mac i:nth-child(3) { left: calc(50px + 50%); }
 .wl-aic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); color: #fff; margin-bottom: 6px; }
-.wl-feature { text-align: center; display: grid; justify-items: center; gap: 6px; padding: 0 20px; }
-.wl-fic { width: 76px; height: 76px; border-radius: 24px; display: grid; place-items: center; background: var(--accent); color: #fff; margin-bottom: 10px;
-  box-shadow: 0 18px 40px -16px var(--glow-3); animation: wl-pop .45s cubic-bezier(.34, 1.56, .64, 1) both .05s; }
-.wl-fic svg { width: 36px; height: 36px; }
-@keyframes wl-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
-.wl-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
-.wl-feature .wl-sub { max-width: 440px; }
+.wl-facts { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 18px; }
+.wl-facts li { display: flex; align-items: center; gap: 14px; font-size: 14px; line-height: 1.5; }
+.wl-facts span { min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.wl-facts svg { width: 24px; height: 24px; flex: none; color: var(--text-2); }
 /* Fortschrittspunkte genau in der Mitte – unabhängig davon, wie breit „Überspringen“ und die Knöpfe sind */
 .wl-foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding-top: 16px; margin-top: 12px; border-top: 1px solid var(--glass-edge); }
 .wl-foot > :first-child { justify-self: start; }
@@ -912,6 +910,13 @@ html.simple .tab.enter { animation: none !important; }
 .engine-row .er-check { flex: none; display: grid; place-items: center; color: var(--text); visibility: hidden; }
 .engine-row .er-check svg { width: 18px; height: 18px; }
 .engine-row.active .er-check { visibility: visible; }
+.engine-wrap { width: 100%; }
+.engine-own { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 4px; padding: 0 12px; }
+.engine-own label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-2); }
+.engine-own .input { width: 100%; font-size: 14px; }
+.engine-own .hint { margin: 0; }
+.engine-own .eo-err { font-size: 12px; color: var(--danger); }
+.engine-own .eo-err:empty { display: none; }
 .engine-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 6px; }
 .engine-card { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 14px; cursor: pointer; text-align: left;
   background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--glass-edge); transition: box-shadow .18s, background .18s, transform .18s var(--out); }

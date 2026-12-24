@@ -8,7 +8,7 @@ about-logins-login-filter2 =
     .key = F
 create-login-button =
     .title = Wachtwoord toevoegen
-fxaccounts-sign-in-text = Gebruik uw wachtwoorden op uw andere apparaten
+fxaccounts-sign-in-text = Gebruik je wachtwoorden op je andere apparaten
 fxaccounts-sign-in-sync-button = Aanmelden om te synchroniseren
 fxaccounts-avatar-button =
     .title = Account beheren
@@ -45,9 +45,9 @@ about-logins-login-list-alerts-option = Waarschuwingen
 login-list-last-changed-option = Laatst gewijzigd
 login-list-last-used-option = Laatst gebruikt
 login-list-intro-title2 = Geen wachtwoorden opgeslagen
-login-list-intro-description = Als u een wachtwoord opslaat in { -brand-product-name }, verschijnt het hier.
+login-list-intro-description = Als je een wachtwoord opslaat in { -brand-product-name }, verschijnt het hier.
 about-logins-login-list-empty-search-title2 = Geen wachtwoorden gevonden
-about-logins-login-list-empty-search-description = Er zijn geen resultaten voor uw zoekopdracht.
+about-logins-login-list-empty-search-description = Er zijn geen resultaten voor je zoekopdracht.
 login-list-item-title-new-login2 = Wachtwoord toevoegen
 login-list-item-subtitle-missing-username = (geen gebruikersnaam)
 about-logins-list-item-breach-icon =
@@ -60,19 +60,19 @@ about-logins-list-section-nothing = Geen waarschuwing
 about-logins-list-section-today = Vandaag
 about-logins-list-section-yesterday = Gisteren
 about-logins-list-section-week = Afgelopen 7 dagen
-about-logins-login-intro-heading-message = Bewaar uw wachtwoorden op een veilige plek
-login-intro-description2 = Alle wachtwoorden die u in { -brand-product-name } opslaat, zijn versleuteld. Bovendien letten we op datalekken en waarschuwen we u als u getroffen bent. <a data-l10n-name="breach-alert-link">Meer info</a>
-login-intro-instructions-fxa2 = Maak een account aan of meld u aan op het apparaat waarop uw aanmeldingen zijn opgeslagen.
+about-logins-login-intro-heading-message = Bewaar je wachtwoorden op een veilige plek
+login-intro-description2 = Alle wachtwoorden die je in { -brand-product-name } opslaat, zijn versleuteld. Bovendien letten we op datalekken en waarschuwen we je als je getroffen bent. <a data-l10n-name="breach-alert-link">Meer info</a>
+login-intro-instructions-fxa2 = Maak een account aan of meld je aan op het apparaat waarop je aanmeldingen zijn opgeslagen.
 login-intro-instructions-fxa-settings = Ga naar Instellingen > Sync > Synchronisatie inschakelen… Vink het vakje Aanmeldingen en wachtwoorden aan.
 login-intro-instructions-fxa-passwords-help = Ga naar <a data-l10n-name="passwords-help-link">ondersteuning voor wachtwoorden</a> voor meer hulp.
-about-logins-intro-import3 = Selecteer de plusknop hierboven om nu een wachtwoord toe te voegen. U kunt ook <a data-l10n-name="import-browser-link">wachtwoorden uit een andere browser importeren</a> of <a data-l10n-name="import-file-link">uit een bestand</a>.
+about-logins-intro-import3 = Selecteer de plusknop hierboven om nu een wachtwoord toe te voegen. Je kunt ook <a data-l10n-name="import-browser-link">wachtwoorden uit een andere browser importeren</a> of <a data-l10n-name="import-file-link">uit een bestand</a>.
 about-logins-login-item-new-login-title = Wachtwoord toevoegen
 login-item-edit-button = Bewerken
 about-logins-login-item-remove-button = Verwijderen
 login-item-origin-label = Websiteadres
-about-logins-origin-tooltip2 = Voer het volledige adres in en zorg dat het precies overeenkomt met waar u zich aanmeldt.
-about-logins-edit-password-tooltip = Zorg dat u uw huidige wachtwoord voor deze website opslaat. Als u het wachtwoord hier wijzigt, wordt het niet bij { $webTitle } gewijzigd.
-about-logins-add-password-tooltip = Zorg dat u uw huidige wachtwoord voor deze website opslaat.
+about-logins-origin-tooltip2 = Voer het volledige adres in en zorg dat het precies overeenkomt met waar je je aanmeldt.
+about-logins-edit-password-tooltip = Zorg dat je je huidige wachtwoord voor deze website opslaat. Als je het wachtwoord hier wijzigt, wordt het niet bij { $webTitle } gewijzigd.
+about-logins-add-password-tooltip = Zorg dat je je huidige wachtwoord voor deze website opslaat.
 login-item-username-label = Gebruikersnaam
 about-logins-login-item-username =
     .placeholder = (geen gebruikersnaam)
@@ -94,17 +94,17 @@ login-item-timeline-action-used = Gebruikt
 about-logins-os-auth-dialog-message =
     { PLATFORM() ->
         [macos] de instellingen voor wachtwoorden wijzigen
-       *[other] { -brand-short-name } probeert de instellingen voor wachtwoorden te wijzigen. Gebruik uw apparaataanmelding om dit toe te staan.
+       *[other] { -brand-short-name } probeert de instellingen voor wachtwoorden te wijzigen. Gebruik je apparaataanmelding om dit toe te staan.
     }
-about-logins-edit-login-os-auth-dialog-message2-win = Voer uw Windows-aanmeldgegevens in om uw wachtwoord te bewerken. Dit helpt de beveiliging van uw accounts te beschermen.
+about-logins-edit-login-os-auth-dialog-message2-win = Voer je Windows-aanmeldgegevens in om je wachtwoord te bewerken. Dit helpt de beveiliging van je accounts te beschermen.
 about-logins-edit-login-os-auth-dialog-message2-macosx = het opgeslagen wachtwoord bewerken
-about-logins-reveal-password-os-auth-dialog-message-win = Voer uw Windows-aanmeldgegevens in om uw wachtwoord te bekijken. Dit helpt de beveiliging van uw accounts te beschermen.
+about-logins-reveal-password-os-auth-dialog-message-win = Voer je Windows-aanmeldgegevens in om je wachtwoord te bekijken. Dit helpt de beveiliging van je accounts te beschermen.
 about-logins-reveal-password-os-auth-dialog-message-macosx = het opgeslagen wachtwoord tonen
-about-logins-copy-password-os-auth-dialog-message-win = Voer uw Windows-aanmeldgegevens in om uw wachtwoord te kopiëren. Dit helpt de beveiliging van uw accounts te beschermen.
+about-logins-copy-password-os-auth-dialog-message-win = Voer je Windows-aanmeldgegevens in om je wachtwoord te kopiëren. Dit helpt de beveiliging van je accounts te beschermen.
 about-logins-copy-password-os-auth-dialog-message-macosx = het opgeslagen wachtwoord kopiëren
-about-logins-export-password-os-auth-dialog-message2-win = Voer uw Windows-aanmeldgegevens in om uw wachtwoorden te exporteren. Dit helpt de beveiliging van uw accounts te beschermen.
+about-logins-export-password-os-auth-dialog-message2-win = Voer je Windows-aanmeldgegevens in om je wachtwoorden te exporteren. Dit helpt de beveiliging van je accounts te beschermen.
 about-logins-export-password-os-auth-dialog-message2-macosx = opgeslagen wachtwoorden exporteren
-about-logins-primary-password-notification-message = Voer uw hoofdwachtwoord in om opgeslagen aanmeldingen en wachtwoorden te bekijken
+about-logins-primary-password-notification-message = Voer je hoofdwachtwoord in om opgeslagen aanmeldingen en wachtwoorden te bekijken
 master-password-reload-button =
     .label = Aanmelden
     .accesskey = A
@@ -112,7 +112,7 @@ confirmation-dialog-cancel-button = Annuleren
 confirmation-dialog-dismiss-button =
     .title = Annuleren
 about-logins-confirm-delete-dialog-title = Wachtwoord verwijderen?
-about-logins-confirm-delete-dialog-message = U kunt deze actie niet ongedaan maken.
+about-logins-confirm-delete-dialog-message = Je kunt deze actie niet ongedaan maken.
 about-logins-confirm-remove-dialog-confirm-button = Verwijderen
 about-logins-confirm-remove-all-dialog-confirm-button-label =
     { $count ->
@@ -131,8 +131,8 @@ about-logins-confirm-remove-all-dialog-title2 =
     }
 about-logins-confirm-remove-all-dialog-message2 =
     { $count ->
-        [1] Hiermee worden het in { -brand-short-name } opgeslagen wachtwoord en eventuele datalekwaarschuwingen verwijderd. U kunt deze actie niet ongedaan maken.
-       *[other] Hiermee worden de in { -brand-short-name } opgeslagen wachtwoorden en eventuele datalekwaarschuwingen verwijderd. U kunt deze actie niet ongedaan maken.
+        [1] Hiermee worden het in { -brand-short-name } opgeslagen wachtwoord en eventuele datalekwaarschuwingen verwijderd. Je kunt deze actie niet ongedaan maken.
+       *[other] Hiermee worden de in { -brand-short-name } opgeslagen wachtwoorden en eventuele datalekwaarschuwingen verwijderd. Je kunt deze actie niet ongedaan maken.
     }
 about-logins-confirm-remove-all-sync-dialog-title2 =
     { $count ->
@@ -141,24 +141,24 @@ about-logins-confirm-remove-all-sync-dialog-title2 =
     }
 about-logins-confirm-remove-all-sync-dialog-message3 =
     { $count ->
-        [1] Hiermee wordt het in { -brand-short-name } opgeslagen wachtwoord op al uw gesynchroniseerde apparaten verwijderd. Ook worden datalekwaarschuwingen die hier verschijnen verwijderd. U kunt deze actie niet ongedaan maken.
-       *[other] Hiermee worden alle in { -brand-short-name } opgeslagen wachtwoorden op al uw gesynchroniseerde apparaten verwijderd. Ook worden datalekwaarschuwingen die hier verschijnen verwijderd. U kunt deze actie niet ongedaan maken.
+        [1] Hiermee wordt het in { -brand-short-name } opgeslagen wachtwoord op al je gesynchroniseerde apparaten verwijderd. Ook worden datalekwaarschuwingen die hier verschijnen verwijderd. Je kunt deze actie niet ongedaan maken.
+       *[other] Hiermee worden alle in { -brand-short-name } opgeslagen wachtwoorden op al je gesynchroniseerde apparaten verwijderd. Ook worden datalekwaarschuwingen die hier verschijnen verwijderd. Je kunt deze actie niet ongedaan maken.
     }
 about-logins-confirm-export-dialog-title2 = Over het exporteren van wachtwoorden
 about-logins-confirm-export-dialog-message2 =
-    Bij het exporteren worden uw wachtwoorden opgeslagen in een bestand met leesbare tekst.
-    Als u klaar bent met het bestand, raden we aan het te verwijderen, zodat anderen die dit apparaat gebruiken uw wachtwoorden niet kunnen zien.
+    Bij het exporteren worden je wachtwoorden opgeslagen in een bestand met leesbare tekst.
+    Als je klaar bent met het bestand, raden we aan het te verwijderen, zodat anderen die dit apparaat gebruiken je wachtwoorden niet kunnen zien.
 about-logins-confirm-export-dialog-confirm-button2 = Doorgaan met exporteren
 about-logins-alert-import-message = Gedetailleerd importoverzicht bekijken
 confirm-discard-changes-dialog-title = Niet-opgeslagen wijzigingen verwerpen?
 confirm-discard-changes-dialog-message = Alle niet-opgeslagen wijzigingen gaan verloren.
 confirm-discard-changes-dialog-confirm-button = Verwerpen
 about-logins-breach-alert-title = Datalek bij website
-breach-alert-text = Sinds u uw aanmeldgegevens voor het laatst hebt bijgewerkt, zijn wachtwoorden van deze website gelekt of gestolen. Wijzig uw wachtwoord om uw account te beschermen.
+breach-alert-text = Sinds je je aanmeldgegevens voor het laatst hebt bijgewerkt, zijn wachtwoorden van deze website gelekt of gestolen. Wijzig je wachtwoord om je account te beschermen.
 about-logins-breach-alert-date = Dit datalek vond plaats op { DATETIME($date, day: "numeric", month: "long", year: "numeric") }
 about-logins-breach-alert-link = Ga naar { $hostname }
 about-logins-vulnerable-alert-title = Kwetsbaar wachtwoord
-about-logins-vulnerable-alert-text2 = Dit wachtwoord is gebruikt bij een ander account dat waarschijnlijk betrokken was bij een datalek. Aanmeldgegevens hergebruiken brengt al uw accounts in gevaar. Wijzig dit wachtwoord.
+about-logins-vulnerable-alert-text2 = Dit wachtwoord is gebruikt bij een ander account dat waarschijnlijk betrokken was bij een datalek. Aanmeldgegevens hergebruiken brengt al je accounts in gevaar. Wijzig dit wachtwoord.
 about-logins-vulnerable-alert-link = Ga naar { $hostname }
 about-logins-vulnerable-alert-learn-more-link = Meer info
 about-logins-error-message-duplicate-login-with-link = Er bestaat al een vermelding voor { $loginTitle } met die gebruikersnaam. <a data-l10n-name="duplicate-link">Naar bestaande vermelding gaan?</a>
@@ -208,7 +208,7 @@ about-logins-import-dialog-error-file-format-description = Onjuiste of ontbreken
 about-logins-import-dialog-error-file-permission-title = Kan bestand niet lezen
 about-logins-import-dialog-error-file-permission-description = { -brand-short-name } heeft geen toestemming om het bestand te lezen. Probeer de bestandsmachtigingen te wijzigen.
 about-logins-import-dialog-error-unable-to-read-title = Kan bestand niet verwerken
-about-logins-import-dialog-error-unable-to-read-description = Zorg dat u een CSV- of TSV-bestand hebt geselecteerd.
+about-logins-import-dialog-error-unable-to-read-description = Zorg dat je een CSV- of TSV-bestand hebt geselecteerd.
 about-logins-import-dialog-error-no-logins-imported = Er zijn geen aanmeldingen geïmporteerd
 about-logins-import-dialog-error-learn-more = Meer info
 about-logins-import-dialog-error-try-import-again = Opnieuw importeren…

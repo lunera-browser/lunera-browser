@@ -17,8 +17,8 @@ profile-selection-rename-button =
 profile-selection-delete-button =
     .label = Profil löschen…
     .accesskey = l
-profile-selection-conflict-message = Eine andere Kopie von { -brand-product-name } hat Änderungen an Profilen vorgenommen. Sie müssen { -brand-short-name } neu starten, bevor Sie weitere Änderungen vornehmen.
-profile-manager-description = { -brand-short-name } speichert Informationen über Ihre Einstellungen, Vorlieben und andere persönliche Daten in Ihrem Benutzerprofil.
+profile-selection-conflict-message = Eine andere Kopie von { -brand-product-name } hat Änderungen an Profilen vorgenommen. Du musst { -brand-short-name } neu starten, bevor du weitere Änderungen vornimmst.
+profile-manager-description = { -brand-short-name } speichert Informationen über deine Einstellungen, Vorlieben und andere persönliche Daten in deinem Benutzerprofil.
 profile-manager-work-offline =
     .label = Offline arbeiten
     .accesskey = O
@@ -26,7 +26,7 @@ profile-manager-use-selected =
     .label = Beim Start ohne Nachfrage das gewählte Profil verwenden
     .accesskey = B
 profile-has-selectable-profiles-title = Ein mit anderen Profilen verknüpftes Profil kann nicht gelöscht werden
-profile-has-selectable-profiles-message = Um dieses Profil zu löschen, öffnen Sie es und wählen Sie im Profilbereich des { -brand-short-name }-Menüs „Profile verwalten“. Nachdem Sie dort alle weiteren von Ihnen erstellten Profile gelöscht haben, können Sie zu about:profiles zurückkehren und dieses Profil löschen.
+profile-has-selectable-profiles-message = Um dieses Profil zu löschen, öffne es und wähle im Profilbereich des { -brand-short-name }-Menüs „Profile verwalten“. Nachdem du dort alle weiteren von dir erstellten Profile gelöscht hast, kannst du zu about:profiles zurückkehren und dieses Profil löschen.
 
 ### en-US
 

@@ -148,7 +148,7 @@ const DEFAULTS = {
   // (sites: Hostname ohne „www.“ → Stärke; autoSites: von der Reparatur gesetzt, mit vorheriger Stärke)
   shield: { mode: 'normal', ads: true, trackers: true, yt: true, cosmetic: true, auto: true, sites: {}, autoSites: {} },
   httpsOnly: true,    // http-Seiten im Internet automatisch über https
-  smartscreen: true,   // Warnung bei verdächtigen Seiten (lokale Warnliste)
+  smartscreen: true,
   tracking: 'strict',
   brightness: 100,
   night: 'off',         // Nachtmodus: 'off' | 'on' | 'auto' (nach Uhrzeit)
@@ -214,7 +214,7 @@ const kv = {
   }
 };
 const ukey = name => S.user.uid + '.' + name;
-const STORE_LABEL = { settings: 'Einstellungen', bookmarks: 'Favoriten', shortcuts: 'Verknüpfungen', history: 'Verlauf', searches: 'Suchverlauf', favicons: 'Website-Symbole', downloads: 'Downloads', session: 'Letzte Sitzung' };
+const STORE_LABEL = { settings: 'Einstellungen', bookmarks: 'Lesezeichen', shortcuts: 'Verknüpfungen', history: 'Verlauf', searches: 'Suchverlauf', favicons: 'Website-Symbole', downloads: 'Downloads', session: 'Letzte Sitzung' };
 // Was gespeichert wird, wird erst beim Speichern gelesen (nie ein veralteter Stand vom Zeitpunkt des Auftrags)
 const PERSIST = {
   settings: () => S.settings, bookmarks: () => S.bookmarks, shortcuts: () => S.shortcuts, history: () => S.history, searches: () => S.searches,
@@ -834,10 +834,12 @@ function lockPrefs() { return S.shared.prefs || {}; }
 // Design des Browsers: eigenständig (Farbschema, hell/dunkel) – nicht mehr an den Passwort-Manager gekoppelt
 // Grau gibt es nicht mehr: ältere Einstellungen mit Grau gelten als Hell
 function themeChoice() { const t = S.settings.theme; return t === 'gray' ? 'light' : t === 'light' || t === 'dark' ? t : 'system'; }
+// Hell oder dunkel wie das Fenster, nicht wie die Vorgabe für Webseiten
+const lightQuery = () => { let w; try { w = window.browsingContext.topChromeWindow; } catch { /* egal */ } return (w || window).matchMedia('(prefers-color-scheme: light)'); };
 function mode() {
   const t = themeChoice();
   if (t === 'light' || t === 'dark') return t;
-  return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  return lightQuery().matches ? 'light' : 'dark';
 }
 // Design-Vorschauen: bei „Auto“ beide Varianten (links hell, rechts dunkel), sonst die gewählte
 const previewModes = () => themeChoice() === 'system' ? ['light', 'dark'] : [mode()];
@@ -853,6 +855,11 @@ function tintPrev(t) {
   return out;
 }
 const customColors = () => ({ ...CUSTOM_DEFAULT, ...(S.settings.custom || {}) });
+const colorList = () => {
+  const c = customColors();
+  const list = (Array.isArray(c.colors) ? c.colors : []).filter(x => /^#[0-9a-f]{6}$/i.test(x)).slice(0, 4);
+  return list.length ? list : [c.bg1];
+};
 const schemeKey = () => S.settings.scheme === 'custom' || SCHEMES[S.settings.scheme] ? S.settings.scheme : 'nacht';
 function designPrefs() {
   const scheme = schemeKey();
@@ -881,7 +888,7 @@ const isFlat = () => true;
 // Weniger Bewegung: Schalter „Animationen reduzieren“ oder die entsprechende Windows Einstellung
 function lessMotion() { return !!(S.settings && S.settings.reduceMotion) || matchMedia('(prefers-reduced-motion: reduce)').matches; }
 const DEFAULT_TINT = 'sturm';
-const tintKeyNow = () => TINTS[S.settings.tint] || S.settings.tint === 'farben' || S.settings.tint === 'eigene' ? S.settings.tint : DEFAULT_TINT;
+const tintKeyNow = () => TINTS[S.settings.tint] || S.settings.tint === 'farben' ? S.settings.tint : DEFAULT_TINT;
 // Pur „Eigene“: frei gewählte Farbe → Farbton und Sättigung (die Helligkeit bestimmt weiter das Design)
 function hexTint(hex) {
   const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '')); if (!m) return TINTS[DEFAULT_TINT];
@@ -891,9 +898,9 @@ function hexTint(hex) {
   const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
   return { label: 'Eigene', h: Math.round((hh * 60 + 360) % 360), s: Math.round(Math.min(60, s * 100)) };
 }
-const BACKDROPS = ['kurven', 'sterne', 'ruhig'];
+const BACKDROPS = ['kurven', 'wellen', 'sterne', 'ruhig'];
 const backdropKey = () => BACKDROPS.includes(S.settings.backdrop) ? S.settings.backdrop : 'kurven';
-const curTint = () => S.settings.tint === 'eigene' ? hexTint(S.settings.tintColor) : S.settings.tint === 'farben' ? hexTint(customColors().bg1) : TINTS[tintKeyNow()];
+const curTint = () => S.settings.tint === 'farben' ? hexTint(colorList()[0]) : TINTS[tintKeyNow()];
 
 function applyTheme() {
   // Beim Start (Einstellungen des Kontos noch nicht geladen): das gespeicherte Design vom letzten Mal stehen lassen,
@@ -966,7 +973,11 @@ function saveBootTheme(m) {
   // auch die gemerkte Startseite (gleiche Herkunft) – sonst zeigt ein neuer Tab kurz das alte Design
   try { const nt = JSON.parse(localStorage.getItem('lumen.nt') || 'null'); if (nt) localStorage.setItem('lumen.nt', JSON.stringify({ ...nt, ...t })); } catch { /* egal */ }
 }
-matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme);
+{
+  const q = lightQuery();
+  q.addEventListener('change', applyTheme);
+  window.addEventListener('unload', () => q.removeEventListener('change', applyTheme), { once: true });
+}
 
 // ====================================================================== Fenstersteuerung
 
@@ -1830,7 +1841,7 @@ async function enterBrowser(profileName, inPrivate = false) {
   document.body.classList.remove('booting');
   document.body.classList.toggle('private', !!S.win.private);
   $('#private-badge').hidden = !S.win.private && !S.user.guest;
-  $('#private-badge').textContent = S.user.guest ? 'Gast' : 'Inkognito';
+  $('#private-badge').textContent = S.user.guest ? 'Gast' : 'Privat';
   applyLayout();
   renderStatic();
   send('content', { on: true });
@@ -2331,7 +2342,7 @@ function toggleGroup(g) {
   renderTabs(); saveSession();
 }
 function groupMenu(g, anchor) {
-  const name = h('input', { class: 'input', placeholder: 'Name der Gruppe', value: g.name, maxlength: '30', style: 'height:36px' });
+  const name = h('input', { class: 'input', placeholder: 'Name des Ordners', value: g.name, maxlength: '30', style: 'height:36px' });
   const saveName = () => { g.name = name.value.trim(); renderTabs(); saveSession(); };
   name.addEventListener('input', saveName);
   name.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); closeOverlay(); } });
@@ -2342,10 +2353,10 @@ function groupMenu(g, anchor) {
     } })));
   openMenu(h('div', { class: 'menu', style: 'width:300px;padding:10px' },
     name, colors, msep(),
-    mi('plus', 'Neuer Tab in dieser Gruppe', null, async () => { const t = await newTab(null, { active: true, end: true }); if (t) addToGroup(t, g); }),
-    mi(g.collapsed ? 'down' : 'up', g.collapsed ? 'Gruppe aufklappen' : 'Gruppe einklappen', null, () => toggleGroup(g)),
-    mi('tabs', 'Gruppe auflösen', null, () => { for (const t of groupTabs(g)) t.group = null; cleanupGroups(); renderTabs(); saveSession(); }),
-    mi('x', 'Gruppe schließen', null, () => closeTabsAnimated(groupTabs(g).map(t => t.id)), 'danger')), anchor, { alignLeft: true });
+    mi('plus', 'Neuer Tab in diesem Ordner', null, async () => { const t = await newTab(null, { active: true, end: true }); if (t) addToGroup(t, g); }),
+    mi(g.collapsed ? 'down' : 'up', g.collapsed ? 'Ordner aufklappen' : 'Ordner einklappen', null, () => toggleGroup(g)),
+    mi('tabs', 'Ordner auflösen', null, () => { for (const t of groupTabs(g)) t.group = null; cleanupGroups(); renderTabs(); saveSession(); }),
+    mi('x', 'Ordner schließen', null, () => closeTabsAnimated(groupTabs(g).map(t => t.id)), 'danger')), anchor, { alignLeft: true });
 }
 
 // ---------------------------------------------------------------- Tabs mit der Maus verschieben (in Seitenleiste und Tab-Leiste)
@@ -2544,7 +2555,7 @@ function groupNode(g) {
   if (!e || e.sig !== sig) {
     const el = h('div', {
       class: 'tab-group' + (g.collapsed ? ' collapsed' : ''), style: '--gc:' + groupColor(g.color), 'data-group': g.id,
-      title: (g.name || 'Gruppe') + ' – Klick: ' + (g.collapsed ? 'aufklappen' : 'einklappen') + ', Rechtsklick: bearbeiten',
+      title: (g.name || 'Ordner') + ' – Klick: ' + (g.collapsed ? 'aufklappen' : 'einklappen') + ', Rechtsklick: bearbeiten',
       // immer das aktuelle Gruppenobjekt nehmen: das Element bleibt zwischengespeichert, S.groups kann inzwischen neu sein
       onclick: () => { if (Date.now() - justDragged < 80) return; const cg = groupById(g.id); if (cg) toggleGroup(cg); },
       onpointerdown: ev => { const cg = groupById(g.id); if (cg) startGroupDrag(ev, cg, el); },
@@ -2698,7 +2709,7 @@ function prefetchSideShot() {
 }
 const btnShield = h('button', { class: 'o-btn', type: 'button', onclick: e => shieldMenu(e.currentTarget) }, icon('shieldCheck'));
 const btnKey = h('button', { class: 'o-btn key', type: 'button', title: 'Mit Lunera Vault ausfüllen (Strg+Umschalt+L)', onclick: e => fillMenu(e.currentTarget) }, icon('key'));
-const btnStar = h('button', { class: 'o-btn', type: 'button', title: 'Favorit (Strg+D)', onclick: () => toggleBookmark() }, icon('star'));
+const btnStar = h('button', { class: 'o-btn', type: 'button', title: 'Lesezeichen (Strg+D)', onclick: () => toggleBookmark() }, icon('star'));
 const zoomChip = h('button', { class: 'chip', type: 'button', title: 'Zoom zurücksetzen (Strg+0)', onclick: () => zoom(0) });
 const btnSettingsTb = iconBtn('settings', 'Einstellungen (Strg+,)', () => openSettings());
 const btnMenu = iconBtn('dots', 'Menü (Alt+F)', e => mainMenu(e.currentTarget));
@@ -2739,10 +2750,10 @@ const TB_ITEMS = [
   { k: 'newtab', side: 'left', ic: 'plus', label: 'Neuer Tab', def: false, el: tbBtn('newtab', 'plus', 'Neuer Tab (Strg+T)', () => newTab(null, { active: true })) },
   { k: 'ext', side: 'none', ic: 'puzzle', label: 'Erweiterungen', def: true },
   { k: 'history', side: 'right', ic: 'history', label: 'Verlauf', def: false, el: tbBtn('history', 'history', 'Verlauf (Strg+H)', () => openHistory()) },
-  { k: 'bookmarks', side: 'right', ic: 'star', label: 'Favoriten', def: false, el: tbBtn('bookmarks', 'star', 'Favoriten (Strg+Umschalt+O)', () => openBookmarks()) },
+  { k: 'bookmarks', side: 'right', ic: 'star', label: 'Lesezeichen', def: false, el: tbBtn('bookmarks', 'star', 'Lesezeichen (Strg+Umschalt+O)', () => openBookmarks()) },
   { k: 'downloads', side: 'right', ic: 'download', label: 'Downloads', def: true, el: () => btnDl },
   { k: 'clear', side: 'right', ic: 'trash', label: 'Browserdaten löschen', def: false, el: tbBtn('clear', 'trash', 'Browserdaten löschen (Strg+Umschalt+Entf)', () => openClearData()) },
-  { k: 'incognito', side: 'right', ic: 'incognito', label: 'Neues Inkognito-Fenster', def: false, el: tbBtn('incognito', 'incognito', 'Neues Inkognito-Fenster (Strg+Umschalt+N)', () => send('new-window', { private: true })) },
+  { k: 'incognito', side: 'right', ic: 'incognito', label: 'Neues privates Fenster', def: false, el: tbBtn('incognito', 'incognito', 'Neues privates Fenster (Strg+Umschalt+N)', () => send('new-window', { private: true })) },
   { k: 'print', side: 'right', ic: 'print', label: 'Drucken', def: false, el: tbBtn('print', 'print', 'Drucken (Strg+P)', () => { const t = activeTab(); if (t) send('print', { tab: t.id }); }) },
   { k: 'copylink', side: 'right', ic: 'copy', label: 'Link kopieren', def: false, el: tbBtn('copylink', 'copy', 'Link kopieren', () => { const t = activeTab(); if (t && !isNewtab(t.url)) { navigator.clipboard.writeText(t.url).then(() => toast('Link kopiert', false, 'check')).catch(() => {}); } }) },
   { k: 'profile', side: 'none', ic: 'user', label: 'Profil (Tabs oben)', def: true },
@@ -3490,7 +3501,7 @@ function renderToolbarState() {
   const bm = t && S.bookmarks.some(b => b.url === t.url);
   btnStar.classList.toggle('on', !!bm);
   btnStar.hidden = !t || isNewtab(t.url) || !!t.virtual || !!(S.user && S.user.guest);
-  btnStar.title = bm ? 'Aus Favoriten entfernen (Strg+D)' : 'Zu Favoriten hinzufügen (Strg+D)';
+  btnStar.title = bm ? 'Aus Lesezeichen entfernen (Strg+D)' : 'Zu Lesezeichen hinzufügen (Strg+D)';
 }
 
 function reload(hard) {
@@ -3822,8 +3833,8 @@ async function toggleBookmark() {
   const t = activeTab();
   if (!t || isNewtab(t.url) || S.user.guest) return;
   const i = S.bookmarks.findIndex(b => b.url === t.url);
-  if (i >= 0) { S.bookmarks.splice(i, 1); toast('Aus Favoriten entfernt'); }
-  else { S.bookmarks.push({ title: t.title || prettyUrl(t.url), url: t.url, t: Date.now() }); toast('Zu Favoriten hinzugefügt', false, 'star'); }
+  if (i >= 0) { S.bookmarks.splice(i, 1); toast('Aus Lesezeichen entfernt'); }
+  else { S.bookmarks.push({ title: t.title || prettyUrl(t.url), url: t.url, t: Date.now() }); toast('Zu Lesezeichen hinzugefügt', false, 'star'); }
   saveUser('bookmarks', 200, { allowShrink: i >= 0 });
   renderBookmarkBar();
   renderToolbarState();
@@ -4191,7 +4202,9 @@ async function openPanel(el, opt = {}) {
   }
   closeOverlay(true);
   const owner = 'modal', token = {};
-  overlay = { owner, token, onClose: opt.onClose, sticky: !!opt.sticky };
+  const from = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+  overlay = { owner, token, onClose: opt.onClose, sticky: !!opt.sticky, from };
+  dialogA11y(el);
   await freeze(owner, true);
   if (pre) unfreeze('modal-pre');
   if (!overlay || overlay.token !== token) return;
@@ -4200,6 +4213,23 @@ async function openPanel(el, opt = {}) {
   showLayer(h('div', { class: 'layer-dim dimmed', onmousedown: () => { if (!(overlay && overlay.sticky)) closeOverlay(); } }), h('div', { class: 'panel-wrap' }, el));
   const f = el.querySelector('input:not([type=checkbox]):not([type=color])');
   if (f && opt.focus !== false) setTimeout(() => f.focus(), 30);
+  else setTimeout(() => { if (overlay && overlay.token === token && !el.contains(document.activeElement)) el.focus(); }, 30);
+}
+let dialogSeq = 0;
+function dialogA11y(el) {
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.tabIndex = -1;
+  const title = el.querySelector('h2, h1');
+  if (title) { if (!title.id) title.id = 'dlg-title-' + (++dialogSeq); el.setAttribute('aria-labelledby', title.id); }
+  el.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const items = [...el.querySelectorAll('button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])')].filter(x => !x.disabled && x.offsetParent !== null);
+    if (!items.length) { e.preventDefault(); return; }
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === el)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 }
 
 // Schließen: kurz ausblenden, dann erst die echte Seite zurückholen
@@ -4212,6 +4242,7 @@ function closeOverlay(instant = false) {
   const animate = !instant && !layer.hidden;
   unfreeze(o.owner, animate ? 150 : 0);
   if (o.onClose) o.onClose();
+  if (o.from && o.from.isConnected && !overlay) { try { o.from.focus({ preventScroll: true }); } catch { /* egal */ } }
   clearTimeout(closingTimer);
   if (!animate) { layer.classList.remove('closing'); layer.hidden = true; layer.replaceChildren(); return; }
   layer.classList.add('closing');
@@ -4248,11 +4279,11 @@ function mainMenu(anchor) {
   const el = h('div', { class: 'menu main' },
     mi('plus', 'Neuer Tab', 'Strg+T', () => newTab(null, { active: true })),
     mi('window', 'Neues Fenster', 'Strg+N', () => send('new-window', { private: false })),
-    mi('incognito', 'Neues Inkognito-Fenster', 'Strg+Umschalt+N', () => send('new-window', { private: true })),
+    mi('incognito', 'Neues privates Fenster', 'Strg+Umschalt+N', () => send('new-window', { private: true })),
     msep(),
     mi('history', 'Verlauf', 'Strg+H', () => openHistory()),
     mi('devices', 'Tabs von anderen Geräten', null, () => openDeviceTabs()),
-    mi('star', 'Favoriten', 'Strg+Umschalt+O', () => openBookmarks()),
+    mi('star', 'Lesezeichen', 'Strg+Umschalt+O', () => openBookmarks()),
     mi('download', 'Downloads', 'Strg+J', () => dlMenu(btnDl)),
     mi('search', 'Auf der Seite suchen', 'Strg+F', () => openFind()),
     h('div', { class: 'mrow' }, h('span', { class: 'lbl' }, icon('zoom'), 'Zoom'),
@@ -4302,7 +4333,7 @@ async function addAccount() {
 function tabListMenu(x, y) {
   const el = h('div', { class: 'menu' },
     mi('plus', 'Neuer Tab', 'Strg+T', () => newTab(null, { active: true, end: true })),
-    mi('tabs', 'Neue Gruppe', null, async () => {
+    mi('tabs', 'Neuer Ordner', null, async () => {
       const t = await newTab(null, { active: true, end: true });
       if (!t) return;
       const g = newGroupFor(t);
@@ -4311,8 +4342,8 @@ function tabListMenu(x, y) {
     }),
     mi('layers', 'Neuer Arbeitsbereich …', null, () => newWorkspace()),
     S.groups.length ? msep() : null,
-    S.groups.length ? mi('down', 'Alle Gruppen aufklappen', null, () => { for (const g of S.groups) g.collapsed = false; renderTabs(); saveSession(); }) : null,
-    S.groups.length ? mi('up', 'Alle Gruppen einklappen', null, () => { for (const g of S.groups) g.collapsed = true; renderTabs(); saveSession(); }) : null);
+    S.groups.length ? mi('down', 'Alle Ordner aufklappen', null, () => { for (const g of S.groups) g.collapsed = false; renderTabs(); saveSession(); }) : null,
+    S.groups.length ? mi('up', 'Alle Ordner einklappen', null, () => { for (const g of S.groups) g.collapsed = true; renderTabs(); saveSession(); }) : null);
   openMenu(el, { x, y }, { at: true });
 }
 for (const sel of ['#tablist', '#strip-tabs', '#tabstrip .strip-rest']) {
@@ -4337,10 +4368,10 @@ function tabMenu(t, x, y) {
     wsList().length && !t.pinned ? h('div', { class: 'menu-label' }, 'In Arbeitsbereich verschieben') : null,
     wsList().length && !t.pinned ? [{ id: null, name: translate('Ohne Arbeitsbereich'), color: null }, ...wsList()].filter(w => (w.id || null) !== wsOf(t)).map(w => h('button', { class: 'mi', type: 'button', onclick: () => { closeOverlay(); t.ws = w.id; if (t.id === S.active) { const v = visibleTabs().filter(x => x !== t && !x.pinned); if (v.length) activate(v[v.length - 1].id); else newTab(null, { active: true }); } renderTabs(); saveSession(); } }, h('span', { class: 'gdot', style: '--gc:' + (w.color ? groupColor(w.color) : 'var(--text-2)') }), h('span', { translate: 'no' }, w.name))) : null,
     msep(),
-    mi('tabs', 'Zu neuer Gruppe hinzufügen', null, () => { const g = newGroupFor(t); setTimeout(() => { const el = groupEls.get(g.id); if (el) groupMenu(g, el.el); }, 60); }),
+    mi('tabs', 'Zu neuem Ordner hinzufügen', null, () => { const g = newGroupFor(t); setTimeout(() => { const el = groupEls.get(g.id); if (el) groupMenu(g, el.el); }, 60); }),
     S.groups.filter(g => g.id !== t.group).map(g => h('button', { class: 'mi', type: 'button', onclick: () => { closeOverlay(); addToGroup(t, g); } },
-      h('span', { class: 'gdot', style: '--gc:' + groupColor(g.color) }), h('span', null, 'Zu „' + (g.name || 'Gruppe') + '“ hinzufügen'))),
-    t.group ? mi('x', 'Aus Gruppe entfernen', null, () => removeFromGroup(t)) : null,
+      h('span', { class: 'gdot', style: '--gc:' + groupColor(g.color) }), h('span', null, 'Zu „' + (g.name || 'Ordner') + '“ hinzufügen'))),
+    t.group ? mi('x', 'Aus Ordner entfernen', null, () => removeFromGroup(t)) : null,
     msep(),
     mi(t.muted ? 'volume' : 'mute', t.muted ? 'Ton einschalten' : 'Tab stummschalten', null, () => send('mute', { tab: t.id })),
     mi('external', 'Adresse kopieren', null, () => { navigator.clipboard.writeText(t.pendingUrl || t.url).then(() => toast('Adresse kopiert')); }),
@@ -4356,7 +4387,7 @@ function bookmarkMenu(b, x, y) {
   const el = h('div', { class: 'menu' },
     mi('external', 'In neuem Tab öffnen', null, () => newTab(b.url, { active: true, after: S.active })),
     mi('window', 'In neuem Fenster öffnen', null, () => send('new-window', { url: b.url })),
-    mi('star', 'Favoriten bearbeiten …', null, () => openBookmarks()),
+    mi('star', 'Lesezeichen bearbeiten …', null, () => openBookmarks()),
     mi('trash', 'Entfernen', null, () => { S.bookmarks = S.bookmarks.filter(x => x !== b); saveUser('bookmarks', 100, { allowShrink: true }); renderBookmarkBar(); renderToolbarState(); pushNewtabs(); }, 'danger'));
   openMenu(el, { x, y }, { at: true });
 }
@@ -4473,7 +4504,7 @@ function shieldMenu(anchor) {
 // Öffentliche Ausgabe: Werbeblocker ist das mitgelieferte uBlock Origin
 function updateRow() {
   const U = window.__lumenUpdate;
-  if (!U || IS_MAC) return null;
+  if (!U) return null;
   const info = h('span', null, '');
   const btn = h('button', { class: 'btn btn-sm', type: 'button' }, '');
   const row = h('div', { class: 'srow' }, h('div', { class: 'txt' }, h('b', null, 'Updates'), info), btn);
@@ -4481,7 +4512,8 @@ function updateRow() {
     idle: ['', 'Suchen', () => U.check()],
     checking: ['Sucht …'],
     current: ['Lunera ist aktuell.', 'Suchen', () => U.check()],
-    available: ['Eine neue Version ist verfügbar.', 'Herunterladen', () => U.download()],
+    available: U.newer ? [() => translate('Version %s ist da.').replace('%s', U.newer()), 'Zur Download-Seite', () => U.openPage()]
+      : ['Eine neue Version ist verfügbar.', 'Herunterladen', () => U.download()],
     loading: ['Das Update wird geladen …'],
     ready: ['Das Update ist bereit und wird beim Neustart eingerichtet.', 'Neu starten', () => U.restart()],
     error: ['Die Suche nach Updates ist fehlgeschlagen.', 'Erneut versuchen', () => U.check()],
@@ -4489,7 +4521,7 @@ function updateRow() {
   };
   const show = s => {
     const [text, label, fn] = VIEW[s] || VIEW.idle;
-    info.textContent = text ? translate(text) : '';
+    info.textContent = typeof text === 'function' ? text() : text ? translate(text) : '';
     info.hidden = !text;
     btn.hidden = !label;
     btn.textContent = label ? translate(label) : '';
@@ -4506,27 +4538,36 @@ function uboSettings() {
   const filt = h('button', { class: 'btn btn-sm', type: 'button', onclick: open }, 'Filter anpassen …');
   const sw = switchEl(true, v => Promise.resolve(call('ubo-set', { on: v })).then(show).catch(e => { toast(e.message || String(e), true); Promise.resolve(call('ubo-state')).then(show); }));
   const cb = sw.querySelector('input');
+  cb.setAttribute('aria-label', translate('Werbeblocker'));
   const filtRow = srow('Filter', null, filt);
+  const again = h('button', { class: 'btn btn-sm', type: 'button', hidden: true, onclick: () => {
+    again.disabled = true;
+    Promise.resolve(call('ubo-install')).then(show).catch(e => toast(e.message || String(e), true)).finally(() => { again.disabled = false; });
+  } }, 'Wieder installieren');
   function show(r) {
     if (!r) return;
     cb.disabled = !r.installed;
     cb.checked = !!r.on;
+    sw.hidden = !r.installed && !!r.canInstall;
+    again.hidden = !sw.hidden;
     filtRow.hidden = !r.on;
     info.textContent = translate(r.installed ? 'Blockiert Werbung und Tracker (uBlock Origin).' : 'uBlock Origin ist nicht installiert.');
   }
   Promise.resolve(call('ubo-state')).then(show).catch(() => {});
   window.__lumenUboView = r => { if (sw.isConnected) show(r); };
-  return [
+  const rows = [
     h('div', { class: 'sec-title' }, 'Werbung und Tracker'),
-    h('div', { class: 'srow' }, h('div', { class: 'txt' }, h('b', null, 'Werbeblocker'), info), sw),
-    filtRow
+    h('div', { class: 'srow' }, h('div', { class: 'txt' }, h('b', null, 'Werbeblocker'), info), again, sw)
   ];
+  rows.filtRow = filtRow;
+  return rows;
 }
 
 function shieldSettings() {
   if (!PRIVAT) return uboSettings();
   const c = shieldCfg();
   if (c.ads === false || c.trackers === false || c.cosmetic === false) { c.ads = c.trackers = c.cosmetic = true; saveShield(false); }
+  if (c.mode === 'off') { c.mode = 'normal'; saveShield(false); S.settings.adblock = false; saveUser('settings', 150); }
   const info = h('span', null, translate(SHIELD_INFO[c.mode] || ''));
   const list = h('div', { class: 'shield-sites', style: 'width:100%;margin-top:8px' });
   const set = (k, v, rl) => { c[k] = v; saveShield(rl); };
@@ -4585,7 +4626,7 @@ function shieldSettings() {
     srow('Werbeblocker', 'Blockiert Werbung und Tracker.', switchEl(S.settings.adblock !== false, v => { S.settings.adblock = v; saveUser('settings', 150); offHide(); })),
     engRow,
     lumenOnly(h('div', { class: 'srow srow-stack' }, h('div', { class: 'txt' }, h('b', null, 'Stärke'), info),
-      seg(SHIELD_MODES, c.mode, v => { set('mode', v, true); info.textContent = translate(SHIELD_INFO[v] || ''); }))),
+      seg(SHIELD_MODES.filter(m => m[0] !== 'off'), c.mode, v => { set('mode', v, true); info.textContent = translate(SHIELD_INFO[v] || ''); }))),
     srow('Werbung in Videos blockieren', 'Vor und in Videos.', switchEl(c.yt !== false, v => set('yt', v, false))),
     srow('Bei kaputten Seiten lockern', 'Lädt eine Seite wegen des Blockers nicht, wird er nur dort gelockert.',
       switchEl(c.auto !== false, v => set('auto', v, false))),
@@ -4601,7 +4642,7 @@ function shieldSettings() {
 }
 
 function switchEl(on, onChange) {
-  const cb = h('input', { type: 'checkbox', checked: on, onchange: () => onChange(cb.checked) });
+  const cb = h('input', { type: 'checkbox', role: 'switch', checked: on, onchange: () => onChange(cb.checked) });
   return dragSwitch(h('label', { class: 'switch' }, cb, h('span', { class: 'track' }), h('span', { class: 'knob' })), cb);
 }
 
@@ -4984,7 +5025,7 @@ function openHistory() {
   const render = () => {
     const q = search.value.trim().toLowerCase();
     const list = S.history.slice().reverse().filter(e => !q || (e.title + ' ' + e.url).toLowerCase().includes(q)).slice(0, 400);
-    if (!list.length) { body.replaceChildren(h('div', { class: 'empty' }, q ? 'Nichts gefunden.' : S.win.private ? 'Inkognito-Fenster speichern keinen Verlauf.' : 'Noch kein Verlauf.')); return; }
+    if (!list.length) { body.replaceChildren(h('div', { class: 'empty' }, q ? 'Nichts gefunden.' : S.win.private ? 'Private Fenster speichern keinen Verlauf.' : 'Noch kein Verlauf.')); return; }
     let lastDay = '';
     const rows = [];
     for (const e of list) {
@@ -5008,12 +5049,12 @@ function openHistory() {
 }
 
 function openBookmarks() {
-  const search = h('input', { class: 'input', placeholder: 'Favoriten durchsuchen' });
+  const search = h('input', { class: 'input', placeholder: 'Lesezeichen durchsuchen' });
   const body = h('div', { class: 'panel-body' });
   const render = () => {
     const q = search.value.trim().toLowerCase();
     const list = S.bookmarks.filter(b => !q || (b.title + ' ' + b.url).toLowerCase().includes(q));
-    if (!list.length) { body.replaceChildren(h('div', { class: 'empty' }, q ? 'Nichts gefunden.' : 'Noch keine Favoriten. Mit Strg+D, dem Stern in der Adressleiste oder dem Plus auf der Startseite fügst du welche hinzu.')); return; }
+    if (!list.length) { body.replaceChildren(h('div', { class: 'empty' }, q ? 'Nichts gefunden.' : 'Noch keine Lesezeichen. Mit Strg+D, dem Stern in der Adressleiste oder dem Plus auf der Startseite fügst du welche hinzu.')); return; }
     body.replaceChildren(...list.map(b => {
       const fav = S.favicons[hostOf(b.url)];
       const title = h('b', { contenteditable: 'false', translate: 'no' }, b.title || prettyUrl(b.url));
@@ -5035,33 +5076,67 @@ function openBookmarks() {
   search.addEventListener('input', render);
   render();
   openPanel(h('div', { class: 'panel glass glass-strong' },
-    h('div', { class: 'panel-head' }, icon('star'), h('h2', null, 'Favoriten'), iconBtn('x', 'Schließen (Esc)', closeOverlay)),
+    h('div', { class: 'panel-head' }, icon('star'), h('h2', null, 'Lesezeichen'), iconBtn('x', 'Schließen (Esc)', closeOverlay)),
     h('div', { class: 'panel-tools' }, search,
       h('label', { class: 'row small', style: 'white-space:nowrap;gap:8px' }, switchEl(S.settings.bookmarksBar, v => { S.settings.bookmarksBar = v; saveUser('settings', 100); renderBookmarkBar(); }), 'Leiste anzeigen')),
     body));
 }
 
+function openReport() {
+  const R = window.__lumenReport, info = R.info((S.win && S.win.version) || APP_VERSION);
+  const text = h('textarea', { class: 'input', rows: '7', translate: 'no', spellcheck: 'false', 'aria-label': translate('Text der E-Mail'), style: 'width:100%;height:auto;resize:vertical;font:inherit;line-height:1.5;padding:10px 12px' });
+  text.value = translate('Was ist passiert?') + '\n\n\n' + info;
+  const copy = (v, done) => navigator.clipboard.writeText(v).then(() => toast(done, false, 'check'), e => toast(e.message || String(e), true));
+  const more = h('p', { class: 'hint', id: 'report-ki', role: 'note', hidden: true, style: 'margin:6px 0 0' }, 'Gegebenenfalls werden die angegebenen Informationen mithilfe von KI ausgewertet, um dein Anliegen zu bearbeiten.');
+  const info2 = iconBtn('info', translate('Hinweis zur Auswertung'), () => { more.hidden = !more.hidden; info2.setAttribute('aria-expanded', String(!more.hidden)); });
+  info2.setAttribute('aria-expanded', 'false'); info2.setAttribute('aria-controls', 'report-ki');
+  const el = h('div', { class: 'panel narrow glass glass-strong', onkeydown: e => {
+    if (e.key !== 'Escape' || more.hidden) return;
+    e.stopPropagation(); more.hidden = true; info2.setAttribute('aria-expanded', 'false'); info2.focus();
+  } },
+    h('div', { class: 'panel-head' }, icon('note'), h('h2', null, 'Problem melden'), iconBtn('x', 'Schließen (Esc)', closeOverlay)),
+    h('div', { class: 'panel-body' },
+      h('p', { class: 'hint', style: 'margin:0 0 10px' }, 'Lunera sendet nichts. Die E-Mail öffnet sich in deinem Mailprogramm, abschicken tust du selbst. Ohne Mailprogramm kopierst du Adresse und Text.'),
+      srow('An', h('span', { translate: 'no' }, R.address), h('button', { class: 'btn btn-sm', type: 'button', onclick: () => copy(R.address, 'Adresse kopiert') }, icon('copy'), 'Adresse kopieren')),
+      text,
+      h('div', { class: 'row', style: 'gap:6px;margin-top:8px' }, h('span', null, 'Bitte keine Passwörter angeben.'), info2),
+      more,
+      h('div', { class: 'row', style: 'justify-content:flex-end;margin-top:14px;gap:8px;flex-wrap:wrap' },
+        h('button', { class: 'btn', type: 'button', onclick: () => copy(text.value, 'Text kopiert') }, icon('copy'), 'Text kopieren'),
+        h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { try { R.open(text.value); } catch (e) { toast(translate('Kein Mailprogramm gefunden. Kopiere Adresse und Text.'), true); } } }, 'E-Mail öffnen'))));
+  openPanel(el, { focus: false });
+}
 function openClearData() {
-  const opts = [['history', 'Verlauf', '', true], ['cookies', 'Cookies und Websitedaten', 'Meldet dich von den meisten Seiten ab', true],
-    ['cache', 'Bilder und Dateien im Cache', 'Seiten laden danach etwas langsamer', true], ['autofill', 'Formulardaten', 'Gespeicherte Eingaben in Formularen', false]];
+  const opts = [['history', 'Verlauf', '', true], ['cookies', 'Cookies und Websitedaten', 'Meldet dich von den meisten Seiten ab', false],
+    ['cache', 'Bilder und Dateien im Cache', 'Seiten laden danach etwas langsamer', false], ['autofill', 'Formulardaten', 'Gespeicherte Eingaben in Formularen', false]];
   const boxes = {};
+  let range = 'hour';
+  const picked = () => Object.keys(boxes).filter(k => boxes[k].querySelector('input').checked);
+  const go = h('button', { class: 'btn btn-primary', type: 'button', onclick: async () => {
+    const pick = { range }; for (const k of picked()) pick[k] = true;
+    if (picked().length === 0) return;
+    closeOverlay();
+    try { await call('clear-data', pick); } catch (e) { toast(e.message, true); return; }
+    if (pick.history && range === 'all') {
+      S.history = []; saveUser('history', 50, { replace: true, allowShrink: true });
+      S.searches = []; saveUser('searches', 50, { replace: true, allowShrink: true });
+    }
+    toast('Browserdaten gelöscht', false, 'check');
+  } }, icon('trash'), 'Löschen');
+  const sync = () => { go.disabled = picked().length === 0; };
   const el = h('div', { class: 'panel narrow glass glass-strong' },
     h('div', { class: 'panel-head' }, icon('trash'), h('h2', null, 'Browserdaten löschen'), iconBtn('x', 'Schließen (Esc)', closeOverlay)),
     h('div', { class: 'panel-body' },
       window.__lumenGeckoSettings ? null : h('p', { class: 'hint', style: 'margin:0 0 6px' }, 'Gilt nur für dein Konto ' + (S.user.guest ? '(Gast)' : displayName(S.user)) + '. Passwörter in Lunera Vault bleiben unberührt.'),
-      opts.map(([k, l, d, on]) => h('label', { class: 'srow', style: 'cursor:pointer' }, h('div', { class: 'txt' }, h('b', null, l), d ? h('span', null, d) : null), (boxes[k] = switchEl(on, () => {})))),
+      window.__lumenGeckoSettings ? srow('Zeitraum', null, seg([['hour', 'Letzte Stunde'], ['today', 'Heute'], ['all', 'Alles']], range, v => { range = v; })) : null,
+      opts.map(([k, l, d, on]) => {
+        boxes[k] = switchEl(on, sync);
+        boxes[k].querySelector('input').setAttribute('aria-label', l);
+        return h('label', { class: 'srow', style: 'cursor:pointer' }, h('div', { class: 'txt' }, h('b', null, l), d ? h('span', null, d) : null), boxes[k]);
+      }),
       h('div', { class: 'row', style: 'justify-content:flex-end;margin-top:14px' },
-        h('button', { class: 'btn', type: 'button', onclick: closeOverlay }, 'Abbrechen'),
-        h('button', { class: 'btn btn-primary', type: 'button', onclick: async () => {
-          const pick = {}; for (const k of Object.keys(boxes)) pick[k] = boxes[k].querySelector('input').checked;
-          closeOverlay();
-          try { await call('clear-data', pick); } catch (e) { toast(e.message, true); return; }
-          if (pick.history) {
-            S.history = []; saveUser('history', 50, { replace: true, allowShrink: true });
-            S.searches = []; saveUser('searches', 50, { replace: true, allowShrink: true });
-          }
-          toast('Browserdaten gelöscht', false, 'check');
-        } }, icon('trash'), 'Löschen'))));
+        h('button', { class: 'btn', type: 'button', onclick: closeOverlay }, 'Abbrechen'), go)));
+  if (!window.__lumenGeckoSettings) range = 'all';
   openPanel(el, { focus: false });
 }
 
@@ -5069,8 +5144,9 @@ function openClearData() {
 
 // Suchmaschinen als Kacheln mit Logo (Einführung und Einstellungen). Logos liegen in Lunera (img/engines), es wird
 // dafür keine Website kontaktiert. Fehlt ein Logo, steht der Anfangsbuchstabe da.
-function engineGrid() {
-  const cur = ENGINES[S.settings.engine] ? S.settings.engine : 'ddg';
+function engineGrid(withOwn = false) {
+  const OWN = withOwn && window.__lumenCustomEngine ? window.__lumenCustomEngine : null;
+  const cur = OWN && S.settings.engine === 'custom' ? 'custom' : ENGINES[S.settings.engine] ? S.settings.engine : 'ddg';
   const logo = k => {
     const box = h('span', { class: 'ec-ic has-logo' });
     const img = h('img', { src: 'img/engines/' + k + '.png', alt: '', draggable: 'false' });
@@ -5086,15 +5162,46 @@ function engineGrid() {
     grid.querySelectorAll('.engine-row').forEach(b => { b.classList.toggle('active', b === e.currentTarget); b.setAttribute('aria-checked', String(b === e.currentTarget)); });
     try { pushNewtabs(); } catch { /* Startseite noch nicht bereit */ }
   } }, logo(k), h('b', { translate: 'no' }, v[0]), h('span', { class: 'er-check' }, icon('check')))));
-  return grid;
+  if (!OWN) return grid;
+  const saved = OWN.get();
+  const name = h('input', { class: 'input', type: 'text', maxlength: '40', spellcheck: 'false', value: saved.name });
+  const url = h('input', { class: 'input', type: 'url', spellcheck: 'false', placeholder: 'https://example.org/search?q=%s', value: saved.url });
+  const err = h('div', { class: 'eo-err', role: 'alert' });
+  const form = h('div', { class: 'engine-own', hidden: cur !== 'custom' },
+    h('label', null, h('span', null, 'Name'), name),
+    h('label', null, h('span', null, 'Adresse der Suche'), url),
+    h('p', { class: 'hint' }, 'An der Stelle des Suchworts steht %s.'),
+    err,
+    h('div', { class: 'row' }, h('button', { class: 'btn btn-sm btn-primary', type: 'button', onclick: async e => {
+      const b = e.currentTarget;
+      b.disabled = true; err.textContent = '';
+      try {
+        await OWN.set({ name: name.value, url: url.value });
+        S.settings.engine = 'custom'; saveUser('settings', 150);
+        mark(ownRow);
+        ownRow.querySelector('b').textContent = name.value.trim();
+        toast('Suchmaschine gespeichert', false, 'check');
+      } catch (ex) { err.textContent = translate(ex.message || String(ex)); }
+      b.disabled = false;
+    } }, 'Speichern')));
+  const mark = el => grid.querySelectorAll('.engine-row').forEach(b => { b.classList.toggle('active', b === el); b.setAttribute('aria-checked', String(b === el)); });
+  const ownRow = h('button', { class: 'engine-row' + (cur === 'custom' ? ' active' : ''), type: 'button', role: 'radio', 'aria-checked': String(cur === 'custom'), 'data-engine': 'custom', onclick: () => {
+    form.hidden = false;
+    if (OWN.get().url) { S.settings.engine = 'custom'; saveUser('settings', 150); mark(ownRow); } else name.focus();
+  } }, h('span', { class: 'ec-ic' }, icon('search')), saved.name ? h('b', { translate: 'no' }, saved.name) : h('b', null, 'Eigene'), h('span', { class: 'er-check' }, icon('check')));
+  grid.append(ownRow);
+  grid.addEventListener('click', e => { const r = e.target.closest('.engine-row'); if (r && r !== ownRow) form.hidden = true; });
+  return h('div', { class: 'engine-wrap' }, grid, form);
 }
 function srow(title, desc, ctrl) {
+  const field = ctrl?.matches?.('select, input') ? ctrl : ctrl?.querySelector?.('input[type="checkbox"]') || (ctrl?.classList?.contains('segmented') ? ctrl : null);
+  if (field && !field.getAttribute('aria-label') && typeof title === 'string') field.setAttribute('aria-label', translate(title));
   return h('div', { class: 'srow' }, h('div', { class: 'txt' }, h('b', null, title), desc ? h('span', null, desc) : null), ctrl);
 }
 function seg(options, value, onChange) {
-  return dragSeg(h('div', { class: 'segmented' }, options.map(([v, l, ic]) =>
-    h('button', { type: 'button', class: value === v ? 'active' : '', onclick: e => {
-      e.currentTarget.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === e.currentTarget));
+  return dragSeg(h('div', { class: 'segmented', role: 'group' }, options.map(([v, l, ic]) =>
+    h('button', { type: 'button', class: value === v ? 'active' : '', 'aria-pressed': String(value === v), onclick: e => {
+      e.currentTarget.parentElement.querySelectorAll('button').forEach(b => { b.classList.toggle('active', b === e.currentTarget); b.setAttribute('aria-pressed', String(b === e.currentTarget)); });
       onChange(v);
     } }, ic ? icon(ic) : null, l))));
 }
@@ -5196,14 +5303,14 @@ const COMMANDS = [
   { id: 'closeTab', l: 'Tab schließen', def: ['Ctrl+W', 'Ctrl+F4'], run: t => { if (t) closeTabAnimated(t.id); } },
   { id: 'reopenTab', l: 'Geschlossenen Tab wieder öffnen', def: ['Ctrl+Shift+T'], run: () => reopenClosed() },
   { id: 'newWindow', l: 'Neues Fenster', def: ['Ctrl+N'], run: () => send('new-window', { private: false }) },
-  { id: 'newPrivate', l: 'Neues Inkognito-Fenster', def: ['Ctrl+Shift+N'], run: () => send('new-window', { private: true }) },
+  { id: 'newPrivate', l: 'Neues privates Fenster', def: ['Ctrl+Shift+N'], run: () => send('new-window', { private: true }) },
   { id: 'closeWindow', l: 'Fenster schließen', def: ['Ctrl+Shift+W'], always: true, run: () => send('win', { a: 'close' }) },
   { id: 'quit', l: 'Lunera beenden', def: ['Ctrl+Shift+Q'], always: true, run: () => send('quit') },
   { id: 'reload', l: 'Neu laden', def: ['Ctrl+R', 'F5'], run: () => reload(false) },
   { id: 'hardReload', l: 'Ohne Cache neu laden', def: ['Ctrl+Shift+R', 'Ctrl+F5', 'Shift+F5'], run: () => reload(true) },
   { id: 'omni', l: 'Adressleiste', def: ['Ctrl+L', 'Alt+D', 'F6'], run: () => focusOmni(undefined, true) },
   { id: 'search', l: 'Suchen', def: ['Ctrl+K', 'Ctrl+E'], run: () => focusOmni('', true) },
-  { id: 'tabSearch', l: 'Tabs durchsuchen', def: ['Ctrl+Shift+A'], run: () => { focusOmni(''); toast('Tippe, um offene Tabs, Favoriten und Verlauf zu durchsuchen', false, 'tabs'); } },
+  { id: 'tabSearch', l: 'Tabs durchsuchen', def: ['Ctrl+Shift+A'], run: () => { focusOmni(''); toast('Tippe, um offene Tabs, Lesezeichen und Verlauf zu durchsuchen', false, 'tabs'); } },
   { id: 'nextTab', l: 'Nächster Tab', def: ['Ctrl+Tab', 'Ctrl+PageDown'], run: () => cycleTab(1) },
   { id: 'prevTab', l: 'Vorheriger Tab', def: ['Ctrl+Shift+Tab', 'Ctrl+PageUp'], run: () => cycleTab(-1) },
   { id: 'moveTabLeft', l: 'Tab nach links verschieben', def: ['Ctrl+Shift+PageUp'], run: () => moveActiveTab(-1) },
@@ -5213,9 +5320,9 @@ const COMMANDS = [
   { id: 'back', l: 'Zurück', def: ['Alt+Left'], run: t => { if (t) send('back', { tab: t.id }); } },
   { id: 'forward', l: 'Vorwärts', def: ['Alt+Right'], run: t => { if (t) send('forward', { tab: t.id }); } },
   { id: 'home', l: 'Startseite', def: ['Alt+Home'], run: () => goTo(NEWTAB) },
-  { id: 'bookmark', l: 'Zu Favoriten hinzufügen', def: ['Ctrl+D'], run: () => toggleBookmark() },
-  { id: 'bookmarksBar', l: 'Favoritenleiste', def: ['Ctrl+Shift+B'], run: () => { S.settings.bookmarksBar = !S.settings.bookmarksBar; saveUser('settings', 200); renderBookmarkBar(); } },
-  { id: 'bookmarks', l: 'Favoriten verwalten', def: ['Ctrl+Shift+O'], run: () => openBookmarks() },
+  { id: 'bookmark', l: 'Zu Lesezeichen hinzufügen', def: ['Ctrl+D'], run: () => toggleBookmark() },
+  { id: 'bookmarksBar', l: 'Lesezeichenleiste', def: ['Ctrl+Shift+B'], run: () => { S.settings.bookmarksBar = !S.settings.bookmarksBar; saveUser('settings', 200); renderBookmarkBar(); } },
+  { id: 'bookmarks', l: 'Lesezeichen verwalten', def: ['Ctrl+Shift+O'], run: () => openBookmarks() },
   { id: 'history', l: 'Verlauf', def: ['Ctrl+H'], run: () => openHistory() },
   { id: 'downloads', l: 'Downloads', def: ['Ctrl+J'], run: () => dlMenu(btnDl) },
   { id: 'clearData', l: 'Browserdaten löschen', def: ['Ctrl+Shift+Delete'], run: () => openClearData() },
@@ -5236,8 +5343,8 @@ const COMMANDS = [
   { id: 'menu', l: 'Menü', def: ['Alt+F'], run: () => mainMenu(btnMenu) },
   { id: 'palette', l: 'Befehlspalette', def: ['Ctrl+Shift+P'], run: () => openPalette() },
   { id: 'readAloud', l: 'Vorlesen', def: ['Ctrl+Shift+U'], run: t => readAloud(t) },
-  { id: 'shotVisible', l: 'Screenshot: sichtbarer Bereich', def: [], run: t => capturePage(t, false) },
-  { id: 'shotFull', l: 'Screenshot: ganze Seite', def: ['Ctrl+Shift+S'], run: t => capturePage(t, true) },
+  { id: 'shotVisible', l: 'Bildschirmfoto: sichtbarer Bereich', def: [], run: t => capturePage(t, false) },
+  { id: 'shotFull', l: 'Bildschirmfoto: ganze Seite', def: ['Ctrl+Shift+S'], run: t => capturePage(t, true) },
   { id: 'pip', l: 'Bild-im-Bild', def: [], run: t => pictureInPicture(t) },
   { id: 'reader', l: 'Leseansicht', def: ['Ctrl+Alt+R'], run: t => openReader(t) },
   { id: 'split', l: 'Geteilte Ansicht', def: [], run: t => splitMenu(t) },
@@ -5262,6 +5369,7 @@ const GECKO_KEYS = [
   ['Neu laden', ['F5', 'Ctrl+R'], 'key_reload'],
   ['Ohne Cache neu laden', ['Ctrl+F5', 'Ctrl+Shift+R'], 'key_reload_skip_cache'],
   ['Adressleiste', ['Ctrl+L', 'Alt+D', 'F6'], 'focusURLBar'],
+  ['Adresse der Seite kopieren', ['Alt+Shift+C'], 'key_lumenCopyAddress'],
   ['Suchen', ['Ctrl+K', 'Ctrl+E'], 'key_search key_search2'],
   ['Nächster Tab', ['Ctrl+Tab', 'Ctrl+PageDown'], '=Control+Tab =Ctrl+Alt+Right'],
   ['Vorheriger Tab', ['Ctrl+Shift+Tab', 'Ctrl+PageUp'], '=Control+Shift+Tab =Ctrl+Alt+Left'],
@@ -5272,11 +5380,11 @@ const GECKO_KEYS = [
   ['Zurück', ['Alt+Left'], 'goBackKb goBackKb2'],
   ['Vorwärts', ['Alt+Right'], 'goForwardKb goForwardKb2'],
   ['Startseite', ['Alt+Home'], 'goHome'],
-  ['Seite als Favorit speichern', ['Ctrl+D'], 'addBookmarkAsKb'],
-  ['Favoritenleiste ein oder aus', ['Ctrl+Shift+B'], 'viewBookmarksToolbarKb'],
-  ['Favoriten verwalten', ['Ctrl+Shift+O'], 'manBookmarkKb'],
+  ['Seite als Lesezeichen speichern', ['Ctrl+D'], 'addBookmarkAsKb'],
+  ['Lesezeichenleiste ein oder aus', ['Ctrl+Shift+B'], 'viewBookmarksToolbarKb'],
+  ['Lesezeichen verwalten', ['Ctrl+Shift+O'], 'manBookmarkKb'],
   ['Seitenleiste umschalten', ['Ctrl+B'], 'viewBookmarksSidebarKb'],
-  ['Verlauf in der Seitenleiste', ['Ctrl+H'], 'key_gotoHistory'],
+  ['Verlauf', ['Ctrl+H'], 'key_gotoHistory'],
   ['Downloads', ['Ctrl+J'], 'key_openDownloads'],
   ['Browserdaten löschen', ['Ctrl+Shift+Delete'], 'key_sanitize_mac'],
   ['Auf der Seite suchen', ['Ctrl+F'], 'key_find'],
@@ -5295,10 +5403,25 @@ const GECKO_KEYS = [
   ['Menüleiste zeigen', ['Alt']],
   ['Space wechseln', ['Ctrl+Alt+1', 'Ctrl+Alt+Left', 'Ctrl+Alt+Right'], 'space spacePrev spaceNext'],
   ['Suchfeld mitten im Fenster', ['Ctrl+Q'], 'spotlight'],
+  ['Lunera Vault öffnen', ['Ctrl+Shift+L'], 'vault'],
 ];
 // Mac: dritte Spalte, Kennungen der echten Tasten im Fenster; „=“ steht vor Kürzeln, die Gecko fest einbaut
-const geckoKeys = () => GECKO_KEYS.map(([l, win, mac]) => [l, !IS_MAC ? win : (mac || '').split(' ').filter(Boolean)
-  .map(k => k[0] === '=' ? k.slice(1) : window.__lumenKeyCombo(k)?.replace('{n}', '1')).filter(Boolean)]).filter(r => r[1].length);
+const geckoKeys = () => GECKO_KEYS.map(([l, win, mac]) => {
+  const ids = (mac || '').split(' ').filter(Boolean);
+  if (IS_MAC) return [l, ids.map(k => k[0] === '=' ? k.slice(1) : window.__lumenKeyCombo(k)?.replace('{n}', '1')).filter(Boolean), mac];
+  // Windows und Linux: feste Liste, eigene Belegungen aus about:keyboard ersetzen den jeweiligen Standard
+  let list = win.slice();
+  for (const id of ids) {
+    if (id[0] === '=' || !window.__lumenKeyDefault) continue;
+    const was = window.__lumenKeyDefault(id);
+    const now = window.__lumenKeyCombo(id);
+    if (!list.length && now) { list.push(now.replace('{n}', '1')); continue; }
+    if (!was || was === now) continue;
+    const i = list.indexOf(was);
+    if (i >= 0) list.splice(i, 1, ...(now ? [now] : [])); else if (now) list.push(now);
+  }
+  return [l, [...new Set(list)], mac];
+}).filter(r => r[1].length);
 function hotkeysOf(id) {
   const o = S.settings && S.settings.hotkeys;
   return o && Array.isArray(o[id]) ? o[id] : CMD[id].def;
@@ -5391,8 +5514,8 @@ function toolsMenu(anchor) {
   const el = h('div', { class: 'menu tools' },
     mi('command', 'Befehlspalette', hotkeyLabel('Ctrl+Shift+P'), () => openPalette()),
     msep(),
-    mi('camera', 'Screenshot: sichtbarer Bereich', null, () => capturePage(t, false), web ? '' : 'disabled'),
-    mi('camera', 'Screenshot: ganze Seite', hotkeyLabel('Ctrl+Shift+S'), () => capturePage(t, true), web ? '' : 'disabled'),
+    mi('camera', 'Bildschirmfoto: sichtbarer Bereich', null, () => capturePage(t, false), web ? '' : 'disabled'),
+    mi('camera', 'Bildschirmfoto: ganze Seite', hotkeyLabel('Ctrl+Shift+S'), () => capturePage(t, true), web ? '' : 'disabled'),
     mi('book', 'Leseansicht', null, () => openReader(t), web ? '' : 'disabled'),
     mi('volume', 'Vorlesen', hotkeyLabel('Ctrl+Shift+U'), () => readAloud(t), web ? '' : 'disabled'),
     mi('pip', 'Bild-im-Bild', null, () => pictureInPicture(t), web ? '' : 'disabled'),
@@ -5523,15 +5646,15 @@ async function capturePage(t, full) {
     if (full) { const r = await captureFull(t); if (r) { data = r.data; cut = r.cut; } }
     else { const r = await cdpIn(t, 'Page.captureScreenshot', { format: 'png' }); data = r && r.data; }
   } catch { data = null; }
-  if (!data) { toast(translate('Der Screenshot ist nicht gelungen.'), true); return; }
+  if (!data) { toast(translate('Das Bildschirmfoto ist nicht gelungen.'), true); return; }
   if (cut) toast(translate('Sehr lange Seite – nur der obere Teil wurde aufgenommen.'), false, 'info');
   const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
   const jpg = full && data.startsWith('/9j/');
   const name = 'Lunera-' + (hostOf(t.url) || 'Seite').replace(/[^\w.-]+/g, '_') + '-' + stamp + (jpg ? '.jpg' : '.png');
   const el = h('div', { class: 'menu shot-menu' },
     h('div', { class: 'shot-prev' }, h('img', { src: (jpg ? 'data:image/jpeg;base64,' : 'data:image/png;base64,') + data, alt: '' })),
-    mi('save', 'Speichern …', null, async () => { try { if (await call('save-bin', { b64: data, name })) toast(translate('Screenshot gespeichert'), false, 'check'); } catch (e) { toast(e.message, true); } }),
-    mi('copy', 'In die Zwischenablage kopieren', null, async () => { try { await call('clip-image', { b64: data }); toast(translate('Screenshot kopiert'), false, 'check'); } catch (e) { toast(e.message, true); } }));
+    mi('save', 'Speichern …', null, async () => { try { if (await call('save-bin', { b64: data, name })) toast(translate('Bildschirmfoto gespeichert'), false, 'check'); } catch (e) { toast(e.message, true); } }),
+    mi('copy', 'In die Zwischenablage kopieren', null, async () => { try { await call('clip-image', { b64: data }); toast(translate('Bildschirmfoto kopiert'), false, 'check'); } catch (e) { toast(e.message, true); } }));
   openMenu(el, btnMenu);
 }
 
@@ -6074,15 +6197,16 @@ function startGroupDrag(e, g, el) {
 
 // ---------------------------------------------------------------- Willkommen und Ersteinrichtung (erster Start)
 // Schritte gleiten weich ineinander (nur Verschieben und Einblenden – das läuft flüssig auf der Grafikkarte).
-const TOUR = [
-  { ic: 'tabs', t: 'Tabs, wie du sie magst', d: 'Ziehe Tabs, um sie zu sortieren, oder aus dem Fenster heraus für ein eigenes Fenster. Rechtsklick: Gruppen, Anheften, Stummschalten.' },
-  PRIVAT ? { ic: 'shieldCheck', t: 'Werbung und Tracker bleiben draußen', d: 'Der eingebaute Blocker und der HTTPS-Schutz laufen von Anfang an. Das Schild in der Adressleiste zeigt, was blockiert wurde.' }
-    : { ic: 'shieldCheck', t: 'Werbung und Tracker bleiben draußen', d: 'uBlock Origin ist eingebaut und blockiert von Anfang an, der HTTPS-Schutz ebenso. Einstellungen über das Symbol bei den Erweiterungen.' },
-  { ic: 'key', t: 'Passwörter auf Knopfdruck', d: 'Über den Schlüssel in der Adressleiste füllst du Anmeldungen mit deinem Lunera-Konto aus – Strg+Umschalt+L.' },
-  { ic: 'incognito', t: 'Inkognito mit einem Klick', d: (s => window.__lumenGeckoSettings ? translate(s).replace(/\+N(?![\p{L}\d])/u, '+P') : s)('Strg+Umschalt+N öffnet ein Fenster ohne Verlauf, ohne Suchen und ohne Cookies, die bleiben.'),
-    mac: () => translate('Strg+Umschalt+N öffnet ein Fenster ohne Verlauf, ohne Suchen und ohne Cookies, die bleiben.').replace('⇧⌘N', '⇧⌘P') },
-  { ic: 'sparkle', t: 'Schnell per Tastatur', d: 'Strg+T neuer Tab, Strg+W schließen, Strg+L Adressleiste, Strg+B Seitenleiste. Alle Kürzel stehen in den Einstellungen.' }
-];
+const keyOf = id => { const r = geckoKeys().find(x => x[2] === id); return r ? hotkeyLabel(r[1][0]) : ''; };
+function tourFacts() {
+  const vault = keyOf('vault'), priv = keyOf('key_privatebrowsing');
+  return [
+    ['shieldCheck', translate('Werbung und Tracker werden von Anfang an blockiert.')],
+    ['lock', vault ? translate('Lunera Vault füllt Anmeldungen aus: über das Schloss im Eingabefeld oder mit {key}.').replace('{key}', vault)
+      : translate('Lunera Vault füllt Anmeldungen aus: über das Schloss im Eingabefeld.')],
+    priv ? ['incognito', translate('{key} öffnet ein privates Fenster.').replace('{key}', priv)] : null
+  ].filter(Boolean);
+}
 // Nach „Als Standardbrowser“: bis zu 2 Minuten prüfen, ob Windows Lunera übernommen hat
 function watchDefault(btn, sub, status) {
   clearInterval(watchDefault.t);
@@ -6113,15 +6237,26 @@ async function openWelcome() {
     () => h('div', { class: 'wl-hero' },
       h('div', { class: 'wl-logo', html: logoSvg(84) }),
       h('h1', null, 'Lunera einrichten'),
-      h('p', null, 'Design, Suchmaschine, Import und Standardbrowser in wenigen Schritten.')),
+      h('p', null, 'Design, Suchmaschine, Import, Standardbrowser und weitere Optionen.')),
     () => {
       const mark = el => { box.querySelectorAll('.tint-card').forEach(b => b.classList.toggle('active', b === el)); };
       const tintKey = tintKeyNow();
       const tintGrid = h('div', { class: 'tint-grid' }, Object.entries(TINTS).map(([k, t]) => h('button', { class: 'tint-card' + (tintKey === k ? ' active' : ''), type: 'button', 'data-k': k, onclick: e => {
         set('style', 'flat'); set('tint', k); applyTheme(); mark(e.currentTarget);
       } }, h('span', { class: 'tc-prev' }, tintPrev(t)), h('b', null, t.label))));
+      const ownPick = h('input', { type: 'color', class: 'tint-own-pick', tabindex: '-1', value: tintKey === 'farben' ? colorList()[0] : '#5b6bb0', 'aria-label': 'Farbe wählen' });
+      const ownCard = h('button', { class: 'tint-card tint-own' + (tintKey === 'farben' ? ' active' : ''), type: 'button', 'data-k': 'farben', onclick: e => {
+        if (e.target === ownPick) return;
+        if (S.settings.tint !== 'farben') useOwn();
+        ownPick.click();
+      } }, h('span', { class: 'tc-prev' }, tintPrev(hexTint(ownPick.value))), h('b', null, 'Eigene'), ownPick);
+      const useOwn = () => {
+        set('style', 'flat'); set('custom', { ...customColors(), colors: [ownPick.value], bg1: ownPick.value }); set('tint', 'farben'); applyTheme(); mark(ownCard); refresh();
+      };
+      ownPick.addEventListener('input', useOwn);
+      tintGrid.append(ownCard);
       const refresh = () => {
-        tintGrid.querySelectorAll('.tint-card').forEach(b => b.querySelector('.tc-prev').replaceChildren(...tintPrev(TINTS[b.dataset.k])));
+        tintGrid.querySelectorAll('.tint-card').forEach(b => b.querySelector('.tc-prev').replaceChildren(...tintPrev(b === ownCard ? hexTint(ownPick.value) : TINTS[b.dataset.k])));
       };
       const box = h('div', null, h('h2', null, 'Wie soll Lunera aussehen?'), h('p', { class: 'wl-sub' }, 'Du kannst das jederzeit in den Einstellungen ändern.'),
         h('div', { class: 'wl-row' }, themeSeg(refresh)),
@@ -6145,10 +6280,20 @@ async function openWelcome() {
       // Auswahl, aus welchem Browser importiert wird (erscheint nach Klick auf „Favoriten importieren“)
       const picker = h('div', { class: 'import-list wl-picker', hidden: true });
       const pwBox = h('div', { class: 'wl-picker', hidden: true });
+      const { want, checks } = importChecks();
+      const all = !!window.__lumenGeckoSettings;
       const importFrom = async (s, btn) => {
         picker.querySelectorAll('.import-opt').forEach(x => x.disabled = true);
         status.textContent = 'Wird aus ' + s.name + ' übernommen …';
         try {
+          if (all && s.id !== 'html') {
+            const r = await callT('import-all', { src: s.id, want }, 120000);
+            if (!r) { status.textContent = ''; return; }
+            btn.classList.add('done');
+            status.textContent = importSummary(r.counts || {}, s.name);
+            if (r.counts && r.counts.shortcuts) { try { pushNewtabs(); } catch { /* Startseite noch nicht bereit */ } }
+            return;
+          }
           const items = await call('import', { src: s.id });
           if (items == null) { status.textContent = ''; return; }
           let total = items.counts ? items.counts.bookmarks : 0;
@@ -6156,7 +6301,7 @@ async function openWelcome() {
           if (!items.counts) for (const it of items) if (it && it.url && !have.has(it.url)) { S.bookmarks.push({ title: it.title || hostOf(it.url), url: it.url, t: Date.now() }); have.add(it.url); total++; }
           if (total) favoritesChanged();
           btn.classList.add('done');
-          status.textContent = total ? total + (total === 1 ? ' Favorit' : ' Favoriten') + ' aus ' + s.name + ' übernommen.' : 'Keine neuen Favoriten in ' + s.name + ' gefunden.';
+          status.textContent = total ? total + (total === 1 && currentLanguage() !== 'de' ? ' Favorit' : ' Lesezeichen') + ' aus ' + s.name + ' übernommen.' : 'Keine neuen Lesezeichen in ' + s.name + ' gefunden.';
         } catch (ex) { status.textContent = translate((ex && ex.message) || 'Import fehlgeschlagen'); }
         finally { picker.querySelectorAll('.import-opt').forEach(x => x.disabled = false); }
       };
@@ -6171,7 +6316,7 @@ async function openWelcome() {
         watchDefault(defBtn, defSub, status);
       } }, h('span', { class: 'wl-aic' }, icon('check')), h('b', null, 'Als Standardbrowser'), defSub);
       call('is-default').then(v => { if (v) { defBtn.classList.add('done'); defSub.textContent = 'Lunera ist dein Standardbrowser'; } }).catch(() => {});
-      return h('div', null, h('h2', null, 'Bring deine Sachen mit'), h('p', { class: 'wl-sub' }, canImportPasswords() ? 'Übernimm Favoriten und Passwörter aus deinem bisherigen Browser und mach Lunera zum Standard.' : 'Übernimm Favoriten aus deinem bisherigen Browser und mach Lunera zum Standard.'),
+      return h('div', null, h('h2', null, 'Bring deine Sachen mit'), h('p', { class: 'wl-sub' }, canImportPasswords() ? 'Übernimm Lesezeichen und Passwörter aus deinem bisherigen Browser und mach Lunera zum Standard.' : all ? 'Übernimm Lesezeichen, Verlauf und Verknüpfungen aus deinem bisherigen Browser und mach Lunera zum Standard.' : 'Übernimm Lesezeichen aus deinem bisherigen Browser und mach Lunera zum Standard.'),
         h('div', { class: 'wl-actions' },
           favBtn = h('button', { class: 'wl-action', type: 'button', onclick: async e => {
             // nochmal klicken: Auswahl aufheben (Liste zu)
@@ -6181,11 +6326,11 @@ async function openWelcome() {
             let sources = [];
             try { sources = await call('import-sources') || []; } catch { /* egal */ }
             if (!favBtn.classList.contains('done')) return;   // inzwischen wieder abgewählt
-            fill(picker, sources.map(s => h('button', { class: 'import-opt', type: 'button', onclick: ev => importFrom(s, ev.currentTarget) },
-              h('span', { class: 'import-ic' + (s.icon ? ' has-img' : '') }, s.icon ? h('img', { src: s.icon, alt: '' }) : icon(s.id === 'html' ? 'folder' : 'globe')), h('b', null, s.name), h('span', { class: 'spacer' }), icon('chevronRight'))));
+            fill(picker, [all ? checks : null, ...sources.map(s => h('button', { class: 'import-opt', type: 'button', onclick: ev => importFrom(s, ev.currentTarget) },
+              h('span', { class: 'import-ic' + (s.icon ? ' has-img' : '') }, s.icon ? h('img', { src: s.icon, alt: '' }) : icon(s.id === 'html' ? 'folder' : 'globe')), h('b', null, s.name), h('span', { class: 'spacer' }), icon('chevronRight')))]);
             picker.hidden = false; pwBox.hidden = true;
             status.textContent = sources.length > 1 ? 'Wähle, aus welchem Browser du importieren möchtest.' : 'Kein anderer Browser gefunden – du kannst eine Lesezeichen-Datei wählen.';
-          } }, h('span', { class: 'wl-aic' }, icon('download2')), h('b', null, 'Favoriten importieren'), h('span', null, 'Browser auswählen …')),
+          } }, h('span', { class: 'wl-aic' }, icon('download2')), h('b', null, all ? 'Daten importieren' : 'Lesezeichen importieren'), h('span', null, all ? 'Lesezeichen, Verlauf, Verknüpfungen' : 'Browser auswählen …')),
           pwBtn = canImportPasswords() ? h('button', { class: 'wl-action', type: 'button', onclick: async e => {
             if (pwBtn.classList.contains('done')) { pwBtn.classList.remove('done'); pwBox.hidden = true; status.textContent = ''; return; }
             pwBtn.classList.add('done');
@@ -6201,10 +6346,8 @@ async function openWelcome() {
           defBtn),
         picker, pwBox, status);
     },
-    ...TOUR.map((f, i) => () => h('div', { class: 'wl-feature' },
-      h('div', { class: 'wl-fic' }, icon(f.ic)),
-      h('div', { class: 'wl-kicker' }, translate('Das kann Lunera') + ' · ' + (i + 1) + ' / ' + TOUR.length),
-      h('h2', null, f.t), h('p', { class: 'wl-sub' }, IS_MAC && f.mac ? f.mac() : f.d))),
+    () => h('div', null, h('h2', null, 'Gut zu wissen'),
+      h('ul', { class: 'wl-facts' }, tourFacts().map(([ic, t]) => h('li', null, icon(ic), h('span', { translate: 'no' }, t))))),
     () => h('div', { class: 'wl-hero' },
       h('div', { class: 'wl-logo', html: logoSvg(76) }),
       h('h1', null, 'Alles bereit'),
@@ -6288,17 +6431,29 @@ function passwordImportBox(sources, status) {
 const canImportPasswords = () => !window.__lumenGeckoSettings && !!(S.user &&!S.user.guest && !(S.win && S.win.private));
 
 // ---------------------------------------------------------------- Import aus anderen Browsern, Export
-async function openImport(fromWelcome = false) {
-  let sources = [];
-  try { sources = await call('import-sources') || []; } catch { /* egal */ }
-  const status = h('div', { class: 'hint', style: 'min-height:18px;margin-top:8px' });
-  // Was übernommen wird (alles vorausgewählt). Website-Anmeldungen (Cookies) gehen nicht: die Browser verschlüsseln sie nur für sich.
-  const WANT = [['bookmarks', 'Favoriten', 'star'], ['history', 'Verlauf', 'history'], ['searches', 'Suchverlauf', 'search'], ['shortcuts', 'Startseiten-Verknüpfungen', 'grid']];
+function importChecks() {
+  const WANT = [['bookmarks', 'Lesezeichen', 'star'], ['history', 'Verlauf', 'history'], ['searches', 'Suchverlauf', 'search'], ['shortcuts', 'Startseiten-Verknüpfungen', 'grid']];
   const want = {};
   const checks = h('div', { class: 'import-what' }, WANT.filter(([k]) => !(window.__lumenGeckoSettings && k === 'searches')).map(([k, label, ic]) => {
     want[k] = true;
     return h('label', { class: 'import-chk' }, h('input', { type: 'checkbox', checked: true, onchange: e => { want[k] = e.target.checked; } }), icon(ic), h('span', null, translate(label)));
   }));
+  return { want, checks };
+}
+function importSummary(n, name) {
+  const parts = [];
+  if (n.bookmarks) parts.push(n.bookmarks + ' ' + bmUnit(n.bookmarks));
+  if (n.history) parts.push(n.history + ' ' + translate('Einträge im Verlauf'));
+  if (n.searches) parts.push(n.searches + ' ' + translate(n.searches === 1 ? 'Suchanfrage' : 'Suchanfragen'));
+  if (n.shortcuts) parts.push(n.shortcuts + ' ' + translate(n.shortcuts === 1 ? 'Verknüpfung' : 'Verknüpfungen'));
+  return parts.length ? translate('Übernommen aus') + ' ' + name + ': ' + parts.join(', ') : translate('Nichts Neues gefunden in') + ' ' + name;
+}
+async function openImport(fromWelcome = false) {
+  let sources = [];
+  try { sources = await call('import-sources') || []; } catch { /* egal */ }
+  const status = h('div', { class: 'hint', style: 'min-height:18px;margin-top:8px' });
+  // Was übernommen wird (alles vorausgewählt). Website-Anmeldungen (Cookies) gehen nicht: die Browser verschlüsseln sie nur für sich.
+  const { want, checks } = importChecks();
   const mergeAll = r => {
     if (r && r.counts) return r.counts;   // Gecko: direkt in Lesezeichen und Verlauf übernommen
     const out = { bookmarks: 0, history: 0, searches: 0, shortcuts: 0 };
@@ -6340,7 +6495,7 @@ async function openImport(fromWelcome = false) {
       b.classList.add('done');
       // aus übersetzbaren Bausteinen zusammensetzen (sonst bliebe die Meldung in anderen Sprachen deutsch)
       const parts = [];
-      if (n.bookmarks) parts.push(n.bookmarks + ' ' + translate(n.bookmarks === 1 ? 'Favorit' : 'Favoriten'));
+      if (n.bookmarks) parts.push(n.bookmarks + ' ' + bmUnit(n.bookmarks));
       if (n.history) parts.push(n.history + ' ' + translate('Einträge im Verlauf'));
       if (n.searches) parts.push(n.searches + ' ' + translate(n.searches === 1 ? 'Suchanfrage' : 'Suchanfragen'));
       if (n.shortcuts) parts.push(n.shortcuts + ' ' + translate(n.shortcuts === 1 ? 'Verknüpfung' : 'Verknüpfungen'));
@@ -6361,7 +6516,10 @@ async function openImport(fromWelcome = false) {
       canImportPasswords() ? [
         h('h3', { class: 'imp-h' }, icon('key'), 'Passwörter'),
         h('p', { class: 'hint', style: 'margin:0 0 10px' }, 'Gespeicherte Passwörter aus einem anderen Browser in Lunera Vault übernehmen.'),
-        passwordImportBox(sources, status)] : null,
+        passwordImportBox(sources, status)] : window.__lumenGeckoSettings ? [
+        h('h3', { class: 'imp-h' }, icon('key'), 'Passwörter'),
+        h('p', { class: 'hint', style: 'margin:0 0 10px' }, 'Passwörter kommen hier nicht mit. Speichere sie im alten Browser als CSV-Datei und lies sie in Lunera Vault unter „Einstellungen“ ein.'),
+        h('button', { class: 'btn btn-sm', type: 'button', onclick: async () => { if (!(await call('open-lock'))) toast('Lunera Vault wurde nicht gefunden.', true); } }, icon('vault'), 'In Lunera Vault importieren')] : null,
       status)), { focus: false });
 }
 
@@ -6397,10 +6555,10 @@ td,th{padding:9px 14px;border-bottom:1px solid var(--edge);text-align:left;font-
 async function exportData() {
   const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const now = Math.floor(Date.now() / 1000);
-  const html = '<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Lunera Favoriten</H1>\n<DL><p>\n'
+  const html = '<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Lunera Lesezeichen</H1>\n<DL><p>\n'
     + S.bookmarks.map(b => '    <DT><A HREF="' + esc(b.url) + '" ADD_DATE="' + Math.floor((b.t || Date.now()) / 1000 || now) + '">' + esc(b.title) + '</A>').join('\n') + '\n</DL><p>\n';
   const ok = await call('save-file', { name: 'Lunera-Favoriten.html', filter: 'Lesezeichen (*.html)|*.html', content: html }).catch(() => false);
-  if (ok) toast('Favoriten exportiert', false, 'check');
+  if (ok) toast('Lesezeichen exportiert', false, 'check');
   if (!S.history.length && !mock) return;
   const q = v => '"' + String(v || '').replace(/"/g, '""') + '"';
   const csv = 'Zeit;Titel;Adresse\n' + S.history.slice().reverse().map(e => [new Date(e.t).toLocaleString(locale()), e.title, e.url].map(q).join(';')).join('\n');
@@ -6450,12 +6608,13 @@ function langRow() {
 }
 // ---------------------------------------------------------------- Datensicherung: frühere Stände zurückholen
 const BACKUP_STORES = [
-  ['bookmarks', 'Favoriten', 'Gespeicherte Favoriten und ihre Reihenfolge.'],
+  ['bookmarks', 'Lesezeichen', 'Gespeicherte Lesezeichen und ihre Reihenfolge.'],
   ['settings', 'Einstellungen', 'Design, Suchmaschine, Datenschutz und alles andere aus den Einstellungen.'],
   ['history', 'Verlauf', 'Besuchte Seiten.'],
   ['session', 'Sitzung', 'Die Tabs, die beim Start wieder geöffnet werden.']
 ];
-const backupUnit = (n, c) => n === 'bookmarks' ? (c === 1 ? 'Favorit' : 'Favoriten') : n === 'session' ? (c === 1 ? 'Tab' : 'Tabs') : n === 'settings' ? (c === 1 ? 'Einstellung' : 'Einstellungen') : (c === 1 ? 'Eintrag' : 'Einträge');
+const bmUnit = c => translate(c === 1 && currentLanguage() !== 'de' ? 'Favorit' : 'Lesezeichen');
+const backupUnit = (n, c) => n === 'bookmarks' ? (c === 1 && currentLanguage() !== 'de' ? 'Favorit' : 'Lesezeichen') : n === 'session' ? (c === 1 ? 'Tab' : 'Tabs') : n === 'settings' ? (c === 1 ? 'Einstellung' : 'Einstellungen') : (c === 1 ? 'Eintrag' : 'Einträge');
 async function openRestore(name) {
   if (!S.user || S.user.guest) return;
   const meta = BACKUP_STORES.find(x => x[0] === name) || [name, name];
@@ -6561,27 +6720,63 @@ function wgRow() {
 
 // Einstellungen öffnen = Einstellungs-Tab zeigen (bzw. dorthin wechseln)
 function openSettings() { closeOverlay(true); openSettingsTab(); }
+// Was von anderen stammt: Name und Lizenz. Die vollen Texte stehen in about:license
+const PARTS = [
+  ['Software', [['Gecko', 'MPL 2.0', 'https://firefox-source-docs.mozilla.org/'], ['uBlock Origin', 'GPL 3.0', 'https://github.com/gorhill/uBlock'],
+    ['Hunspell', 'MPL 1.1', 'https://hunspell.github.io/'], ['Comfortaa', 'SIL OFL 1.1', 'https://github.com/alexeiva/comfortaa']]],
+  ['Warnlisten', [['HaGeZi Threat Intelligence Feeds', 'GPL 3.0', 'https://github.com/hagezi/dns-blocklists'],
+    ['Online Malicious URL Blocklist (URLhaus)', 'CC0 1.0', 'https://gitlab.com/malware-filter/urlhaus-filter'],
+    ['uBlock filters – Badware risks', 'GPL 3.0', 'https://github.com/uBlockOrigin/uAssets']]],
+  ['Filterlisten', [['uBlock filters', 'GPL 3.0', 'https://github.com/uBlockOrigin/uAssets'], ['EasyList, EasyPrivacy', 'GPL 3.0 / CC BY-SA 3.0', 'https://easylist.to/'],
+    ['Peter Lowe’s Ad and tracking server list', 'McRae GPL 4.r53', 'https://pgl.yoyo.org/adservers/']]],
+  ['Wörterbücher', [['igerman98, frami', 'GPL 2.0 / 3.0', 'https://www.j3e.de/ispell/igerman98/', 'de'], ['SCOWL', 'SCOWL License', 'http://wordlist.aspell.net/', 'en'],
+    ['OpenTaal', 'BSD', 'https://www.opentaal.org/', 'nl'], ['Grammalecte', 'MPL 2.0', 'https://grammalecte.net/', 'fr'],
+    ['RLA-ES', 'MPL 1.1', 'https://github.com/sbosio/rla-es', 'es'], ['SJP.pl', 'Apache 2.0', 'https://sjp.pl/sl/en/', 'pl'],
+    ['LibreOffice', 'GPL 2.0', 'https://github.com/LibreOffice/dictionaries', 'cs']]]
+];
+function partsBox() {
+  const names = new Intl.DisplayNames(currentLanguage(), { type: 'language' });
+  return h('div', { class: 'srow srow-stack parts' }, PARTS.map(([group, list]) => h('div', null, h('b', null, group),
+    h('ul', { translate: 'no' }, list.map(([name, licence, url, lang]) => h('li', null,
+      h('a', { href: url, onclick: e => { e.preventDefault(); window.__lumenOpenPage(url); } }, lang ? names.of(lang) + ' (' + name + ')' : name),
+      h('span', null, licence)))))));
+}
 async function renderSettings(container) {
   if (location.pathname.endsWith('/settings.html')) document.title = translate('Einstellungen');
   const set = (k, v) => { S.settings[k] = v; saveUser('settings', 150); };
-  // Eigenes Design: zwei Hintergrund- und zwei Akzentfarben, wirkt sofort (Startseite, Fenster, Symbol)
-  const colorInputs = {};
-  const setCustom = (c, save = true) => {
-    S.settings.custom = { ...customColors(), ...c };
-    for (const k in colorInputs) colorInputs[k].value = S.settings.custom[k];
+  // Eigene Farben: eine bis vier, wirken sofort (Startseite, Fenster)
+  const setColors = list => {
+    S.settings.custom = { ...customColors(), colors: list, bg1: list[0], ...(list[1] ? { bg2: list[1] } : {}) };
     applyTheme(); try { refreshTints(); } catch { /* noch nicht da */ }
-    if (save) saveUser('settings', 300);
+    saveUser('settings', 300);
   };
-  const colorField = (k, label) => {
-    const inp = h('input', { type: 'color', class: 'cc-input', value: customColors()[k], 'aria-label': label });
-    inp.addEventListener('input', () => setCustom({ [k]: inp.value }));
-    colorInputs[k] = inp;
-    return h('label', { class: 'cc-field' }, inp, h('span', null, label));
+  const colorGrid = h('div', { class: 'cc-grid' });
+  const addColor = h('button', { class: 'btn btn-sm', type: 'button', onclick: () => {
+    const list = colorList();
+    if (list.length >= 4) return;
+    setColors([...list, list[list.length - 1]]); drawColors(list.length);
+    colorGrid.lastChild.querySelector('input').focus();
+  } }, icon('plus'), 'Farbe hinzufügen');
+  const drawColors = (active = 0) => {
+    const list = colorList();
+    colorGrid.replaceChildren(...list.map((c, i) => {
+      const label = translate('Farbe') + ' ' + (i + 1);
+      const inp = h('input', { type: 'color', class: 'cc-input', value: c, 'aria-label': label, autocomplete: 'off' });
+      if (i === active) inp.setAttribute('aria-current', 'true');
+      inp.addEventListener('input', () => { const l = colorList(); l[i] = inp.value; setColors(l); });
+      return h('div', { class: 'cc-field' }, h('label', null, inp, h('span', { translate: 'no' }, label)),
+        i ? iconBtn('x', translate('Farbe entfernen'), () => { const l = colorList(); l.splice(i, 1); setColors(l); drawColors(i - 1); }) : null);
+    }));
+    addColor.hidden = list.length >= 4;
+    if (box.el) box.el.dispatchEvent(new Event('lumen-colors'));
   };
-  const customBox = h('div', { class: 'custom-box', hidden: S.settings.tint !== 'farben' },
+  const box = {};
+  drawColors();
+  const customBox = box.el = h('div', { class: 'custom-box', hidden: S.settings.tint !== 'farben' },
     h('div', { class: 'cc-head' }, h('b', null, 'Eigene Farben'),
-      h('button', { class: 'btn btn-sm', type: 'button', onclick: () => { setCustom(CUSTOM_DEFAULT); customBox.dispatchEvent(new Event('lumen-colors')); } }, icon('reload'), 'Zurücksetzen')),
-    h('div', { class: 'cc-grid' }, colorField('bg1', 'Hintergrund 1'), colorField('bg2', 'Hintergrund 2'), colorField('acc1', 'Akzent 1'), colorField('acc2', 'Akzent 2')));
+      h('button', { class: 'btn btn-sm', type: 'button', onclick: () => { setColors([CUSTOM_DEFAULT.bg1]); drawColors(); } }, icon('reload'), 'Zurücksetzen')),
+    colorGrid,
+    h('div', { class: 'cc-foot' }, addColor, h('span', null, 'Ab zwei Farben entsteht ein Verlauf. Lunera dämpft die Farben, damit Text lesbar bleibt.')));
   const extList = h('div');
   const loadExt = async () => {
     try {
@@ -6589,11 +6784,20 @@ async function renderSettings(container) {
       const list = S.exts;
       renderExtBar();
       extList.replaceChildren(...(list.length ? list.map(x => h('div', { class: 'ext-row' }, extIcon(x), h('b', { translate: 'no' }, x.name),
-        window.__lumenGeckoSettings ? null : h('label', { class: 'row small', style: 'gap:8px;white-space:nowrap;cursor:pointer' }, 'In der Leiste', switchEl(isPinned(x.id), v => { pinExt(x.id, v); })),
-        iconBtn('trash', 'Entfernen', async () => { await call('ext-remove', { ext: x.id }); pinExt(x.id, false); loadExt(); })))
+        window.__lumenGeckoSettings ? extSwitch(x) : h('label', { class: 'row small', style: 'gap:8px;white-space:nowrap;cursor:pointer' }, 'In der Leiste', switchEl(isPinned(x.id), v => { pinExt(x.id, v); })),
+        x.bundled ? null : iconBtn('trash', 'Entfernen', async () => {
+          if (!(await askDialog(translate('Erweiterung entfernen?'), translate('„{name}“ wird mit allen Einstellungen entfernt.').replace('{name}', () => x.name), translate('Entfernen'), translate('Abbrechen'), 'trash'))) return;
+          await call('ext-remove', { ext: x.id }); pinExt(x.id, false); loadExt();
+        })))
         : [h('div', { class: 'hint' }, 'Keine eigenen Erweiterungen.')]));
     } catch (e) { extList.replaceChildren(h('div', { class: 'hint' }, e.message)); }
   };
+  const extSwitch = x => {
+    const sw = switchEl(!!x.enabled, v => Promise.resolve(call('ext-toggle', { ext: x.id, on: v })).catch(e => toast(e.message || String(e), true)).then(loadExt));
+    sw.querySelector('input').setAttribute('aria-label', x.name);
+    return sw;
+  };
+  window.__lumenExtView = () => { if (extList.isConnected) loadExt(); };
   const ro = !!(S.user && S.user.guest);
   // Tastenkürzel erst auf Knopfdruck zeigen (übersichtlicher)
   const keysBox = h('div', { class: 'hk-box', id: 'hk-list', hidden: true });
@@ -6686,33 +6890,19 @@ async function renderSettings(container) {
     setTimeout(() => document.addEventListener('mousedown', onDown, true), 0);
   };
   renderKeys();
+  if (window.__lumenGeckoSettings) document.addEventListener('visibilitychange', () => { if (!document.hidden && keysBox.isConnected) renderKeys(); });
   // Stil „Flach“: natürliche Farbtöne als Karten (Vorschau: Hintergrund, Fläche, Feld – je nach hell/dunkel)
   const curTintKey = tintKeyNow();
   const tints = h('div', { class: 'tint-grid' }, Object.entries(TINTS).map(([k, t]) => h('button', { class: 'tint-card' + (curTintKey === k ? ' active' : ''), type: 'button', 'data-k': k, onclick: e => {
     set('tint', k); applyTheme(); customBox.hidden = true;
     tints.querySelectorAll('.tint-card').forEach(b => b.classList.toggle('active', b === e.currentTarget));
   } }, h('span', { class: 'tc-prev' }, tintPrev(t)), h('b', null, t.label))));
-  // „Eigene“: Farbe frei wählen (Farbwähler in der Karte)
-  const ownPick = h('input', { type: 'color', class: 'tint-own-pick', value: /^#[0-9a-f]{6}$/i.test(S.settings.tintColor || '') ? S.settings.tintColor : '#5b6bb0', title: translate('Farbe wählen') });
-  const ownCard = h('button', { class: 'tint-card tint-own' + (S.settings.tint === 'eigene' ? ' active' : ''), type: 'button', 'data-k': 'eigene', onclick: e => {
-    if (e.target === ownPick) return;
-    set('tint', 'eigene'); if (!S.settings.tintColor) set('tintColor', ownPick.value); applyTheme();
-    tints.querySelectorAll('.tint-card').forEach(b => b.classList.toggle('active', b === ownCard));
-    ownPick.click();
-  } }, h('span', { class: 'tc-prev' }, tintPrev(hexTint(ownPick.value))), h('b', null, 'Eigene'), ownPick);
-  ownPick.addEventListener('input', () => {
-    S.settings.tint = 'eigene'; S.settings.tintColor = ownPick.value; applyTheme(); customBox.hidden = true;
-    ownCard.querySelector('.tc-prev').replaceChildren(...tintPrev(hexTint(ownPick.value)));
-    tints.querySelectorAll('.tint-card').forEach(b => b.classList.toggle('active', b === ownCard));
-  });
-  ownPick.addEventListener('change', () => set('tintColor', ownPick.value));
-  if (S.settings.tint === 'eigene') tints.append(ownCard);
   const colorsCard = h('button', { class: 'tint-card' + (S.settings.tint === 'farben' ? ' active' : ''), type: 'button', 'data-k': 'farben', onclick: () => {
     set('tint', 'farben'); applyTheme(); customBox.hidden = false;
     tints.querySelectorAll('.tint-card').forEach(b => b.classList.toggle('active', b === colorsCard));
-  } }, h('span', { class: 'tc-prev' }, tintPrev(hexTint(customColors().bg1))), h('b', null, 'Eigene'));
+  } }, h('span', { class: 'tc-prev' }, tintPrev(hexTint(colorList()[0]))), h('b', null, 'Eigene'));
   tints.append(colorsCard);
-  const refreshTints = () => tints.querySelectorAll('.tint-card').forEach(b => b.querySelector('.tc-prev').replaceChildren(...tintPrev(b.dataset.k === 'eigene' ? hexTint(ownPick.value) : b.dataset.k === 'farben' ? hexTint(customColors().bg1) : TINTS[b.dataset.k])));
+  const refreshTints = () => tints.querySelectorAll('.tint-card').forEach(b => b.querySelector('.tc-prev').replaceChildren(...tintPrev(b.dataset.k === 'farben' ? hexTint(colorList()[0]) : TINTS[b.dataset.k])));
   const tintHead = h('div', { class: 'ap-h' }, 'Farbton');
   // Aussehen als Karten: Erscheinungsbild (Mini-Fenster), Stil, Hintergrund. Auswahl nur als Ring.
   const pickCards = (box, el) => box.querySelectorAll('.ap-card').forEach(b => b.classList.toggle('active', b === el));
@@ -6734,6 +6924,10 @@ async function renderSettings(container) {
       return el('svg', { viewBox: '360 250 1000 620', preserveAspectRatio: 'xMaxYMax meet' },
         ...['M1040 420V560A110 110 0 0 0 1150 670H1440', 'M998 372V560A152 152 0 0 0 1150 712H1440', 'M956 324V560A194 194 0 0 0 1150 754H1440', 'M914 276V560A236 236 0 0 0 1150 796H1440'].map(d => el('path', { d })));
     }
+    if (k === 'wellen') {
+      return el('svg', { viewBox: '0 0 1000 560', preserveAspectRatio: 'none' },
+        ...[0, 1, 2, 3].map(n => { const a = 70 - 8 * n, y = 260 + 72 * n; return el('path', { d: `M-20 ${y + a}C220 ${y + a * 1.5} 300 ${y - a} 550 ${y - a * .2}C800 ${y + a * .6} 850 ${y + a} 1020 ${y - a * .9}V580H-20Z` }); }));
+    }
     if (k === 'sterne') {
       return el('svg', { viewBox: '0 0 200 64', preserveAspectRatio: 'xMidYMid slice' },
         ...BG_STARS.map(([cx, cy, r, o]) => el('circle', { cx, cy, r, opacity: o })));
@@ -6742,7 +6936,7 @@ async function renderSettings(container) {
   };
   const bgTile = (k, l) => h('button', { type: 'button', class: 'ap-card ap-bg' + (backdropKey() === k ? ' active' : ''), onclick: e => { pickCards(bgBox, e.currentTarget); set('backdrop', k); } },
     h('span', { class: 'ap-bgp ap-bgp-' + k, 'aria-hidden': 'true' }, bgPrev(k)), h('b', null, l));
-  const bgBox = h('div', { class: 'ap-cards ap-3' }, [['kurven', 'Streifen'], ['sterne', 'Sterne'], ['ruhig', 'Schlicht']].map(([k, l]) => bgTile(k, l)));
+  const bgBox = h('div', { class: 'ap-cards ap-4' }, [['kurven', 'Streifen'], ['wellen', 'Wellen'], ['sterne', 'Sterne'], ['ruhig', 'Schlicht']].map(([k, l]) => bgTile(k, l)));
   // Anordnung: Tabs oben oder unten (nur bei Tabs oben), Adressleiste oben, unten oder in der Seitenleiste
   const relayout = (k, v) => { set(k, v); applyLayout(); renderStatic(); };
   const addrOpts = () => [['top', 'Oben'], ['bottom', 'Unten'], ...(S.settings.layout !== 'horizontal' ? [['side', 'In der Seitenleiste']] : [])];
@@ -6750,7 +6944,7 @@ async function renderSettings(container) {
   const layoutRows = {
     tabsPos: srow('Tableiste oben oder unten', null, seg([['top', 'Oben'], ['bottom', 'Unten']], S.settings.tabsPos || 'top', v => relayout('tabsPos', v))),
     addr: srow('Adressleiste', 'In der Seitenleiste reicht die Webseite bis ganz nach oben.', seg(addrOpts(), addrVal(), v => { relayout('addrPos', v); showLayoutRows(); })),
-    overlay: window.__lumenGeckoSettings ? srow('Seitenleiste nur bei Bedarf', 'Die Leiste ist schmal und klappt auf, wenn die Maus darauf zeigt.',
+    overlay: window.__lumenGeckoSettings ? srow('Seitenleiste nur bei Bedarf', 'Die Leiste ist ausgeblendet und öffnet sich über das Symbol oben.',
       switchEl(!!S.settings.sideOverlay, v => set('sideOverlay', v))) : null
   };
   const showLayoutRows = () => {
@@ -6781,6 +6975,75 @@ async function renderSettings(container) {
     srow('Helligkeit', 'Dunkelt Lunera und alle Webseiten ab.', slideEl('brightness', 'Helligkeit', 40)),
     srow('Nachtmodus', 'Wärmere Farben mit weniger Blau.', seg([['off', 'Aus'], ['on', 'Ein'], ['auto', 'Nach Uhrzeit']], S.settings.night, v => { set('night', v); showLight(); })),
     warmRow, timeRow] : [];
+  const ZOOMS = [80, 90, 100, 110, 120, 133, 150, 170, 200];
+  const zoomSel = selectEl(ZOOMS.map(z => [String(z), z + ' %']), '100', v => window.__lumenZoom.set(Number(v)).catch(e => toast(e.message || String(e), true)));
+  zoomSel.style.fontVariantNumeric = 'tabular-nums';
+  const zoomRow = window.__lumenZoom ? srow('Standardgröße für Webseiten', 'Einzelne Seiten änderst du mit Strg+Plus und Strg+Minus.', zoomSel) : null;
+  if (zoomRow) window.__lumenZoom.get().then(z => { zoomSel.value = String(ZOOMS.reduce((a, b) => (Math.abs(b - z) < Math.abs(a - z) ? b : a))); }).catch(() => {});
+  const DNS = window.__lumenDns;
+  let dnsRows = [];
+  if (DNS) {
+    const cur = DNS.get();
+    const note = h('span', { role: 'status' });
+    const DNS_TEXT = {
+      ok: 'Die Verbindung zum Anbieter steht.',
+      trying: 'Die Verbindung zum Anbieter wird aufgebaut …',
+      failed: 'Der Anbieter antwortet nicht. Solange schlägt Lunera Adressen unverschlüsselt über dein Netz nach.',
+      vpn: 'Dein VPN ist an und schlägt Adressen selbst nach. Diese Einstellung ruht so lange.',
+    };
+    const who = selectEl(DNS.providers.map(p => [p.id, p.name]), cur.provider, v => { DNS.set({ provider: v }); tick(); });
+    who.setAttribute('translate', 'no');
+    const whoRow = srow('Anbieter', note, who);
+    const tick = () => {
+      const on = DNS.get().on;
+      whoRow.hidden = !on;
+      if (on) note.textContent = translate(DNS_TEXT[DNS.state()] || DNS_TEXT.trying);
+    };
+    tick();
+    const timer = setInterval(() => { if (!whoRow.isConnected) clearInterval(timer); else if (!document.hidden) tick(); }, 3000);
+    dnsRows = [
+      srow('Adressen verschlüsselt nachschlagen', 'Die Abfrage läuft verschlüsselt zu einem Anbieter. Dieser Anbieter sieht dann, welche Adressen du aufrufst.', switchEl(cur.on, v => { DNS.set({ on: v }); tick(); })),
+      whoRow];
+  }
+  const DL = window.__lumenDownloads;
+  const dlPath = h('span', { translate: 'no', style: 'overflow-wrap:anywhere' });
+  if (DL) DL.dir().then(p => { dlPath.textContent = p; }).catch(() => {});
+  const dlRows = DL ? [
+    srow('Speicherort', dlPath, h('button', { class: 'btn btn-sm', type: 'button', onclick: async () => {
+      try { const p = await DL.pick(translate('Speicherort für Downloads')); if (p) dlPath.textContent = p; } catch (e) { toast(e.message || String(e), true); }
+    } }, 'Ändern …')),
+    srow('Vor jedem Download fragen', 'Du wählst dann jedes Mal Ordner und Namen.', switchEl(DL.ask(), v => DL.setAsk(v)))] : [];
+  const shutSw = k => switchEl(!!S.settings[k], v => set(k, v));
+  const shutRows = window.__lumenGeckoSettings ? [
+    srow('Verlauf', 'Die letzten Tabs öffnen sich dann beim Start nicht wieder.', shutSw('shutHistory')),
+    srow('Cookies und Websitedaten', 'Meldet dich von den meisten Seiten ab', shutSw('shutCookies')),
+    srow('Bilder und Dateien im Cache', null, shutSw('shutCache'))] : [];
+  const showShut = () => shutRows.forEach(r => { r.hidden = !S.settings.shutClear; });
+  showShut();
+  const shutRow = window.__lumenGeckoSettings ? srow('Beim Beenden löschen', 'Löscht die gewählten Daten jedes Mal, wenn du Lunera beendest.', switchEl(!!S.settings.shutClear, v => {
+    if (v && !S.settings.shutChosen) {
+      for (const [k, on] of [['shutHistory', false], ['shutCookies', false], ['shutCache', true]]) { set(k, on); shutRows[['shutHistory', 'shutCookies', 'shutCache'].indexOf(k)].querySelector('input').checked = on; }
+      set('shutChosen', true);
+    }
+    set('shutClear', v); showShut();
+  })) : null;
+  // Suchwörter für Zeilen, die nicht mehr im Bereich dieses Namens stehen
+  const kw = (row, name) => { if (row) row.dataset.kw = (name + ' ' + translate(name)).toLowerCase(); return row; };
+  const perfRow = kw(srow('Speicher sparen', 'Unbenutzte Tabs schlafen und laden beim Anklicken neu. Tabs mit Ton, Eingaben oder Anheftung bleiben wach.',
+    switchEl(memOn, v => {
+      set('saveMem', v);
+      if (window.__lumenGeckoSettings) {
+        const sel = sleepRow.querySelector('select');
+        if (!v) { set('tabSleepKeep', S.settings.tabSleep ? Number(S.settings.tabSleepMin) || 30 : 0); set('tabSleep', false); }
+        else if (S.settings.tabSleepKeep > 0) { set('tabSleepMin', S.settings.tabSleepKeep); set('tabSleep', true); }
+        sel.value = S.settings.tabSleep ? String(S.settings.tabSleepMin || 30) : '0';
+      }
+      sleepRow.hidden = !v || !window.__lumenGeckoSettings; applyTheme();
+    })), 'Leistung');
+  perfRow.id = 'set-perf';
+  const keysRow = srow('Tastenkürzel', null, keysBar);
+  keysRow.id = 'set-keys';
+  const shield = shieldSettings();
   const body = h('div', { class: 'panel-body' },
     h('div', { class: 'sec-title' }, 'Design'),
     h('div', { class: 'design-box ap' },
@@ -6791,56 +7054,54 @@ async function renderSettings(container) {
       customBox,
       h('div', { class: 'ap-h' }, 'Hintergrund'),
       bgBox),
-    srow('Webseiten folgen hell oder dunkel', 'Nur Seiten, die beides anbieten.', switchEl(S.settings.webDark, v => { set('webDark', v); applyTheme(); })),
+    window.__lumenGeckoSettings
+      ? srow('Webseiten hell oder dunkel', 'Nur Seiten, die beides anbieten.', selectEl([['lumen', 'Wie Lunera'], ['light', 'Immer hell'], ['dark', 'Immer dunkel']], S.settings.webScheme || 'lumen', v => set('webScheme', v)))
+      : srow('Webseiten folgen hell oder dunkel', 'Nur Seiten, die beides anbieten.', switchEl(S.settings.webDark, v => { set('webDark', v); applyTheme(); })),
+    window.__lumenGeckoSettings ? srow('Seiten übersetzen', 'Über „Seite übersetzen“ im Menü. Der Text bleibt auf diesem Gerät, je Sprache wird beim ersten Übersetzen ein Sprachpaket geladen.', switchEl(!!S.settings.translatePages, v => set('translatePages', v))) : null,
     ...lightRows,
     h('div', { class: 'sec-title' }, 'Aufbau'),
     srow('Tableiste', null, seg([['vertical', 'Seitlich', 'layoutV'], ['horizontal', 'Oben', 'layoutH']], S.settings.layout, v => { set('layout', v); applyLayout(); renderStatic(); showLayoutRows(); })),
     layoutRows.tabsPos,
     layoutRows.addr,
     layoutRows.overlay,
-    srow('Favoritenleiste', 'Unter der Adressleiste. Strg+Umschalt+B schaltet um.', switchEl(S.settings.bookmarksBar, v => { set('bookmarksBar', v); renderBookmarkBar(); })),
+    srow('Lesezeichenleiste', 'Unter der Adressleiste. Strg+Umschalt+B schaltet um.', switchEl(S.settings.bookmarksBar, v => { set('bookmarksBar', v); renderBookmarkBar(); })),
     srow('Weniger Symbole', 'Ausgeblendetes steht im Menü und im Rechtsklick.',
       switchEl(isMinimal(), v => { set('minimal', v); applyTheme(); renderStatic(); renderExtBar(); renderDlButton(); })),
     srow('Symbolleiste', null, h('button', { class: 'btn btn-sm', type: 'button', onclick: () => (window.__lumenCustomize ? window.__lumenCustomize() : openToolbarSettings()) }, 'Anpassen …')),
-    h('div', { class: 'sec-title' }, 'Start und neuer Tab'),
-    srow('Beim Start', null, seg([['restore', 'Letzte Tabs öffnen'], ['newtab', 'Neuer Tab']], S.settings.startup, v => set('startup', v))),
+    h('div', { class: 'sec-title' }, 'Startseite'),
     srow('Neuer Tab zeigt', null,
       seg([['lumen', 'Startseite'], ['engine', 'Suchmaschine']], S.settings.ntMode === 'engine' ? 'engine' : 'lumen', v => set('ntMode', v))),
     srow('Startseite zeigt', null,
       selectEl([['full', 'Suche und Verknüpfungen'], ['search', 'Nur Suche'], ['shortcuts', 'Nur Verknüpfungen'], ['empty', 'Leer']], ['full', 'empty', 'shortcuts', 'search'].includes(S.settings.ntLayout) ? S.settings.ntLayout : 'full', v => { set('ntLayout', v); pushNewtabs(); })),
     h('div', { class: 'sec-title' }, 'Suche'),
-    h('div', { class: 'srow srow-stack' }, h('div', { class: 'txt' }, h('b', null, 'Suchmaschine')), engineGrid()),
+    h('div', { class: 'srow srow-stack' }, h('div', { class: 'txt' }, h('b', null, 'Suchmaschine')), engineGrid(true)),
     srow('Suchvorschläge', null, switchEl(S.settings.suggest !== false, v => set('suggest', v))),
     srow('Adresse anzeigen', null,
       seg([['compact', 'Nur Website'], ['full', 'Ganze Adresse']], S.settings.fullUrl ? 'full' : 'compact', v => { set('fullUrl', v === 'full'); renderToolbarState(); })),
     h('div', { class: 'sec-title' }, 'Sicherheit und Datenschutz'),
     srow('Nur sichere Verbindungen (HTTPS)', 'Unverschlüsselte Seiten öffnen erst nach einer Warnung. Geräte im Heimnetz sind ausgenommen.', switchEl(S.settings.httpsOnly !== false, v => { set('httpsOnly', v); applyTheme(); })),
-    srow('Warnung bei verdächtigen Seiten', 'Prüft Adressen gegen eine Liste auf diesem Gerät. Nichts wird gesendet.', switchEl(S.settings.smartscreen !== false, v => { set('smartscreen', v); applyTheme(); })),
-    srow('Passwörter', 'Zugangsdaten füllst du über den Schlüssel in der Adressleiste aus.',
+    window.__lumenGeckoSettings ? srow('Vor gefährlichen Seiten warnen', 'Der Abgleich läuft nur auf diesem Gerät.', switchEl(S.settings.smartscreen !== false, v => set('smartscreen', v))) : null,
+    srow('Passwörter', 'Anmeldungen füllst du über das Schloss im Eingabefeld aus.',
       h('button', { class: 'btn btn-sm', type: 'button', onclick: async () => { if (!(await call('open-lock'))) toast('Lunera Vault wurde nicht gefunden.', true); } }, icon('vault'), 'Lunera Vault')),
-    shieldSettings(),
+    shield,
     srow('Tracking-Schutz', null,
       selectEl([['strict', 'Überall'], ['basic', 'Nur in privaten Fenstern'], ['none', 'Aus']], S.settings.tracking === 'balanced' ? 'strict' : S.settings.tracking, v => { set('tracking', v); applyTheme(); })),
     wgRow(),
     h('div', { class: 'sec-title' }, 'Tabs'),
+    srow('Beim Start', null, seg([['restore', 'Letzte Tabs öffnen'], ['newtab', 'Neuer Tab']], S.settings.startup, v => set('startup', v))),
     srow('Tab-Vorschau', null, switchEl(S.settings.tabPreview !== false, v => { set('tabPreview', v); renderTabs(); })),
-    window.__lumenGeckoSettings ? srow('Bild-im-Bild beim Tabwechsel', 'Laufende Videos spielen in einem kleinen Fenster weiter.',
-      switchEl(S.settings.autoPip !== false, v => set('autoPip', v))) : null,
     srow('Neue Tabs aus Links', 'Mittelklick oder Strg+Klick.',
       selectEl([['bg', 'Im Hintergrund'], ['fg', 'Im Vordergrund']], S.settings.bgTabs === false ? 'fg' : 'bg', v => { set('bgTabs', v === 'bg'); applyTheme(); })),
     h('div', { class: 'sec-title' }, 'Bedienung'),
-    srow('Mausgesten', 'Rechte Maustaste halten und ziehen: nach links zurück, nach rechts vor, hoch und runter wechselt den Tab.', switchEl(S.settings.gestures !== false, v => { set('gestures', v); applyTheme(); })),
-    srow('Benachrichtigungen ablehnen', null, switchEl(!!S.settings.dnd, v => { set('dnd', v); applyTheme(); })),
+    zoomRow,
+    ...dlRows,
+    srow('Websites dürfen nicht nach Benachrichtigungen fragen', 'Schon erlaubte Websites bleiben erlaubt.', switchEl(!!S.settings.dnd, v => { set('dnd', v); applyTheme(); })),
     window.__lumenGeckoSettings ? srow('Suche mit Strg+Q', 'Öffnet ein Suchfeld mitten im Fenster.',
       switchEl(S.settings.spotlight !== false, v => set('spotlight', v))) : null,
-    h('div', { class: 'sec-title' }, 'Leistung'),
-    srow('Speicher sparen', 'Unbenutzte Tabs schlafen und laden beim Anklicken neu. Tabs mit Ton, Eingaben oder Anheftung bleiben wach.',
-      switchEl(memOn, v => {
-        set('saveMem', v);
-        if (!v && window.__lumenGeckoSettings) { set('tabSleep', false); sleepRow.querySelector('select').value = '0'; }
-        sleepRow.hidden = !v || !window.__lumenGeckoSettings; applyTheme();
-      })),
-    sleepRow,
+    perfRow,
+    kw(sleepRow, 'Leistung'),
+    keysRow,
+    keysBox,
     h('div', { class: 'sec-title' }, 'Erweiterungen'),
     extList,
     window.__lumenGeckoSettings ? h('div', { class: 'row', style: 'margin-top:8px;gap:8px;flex-wrap:wrap' },
@@ -6849,27 +7110,39 @@ async function renderSettings(container) {
         try { const n = await call('ext-install-file'); if (n) { toast(translate('„{name}“ ist installiert.').replace('{name}', n)); loadExt(); } } catch (e) { toast(e.message || String(e), true); }
       } }, icon('folder'), 'Aus Datei installieren …'),
       h('button', { class: 'btn btn-sm', type: 'button', onclick: () => call('ext-store') }, icon('puzzle'), 'Erweiterungen finden …')) : null,
-    h('div', { class: 'sec-title' }, 'Tastenkürzel'),
-    keysBar,
-    keysBox,
     h('div', { class: 'sec-title' }, 'Daten'),
-    srow('Aus anderem Browser importieren', 'Favoriten, Verlauf und Verknüpfungen übernehmen, auch aus einer Datei.',
+    srow('Aus anderem Browser importieren', 'Lesezeichen, Verlauf und Verknüpfungen übernehmen, auch aus einer Datei.',
       h('button', { class: 'btn btn-sm', type: 'button', onclick: () => openImport() }, icon('download2'), 'Importieren …')),
-    srow('Daten exportieren', 'Favoriten und Verlauf als Datei speichern.',
+    srow('Daten exportieren', 'Lesezeichen und Verlauf als Datei speichern.',
       h('button', { class: 'btn btn-sm', type: 'button', onclick: () => exportData() }, icon('upload'), 'Exportieren …')),
     srow('Browserdaten löschen', 'Verlauf, Cookies und Cache.', h('button', { class: 'btn btn-sm', type: 'button', onclick: () => openClearData() }, icon('trash'), 'Löschen …')),
+    shutRow,
+    ...shutRows,
     defaultRow(),
+    h('div', { class: 'sec-title' }, 'Erweitert'),
+    srow('Mausgesten', 'Rechte Maustaste halten und ziehen: nach links zurück, nach rechts vor, hoch und runter wechselt den Tab.', switchEl(S.settings.gestures !== false, v => { set('gestures', v); applyTheme(); })),
+    window.__lumenGeckoSettings ? kw(srow('Strg+Tab zeigt zuletzt benutzte Tabs', 'Sonst geht es der Reihe nach durch die Tabs.', switchEl(!!S.settings.ctrlTabRecent, v => set('ctrlTabRecent', v))), 'Tabs') : null,
+    window.__lumenGeckoSettings ? kw(srow('Bild-im-Bild beim Tabwechsel', 'Laufende Videos spielen in einem kleinen Fenster weiter.',
+      switchEl(S.settings.autoPip !== false, v => set('autoPip', v))), 'Tabs') : null,
+    kw(shield.filtRow, 'Werbung und Tracker'),
+    ...dnsRows.map(r => kw(r, 'Sicherheit und Datenschutz')),
     h('div', { class: 'sec-title' }, 'Über'),
-    srow(APP_NAME + ' ' + ((S.win && S.win.version) || APP_VERSION), (S.win && S.win.engine) || null, null),
+    srow(APP_NAME + ' ' + ((S.win && S.win.version) || APP_VERSION), (S.win && S.win.engine) || null,
+      window.__lumenOpenPage ? h('button', { class: 'btn btn-sm', type: 'button', onclick: () => {
+        window.__lumenNewsSeen?.();
+        window.__lumenOpenPage('https://lunera.lu/news/');
+      } }, 'Neuerungen') : null),
     langRow(),
     updateRow(),
-    IS_MAC ? srow('Einführung', null, h('button', { class: 'btn btn-sm', type: 'button', onclick: () => { location.hash = '#welcome'; location.reload(); } }, 'Anzeigen')) : null,
+    window.__lumenGeckoSettings ? srow('Einführung', null, h('button', { class: 'btn btn-sm', type: 'button', onclick: () => { location.hash = '#welcome-again'; location.reload(); } }, 'Anzeigen')) : null,
+    window.__lumenReport ? srow('Problem melden', 'Bereitet eine E-Mail an support@lunera.lu vor, mit Version und System. Abschicken tust du selbst.', h('button', { class: 'btn btn-sm', type: 'button', onclick: () => openReport() }, 'Vorbereiten …')) : null,
+    window.__lumenGeckoSettings ? partsBox() : null,
     window.__lumenOpenPage ? srow('Lizenzen', null, h('button', { class: 'btn btn-sm', type: 'button', onclick: () => window.__lumenOpenPage('about:license') }, 'Anzeigen')) : null);
   // Ganze Seite wie die Einstellungen eines Browsers: links Navigation mit Suche, rechts die Bereiche als Karten.
   // Aus der flachen Liste (Abschnittstitel, Zeilen …) werden Abschnitte mit Überschrift und Karte.
-  const SEC_ICON = { 'Design': 'palette', 'Aufbau': 'layoutV', 'Start und neuer Tab': 'home', 'Suche': 'search',
+  const SEC_ICON = { 'Design': 'palette', 'Aufbau': 'layoutV', 'Startseite': 'home', 'Suche': 'search',
     'Sicherheit und Datenschutz': 'shieldCheck', 'Werbung und Tracker': 'shield', 'VPN': 'vpn', 'Daten': 'download2', 'Tabs': 'tabs',
-    'Bedienung': 'hand', 'Leistung': 'sleep', 'Erweiterungen': 'puzzle', 'Tastenkürzel': 'keyboard', 'Über': 'info' };
+    'Bedienung': 'hand', 'Erweiterungen': 'puzzle', 'Erweitert': 'sliders', 'Über': 'info' };
   const sections = [];
   let cur = null;
   for (const node of [...body.childNodes]) {
@@ -6882,7 +7155,8 @@ async function renderSettings(container) {
     } else if (cur) cur.card.append(node);
     else { const lead = h('div', { class: 'set-lead' }); lead.append(node); sections.push({ key: '', el: lead, lead: true }); }
   }
-  const page = h('div', { class: 'set-page' }, sections.map(s => s.el));
+  const noHit = h('p', { class: 'hint set-nohits', role: 'status', hidden: true }, 'Keine Treffer');
+  const page = h('div', { class: 'set-page' }, sections.map(s => s.el), noHit);
   // Angeklickter Abschnitt bleibt markiert, auch wenn die Seite nicht weiter scrollen kann (die letzten Abschnitte
   // erreichen den oberen Rand nie) – bis man selbst scrollt
   let picked = -1;
@@ -6901,11 +7175,14 @@ async function renderSettings(container) {
       if (s.lead) { s.el.hidden = !!q; continue; }
       let any = false;
       for (const row of s.card.children) {
-        const hit = !q || row.textContent.toLowerCase().includes(q) || s.key.toLowerCase().includes(q) || translate(s.key).toLowerCase().includes(q);
+        const hit = !q || row.textContent.toLowerCase().includes(q) || (row.dataset.kw || '').includes(q) || s.key.toLowerCase().includes(q) || translate(s.key).toLowerCase().includes(q);
         row.classList.toggle('set-nohit', !hit); if (hit && !row.hidden) any = true;
       }
       s.el.hidden = !any;
     }
+    const acc = page.querySelector('.lumen-account');
+    if (acc) acc.hidden = !!q && !acc.textContent.toLowerCase().includes(q);
+    noHit.hidden = !q || sections.some(s => !s.el.hidden) || !!(acc && !acc.hidden);
     main.scrollTop = 0;
   });
   const nav = h('nav', { class: 'set-nav' },
@@ -7341,9 +7618,15 @@ async function toggleSidebar(target) {
 // ====================================================================== Hinweise
 
 function toast(msg, err = false, ic = null) {
-  const el = h('div', { class: 'toast' + (err ? ' err' : '') }, icon(ic || (err ? 'warn' : 'check')), msg);
+  const el = h('div', { class: 'toast' + (err ? ' err' : ''), role: err ? 'alert' : 'status' }, icon(ic || (err ? 'warn' : 'check')), msg);
   $('#toast').append(el);
-  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 220); }, 2600);
+  let timer = 0;
+  const arm = () => { timer = setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 220); }, err ? 8000 : 2600); };
+  if (err) {
+    el.addEventListener('mouseenter', () => clearTimeout(timer));
+    el.addEventListener('mouseleave', arm);
+  }
+  arm();
 }
 
 // ====================================================================== Neuer-Tab-Seite
@@ -7356,7 +7639,7 @@ function newtabData() {
     type: 'init', lang: currentLanguage(), vars: cs, mode: mode(), tone: '', glass: document.documentElement.dataset.glass || 'normal', engine: engineName(),
     name: S.user ? (S.user.guest ? '' : displayName(S.user)) : '',
     private: !!(S.win && S.win.private) || !!(S.user && S.user.guest),
-    privateText: S.win && S.win.private ? 'Inkognito: Verlauf, Suchen, Cookies und Eingaben werden nach dem Schließen des Fensters gelöscht.' : null,
+    privateText: S.win && S.win.private ? 'Privates Fenster: Verlauf, Suchen, Cookies und Eingaben werden nach dem Schließen des Fensters gelöscht.' : null,
     siteIcons: lockPrefs().siteIcons !== false,
     showLogo: S.settings.showLogo !== false,
     minimal: isMinimal(),
@@ -7771,7 +8054,7 @@ function mockCall(c, a) {
     default: return true;
   }
 }
-if (mock) window.__lumenPreview = { S, askDialog, promptDialog, startGuest, openSettings, openWelcome, openImport, profileDialog, mainMenu: () => mainMenu(btnMenu), showLogin, onEvent, newtabData, newTab, setActive, applyTheme, renderTabs, closeOverlay };
+if (mock) window.__lumenPreview = { S, askDialog, promptDialog, startGuest, openSettings, openWelcome, openImport, openClearData, profileDialog, mainMenu: () => mainMenu(btnMenu), showLogin, onEvent, newtabData, newTab, setActive, applyTheme, renderTabs, closeOverlay };
 
 boot().catch(e => { console.error(e); showLogin(e.message); });
 

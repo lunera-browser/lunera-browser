@@ -4,7 +4,7 @@
 
 about-about-title = O stránkách about
 about-about-note =
-    Pro vaše pohodlí je zde seznam stránek „about“.<br/>
+    Pro tvoje pohodlí je zde seznam stránek „about“.<br/>
     Některé z nich mohou být matoucí. Některé slouží jen k diagnostice.<br/>
     A některé jsou vynechány, protože vyžadují parametry v adrese.
 

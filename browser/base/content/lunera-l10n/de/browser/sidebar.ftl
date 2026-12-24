@@ -11,13 +11,13 @@ menu-view-open-tabs =
 sidebar-options-menu-button =
     .title = Menü öffnen
 sidebar-history-date-today =
-    .heading = Heute – { DATETIME($date, dateStyle: "full") }
+    .heading = Heute – { $date }
 sidebar-history-date-yesterday =
-    .heading = Gestern – { DATETIME($date, dateStyle: "full") }
+    .heading = Gestern – { $date }
 sidebar-history-date-this-month =
-    .heading = { DATETIME($date, dateStyle: "full") }
+    .heading = { $date }
 sidebar-history-date-prev-month =
-    .heading = { DATETIME($date, month: "long", year: "numeric") }
+    .heading = { $date }
 sidebar-history-site-localhost =
     .heading = (lokale Dateien)
 sidebar-history-delete =
@@ -64,7 +64,7 @@ sidebar-context-menu-open-in-container-tab =
 sidebar-context-menu-open-in-window =
     .label = In neuem Fenster öffnen
 sidebar-context-menu-open-in-private-window =
-    .label = In neuem Inkognito-Fenster öffnen
+    .label = In neuem privaten Fenster öffnen
 sidebar-context-menu-forget-site =
     .label = Alle Daten der Website löschen…
 sidebar-context-menu-bookmark-tab =
@@ -164,7 +164,7 @@ sidebar-widget-show-sidebar2 =
 sidebar-widget-hide-sidebar2 =
     .tooltiptext = Seitenleiste ausblenden ({ $shortcut })
     .label = Seitenleisten
-sidebar-pins-promo-text = Ziehen Sie wichtige Tabs hierher, um sie griffbereit zu haben
+sidebar-pins-promo-text = Ziehe wichtige Tabs hierher, um sie griffbereit zu haben
 
 ### en-US
 

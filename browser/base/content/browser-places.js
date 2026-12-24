@@ -301,7 +301,13 @@ var StarUI = {
       isNewBookmark: this._isNewBookmark,
     });
 
-    this.panel.openPopup(BookmarkingUI.anchor, "bottomright topright");
+    const { anchor } = BookmarkingUI;
+    this.panel.openPopup(
+      anchor,
+      anchor.id == "tabbrowser-tabpanels"
+        ? "topright topright"
+        : "bottomright topright"
+    );
   },
 
   _createPanelIfNeeded() {

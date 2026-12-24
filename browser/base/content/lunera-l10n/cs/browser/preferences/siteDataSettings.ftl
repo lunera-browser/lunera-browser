@@ -4,7 +4,7 @@
 
 site-data-settings-window =
     .title = Správa cookies a dat stránek
-site-data-settings-description = Následující webové stránky ukládají do vašeho počítače cookies a data stránek. { -brand-short-name } uchovává data stránek s trvalým úložištěm, dokud je nesmažete, a data stránek s dočasným úložištěm maže podle potřeby místa.
+site-data-settings-description = Následující webové stránky ukládají do tvého počítače cookies a data stránek. { -brand-short-name } uchovává data stránek s trvalým úložištěm, dokud je nesmažeš, a data stránek s dočasným úložištěm maže podle potřeby místa.
 site-data-search-textbox =
     .placeholder = Hledat webové stránky
     .accesskey = H
@@ -35,8 +35,8 @@ site-data-removing-dialog =
     .title = { site-data-removing-header }
     .buttonlabelaccept = Odebrat
 site-data-removing-header = Odebrání cookies a dat stránek
-site-data-removing-desc = Odebráním cookies a dat stránek můžete být z webových stránek odhlášeni. Opravdu chcete změny provést?
-site-data-removing-single-desc = Odebráním cookies a dat stránek můžete být z webových stránek odhlášeni. Opravdu chcete odebrat cookies a data stránek pro <strong>{ $baseDomain }</strong>?
+site-data-removing-desc = Odebráním cookies a dat stránek můžeš být z webových stránek odhlášen. Opravdu chceš změny provést?
+site-data-removing-single-desc = Odebráním cookies a dat stránek můžeš být z webových stránek odhlášen. Opravdu chceš odebrat cookies a data stránek pro <strong>{ $baseDomain }</strong>?
 site-data-removing-table = Budou odebrány cookies a data stránek pro následující webové stránky
 
 ### en-US

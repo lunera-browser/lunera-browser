@@ -3,15 +3,15 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 migration-wizard-selection-header = Import dat prohlížeče
-migration-wizard-selection-list = Vyberte data, která chcete importovat.
+migration-wizard-selection-list = Vyber data, která chceš importovat.
 migration-wizard-migrator-display-name-file-password-csv = Hesla ze souboru CSV
 migration-wizard-migrator-display-name-file-bookmarks = Záložky ze souboru HTML
 migration-imported-safari-reading-list = Seznam četby (importovaný)
 migration-imported-edge-reading-list = Seznam četby (z importu)
 migration-no-permissions-message = { -brand-short-name } nemá přístup k profilům jiných prohlížečů nainstalovaných na tomto zařízení.
-migration-no-permissions-instructions = Chcete-li pokračovat v importu dat z jiného prohlížeče, povolte aplikaci { -brand-short-name } přístup k jeho složce s profilem.
-migration-no-permissions-instructions-step1 = Zvolte „Pokračovat“
-migration-no-permissions-instructions-step2 = V dialogu pro výběr souboru přejděte do <code>{ $permissionsPath }</code> a zvolte „Vybrat“
+migration-no-permissions-instructions = Chceš-li pokračovat v importu dat z jiného prohlížeče, povol aplikaci { -brand-short-name } přístup k jeho složce s profilem.
+migration-no-permissions-instructions-step1 = Zvol „Pokračovat“
+migration-no-permissions-instructions-step2 = V dialogu pro výběr souboru přejdi do <code>{ $permissionsPath }</code> a zvol „Vybrat“
 migration-all-available-data-label = Importovat všechna dostupná data
 migration-no-selected-data-label = K importu nejsou vybrána žádná data
 migration-selected-data-label = Importovat vybraná data
@@ -30,7 +30,7 @@ migration-passwords-from-file-success-header = Hesla úspěšně importována
 migration-passwords-from-file = Hledání hesel v souboru
 migration-passwords-new = Nová hesla
 migration-passwords-updated = Existující hesla
-migration-passwords-from-file-no-valid-data = Soubor neobsahuje žádná platná data hesel. Vyberte jiný soubor.
+migration-passwords-from-file-no-valid-data = Soubor neobsahuje žádná platná data hesel. Vyber jiný soubor.
 migration-passwords-from-file-picker-title = Import souboru s hesly
 migration-passwords-from-file-csv-filter-title =
     { PLATFORM() ->
@@ -58,7 +58,7 @@ migration-bookmarks-from-file-picker-title = Import souboru se záložkami
 migration-bookmarks-from-file-progress-header = Import záložek
 migration-bookmarks-from-file = Záložky
 migration-bookmarks-from-file-success-header = Záložky úspěšně importovány
-migration-bookmarks-from-file-no-valid-data = Soubor neobsahuje žádné záložky. Vyberte jiný soubor.
+migration-bookmarks-from-file-no-valid-data = Soubor neobsahuje žádné záložky. Vyber jiný soubor.
 migration-bookmarks-from-file-html-filter-title =
     { PLATFORM() ->
         [macos] Dokument HTML
@@ -94,21 +94,21 @@ migration-wizard-progress-icon-in-progress =
 migration-wizard-progress-icon-completed =
     .aria-label = Dokončeno
 migration-safari-password-import-header = Import hesel z jiného prohlížeče
-migration-safari-password-import-post-sequoia-step1 = Na Macu otevřete <a data-l10n-name="macos-passwords-app">aplikaci Hesla</a>
-migration-safari-password-import-post-sequoia-step2 = V řádku nabídek nahoře na obrazovce zvolte Soubor > Exportovat všechna hesla do souboru…
-migration-safari-password-import-post-sequoia-step3 = Uložte soubor
-migration-safari-password-import-post-sequoia-step4 = Vyberte uložený soubor
+migration-safari-password-import-post-sequoia-step1 = Na Macu otevři <a data-l10n-name="macos-passwords-app">aplikaci Hesla</a>
+migration-safari-password-import-post-sequoia-step2 = V řádku nabídek nahoře na obrazovce zvol Soubor > Exportovat všechna hesla do souboru…
+migration-safari-password-import-post-sequoia-step3 = Ulož soubor
+migration-safari-password-import-post-sequoia-step4 = Vyber uložený soubor
 migration-safari-password-import-steps-header = Jak importovat hesla:
-migration-safari-password-import-step1 = V původním prohlížeči otevřete jeho nabídku a přejděte do Předvolby > Hesla
-migration-safari-password-import-step2 = Klikněte na tlačítko <img data-l10n-name="safari-icon-3dots"/> a zvolte „Exportovat všechna hesla“
-migration-safari-password-import-step3 = Uložte soubor s hesly
-migration-safari-password-import-step4 = Tlačítkem „Vybrat soubor“ níže vyberte uložený soubor s hesly
+migration-safari-password-import-step1 = V původním prohlížeči otevři jeho nabídku a přejdi do Předvolby > Hesla
+migration-safari-password-import-step2 = Klikni na tlačítko <img data-l10n-name="safari-icon-3dots"/> a zvol „Exportovat všechna hesla“
+migration-safari-password-import-step3 = Ulož soubor s hesly
+migration-safari-password-import-step4 = Tlačítkem „Vybrat soubor“ níže vyber uložený soubor s hesly
 migration-chrome-windows-password-import-header = Jak importovat hesla
 migration-chrome-windows-password-import-steps-header = V původním prohlížeči:
-migration-chrome-windows-password-import-step1 = Otevřete hlavní nabídku <img data-l10n-name="chrome-icon-3dots"/> a přejděte do správce hesel.
-migration-chrome-windows-password-import-step2 = V nabídce zvolte „Nastavení“.
-migration-chrome-windows-password-import-step3 = Zvolte „Stáhnout soubor“ a uložte ho do zařízení.
-migration-chrome-windows-password-import-step4 = Vraťte se sem a tlačítkem „Vybrat soubor“ import dokončete.
+migration-chrome-windows-password-import-step1 = Otevři hlavní nabídku <img data-l10n-name="chrome-icon-3dots"/> a přejdi do správce hesel.
+migration-chrome-windows-password-import-step2 = V nabídce zvol „Nastavení“.
+migration-chrome-windows-password-import-step3 = Zvol „Stáhnout soubor“ a ulož ho do zařízení.
+migration-chrome-windows-password-import-step4 = Vrať se sem a tlačítkem „Vybrat soubor“ import dokonči.
 migration-manual-password-import-skip-button = Přeskočit
 migration-manual-password-import-cancel-button = Zrušit
 migration-manual-password-import-select-button = Vybrat soubor
@@ -154,8 +154,8 @@ migration-wizard-progress-success-payment-methods =
        *[other] { $quantity } platebních metod
     }
 migration-wizard-safari-permissions-sub-header = Jak importovat záložky a historii prohlížení:
-migration-wizard-safari-instructions-continue = Zvolte „Pokračovat“
-migration-wizard-safari-instructions-folder = V seznamu vyberte složku prohlížeče a zvolte „Otevřít“
+migration-wizard-safari-instructions-continue = Zvol „Pokračovat“
+migration-wizard-safari-instructions-folder = V seznamu vyber složku prohlížeče a zvol „Otevřít“
 
 ### en-US
 

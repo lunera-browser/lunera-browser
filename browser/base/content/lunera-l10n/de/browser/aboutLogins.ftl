@@ -45,9 +45,9 @@ about-logins-login-list-alerts-option = Warnungen
 login-list-last-changed-option = Zuletzt geändert
 login-list-last-used-option = Zuletzt verwendet
 login-list-intro-title2 = Keine Passwörter gespeichert
-login-list-intro-description = Wenn Sie ein Passwort in { -brand-product-name } speichern, wird es hier angezeigt.
+login-list-intro-description = Wenn du ein Passwort in { -brand-product-name } speicherst, wird es hier angezeigt.
 about-logins-login-list-empty-search-title2 = Keine Passwörter gefunden
-about-logins-login-list-empty-search-description = Keine Ergebnisse entsprechen Ihrer Suche.
+about-logins-login-list-empty-search-description = Keine Ergebnisse entsprechen deiner Suche.
 login-list-item-title-new-login2 = Passwort hinzufügen
 login-list-item-subtitle-missing-username = (kein Benutzername)
 about-logins-list-item-breach-icon =
@@ -61,18 +61,18 @@ about-logins-list-section-today = Heute
 about-logins-list-section-yesterday = Gestern
 about-logins-list-section-week = Letzte 7 Tage
 about-logins-login-intro-heading-message = Passwörter an einem sicheren Ort speichern
-login-intro-description2 = Alle in { -brand-product-name } gespeicherten Passwörter werden verschlüsselt. Zusätzlich wird auf Datenlecks geachtet und Sie werden gewarnt, falls Sie betroffen sind. <a data-l10n-name="breach-alert-link">Weitere Informationen</a>
-login-intro-instructions-fxa2 = Erstellen Sie ein Konto oder melden Sie sich an, und zwar auf dem Gerät, auf dem Ihre Zugangsdaten gespeichert sind.
-login-intro-instructions-fxa-settings = Öffnen Sie Einstellungen > Synchronisation > Synchronisation aktivieren… und wählen Sie das Kontrollkästchen „Zugangsdaten und Passwörter“ aus.
-login-intro-instructions-fxa-passwords-help = Weitere Hilfe erhalten Sie in der <a data-l10n-name="passwords-help-link">Hilfe zu Passwörtern</a>.
-about-logins-intro-import3 = Klicken Sie oben auf das Plus-Symbol, um ein Passwort hinzuzufügen. Sie können auch <a data-l10n-name="import-browser-link">Passwörter aus einem anderen Browser</a> oder <a data-l10n-name="import-file-link">aus einer Datei</a> importieren.
+login-intro-description2 = Alle in { -brand-product-name } gespeicherten Passwörter werden verschlüsselt. Zusätzlich wird auf Datenlecks geachtet und du wirst gewarnt, falls du betroffen bist. <a data-l10n-name="breach-alert-link">Weitere Informationen</a>
+login-intro-instructions-fxa2 = Erstelle ein Konto oder melde dich an, und zwar auf dem Gerät, auf dem deine Zugangsdaten gespeichert sind.
+login-intro-instructions-fxa-settings = Öffne Einstellungen > Synchronisation > Synchronisation aktivieren… und wähle das Kontrollkästchen „Zugangsdaten und Passwörter“ aus.
+login-intro-instructions-fxa-passwords-help = Weitere Hilfe erhältst du in der <a data-l10n-name="passwords-help-link">Hilfe zu Passwörtern</a>.
+about-logins-intro-import3 = Klicke oben auf das Plus-Symbol, um ein Passwort hinzuzufügen. Du kannst auch <a data-l10n-name="import-browser-link">Passwörter aus einem anderen Browser</a> oder <a data-l10n-name="import-file-link">aus einer Datei</a> importieren.
 about-logins-login-item-new-login-title = Passwort hinzufügen
 login-item-edit-button = Bearbeiten
 about-logins-login-item-remove-button = Entfernen
 login-item-origin-label = Adresse der Website
-about-logins-origin-tooltip2 = Geben Sie die vollständige Adresse ein und achten Sie darauf, dass sie genau mit der Adresse übereinstimmt, unter der Sie sich anmelden.
-about-logins-edit-password-tooltip = Achten Sie darauf, dass Sie Ihr aktuelles Passwort für diese Website speichern. Eine Änderung hier ändert das Passwort nicht bei { $webTitle }.
-about-logins-add-password-tooltip = Achten Sie darauf, dass Sie Ihr aktuelles Passwort für diese Website speichern.
+about-logins-origin-tooltip2 = Gib die vollständige Adresse ein und achte darauf, dass sie genau mit der Adresse übereinstimmt, unter der du dich anmeldest.
+about-logins-edit-password-tooltip = Achte darauf, dass du dein aktuelles Passwort für diese Website speicherst. Eine Änderung hier ändert das Passwort nicht bei { $webTitle }.
+about-logins-add-password-tooltip = Achte darauf, dass du dein aktuelles Passwort für diese Website speicherst.
 login-item-username-label = Benutzername
 about-logins-login-item-username =
     .placeholder = (kein Benutzername)
@@ -94,17 +94,17 @@ login-item-timeline-action-used = Verwendet
 about-logins-os-auth-dialog-message =
     { PLATFORM() ->
         [macos] die Einstellungen für Passwörter zu ändern
-       *[other] { -brand-short-name } versucht, die Einstellungen für Passwörter zu ändern. Melden Sie sich mit den Zugangsdaten Ihres Geräts an, um dies zu erlauben.
+       *[other] { -brand-short-name } versucht, die Einstellungen für Passwörter zu ändern. Melde dich mit den Zugangsdaten deines Geräts an, um dies zu erlauben.
     }
-about-logins-edit-login-os-auth-dialog-message2-win = Geben Sie Ihre Windows-Zugangsdaten ein, um Ihr Passwort zu bearbeiten. Dies trägt zur Sicherheit Ihrer Konten bei.
+about-logins-edit-login-os-auth-dialog-message2-win = Gib deine Windows-Zugangsdaten ein, um dein Passwort zu bearbeiten. Dies trägt zur Sicherheit deiner Konten bei.
 about-logins-edit-login-os-auth-dialog-message2-macosx = das gespeicherte Passwort zu bearbeiten
-about-logins-reveal-password-os-auth-dialog-message-win = Geben Sie Ihre Windows-Zugangsdaten ein, um Ihr Passwort anzuzeigen. Dies trägt zur Sicherheit Ihrer Konten bei.
+about-logins-reveal-password-os-auth-dialog-message-win = Gib deine Windows-Zugangsdaten ein, um dein Passwort anzuzeigen. Dies trägt zur Sicherheit deiner Konten bei.
 about-logins-reveal-password-os-auth-dialog-message-macosx = das gespeicherte Passwort anzuzeigen
-about-logins-copy-password-os-auth-dialog-message-win = Geben Sie Ihre Windows-Zugangsdaten ein, um Ihr Passwort zu kopieren. Dies trägt zur Sicherheit Ihrer Konten bei.
+about-logins-copy-password-os-auth-dialog-message-win = Gib deine Windows-Zugangsdaten ein, um dein Passwort zu kopieren. Dies trägt zur Sicherheit deiner Konten bei.
 about-logins-copy-password-os-auth-dialog-message-macosx = das gespeicherte Passwort zu kopieren
-about-logins-export-password-os-auth-dialog-message2-win = Geben Sie Ihre Windows-Zugangsdaten ein, um Ihre Passwörter zu exportieren. Dies trägt zur Sicherheit Ihrer Konten bei.
+about-logins-export-password-os-auth-dialog-message2-win = Gib deine Windows-Zugangsdaten ein, um deine Passwörter zu exportieren. Dies trägt zur Sicherheit deiner Konten bei.
 about-logins-export-password-os-auth-dialog-message2-macosx = gespeicherte Passwörter zu exportieren
-about-logins-primary-password-notification-message = Bitte geben Sie Ihr Hauptpasswort ein, um gespeicherte Zugangsdaten und Passwörter anzuzeigen
+about-logins-primary-password-notification-message = Bitte gib dein Hauptpasswort ein, um gespeicherte Zugangsdaten und Passwörter anzuzeigen
 master-password-reload-button =
     .label = Anmelden
     .accesskey = A
@@ -146,19 +146,19 @@ about-logins-confirm-remove-all-sync-dialog-message3 =
     }
 about-logins-confirm-export-dialog-title2 = Hinweis zum Exportieren von Passwörtern
 about-logins-confirm-export-dialog-message2 =
-    Beim Export werden Ihre Passwörter in einer Datei mit lesbarem Text gespeichert.
-    Löschen Sie die Datei, wenn Sie sie nicht mehr benötigen, damit andere Benutzer dieses Geräts Ihre Passwörter nicht sehen können.
+    Beim Export werden deine Passwörter in einer Datei mit lesbarem Text gespeichert.
+    Lösche die Datei, wenn du sie nicht mehr benötigst, damit andere Benutzer dieses Geräts deine Passwörter nicht sehen können.
 about-logins-confirm-export-dialog-confirm-button2 = Export fortsetzen
 about-logins-alert-import-message = Detaillierte Import-Zusammenfassung anzeigen
 confirm-discard-changes-dialog-title = Nicht gespeicherte Änderungen verwerfen?
 confirm-discard-changes-dialog-message = Alle nicht gespeicherten Änderungen gehen verloren.
 confirm-discard-changes-dialog-confirm-button = Verwerfen
 about-logins-breach-alert-title = Datenleck bei Website
-breach-alert-text = Seit der letzten Änderung Ihrer Zugangsdaten wurden Passwörter dieser Website veröffentlicht oder gestohlen. Ändern Sie Ihr Passwort, um Ihr Konto zu schützen.
+breach-alert-text = Seit der letzten Änderung deiner Zugangsdaten wurden Passwörter dieser Website veröffentlicht oder gestohlen. Ändere dein Passwort, um dein Konto zu schützen.
 about-logins-breach-alert-date = Dieses Datenleck trat am { DATETIME($date, day: "numeric", month: "long", year: "numeric") } auf
 about-logins-breach-alert-link = { $hostname } öffnen
 about-logins-vulnerable-alert-title = Gefährdetes Passwort
-about-logins-vulnerable-alert-text2 = Dieses Passwort wurde für ein anderes Konto verwendet, das wahrscheinlich von einem Datenleck betroffen war. Die Wiederverwendung von Zugangsdaten gefährdet alle Ihre Konten. Ändern Sie dieses Passwort.
+about-logins-vulnerable-alert-text2 = Dieses Passwort wurde für ein anderes Konto verwendet, das wahrscheinlich von einem Datenleck betroffen war. Die Wiederverwendung von Zugangsdaten gefährdet alle deine Konten. Ändere dieses Passwort.
 about-logins-vulnerable-alert-link = { $hostname } öffnen
 about-logins-vulnerable-alert-learn-more-link = Weitere Informationen
 about-logins-error-message-duplicate-login-with-link = Für { $loginTitle } existiert bereits ein Eintrag mit diesem Benutzernamen. <a data-l10n-name="duplicate-link">Vorhandenen Eintrag öffnen?</a>
@@ -205,11 +205,11 @@ about-logins-import-dialog-error-title = Fehler beim Importieren
 about-logins-import-dialog-error-conflicting-values-title = Mehrere widersprüchliche Werte für einen Eintrag
 about-logins-import-dialog-error-conflicting-values-description = Zum Beispiel: mehrere Benutzernamen, Passwörter, Adressen usw. für einen Eintrag.
 about-logins-import-dialog-error-file-format-title = Problem mit dem Dateiformat
-about-logins-import-dialog-error-file-format-description = Falsche oder fehlende Spaltenüberschriften. Stellen Sie sicher, dass die Datei Spalten für Benutzername, Passwort und URL enthält.
+about-logins-import-dialog-error-file-format-description = Falsche oder fehlende Spaltenüberschriften. Stelle sicher, dass die Datei Spalten für Benutzername, Passwort und URL enthält.
 about-logins-import-dialog-error-file-permission-title = Datei konnte nicht gelesen werden
-about-logins-import-dialog-error-file-permission-description = { -brand-short-name } hat keine Berechtigung, die Datei zu lesen. Ändern Sie die Dateiberechtigungen und versuchen Sie es erneut.
+about-logins-import-dialog-error-file-permission-description = { -brand-short-name } hat keine Berechtigung, die Datei zu lesen. Ändere die Dateiberechtigungen und versuche es erneut.
 about-logins-import-dialog-error-unable-to-read-title = Datei konnte nicht verarbeitet werden
-about-logins-import-dialog-error-unable-to-read-description = Stellen Sie sicher, dass Sie eine CSV- oder TSV-Datei ausgewählt haben.
+about-logins-import-dialog-error-unable-to-read-description = Stelle sicher, dass du eine CSV- oder TSV-Datei ausgewählt hast.
 about-logins-import-dialog-error-no-logins-imported = Es wurden keine Zugangsdaten importiert
 about-logins-import-dialog-error-learn-more = Weitere Informationen
 about-logins-import-dialog-error-try-import-again = Import erneut versuchen…

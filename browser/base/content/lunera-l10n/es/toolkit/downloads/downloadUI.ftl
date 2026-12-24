@@ -5,13 +5,13 @@
 download-ui-confirm-title = ¿Cancelar todas las descargas?
 download-ui-confirm-quit-cancel-downloads =
     { $downloadsCount ->
-        [1] Si sale ahora, se cancelará 1 descarga. ¿Seguro que quiere salir?
-       *[other] Si sale ahora, se cancelarán { $downloadsCount } descargas. ¿Seguro que quiere salir?
+        [1] Si sales ahora, se cancelará 1 descarga. ¿Seguro que quieres salir?
+       *[other] Si sales ahora, se cancelarán { $downloadsCount } descargas. ¿Seguro que quieres salir?
     }
 download-ui-confirm-quit-cancel-downloads-mac =
     { $downloadsCount ->
-        [1] Si sale ahora, se cancelará 1 descarga. ¿Seguro que quiere salir?
-       *[other] Si sale ahora, se cancelarán { $downloadsCount } descargas. ¿Seguro que quiere salir?
+        [1] Si sales ahora, se cancelará 1 descarga. ¿Seguro que quieres salir?
+       *[other] Si sales ahora, se cancelarán { $downloadsCount } descargas. ¿Seguro que quieres salir?
     }
 download-ui-dont-quit-button =
     { PLATFORM() ->
@@ -20,23 +20,23 @@ download-ui-dont-quit-button =
     }
 download-ui-confirm-offline-cancel-downloads =
     { $downloadsCount ->
-        [1] Si se desconecta ahora, se cancelará 1 descarga. ¿Seguro que quiere desconectarse?
-       *[other] Si se desconecta ahora, se cancelarán { $downloadsCount } descargas. ¿Seguro que quiere desconectarse?
+        [1] Si te desconectas ahora, se cancelará 1 descarga. ¿Seguro que quieres desconectarte?
+       *[other] Si te desconectas ahora, se cancelarán { $downloadsCount } descargas. ¿Seguro que quieres desconectarte?
     }
 download-ui-dont-go-offline-button = Seguir conectado
 download-ui-confirm-leave-private-browsing-windows-cancel-downloads =
     { $downloadsCount ->
-        [1] Si cierra ahora todas las ventanas de incógnito, se cancelará 1 descarga. ¿Seguro que quiere salir del modo incógnito?
-       *[other] Si cierra ahora todas las ventanas de incógnito, se cancelarán { $downloadsCount } descargas. ¿Seguro que quiere salir del modo incógnito?
+        [1] Si cierras ahora todas las ventanas privadas, se cancelará 1 descarga. ¿Seguro que quieres salir de la navegación privada?
+       *[other] Si cierras ahora todas las ventanas privadas, se cancelarán { $downloadsCount } descargas. ¿Seguro que quieres salir de la navegación privada?
     }
-download-ui-dont-leave-private-browsing-button = Seguir en modo incógnito
+download-ui-dont-leave-private-browsing-button = Seguir en la navegación privada
 download-ui-cancel-downloads-ok =
     { $downloadsCount ->
         [1] Cancelar 1 descarga
        *[other] Cancelar { $downloadsCount } descargas
     }
 download-ui-file-executable-security-warning-title = ¿Abrir archivo ejecutable?
-download-ui-file-executable-security-warning = «{ $executable }» es un archivo ejecutable. Los archivos ejecutables pueden contener virus u otro código malicioso que podría dañar su equipo. Tenga cuidado al abrir este archivo. ¿Seguro que quiere ejecutar «{ $executable }»?
+download-ui-file-executable-security-warning = «{ $executable }» es un archivo ejecutable. Los archivos ejecutables pueden contener virus u otro código malicioso que podría dañar tu equipo. Ten cuidado al abrir este archivo. ¿Seguro que quieres ejecutar «{ $executable }»?
 
 ### en-US
 

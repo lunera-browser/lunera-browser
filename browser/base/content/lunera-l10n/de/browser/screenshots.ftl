@@ -5,7 +5,7 @@
 screenshot-toolbar-button =
     .label = Bildschirmfoto
     .tooltiptext = Bildschirmfoto aufnehmen ({ $shortcut })
-screenshots-instructions = Ziehen oder klicken Sie auf der Seite, um einen Bereich auszuwählen. Drücken Sie ESC zum Abbrechen.
+screenshots-instructions = Ziehe oder klicke auf der Seite, um einen Bereich auszuwählen. Drücke ESC zum Abbrechen.
 screenshots-cancel-button = Abbrechen
 screenshots-save-visible-button = Sichtbaren Bereich speichern
 screenshots-save-page-button = Gesamte Seite speichern
@@ -15,11 +15,11 @@ screenshots-meta-key =
        *[other] Strg
     }
 screenshots-notification-link-copied-title = Link kopiert
-screenshots-notification-link-copied-details = Der Link zu Ihrem Bildschirmfoto wurde in die Zwischenablage kopiert. Drücken Sie { screenshots-meta-key }+V zum Einfügen.
+screenshots-notification-link-copied-details = Der Link zu deinem Bildschirmfoto wurde in die Zwischenablage kopiert. Drücke { screenshots-meta-key }+V zum Einfügen.
 screenshots-notification-image-copied-title = Bildschirmfoto kopiert
-screenshots-notification-image-copied-details = Ihr Bildschirmfoto wurde in die Zwischenablage kopiert. Drücken Sie { screenshots-meta-key }+V zum Einfügen.
-screenshots-too-large-error-title = Ihr Bildschirmfoto wurde zugeschnitten, da es zu groß war
-screenshots-too-large-error-details = Wählen Sie einen Bereich, dessen längste Seite kürzer als 32.700 Pixel ist oder dessen Gesamtfläche unter 124.900.000 Pixeln liegt.
+screenshots-notification-image-copied-details = Dein Bildschirmfoto wurde in die Zwischenablage kopiert. Drücke { screenshots-meta-key }+V zum Einfügen.
+screenshots-too-large-error-title = Dein Bildschirmfoto wurde zugeschnitten, da es zu groß war
+screenshots-too-large-error-details = Wähle einen Bereich, dessen längste Seite kürzer als 32.700 Pixel ist oder dessen Gesamtfläche unter 124.900.000 Pixeln liegt.
 screenshots-component-retry-button =
     .title = Bildschirmfoto wiederholen
     .aria-label = Bildschirmfoto wiederholen

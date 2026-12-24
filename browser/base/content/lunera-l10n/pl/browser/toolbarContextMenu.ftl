@@ -28,9 +28,9 @@ toolbar-context-menu-reopen-closed-tabs =
         }
     .accesskey = P
 toolbar-context-turn-on-vertical-tabs =
-    .label = Włącz pionowe karty
+    .label = Pokaż karty z boku
 toolbar-context-turn-off-vertical-tabs =
-    .label = Wyłącz pionowe karty
+    .label = Pokaż karty u góry
 toolbar-context-customize-sidebar =
     .label = Dostosuj panel boczny
 toolbar-context-menu-manage-extension =

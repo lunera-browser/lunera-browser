@@ -8,7 +8,7 @@
 const Prefs = typeof Services !== "undefined" ? Services.prefs : null;
 const EN = () => {
   const w = window.browsingContext?.topChromeWindow;
-  return w?.lumenUiGerman ? !w.lumenUiGerman() : Prefs.getStringPref("lumen.ui.lang", "de") !== "de";
+  return w?.lumenUiGerman ? !w.lumenUiGerman() : ChromeUtils.importESModule("chrome://browser/content/LuneraStrings.sys.mjs").LuneraStrings.lang !== "de";
 };
 const mod = url => ChromeUtils.importESModule(url);
 const MU = () => mod("resource:///modules/MigrationUtils.sys.mjs").MigrationUtils;
@@ -23,9 +23,11 @@ async function clearData(pick) {
   if (pick.cookies) items.push("cookiesAndStorage");
   if (pick.cache) items.push("cache");
   if (pick.autofill) items.push("formdata");
-  if (items.length) await Sanitizer.sanitize(items, { ignoreTimespan: true });
+  const span = { hour: Sanitizer.TIMESPAN_HOUR, today: Sanitizer.TIMESPAN_TODAY }[pick.range];
+  const range = span ? Sanitizer.getClearRange(span) : null;
+  if (items.length) await Sanitizer.sanitize(items, range ? { ignoreTimespan: false, range } : { ignoreTimespan: true });
   // Suchverlauf gehoert zum Verlauf, die uebrigen Formulareingaben nur zu „Formulardaten“
-  if (pick.history && !pick.autofill) {
+  if (pick.history && !pick.autofill && !range) {
     const { FormHistory } = mod("resource://gre/modules/FormHistory.sys.mjs");
     await FormHistory.update({ op: "remove", fieldname: "searchbar-history" });
   }
@@ -218,7 +220,7 @@ function setDefault() {
 
 // ---------------------------------------------------------------- Export der echten Lesezeichen und des Verlaufs
 async function exportBookmarks(name) {
-  const path = await pickFile(EN() ? "Export favorites" : "Favoriten exportieren", [[EN() ? "Bookmarks" : "Lesezeichen", "*.html"]], true, name);
+  const path = await pickFile(EN() ? "Export favorites" : "Lesezeichen exportieren", [[EN() ? "Bookmarks" : "Lesezeichen", "*.html"]], true, name);
   if (!path) return false;
   const { BookmarkHTMLUtils } = mod("resource://gre/modules/BookmarkHTMLUtils.sys.mjs");
   await BookmarkHTMLUtils.exportToFile(path);
@@ -245,6 +247,19 @@ window.__lumenCustomize = () => {
 };
 // Updates: Zustand des Update-Dienstes; gesucht wird ohne Herunterladen, geladen erst auf Knopfdruck
 window.__lumenUpdate = (() => {
+  const { LuneraVersion } = ChromeUtils.importESModule("chrome://browser/content/LuneraVersion.sys.mjs");
+  if (LuneraVersion.used) {
+    return {
+      state: () => LuneraVersion.state,
+      newer: () => LuneraVersion.newer,
+      onChange: f => {
+        const off = LuneraVersion.onChange(f);
+        window.addEventListener("unload", off);
+      },
+      check: () => LuneraVersion.check(),
+      openPage: () => LuneraVersion.openPage(chromeWin()),
+    };
+  }
   let up = null, last = "idle";
   const fns = new Set();
   const map = () => {
@@ -287,6 +302,53 @@ window.__lumenUpdate = (() => {
     },
   };
 })();
+// Standardgroesse fuer Webseiten (globaler Wert von browser.content.full-zoom), in Prozent
+window.__lumenZoom = {
+  get: async () => Math.round((await mod("resource:///modules/ZoomUI.sys.mjs").ZoomUI.getGlobalValue()) * 100),
+  set: pct => new Promise((resolve, reject) => {
+    const z = Math.min(200, Math.max(80, Number(pct) || 100)) / 100;
+    Cc["@mozilla.org/content-pref/service;1"].getService(Ci.nsIContentPrefService2)
+      .setGlobal("browser.content.full-zoom", z, Cu.createLoadContext(), { handleCompletion: resolve, handleError: reject });
+  }),
+};
+// Speicherort fuer Downloads: gewaehlter Ordner oder der Download-Ordner des Systems
+window.__lumenDownloads = {
+  dir: async () => {
+    if (Services.prefs.getIntPref("browser.download.folderList", 1) === 2) {
+      try { return Services.prefs.getComplexValue("browser.download.dir", Ci.nsIFile).path; } catch { /* Systemordner */ }
+    }
+    return mod("resource://gre/modules/Downloads.sys.mjs").Downloads.getSystemDownloadsDirectory();
+  },
+  pick: async title => {
+    const fp = Cc["@mozilla.org/filepicker;1"].createInstance(Ci.nsIFilePicker);
+    fp.init(window.browsingContext, title, Ci.nsIFilePicker.modeGetFolder);
+    try { fp.displayDirectory = await IOUtils.getDirectory(await window.__lumenDownloads.dir()); } catch { /* Ordner fehlt */ }
+    const res = await new Promise(r => fp.open(r));
+    if (res !== Ci.nsIFilePicker.returnOK || !fp.file) return null;
+    Services.prefs.setComplexValue("browser.download.dir", Ci.nsIFile, fp.file);
+    Services.prefs.setIntPref("browser.download.folderList", 2);
+    return fp.file.path;
+  },
+  ask: () => !Services.prefs.getBoolPref("browser.download.useDownloadDir", true),
+  setAsk: v => Services.prefs.setBoolPref("browser.download.useDownloadDir", !v),
+};
+// Problem melden: nur Version und System, nichts aus dem Profil. Gesendet wird hier nichts.
+window.__lumenReport = {
+  address: "support@lunera.lu",
+  info: version => {
+    const sys = Services.sysinfo, app = Services.appinfo;
+    const get = k => { try { return String(sys.getProperty(k)); } catch { return ""; } };
+    const build = Number(get("build")) || 0;
+    const os = app.OS === "WINNT"
+      ? "Windows " + (build >= 22000 ? "11" : "10") + " (" + get("version") + "." + build + ")"
+      : [get("name"), get("version")].filter(Boolean).join(" ");
+    return "Lunera Browser " + version + " (Gecko " + app.platformVersion + ")\n" + os + ", " + app.XPCOMABI.split("-")[0];
+  },
+  open: text => {
+    const uri = Services.io.newURI("mailto:support@lunera.lu?subject=" + encodeURIComponent("Lunera Browser: Problem") + "&body=" + encodeURIComponent(text));
+    Cc["@mozilla.org/uriloader/external-protocol-service;1"].getService(Ci.nsIExternalProtocolService).loadURI(uri);
+  },
+};
 // Seite in einem neuen Tab oeffnen (Lizenzen)
 window.__lumenOpenPage = url => {
   const w = chromeWin();
@@ -297,9 +359,24 @@ window.__lumenOpenPage = url => {
   }
 };
 // Tatsaechliche Belegung aus dem Fenster, auch nach eigenen Aenderungen in about:keyboard
+// Lunera Vault ist eine Erweiterung: das Kuerzel steht in ihrem eigenen <keyset>, in privaten Fenstern fehlt es
+const VAULT_KEY = "Ctrl+Shift+L";
+const vaultKey = () => {
+  const { LuneraKeys } = ChromeUtils.importESModule("chrome://browser/content/LuneraKeys.sys.mjs");
+  const set = [...Services.wm.getEnumerator("navigator:browser")].map(w => w.document.getElementById("ext-keyset-id-lock_lumen_browser")).find(Boolean);
+  return set ? LuneraKeys.ofElement(set.querySelector("key")) : VAULT_KEY;
+};
 window.__lumenKeyCombo = id => {
   const { LuneraKeys } = ChromeUtils.importESModule("chrome://browser/content/LuneraKeys.sys.mjs");
+  if (id === "vault") return vaultKey();
   return LuneraKeys.KEYS[id] || LuneraKeys.ofElement(chromeWin()?.document.getElementById(id));
+};
+// Standard eines geaenderten Kuerzels in derselben Schreibweise; null, wenn es nicht geaendert wurde
+window.__lumenKeyDefault = id => {
+  if (id === "vault") return vaultKey() === VAULT_KEY ? null : VAULT_KEY;
+  const { LuneraKeys } = ChromeUtils.importESModule("chrome://browser/content/LuneraKeys.sys.mjs");
+  const d = mod("moz-src:///browser/components/customkeys/CustomKeys.sys.mjs").CustomKeys.getDefaultKey(id);
+  return d ? LuneraKeys.ofElement({ getAttribute: n => d[n] || null }) : null;
 };
 // Tastenkuerzel selbst belegen: Gecko bringt dafuer about:keyboard mit
 window.__lumenKeyboard = () => {
@@ -348,16 +425,30 @@ if (Prefs) {
   window.addEventListener("hashchange", openImportFromHash);
   openImportFromHash();
 
+  // Browserdaten loeschen aus Bibliothek, Menue oder Tastenkuerzel: settings.html#loeschen (Sanitizer.showUI)
+  const openClearFromHash = async () => {
+    if (location.hash !== "#loeschen") return;
+    history.replaceState(null, "", location.pathname);
+    const P = await new Promise(r => {
+      const t = setInterval(() => { if (window.__lumenPreview && window.__lumenPreview.openClearData && document.querySelector(".set-sec-h")) { clearInterval(t); r(window.__lumenPreview); } }, 50);
+    });
+    P.openClearData();
+  };
+  window.addEventListener("hashchange", openClearFromHash);
+  openClearFromHash();
+
   // Bereich direkt oeffnen (@extensions, @privacy ...): erster vorhandener Name gilt
   const SECTION = {
     "#erweiterungen": ["Erweiterungen"], "#werbeblocker": ["Werbung und Tracker", "Werbeblocker"], "#design": ["Design"],
-    "#datenschutz": ["Sicherheit und Datenschutz"], "#sprache": ["Sprache", "Über"], "#startseite": ["Startseite", "Start und neuer Tab"],
-    "#suche": ["Suche"], "#vpn": ["VPN"], "#leistung": ["Leistung"], "#tasten": ["Tastenkürzel"], "#ueber": ["Über"],
+    "#datenschutz": ["Sicherheit und Datenschutz"], "#sprache": ["Sprache", "Über"], "#startseite": ["Startseite"],
+    "#suche": ["Suche"], "#vpn": ["VPN"], "#leistung": ["Bedienung"], "#tasten": ["Bedienung"], "#erweitert": ["Erweitert"], "#ueber": ["Über"], "#aufbau": ["Aufbau"],
   };
+  const ROW = { "#leistung": "set-perf", "#tasten": "set-keys" };
   let stopSection = () => {};
   const openSectionFromHash = async () => {
     const keys = SECTION[location.hash];
     if (!keys) return;
+    const row = ROW[location.hash];
     stopSection();
     history.replaceState(null, "", location.pathname);
     const { translate } = await import("./i18n-browser.js");
@@ -377,6 +468,7 @@ if (Prefs) {
       const nav = find();
       if (!nav) return;
       if (nav === last && nav.classList.contains("active")) {
+        if (row) document.getElementById(row)?.scrollIntoView({ block: "center", behavior: "instant" });
         if (++steady > 12) stop();
         return;
       }
@@ -389,15 +481,21 @@ if (Prefs) {
   openSectionFromHash();
 
   // Einfuehrung: settings.html#welcome (beim ersten Start von browser-init.js geoeffnet)
-  if (location.hash === "#welcome") {
+  const again = location.hash === "#welcome-again";
+  if (location.hash === "#welcome" && !chromeWin()?.document.documentElement.hasAttribute("lumen-welcome")) {
+    // abgebrochene Einfuehrung aus der letzten Sitzung: Startseite statt Einstellungen
+    location.replace("chrome://browser/content/lumen/altui/newtab.html");
+  } else if (again || location.hash === "#welcome") {
     const P = await new Promise(r => {
       const t = setInterval(() => { if (window.__lumenPreview && window.__lumenPreview.openWelcome && document.querySelector(".set-sec-h")) { clearInterval(t); r(window.__lumenPreview); } }, 50);
     });
-    history.replaceState(null, "", location.pathname);
+    if (again) history.replaceState(null, "", location.pathname);
     P.openWelcome();
-    // nach der Einfuehrung wieder die Einstellungsseite statt einer leeren Flaeche
+    // Erster Start: danach die Startseite. Aus den Einstellungen aufgerufen: zurueck zu den Einstellungen
     const watch = new MutationObserver(() => {
-      if (!document.querySelector(".panel.welcome")) { watch.disconnect(); P.openSettings(); }
+      if (document.querySelector(".panel.welcome")) return;
+      watch.disconnect();
+      if (again) P.openSettings(); else chromeWin().gBrowserInit.lumenFinishWelcome(window.browsingContext.embedderElement);
     });
     setTimeout(() => watch.observe(document.body, { childList: true, subtree: true }), 300);
   }

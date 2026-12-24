@@ -22,9 +22,9 @@ settings-update-applying =
     .label = Update wird installiert…
 update-failed = Update fehlgeschlagen. <label data-l10n-name="failed-link">Neueste Version herunterladen</label>
 update-failed-main = Update fehlgeschlagen. <a data-l10n-name="failed-link-main">Neueste Version herunterladen</a>
-update-policy-disabled = Updates von Ihrer Organisation deaktiviert
+update-policy-disabled = Updates von deiner Organisation deaktiviert
 settings-update-policy-disabled =
-    .label = Updates von Ihrer Organisation deaktiviert
+    .label = Updates von deiner Organisation deaktiviert
 update-noUpdatesFound = { -brand-short-name } ist aktuell
 settings-update-no-updates-found =
     .label = { -brand-short-name } ist aktuell
@@ -43,13 +43,13 @@ settings-update-restarting =
     .label = Wird neu gestartet…
 update-internal-error2 = Suche nach Updates wegen eines internen Fehlers nicht möglich. Updates verfügbar unter <label data-l10n-name="manual-link">{ $displayUrl }</label>
 settings-update-internal-error = Suche nach Updates wegen eines internen Fehlers nicht möglich. Updates verfügbar unter <a data-l10n-name="manual-link">{ $displayUrl }</a>
-aboutdialog-channel-description = Sie befinden sich derzeit auf dem Update-Kanal <label data-l10n-name="current-channel">{ $channel }</label>.
+aboutdialog-channel-description = Du befindest dich derzeit auf dem Update-Kanal <label data-l10n-name="current-channel">{ $channel }</label>.
 warningDesc-version = { -brand-short-name } ist experimentell und möglicherweise instabil.
 aboutdialog-help-user = Hilfe zu { -brand-product-name }
 aboutdialog-submit-feedback = Feedback senden
 community-exp = <label data-l10n-name="community-exp-mozillaLink">{ -vendor-short-name }</label> ist eine <label data-l10n-name="community-exp-creditsLink">globale Gemeinschaft</label>, die daran arbeitet, dass das Internet frei, öffentlich und für alle zugänglich bleibt.
 community-2 = { -brand-short-name } wird entwickelt von <label data-l10n-name="community-mozillaLink">{ -vendor-short-name }</label>, einer <label data-l10n-name="community-creditsLink">globalen Gemeinschaft</label>, die daran arbeitet, dass das Internet frei, öffentlich und für alle zugänglich bleibt.
-helpus = Möchten Sie helfen? <label data-l10n-name="helpus-donateLink">Spenden Sie</label> oder <label data-l10n-name="helpus-getInvolvedLink">machen Sie mit.</label>
+helpus = Möchtest du helfen? <label data-l10n-name="helpus-donateLink">Spende</label> oder <label data-l10n-name="helpus-getInvolvedLink">mach mit.</label>
 bottomLinks-license = Lizenzinformationen
 bottom-links-terms = Nutzungsbedingungen
 bottom-links-privacy = Datenschutzhinweis

@@ -8,22 +8,28 @@ import { applyDesign, TINTS, tintOf, hexTint, tintPreview } from './design.js';
 import { resolveLanguage, setLanguage, currentLanguage, translate, locale } from './i18n.js';
 import { settings, session, isExtension, reloadSettings, storeReady, DataUnavailableError } from './store.js';
 import * as CSV from './csvimport.js';
+import * as Backup from './backup.js';
+import { markPlace, keepPlaces, restorePlaces } from './place.js';
+import { withHistory, addToTrash, liveTrash, liveGenerated } from './vaultdata.js';
 import { APP_NAME, APP_TAGLINE, APP_SLOGANS, APP_VERSION } from './config.js';
+import { transferBox, transferTitle } from './transfer.js';
 
 const VERSION = APP_VERSION;
 const params = new URLSearchParams(location.search);
 const POPUP = params.get('mode') === 'popup';
+let startView = params.get('view') === 'settings' ? 'settings' : 'vault';
 if (POPUP) document.body.classList.add('popup');
 document.title = APP_NAME;
-// Standard ist die breite Ansicht (Seitenleiste, Tresor, Details). Kompakt: Erweiterung, schmale Fenster oder auf Wunsch.
+// Standard ist die breite Ansicht (Seitenleiste, Tresor, Details). Kompakt: Fenster in der Symbolleiste und schmale Fenster.
 // Auf Touch-Geräten (Handy, Tablet) automatisch kompakt, sobald das Gerät hochkant gehalten wird.
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 const portrait = () => TOUCH && innerHeight > innerWidth;
 let COMPACT = POPUP || innerWidth < 640 || portrait();
 document.body.classList.toggle('compact', COMPACT);
 function updateCompact(rerender = true) {
-  const c = POPUP || !!(S.prefs && S.prefs.compact) || innerWidth < 640 || portrait();
+  const c = POPUP || innerWidth < 640 || portrait();
   if (c === COMPACT) return;
+  if (rerender) keepPlaces();   // vor dem Umschalten, danach ist die Liste vielleicht schon ausgeblendet
   COMPACT = c;
   document.body.classList.toggle('compact', c);
   if (rerender) render();
@@ -69,6 +75,8 @@ const b64utf8 = s => btoa(unescape(encodeURIComponent(s)));
 const utf8b64 = s => decodeURIComponent(escape(atob(s)));
 
 const api = new Api();
+// Schnittstelle zum Browser, nur wenn Lunera Vault darin läuft
+const inBrowser = isExtension ? (globalThis.browser || {}).lumenAccount || null : null;
 const $app = document.getElementById('app');
 const $overlay = document.getElementById('overlay');
 
@@ -83,19 +91,21 @@ const S = {
   meta: null,            // { salt, iterations, protectedKey } für die Offline-Kopie
   items: [],
   groups: [],
+  trash: [],
   collapsed: {},
   offline: false,
   view: 'vault',
   query: '',
   selectedId: null,
   editing: null,
+  failed: [],            // nicht gespeicherte Einträge, die schon verlassen waren
   pending2fa: null,
   tab: null,
   prefs: {
     // Design wie im Lunera Browser: einfarbig im gewählten Farbton
     theme: 'dark', style: 'flat', tint: 'nacht', tintColor: '',
     autoLock: 0, offlineCache: false, fontSize: 'normal', lang: 'auto',
-    compact: false, tone: 25, siteIcons: true
+    tone: 25, siteIcons: true
   },
   parked: {},            // „Benutzer wechseln“: weiterhin angemeldete Konten (im Arbeitsspeicher)
   lastActive: Date.now(),
@@ -179,18 +189,8 @@ function icon(name, cls = '') {
   return s;
 }
 
-const AV_COLORS = [
-  ['#8b7cf6', '#5b8cf0'], ['#e59ac8', '#a57cf0'], ['#4fd1dc', '#3c86d8'], ['#5fb4f0', '#5466d8'],
-  ['#9b8cff', '#e08cc8'], ['#63c7e0', '#7a6cf0'], ['#f0a2b8', '#8c78e8'], ['#58d0b8', '#3f8cd8']
-];
-
 function avatar(name, cls = '') {
-  const n = String(name || '?');
-  let hsh = 0;
-  for (const ch of n) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
-  const [a, b] = AV_COLORS[hsh % AV_COLORS.length];
-  return h('div', { class: 'avatar ' + cls, style: `background:linear-gradient(135deg,${a},${b})` },
-    (n.trim()[0] || '?').toUpperCase());
+  return h('div', { class: 'avatar letter ' + cls }, (String(name || '?').trim()[0] || '?').toUpperCase());
 }
 
 // ---------- Profilbilder (pro Konto auf diesem Gerät gespeichert)
@@ -213,53 +213,41 @@ function userAvatar(name, cls = '') {
   const pic = S.avatars && S.avatars[key];
   if (pic) return h('div', { class: 'avatar user photo ' + cls }, h('img', { src: pic, alt: '' }));
   const col = S.avatarColors && S.avatarColors[key];
-  const bg = col ? `linear-gradient(135deg, ${col}, ${shadeHex(col, -0.28)})` : 'var(--accent)';
-  return h('div', { class: 'avatar user ' + cls, style: `background:${bg}` }, (displayName(name).trim()[0] || '?').toUpperCase());
+  const letter = (displayName(name).trim()[0] || '?').toUpperCase();
+  return h('div', { class: 'avatar user ' + (col ? '' : 'letter ') + cls, style: col ? `background:${col};color:${inkOn(col)}` : null }, letter);
 }
 
-function shadeHex(hex, f) {
+function inkOn(hex) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
-  if (!m) return hex;
-  const n = parseInt(m[1], 16), t = f < 0 ? 0 : 255, p = Math.abs(f);
-  return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => Math.round((t - v) * p + v).toString(16).padStart(2, '0')).join('');
+  if (!m) return 'inherit';
+  const n = parseInt(m[1], 16);
+  const [r, g, b] = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? '#111' : '#fff';
 }
 
-// Logo der Webseite (direkt von der Seite geladen). Klappt das nicht, bleibt der Anfangsbuchstabe.
-const siteIconCache = new Map();   // Herkunft → funktionierende Logo-Adresse (oder false)
+// Logo der Website nur aus dem, was der Browser beim Surfen schon geladen hat. Sonst bleibt der Anfangsbuchstabe.
+const siteIconCache = new Map();   // Host → Bild als data:, null oder laufende Anfrage
+const iconWatch = typeof IntersectionObserver === 'function' ? new IntersectionObserver(list => {
+  for (const e of list) if (e.isIntersecting) { iconWatch.unobserve(e.target); e.target.__load(); }
+}, { rootMargin: '200px' }) : null;
 function siteIcon(item, cls = '') {
-  const fallback = avatar(item.name, cls);
-  if (!S.prefs.siteIcons || !item.url) return fallback;
-  let u;
-  try { u = new URL(/^[a-z]+:\/\//i.test(item.url) ? item.url : 'https://' + item.url); } catch { return fallback; }
-  if (!/^https?:$/.test(u.protocol)) return fallback;
-  const origin = u.origin;
-  const known = siteIconCache.get(origin);
-  if (known === false) return fallback;           // Seite hat kein Logo – gleich den Buchstaben zeigen
-  fallback.classList.add('site');
-  const img = h('img', { alt: '', referrerpolicy: 'no-referrer' });
-  if (known) {
-    // Schon einmal geladen: sofort anzeigen, ohne kurz den Buchstaben (kein Flackern beim Neuzeichnen)
-    img.src = known;
-    fallback.classList.add('loaded');
-    fallback.appendChild(img);
-    return fallback;
-  }
-  const sources = [origin + '/apple-touch-icon.png', origin + '/favicon.ico'];
-  // Bis das Logo geladen ist (oder falls es fehlt), bleibt der Anfangsbuchstabe sichtbar
-  let i = 0;
-  img.onerror = () => {
-    i++;
-    if (i < sources.length) img.src = sources[i];
-    else { siteIconCache.set(origin, false); img.remove(); }
+  const el = avatar(item.name, cls);
+  const host = item.url ? hostOf(item.url) : '';
+  if (!inBrowser || !inBrowser.siteIcon || S.prefs.siteIcons === false || !host) return el;
+  const show = src => {
+    if (!src || el.classList.contains('loaded')) return;
+    el.classList.add('site', 'loaded');
+    el.appendChild(h('img', { alt: '', src }));
   };
-  img.onload = () => {
-    if (img.naturalWidth < 8) return img.onerror();
-    siteIconCache.set(origin, img.src);
-    fallback.classList.add('loaded');
+  const known = siteIconCache.get(host);
+  if (typeof known === 'string') { show(known); return el; }
+  if (known === null || !iconWatch) return el;
+  el.__load = async () => {
+    if (!siteIconCache.has(host)) siteIconCache.set(host, inBrowser.siteIcon(item.url).catch(() => null).then(src => { siteIconCache.set(host, src || null); return src; }));
+    show(await siteIconCache.get(host));
   };
-  img.src = sources[0];
-  fallback.appendChild(img);
-  return fallback;
+  iconWatch.observe(el);
+  return el;
 }
 
 // Sperrzeit in Millisekunden – 0 bedeutet „Nie“
@@ -367,7 +355,7 @@ async function profileDialog() {
     const picRow = h('div', { class: 'row wrap', style: 'justify-content:center' }, ...picButtons());
 
     // Farbe des Profilbilds (gilt, solange kein Foto gewählt ist)
-    const designColor = () => getComputedStyle(document.documentElement).getPropertyValue('--logo-1').trim() || '#6c5fd6';
+    const designColor = () => getComputedStyle(document.documentElement).getPropertyValue('--none').trim() || '#6b7280';
     const colorInp = h('input', { type: 'color', class: 'color-input', value: (S.avatarColors && S.avatarColors[key]) || designColor(), 'aria-label': 'Farbe' });
     const colorReset = h('button', { class: 'btn btn-sm', type: 'button' }, 'Wie Design');
     const syncColorReset = () => { colorReset.style.display = S.avatarColors && S.avatarColors[key] ? '' : 'none'; };
@@ -487,17 +475,14 @@ async function profileDialog() {
 }
 
 // Zeichen Lunera Vault als eingebettete Grafik, Farbe aus svg.logo (app.css)
-let logoSeq = 0;
 function logo() {
-  const id = 'lg' + (++logoSeq);
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '8 9 84 84');
   s.setAttribute('class', 'logo');
   s.setAttribute('aria-hidden', 'true');
   s.innerHTML =
-    `<defs><mask id="${id}k" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="59" r="6.5" fill="#000"/><path d="M47.075,59 H52.925 L54.55,73 H45.45 Z" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round"/></mask></defs>` +
     `<g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M34,46 V34 A15,15 0 0 1 47.5,19"/><path d="M66,46 V34 A15,15 0 0 0 52.5,19"/></g>` +
-    `<path mask="url(#${id}k)" fill="currentColor" d="M33,42 H67 A16,16 0 0 1 83,58 V72 A16,16 0 0 1 67,88 H33 A16,16 0 0 1 17,72 V58 A16,16 0 0 1 33,42 Z"/>`;
+    `<path fill="currentColor" fill-rule="evenodd" d="M33,42 H67 A16,16 0 0 1 83,58 V72 A16,16 0 0 1 67,88 H33 A16,16 0 0 1 17,72 V58 A16,16 0 0 1 33,42 Z M45.52,63.71 A6.5,6.5 0 1 1 54.48,63.71 L55.54,72.89 A1,1 0 0 1 54.55,74 H45.45 A1,1 0 0 1 44.46,72.89 Z"/>`;
   return s;
 }
 
@@ -549,14 +534,17 @@ function confirmBox(title, text, okLabel = 'OK', danger = false) {
   ]);
 }
 
-async function copy(text, label = 'Kopiert') {
+// secret: Passwörter, Codes und Schlüssel. Sie werden als vertraulich gekennzeichnet und landen nicht im Verlauf der Zwischenablage.
+async function copy(text, label = 'Kopiert', secret = false) {
   try {
-    await navigator.clipboard.writeText(text);
+    let done = false;
+    if (secret && inBrowser && inBrowser.copySecret) done = await inBrowser.copySecret(text).catch(() => false);
+    else if (secret && host) done = await hostCall('copysecret', b64utf8(text)).then(() => true, () => false);
+    if (!done) await navigator.clipboard.writeText(text);
     toast(label + ' – wird in 30 s aus der Zwischenablage gelöscht');
     S.copied = text;
-    // Im Add-in leert der Browser die Zwischenablage: das Popup lebt keine 30 s, und ohne Klick darf die Seite nicht schreiben
-    const acc = isExtension && globalThis.browser && browser.lumenAccount;
-    if (acc && acc.clearClipboardLater) { acc.clearClipboardLater(text, 30).catch(() => {}); return; }
+    // Im Browser leert der Browser die Zwischenablage: das Fenster lebt keine 30 s, und ohne Klick darf die Seite nicht schreiben
+    if (inBrowser && inBrowser.clearClipboardLater) { inBrowser.clearClipboardLater(text, 30).catch(() => {}); return; }
     setTimeout(async () => {
       if (S.copied === text) { try { await navigator.clipboard.writeText(''); } catch { /* Fenster nicht aktiv */ } }
     }, 30000);
@@ -581,7 +569,7 @@ function field(label, input, extra) {
   return h('div', { class: 'field' }, h('label', null, label), input, extra || null);
 }
 
-function passwordInput(attrs = {}, withStrength = false) {
+function passwordInput(attrs = {}, withStrength = false, known = null) {
   const inp = h('input', { class: 'input mono', type: 'password', autocomplete: 'off', spellcheck: 'false', ...attrs });
   // Auge per Maus erreichbar, aber nicht per Tab – Tab springt direkt ins nächste Feld
   const eye = h('button', { class: 'icon-btn', type: 'button', title: 'Anzeigen', tabindex: '-1' }, icon('eye'));
@@ -592,17 +580,17 @@ function passwordInput(attrs = {}, withStrength = false) {
   };
   const wrap = h('div', { class: 'input-wrap' }, inp, h('div', { class: 'input-actions' }, eye));
   if (withStrength) {
-    const meter = strengthMeter(inp.value);
+    const meter = strengthMeter(inp.value, known);
     inp.addEventListener('input', () => meter.update(inp.value));
     return { wrap, inp, meter: meter.el, eye };
   }
   return { wrap, inp, eye };
 }
 
-function strengthMeter(value) {
+function strengthMeter(value, known = null) {
   const em = h('em');
   const el = h('div', { class: 'strength' }, h('span'), h('span'), h('span'), h('span'), em);
-  const update = v => { const s = C.passwordStrength(v); el.dataset.level = s.level; em.textContent = v ? s.label : ''; };
+  const update = v => { const s = C.passwordStrength(v, known ? known() : []); el.dataset.level = s.level; em.textContent = v ? s.label : ''; };
   update(value || '');
   return { el, update };
 }
@@ -796,7 +784,7 @@ async function checkShared() {
   if (!id || id === sharedSeen) return;
   if (idIdentity(id) === myIdentity()) { sharedSeen = id; return; }   // dasselbe Konto (z. B. neues Token)
   // In einer anderen Lunera-App wurde ein anderes Konto angemeldet: mitwechseln – aber nie mitten in einer Bearbeitung
-  if (S.editing || $overlay.childElementCount) {
+  if (S.editing || S.failed.length || $overlay.childElementCount) {
     if (sharedNotice !== id) {
       sharedNotice = id;
       toast('In einer anderen Lunera-App ist jetzt ' + sharedName(st.sess) + ' angemeldet – nach dem Speichern wird gewechselt.');
@@ -882,8 +870,17 @@ addEventListener('pointerdown', activity, true);
 addEventListener('keydown', activity, true);
 addEventListener('pagehide', flushRememberedActive);
 
-setInterval(() => {
-  if (S.vaultKey && Date.now() - S.lastActive > lockMs()) lock('Automatisch gesperrt');
+// Im Browser zählt jede Eingabe im Browser als Aktivität, nicht nur die in Lunera Vault.
+// Aktivität in einem anderen Fenster der Erweiterung zählt mit.
+async function lastActive(at = S.lastActive) {
+  const used = inBrowser && inBrowser.lastUsed ? await inBrowser.lastUsed().catch(() => 0) : 0;
+  let shared = 0;
+  if (isExtension) { try { shared = ((await session.get()) || {}).lastActive || 0; } catch { /* egal */ } }
+  return Math.max(at || 0, used || 0, shared);
+}
+setInterval(async () => {
+  if (!S.vaultKey || Date.now() - S.lastActive <= lockMs()) return;
+  if (Date.now() - await lastActive() > lockMs() && S.vaultKey) lock('Automatisch gesperrt');
 }, 10000);
 
 // ================================================================= Tresor-Logik
@@ -905,24 +902,52 @@ function sortItems(list) {
   const ord = i => (Number.isFinite(i.order) ? i.order : 1e9);
   return list.sort((a, b) => ord(a) - ord(b) || a.name.localeCompare(b.name, 'de', { sensitivity: 'base' }));
 }
+// Der Datensatz der Gruppen trägt auch den Papierkorb: vor jedem Schreiben frisch lesen, nie einen unlesbaren überschreiben
+async function readGroupsRecord() {
+  const rec = (await api.items()).items.find(i => i.id === GROUPS_ID);
+  if (!rec) return { groups: [...(S.groups || [])], trash: [] };
+  const d = await C.decryptJson(S.vaultKey, rec.data);
+  return { groups: Array.isArray(d.groups) ? d.groups : [], trash: liveTrash(d.trash) };
+}
+async function sealGroups(groups, trash) {
+  return { id: GROUPS_ID, data: await C.encryptJson(S.vaultKey, trash.length ? { kind: 'groups', groups, trash } : { kind: 'groups', groups }) };
+}
+// Zusammengehörige Änderungen: lokal ein einziger Speichervorgang, sonst zuerst schreiben, dann löschen
+async function commitItems(put, del = []) {
+  if (api.demo && !api.noBatch) {
+    try { return await api.batch(put, del); }
+    catch (e) { if (!e || e.status !== 404) throw e; api.noBatch = true; }
+  }
+  const updatedAt = {};
+  for (const p of put) updatedAt[p.id] = (await api.putItem(p.id, p.data)).updatedAt;
+  for (const id of del) await api.deleteItem(id);
+  return { updatedAt };
+}
 async function saveGroups(list) {
-  S.groups = [...new Set(list.map(g => g.trim()).filter(Boolean))];
-  await api.putItem(GROUPS_ID, await C.encryptJson(S.vaultKey, { kind: 'groups', groups: S.groups }));
+  const groups = [...new Set(list.map(g => g.trim()).filter(Boolean))];
+  const { trash } = await readGroupsRecord();
+  await commitItems([await sealGroups(groups, trash)]);
+  S.groups = groups;
+  S.trash = trash;
   writeOfflineCopy().catch(() => {});
 }
 
 async function decryptAll(list) {
   const out = [];
   S.groups = [];
+  let trash = [];
   for (const it of list) {
     try {
       const data = await C.decryptJson(S.vaultKey, it.data);
-      if (it.id === GROUPS_ID || data.kind === 'groups') { S.groups = Array.isArray(data.groups) ? data.groups : []; continue; }
+      if (it.id === GROUPS_ID || data.kind === 'groups') { S.groups = Array.isArray(data.groups) ? data.groups : []; trash = liveTrash(data.trash); continue; }
       out.push({ ...EMPTY, ...data, id: it.id, updatedAt: it.updatedAt });
     } catch {
+      if (it.id === GROUPS_ID) continue;
       out.push({ ...EMPTY, id: it.id, name: 'Nicht lesbarer Eintrag', broken: true });
     }
   }
+  const there = new Set(out.map(i => i.id));
+  S.trash = trash.filter(t => !there.has(t.id));
   return sortItems(out);
 }
 
@@ -1008,6 +1033,7 @@ async function unlockOffline(username, password) {
     throw new ApiError('Master-Passwort falsch.');
   }
   S.user = copy.user;
+  S.meta = { salt: copy.salt, iterations: copy.iterations, protectedKey: copy.protectedKey };
   await rememberAccount(username);
   S.otherAccount = false;
   S.offline = true;
@@ -1019,7 +1045,8 @@ async function unlockOffline(username, password) {
 
 function enterMain() {
   S.screen = 'main';
-  S.view = 'vault';
+  S.view = startView;
+  startView = 'vault';
   S.query = '';
   S.editing = null;
   S.selectedId = null;
@@ -1028,6 +1055,7 @@ function enterMain() {
     if (m.length === 1) S.selectedId = m[0].id;
   }
   render();
+  restoreDraft();
   if (host) setTimeout(takePendingImport, 400);
 }
 
@@ -1038,6 +1066,7 @@ function lock(reason) {
   return locking;
 }
 async function lockInner(reason) {
+  dropRecoverySheet();
   // Ein Benutzer für alle Lunera-Apps: nur „Abmelden“ meldet überall ab (gemeinsame Anmeldung wird entfernt).
   // Sperren (auch automatisch) betrifft nur Lunera Vault – die gemeinsame Anmeldung bleibt, und Lunera Vault
   // entsperrt sich danach nicht von selbst wieder für dasselbe Konto (S.lockedIdentity).
@@ -1071,8 +1100,10 @@ async function lockInner(reason) {
   S.tokenPublished = false;
   S.handoffToken = null;
   if (isExtension) {
-    S.handoff = 'locked';
-    if (reason === 'Tresor gesperrt' || reason === 'Erweiterung gesperrt' || reason === 'Automatisch gesperrt') { try { await browser.lumenAccount.lock(); } catch { /* egal */ } }
+    S.handoff = reason === 'Im Lunera-Browser abgemeldet' ? 'none' : 'unlock';
+    S.unlockUser = S.user;
+    clearDraft();
+    if (reason === 'Tresor gesperrt' || reason === 'Automatisch gesperrt') { try { await browser.lumenAccount.lock(); } catch { /* egal */ } }
     try { await chrome.storage.local.remove('lockActivity'); lockActivityWritten = 0; } catch { /* egal */ }
     // Hintergrund (Ausfüllen auf Webseiten) bleibt gesperrt, bis das Add-in wieder geöffnet bzw. entsperrt wird
     try { await chrome.storage.session.set({ lumenLocked: true }); } catch { /* egal */ }
@@ -1083,9 +1114,12 @@ async function lockInner(reason) {
   api.token = null;
   S.vaultKey = null;
   S.items = [];
+  S.trash = [];
+  S.draft = null;
   S.user = null;
   S.meta = null;
   S.editing = null;
+  S.failed = [];
   S.selectedId = null;
   S.pending2fa = null;
   S.otherAccount = false;
@@ -1093,8 +1127,9 @@ async function lockInner(reason) {
   $overlay.innerHTML = '';
   toggleMenu(false);
   await session.clear();
-  S.screen = S.local ? 'login' : (S.server ? 'login' : 'connect');
+  S.screen = isExtension ? 'handoff' : S.local ? 'login' : (S.server ? 'login' : 'connect');
   render();
+  if (isExtension) startHandoffPoll();
   if (reason) toast(reason);
 }
 
@@ -1117,11 +1152,13 @@ async function itemPayload(draft) {
   const data = {
     name: draft.name.trim(), url: draft.url.trim(), username: draft.username, password: draft.password,
     totp: draft.totp.trim(), notes: draft.notes, favorite: !!draft.favorite, group: (draft.group || '').trim(),
-    order: Number.isFinite(draft.order) ? draft.order : undefined
+    order: Number.isFinite(draft.order) ? draft.order : undefined,
+    history: Array.isArray(draft.history) && draft.history.length ? draft.history : undefined
   };
   if (!data.name) throw new Error('Bitte einen Namen eingeben.');
   if (data.totp) parseTotp(data.totp); // wirft bei ungültigem Schlüssel
-  return { id: draft.id || C.randomId(), data };
+  const id = draft.id || C.randomId();
+  return { id, data: withHistory(S.items.find(x => x.id === id), data) };
 }
 
 function keepItem(data, id, updatedAt) {
@@ -1136,7 +1173,7 @@ async function saveItem(draft, bulk = false) {
   const res = await api.putItem(id, await C.encryptJson(S.vaultKey, data));
   const item = keepItem(data, id, res.updatedAt);
   sortItems(S.items);
-  if (!bulk) writeOfflineCopy().catch(() => {});
+  if (!bulk) { writeOfflineCopy().catch(() => {}); tellItemsChanged(); }
   return item;
 }
 
@@ -1165,12 +1202,41 @@ async function saveItems(drafts, onStep) {
     onStep && onStep(at);
   }
   sortItems(S.items);
+  tellItemsChanged();
   return ok;
 }
 
-async function deleteItem(item) {
-  await api.deleteItem(item.id);
+// Gelöschtes bleibt 30 Tage im Papierkorb. Der Datensatz darf am Server höchstens 1 MB groß werden.
+const TRASH_BYTES = 700000;
+async function deleteItem(item, forever = false) {
+  if (item.broken || forever) await api.deleteItem(item.id);
+  else {
+    const { id, updatedAt, ...data } = item;
+    const rec = await readGroupsRecord();
+    const trash = addToTrash(rec.trash, id, data);
+    if (new TextEncoder().encode(JSON.stringify(trash)).length > TRASH_BYTES) throw Object.assign(new Error('Der Papierkorb ist voll.'), { trashFull: true });
+    await commitItems([await sealGroups(rec.groups, trash)], [id]);
+    S.trash = trash;
+  }
   S.items = S.items.filter(x => x.id !== item.id);
+  writeOfflineCopy().catch(() => {});
+  tellItemsChanged();
+}
+async function restoreItem(entry) {
+  const rec = await readGroupsRecord();
+  const cur = rec.trash.find(t => t.id === entry.id) || entry;
+  const trash = rec.trash.filter(t => t.id !== entry.id);
+  const res = await commitItems([{ id: cur.id, data: await C.encryptJson(S.vaultKey, cur.data) }, await sealGroups(rec.groups, trash)]);
+  S.trash = trash;
+  keepItem({ ...EMPTY, ...cur.data }, cur.id, res.updatedAt[cur.id] || new Date().toISOString());
+  sortItems(S.items);
+  writeOfflineCopy().catch(() => {});
+}
+async function dropTrash(ids) {
+  const rec = await readGroupsRecord();
+  const trash = rec.trash.filter(t => !ids.includes(t.id));
+  await commitItems([await sealGroups(rec.groups, trash)]);
+  S.trash = trash;
   writeOfflineCopy().catch(() => {});
 }
 
@@ -1275,6 +1341,14 @@ function fillPage(user, pass, origin) {
   return { user: !!userField, pass: !!pw };
 }
 
+async function sameSiteFrames() {
+  if (!inBrowser || !inBrowser.frameAllowed) return [];
+  const all = await chrome.scripting.executeScript({ target: { tabId: S.tab.id, allFrames: true }, func: () => location.origin }).catch(() => []);
+  const out = [];
+  for (const f of all) if (f.frameId && f.result && await inBrowser.frameAllowed(S.tab.id, f.frameId).catch(() => false)) out.push({ frameId: f.frameId, origin: f.result });
+  return out;
+}
+
 async function autofill(item) {
   if (!S.tab) return;
   if (!matchesTab(item)) {
@@ -1284,11 +1358,21 @@ async function autofill(item) {
     if (!ok) return;
   }
   try {
-    const [r] = await chrome.scripting.executeScript({ target: { tabId: S.tab.id }, func: fillPage, args: [item.username || '', item.password || '', new URL(S.tab.url).origin] });
+    const into = async (frameId, origin) => (await chrome.scripting.executeScript({
+      target: { tabId: S.tab.id, frameIds: [frameId] }, func: fillPage, args: [item.username || '', item.password || '', origin]
+    }))[0];
+    let r = await into(0, new URL(S.tab.url).origin);
+    if (r && r.result && !r.result.moved && !r.result.pass) {
+      // Anmeldung in einem eingebetteten Bereich derselben Website
+      for (const f of await sameSiteFrames()) {
+        const inner = await into(f.frameId, f.origin).catch(() => null);
+        if (inner && inner.result && inner.result.pass) { r = inner; break; }
+      }
+    }
     if (r && r.result && r.result.moved) toast('Ausfüllen auf dieser Seite nicht möglich', true);
     else if (r && r.result && (r.result.user || r.result.pass)) {
       if (item.totp) {
-        await copy(await currentTotp(item.totp), '2FA-Code kopiert');
+        await copy(await currentTotp(item.totp), '2FA-Code kopiert', true);
         setTimeout(() => window.close(), 900);
       } else window.close();
     } else toast('Kein Anmeldeformular auf dieser Seite gefunden', true);
@@ -1419,77 +1503,64 @@ async function makeLocalBackend(fresh = false) {
 }
 
 // Konto auf diesem PC, das der Lunera-Browser bereits entsperrt hat (Format v2): Das Add-in liest Kopf und verschlüsselte
-// Einträge über den Browser (nur lesend). Geschrieben wird nur über Lunera Vault, der einzige Schreiber von lumen-data.json –
-// hier gibt es deshalb nie einen Schreibzugriff auf eine zweite, eigene Kopie der Daten.
+// Einträge über den Browser und speichert auch über ihn. Läuft Lunera Vault als Programm, schreibt es selbst, damit sein
+// eigener Stand aktuell bleibt. Antwortet es nicht, schreibt doch der Browser.
+const OTHER_ACCOUNT = 'Im Browser ist jetzt ein anderes Konto angemeldet. Speichern geht erst wieder mit dem bisherigen Konto.';
 class BrowserLocalBackend extends LocalBackend {
   handle(method, path, body, token) {
+    if (method === 'GET' && path === '/api/items') return vaultQueue(() => this.fresh(token));
     if (!/^(PUT \/api\/items\/|DELETE \/api\/items\/|POST \/api\/items\/batch$)/.test(method + ' ' + path)) return super.handle(method, path, body, token);
     return vaultQueue(() => this.forward(method, path, body, token));
   }
+  async fresh(token) {
+    const u = this.user(token), list = await inBrowser.localItems().catch(() => null);
+    if (list) {
+      u.items = {};
+      for (const it of list) u.items[it.id] = { data: it.data, updatedAt: it.updatedAt || null };
+    }
+    return { items: Object.entries(u.items).map(([id, v]) => ({ id, ...v })) };
+  }
   async forward(method, path, body, token) {
-    const name = this.sessions[token];
-    let res = null, d = null;
-    const one = method === 'POST' ? '' : decodeURIComponent(path.split('/').pop());
-    const own = await (globalThis.browser || globalThis.chrome).lumenAccount.saveLocalItems(
-      (method === 'PUT' ? [{ id: one, data: body.data }] : method === 'POST' ? body.put || [] : []).map(p => ({ id: p.id, data: p.data })),
-      (method === 'DELETE' ? [one] : method === 'POST' ? body.delete || [] : []).map(String));
-    if (own) {
-      if (own.error) throw new ApiError(own.error, 503, own);
-      res = { ok: true };
-      d = one ? { id: one, updatedAt: own.updatedAt[one] || null } : own;
+    const u = this.user(token), one = method === 'POST' ? '' : decodeURIComponent(path.split('/').pop());
+    const put = (method === 'PUT' ? [{ id: one, data: body.data }] : method === 'POST' ? body.put || [] : []).map(p => ({ id: p.id, data: p.data }));
+    const del = (method === 'DELETE' ? [one] : method === 'POST' ? body.delete || [] : []).map(String);
+    let at = null;
+    // Der Browser schreibt in das Konto, das dort gerade angemeldet ist: nie Einträge dieses Kontos in ein anderes
+    const now = await fetchFromBrowser();
+    if (now && now.state === 'ok' && !(now.sess.local && now.sess.user.username === u.username)) throw new ApiError(OTHER_ACCOUNT, 409);
+    let own = await inBrowser.saveLocalItems(put, del, false);
+    if (!own) {
+      const d = await this.viaProgram(method, path, body, u.username);
+      if (d) at = d.updatedAt && typeof d.updatedAt === 'object' ? d.updatedAt : { [one]: d.updatedAt };
+      else own = await inBrowser.saveLocalItems(put, del, true);
     }
-    for (let attempt = 0; attempt < 4 && !own; attempt++) {
-      const lock = await this.lockSession(name);
-      try {
-        res = await fetch(DESKTOP_URL + path, {
-          method, cache: 'no-store',
-          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + lock.token },
-          body: body ? JSON.stringify(body) : undefined
-        });
-      } catch { res = null; }
-      d = null;
-      if (res) try { d = await res.json(); } catch { /* leer */ }
-      if (res && res.ok) break;
-      if (res && res.status === 401) this.lockPromise = null;
-      else if (res && res.status !== 503 && res.status !== 504) break;
-      await new Promise(ok => setTimeout(ok, 1500));
-    }
-    if (!res || !res.ok) {
-      const msg = (d && d.error) || (res ? 'Fehler ' + res.status : 'Lunera Vault antwortet nicht.');
-      throw new ApiError(msg, res ? res.status : 503, d || { error: msg });
-    }
-    const u = this.users[name], id = decodeURIComponent(path.split('/').pop());
-    if (u && method === 'POST') {
-      const at = (d && d.updatedAt) || {};
-      for (const p of body.put || []) u.items[p.id] = { data: p.data, updatedAt: at[p.id] || new Date().toISOString() };
-      return d;
-    }
-    if (u && method === 'PUT') u.items[id] = { data: body.data, updatedAt: (d && d.updatedAt) || new Date().toISOString() };
-    if (u && method === 'DELETE') delete u.items[id];
-    return d;
+    if (own && own.error) throw new ApiError(own.error, 503, own);
+    if (!at) at = (own && own.updatedAt) || {};
+    for (const p of put) u.items[p.id] = { data: p.data, updatedAt: at[p.id] || new Date().toISOString() };
+    for (const id of del) delete u.items[id];
+    return one ? { id: one, updatedAt: (u.items[one] && u.items[one].updatedAt) || null, ok: true } : { updatedAt: at };
   }
-  lockSession(name) {
-    if (!this.lockPromise) {
-      this.lockPromise = (async () => {
-        const host = (globalThis.browser || globalThis.chrome || {}).lumenAccount;
-        if (host && host.startLock) host.startLock().catch(() => {});
-        const end = Date.now() + 60000;
-        while (Date.now() < end) {
-          const r = await fetchLumenSessionAt(DESKTOP_URL, 12000, false);
-          if (r.state === 'ok' && r.sess.user.username === name) return r.sess;
-          await new Promise(ok => setTimeout(ok, 1000));
-        }
-        throw new ApiError('Zum Speichern bitte Lunera Vault öffnen.', 503, { error: 'Zum Speichern bitte Lunera Vault öffnen.' });
-      })();
-      this.lockPromise.catch(() => { this.lockPromise = null; });
-    }
-    return this.lockPromise;
+  reload(name) {
+    return vaultQueue(async () => {
+      const list = await (globalThis.browser || globalThis.chrome).lumenAccount.localItems();
+      if (!list || !this.users[name]) return;
+      const items = {};
+      for (const it of list) items[it.id] = { data: it.data, updatedAt: it.updatedAt || null };
+      this.users[name].items = items;
+    });
   }
-  async save(sessionsBefore) {
-    try { await super.save(sessionsBefore); } catch {
-      const msg = 'Zum Speichern bitte Lunera Vault öffnen.';
-      throw new ApiError(msg, 503, { error: msg });
-    }
+  // null: das Programm ist gesperrt, mit einem anderen Konto offen oder antwortet nicht
+  async viaProgram(method, path, body, name) {
+    try {
+      const r = await fetchLumenSessionAt(DESKTOP_URL, 4000, false);
+      if (r.state !== 'ok' || r.sess.user.username !== name) return null;
+      const res = await fetch(DESKTOP_URL + path, {
+        method, cache: 'no-store', signal: AbortSignal.timeout(8000),
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + r.sess.token },
+        body: body ? JSON.stringify(body) : undefined
+      });
+      return res.ok ? (await res.json()) || {} : null;
+    } catch { return null; }
   }
 }
 async function makeBrowserLocalBackend(sess) {
@@ -1500,7 +1571,7 @@ async function makeBrowserLocalBackend(sess) {
   for (const it of list) items[it.id] = { data: it.data, updatedAt: it.updatedAt || null };
   const name = sess.user.username;
   const users = { [name]: { username: name, role: sess.user.role || 'admin', salt: meta.salt, iterations: meta.iterations, authHash: '', protectedKey: meta.protectedKey, totp: null, items } };
-  return new BrowserLocalBackend({ users, invites: {} }, async () => { throw new Error('nur lesend'); });
+  return new BrowserLocalBackend({ users, invites: {} }, async () => { throw new Error('nur Einträge'); });
 }
 
 // Stand neu aus der Datei übernehmen, laufende Sitzungen (App und Erweiterung) behalten. Nur nach erfolgreichem Einlesen.
@@ -1829,9 +1900,12 @@ async function switchUser() {
   api.token = null;
   S.vaultKey = null;
   S.items = [];
+  S.trash = [];
+  S.draft = null;
   S.user = null;
   S.meta = null;
   S.editing = null;
+  S.failed = [];
   S.selectedId = null;
   S.pending2fa = null;
   S.remember = false;
@@ -1983,7 +2057,11 @@ function renderLogin() {
       isDesktopLink() ? 'Lunera Vault ist auf diesem PC nicht geöffnet. Starte die App und verbinde dich dann erneut.'
         : 'Homeserver nicht erreichbar. Falls auf diesem Gerät eine Offline-Kopie gespeichert ist, kannst du deine Einträge trotzdem lesen.',
       h('br'), h('button', { class: 'link', type: 'button', onclick: async () => { S.serverDown = false; await checkServer(); } }, 'Erneut verbinden'))) : null,
-    form, links
+    form, links,
+    S.local && !pending ? recoverLink(null, async (name, next) => {
+      try { await unlockOnline(name, next, null); }
+      catch (ex) { if (S.pending2fa) render(); else toast(errText(ex), true); }
+    }) : null
   );
 }
 
@@ -2030,7 +2108,9 @@ const NAV = [
   ['vault', 'vault', 'Alle Einträge'],
   ['favorites', 'star', 'Favoriten'],
   ['authenticator', 'clock', 'Authenticator'],
-  ['generator', 'dice', 'Generator']
+  ['generator', 'dice', 'Generator'],
+  ['check', 'shield', 'Passwörter prüfen'],
+  ['trash', 'trash', 'Papierkorb']
 ];
 
 function go(view) {
@@ -2040,7 +2120,7 @@ function go(view) {
   render();
 }
 
-// Darstellung wie im Lunera Browser: Auto, Hell, Grau, Dunkel
+// Darstellung im eigenen Programm. Im Browser kommen die Farben vom Browser.
 const THEME_OPTS = [['system', 'Auto', 'monitor'], ['light', 'Hell', 'sun'], ['dark', 'Dunkel', 'moon']];
 
 // Umschalter mit einer Fläche hinter der Auswahl, die sich mit Maus oder Finger ziehen lässt. Beim Loslassen rastet sie
@@ -2125,53 +2205,36 @@ function segmented(options, value, onChange, cls = '', label = '') {
 }
 const themeSwitch = done => segmented(THEME_OPTS, S.prefs.theme, async v => { S.prefs.theme = v; applyTheme(); await savePrefs(); render(); if (done) done(); }, 'theme-seg', 'Erscheinungsbild');
 
-function themeButton() {
-  const order = ['system', 'light', 'dark'];
-  const names = { system: 'Design: wie das System', light: 'Design: hell', dark: 'Design: dunkel' };
-  const ic = { system: 'monitor', light: 'sun', dark: 'moon' };
-  return h('button', {
-    class: 'icon-btn', title: names[S.prefs.theme], onclick: async () => {
-      S.prefs.theme = order[(order.indexOf(S.prefs.theme) + 1) % order.length];
-      applyTheme();
-      await savePrefs();
-      render();
-    }
-  }, icon(ic[S.prefs.theme]));
-}
-
 function renderSidebar() {
-  const count = { vault: S.items.length, favorites: S.items.filter(i => i.favorite).length, authenticator: S.items.filter(i => i.totp).length };
+  const count = { vault: S.items.length, favorites: S.items.filter(i => i.favorite).length, authenticator: S.items.filter(i => i.totp).length, trash: S.trash.length || undefined };
   const navBtn = (id, ic, label) => h('button', { class: 'nav-item' + (S.view === id ? ' active' : ''), title: label, onclick: () => go(id) },
     icon(ic), h('span', null, label), count[id] !== undefined ? h('span', { class: 'count', 'data-count': id }, count[id]) : null);
   return h('aside', { class: 'sidebar glass' },
     h('div', { class: 'sidebar-head' },
       h('button', { class: 'logo-link', type: 'button', title: 'Zum Hauptmenü', onclick: logoClick },
-        brand(S.offline ? 'Offline – nur lesen' : S.local ? 'Nur lokal' : isDesktopLink() ? 'Mit Desktop-App' : 'Heimnetz')),
+        brand(S.offline ? 'Offline – nur lesen' : S.local ? 'Nur lokal' : isDesktopLink() ? 'Auf diesem PC' : 'Heimnetz')),
       helpButton()),
     h('nav', { class: 'nav' },
       NAV.map(n => navBtn(...n)),
       h('div', { class: 'nav-sep' }),
       S.user.role === 'admin' && !S.offline && !S.local ? navBtn('admin', 'users', 'Benutzer') : null,
-      navBtn('design', 'palette', 'Design'),
       navBtn('settings', 'settings', 'Einstellungen')),
     h('div', { class: 'sidebar-foot' },
       h('div', { class: 'me' },
         profileButton('sm'),
         h('div', { class: 'who' }, h('b', null, displayName(S.user.username)), h('span', null, whoLine())),
-        LUMEN_UI ? null : themeButton(),
         h('button', { class: 'icon-btn', title: 'Sperren', onclick: () => lock('Tresor gesperrt') }, icon('lock'))))
   );
 }
 
 function renderTopbar() {
-  const titles = { vault: 'Tresor', favorites: 'Favoriten', authenticator: 'Authenticator', generator: 'Generator', settings: 'Einstellungen', admin: 'Benutzer', design: 'Design', help: 'Hilfe' };
+  const titles = { vault: 'Tresor', favorites: 'Favoriten', authenticator: 'Authenticator', generator: 'Generator', settings: 'Einstellungen', admin: 'Benutzer', check: 'Passwörter prüfen', trash: 'Papierkorb', help: 'Hilfe' };
   return h('header', { class: 'topbar' },
     h('button', { class: 'round glass burger', title: 'Menü', 'aria-label': 'Menü', onclick: toggleMenu }, h('span'), h('span'), h('span')),
     h('button', { class: 'title logo-link', type: 'button', title: 'Zum Hauptmenü', onclick: logoClick },
       logo(),
       h('div', null, h('b', { class: 'brand-name' }, APP_NAME), h('span', null,
         (titles[S.view] || '') + (S.offline ? ' · offline' : S.local ? ' · lokal' : '')))),
-    h('button', { class: 'round glass', title: 'Design anpassen', onclick: () => { toggleMenu(false); go('design'); } }, icon('palette')),
     h('button', { class: 'round glass', title: 'Sperren', onclick: () => lock('Tresor gesperrt') }, icon('lock')));
 }
 
@@ -2200,8 +2263,8 @@ function createShortcut() {
 
 // Add-in: dieselbe App als normalen Tab der Erweiterung öffnen (?mode=tab).
 // Der Tab meldet sich genauso automatisch an wie das Add-in-Fenster.
-async function openExtensionTab() {
-  const url = chrome.runtime.getURL('app/index.html') + '?mode=tab';
+async function openExtensionTab(view) {
+  const url = chrome.runtime.getURL('app/index.html') + '?mode=tab' + (view ? '&view=' + view : '');
   try {
     if (!chrome.tabs || !chrome.tabs.create) throw new Error('keine Tabs');
     await chrome.tabs.create({ url });
@@ -2219,10 +2282,9 @@ function toggleMenu(force) {
 addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
 
 function renderDrawer() {
-  const count = { vault: S.items.length, favorites: S.items.filter(i => i.favorite).length, authenticator: S.items.filter(i => i.totp).length };
+  const count = { vault: S.items.length, favorites: S.items.filter(i => i.favorite).length, authenticator: S.items.filter(i => i.totp).length, trash: S.trash.length || undefined };
   const item = (id, ic, label) => h('button', { class: 'nav-item' + (S.view === id ? ' active' : ''), onclick: () => { toggleMenu(false); go(id); } },
     icon(ic), h('span', null, label), count[id] !== undefined ? h('span', { class: 'count', 'data-count': id }, count[id]) : null);
-  const themeSeg = themeSwitch(() => toggleMenu(true));
   return h('div', { class: 'drawer-wrap' },
     h('div', { class: 'drawer-dim', onclick: () => toggleMenu(false) }),
     h('nav', { class: 'drawer glass', 'aria-label': 'Menü' },
@@ -2230,29 +2292,26 @@ function renderDrawer() {
       NAV.map(n => item(...n)),
       h('div', { class: 'nav-sep' }),
       S.user.role === 'admin' && !S.offline && !S.local ? item('admin', 'users', 'Benutzer') : null,
-      item('design', 'palette', 'Design'),
       item('settings', 'settings', 'Einstellungen'),
       isExtension ? null : h('button', { class: 'nav-item', onclick: () => { toggleMenu(false); switchUser(); } }, icon('users'), h('span', null, 'Benutzer wechseln')),
       isExtension && POPUP ? h('button', { class: 'nav-item', onclick: () => openExtensionTab() }, icon('external'), h('span', null, 'Im großen Fenster öffnen')) : null,
-      h('div', { class: 'nav-sep' }),
-      LUMEN_UI ? null : h('span', { class: 'label', style: 'padding:0 12px' }, 'Design'),
-      LUMEN_UI ? null : h('div', { style: 'padding:0 8px' }, themeSeg),
       h('div', { class: 'me' },
         profileButton('sm'),
         h('div', { class: 'who' }, h('b', null, displayName(S.user.username)), h('span', null, whoLine())),
-        LUMEN_UI ? null : themeButton(),
         h('button', { class: 'icon-btn', title: 'Sperren', onclick: () => { toggleMenu(false); lock('Tresor gesperrt'); } }, icon('lock')))));
 }
 
 function renderMain() {
   const views = {
     vault: renderVault, favorites: renderVault, authenticator: renderAuthenticator,
-    generator: renderGenerator, settings: renderSettings, admin: renderAdmin, design: renderDesign, help: renderHelp
+    generator: renderGenerator, settings: renderSettings, admin: renderAdmin, check: renderCheck, trash: renderTrash, help: renderHelp
   };
   const content = h('main', { class: 'main' },
     S.offline ? h('div', { class: 'banner glass' }, icon('offline'),
       h('span', null, `Offline-Kopie vom ${fmtDate(S.offlineSyncedAt)} – nur lesen. Änderungen sind im Heimnetz möglich.`)) : null,
     (views[S.view] || renderVault)());
+  const page = content.querySelector('.page');
+  if (page) markPlace('main', page, S.view);
   if (COMPACT) return h('div', { class: 'shell' }, renderTopbar(), content, renderDrawer());
   return h('div', { class: 'shell' }, renderSidebar(), content);
 }
@@ -2272,7 +2331,8 @@ function renderVault() {
   listPane.addEventListener('contextmenu', listContextMenu);
   setupListDrop(listBody);
   const search = h('input', { class: 'input', placeholder: 'Suchen …', value: S.query, spellcheck: 'false', 'aria-label': 'Einträge durchsuchen' });
-  search.addEventListener('input', () => { S.query = search.value; fillList(listBody); });
+  const listKey = () => S.view + '\n' + S.query;
+  search.addEventListener('input', () => { S.query = search.value; fillList(listBody); listBody.scrollTop = 0; markPlace('main', listBody, listKey()); });
   append(listPane, [
     h('div', { class: 'pane-head' },
       h('div', { class: 'row' },
@@ -2283,13 +2343,16 @@ function renderVault() {
     listBody
   ]);
   fillList(listBody);
+  markPlace('main', listBody, listKey());
   const detailPane = h('section', { class: 'pane glass detail-pane' });
   if (S.editing) append(detailPane, [renderEditor()]);
   else if (S.selectedId && S.items.find(i => i.id === S.selectedId)) append(detailPane, [renderDetail(S.items.find(i => i.id === S.selectedId))]);
   else append(detailPane, [h('div', { class: 'empty' }, h('div', null,
-    h('div', { class: 'big glass liquid' }, icon('key')),
+    h('div', { class: 'big' }, icon('key')),
     h('h3', null, S.items.length ? 'Eintrag auswählen' : 'Noch keine Einträge'),
-    h('p', { class: 'small', style: 'margin:6px 0 0' }, S.items.length ? 'Wähle links einen Eintrag aus.' : 'Lege deinen ersten Eintrag mit „Neu“ an oder importiere Passwörter aus deinem Browser (Einstellungen).')))]);
+    S.items.length ? h('p', { class: 'small', style: 'margin:6px 0 0' }, 'Wähle links einen Eintrag aus.') : S.offline ? null : emptyAction()))]);
+  const detail = detailPane.querySelector('.detail');
+  if (detail) markPlace('detail', detail, S.selectedId);
   append(wrap, [listPane, detailPane]);
   // Suchfeld nur am PC automatisch aktiv – auf dem Handy erst beim Antippen (sonst springt sofort die Tastatur auf)
   if (!COMPACT && !S.editing && !matchMedia('(pointer: coarse)').matches) setTimeout(() => { if (document.activeElement === document.body) search.focus(); }, 30);
@@ -2309,7 +2372,7 @@ function itemRow(item) {
       try { await toggleFavorite(item.id); } catch (ex) { toast(ex.message, true); }
     }
   }, icon('star', 'filled'));
-  const open = () => { S.selectedId = item.id; S.editing = null; render(); };
+  const open = () => { leaveEditor(); S.selectedId = item.id; render(); };
   const canDrag = !S.offline && !item.broken && !S.query;
   return h('div', {
     class: 'item' + (item.id === S.selectedId ? ' active' : ''), role: 'button', tabindex: '0',
@@ -2519,6 +2582,7 @@ function fillList(body) {
   if (!body) return;
   const list = filteredItems();
   body.replaceChildren();
+  if (!S.query) append(body, [...S.failed.map(failedRow), S.draft ? draftRow() : null]);
   if (POPUP && S.tab && !S.query && S.view === 'vault') {
     const m = matchingItems();
     if (m.length) {
@@ -2542,8 +2606,9 @@ function fillList(body) {
   if (!list.length && !S.query && S.view !== 'favorites') {
     // Leerer Tresor: Symbol von „Alle Einträge“ mittig, Text darunter
     append(body, [h('div', { class: 'empty', style: 'height:100%' }, h('div', null,
-      h('div', { class: 'big glass' }, icon('vault')),
-      h('p', { class: 'small', style: 'margin:0' }, 'Noch leer.')))]);
+      h('div', { class: 'big' }, icon('vault')),
+      h('p', { class: 'small', style: 'margin:0' }, 'Noch leer.'),
+      COMPACT && !S.offline ? emptyAction() : null))]);
     return;
   }
   if (!list.length) {
@@ -2593,8 +2658,8 @@ function renderDetail(item) {
 
   const fields = h('div', { class: 'fields' },
     item.username ? copyRow('Benutzername', h('span', { class: 'val' }, item.username), () => copy(item.username, 'Benutzername kopiert')) : null,
-    item.password ? copyRow('Passwort', pwVal, () => copy(item.password, 'Passwort kopiert'), eye) : null,
-    item.totp ? copyRow('2FA-Code', totpView(item.totp), async () => copy(await currentTotp(item.totp), '2FA-Code kopiert')) : null,
+    item.password ? copyRow('Passwort', pwVal, () => copy(item.password, 'Passwort kopiert', true), eye) : null,
+    item.totp ? copyRow('2FA-Code', totpView(item.totp), async () => copy(await currentTotp(item.totp), '2FA-Code kopiert', true)) : null,
     item.url ? frow('Webseite', h('span', { class: 'val' }, item.url), iconBtn('external', 'Öffnen', openUrl)) : null,
     item.notes ? frow('Notizen', h('span', { class: 'val notes' }, item.notes)) : null
   );
@@ -2603,14 +2668,20 @@ function renderDetail(item) {
       h('div', { class: 'title' }, h('h2', null, item.name), h('span', { class: 'small muted' }, 'Geändert: ' + fmtDate(item.updatedAt))),
       fav),
     item.broken ? h('div', { class: 'notice warn' }, icon('info'), 'Dieser Eintrag konnte nicht entschlüsselt werden.') : fields,
+    item.broken ? null : historyBlock(item),
     h('div', { class: 'row wrap', style: 'margin-top:18px' },
       POPUP && isExtension && S.tab ? h('button', { class: 'btn btn-primary', onclick: () => autofill(item) }, icon('wand'), 'Auf Seite ausfüllen') : null,
       S.offline || item.broken ? null : h('button', { class: 'btn', onclick: () => { S.editing = { ...item }; render(); } }, icon('edit'), 'Bearbeiten'),
       h('div', { class: 'spacer' }),
       S.offline ? null : h('button', {
         class: 'btn btn-danger', onclick: async () => {
-          if (!await confirmBox('Eintrag löschen?', `„${item.name}“ wird endgültig gelöscht.`, 'Löschen', true)) return;
-          try { await deleteItem(item); S.selectedId = null; render(); toast('Eintrag gelöscht'); } catch (e) { toast(e.message, true); }
+          if (!await confirmBox('Eintrag löschen?', item.broken ? `„${item.name}“ wird endgültig gelöscht.` : 'Der Eintrag bleibt 30 Tage im Papierkorb.', 'Löschen', true)) return;
+          const gone = () => { S.selectedId = null; render(); toast('Eintrag gelöscht'); };
+          try { await deleteItem(item); gone(); } catch (e) {
+            if (!e.trashFull) { toast(e.message, true); return; }
+            if (!await confirmBox('Der Papierkorb ist voll.', `„${item.name}“ wird endgültig gelöscht.`, 'Endgültig löschen', true)) return;
+            try { await deleteItem(item, true); gone(); } catch (ex) { toast(ex.message, true); }
+          }
         }
       }, icon('trash'), 'Löschen'))
   );
@@ -2624,7 +2695,7 @@ function renderEditor() {
     el.addEventListener('input', () => { d[key] = el.value; });
     return el;
   };
-  const pw = passwordInput({ value: d.password, placeholder: 'Passwort' }, true);
+  const pw = passwordInput({ value: d.password, placeholder: 'Passwort' }, true, () => [d.username, d.url, d.name]);
   pw.inp.addEventListener('input', () => { d.password = pw.inp.value; });
   const gen = h('button', { class: 'icon-btn', type: 'button', title: 'Sicheres Passwort erzeugen' }, icon('dice'));
   gen.onclick = () => {
@@ -2632,7 +2703,7 @@ function renderEditor() {
     pw.inp.value = d.password;
     pw.inp.type = 'text';
     pw.eye.replaceChildren(icon('eyeOff'));
-    pw.inp.dispatchEvent(new Event('input'));
+    pw.inp.dispatchEvent(new Event('input', { bubbles: true }));
   };
   pw.wrap.querySelector('.input-actions').prepend(gen);
   const notes = h('textarea', { class: 'input', placeholder: 'Notizen' });
@@ -2649,6 +2720,8 @@ function renderEditor() {
   groupSel.addEventListener('change', () => { d.group = groupSel.value; });
   const err = h('div', { class: 'error' });
   const save = h('button', { class: 'btn btn-primary', type: 'submit' }, icon('check'), 'Speichern');
+  const head = h('h2', null, isNew ? 'Neuer Eintrag' : 'Bearbeiten');
+  let dropped = false;
   const name = inp('name', { placeholder: 'Name' });
   const form = h('form', { class: 'stack' },
     h('div', { class: 'editor-grid' },
@@ -2662,27 +2735,171 @@ function renderEditor() {
       h('label', { class: 'check full' }, fav, 'Favorit')),
     err,
     h('div', { class: 'row' },
-      h('button', { class: 'btn', type: 'button', onclick: () => { S.editing = null; render(); } }, 'Abbrechen'),
+      h('button', { class: 'btn', type: 'button', onclick: () => { dropped = true; if (!draftOf || draftOf === d) { clearDraft(); S.editing = null; } else leaveEditor(); render(); } }, 'Abbrechen'),
       h('div', { class: 'spacer' }), save));
+  // Steht bis zum nächsten Versuch oben in der Liste. Der Entwurf eines anderen Eintrags wird nicht überschrieben
+  const keepUnsaved = () => {
+    S.failed.push(d);
+    if (draftOf ? draftOf === d : !S.draft) keepDraft(d);
+    if (!S.editing) render();
+  };
+  form.addEventListener('input', () => keepDraft(d));
+  form.addEventListener('change', () => keepDraft(d));
   form.onsubmit = async e => {
     e.preventDefault();
     err.textContent = '';
-    busy(save, true, 'Verschlüsseln …');
+    if (saving.has(d)) return;
+    saving.add(d);
+    const key = S.vaultKey, sent = JSON.stringify(d), first = !d.id;
+    busy(save, true, 'Wird gespeichert …');
     try {
       const item = await saveItem(d);
-      S.editing = null;
-      S.selectedId = item.id;
-      render();
-      toast(isNew ? 'Eintrag angelegt' : 'Gespeichert');
+      const more = JSON.stringify(d) !== sent && !dropped && S.vaultKey === key;
+      Object.assign(d, { id: item.id, order: item.order, history: item.history });
+      toast(first ? 'Eintrag angelegt' : 'Gespeichert');
+      if (more) {
+        // Während des Speicherns weitergetippt: die Nachträge sind noch nicht gespeichert
+        head.textContent = 'Bearbeiten';
+        if (S.editing === d) { busy(save, false); keepDraft(d); } else keepUnsaved();
+        return;
+      }
+      if (!draftOf || draftOf === d) clearDraft(); else S.draft = null;
+      // Inzwischen schon beim nächsten Eintrag: der bleibt offen
+      if (S.editing === d) {
+        S.editing = null;
+        S.selectedId = item.id;
+      }
+      if (!S.editing) render();
     } catch (ex) {
       err.textContent = ex.message;
       busy(save, false);
-    }
+      if (S.editing !== d) {
+        toast(ex.message, true);
+        if (S.vaultKey && S.vaultKey === key) keepUnsaved();
+      }
+    } finally { saving.delete(d); }
   };
   setTimeout(() => name.focus(), 30);
   return h('div', { class: 'editor' },
-    h('div', { class: 'detail-head' }, isNew ? null : siteIcon(d), h('div', { class: 'title' }, h('h2', null, isNew ? 'Neuer Eintrag' : 'Bearbeiten'))),
+    h('div', { class: 'detail-head' }, isNew ? null : siteIcon(d), h('div', { class: 'title' }, head)),
     form);
+}
+
+// ---------- Frühere Passwörter, Entwurf, Prüfung, Papierkorb
+
+function secretRow(label, password) {
+  const val = h('span', { class: 'val mono' }, '••••••••••••');
+  let shown = false;
+  const eye = iconBtn('eye', 'Anzeigen', () => {
+    shown = !shown;
+    val.textContent = shown ? password : '••••••••••••';
+    eye.replaceChildren(icon(shown ? 'eyeOff' : 'eye'));
+  });
+  return copyRow(label, val, () => copy(password, 'Passwort kopiert', true), eye);
+}
+
+function historyBlock(item) {
+  const list = Array.isArray(item.history) ? item.history : [];
+  if (!list.length) return null;
+  return h('details', { class: 'more' },
+    h('summary', null, icon('chevron', 'chev'), h('span', null, 'Frühere Passwörter'), h('span', { class: 'count', translate: 'no' }, String(list.length))),
+    h('div', { class: 'fields' }, list.map(x => secretRow(h('span', { translate: 'no' }, x.at ? fmtDate(x.at) : '–'), x.password))));
+}
+
+// Angefangener Eintrag: verschlüsselt im Arbeitsspeicher des Browsers, bis zum Sperren
+const draftBox = isExtension && chrome.storage && chrome.storage.session;
+const whoAmI = () => S.user.username + '@' + (S.local ? 'lumen-local:' : S.server || '');
+const saving = new Set();
+let draftSeq = 0, draftOf = null;
+async function keepDraft(d) {
+  if (!draftBox || !S.vaultKey) return;
+  draftOf = d;
+  const n = ++draftSeq;
+  const draft = { at: Date.now(), who: whoAmI(), data: await C.encryptJson(S.vaultKey, d) };
+  if (n === draftSeq) await draftBox.set({ draft }).catch(() => {});
+}
+function clearDraft() {
+  draftSeq++;
+  draftOf = null;
+  S.draft = null;
+  if (draftBox) draftBox.remove('draft').catch(() => {});
+}
+async function restoreDraft(offer = false) {
+  if (!draftBox || S.editing || S.failed.includes(draftOf) || saving.has(draftOf)) return;
+  try {
+    const { draft } = await draftBox.get('draft');
+    if (!draft || draft.who !== whoAmI()) return;
+    const data = await C.decryptJson(S.vaultKey, draft.data);
+    if (S.editing) return;
+    // Eben erst angefangen: gleich weiter, sonst nur oben in der Liste anbieten
+    if (!offer && POPUP && Date.now() - draft.at < 5 * 60000) S.editing = draftOf = data; else S.draft = data;
+    render();
+  } catch { /* nicht lesbar */ }
+}
+function leaveEditor() {
+  const was = S.editing;
+  S.editing = null;
+  if (was) restoreDraft(true);
+}
+function draftRow() {
+  return unsavedRow(S.draft, () => { S.editing = draftOf = S.draft; S.draft = null; }, clearDraft);
+}
+function failedRow(d) {
+  const drop = () => { S.failed = S.failed.filter(x => x !== d); };
+  return unsavedRow(d, () => {
+    drop();
+    // Ein anderer angefangener Eintrag wartet so lange ebenfalls in der Liste
+    const other = S.editing && draftOf === S.editing ? S.editing : S.draft;
+    if (other) S.failed.push(other);
+    S.draft = null;
+    S.editing = d;
+    keepDraft(d);
+  }, () => { drop(); if (draftOf === d) clearDraft(); });
+}
+function unsavedRow(d, take, discard) {
+  const open = () => { take(); S.selectedId = null; render(); };
+  return h('div', { class: 'item draft', role: 'button', tabindex: '0', onclick: open, onkeydown: e => { if (e.key === 'Enter') open(); } },
+    h('div', { class: 'avatar letter' }, icon('edit')),
+    h('div', { class: 'meta' }, h('b', null, d.name || hostOf(d.url) || '…'), h('span', { class: 'said' }, 'Angefangener Eintrag')),
+    iconBtn('x', 'Verwerfen', e => { e.stopPropagation(); discard(); render(); }));
+}
+
+const openItem = id => { S.view = 'vault'; S.query = ''; leaveEditor(); S.selectedId = id; render(); };
+const plainRow = (id, item, sub, ...actions) => h('div', { class: 'urow', 'data-place': id }, siteIcon(item, 'sm'),
+  h('div', { class: 'who' }, h('b', { translate: 'no' }, item.name), h('span', null, sub)), actions);
+
+// Rechnet nur hier auf dem Gerät
+function renderCheck() {
+  const list = S.items.filter(i => !i.broken && i.password);
+  const weak = list.filter(i => C.passwordStrength(i.password, [i.username, i.url]).level === 1);
+  const by = new Map();
+  for (const i of list) by.set(i.password, [...(by.get(i.password) || []), i]);
+  const reused = [...by.values()].filter(g => g.length > 1);
+  const row = i => h('div', { class: 'urow click', role: 'button', tabindex: '0', onclick: () => openItem(i.id), onkeydown: e => { if (e.key === 'Enter') openItem(i.id); } },
+    siteIcon(i, 'sm'), h('div', { class: 'who' }, h('b', { translate: 'no' }, i.name || hostOf(i.url) || i.username || '…'), h('span', { translate: 'no' }, i.username || hostOf(i.url))), icon('chevron'));
+  const card = (title, n, rows) => h('div', { class: 'set-card glass' }, h('h3', null, h('span', null, title), h('span', { class: 'count', translate: 'no' }, numFmt(n))), h('div', { class: 'users' }, rows));
+  return h('section', { class: 'page glass' },
+    h('div', { class: 'page-head' }, h('div', null, h('h2', null, 'Passwörter prüfen'), h('p', { class: 'muted small' }, 'Wird nur auf diesem Gerät berechnet.'))),
+    h('div', { class: 'settings' },
+      weak.length ? card('Schwach', weak.length, weak.map(row)) : null,
+      reused.length ? card('Mehrfach benutzt', reused.reduce((n, g) => n + g.length, 0), reused.map(g => h('div', { class: 'same' }, g.map(row)))) : null,
+      weak.length || reused.length ? null : h('p', { class: 'muted' }, 'Keine schwachen oder mehrfach benutzten Passwörter.')));
+}
+
+function renderTrash() {
+  const list = liveTrash(S.trash);
+  const act = fn => async () => { try { await fn(); render(); } catch (e) { toast(e.message, true); } };
+  const forever = (ids, text) => act(async () => {
+    if (!await confirmBox('Endgültig löschen?', text, 'Endgültig löschen', true)) return;
+    await dropTrash(ids);
+  });
+  return h('section', { class: 'page glass' },
+    h('div', { class: 'page-head' }, h('div', { style: 'flex:1;min-width:0' }, h('h2', null, 'Papierkorb'), h('p', { class: 'muted small' }, 'Gelöschte Einträge bleiben hier 30 Tage.')),
+      list.length && !S.offline ? h('button', { class: 'btn btn-sm btn-danger', onclick: forever(list.map(t => t.id), 'Alle Einträge im Papierkorb werden endgültig gelöscht.') }, icon('trash'), 'Papierkorb leeren') : null),
+    h('div', { class: 'settings' }, list.length ? h('div', { class: 'set-card glass' }, h('div', { class: 'users' }, list.map(t => plainRow(t.id, t.data,
+      h('span', { translate: 'no' }, fmtDate(t.at)),
+      S.offline ? null : h('button', { class: 'btn btn-sm', onclick: act(async () => { await restoreItem(t); toast('Eintrag wiederhergestellt'); }) }, 'Wiederherstellen'),
+      S.offline ? null : iconBtn('trash', 'Endgültig löschen', forever([t.id], 'Der Eintrag wird endgültig gelöscht.')))))) : h('p', { class: 'muted' }, 'Der Papierkorb ist leer.')));
 }
 
 // ---------- Authenticator
@@ -2695,14 +2912,14 @@ function renderAuthenticator() {
       S.offline ? null : h('button', { class: 'round glass add-btn', title: '2FA-Code hinzufügen', 'aria-label': '2FA-Code hinzufügen', onclick: addTotpDialog }, icon('plus'))),
     list.length
       ? h('div', { class: 'cards' }, list.map(item => h('div', {
-        class: 'card glass click', title: 'Code kopieren',
-        onclick: async () => copy(await currentTotp(item.totp), `Code für ${item.name} kopiert`)
+        class: 'card glass click', title: 'Code kopieren', 'data-place': item.id,
+        onclick: async () => copy(await currentTotp(item.totp), `Code für ${item.name} kopiert`, true)
       },
       h('div', { class: 'row', style: 'margin-bottom:12px' }, siteIcon(item, 'sm'),
         h('div', { style: 'min-width:0' }, h('b', null, item.name), h('div', { class: 'small muted' }, item.username || ''))),
       totpView(item.totp, true))))
       : h('div', { class: 'empty' }, h('div', null,
-        h('button', { class: 'big glass liquid big-btn', title: '2FA-Code hinzufügen', disabled: S.offline, onclick: addTotpDialog },
+        h('button', { class: 'big big-btn', title: '2FA-Code hinzufügen', disabled: S.offline, onclick: addTotpDialog },
           icon('clock')),
         h('h3', null, 'Noch keine 2FA-Codes'),
         h('p', { class: 'small' }, 'Tippe auf das Symbol oder auf + und füge den Schlüssel ein, den dir die Webseite bei der 2FA-Einrichtung zeigt.'))));
@@ -2765,7 +2982,34 @@ async function addTotpDialog() {
 
 // ---------- Generator
 
+// Erzeugte Passwörter einen Tag lang verschlüsselt behalten, auch die auf Webseiten vorgeschlagenen (background.js)
+async function noteGenerated(password) {
+  if (!inBrowser || !S.vaultKey) return;
+  const list = liveGenerated((await chrome.storage.local.get('generated')).generated);
+  const data = await C.encryptJson(S.vaultKey, { password, host: S.tab ? S.tab.host.replace(/^www\./, '') : '' });
+  await chrome.storage.local.set({ generated: [{ at: Date.now(), who: whoAmI(), data }, ...list].slice(0, 50) });
+  const box = document.querySelector('.gen-last');
+  if (box) fillGenerated(box);
+}
+async function fillGenerated(box) {
+  if (!inBrowser) return;
+  const list = liveGenerated((await chrome.storage.local.get('generated')).generated, whoAmI());
+  const rows = [], seen = new Set();
+  for (const g of list) {
+    try {
+      const d = await C.decryptJson(S.vaultKey, g.data);
+      if (seen.has(d.password)) continue;
+      seen.add(d.password);
+      rows.push(secretRow(h('span', { translate: 'no' }, (d.host ? d.host + ' · ' : '') + fmtDate(g.at)), d.password));
+    } catch { /* anderer Schlüssel */ }
+  }
+  box.replaceChildren();
+  if (rows.length) append(box, [h('h3', null, 'Zuletzt erzeugt'), h('p', { class: 'muted small' }, 'Bleibt einen Tag lang hier.'), h('div', { class: 'fields' }, rows)]);
+}
+
 function renderGenerator() {
+  const last = h('div', { class: 'gen-last stack-sm' });
+  fillGenerated(last).catch(() => {});
   const g = S.gen;
   const out = h('div', { class: 'pw' });
   const meter = strengthMeter('');
@@ -2790,7 +3034,7 @@ function renderGenerator() {
     h('div', { class: 'stack', style: 'max-width:640px' },
       h('div', { class: 'gen-out' }, out,
         iconBtn('refresh', 'Neu erzeugen', regen),
-        iconBtn('copy', 'Kopieren', () => copy(current, 'Passwort kopiert'))),
+        iconBtn('copy', 'Kopieren', () => { copy(current, 'Passwort kopiert', true); noteGenerated(current); })),
       meter.el,
       h('div', { class: 'set-card glass' },
         h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Länge')), lenLabel),
@@ -2798,41 +3042,48 @@ function renderGenerator() {
         toggle('upper', 'Großbuchstaben (A–Z)'),
         toggle('lower', 'Kleinbuchstaben (a–z)'),
         toggle('digits', 'Ziffern (2–9)'),
-        toggle('symbols', 'Sonderzeichen (!#$%…)'))));
+        toggle('symbols', 'Sonderzeichen (!#$%…)')),
+      last));
 }
 
 // ---------- Hilfe
 
+const MAC = /mac/i.test(navigator.platform);
 const HELP = [
-  ['sparkle', 'Erste Schritte', [
+  ['sparkle', 'Erste Schritte', isExtension ? [
+    ['Lunera Vault öffnest du mit', ' ', h('kbd', { translate: 'no' }, MAC ? '⌘ ⇧ L' : 'Ctrl + Shift + L'), '.'],
+    'Das Schloss in Anmeldefeldern füllt gespeicherte Anmeldungen aus.',
+    'Ein Klick auf das Logo bringt dich zurück zur Übersicht.'] : [
     'Nur lokal: Der Tresor liegt verschlüsselt nur auf diesem Gerät. Du brauchst keinen Server.',
     'Ein Klick auf das Logo bringt dich zurück zur Übersicht.']],
   ['key', 'Einträge', [
     'Mit „Neu“ legst du einen Eintrag an: Name, Benutzername, Passwort, Webseite und Notizen.',
     'Der Würfel im Passwortfeld erzeugt ein sicheres Passwort.',
     'Mit dem Stern markierst du Favoriten.',
-    'Rechtsklick in der Liste: neue Gruppe oder neuer Eintrag. Einträge ziehst du mit der Maus in eine Gruppe.']],
+    'Rechtsklick in der Liste: neue Gruppe oder neuer Eintrag. Einträge ziehst du mit der Maus in eine Gruppe.',
+    'Gelöschte Einträge bleiben hier 30 Tage im Papierkorb. Frühere Passwörter stehen im Eintrag.']],
   ['clock', '2FA-Codes', [
     'Unter Authenticator fügst du mit + einen 2FA-Schlüssel hinzu. Lunera Vault zeigt dann die 6-stelligen Codes an.',
     'Den Schlüssel zeigt die Webseite bei der 2FA-Einrichtung, meist unter „Code manuell eingeben“.',
     'Ein Klick auf einen Code kopiert ihn.']],
   ['shield', 'Sicherheit', [
     'Alles wird auf deinem Gerät mit AES-256 verschlüsselt. Der Schlüssel entsteht aus deinem Master-Passwort.',
-    'Das Master-Passwort kann niemand wiederherstellen, auch kein Admin.',
+    isExtension ? 'Das Master-Passwort kann niemand wiederherstellen.' : 'Das Master-Passwort kann niemand wiederherstellen, auch kein Admin.',
+    'Mit einem Wiederherstellungsschlüssel setzt du ein neues Master-Passwort. Du legst ihn in den Einstellungen an.',
     'Lunera Vault sperrt sich nach der eingestellten Zeit automatisch.',
-    'Die Offline-Kopie speichert den verschlüsselten Tresor auf dem Gerät, damit du ihn unterwegs lesen kannst. Sie ist nur durch das Master-Passwort geschützt.']],
+    isExtension ? null : 'Die Offline-Kopie speichert den verschlüsselten Tresor auf dem Gerät, damit du ihn unterwegs lesen kannst. Sie ist nur durch das Master-Passwort geschützt.']],
   ['download', 'Import und Export', [
     'Exportiere deine Passwörter aus dem bisherigen Programm als CSV-Datei und lade sie unter Einstellungen hoch.',
     'Lösche die CSV-Datei danach – sie ist unverschlüsselt.',
-    'Der Export enthält alle Passwörter im Klartext. Bewahre ihn sicher auf.']],
+    'Die verschlüsselte Sicherung hat ein eigenes Passwort. Ohne dieses Passwort lässt sie sich nicht öffnen.']],
   ['users', 'Konten und Profil', [
     'Über den Stift am Profilbild änderst du Bild, Anzeigename und Benutzername.',
     'Profilbild und Anzeigename werden nur auf diesem Gerät gespeichert.',
-    'Mit „Benutzer wechseln“ meldest du dich mit einem anderen Konto an.',
-    'Admins laden neue Benutzer ein, sehen aber nie deren Einträge.']],
-  ['palette', 'Design und Sprache', [
-    'Unter Design wählst du Erscheinungsbild, Farbton und Schriftgröße.',
-    'Die Sprache richtet sich nach dem System. In den Einstellungen kannst du sie fest wählen.']],
+    isExtension ? null : 'Mit „Benutzer wechseln“ meldest du dich mit einem anderen Konto an.',
+    isExtension ? null : 'Admins laden neue Benutzer ein, sehen aber nie deren Einträge.']],
+  ['settings', 'Sprache und Schrift', [
+    'Sprache und Schriftgröße stehen in den Einstellungen.',
+    isExtension ? 'Die Farben kommen vom Lunera Browser.' : null]],
   ['info', 'Über Lunera Vault', [
     'Zero-Knowledge: AES-256-GCM, PBKDF2-SHA256 mit 600.000 Runden.',
     'Version ' + VERSION]]
@@ -2844,7 +3095,7 @@ function renderHelp() {
     HELP.map(([ic, title, lines], i) => {
       const d = h('details', { class: 'help glass', open: i === 0 },
         h('summary', null, icon(ic), h('span', null, title), icon('back', 'chev')),
-        h('ul', null, lines.map(l => h('li', null, l))));
+        h('ul', null, lines.filter(Boolean).map(l => h('li', null, l))));
       d.addEventListener('toggle', () => { if (d.open) list.querySelectorAll('details[open]').forEach(o => { if (o !== d) o.open = false; }); });
       return d;
     }));
@@ -2889,25 +3140,10 @@ function languageSelect() {
   return sel;
 }
 
-// ---------- Design (Farben, Glas, Schrift)
-
-function renderDesign() {
-  const p = S.prefs;
-  const mode = resolvedTheme();
+// Farbtöne im eigenen Programm (im Browser kommen die Farben vom Browser)
+function tintPicker() {
+  const p = S.prefs, mode = resolvedTheme();
   const persist = async () => { applyTheme(); await savePrefs(); render(); };
-  const sw = (cb, label, desc) => h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, label), desc ? h('span', null, desc) : null),
-    h('label', { class: 'switch' }, cb, h('span', { class: 'track' }), h('span', { class: 'knob' })));
-
-  const compactCb = h('input', { type: 'checkbox', checked: !!p.compact, disabled: POPUP });
-  compactCb.addEventListener('change', async () => {
-    p.compact = compactCb.checked;
-    await savePrefs();
-    if (host) host.postMessage('layout:' + (p.compact ? 'compact' : 'wide'));
-    updateCompact(false);
-    render();
-  });
-
-  // Farbtöne wie im Browser (Nachtblau, Grau, Schiefer …) und „Eigene“ mit Farbwähler
   const tintCard = (k, t, extra) => h('button', {
     class: 'lk-tint' + ((k === 'eigene' ? p.tint === 'eigene' : p.tint === k) ? ' active' : ''), type: 'button', 'data-k': k,
     onclick: async e => {
@@ -2930,31 +3166,49 @@ function renderDesign() {
   const tints = h('div', { class: 'lk-tints' },
     Object.entries(TINTS).map(([k, t]) => tintCard(k, t)),
     tintCard('eigene', hexTint(ownPick.value), ownPick));
-  const lx = !!LUMEN_UI;
-
-  return h('section', { class: 'page glass' },
-    h('div', { class: 'page-head' }, h('div', null, h('h2', null, 'Design'), h('p', { class: 'muted small' }, 'Wird sofort übernommen.'))),
-    h('div', { class: 'settings' },
-      lx ? null : h('div', { class: 'set-card glass' },
-        h('h3', null, icon('palette'), 'Design'),
-        h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Erscheinungsbild')),
-          themeSwitch()),
-        tints),
-      h('div', { class: 'set-card glass' },
-        h('h3', null, icon('monitor'), 'Darstellung'),
-        h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Schriftgröße')),
-          segmented([['small', 'Klein'], ['normal', 'Normal'], ['large', 'Groß']], p.fontSize || 'normal', async v => { p.fontSize = v; await persist(); }, '', 'Schriftgröße')),
-        POPUP ? null : sw(compactCb, 'Kompakte Ansicht', 'Schmales Fenster wie eine Handy-App.')),
-      h('button', {
-        class: 'btn', style: 'justify-self:start', onclick: async () => {
-          Object.assign(p, { tint: 'nacht', fontSize: 'normal', theme: 'dark' });
-          await persist();
-          toast('Standard-Design wiederhergestellt');
-        }
-      }, icon('refresh'), 'Standard wiederherstellen')));
+  return tints;
 }
 
 // ---------- Einstellungen
+
+function switchRow(title, desc, on, change) {
+  const cb = h('input', { type: 'checkbox', checked: on });
+  cb.addEventListener('change', () => change(cb.checked, cb));
+  return h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, title), desc ? h('span', null, desc) : null),
+    h('label', { class: 'switch' }, cb, h('span', { class: 'track' }), h('span', { class: 'knob' })));
+}
+
+// Sperren bei gesperrtem PC oder beim Schließen: entscheidet der Browser, deshalb liegt die Wahl auch dort
+function lockSwitches() {
+  const box = h('div', { class: 'set-more' });
+  if (!inBrowser || !inBrowser.lockOptions) return null;
+  inBrowser.lockOptions().then(o => {
+    if (!o) return;
+    const row = (key, title) => switchRow(title, null, !!o[key], async v => { o[key] = v; await inBrowser.setLockOptions({ screen: !!o.screen, close: !!o.close }).catch(() => {}); });
+    append(box, [o.screen === null ? null : row('screen', 'Bei gesperrtem PC sperren'), row('close', 'Beim Schließen des Browsers sperren')]);
+  }).catch(() => {});
+  return box;
+}
+
+function neverCard() {
+  const box = h('div', { class: 'set-card glass', hidden: true });
+  if (!inBrowser) return null;
+  const fill = async () => {
+    const list = (await chrome.storage.local.get('neverSave')).neverSave || [];
+    box.hidden = !list.length;
+    box.replaceChildren();
+    append(box, [h('h3', null, icon('globe'), 'Hier wird nie gefragt'),
+      h('p', { class: 'muted small', style: 'margin:-6px 0 8px' }, 'Für diese Websites bietet Lunera Vault das Speichern nicht an.'),
+      h('div', { class: 'users' }, list.map(site => h('div', { class: 'urow' }, h('div', { class: 'who' }, h('b', { translate: 'no' }, site)),
+        iconBtn('x', 'Entfernen', async () => {
+          const now = (await chrome.storage.local.get('neverSave')).neverSave || [];
+          await chrome.storage.local.set({ neverSave: now.filter(x => x !== site) });
+          fill();
+        }))))]);
+  };
+  fill().catch(() => {});
+  return box;
+}
 
 function renderSettings() {
   const autoLock = h('select', { class: 'input', style: 'width:auto' },
@@ -2967,9 +3221,6 @@ function renderSettings() {
     await savePrefs();
     try { await writeOfflineCopy(); toast(offlineCb.checked ? 'Offline-Kopie gespeichert' : 'Offline-Kopie gelöscht'); } catch (e) { toast(e.message, true); }
   });
-
-  const siteIconsCb = h('input', { type: 'checkbox', checked: S.prefs.siteIcons !== false });
-  siteIconsCb.addEventListener('change', async () => { S.prefs.siteIcons = siteIconsCb.checked; await savePrefs(); render(); });
 
   const twoFa = S.user.twoFactor;
 
@@ -2984,18 +3235,23 @@ function renderSettings() {
             h('span', null, roleLabel() + (displayName(S.user.username) !== S.user.username ? ' · ' + S.user.username : '') + (S.offline ? ' · offline' : '')))),
         h('div', { class: 'account-actions' },
           isExtension ? null : h('button', { class: 'btn', onclick: switchUser }, icon('users'), 'Benutzer wechseln'),
-          h('button', { class: 'btn', onclick: () => lock(isExtension ? 'Erweiterung gesperrt' : 'Abgemeldet') }, icon(isExtension ? 'lock' : 'logout'), isExtension ? 'Sperren' : 'Abmelden'))),
+          h('button', { class: 'btn', onclick: () => lock(isExtension ? 'Tresor gesperrt' : 'Abgemeldet') }, icon(isExtension ? 'lock' : 'logout'), isExtension ? 'Sperren' : 'Abmelden'))),
       h('div', { class: 'set-card glass' },
         h('h3', null, icon('sparkle'), 'Darstellung'),
         h('div', { class: 'set-row lang-row' }, h('div', { class: 'txt' }, h('b', null, 'Sprache'), h('span', null, 'Wähle die Sprache der App.')),
           languageSelect()),
+        h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Schriftgröße')),
+          segmented([['small', 'Klein'], ['normal', 'Normal'], ['large', 'Groß']], S.prefs.fontSize || 'normal',
+            async v => { S.prefs.fontSize = v; applyTheme(); await savePrefs(); }, '', 'Schriftgröße')),
         LUMEN_UI ? null : h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Design')),
           themeSwitch()),
-        h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Website-Logos anzeigen'), h('span', null, 'Lädt die Logos direkt von den Webseiten.')),
-          h('label', { class: 'switch' }, siteIconsCb, h('span', { class: 'track' }), h('span', { class: 'knob' })))),
+        LUMEN_UI ? null : tintPicker(),
+        inBrowser ? switchRow('Website-Logos anzeigen', 'Nur Logos, die der Browser beim Surfen schon geladen hat.', S.prefs.siteIcons !== false,
+          async v => { S.prefs.siteIcons = v; await savePrefs(); }) : null),
       h('div', { class: 'set-card glass' },
         h('h3', null, icon('shield'), 'Sicherheit'),
-        h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Automatisch sperren'), h('span', null, 'Nach dieser Zeit ohne Aktivität.')), autoLock),
+        h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Automatisch sperren'), h('span', null, inBrowser ? 'Nach dieser Zeit ohne Eingabe im Browser.' : 'Nach dieser Zeit ohne Aktivität.')), autoLock),
+        lockSwitches(),
         S.local ? null : h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Offline-Kopie auf diesem Gerät'),
           h('span', null, 'Tresor auch unterwegs lesen.')),
         h('label', { class: 'switch' }, offlineCb, h('span', { class: 'track' }), h('span', { class: 'knob' }))),
@@ -3004,14 +3260,16 @@ function renderSettings() {
         twoFa ? h('span', { class: 'badge ok' }, icon('check'), 'Aktiv') : null,
         h('button', { class: 'btn btn-sm' + (twoFa ? ' btn-danger' : ' btn-primary'), disabled: S.offline, onclick: twoFa ? disable2fa : setup2fa }, twoFa ? 'Abschalten' : 'Einrichten')),
         h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Master-Passwort ändern'), h('span', null, 'Deine Einträge bleiben erhalten.')),
-          h('button', { class: 'btn btn-sm', disabled: S.offline || api.demo instanceof BrowserLocalBackend, onclick: changePassword }, 'Ändern'))),
+          h('button', { class: 'btn btn-sm', disabled: S.offline, onclick: changePassword }, 'Ändern')),
+        recoveryRow()),
+      neverCard(),
       h('div', { class: 'set-card glass', id: 'lumen-import' },
         h('h3', null, icon('download'), 'Import und Export'),
         h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Passwörter importieren'),
-          h('span', null, 'Firefox, Chrome, Edge, Bitwarden, KeePass oder eigene CSV.')),
-        h('button', { class: 'btn btn-sm', disabled: S.offline, onclick: () => importDialog() }, icon('upload'), 'CSV importieren')),
+          h('span', null, 'CSV oder JSON aus anderen Programmen oder eine eigene Sicherung.')),
+        h('button', { class: 'btn btn-sm', disabled: S.offline, onclick: () => importDialog() }, icon('upload'), 'Importieren')),
         h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Exportieren'), h('span', null, 'Alle Einträge als Datei sichern.')),
-          h('button', { class: 'btn btn-sm', onclick: exportJson }, icon('download'), 'Exportieren'))),
+          h('button', { class: 'btn btn-sm', onclick: exportDialog }, icon('download'), 'Exportieren'))),
       h('div', { class: 'set-card glass' },
         h('h3', null, icon('server'), 'Verbindung'),
         isExtension ? h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, isDesktopLink() ? APP_NAME + ' auf diesem PC' : S.server),
@@ -3021,8 +3279,7 @@ function renderSettings() {
         h('button', { class: 'btn btn-sm', onclick: S.local ? leaveLocal : async () => { await lock(); S.screen = 'connect'; render(); } }, S.local ? 'Server verwenden' : 'Server ändern')),
         isDesktopApp() ? h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Verknüpfung erstellen'), h('span', null, 'Lunera-Vault-Symbol auf den Desktop legen.')),
           h('button', { class: 'btn btn-sm', onclick: createShortcut }, icon('plus'), 'Erstellen')) : null,
-        h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, APP_NAME), h('span', null, 'Version ' + VERSION)),
-          h('span', { class: 'badge', translate: 'no' }, 'v' + VERSION)))));
+        h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, APP_NAME), h('span', null, 'Version ' + VERSION))))));
 }
 
 async function setup2fa() {
@@ -3041,8 +3298,8 @@ async function setup2fa() {
         '3. Gib den 6-stelligen Code aus der App ein.'),
       h('div', { class: 'secret' }, grouped),
       h('div', { class: 'row' },
-        h('button', { class: 'btn btn-sm', type: 'button', onclick: () => copy(data.secret, 'Schlüssel kopiert') }, icon('copy'), 'Schlüssel kopieren'),
-        h('button', { class: 'btn btn-sm', type: 'button', onclick: () => copy(data.uri, 'otpauth-Link kopiert') }, icon('copy'), 'otpauth-Link')),
+        h('button', { class: 'btn btn-sm', type: 'button', onclick: () => copy(data.secret, 'Schlüssel kopiert', true) }, icon('copy'), 'Schlüssel kopieren'),
+        h('button', { class: 'btn btn-sm', type: 'button', onclick: () => copy(data.uri, 'otpauth-Link kopiert', true) }, icon('copy'), 'otpauth-Link')),
       field('Code aus der App', code), err,
       h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: () => close(false) }, 'Abbrechen'), ok));
     form.onsubmit = async e => {
@@ -3104,6 +3361,16 @@ async function changePassword() {
       try {
         checkNewPassword(nw.inp.value, nw2.inp.value);
         busy(ok, true, 'Schlüssel wird berechnet …');
+        if (api.demo instanceof BrowserLocalBackend) {
+          const res = await inBrowser.changePassword(cur.inp.value, nw.inp.value);
+          if (!res || !res.meta) throw new Error((res && res.error) || 'Nicht gespeichert – bitte erneut versuchen.');
+          S.meta = res.meta;
+          Object.assign(api.demo.user(api.token), res.meta);
+          await saveSession();
+          close(true);
+          toast('Master-Passwort geändert');
+          return;
+        }
         const pre = await api.prelogin(S.user.username);
         const oldKeys = await C.deriveKeys(cur.inp.value, pre.salt, pre.iterations);
         const salt = C.newSalt();
@@ -3111,6 +3378,7 @@ async function changePassword() {
         const protectedKey = await C.wrapVaultKey(S.vaultKey, newKeys.encKey);
         await api.changePassword({ authHash: oldKeys.authHash, newAuthHash: newKeys.authHash, newSalt: salt, newIterations: C.KDF_ITERATIONS, newProtectedKey: protectedKey });
         S.meta = { salt, iterations: C.KDF_ITERATIONS, protectedKey };
+        if (inBrowser && inBrowser.passwordChanged) await inBrowser.passwordChanged(S.meta).catch(() => {});
         await saveSession({ force: true });   // neue Schlüsseldaten auch in der gemeinsamen Anmeldung
         writeOfflineCopy().catch(() => {});
         close(true);
@@ -3121,21 +3389,214 @@ async function changePassword() {
   });
 }
 
-async function importJson(file) {
-  const data = JSON.parse((await file.text()).replace(/^﻿/, ''));
-  const list = Array.isArray(data) ? data : data.items;
-  if (!Array.isArray(list)) throw new Error('Das ist kein ' + APP_NAME + '-Export.');
-  if (!await confirmBox('Importieren?', `${list.length} Einträge aus „${file.name}“ werden verschlüsselt in deinen Tresor übernommen.`, 'Importieren')) return;
-  const n = await saveItems(list.map(it => ({ ...EMPTY, ...it, id: undefined, name: it.name || hostOf(it.url || '') || 'Import' })));
-  if (n) writeOfflineCopy().catch(() => {});
+// ---------- Wiederherstellungsschlüssel (nur örtliche Tresore)
+
+// Das Blatt mit dem Schlüssel steht nur hier im Fenster. Beim Sperren verschwindet es zuerst, auch wenn anderswo gesperrt wird.
+let recoverySheet = null;
+function dropRecoverySheet() {
+  if (!recoverySheet) return;
+  const { box, off } = recoverySheet;
+  recoverySheet = null;
+  if (off) off();
+  box.replaceChildren();
+  if ($overlay.contains(box)) $overlay.innerHTML = '';
+}
+
+function recoveryAccounts() {
+  if (inBrowser) return inBrowser.recoveryAccounts ? inBrowser.recoveryAccounts().catch(() => []) : Promise.resolve([]);
+  const users = (localBackendCache && localBackendCache.users) || {};
+  return Promise.resolve(Object.keys(users).filter(n => users[n].recovery).map(n => ({ username: n, at: users[n].recoveryAt || '' })));
+}
+
+async function setRecovery(password, make) {
+  if (inBrowser) {
+    const r = await inBrowser.setRecovery(password, make);
+    if (!r || !r.ok) throw new Error((r && r.error) || 'Nicht gespeichert – bitte erneut versuchen.');
+    return r.code;
+  }
+  const name = S.user.username, u = api.demo.users[name];
+  const old = await C.deriveKeys(password, u.salt, u.iterations);
+  if (old.authHash !== u.authHash) throw new Error('Master-Passwort falsch.');
+  const key = await C.unwrapVaultKey(u.protectedKey, old.encKey);
+  if (!make) { await api.demo.setRecovery(name, old.authHash, null); return ''; }
+  const code = C.newRecoveryCode(), salt = C.newSalt();
+  const { encKey } = await C.deriveKeys(C.cleanRecoveryCode(code), salt, C.KDF_ITERATIONS);
+  const protectedKey = await C.wrapVaultKey(key, encKey);
+  if (await C.exportKey(await C.unwrapVaultKey(protectedKey, encKey)) !== await C.exportKey(key)) throw new Error('Tresor-Schlüssel konnte nicht entschlüsselt werden.');
+  await api.demo.setRecovery(name, old.authHash, { v: 1, salt, iterations: C.KDF_ITERATIONS, protectedKey });
+  return code;
+}
+
+async function recoverAccount(username, code, next) {
+  if (inBrowser) return inBrowser.recover(username, code, next);
+  const u = localBackendCache.users[username], rec = u && u.recovery;
+  const clean = C.cleanRecoveryCode(code);
+  if (!rec) throw new Error('Der Wiederherstellungsschlüssel ist falsch.');
+  const { encKey } = await C.deriveKeys(clean, rec.salt, rec.iterations);
+  let key;
+  try {
+    key = await C.unwrapVaultKey(rec.protectedKey, encKey);
+    const one = Object.values(u.items || {})[0];
+    if (one) await C.decryptJson(key, one.data);
+  } catch { throw new Error('Der Wiederherstellungsschlüssel ist falsch.'); }
+  const salt = C.newSalt(), keys = await C.deriveKeys(next, salt, C.KDF_ITERATIONS);
+  await localBackendCache.recover(username, rec.protectedKey, { salt, iterations: C.KDF_ITERATIONS, authHash: keys.authHash, protectedKey: await C.wrapVaultKey(key, keys.encKey) });
+  return { ok: true };
+}
+
+function showRecoverySheet(code) {
+  if (!S.vaultKey) return;
+  dropRecoverySheet();
+  const name = S.user.username;
+  let box;
+  const canPrint = !!(host || (inBrowser && inBrowser.printPage));
+  modal(() => {
+    box = h('div', { class: 'recovery-sheet' },
+      h('h2', null, 'Wiederherstellungsschlüssel'),
+      h('p', { class: 'muted no-print' }, canPrint ? 'Er wird nur jetzt angezeigt. Drucke ihn aus oder schreibe ihn ab.' : 'Er wird nur jetzt angezeigt. Schreibe ihn ab.'),
+      h('p', { class: 'recovery-who' }, 'Lunera Vault', ' · ', h('b', { translate: 'no' }, name), ' · ', h('span', { translate: 'no' }, fmtDate(new Date().toISOString()))),
+      h('div', { class: 'recovery-code', translate: 'no' }, code.split(' ').map(x => h('span', null, x))),
+      h('div', { class: 'notice warn recovery-warn' }, icon('info'), h('span', null, 'Wer dieses Blatt hat, kommt an alle deine Passwörter. Bewahre es an einem sicheren Ort auf, nicht beim Computer.')),
+      h('p', { class: 'print-only' }, 'Master-Passwort vergessen? Klicke in Lunera Vault auf „Wiederherstellungsschlüssel verwenden“ und gib den Schlüssel ein.'),
+      h('div', { class: 'actions no-print' },
+        h('button', { class: 'btn', type: 'button', onclick: () => { dropRecoverySheet(); render(); } }, 'Fertig'),
+        canPrint ? h('button', { class: 'btn btn-primary', type: 'button', onclick: printRecoverySheet }, 'Drucken') : null));
+    for (const t of ['copy', 'cut', 'dragstart', 'contextmenu']) box.addEventListener(t, e => e.preventDefault());
+    return box;
+  });
+  $overlay.onclick = null;
+  let off = null;
+  if (inBrowser && inBrowser.onChanged) {
+    const check = async () => {
+      const r = await inBrowser.getSession().catch(() => null);
+      if (!r || r.state !== 'local') dropRecoverySheet();
+    };
+    inBrowser.onChanged.addListener(check);
+    off = () => inBrowser.onChanged.removeListener(check);
+  }
+  recoverySheet = { box, off };
+}
+
+async function printRecoverySheet() {
+  try {
+    if (inBrowser ? !await inBrowser.printPage() : !await hostCall('printpage')) throw new Error('');
+  } catch { if (recoverySheet) toast('Drucken hat nicht geklappt.', true); }
+}
+
+if (host) host.addEventListener('message', e => { if (e.data === 'print:failed') toast('Drucken hat nicht geklappt.', true); });
+
+const recoveryTitle = { neu: 'Wiederherstellungsschlüssel anlegen', erneuern: 'Wiederherstellungsschlüssel erneuern', entfernen: 'Wiederherstellungsschlüssel entfernen' };
+async function recoveryDialog(kind) {
+  const code = await modal(close => {
+    const pw = passwordInput({ placeholder: 'Master-Passwort' });
+    const err = h('div', { class: 'error' });
+    const ok = h('button', { class: 'btn ' + (kind === 'entfernen' ? 'btn-danger' : 'btn-primary'), type: 'submit' }, kind === 'neu' ? 'Anlegen' : kind === 'erneuern' ? 'Erneuern' : 'Entfernen');
+    const form = h('form', { class: 'stack' }, h('h2', null, recoveryTitle[kind]),
+      kind === 'entfernen' ? null : h('div', { class: 'notice warn recovery-warn' }, icon('info'), h('span', null, 'Wer dieses Blatt hat, kommt an alle deine Passwörter. Bewahre es an einem sicheren Ort auf, nicht beim Computer.')),
+      kind === 'neu' ? null : h('p', { class: 'muted', style: 'margin:0;line-height:1.5' }, 'Das bisherige Blatt gilt danach nicht mehr. Ältere Sicherungen auf diesem Gerät öffnet es weiterhin.'),
+      field('Master-Passwort', pw.wrap), err,
+      h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: () => close(null) }, 'Abbrechen'), ok));
+    form.onsubmit = async e => {
+      e.preventDefault();
+      if (ok.disabled) return;
+      err.textContent = '';
+      busy(ok, true, 'Schlüssel wird berechnet …');
+      try { close(await setRecovery(pw.inp.value, kind !== 'entfernen')); }
+      catch (ex) { err.textContent = ex.message; busy(ok, false); }
+    };
+    return form;
+  });
+  if (code === null || !S.vaultKey) return;
   render();
-  toast(n === list.length ? `${numFmt(n)} Einträge importiert` : `${numFmt(n)} von ${numFmt(list.length)} Einträgen importiert`, n !== list.length);
+  if (code) showRecoverySheet(code);
+  else toast('Wiederherstellungsschlüssel entfernt');
+}
+
+function recoveryRow() {
+  if (!S.local || S.offline || (inBrowser && !inBrowser.setRecovery)) return null;
+  const sub = h('span', null, 'Ein Blatt zum Ausdrucken, falls du das Master-Passwort vergisst.');
+  const act = h('div', { class: 'row', style: 'gap:8px' });
+  const btn = (label, kind) => h('button', { class: 'btn btn-sm', type: 'button', onclick: () => (POPUP && isExtension ? openExtensionTab('settings') : recoveryDialog(kind)) }, label);
+  const name = S.user.username;
+  recoveryAccounts().then(list => {
+    const rec = list.find(x => x.username === name);
+    if (rec) sub.replaceChildren(h('span', null, 'Angelegt am'), ' ', h('span', { translate: 'no' }, fmtDate(rec.at)));
+    append(act, rec ? [btn('Entfernen', 'entfernen'), btn('Erneuern', 'erneuern')] : [btn('Anlegen', 'neu')]);
+  });
+  return h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, 'Wiederherstellungsschlüssel'), sub), act);
+}
+
+// Beim Entsperren: Schlüssel vom Blatt und im selben Schritt ein neues Master-Passwort
+function recoverDialog(names, preset, done) {
+  return modal(close => {
+    const who = h('select', { class: 'input' }, names.map(n => h('option', { value: n, selected: n === preset, translate: 'no' }, n)));
+    const code = passwordInput({ placeholder: 'Wiederherstellungsschlüssel' });
+    const nw = passwordInput({ placeholder: 'Neues Master-Passwort' }, true, () => [who.value]);
+    const nw2 = passwordInput({ placeholder: 'Master-Passwort wiederholen' });
+    const err = h('div', { class: 'error', role: 'alert' });
+    const ok = h('button', { class: 'btn btn-primary', type: 'submit' }, 'Entsperren');
+    const form = h('form', { class: 'stack' }, h('h2', null, 'Wiederherstellungsschlüssel verwenden'),
+      h('p', { class: 'muted', style: 'margin:0;line-height:1.5' }, 'Gib den Schlüssel von deinem Blatt ein und setze ein neues Master-Passwort.'),
+      names.length > 1 ? field('Konto', who) : null,
+      field('Wiederherstellungsschlüssel', code.wrap), field('Neues Master-Passwort', nw.wrap, nw.meter), field('Neu wiederholen', nw2.wrap), err,
+      h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: () => close(null) }, 'Abbrechen'), ok));
+    form.onsubmit = async e => {
+      e.preventDefault();
+      if (ok.disabled) return;
+      err.textContent = '';
+      try {
+        C.cleanRecoveryCode(code.inp.value);
+        checkNewPassword(nw.inp.value, nw2.inp.value);
+        busy(ok, true, 'Schlüssel wird berechnet …');
+        const res = await recoverAccount(who.value, code.inp.value, nw.inp.value);
+        if (!res || (!res.ok && !res.twoFactorRequired)) throw new Error((res && res.error) || 'Entsperren hat nicht geklappt.');
+        const next = nw.inp.value, name = who.value;
+        close(true);
+        toast('Neues Master-Passwort gesetzt');
+        await done(name, next, res);
+      } catch (ex) { err.textContent = ex.message; busy(ok, false); }
+    };
+    return form;
+  });
+}
+
+function recoverLink(only, done) {
+  const box = h('div', { class: 'auth-links', hidden: true });
+  recoveryAccounts().then(list => {
+    const names = list.map(x => x.username).filter(n => !only || n === only);
+    if (!names.length) return;
+    box.hidden = false;
+    append(box, [h('button', { class: 'link', type: 'button', onclick: () => recoverDialog(names, S.lastUser, done) }, 'Wiederherstellungsschlüssel verwenden')]);
+  });
+  return box;
+}
+
+// Leerer Tresor: gibt es im Browser gespeicherte Passwörter, bietet der Knopf die Übernahme an, sonst den Import einer Datei
+function emptyAction() {
+  const box = h('div', { class: 'empty-action' });
+  const show = n => box.replaceChildren(n
+    ? h('button', { class: 'btn btn-sm', type: 'button', translate: 'no', onclick: () => transferDialog(n) }, transferTitle(n, currentLanguage()).replace(/^¿|\s?[?？]$/g, ''))
+    : h('button', { class: 'btn btn-sm', type: 'button', onclick: () => importDialog() }, 'Passwörter importieren'));
+  if (S.local && inBrowser && inBrowser.savedLoginCount) inBrowser.savedLoginCount().then(show, () => show(0));
+  else show(0);
+  return box;
+}
+
+function transferDialog(n) {
+  return modal(close => transferBox(document, n, currentLanguage(), async remove => {
+    $overlay.onclick = null;
+    const r = await inBrowser.takeLogins(remove);
+    if (!r.error) { itemsStale = true; tellItemsChanged(); }
+    return r;
+  }, changed => { close(changed); if (changed) refreshStaleItems(); }));
 }
 
 const numFmt = n => Number(n).toLocaleString('de-DE');
 const validTotp = t => { try { parseTotp(t); return true; } catch { return false; } };
 
-// CSV-Import mit Vorschau. preset = { name, text } überspringt die Dateiauswahl. → true, wenn etwas gespeichert wurde
+const mergeEntry = (target, entry) => CSV.merge(target, entry, translate('Vorheriges Passwort'));
+
+// Import mit Vorschau (CSV, JSON, eigene Sicherung). preset = { name, text } überspringt die Dateiauswahl. → true, wenn etwas gespeichert wurde
 function importDialog(preset) {
   if (document.querySelector('#overlay .imp')) return Promise.resolve(false);
   let saved = false;
@@ -3152,24 +3613,44 @@ function importDialog(preset) {
     input.addEventListener('cancel', () => hold(false));
     const finish = () => { if (running) return; hold(false); close(saved); render(); };
     const note = () => h('p', { class: 'imp-note' }, icon('shield'),
-      h('span', null, 'Die Einträge werden verschlüsselt nur in deinem Tresor auf diesem Gerät gespeichert. Die CSV-Datei selbst ist unverschlüsselt – lösche sie nach dem Import.'));
+      h('span', null, st && st.read && st.read.sealed ? 'Die Einträge werden verschlüsselt in deinem Tresor gespeichert.'
+        : 'Die Einträge werden verschlüsselt nur in deinem Tresor auf diesem Gerät gespeichert. Die CSV-Datei selbst ist unverschlüsselt – lösche sie nach dem Import.'));
     const stat = (n, label) => h('div', { class: 'imp-stat' }, h('b', { translate: 'no' }, numFmt(n)), h('span', null, label));
 
     const load = async file => {
       if (!file || running) return;
       try {
-        if (/\.json$/i.test(file.name)) {
-          close(false);
-          try { await importJson(file); } catch (e) { toast(e.message || 'Die Datei konnte nicht gelesen werden.', true); }
-          return;
-        }
         if (file.size > 20 * 1024 * 1024) throw new Error('Die Datei ist größer als 20 MB.');
-        prepare(file.name, CSV.decodeBytes(await file.arrayBuffer()));
+        const text = CSV.decodeBytes(await file.arrayBuffer());
+        if (!/\.json$/i.test(file.name) && !/^\s*[{[]/.test(text)) { prepare(file.name, text); return; }
+        const read = Backup.readJson(text);
+        if (read.sealed) { unseal(file.name, read.sealed); return; }
+        st = { name: file.name, read };
+        preview();
       } catch (e) { pick(e.message || 'Die Datei konnte nicht gelesen werden.'); }
     };
     input.addEventListener('change', () => { hold(false); load(input.files[0]); input.value = ''; });
     root.addEventListener('dragover', e => e.preventDefault());
     root.addEventListener('drop', e => { e.preventDefault(); load(e.dataTransfer.files[0]); });
+
+    function unseal(name, sealed) {
+      const pw = passwordInput({ placeholder: 'Passwort der Sicherung' });
+      const err = h('div', { class: 'error' });
+      const ok = h('button', { class: 'btn btn-primary', type: 'submit' }, 'Öffnen');
+      const form = h('form', { class: 'stack' }, h('h2', null, 'Verschlüsselte Sicherung'),
+        h('p', { class: 'muted imp-file', title: name, translate: 'no' }, name),
+        field('Passwort der Sicherung', pw.wrap), err,
+        h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: finish }, 'Abbrechen'), ok));
+      form.onsubmit = async e => {
+        e.preventDefault();
+        err.textContent = '';
+        busy(ok, true, 'Schlüssel wird berechnet …');
+        try { st = { name, read: { ...await Backup.openBackup(sealed, pw.inp.value), sealed: true } }; preview(); }
+        catch (ex) { err.textContent = ex.message; busy(ok, false); }
+      };
+      root.replaceChildren(form);
+      setTimeout(() => pw.inp.focus(), 30);
+    }
 
     function prepare(name, text) {
       const f = CSV.readFile(text);
@@ -3179,8 +3660,8 @@ function importDialog(preset) {
 
     function pick(err) {
       root.replaceChildren(); append(root, [
-        h('h2', null, 'CSV importieren'),
-        h('p', { class: 'muted imp-text' }, 'Firefox und Lunera, Chrome und Edge, Bitwarden, KeePass oder eine eigene CSV-Datei mit Kopfzeile. Die Datei kannst du auch hierher ziehen.'),
+        h('h2', null, 'Passwörter importieren'),
+        h('p', { class: 'muted imp-text' }, 'CSV oder JSON aus anderen Programmen oder eine Sicherung von Lunera Vault. Die Datei kannst du auch hierher ziehen.'),
         err ? h('p', { class: 'error' }, err) : null,
         input,
         h('div', { class: 'actions' },
@@ -3190,15 +3671,17 @@ function importDialog(preset) {
     }
 
     function preview() {
-      const { f } = st;
-      const a = st.a = CSV.analyze(f, st.map, S.items, validTotp);
+      const { f, read } = st, count0 = read ? read.total : f.body.length;
+      const shaped = read ? null : { ...f, format: st.format === 'generic' ? 'generic' : st.format };
+      const a = st.a = read ? CSV.analyzeEntries(read, S.items, validTotp) : CSV.analyze(shaped, st.map, S.items, validTotp);
+      const lost = read ? read.lost : CSV.unusedColumns(shaped, st.map);
       const dup = a.same.length + a.conflict.length;
       const count = a.fresh.length + (mode === 'merge' ? a.conflict.length : 0);
-      const unmapped = st.map.password < 0 && st.map.username < 0;
-      const fmtSel = h('select', { class: 'input', 'aria-label': 'Format' },
+      const unmapped = !read && st.map.password < 0 && st.map.username < 0;
+      const fmtSel = read ? h('span', { translate: 'no' }, read.format) : h('select', { class: 'input', 'aria-label': 'Format' },
         CSV.FORMAT_ORDER.map(id => h('option', { value: id, selected: id === st.format }, CSV.FORMATS[id].label)));
-      fmtSel.onchange = () => { st.format = fmtSel.value; st.map = CSV.mappingFor(st.format, f.head); preview(); };
-      const mapping = st.format === 'generic' && f.header.length ? h('div', { class: 'imp-map' }, CSV.FIELDS.map(([k, label]) => {
+      if (!read) fmtSel.onchange = () => { st.format = fmtSel.value; st.map = CSV.mappingFor(st.format, f.head); preview(); };
+      const mapping = !read && st.format === 'generic' && f.header.length ? h('div', { class: 'imp-map' }, CSV.FIELDS.map(([k, label]) => {
         const s = h('select', { class: 'input' }, h('option', { value: '-1' }, 'nicht importieren'),
           f.header.map((c, i) => c ? h('option', { value: String(i), selected: st.map[k] === i, translate: 'no' }, c) : h('option', { value: String(i), selected: st.map[k] === i, translate: 'no' }, `#${i + 1}`)));
         s.onchange = () => { st.map = { ...st.map, [k]: +s.value }; preview(); };
@@ -3209,26 +3692,27 @@ function importDialog(preset) {
       const btn = h('button', { class: 'btn btn-primary', disabled: !count || unmapped, onclick: () => run(btn) },
         count ? ['Importieren', ' ', h('span', { class: 'imp-num', translate: 'no' }, `(${numFmt(count)})`)] : 'Nichts zu importieren');
       root.replaceChildren(); append(root, [
-        h('h2', null, 'CSV importieren'),
+        h('h2', null, 'Passwörter importieren'),
         h('p', { class: 'muted imp-file', title: st.name, translate: 'no' }, st.name),
-        !f.body.length ? h('p', { class: 'imp-text' }, 'Die Datei enthält keine Einträge.') : [
+        !count0 ? h('p', { class: 'imp-text' }, 'Die Datei enthält keine Einträge.') : [
           h('div', { class: 'imp-row' }, h('span', { class: 'muted' }, 'Format'), fmtSel),
           mapping,
           unmapped ? h('p', { class: 'error' }, 'Ordne mindestens Benutzername oder Passwort einer Spalte zu.') : null,
-          h('div', { class: 'imp-stats' }, stat(a.total, 'Zeilen'), stat(a.fresh.length, 'Neu'), stat(dup, 'Duplikate'), stat(a.bad.length, 'Fehlerhaft')),
+          h('div', { class: 'imp-stats' }, stat(a.total, read ? 'Einträge' : 'Zeilen'), stat(a.fresh.length, 'Neu'), stat(dup, 'Duplikate'), stat(a.bad.length, 'Fehlerhaft')),
           a.conflict.length ? h('div', { class: 'imp-dup' },
             h('p', { class: 'imp-text' }, 'Schon mit anderem Passwort vorhanden:', ' ', h('span', { class: 'imp-num', translate: 'no' }, numFmt(a.conflict.length))),
             radio('skip', 'Überspringen'), radio('merge', 'Zusammenführen (neues Passwort, altes in den Notizen)')) : null,
           a.same.length ? h('p', { class: 'muted imp-text' }, 'Identisch, werden übersprungen:', ' ', h('span', { class: 'imp-num', translate: 'no' }, numFmt(a.same.length))) : null,
           a.bad.length ? h('ul', { class: 'imp-bad' },
-            a.bad.slice(0, 5).map(b => h('li', null, h('b', null, 'Zeile', ' ', h('span', { class: 'imp-num', translate: 'no' }, numFmt(b.line))), ' ', b.why)),
-            a.bad.length > 5 ? h('li', { class: 'muted' }, 'Weitere Zeilen:', ' ', h('span', { class: 'imp-num', translate: 'no' }, numFmt(a.bad.length - 5))) : null) : null
+            a.bad.slice(0, 5).map(b => h('li', null, h('b', null, read ? 'Eintrag' : 'Zeile', ' ', h('span', { class: 'imp-num', translate: 'no' }, numFmt(b.line))), ' ', b.why)),
+            a.bad.length > 5 ? h('li', { class: 'muted' }, 'Weitere Zeilen:', ' ', h('span', { class: 'imp-num', translate: 'no' }, numFmt(a.bad.length - 5))) : null) : null,
+          lost.length ? h('p', { class: 'imp-text imp-lost' }, 'Wird nicht übernommen:', ' ', h('span', { translate: 'no' }, lost.join(', '))) : null
         ],
         note(),
         h('div', { class: 'actions' },
           preset ? null : h('button', { class: 'btn', onclick: () => pick() }, 'Andere Datei'),
           h('button', { class: 'btn', onclick: finish }, 'Abbrechen'),
-          f.body.length ? btn : null)]);
+          count0 ? btn : null)]);
     }
 
     async function run(btn) {
@@ -3239,18 +3723,26 @@ function importDialog(preset) {
       const a = st.a, merge = mode === 'merge';
       const r = { created: 0, merged: 0, skipped: a.same.length + (merge ? 0 : a.conflict.length), bad: a.bad.length, failed: 0 };
       const inFile = merge ? a.conflict.filter(c => !c.target.id) : [];
-      for (const c of inFile) Object.assign(c.target, CSV.merge(c.target, c.entry));
-      const inVault = merge ? a.conflict.filter(c => c.target.id) : [];
-      const total = a.fresh.length + inVault.length;
+      for (const c of inFile) Object.assign(c.target, mergeEntry(c.target, c.entry));
+      // Mehrere Zeilen für denselben Eintrag nacheinander zusammenführen, sonst ginge das Passwort der früheren verloren
+      const inVault = new Map();
+      for (const { target, entry } of merge ? a.conflict : []) {
+        if (target.id) inVault.set(target.id, mergeEntry(inVault.get(target.id) || S.items.find(x => x.id === target.id) || target, entry));
+      }
+      const total = a.fresh.length + inVault.size;
       const shown = n => busy(btn, true, `${numFmt(n)} / ${numFmt(total)}`);
       shown(0);
-      const fresh = a.fresh.map(e => ({ ...EMPTY, name: e.name, url: e.url, username: e.username, password: e.password, notes: e.notes, totp: e.totp }));
+      const fresh = a.fresh.map(e => ({ ...EMPTY, name: e.name, url: e.url, username: e.username, password: e.password, notes: e.notes, totp: e.totp,
+        favorite: !!e.favorite, group: e.group || '', order: e.order, history: e.history }));
       const made = await saveItems(fresh, shown);
       r.created += made; r.failed += fresh.length - made;
       r.merged += inFile.length;
-      const upd = inVault.map(c => ({ ...EMPTY, ...CSV.merge(S.items.find(x => x.id === c.target.id) || c.target, c.entry) }));
+      const upd = [...inVault.values()].map(d => ({ ...EMPTY, ...d }));
       const changed = await saveItems(upd, n => shown(fresh.length + n));
       r.merged += changed; r.failed += upd.length - changed;
+      const names = [...((st.read && st.read.groups) || []), ...a.fresh.map(e => e.group)].filter(Boolean);
+      const known = allGroups(), fresher = [...new Set(names)].filter(g => !(S.groups || []).includes(g));
+      if (made && fresher.length) { try { await saveGroups([...(S.groups || []), ...fresher, ...known]); } catch { /* die Einträge tragen ihre Gruppe selbst */ } }
       if (made + changed) saved = true;
       if (saved) writeOfflineCopy().catch(() => {});
       running = false;
@@ -3303,15 +3795,65 @@ async function takePendingImport() {
 }
 if (host) host.addEventListener('message', e => { if (e.data === 'import:ready') takePendingImport(); });
 
-async function exportJson() {
-  if (!await confirmBox('Unverschlüsselt exportieren?', 'Die Datei enthält alle Passwörter im Klartext. Bewahre sie sicher auf und lösche sie nach Gebrauch.', 'Exportieren', true)) return;
-  const data = S.items.filter(i => !i.broken).map(({ name, url, username, password, totp, notes, favorite }) => ({ name, url, username, password, totp, notes, favorite }));
-  // (Import liest auch ältere Dateien mit app: 'nachttresor')
-  const blob = new Blob([JSON.stringify({ app: 'lunera-vault', exportedAt: new Date().toISOString(), items: data }, null, 2)], { type: 'application/json' });
-  const a = h('a', { href: URL.createObjectURL(blob), download: `Lunera-Vault-Export-${new Date().toISOString().slice(0, 10)}.json` });
+async function checkMaster(password) {
+  if (inBrowser && !S.offline) {
+    const r = await inBrowser.getSession().catch(() => null);
+    if (r && r.meta && r.user && r.user.username === S.user.username) S.meta = r.meta;
+  }
+  let ok = false;
+  try {
+    const { encKey } = await C.deriveKeys(password, S.meta.salt, S.meta.iterations);
+    ok = (await C.exportKey(await C.unwrapVaultKey(S.meta.protectedKey, encKey))) === (await C.exportKey(S.vaultKey));
+  } catch { ok = false; }
+  if (!ok) throw new Error('Master-Passwort falsch.');
+}
+
+function saveFile(name, data) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  const a = h('a', { href: url, download: name });
   document.body.appendChild(a);
   a.click();
   a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function exportDialog() {
+  let sealed = true;
+  return modal(close => {
+    const master = passwordInput({ placeholder: 'Master-Passwort' });
+    const pw = passwordInput({ placeholder: 'Passwort der Sicherung' }, true);
+    const pw2 = passwordInput({ placeholder: 'Passwort wiederholen' });
+    const err = h('div', { class: 'error' });
+    const ok = h('button', { class: 'btn btn-primary', type: 'submit' }, icon('download'), 'Exportieren');
+    const own = h('div', { class: 'stack' }, field('Passwort der Sicherung', pw.wrap, pw.meter), pw2.wrap,
+      h('p', { class: 'hint', style: 'margin:0' }, 'Ohne dieses Passwort lässt sich die Sicherung nicht öffnen.'));
+    const open = h('p', { class: 'notice warn', style: 'margin:0', hidden: true }, icon('info'),
+      h('span', null, 'Die Datei enthält alle Passwörter im Klartext. Bewahre sie sicher auf und lösche sie nach Gebrauch.'));
+    const pick = (v, label) => h('label', { class: 'imp-radio' }, h('input', { type: 'radio', name: 'exp', checked: sealed === v,
+      onchange: () => { sealed = v; own.hidden = !v; open.hidden = v; err.textContent = ''; } }), h('span', null, label));
+    const form = h('form', { class: 'stack' }, h('h2', null, 'Exportieren'),
+      h('div', null, pick(true, 'Verschlüsselte Sicherung'), pick(false, 'Lesbare Datei')),
+      own, open, field('Master-Passwort', master.wrap), err,
+      h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: () => close(false) }, 'Abbrechen'), ok));
+    form.onsubmit = async e => {
+      e.preventDefault();
+      err.textContent = '';
+      try {
+        if (sealed) {
+          if (pw.inp.value.length < 10 || C.passwordStrength(pw.inp.value).level < 2) throw new Error('Das Passwort der Sicherung ist zu schwach. Nimm mindestens 10 Zeichen.');
+          if (pw.inp.value !== pw2.inp.value) throw new Error('Die Passwörter stimmen nicht überein.');
+        }
+        busy(ok, true, 'Schlüssel wird berechnet …');
+        await checkMaster(master.inp.value);
+        const plain = Backup.plainBackup(S.items, S.groups || []);
+        const data = sealed ? await Backup.sealBackup(plain, pw.inp.value) : plain;
+        saveFile(`Lunera-Vault-${sealed ? 'Sicherung' : 'Export'}-${new Date().toISOString().slice(0, 10)}.json`, data);
+        close(true);
+        toast(sealed ? 'Sicherung erstellt' : 'Datei erstellt');
+      } catch (ex) { err.textContent = ex.message; busy(ok, false); }
+    };
+    return form;
+  });
 }
 
 // ---------- Benutzerverwaltung (Admin)
@@ -3348,7 +3890,7 @@ function inviteCard() {
         h('span', { class: 'label' }, `Einladungscode für ${inv.username} – wird nur jetzt angezeigt, gültig bis ${fmtDate(inv.expiresAt)}`),
         h('div', { class: 'invite-code' }, inv.code),
         h('div', { class: 'row wrap' },
-          h('button', { class: 'btn btn-sm', type: 'button', onclick: () => copy(inv.code, 'Code kopiert') }, icon('copy'), 'Code kopieren'),
+          h('button', { class: 'btn btn-sm', type: 'button', onclick: () => copy(inv.code, 'Code kopiert', true) }, icon('copy'), 'Code kopieren'),
           h('button', {
             class: 'btn btn-sm', type: 'button', onclick: () => copy(
               `Einladung zu ${APP_NAME}\nServer: ${S.server || '(Demo)'}\nBenutzername: ${inv.username}\nEinladungscode: ${inv.code}\nGültig bis: ${fmtDate(inv.expiresAt)}\n\nIn der App „Einladung einlösen“ wählen und ein eigenes Master-Passwort festlegen.`,
@@ -3411,11 +3953,13 @@ function render() {
   // Add-in: niemals ein eigenes Anmelde-, Verbindungs- oder Einrichtungsformular – stattdessen der Hinweis auf den Lunera-Browser
   if (isExtension && ['connect', 'setup', 'login', 'register'].includes(S.screen)) {
     S.screen = 'handoff';
-    if (!S.handoff || S.handoff === 'checking') S.handoff = 'locked';
+    if (!S.handoff) S.handoff = 'checking';
   }
   const screens = { connect: renderConnect, setup: renderSetup, login: renderLogin, register: renderRegister, main: renderMain, handoff: renderHandoff, dataerror: renderDataError };
   const fn = screens[S.screen];
+  keepPlaces();
   $app.replaceChildren(fn ? fn() : h('div'));
+  restorePlaces(S.screen === 'main' ? S.vaultKey : null);
 }
 
 async function checkServer() {
@@ -3561,11 +4105,11 @@ async function fetchFromBrowser() {
   let r;
   try { r = await host.getSession(); } catch { return null; }
   if (r.state === 'ok') {
-    return { state: 'ok', sess: { local: false, server: r.server, token: r.token, user: r.user, key: r.key, meta: r.meta, shared: true, lastActive: Date.now() } };
+    return { state: 'ok', sess: { local: false, server: r.server, token: r.token, user: r.user, key: r.key, meta: r.meta, openedAt: r.openedAt, shared: true, lastActive: Date.now() } };
   }
   // Konto auf diesem PC (Format v2): Schlüssel kommt direkt vom Browser, Lunera Vault muss dafür nicht entsperrt sein
   if (r.state === 'local' && r.key && r.user) {
-    return { state: 'ok', sess: { local: true, server: 'lumen-local:', token: r.token, user: r.user, key: r.key, meta: r.meta, shared: true, browserLocal: true, lastActive: Date.now() } };
+    return { state: 'ok', sess: { local: true, server: 'lumen-local:', token: r.token, user: r.user, key: r.key, meta: r.meta, openedAt: r.openedAt, shared: true, browserLocal: true, lastActive: Date.now() } };
   }
   if (r.state === 'none') return { state: 'none' };
   if (r.state === 'locked') return { state: 'unlock', user: r.user };
@@ -3653,14 +4197,16 @@ async function lockTimeOver(d, stored) {
       if (rec && rec.id === await lockActivityId(d)) at = rec.at || 0;
     } catch { /* egal */ }
   }
-  return Date.now() - at >= lockMs();
+  at = await lastActive(at);
+  // Eben erst mit dem Master-Passwort geöffnet: die Sperrzeit zählt ab da
+  return Date.now() - Math.max(at, d.openedAt || 0) >= lockMs();
 }
 
 async function extensionSignIn(retried = false) {
   const res = await fetchLumenSession();
   let stored = null;
   try { stored = await session.get(); } catch { stored = null; }
-  const fresh = stored && Date.now() - (stored.lastActive || 0) < lockMs();
+  const fresh = stored && Date.now() - await lastActive(stored.lastActive) < lockMs();
   let r = res.state;
   const lockApi = (globalThis.browser || {}).lumenAccount;
   if (res.state === 'ok' && lockApi && lockApi.lock && await lockTimeOver(res.sess, stored)) {
@@ -3683,6 +4229,9 @@ async function extensionSignIn(retried = false) {
     S.handoffError = res.reason;
   } else if (res.state === 'unlock') {
     S.unlockUser = res.user;
+  } else if (res.state === 'none' && lockApi && lockApi.hasAccounts) {
+    S.hasAccounts = await lockApi.hasAccounts().catch(() => true);
+    S.unreadable = !S.hasAccounts && !!lockApi.dataUnreadable && await lockApi.dataUnreadable().catch(() => false);
   }
   // Lunera Vault läuft nicht: eine noch gültige Sitzung direkt mit dem Homeserver darf weiterlaufen
   if (res.state === 'nolock' && fresh && stored.server && stored.server !== DESKTOP_URL && stored.shared) {
@@ -3699,6 +4248,8 @@ async function extensionSignIn(retried = false) {
 
 async function afterExtensionLogin() {
   try { await chrome.storage.session.remove('lumenLocked'); } catch { /* egal */ }
+  // Zum Entsperren von einer Webseite aus geöffnet: dort geht es im selben Feld weiter
+  if (POPUP && S.unlockFor) window.close();
 }
 
 let handoffPoll = null, handoffBusy = false, handoffShownError = '', handoffRedraw = false;
@@ -3725,20 +4276,86 @@ async function handoffTry(manual) {
 function startHandoffPoll() {
   clearInterval(handoffPoll);
   handoffPoll = setInterval(() => {
-    if (S.vaultKey || S.screen !== 'handoff' || S.handoff === 'locked') { clearInterval(handoffPoll); return; }
+    if (S.vaultKey || S.screen !== 'handoff') { clearInterval(handoffPoll); return; }
     handoffTry(false);
   }, 2500);
 }
 
+// Mehrere offene Fenster der Erweiterung: Sperren, Entsperren und geänderte Einträge gelten in allen
+const PAGE_ID = isExtension ? C.randomId() : '';
+let itemsStale = false;
+function tellItemsChanged() {
+  if (isExtension) chrome.storage.session.set({ itemsChanged: { by: PAGE_ID, at: Date.now() } }).catch(() => {});
+}
+async function refreshStaleItems() {
+  if (!itemsStale || accountStale || !S.vaultKey || S.editing) return;
+  itemsStale = false;
+  try {
+    if (api.demo instanceof BrowserLocalBackend) await api.demo.reload(S.user.username);
+    await loadItems();
+  } catch { itemsStale = true; return; }
+  if (S.vaultKey && !S.editing) render();
+}
+// Im Browser wurde ohne Abmelden ein anderes Konto angemeldet: mitwechseln, aber nie mitten in einer Eingabe
+const accountId = (local, server, name) => (local || server === DESKTOP_URL ? 'lumen-local:' : String(server || '').replace(/\/+$/, '').toLowerCase()) + '|' + name;
+let accountStale = false;
+async function switchAccount() {
+  if (S.editing || S.failed.length || $overlay.childElementCount) {
+    if (!accountStale) toast(OTHER_ACCOUNT, true);
+    accountStale = true;
+    return;
+  }
+  accountStale = false;
+  S.vaultKey = null;
+  S.items = [];
+  S.trash = [];
+  S.draft = null;
+  S.failed = [];
+  S.selectedId = null;
+  S.query = '';
+  api.token = null;
+  S.handoff = 'opening';
+  S.screen = 'handoff';
+  render();
+  await session.clear();
+  handoffTry(false);
+}
+async function followBrowserSession(what) {
+  if (what === 'items') itemsStale = true;
+  let r;
+  try { r = await fetchFromBrowser(); } catch { return; }
+  if (!r) return;
+  if (S.vaultKey && (r.state === 'unlock' || r.state === 'none')) { accountStale = false; await lock(); }
+  else if (S.vaultKey && S.user && r.state === 'ok' && accountId(r.sess.local, r.sess.server, r.sess.user.username) !== accountId(S.local, S.server, S.user.username)) await switchAccount();
+  else if (!S.vaultKey && r.state === 'ok' && S.handoff !== 'checking') handoffTry(false);
+  else { accountStale = false; refreshStaleItems(); }
+}
+if (isExtension && chrome.storage && chrome.storage.session) {
+  const account = (globalThis.browser || globalThis.chrome).lumenAccount;
+  if (account && account.onChanged) account.onChanged.addListener(followBrowserSession);
+  chrome.storage.onChanged.addListener((changes, area) => {
+    const c = area === 'session' && changes.itemsChanged && changes.itemsChanged.newValue;
+    if (!c || c.by === PAGE_ID) return;
+    itemsStale = true;
+    refreshStaleItems();
+  });
+  setInterval(() => { if (accountStale && !S.editing && !S.failed.length && !$overlay.childElementCount) followBrowserSession(); else refreshStaleItems(); }, 3000);
+}
+
 async function extensionBoot() {
   S.handoff = 'checking';
+  try {
+    const { unlockFor } = await chrome.storage.session.get('unlockFor');
+    S.unlockFor = !!unlockFor && Date.now() - unlockFor.at < 30000;
+    if (unlockFor) await chrome.storage.session.remove('unlockFor');
+  } catch { /* egal */ }
   // Schnellweg: In diesem Browserlauf schon angemeldet (Sitzung im Arbeitsspeicher des Browsers, noch nicht
   // abgelaufen, nicht gesperrt) → Tresor sofort zeigen und erst danach im Hintergrund mit dem Browser abgleichen
   let quick = null;
   try {
     const st = await session.get();
     const locked = (await chrome.storage.session.get('lumenLocked')).lumenLocked;
-    if (!locked && st && st.user && st.key && Date.now() - (st.lastActive || 0) < lockMs()) quick = st;
+    if (!locked && st && st.user && st.key && Date.now() - await lastActive(st.lastActive) < lockMs()) quick = st;
   } catch { quick = null; }
   if (quick && await resumeSession(quick, { quick: true })) { await afterExtensionLogin(); recheckHandoff(quick); return; }
   const slow = setTimeout(() => { if (!S.vaultKey) { S.screen = 'handoff'; render(); } }, 350);
@@ -3768,14 +4385,13 @@ function renderHandoff() {
   const st = S.handoff || 'checking';
   if (st === 'error') handoffShownError = S.handoffError || '';
   const text = {
-    checking: ['Anmeldung wird übernommen …', 'Einen Moment, die Erweiterung meldet sich mit deinem Konto aus dem Lunera Browser an.'],
-    opening: ['Anmeldung übernommen, Tresor wird geöffnet …', 'Einen Moment, die App startet eventuell gerade noch.'],
+    checking: ['Anmeldung wird übernommen …'],
+    opening: ['Anmeldung übernommen, Tresor wird geöffnet …'],
     error: ['Anmeldung übernommen, aber der Tresor ließ sich nicht öffnen.', translate('Grund:') + ' ' + (S.handoffError || translate('unbekannter Fehler'))],
-    none: ['Bitte melde dich zuerst im Lunera Browser an.', 'Sobald du dort angemeldet bist, meldet sich die Erweiterung automatisch mit demselben Konto an.'],
-    nolock: ['Bitte im Lunera Browser öffnen.', 'Die Erweiterung meldet sich automatisch mit deinem Lunera Konto aus dem Lunera Browser an. Öffne sie im Lunera Browser und melde dich dort an.'],
-    locked: ['Die Erweiterung ist gesperrt.', 'Mit „Entsperren“ meldet sie sich wieder mit dem Konto aus dem Lunera Browser an.'],
+    none: ['Bitte melde dich zuerst im Lunera Browser an.'],
+    nolock: ['Bitte im Lunera Browser öffnen.'],
     unlock: ['Tresor entsperren', 'Angemeldet als ' + ((S.unlockUser && S.unlockUser.username) || '') + '. Gib dein Master Passwort ein, um den Tresor zu öffnen.']
-  }[st] || ['', ''];
+  }[st] || [''];
   if (st === 'unlock') {
     const pw = h('input', { class: 'input', type: 'password', autocomplete: 'current-password', spellcheck: 'false', placeholder: 'Master-Passwort' });
     const msg = h('div', { class: 'notice', style: 'margin-bottom:14px;display:none', role: 'alert' });
@@ -3795,15 +4411,26 @@ function renderHandoff() {
     pw.addEventListener('keydown', ev => { if (ev.key === 'Enter') go(); });
     setTimeout(() => pw.focus(), 50);
     return authLayout(
-      brand('Erweiterung'),
+      brand(),
       h('h1', { class: 'lumen-handoff-title' }, text[0]),
       h('p', { class: 'muted', style: 'margin:0 0 18px;line-height:1.5' }, text[1]),
       unlockApi && unlockApi.unlock
         ? h('div', null, msg, h('div', { class: 'stack', style: 'margin-bottom:14px' }, pw),
-          h('button', { class: 'btn btn-primary btn-block', type: 'button', onclick: go }, icon('lock'), 'Entsperren'))
+          h('button', { class: 'btn btn-primary btn-block', type: 'button', onclick: go }, icon('lock'), 'Entsperren'),
+          recoverLink((S.unlockUser && S.unlockUser.username) || '-', () => handoffTry(true)))
         : h('div', { class: 'notice', style: 'margin-bottom:14px' }, icon('info'), h('span', null, 'Entsperre den Tresor im Lunera Browser oder in Lunera Vault.')));
   }
   const account = (globalThis.browser || {}).lumenAccount;
+  if (st === 'none' && S.unreadable) return renderDataError();
+  const create = cls => h('button', { class: cls, type: 'button', onclick: async () => { await account.openAccountSettings().catch(() => {}); if (POPUP) window.close(); } }, 'Konto erstellen');
+  if (st === 'none' && account && account.openAccountSettings && S.hasAccounts === false && !S.showSignIn) {
+    return authLayout(
+      brand(),
+      h('h1', { class: 'lumen-handoff-title' }, 'Noch kein Konto'),
+      h('p', { class: 'muted', style: 'margin:0 0 18px;line-height:1.5' }, 'Lege zuerst ein Lunera Konto an. Es gilt für den Lunera Browser und Lunera Vault.'),
+      create('btn btn-primary btn-block'),
+      h('div', { class: 'auth-links' }, h('button', { class: 'link', type: 'button', onclick: () => { S.showSignIn = true; render(); } }, 'Anmelden')));
+  }
   if (st === 'none' && account && account.signIn) {
     const user = h('input', { class: 'input', type: 'text', autocomplete: 'username', spellcheck: 'false', placeholder: 'Benutzername' });
     const pw = h('input', { class: 'input', type: 'password', autocomplete: 'current-password', spellcheck: 'false', placeholder: 'Master-Passwort' });
@@ -3825,21 +4452,21 @@ function renderHandoff() {
     for (const f of [user, pw, code]) f.addEventListener('keydown', ev => { if (ev.key === 'Enter') go(); });
     setTimeout(() => user.focus(), 50);
     return authLayout(
-      brand('Erweiterung'),
+      brand(),
       h('h1', { class: 'lumen-handoff-title' }, 'Mit deinem Lunera Konto anmelden'),
-      h('p', { class: 'muted', style: 'margin:0 0 18px;line-height:1.5' }, 'Die Anmeldung gilt für den Lunera Browser, Lunera Vault und die Erweiterung.'),
-      msg, h('div', { class: 'stack', style: 'margin-bottom:14px' }, user, pw, code), submit);
+      h('p', { class: 'muted', style: 'margin:0 0 18px;line-height:1.5' }, 'Die Anmeldung gilt für den Lunera Browser und Lunera Vault.'),
+      msg, h('div', { class: 'stack', style: 'margin-bottom:14px' }, user, pw, code), submit,
+      account.openAccountSettings ? h('div', { class: 'auth-links' }, create('link')) : null,
+      recoverLink(null, () => handoffTry(true)));
   }
   const btn = st === 'checking' || st === 'opening' ? null : h('button', {
     class: 'btn btn-primary btn-block', type: 'button',
     onclick: async e => { busy(e.currentTarget, true, 'Prüfe …'); await handoffTry(true); }
-  }, icon(st === 'locked' ? 'lock' : 'refresh'), st === 'locked' ? 'Entsperren' : st === 'error' ? 'Erneut versuchen' : 'Erneut prüfen');
+  }, icon('refresh'), st === 'error' ? 'Erneut versuchen' : 'Erneut prüfen');
   return authLayout(
-    brand('Erweiterung'),
+    brand(),
     h('h1', { class: 'lumen-handoff-title' }, text[0]),
-    h('p', { class: 'muted', style: 'margin:0 0 18px;line-height:1.5' }, text[1]),
-    st === 'none' || st === 'nolock' ? h('div', { class: 'notice', style: 'margin-bottom:14px' }, icon('info'), h('span', null,
-      'Die Erweiterung hat keine eigene Anmeldung. Sie verwendet immer das Konto, mit dem du im Lunera Browser angemeldet bist.')) : null,
+    text[1] ? h('p', { class: 'muted', style: 'margin:0 0 18px;line-height:1.5' }, text[1]) : null,
     btn);
 }
 
@@ -3869,8 +4496,7 @@ async function boot() {
   // 15 Minuten war früher ab Werk eingestellt: nur eine selbst gewählte Sperrzeit bleibt
   if (S.prefs.autoLock === 15 && !S.prefs.autoLockSet) S.prefs.autoLock = 0;
   if (convertDesign(saved)) await settings.set('prefs', S.prefs);
-  // Desktop-App startet immer in der großen Ansicht (kompakt lässt sich unter Design jederzeit einschalten)
-  if (host && !POPUP && S.prefs.compact) { S.prefs.compact = false; await settings.set('prefs', S.prefs); }
+  delete S.prefs.compact;
   await loadLumenDesign();
   applyTheme();
   // Design im Browser geändert, während Lunera Vault offen ist (großes Fenster): beim Zurückkommen übernehmen
@@ -3883,7 +4509,7 @@ async function boot() {
   setLanguage(resolveLanguage(S.prefs.lang, LUMEN_UI && LUMEN_UI.langs));
   updateCompact(false);
   // Programmfenster: passende Fenstergröße für breite oder kompakte Ansicht
-  if (host && !POPUP) host.postMessage('layout:' + (S.prefs.compact ? 'compact' : 'wide'));
+  if (host && !POPUP) host.postMessage('layout:wide');
   S.server = await settings.get('server', null);
   S.lastUser = await settings.get('lastUser', '');
   S.accounts = await settings.get('accounts', {});

@@ -4,7 +4,7 @@
 
 customize-mode-restore-defaults =
     .label = Restaurar valores predeterminados
-customize-mode-menu-and-toolbars-header = Arrastre sus elementos favoritos a la barra de herramientas o al menú adicional.
+customize-mode-menu-and-toolbars-header = Arrastra tus elementos favoritos a la barra de herramientas o al menú adicional.
 customize-mode-overflow-list-title = Menú adicional
 customize-mode-uidensity =
     .label = Densidad
@@ -20,7 +20,7 @@ customize-mode-uidensity-menu-touch =
     .tooltiptext = Táctil
 customize-mode-uidensity-auto-touch-mode-checkbox =
     .label = Usar modo táctil en modo tableta
-customize-mode-overflow-list-description = Arrastre y suelte aquí elementos para tenerlos a mano pero fuera de la barra…
+customize-mode-overflow-list-description = Arrastra y suelta aquí elementos para tenerlos a mano pero fuera de la barra…
 customize-mode-uidensity-menu-compact-unsupported =
     .label = Compacta (no compatible)
     .accesskey = C

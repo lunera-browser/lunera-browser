@@ -5,7 +5,7 @@
 perftools-intro-title = Instellingen van profiler
 perftools-intro-description =
     Opnamen openen profiler.firefox.com in een nieuw tabblad. Alle gegevens worden
-    lokaal opgeslagen, maar u kunt ervoor kiezen ze te uploaden om te delen.
+    lokaal opgeslagen, maar je kunt ervoor kiezen ze te uploaden om te delen.
 perftools-heading-settings = Alle instellingen
 perftools-heading-buffer = Bufferinstellingen
 perftools-heading-features = Functies
@@ -16,10 +16,10 @@ perftools-heading-threads-jvm = JVM-threads
 perftools-heading-local-build = Lokale build
 perftools-description-intro =
     Opnamen openen <a>profiler.firefox.com</a> in een nieuw tabblad. Alle gegevens worden
-    lokaal opgeslagen, maar u kunt ervoor kiezen ze te uploaden om te delen.
+    lokaal opgeslagen, maar je kunt ervoor kiezen ze te uploaden om te delen.
 perftools-description-local-build =
-    Als u een build profileert die u zelf op deze computer hebt gecompileerd,
-    voeg dan de objdir van uw build toe aan de onderstaande lijst, zodat
+    Als je een build profileert die je zelf op deze computer hebt gecompileerd,
+    voeg dan de objdir van je build toe aan de onderstaande lijst, zodat
     deze kan worden gebruikt om symboolgegevens op te zoeken.
 perftools-pick-local-build-directory = Buildmap kiezen
 perftools-range-interval-label = Bemonsteringsinterval:

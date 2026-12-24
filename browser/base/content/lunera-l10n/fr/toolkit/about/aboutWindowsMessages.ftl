@@ -6,9 +6,9 @@ windows-messages-page-title = Informations sur les messages Windows
 windows-messages-intro =
     Cette page affiche les messages les plus récents envoyés par Windows
     aux fenêtres de { -brand-short-name }. L’entrée
-    en gras représente la fenêtre actuelle. Notez que cette page affiche
+    en gras représente la fenêtre actuelle. Note que cette page affiche
     les messages les plus récents au moment de son chargement ;
-    pour voir les messages actuels, vous devez actualiser la page.
+    pour voir les messages actuels, tu dois actualiser la page.
 windows-messages-copy-to-clipboard = Copier dans le presse-papiers
 
 ### en-US

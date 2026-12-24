@@ -15,6 +15,34 @@ const lumenTimer = ChromeUtils.importESModule(
   "resource://gre/modules/Timer.sys.mjs"
 );
 let lumenClipTimer = 0;
+let lumenClipQuit = null;
+
+function stopClipTimer() {
+  lumenTimer.clearTimeout(lumenClipTimer);
+  if (lumenClipQuit) {
+    Services.obs.removeObserver(lumenClipQuit, "quit-application-granted");
+    lumenClipQuit = null;
+  }
+}
+
+function clearClipboard(expected) {
+  try {
+    const cb = Services.clipboard;
+    const trans = Cc["@mozilla.org/widget/transferable;1"].createInstance(Ci.nsITransferable);
+    trans.init(null);
+    trans.addDataFlavor("text/plain");
+    cb.getData(trans, cb.kGlobalClipboard);
+    const data = {};
+    trans.getTransferData("text/plain", data);
+    if (data.value?.QueryInterface(Ci.nsISupportsString).data === expected) {
+      cb.emptyClipboard(cb.kGlobalClipboard);
+    }
+  } catch (e) {
+    // Zwischenablage leer oder kein Text: nichts zu tun
+  }
+}
+
+const text = e => e.german || e.message || String(e);
 
 this.lumenAccount = class extends ExtensionAPI {
   getAPI(context) {
@@ -31,7 +59,7 @@ this.lumenAccount = class extends ExtensionAPI {
             return { state: "locked", local: !!s.local, server: s.local ? null : s.server, user: s.user };
           }
           if (s.local) {
-            return { state: "local", token: s.token, user: s.user, key: s.key, meta: s.meta };
+            return { state: "local", token: s.token, user: s.user, key: s.key, meta: s.meta, openedAt: s.openedAt };
           }
           return {
             state: "ok",
@@ -40,6 +68,7 @@ this.lumenAccount = class extends ExtensionAPI {
             user: s.user,
             key: s.key,
             meta: s.meta,
+            openedAt: s.openedAt,
           };
         },
         // Eintraege des lokalen Kontos, nur lesend und verschluesselt (Schreiben bleibt bei Lunera Vault)
@@ -57,14 +86,125 @@ this.lumenAccount = class extends ExtensionAPI {
             .filter(([, v]) => v && typeof v.data === "string")
             .map(([id, v]) => ({ id, data: v.data, updatedAt: v.updatedAt || null }));
         },
-        // Eintraege speichern, wo der Browser den Tresor selbst schreibt (macOS, Linux). null: Lunera Vault schreibt.
-        async saveLocalItems(put, del) {
+        // Eintraege speichern. null: Lunera Vault laeuft als Programm und schreibt selbst (force: trotzdem hier schreiben)
+        async saveLocalItems(put, del, force) {
           try {
-            const updatedAt = await LumenAccounts.saveLocalItems(put, del);
+            const updatedAt = await LumenAccounts.saveLocalItems(put, del, !!force);
             return updatedAt && { updatedAt };
           } catch (e) {
-            return { error: e.message || String(e) };
+            return { error: text(e) };
           }
+        },
+        async changePassword(current, next) {
+          try {
+            return { meta: await LumenAccounts.changePassword(current, next) };
+          } catch (e) {
+            return { error: text(e) };
+          }
+        },
+        async savedLoginCount() {
+          return LumenAccounts.savedLoginCount().catch(() => 0);
+        },
+        async takeLogins(remove) {
+          return LumenAccounts.takeLogins(remove);
+        },
+        async recoveryAccounts() {
+          return LumenAccounts.recoveryAccounts().catch(() => []);
+        },
+        async setRecovery(password, make) {
+          try {
+            return { ok: true, code: await LumenAccounts.setRecovery(password, make) };
+          } catch (e) {
+            return { error: text(e) };
+          }
+        },
+        async recover(username, code, next) {
+          try {
+            await LumenAccounts.recover({ username, code, next });
+            return { ok: true };
+          } catch (e) {
+            return { error: text(e), twoFactorRequired: !!e.twoFactorRequired };
+          }
+        },
+        // Diese Seite drucken. Wird der Tresor gesperrt, schliesst sich die Druckvorschau, denn sie zeigt eine Kopie.
+        async printPage() {
+          const page = context.xulBrowser;
+          const win = [...Services.wm.getEnumerator("navigator:browser")].find(w => w.gBrowser?.getTabForBrowser(page));
+          if (!win || !LumenAccounts.handoff()?.key) {
+            return false;
+          }
+          const stop = () => Services.obs.removeObserver(obs, LumenAccounts.TOPIC);
+          const obs = {
+            observe() {
+              if (!LumenAccounts.handoff()?.key) {
+                stop();
+                context.forgetOnClose(closer);
+                win.gBrowser.getTabDialogBox(page).abortAllDialogs();
+              }
+            },
+          };
+          const closer = { close: stop };
+          Services.obs.addObserver(obs, LumenAccounts.TOPIC);
+          context.callOnClose(closer);
+          win.PrintUtils.startPrintWindow(page.browsingContext, {});
+          return true;
+        },
+        // Master-Passwort am Homeserver geaendert: Schluesseldaten der gemeinsamen Anmeldung nachziehen
+        async passwordChanged(meta) {
+          try {
+            return await LumenAccounts.passwordChanged(meta);
+          } catch (e) {
+            return false;
+          }
+        },
+        async checkPassword(password) {
+          return LumenAccounts.checkPassword(password).catch(() => false);
+        },
+        async lastUsed() {
+          return LumenAccounts.lastUsed();
+        },
+        async lockOptions() {
+          return LumenAccounts.lockOptions();
+        },
+        async setLockOptions(options) {
+          await LumenAccounts.setLockOptions(options);
+          return true;
+        },
+        async siteIcon(url) {
+          return LumenAccounts.siteIcon(String(url || "")).catch(() => null);
+        },
+        // Als vertraulich gekennzeichnet: Windows nimmt den Text nicht in den Verlauf der Zwischenablage auf
+        async copySecret(value) {
+          try {
+            const helper = Cc["@mozilla.org/widget/clipboardhelper;1"].getService(Ci.nsIClipboardHelper);
+            helper.copyString(String(value), null, Ci.nsIClipboardHelper.Sensitive);
+            return true;
+          } catch (e) {
+            return false;
+          }
+        },
+        async hasAccounts() {
+          return !!(await LumenAccounts.accounts()).length;
+        },
+        async dataUnreadable() {
+          return LumenAccounts.unreadable();
+        },
+        // Konto anlegen: Bereich Konto in den Einstellungen des Browsers
+        async openAccountSettings() {
+          const win = Services.wm.getMostRecentWindow("navigator:browser");
+          win.gLumenAccountUI.openSettings("#konto-neu");
+          return true;
+        },
+        // Fenster von Lunera Vault in der Symbolleiste oeffnen, sonst als Tab
+        async openPopup() {
+          const win = Services.wm.getMostRecentWindow("navigator:browser");
+          try {
+            win.focus();
+            await win.gUnifiedExtensions.browserActionFor(context.extension.policy).openPopup(win, true);
+          } catch (e) {
+            await LumenAccounts.openLock();
+          }
+          return true;
         },
         // Gesperrtes Konto im Browser mit dem Master-Passwort entsperren
         async unlock(password) {
@@ -72,7 +212,7 @@ this.lumenAccount = class extends ExtensionAPI {
             await LumenAccounts.unlock(String(password || ""));
             return { ok: true };
           } catch (e) {
-            return { error: e.message || String(e) };
+            return { error: text(e) };
           }
         },
         // Ausdruecklich sperren: der Browser vergisst den Tresorschluessel, auch den gespeicherten
@@ -105,37 +245,77 @@ this.lumenAccount = class extends ExtensionAPI {
             });
             return { ok: true };
           } catch (e) {
-            return { error: e.message || String(e), twoFactorRequired: !!e.twoFactorRequired };
+            return { error: text(e), twoFactorRequired: !!e.twoFactorRequired };
           }
         },
         async startLock() {
           return LumenAccounts.startLock();
         },
-        // Kopiertes Passwort nach Ablauf aus der Zwischenablage nehmen. Laeuft im Browser, weil das Popup
-        // vorher geschlossen ist. Geleert wird nur, wenn noch derselbe Text darin steht.
-        async clearClipboardLater(text, seconds) {
-          const expected = String(text || "");
-          const wait = Math.min(300, Math.max(1, Number(seconds) || 30));
-          lumenTimer.clearTimeout(lumenClipTimer);
-          lumenClipTimer = lumenTimer.setTimeout(() => {
-            try {
-              const cb = Services.clipboard;
-              const trans = Cc["@mozilla.org/widget/transferable;1"].createInstance(
-                Ci.nsITransferable
-              );
-              trans.init(null);
-              trans.addDataFlavor("text/plain");
-              cb.getData(trans, cb.kGlobalClipboard);
-              const data = {};
-              trans.getTransferData("text/plain", data);
-              const now = data.value?.QueryInterface(Ci.nsISupportsString).data;
-              if (now === expected) {
-                cb.emptyClipboard(cb.kGlobalClipboard);
-              }
-            } catch (e) {
-              // Zwischenablage leer oder kein Text: nichts zu tun
+        // false: der Browser hat fuer diese Anmeldung schon selbst gefragt
+        async claimSave(tabId, submittedAt) {
+          const tab = context.extension.tabManager.get(tabId, null);
+          return !tab || LumenAccounts.claimSave(tab.browser.browserId, submittedAt);
+        },
+        // Eingebetteter Bereich: erlaubt, wenn er und alles darueber zur Website der Adressleiste gehoert
+        async frameAllowed(tabId, frameId) {
+          const browser = context.extension.tabManager.get(tabId, null)?.browser;
+          let bc = browser?.browsingContext
+            ?.getAllBrowsingContextsInSubtree()
+            .find(b => b.id === frameId);
+          if (!bc) {
+            return false;
+          }
+          const site = b => {
+            const uri = b.currentWindowGlobal?.documentPrincipal?.URI;
+            if (!uri || !(uri.schemeIs("https") || uri.schemeIs("http"))) {
+              return null;
             }
-          }, wait * 1000);
+            let host = uri.asciiHost;
+            try {
+              host = Services.eTLD.getBaseDomain(uri);
+            } catch (e) {
+              // IP-Adresse oder einzelner Name: nur der genaue Host
+            }
+            return uri.scheme + "://" + host;
+          };
+          const origin = b => b.currentWindowGlobal?.documentPrincipal?.originNoSuffix;
+          const own = origin(bc);
+          let same = true;
+          const top = site(bc.top);
+          for (; bc; bc = bc.parent) {
+            if (!top || site(bc) !== top) {
+              return false;
+            }
+            same &&= origin(bc) === own;
+          }
+          // 'origin': alle äußeren Seiten haben genau dieselbe Herkunft, 'site': nur dieselbe Website
+          return same ? "origin" : "site";
+        },
+        async confirmFill(tabId, text) {
+          const browser = context.extension.tabManager.get(tabId, null)?.browser;
+          const P = Services.prompt;
+          if (!browser || browser !== browser.ownerDocument.defaultView.gBrowser?.selectedBrowser) {
+            return false;
+          }
+          const r = await P.asyncConfirmEx(
+            browser.browsingContext, P.MODAL_TYPE_TAB, "Lunera Vault", String(text).slice(0, 400),
+            P.STD_OK_CANCEL_BUTTONS | P.BUTTON_DELAY_ENABLE, null, null, null, null, false
+          );
+          return r.getProperty("buttonNumClicked") === 0;
+        },
+        // Kopiertes Passwort nach Ablauf aus der Zwischenablage nehmen. Laeuft im Browser, weil das Popup
+        // vorher geschlossen ist, und auch beim Beenden. Geleert wird nur, wenn noch derselbe Text darin steht.
+        async clearClipboardLater(value, seconds) {
+          const expected = String(value || "");
+          const wait = Math.min(300, Math.max(1, Number(seconds) || 30));
+          stopClipTimer();
+          const clear = () => {
+            stopClipTimer();
+            clearClipboard(expected);
+          };
+          lumenClipQuit = clear;
+          Services.obs.addObserver(clear, "quit-application-granted");
+          lumenClipTimer = lumenTimer.setTimeout(clear, wait * 1000);
           return true;
         },
         // Popup offen lassen, solange die Dateiauswahl des Imports offen ist
@@ -277,7 +457,7 @@ this.lumenAccount = class extends ExtensionAPI {
           context,
           name: "lumenAccount.onChanged",
           register: fire => {
-            const obs = { observe: () => fire.async() };
+            const obs = { observe: (_, _topic, what) => fire.async(what || "") };
             Services.obs.addObserver(obs, LumenAccounts.TOPIC);
             return () => Services.obs.removeObserver(obs, LumenAccounts.TOPIC);
           },

@@ -155,9 +155,8 @@ var gSanitizePromptDialog = {
     this._cookiesLoading = document.getElementById("cookiesAndStorage-loading");
     this._cacheLoading = document.getElementById("cache-loading");
 
-    let midnightTime = Intl.DateTimeFormat(navigator.language, {
-      hour: "numeric",
-      minute: "numeric",
+    let midnightTime = new Services.intl.DateTimeFormat(undefined, {
+      timeStyle: "short",
     }).format(new Date().setHours(0, 0, 0, 0));
     document.l10n.setAttributes(
       this._sinceMidnightSanitizeDurationOption,

@@ -5,7 +5,7 @@
 perftools-intro-title = Nastavení profileru
 perftools-intro-description =
     Po nahrávání se v novém panelu otevře profiler.firefox.com. Všechna data se ukládají
-    místně, můžete je ale nahrát pro sdílení.
+    místně, můžeš je ale nahrát pro sdílení.
 perftools-heading-settings = Úplné nastavení
 perftools-heading-buffer = Nastavení vyrovnávací paměti
 perftools-heading-features = Funkce
@@ -17,10 +17,10 @@ perftools-heading-threads-jvm = Vlákna JVM
 perftools-heading-local-build = Místní sestavení
 perftools-description-intro =
     Po nahrávání se v novém panelu otevře <a>profiler.firefox.com</a>. Všechna data se ukládají
-    místně, můžete je ale nahrát pro sdílení.
+    místně, můžeš je ale nahrát pro sdílení.
 perftools-description-local-build =
-    Pokud profilujete sestavení, které jste sami zkompilovali na tomto
-    počítači, přidejte do seznamu níže složku objdir tohoto sestavení,
+    Pokud profiluješ sestavení, které jsi sám zkompiloval na tomto
+    počítači, přidej do seznamu níže složku objdir tohoto sestavení,
     aby z ní bylo možné dohledat informace o symbolech.
 perftools-pick-local-build-directory = Vybrat složku sestavení
 perftools-range-interval-label = Interval vzorkování:
@@ -102,7 +102,7 @@ perftools-presets-networking-description = Předvolba pro zkoumání síťových
 perftools-presets-power-label = Spotřeba
 perftools-presets-power-description = Předvolba pro zkoumání chyb ve spotřebě energie v aplikaci { -brand-shorter-name } s nízkou režií.
 perftools-presets-debug-label = Ladění
-perftools-presets-debug-description = Předvolba pro ladění v aplikaci { -brand-shorter-name }. Vysoká režie, nepoužívejte pro práci s výkonem, ale k pochopení chování prohlížeče.
+perftools-presets-debug-description = Předvolba pro ladění v aplikaci { -brand-shorter-name }. Vysoká režie, nepoužívej pro práci s výkonem, ale k pochopení chování prohlížeče.
 perftools-presets-web-compat-label = Kompatibilita s webem
 perftools-presets-web-compat-description = Doporučená předvolba pro ladění problémů s kompatibilitou webových stránek, ne pro sledování výkonu.
 perftools-presets-custom-label = Vlastní

@@ -58,7 +58,8 @@ S
 plutil -lint "$P" "$A"/Contents/Resources/*.lproj/InfoPlist.strings
 touch "$A"
 
-[ -z "${PATCH:-}" ] || python3 "$HERE/flicken.py" "$A/Contents/Resources/browser/omni.ja" "$TOPSRC"
+[ -z "${PATCH:-}" ] || python3 "$HERE/flicken.py" "$A/Contents/Resources/browser/omni.ja" "$TOPSRC" $([ "$PATCH" != liste ] || echo "$HERE/nur.txt")
+python3 -I "$HERE/pruefe-sprachdateien.py" "$A/Contents/Resources/browser/omni.ja"
 xattr -cr "$A"
 find "$A" -type f -print0 | while IFS= read -r -d '' f; do
   m="$(dirname "$(dirname "$f")")/Info.plist"

@@ -983,7 +983,7 @@
 
       let focusableItems = [];
       for (let child of pinnedChildren) {
-        if (isTab(child)) {
+        if (isTab(child) && child.visible) {
           focusableItems.push(child);
         }
       }
@@ -991,6 +991,9 @@
         if (isTab(child) && child.visible) {
           focusableItems.push(child);
         } else if (isTabGroup(child)) {
+          if (child.inOtherSpace) {
+            continue;
+          }
           focusableItems.push(child.labelElement);
 
           let visibleTabsInGroup = child.tabs.filter(tab => tab.visible);
@@ -1026,7 +1029,7 @@
         if (
           !(
             (isTab(child) && child.visible) ||
-            isTabGroup(child) ||
+            (isTabGroup(child) && !child.inOtherSpace) ||
             isSplitViewWrapper(child)
           )
         ) {

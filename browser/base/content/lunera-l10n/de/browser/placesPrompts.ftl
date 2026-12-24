@@ -6,14 +6,14 @@ places-no-title = (kein Titel)
 places-load-js-data-url-error = Aus Sicherheitsgründen können „javascript:“- und „data:“-URLs nicht aus dem Verlaufsfenster oder der Seitenleiste geladen werden.
 places-bookmarks-backup-title = Dateiname der Lesezeichen-Sicherung
 places-bookmarks-restore-alert-title = Lesezeichen wiederherstellen
-places-bookmarks-restore-alert = Alle aktuellen Lesezeichen werden durch die Sicherung ersetzt. Sind Sie sicher?
+places-bookmarks-restore-alert = Alle aktuellen Lesezeichen werden durch die Sicherung ersetzt. Bist du sicher?
 places-bookmarks-restore-title = Lesezeichen-Sicherung auswählen
 places-bookmarks-restore-format-error = Nicht unterstützter Dateityp.
 places-bookmarks-restore-parse-error = Die Sicherungsdatei konnte nicht verarbeitet werden.
 places-bookmarks-import = Lesezeichen-Datei importieren
 places-bookmarks-export = Lesezeichen-Datei exportieren
 places-bookmarks-paste-error-title = Ungültige URL(s) gefunden
-places-bookmarks-paste-error-message-header = Folgende URL(s) konnten nicht zu Ihren Lesezeichen hinzugefügt werden. Überprüfen Sie die Schreibweise und fügen Sie sie erneut hinzu.
+places-bookmarks-paste-error-message-header = Folgende URL(s) konnten nicht zu deinen Lesezeichen hinzugefügt werden. Überprüfe die Schreibweise und füge sie erneut hinzu.
 
 ### en-US
 

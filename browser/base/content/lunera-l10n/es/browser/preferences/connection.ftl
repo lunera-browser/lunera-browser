@@ -61,7 +61,7 @@ connection-proxy-reload =
 connection-proxy-autologin-checkbox =
     .label = No pedir autenticación si la contraseña está guardada
     .accesskey = i
-    .tooltiptext = Esta opción le autentica de forma silenciosa en los proxies cuando tiene credenciales guardadas para ellos. Se le pedirán si la autenticación falla.
+    .tooltiptext = Esta opción te autentica de forma silenciosa en los proxies cuando tienes credenciales guardadas para ellos. Se te pedirán si la autenticación falla.
 connection-proxy-socks4-remote-dns =
     .label = DNS a través del proxy al usar SOCKS v4
     .accesskey = 4
@@ -74,7 +74,7 @@ connection-dns-over-https-url-item-default =
 connection-dns-over-https-url-custom =
     .label = Personalizado
     .accesskey = l
-    .tooltiptext = Escriba la URL que prefiera para resolver DNS sobre HTTPS
+    .tooltiptext = Escribe la URL que prefieras para resolver DNS sobre HTTPS
 
 ### en-US
 

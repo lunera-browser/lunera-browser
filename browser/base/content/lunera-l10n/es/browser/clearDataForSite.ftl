@@ -5,7 +5,7 @@
 clear-data-for-site-title = ¿Limpiar todos los datos de este sitio web?
 clear-data-for-site-list = Se limpiarán todos los datos de { $site }, incluidos:
 clear-data-for-site-browsing-history = Historial de navegación y descargas
-clear-data-for-site-cookies = Cookies y datos del sitio, lo que puede cerrar su sesión en él
+clear-data-for-site-cookies = Cookies y datos del sitio, lo que puede cerrar tu sesión en él
 clear-data-for-site-cache = Archivos y páginas en caché
 cclear-data-for-site-permissions = Permisos y preferencias
 clear-data-for-site-exceptions = No se borrarán los marcadores ni las contraseñas guardadas

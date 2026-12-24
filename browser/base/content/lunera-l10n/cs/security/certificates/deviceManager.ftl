@@ -34,7 +34,7 @@ devmgr-button-disable-fips =
     .accesskey = F
 load-device =
     .title = Načíst ovladač zařízení PKCS#11
-load-device-info = Zadejte informace o modulu, který chcete přidat.
+load-device-info = Zadej informace o modulu, který chceš přidat.
 load-device-modname =
     .value = Název modulu
     .accesskey = m
@@ -77,15 +77,15 @@ devinfo-label =
     .label = Štítek
 devinfo-serialnum =
     .label = Sériové číslo
-fips-nonempty-primary-password-required = Režim FIPS vyžaduje, abyste měli pro každé bezpečnostní zařízení nastavené hlavní heslo. Před zapnutím režimu FIPS heslo nastavte.
+fips-nonempty-primary-password-required = Režim FIPS vyžaduje, abys měl pro každé bezpečnostní zařízení nastavené hlavní heslo. Před zapnutím režimu FIPS heslo nastav.
 unable-to-toggle-fips = Režim FIPS bezpečnostního zařízení nelze změnit. Doporučujeme aplikaci ukončit a spustit znovu.
-load-pk11-module-file-picker-title = Vyberte ovladač zařízení PKCS#11 k načtení
+load-pk11-module-file-picker-title = Vyber ovladač zařízení PKCS#11 k načtení
 load-module-help-empty-module-name =
     .value = Název modulu nesmí být prázdný.
 load-module-help-root-certs-module-name =
     .value = ‘Root Certs‘ je vyhrazeno a nelze ho použít jako název modulu.
 add-module-failure = Modul nelze přidat
-del-module-warning = Opravdu chcete tento bezpečnostní modul smazat?
+del-module-warning = Opravdu chceš tento bezpečnostní modul smazat?
 del-module-error = Modul nelze smazat
 
 ### en-US

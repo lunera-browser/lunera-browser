@@ -17,8 +17,8 @@ profile-selection-rename-button =
 profile-selection-delete-button =
     .label = Supprimer le profil…
     .accesskey = S
-profile-selection-conflict-message = Une autre copie de { -brand-product-name } a modifié les profils. Vous devez redémarrer { -brand-short-name } avant d’effectuer d’autres modifications.
-profile-manager-description = { -brand-short-name } conserve les informations sur vos paramètres, préférences et autres éléments utilisateur dans votre profil.
+profile-selection-conflict-message = Une autre copie de { -brand-product-name } a modifié les profils. Tu dois redémarrer { -brand-short-name } avant d’effectuer d’autres modifications.
+profile-manager-description = { -brand-short-name } conserve les informations sur tes paramètres, préférences et autres éléments utilisateur dans ton profil.
 profile-manager-work-offline =
     .label = Travailler hors connexion
     .accesskey = o
@@ -26,7 +26,7 @@ profile-manager-use-selected =
     .label = Utiliser le profil sélectionné sans demander au démarrage
     .accesskey = U
 profile-has-selectable-profiles-title = Impossible de supprimer un profil lié à d’autres profils
-profile-has-selectable-profiles-message = Pour supprimer ce profil, ouvrez-le et sélectionnez « Gérer les profils » dans la section des profils du menu de { -brand-short-name }. Après avoir supprimé les profils supplémentaires que vous y avez créés, vous pouvez revenir à about:profiles et supprimer ce profil.
+profile-has-selectable-profiles-message = Pour supprimer ce profil, ouvre-le et sélectionne « Gérer les profils » dans la section des profils du menu de { -brand-short-name }. Après avoir supprimé les profils supplémentaires que tu y as créés, tu peux revenir à about:profiles et supprimer ce profil.
 
 ### en-US
 

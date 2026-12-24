@@ -4,7 +4,7 @@
 
 site-data-settings-window =
     .title = Administrar cookies y datos del sitio
-site-data-settings-description = Los siguientes sitios web almacenan cookies y datos en su equipo. { -brand-short-name } conserva los datos de los sitios con almacenamiento persistente hasta que usted los elimine y borra los de los sitios sin almacenamiento persistente cuando se necesita espacio.
+site-data-settings-description = Los siguientes sitios web almacenan cookies y datos en tu equipo. { -brand-short-name } conserva los datos de los sitios con almacenamiento persistente hasta que los elimines y borra los de los sitios sin almacenamiento persistente cuando se necesita espacio.
 site-data-search-textbox =
     .placeholder = Buscar sitios web
     .accesskey = B
@@ -33,8 +33,8 @@ site-data-removing-dialog =
     .title = { site-data-removing-header }
     .buttonlabelaccept = Eliminar
 site-data-removing-header = Eliminando cookies y datos del sitio
-site-data-removing-desc = Al eliminar las cookies y los datos del sitio es posible que se cierren sus sesiones en sitios web. ¿Seguro que quiere hacer los cambios?
-site-data-removing-single-desc = Al eliminar las cookies y los datos del sitio es posible que se cierren sus sesiones en sitios web. ¿Seguro que quiere eliminar las cookies y los datos de <strong>{ $baseDomain }</strong>?
+site-data-removing-desc = Al eliminar las cookies y los datos del sitio es posible que se cierren tus sesiones en sitios web. ¿Seguro que quieres hacer los cambios?
+site-data-removing-single-desc = Al eliminar las cookies y los datos del sitio es posible que se cierren tus sesiones en sitios web. ¿Seguro que quieres eliminar las cookies y los datos de <strong>{ $baseDomain }</strong>?
 site-data-removing-table = Se eliminarán las cookies y los datos de los siguientes sitios web
 
 ### en-US

@@ -9,9 +9,9 @@ start-troubleshoot-mode =
     .label = Ouvrir
 refresh-profile =
     .label = Réparer { -brand-short-name }
-troubleshoot-mode-description = Utilisez ce mode spécial de { -brand-short-name } pour diagnostiquer les problèmes. Vos extensions et personnalisations seront temporairement désactivées.
-skip-troubleshoot-refresh-profile = Vous pouvez aussi ignorer le dépannage et réparer { -brand-short-name }.
-auto-safe-mode-description = { -brand-short-name } s’est fermé de façon inattendue au démarrage. Cela peut être dû à des modules ou à d’autres problèmes. Vous pouvez essayer de résoudre le problème avec le mode sans échec.
+troubleshoot-mode-description = Utilise ce mode spécial de { -brand-short-name } pour diagnostiquer les problèmes. Tes extensions et personnalisations seront temporairement désactivées.
+skip-troubleshoot-refresh-profile = Tu peux aussi ignorer le dépannage et réparer { -brand-short-name }.
+auto-safe-mode-description = { -brand-short-name } s’est fermé de façon inattendue au démarrage. Cela peut être dû à des modules ou à d’autres problèmes. Tu peux essayer de résoudre le problème avec le mode sans échec.
 
 ### en-US
 

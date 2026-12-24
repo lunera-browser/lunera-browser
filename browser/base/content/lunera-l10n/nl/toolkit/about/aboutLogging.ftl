@@ -62,7 +62,7 @@ about-logging-configuration-url-ignored = Configuratie-URL genegeerd
 about-logging-file-and-profiler-override = Kan niet tegelijk bestandsuitvoer afdwingen en profileropties overschrijven
 about-logging-unknown-error = Er is een fout opgetreden: { $errorText }
 about-logging-configured-via-url = Optie ingesteld via URL
-about-logging-upload-question = De profielgegevens zijn vastgelegd. Wilt u ze opslaan of uploaden?
+about-logging-upload-question = De profielgegevens zijn vastgelegd. Wil je ze opslaan of uploaden?
 about-logging-save-button = Opslaan
 about-logging-upload-button = Uploaden
 about-logging-saved = Opgeslagen in { $path }
@@ -78,7 +78,7 @@ about-logging-no-uploaded-profiles = Er zijn nog geen profielen geüpload.
 about-logging-delete-uploaded-profile = Verwijderen
 about-logging-view-uploaded-profile = Profiel bekijken
 about-logging-delete-profile-confirm-title = Profiel verwijderen
-about-logging-delete-profile-confirm = Weet u zeker dat u het profiel ‘{ $profileName }’ wilt verwijderen? Dit kan niet ongedaan worden gemaakt.
+about-logging-delete-profile-confirm = Weet je zeker dat je het profiel ‘{ $profileName }’ wilt verwijderen? Dit kan niet ongedaan worden gemaakt.
 about-logging-deleting-profile = Verwijderen…
 
 ### en-US

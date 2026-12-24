@@ -11,10 +11,10 @@ account-verify = { $email } verifiëren
 account-send-to-all-devices-titlecase = Naar alle apparaten verzenden
 account-manage-devices-titlecase = Apparaten beheren…
 account-send-tab-to-device-verify-status = Account niet geverifieerd
-account-send-tab-to-device-verify2 = Uw account verifiëren
+account-send-tab-to-device-verify2 = Je account verifiëren
 account-connection-connected-with = Deze computer is nu verbonden met { $deviceName }.
 account-connection-connected-with-noname = Deze computer is nu verbonden met een nieuw apparaat.
-account-connection-connected = U bent aangemeld
+account-connection-connected = Je bent aangemeld
 account-connection-disconnected = Deze computer is losgekoppeld.
 account-single-tab-arriving-title = Tabblad ontvangen
 account-single-tab-arriving-from-device-title = Tabblad van { $deviceName }
@@ -26,8 +26,8 @@ account-multiple-tabs-arriving-from-single-device =
     }
 account-multiple-tabs-arriving-from-multiple-devices =
     { $tabCount ->
-        [one] { $tabCount } tabblad is binnengekomen van uw verbonden apparaten
-       *[other] { $tabCount } tabbladen zijn binnengekomen van uw verbonden apparaten
+        [one] { $tabCount } tabblad is binnengekomen van je verbonden apparaten
+       *[other] { $tabCount } tabbladen zijn binnengekomen van je verbonden apparaten
     }
 account-multiple-tabs-arriving-from-unknown-device =
     { $tabCount ->

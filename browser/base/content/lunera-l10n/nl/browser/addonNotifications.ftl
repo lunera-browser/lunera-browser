@@ -2,11 +2,11 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-xpinstall-prompt = { -brand-short-name } heeft voorkomen dat deze website u vraagt om software op uw computer te installeren.
+xpinstall-prompt = { -brand-short-name } heeft voorkomen dat deze website je vraagt om software op je computer te installeren.
 xpinstall-prompt-header = { $host } toestaan om een add-on te installeren?
-xpinstall-prompt-message = U probeert een add-on van { $host } te installeren. Zorg dat u deze website vertrouwt voordat u doorgaat.
+xpinstall-prompt-message = Je probeert een add-on van { $host } te installeren. Zorg dat je deze website vertrouwt voordat je doorgaat.
 xpinstall-prompt-header-unknown = Een onbekende website toestaan om een add-on te installeren?
-xpinstall-prompt-message-unknown = U probeert een add-on van een onbekende website te installeren. Zorg dat u deze website vertrouwt voordat u doorgaat.
+xpinstall-prompt-message-unknown = Je probeert een add-on van een onbekende website te installeren. Zorg dat je deze website vertrouwt voordat je doorgaat.
 xpinstall-prompt-dont-allow =
     .label = Niet toestaan
     .accesskey = N
@@ -19,17 +19,17 @@ xpinstall-prompt-never-allow-and-report =
 xpinstall-prompt-install =
     .label = Doorgaan naar installatie
     .accesskey = D
-site-permission-install-first-prompt-midi-header = Deze website vraagt toegang tot uw MIDI-apparaten (Musical Instrument Digital Interface). Toegang tot apparaten kan worden ingeschakeld door een add-on te installeren.
-site-permission-install-first-prompt-midi-message = Deze toegang is niet gegarandeerd veilig. Ga alleen door als u deze website vertrouwt.
-site-permission-install-first-prompt-serial-header = Deze website vraagt toegang tot uw seriële apparaten. Toegang tot apparaten kan worden ingeschakeld door een add-on te installeren.
-site-permission-install-first-prompt-serial-message = Deze toegang is niet gegarandeerd veilig. Ga alleen door als u deze website vertrouwt.
-xpinstall-disabled-by-policy = Software-installatie is uitgeschakeld door uw organisatie.
+site-permission-install-first-prompt-midi-header = Deze website vraagt toegang tot je MIDI-apparaten (Musical Instrument Digital Interface). Toegang tot apparaten kan worden ingeschakeld door een add-on te installeren.
+site-permission-install-first-prompt-midi-message = Deze toegang is niet gegarandeerd veilig. Ga alleen door als je deze website vertrouwt.
+site-permission-install-first-prompt-serial-header = Deze website vraagt toegang tot je seriële apparaten. Toegang tot apparaten kan worden ingeschakeld door een add-on te installeren.
+site-permission-install-first-prompt-serial-message = Deze toegang is niet gegarandeerd veilig. Ga alleen door als je deze website vertrouwt.
+xpinstall-disabled-by-policy = Software-installatie is uitgeschakeld door je organisatie.
 xpinstall-disabled = Software-installatie is momenteel uitgeschakeld. Klik op Inschakelen en probeer het opnieuw.
 xpinstall-disabled-button =
     .label = Inschakelen
     .accesskey = n
-addon-installation-blocked-by-policy = { $addonName } ({ $addonId }) is geblokkeerd door uw organisatie.
-addon-install-domain-blocked-by-policy = Uw organisatie heeft voorkomen dat deze website u vraagt om software op uw computer te installeren.
+addon-installation-blocked-by-policy = { $addonName } ({ $addonId }) is geblokkeerd door je organisatie.
+addon-install-domain-blocked-by-policy = Je organisatie heeft voorkomen dat deze website je vraagt om software op je computer te installeren.
 addon-install-full-screen-blocked = Installatie van add-ons is niet toegestaan in of vlak voor de modus Volledig scherm.
 webext-perms-sideload-menu-item = { $addonName } toegevoegd aan { -brand-short-name }
 webext-perms-update-menu-item = { $addonName } vereist nieuwe toestemmingen
@@ -37,7 +37,7 @@ webext-imported-addons = Installatie van in { -brand-short-name } geïmporteerde
 addon-removal-title = { $name } verwijderen?
 addon-removal-button = Verwijderen
 addon-removal-abuse-report-checkbox = Deze extensie melden bij { -vendor-short-name }
-addon-mlmodel-removal-body = Als u de functies of extensies gebruikt die dit model gebruiken, wordt het opnieuw toegevoegd.
+addon-mlmodel-removal-body = Als je de functies of extensies gebruikt die dit model gebruiken, wordt het opnieuw toegevoegd.
 addon-downloading-and-verifying =
     { $addonCount ->
         [1] Add-on downloaden en verifiëren…
@@ -80,7 +80,7 @@ addon-local-install-no-addon-name-error-file-access = De add-on kan niet worden 
 addon-install-error-incompatible = { $addonName } kan niet worden geïnstalleerd, omdat deze niet compatibel is met { -brand-short-name } { $appVersion }.
 addon-install-error-hard-blocked = { $addonName } schendt het add-onbeleid en kan niet op { -brand-short-name } worden geïnstalleerd.
 addon-install-error-soft-blocked2 = { $addonName } is beperkt en kan niet op { -brand-short-name } worden geïnstalleerd.
-addon-install-error-admin-install-only = U kunt { $addonName } niet als eindgebruiker installeren; dit kan alleen door een organisatie via bedrijfsbeleid.
+addon-install-error-admin-install-only = Je kunt { $addonName } niet als eindgebruiker installeren; dit kan alleen door een organisatie via bedrijfsbeleid.
 
 ### en-US
 

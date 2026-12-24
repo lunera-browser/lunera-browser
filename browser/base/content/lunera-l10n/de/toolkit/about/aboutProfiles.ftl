@@ -3,14 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 profiles-title = Über Profile
-profiles-subtitle = Diese Seite hilft Ihnen bei der Verwaltung Ihrer Profile. Jedes Profil ist eine eigene Welt mit eigenem Verlauf sowie eigenen Lesezeichen, Einstellungen und Add-ons.
+profiles-subtitle = Diese Seite hilft dir bei der Verwaltung deiner Profile. Jedes Profil ist eine eigene Welt mit eigenem Verlauf sowie eigenen Lesezeichen, Einstellungen und Add-ons.
 profiles-create = Neues Profil erstellen
 profiles-restart-title = Neu starten
 profiles-restart-in-safe-mode = Mit deaktivierten Add-ons neu starten…
 profiles-restart-normal = Normal neu starten…
-profiles-conflict = Eine andere Kopie von { -brand-product-name } hat Änderungen an Profilen vorgenommen. Sie müssen { -brand-short-name } neu starten, bevor Sie weitere Änderungen vornehmen.
+profiles-conflict = Eine andere Kopie von { -brand-product-name } hat Änderungen an Profilen vorgenommen. Du musst { -brand-short-name } neu starten, bevor du weitere Änderungen vornimmst.
 profiles-flush-fail-title = Änderungen nicht gespeichert
-profiles-flush-failed = Ein unerwarteter Fehler hat das Speichern Ihrer Änderungen verhindert.
+profiles-flush-failed = Ein unerwarteter Fehler hat das Speichern deiner Änderungen verhindert.
 profiles-flush-restart-button = { -brand-short-name } neu starten
 profiles-name = Profil: { $name }
 profiles-is-default = Standardprofil
@@ -34,8 +34,8 @@ profiles-invalid-profile-name = Der Profilname „{ $name }“ ist nicht erlaubt
 profiles-delete-profile-title = Profil löschen
 profiles-delete-profile-confirm =
     Das Löschen eines Profils entfernt es aus der Liste der verfügbaren Profile und kann nicht rückgängig gemacht werden.
-    Sie können auch die Dateien mit den Profildaten löschen, einschließlich Ihrer Einstellungen, Zertifikate und anderer Benutzerdaten. Dabei wird der Ordner „{ $dir }“ gelöscht, was nicht rückgängig gemacht werden kann.
-    Möchten Sie die Dateien mit den Profildaten löschen?
+    Du kannst auch die Dateien mit den Profildaten löschen, einschließlich deiner Einstellungen, Zertifikate und anderer Benutzerdaten. Dabei wird der Ordner „{ $dir }“ gelöscht, was nicht rückgängig gemacht werden kann.
+    Möchtest du die Dateien mit den Profildaten löschen?
 profiles-delete-files = Dateien löschen
 profiles-dont-delete-files = Dateien nicht löschen
 profiles-delete-profile-failed-title = Fehler

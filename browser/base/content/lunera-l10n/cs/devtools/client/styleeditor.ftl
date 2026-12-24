@@ -22,7 +22,7 @@ styleeditor-options-button =
     .tooltiptext = Možnosti editoru stylů
 styleeditor-at-rules = At-pravidla
 styleeditor-no-stylesheet = Tato stránka nemá žádný list stylů.
-styleeditor-no-stylesheet-tip = Možná chcete <a data-l10n-name="append-new-stylesheet">připojit nový list stylů</a>?
+styleeditor-no-stylesheet-tip = Možná chceš <a data-l10n-name="append-new-stylesheet">připojit nový list stylů</a>?
 styleeditor-open-link-new-tab =
     .label = Otevřít odkaz v novém panelu
 styleeditor-copy-url =

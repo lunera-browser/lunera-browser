@@ -34,7 +34,7 @@ devmgr-button-disable-fips =
     .accesskey = F
 load-device =
     .title = Cargar controlador de dispositivo PKCS#11
-load-device-info = Introduzca la información del módulo que quiere añadir.
+load-device-info = Introduce la información del módulo que quieres añadir.
 load-device-modname =
     .value = Nombre del módulo
     .accesskey = M
@@ -77,15 +77,15 @@ devinfo-label =
     .label = Etiqueta
 devinfo-serialnum =
     .label = Número de serie
-fips-nonempty-primary-password-required = El modo FIPS requiere que haya una contraseña maestra definida en cada dispositivo de seguridad. Defina la contraseña antes de activar el modo FIPS.
+fips-nonempty-primary-password-required = El modo FIPS requiere que haya una contraseña maestra definida en cada dispositivo de seguridad. Define la contraseña antes de activar el modo FIPS.
 unable-to-toggle-fips = No se ha podido cambiar el modo FIPS del dispositivo de seguridad. Se recomienda cerrar y reiniciar esta aplicación.
-load-pk11-module-file-picker-title = Elija el controlador de dispositivo PKCS#11 que quiere cargar
+load-pk11-module-file-picker-title = Elige el controlador de dispositivo PKCS#11 que quieres cargar
 load-module-help-empty-module-name =
     .value = El nombre del módulo no puede estar vacío.
 load-module-help-root-certs-module-name =
     .value = ‘Root Certs‘ está reservado y no se puede usar como nombre del módulo.
 add-module-failure = No se ha podido añadir el módulo
-del-module-warning = ¿Seguro que quiere eliminar este módulo de seguridad?
+del-module-warning = ¿Seguro que quieres eliminar este módulo de seguridad?
 del-module-error = No se ha podido eliminar el módulo
 
 ### en-US

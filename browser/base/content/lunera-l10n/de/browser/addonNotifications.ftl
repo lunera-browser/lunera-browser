@@ -2,11 +2,11 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-xpinstall-prompt = { -brand-short-name } hat diese Website daran gehindert, Sie zur Installation von Software auf Ihrem Computer aufzufordern.
+xpinstall-prompt = { -brand-short-name } hat diese Website daran gehindert, dich zur Installation von Software auf deinem Computer aufzufordern.
 xpinstall-prompt-header = { $host } die Installation eines Add-ons erlauben?
-xpinstall-prompt-message = Sie möchten ein Add-on von { $host } installieren. Fahren Sie nur fort, wenn Sie dieser Website vertrauen.
+xpinstall-prompt-message = Du möchtest ein Add-on von { $host } installieren. Fahre nur fort, wenn du dieser Website vertraust.
 xpinstall-prompt-header-unknown = Einer unbekannten Website die Installation eines Add-ons erlauben?
-xpinstall-prompt-message-unknown = Sie möchten ein Add-on von einer unbekannten Website installieren. Fahren Sie nur fort, wenn Sie dieser Website vertrauen.
+xpinstall-prompt-message-unknown = Du möchtest ein Add-on von einer unbekannten Website installieren. Fahre nur fort, wenn du dieser Website vertraust.
 xpinstall-prompt-dont-allow =
     .label = Nicht erlauben
     .accesskey = N
@@ -19,17 +19,17 @@ xpinstall-prompt-never-allow-and-report =
 xpinstall-prompt-install =
     .label = Weiter zur Installation
     .accesskey = W
-site-permission-install-first-prompt-midi-header = Diese Website möchte auf Ihre MIDI-Geräte (Musical Instrument Digital Interface) zugreifen. Der Gerätezugriff kann durch Installation eines Add-ons ermöglicht werden.
-site-permission-install-first-prompt-midi-message = Dieser Zugriff ist nicht garantiert sicher. Fahren Sie nur fort, wenn Sie dieser Website vertrauen.
-site-permission-install-first-prompt-serial-header = Diese Website möchte auf Ihre seriellen Geräte zugreifen. Der Gerätezugriff kann durch Installation eines Add-ons ermöglicht werden.
-site-permission-install-first-prompt-serial-message = Dieser Zugriff ist nicht garantiert sicher. Fahren Sie nur fort, wenn Sie dieser Website vertrauen.
-xpinstall-disabled-by-policy = Die Installation von Software wurde von Ihrer Organisation deaktiviert.
-xpinstall-disabled = Die Installation von Software ist derzeit deaktiviert. Klicken Sie auf „Aktivieren“ und versuchen Sie es erneut.
+site-permission-install-first-prompt-midi-header = Diese Website möchte auf deine MIDI-Geräte (Musical Instrument Digital Interface) zugreifen. Der Gerätezugriff kann durch Installation eines Add-ons ermöglicht werden.
+site-permission-install-first-prompt-midi-message = Dieser Zugriff ist nicht garantiert sicher. Fahre nur fort, wenn du dieser Website vertraust.
+site-permission-install-first-prompt-serial-header = Diese Website möchte auf deine seriellen Geräte zugreifen. Der Gerätezugriff kann durch Installation eines Add-ons ermöglicht werden.
+site-permission-install-first-prompt-serial-message = Dieser Zugriff ist nicht garantiert sicher. Fahre nur fort, wenn du dieser Website vertraust.
+xpinstall-disabled-by-policy = Die Installation von Software wurde von deiner Organisation deaktiviert.
+xpinstall-disabled = Die Installation von Software ist derzeit deaktiviert. Klicke auf „Aktivieren“ und versuche es erneut.
 xpinstall-disabled-button =
     .label = Aktivieren
     .accesskey = A
-addon-installation-blocked-by-policy = { $addonName } ({ $addonId }) wird von Ihrer Organisation blockiert.
-addon-install-domain-blocked-by-policy = Ihre Organisation hat diese Website daran gehindert, Sie zur Installation von Software auf Ihrem Computer aufzufordern.
+addon-installation-blocked-by-policy = { $addonName } ({ $addonId }) wird von deiner Organisation blockiert.
+addon-install-domain-blocked-by-policy = Deine Organisation hat diese Website daran gehindert, dich zur Installation von Software auf deinem Computer aufzufordern.
 addon-install-full-screen-blocked = Im Vollbildmodus oder kurz vor dem Wechsel in den Vollbildmodus können keine Add-ons installiert werden.
 webext-perms-sideload-menu-item = { $addonName } zu { -brand-short-name } hinzugefügt
 webext-perms-update-menu-item = { $addonName } erfordert neue Berechtigungen
@@ -37,7 +37,7 @@ webext-imported-addons = Installation der in { -brand-short-name } importierten 
 addon-removal-title = { $name } entfernen?
 addon-removal-button = Entfernen
 addon-removal-abuse-report-checkbox = Diese Erweiterung an { -vendor-short-name } melden
-addon-mlmodel-removal-body = Wenn Sie die Funktionen oder Erweiterungen verwenden, die dieses Modell nutzen, wird es erneut hinzugefügt.
+addon-mlmodel-removal-body = Wenn du die Funktionen oder Erweiterungen verwendest, die dieses Modell nutzen, wird es erneut hinzugefügt.
 addon-downloading-and-verifying =
     { $addonCount ->
         [1] Add-on wird heruntergeladen und überprüft…
@@ -80,7 +80,7 @@ addon-local-install-no-addon-name-error-file-access = Das Add-on konnte nicht in
 addon-install-error-incompatible = { $addonName } konnte nicht installiert werden, da es nicht mit { -brand-short-name } { $appVersion } kompatibel ist.
 addon-install-error-hard-blocked = { $addonName } verstößt gegen die Add-on-Richtlinien und kann nicht in { -brand-short-name } installiert werden.
 addon-install-error-soft-blocked2 = { $addonName } ist eingeschränkt und kann nicht in { -brand-short-name } installiert werden.
-addon-install-error-admin-install-only = Sie können { $addonName } nicht als Endbenutzer installieren. Es kann nur von einer Organisation über Unternehmensrichtlinien installiert werden.
+addon-install-error-admin-install-only = Du kannst { $addonName } nicht als Endbenutzer installieren. Es kann nur von einer Organisation über Unternehmensrichtlinien installiert werden.
 
 ### en-US
 

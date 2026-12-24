@@ -5,14 +5,14 @@
 clear-site-data-window2 =
     .title = Daten löschen
     .style = min-width: 35em
-clear-site-data-description = Wenn Sie alle von { -brand-short-name } gespeicherten Cookies und Website-Daten löschen, werden Sie möglicherweise von Websites abgemeldet und Offline-Webinhalte entfernt. Das Leeren des Caches hat keinen Einfluss auf Ihre Anmeldungen.
+clear-site-data-description = Wenn du alle von { -brand-short-name } gespeicherten Cookies und Website-Daten löschst, wirst du möglicherweise von Websites abgemeldet und Offline-Webinhalte werden entfernt. Das Leeren des Caches hat keinen Einfluss auf deine Anmeldungen.
 clear-site-data-cookies-with-data =
     .label = Cookies und Website-Daten ({ $amount } { $unit })
     .accesskey = C
 clear-site-data-cookies-empty =
     .label = Cookies und Website-Daten
     .accesskey = C
-clear-site-data-cookies-info = Durch das Löschen werden Sie möglicherweise von Websites abgemeldet
+clear-site-data-cookies-info = Durch das Löschen wirst du möglicherweise von Websites abgemeldet
 clear-site-data-cache-with-data =
     .label = Zwischengespeicherte Webinhalte ({ $amount } { $unit })
     .accesskey = Z

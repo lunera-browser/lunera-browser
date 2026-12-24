@@ -5,8 +5,8 @@
 refresh-profile-dialog-title = Obnovit aplikaci { -brand-short-name } do výchozího nastavení?
 refresh-profile-dialog-button =
     .label = Obnovit { -brand-short-name }
-refresh-profile-dialog-description = Začněte znovu a vyřešte problémy s výkonem. Tím se odeberou vaše rozšíření a přizpůsobení. O důležité údaje, jako jsou záložky a hesla, nepřijdete.
-refresh-profile = Osvěžte aplikaci { -brand-short-name }
+refresh-profile-dialog-description = Začni znovu a vyřeš problémy s výkonem. Tím se odeberou tvoje rozšíření a přizpůsobení. O důležité údaje, jako jsou záložky a hesla, nepřijdeš.
+refresh-profile = Osvěž aplikaci { -brand-short-name }
 refresh-profile-button = Obnovit { -brand-short-name }…
 refresh-profile-learn-more = Zjistit více
 refresh-profile-progress =

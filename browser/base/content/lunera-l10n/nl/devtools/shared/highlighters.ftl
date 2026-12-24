@@ -13,7 +13,7 @@ remote-node-picker-notice = Knooppuntkiezer van ontwikkelhulpmiddelen ingeschake
 remote-node-picker-notice-action-desktop = Klik op een element om het in de inspector te selecteren
 remote-node-picker-notice-action-touch = Tik op een element om het in de inspector te selecteren
 remote-node-picker-notice-hide-button = Verbergen
-simple-highlighters-message = Als prefers-reduced-motion is ingeschakeld, kunt u in het instellingenpaneel een eenvoudigere markering inschakelen om flikkerende kleuren te voorkomen.
+simple-highlighters-message = Als prefers-reduced-motion is ingeschakeld, kun je in het instellingenpaneel een eenvoudigere markering inschakelen om flikkerende kleuren te voorkomen.
 simple-highlighters-settings-button = Instellingen openen
 
 ### en-US

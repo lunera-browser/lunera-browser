@@ -36,7 +36,7 @@ browser-languages-select-language =
     .placeholder = Selecteer een taal om toe te voegen…
 browser-languages-installed-label = Geïnstalleerde talen
 browser-languages-available-label = Beschikbare talen
-browser-languages-error = { -brand-short-name } kan uw talen nu niet bijwerken. Controleer of u verbonden bent met internet of probeer het opnieuw.
+browser-languages-error = { -brand-short-name } kan je talen nu niet bijwerken. Controleer of je verbonden bent met internet of probeer het opnieuw.
 
 ### en-US
 

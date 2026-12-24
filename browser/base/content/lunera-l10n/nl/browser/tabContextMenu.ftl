@@ -126,7 +126,7 @@ tab-context-send-to-device =
         }
     .accesskey = n
 tab-context-send-to-device2 =
-    .label = Naar uw apparaten verzenden
+    .label = Naar je apparaten verzenden
     .accesskey = n
 tab-context-send-to-mobile =
     .label =

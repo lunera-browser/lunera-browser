@@ -5,7 +5,7 @@
 perftools-intro-title = Paramètres du profileur
 perftools-intro-description =
     Les enregistrements ouvrent profiler.firefox.com dans un nouvel onglet. Toutes les données
-    sont stockées localement, mais vous pouvez choisir de les envoyer pour les partager.
+    sont stockées localement, mais tu peux choisir de les envoyer pour les partager.
 perftools-heading-settings = Paramètres complets
 perftools-heading-buffer = Paramètres du tampon
 perftools-heading-features = Fonctionnalités
@@ -17,10 +17,10 @@ perftools-heading-threads-jvm = Fils d’exécution JVM
 perftools-heading-local-build = Compilation locale
 perftools-description-intro =
     Les enregistrements ouvrent <a>profiler.firefox.com</a> dans un nouvel onglet. Toutes les données
-    sont stockées localement, mais vous pouvez choisir de les envoyer pour les partager.
+    sont stockées localement, mais tu peux choisir de les envoyer pour les partager.
 perftools-description-local-build =
-    Si vous profilez une version que vous avez compilée vous-même sur cette
-    machine, ajoutez le dossier objdir de votre compilation à la liste ci-dessous
+    Si tu profiles une version que tu as compilée toi-même sur cette
+    machine, ajoute le dossier objdir de ta compilation à la liste ci-dessous
     afin qu’il puisse être utilisé pour rechercher les informations de symboles.
 perftools-pick-local-build-directory = Choisir le dossier de compilation
 perftools-range-interval-label = Intervalle d’échantillonnage :
@@ -111,7 +111,7 @@ perftools-presets-networking-description = Préréglage pour analyser les bogues
 perftools-presets-power-label = Énergie
 perftools-presets-power-description = Préréglage pour analyser les bogues de consommation d’énergie dans { -brand-shorter-name }, avec une faible surcharge.
 perftools-presets-debug-label = Débogage
-perftools-presets-debug-description = Préréglage pour le débogage dans { -brand-shorter-name }. Surcharge élevée : ne l’utilisez pas pour l’analyse des performances, mais pour comprendre le comportement du navigateur.
+perftools-presets-debug-description = Préréglage pour le débogage dans { -brand-shorter-name }. Surcharge élevée : ne l’utilise pas pour l’analyse des performances, mais pour comprendre le comportement du navigateur.
 perftools-presets-web-compat-label = Compatibilité web
 perftools-presets-web-compat-description = Préréglage recommandé pour déboguer les problèmes de compatibilité des sites web plutôt que pour suivre les performances.
 perftools-presets-custom-label = Personnalisé

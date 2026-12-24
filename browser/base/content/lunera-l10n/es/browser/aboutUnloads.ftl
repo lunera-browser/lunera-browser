@@ -9,10 +9,10 @@ about-unloads-intro =
     cuando queda poca disponible en el sistema. La siguiente pestaña que se
     descarga se elige según varios atributos. Esta página muestra cómo
     { -brand-short-name } prioriza las pestañas y cuál se descargará cuando
-    se active la descarga. Puede activarla manualmente haciendo clic en el
+    se active la descarga. Puedes activarla manualmente haciendo clic en el
     botón <em>Descargar</em> de abajo.
 about-unloads-learn-more =
-    Consulte <a data-l10n-name="doc-link">Descarga de pestañas</a> para saber más
+    Consulta <a data-l10n-name="doc-link">Descarga de pestañas</a> para saber más
     sobre la función y esta página.
 about-unloads-last-updated = Última actualización: { DATETIME($date, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hour12: "false") }
 about-unloads-button-unload = Descargar

@@ -14,9 +14,9 @@ panic-button-2hr =
 panic-button-day =
     .label = 24 hodin
 panic-button-action-desc = Pokračováním:
-panic-button-delete-cookies = Smažete nedávné <strong>cookies</strong>
-panic-button-delete-history = Smažete nedávnou <strong>historii</strong>
-panic-button-delete-tabs-and-windows = Zavřete všechny <strong>panely</strong> a <strong>okna</strong>
+panic-button-delete-cookies = Smažeš nedávné <strong>cookies</strong>
+panic-button-delete-history = Smažeš nedávnou <strong>historii</strong>
+panic-button-delete-tabs-and-windows = Zavřeš všechny <strong>panely</strong> a <strong>okna</strong>
 
 ### en-US
 

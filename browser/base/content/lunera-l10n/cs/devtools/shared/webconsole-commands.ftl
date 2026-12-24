@@ -8,7 +8,7 @@ webconsole-commands-usage-block =
     Začne blokovat síťové požadavky
     
       Přijímá jen jeden argument URL_STRING, řetězec bez uvozovek, podle kterého se zablokují všechny požadavky, jejichž URL tento řetězec obsahuje.
-      Zrušíte to pomocí :unblock nebo v postranním panelu blokování požadavků v nástroji Síť.
+      Zrušíš to pomocí :unblock nebo v postranním panelu blokování požadavků v nástroji Síť.
 webconsole-commands-usage-unblock =
     :unblock URL_STRING
     

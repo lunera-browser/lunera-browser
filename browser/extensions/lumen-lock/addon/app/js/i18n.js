@@ -9,6 +9,7 @@ import * as NL from './lang-nl.js';
 import * as JA from './lang-ja.js';
 import { DIALECTS } from './lang-dialects.js';
 import { CODES as IMPORT_CODES, IMPORT_ROWS } from './lang-import.js';
+import { CODES as VAULT_CODES, VAULT_ROWS } from './lang-vault.js';
 
 // Weitere Sprachen: je eine Datei, Reihenfolge wie ROWS (T) bzw. PATTERN_ROWS (P)
 const EXTRA = { ru: RU, zh: ZH, nl: NL, ja: JA };
@@ -65,12 +66,12 @@ const HANDOFF = {
   'Lunera Vault antwortet nicht.': { en: 'Lunera Vault is not responding.' },
   'Zum Speichern bitte Lunera Vault öffnen.': { en: 'Open Lunera Vault to save.' },
   'Lunera-Daten konnten gerade nicht gelesen werden – es wurde nichts verändert.': { en: 'Lunera data could not be read right now, nothing was changed.' },
-  'Lese Daten …': { en: 'Reading data …' },
-  'Die Lunera-Daten sind weiterhin nicht lesbar.': { en: 'The Lunera data is still not readable.' },
+  'Lese Daten …': { en: 'Reading data …', es: 'Leyendo datos …', fr: 'Lecture des données …', it: 'Lettura dei dati …', pt: 'A ler os dados …', tr: 'Veriler okunuyor …', pl: 'Odczytywanie danych …' },
+  'Die Lunera-Daten sind weiterhin nicht lesbar.': { en: 'The Lunera data is still not readable.', es: 'Los datos de Lunera siguen sin poder leerse.', fr: 'Les données de Lunera restent illisibles.', it: 'I dati di Lunera non sono ancora leggibili.', pt: 'Os dados do Lunera continuam ilegíveis.', tr: 'Lunera verileri hâlâ okunamıyor.', pl: 'Danych Lunera nadal nie można odczytać.' },
   'Der Ordner mit den Sicherungen ließ sich nicht öffnen.': { en: 'The folder with the backups could not be opened.' },
   'Sicherungen anzeigen': { en: 'Show backups' },
-  'Deine Lunera-Daten konnten nicht gelesen werden.': { en: 'Your Lunera data could not be read.' },
-  'Es wurde nichts verändert. Die Datei ist vermutlich gerade gesperrt (z. B. durch einen Virenscanner oder eine andere Lunera-App). Bitte versuche es gleich noch einmal.': { en: 'Nothing was changed. The file is probably locked right now (e.g. by a virus scanner or another Lunera app). Please try again in a moment.' },
+  'Deine Lunera-Daten konnten nicht gelesen werden.': { en: 'Your Lunera data could not be read.', es: 'No se pudieron leer tus datos de Lunera.', fr: 'Tes données Lunera n’ont pas pu être lues.', it: 'Impossibile leggere i tuoi dati di Lunera.', pt: 'Não foi possível ler os teus dados do Lunera.', tr: 'Lunera verilerin okunamadı.', pl: 'Nie udało się odczytać twoich danych Lunera.' },
+  'Es wurde nichts verändert. Die Datei ist vermutlich gerade gesperrt (z. B. durch einen Virenscanner oder eine andere Lunera-App). Bitte versuche es gleich noch einmal.': { en: 'Nothing was changed. The file is probably locked right now (e.g. by a virus scanner or another Lunera app). Please try again in a moment.', es: 'No se ha cambiado nada. Probablemente el archivo está bloqueado en este momento (por ejemplo, por un antivirus u otra aplicación de Lunera). Inténtalo de nuevo en un momento.', fr: 'Rien n’a été modifié. Le fichier est sans doute verrouillé en ce moment (par exemple par un antivirus ou une autre application Lunera). Réessaie dans un instant.', it: 'Non è stato modificato nulla. Il file è probabilmente bloccato in questo momento (ad esempio da un antivirus o da un’altra app Lunera). Riprova tra poco.', pt: 'Nada foi alterado. O ficheiro está provavelmente bloqueado neste momento (por exemplo, por um antivírus ou outra aplicação Lunera). Tenta novamente daqui a pouco.', tr: 'Hiçbir şey değiştirilmedi. Dosya şu anda büyük olasılıkla kilitli (örneğin bir virüs tarayıcısı veya başka bir Lunera uygulaması tarafından). Lütfen birazdan yeniden dene.', pl: 'Nic nie zostało zmienione. Plik jest prawdopodobnie teraz zablokowany (np. przez program antywirusowy lub inną aplikację Lunera). Spróbuj ponownie za chwilę.' },
   'Die Lunera-Daten waren beschädigt und wurden aus einer Sicherung wiederhergestellt.': { en: 'The Lunera data was damaged and has been restored from a backup.' },
   'Anmeldung gerade nicht lesbar – bitte gleich erneut versuchen.': { en: 'Sign-in not readable right now, please try again in a moment.' },
   'Der Schlüssel der Anmeldung ist veraltet. Bitte melde dich einmal mit deinem Passwort im Lunera-Browser oder in Lunera Vault an.': { en: 'The sign-in key is outdated. Please sign in once with your password in Lunera Browser or in Lunera Vault.' },
@@ -99,6 +100,8 @@ for (const row of IMPORT_ROWS) IMPORT_CODES.forEach((code, i) => { if (DICTS[cod
 for (const [de, byLang] of Object.entries(HANDOFF)) {
   for (const [code, text] of Object.entries(byLang)) if (DICTS[code]) DICTS[code][de] = text;
 }
+
+for (const row of VAULT_ROWS) VAULT_CODES.forEach((code, i) => { if (DICTS[code]) DICTS[code][row[0]] = row[i + 1]; });
 
 // Texte mit eingesetzten Werten. Reihenfolge = PATTERN_ROWS in lang.js.
 // tr: Nummern der Werte, die selbst übersetzt werden sollen

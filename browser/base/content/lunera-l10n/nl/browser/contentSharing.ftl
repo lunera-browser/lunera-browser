@@ -22,10 +22,10 @@ content-sharing-modal-link-copied =
 content-sharing-modal-sign-in-2 =
     .label = Aanmelden om te delen
 content-sharing-modal-title-2 = Deel deze pagina’s met iedereen
-content-sharing-modal-title-signed-in = Uw koppelingen zijn klaar om te delen
-content-sharing-modal-description-2 = Meld u aan om een eenvoudig te delen pagina met koppelingen te maken. Deze kan niet worden bewerkt of verwijderd en verloopt na 7 dagen.
-content-sharing-modal-description-signed-in = We hebben een eenvoudig te delen pagina met uw koppelingen gemaakt. Deze kan niet worden bewerkt of verwijderd en verloopt na 7 dagen.
-content-sharing-modal-policy = Door te delen gaat u akkoord met ons <a data-l10n-name="aup-link">Beleid voor acceptabel gebruik</a>
+content-sharing-modal-title-signed-in = Je koppelingen zijn klaar om te delen
+content-sharing-modal-description-2 = Meld je aan om een eenvoudig te delen pagina met koppelingen te maken. Deze kan niet worden bewerkt of verwijderd en verloopt na 7 dagen.
+content-sharing-modal-description-signed-in = We hebben een eenvoudig te delen pagina met je koppelingen gemaakt. Deze kan niet worden bewerkt of verwijderd en verloopt na 7 dagen.
+content-sharing-modal-policy = Door te delen ga je akkoord met ons <a data-l10n-name="aup-link">Beleid voor acceptabel gebruik</a>
 content-sharing-modal-too-many-links-2 =
     { $count ->
        *[other] Er worden maar { $count } koppelingen opgenomen
@@ -36,14 +36,14 @@ content-sharing-modal-no-shareable-links =
 content-sharing-modal-too-many-pages =
     .heading =
         { $count ->
-            [one] U hebt { $count } pagina gedeeld
-           *[other] U hebt { $count } pagina’s gedeeld
+            [one] Je hebt { $count } pagina gedeeld
+           *[other] Je hebt { $count } pagina’s gedeeld
         }
-    .message = Probeer het opnieuw nadat een van uw pagina’s is verlopen.
+    .message = Probeer het opnieuw nadat een van je pagina’s is verlopen.
 content-sharing-modal-some-invalid-links = Sommige koppelingen kunnen niet worden gedeeld.
 content-sharing-modal-generic-error-2 =
     .heading = Er is iets misgegaan
-    .message = We konden uw gedeelde pagina deze keer niet maken. Probeer het later opnieuw.
+    .message = We konden je gedeelde pagina deze keer niet maken. Probeer het later opnieuw.
 
 ### en-US
 

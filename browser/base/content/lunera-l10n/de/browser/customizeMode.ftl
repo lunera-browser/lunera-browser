@@ -4,7 +4,7 @@
 
 customize-mode-restore-defaults =
     .label = Standard wiederherstellen
-customize-mode-menu-and-toolbars-header = Ziehen Sie Ihre bevorzugten Elemente in die Leiste oder das Überhangmenü.
+customize-mode-menu-and-toolbars-header = Ziehe deine bevorzugten Elemente in die Leiste oder das Überhangmenü.
 customize-mode-overflow-list-title = Überhangmenü
 customize-mode-uidensity =
     .label = Dichte
@@ -20,7 +20,7 @@ customize-mode-uidensity-menu-touch =
     .tooltiptext = Touch
 customize-mode-uidensity-auto-touch-mode-checkbox =
     .label = Touch im Tablet-Modus verwenden
-customize-mode-overflow-list-description = Ziehen Sie Elemente hierher, damit sie griffbereit sind, aber nicht in der Leiste erscheinen…
+customize-mode-overflow-list-description = Ziehe Elemente hierher, damit sie griffbereit sind, aber nicht in der Leiste erscheinen…
 customize-mode-uidensity-menu-normal =
     .label = Normal
     .accesskey = N

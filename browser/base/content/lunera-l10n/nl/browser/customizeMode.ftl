@@ -4,7 +4,7 @@
 
 customize-mode-restore-defaults =
     .label = Standaardwaarden herstellen
-customize-mode-menu-and-toolbars-header = Sleep uw favoriete items naar de werkbalk of het overloopmenu.
+customize-mode-menu-and-toolbars-header = Sleep je favoriete items naar de werkbalk of het overloopmenu.
 customize-mode-overflow-list-title = Overloopmenu
 customize-mode-uidensity =
     .label = Dichtheid
@@ -20,7 +20,7 @@ customize-mode-uidensity-menu-touch =
     .tooltiptext = Aanraking
 customize-mode-uidensity-auto-touch-mode-checkbox =
     .label = Aanraking gebruiken voor tabletmodus
-customize-mode-overflow-list-description = Sleep items hierheen om ze binnen handbereik te houden, maar buiten uw werkbalk…
+customize-mode-overflow-list-description = Sleep items hierheen om ze binnen handbereik te houden, maar buiten je werkbalk…
 customize-mode-uidensity-menu-normal =
     .label = Normaal
     .accesskey = N

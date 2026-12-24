@@ -47,7 +47,7 @@ choose-app-btn =
     .label = 選択…
     .accessKey = C
 choose-other-app-window-title = 別のアプリケーション…
-choose-dialog-privatebrowsing-disabled = シークレットウィンドウでは無効
+choose-dialog-privatebrowsing-disabled = プライベートウィンドウでは無効
 
 ### en-US
 

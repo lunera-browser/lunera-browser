@@ -6,15 +6,15 @@ default-bookmarks-title = Záložky
 default-bookmarks-heading = Záložky
 default-bookmarks-firefox-heading = { -brand-short-name }
 default-bookmarks-firefox-get-help = Získat nápovědu
-default-bookmarks-firefox-customize = Přizpůsobte si Lunera
-default-bookmarks-firefox-community = Zapojte se
+default-bookmarks-firefox-customize = Přizpůsob si Lunera
+default-bookmarks-firefox-community = Zapoj se
 default-bookmarks-firefox-about = O nás
 default-bookmarks-nightly-heading = Zdroje pro Nightly
 default-bookmarks-nightly-blog = Blog Nightly
 default-bookmarks-bugzilla = Sledování chyb
 default-bookmarks-mdn = Dokumentace pro webové vývojáře
 default-bookmarks-nightly-tester-tools = Nástroje pro testery Nightly
-default-bookmarks-crashes = Všechny vaše pády
+default-bookmarks-crashes = Všechny tvoje pády
 
 ### en-US
 

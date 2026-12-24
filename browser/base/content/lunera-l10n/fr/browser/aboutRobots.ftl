@@ -10,7 +10,7 @@ error-long-desc3 = Les robots sont vos amis en plastique avec qui l’on s’amu
 error-long-desc4 = Les robots ont des postérieurs en métal brillant qu’il ne faut pas mordre.
 error-trailer-desc-text = Et ils ont un plan.
 error-try-again = Réessayer
-    .label2 = Veuillez ne plus appuyer sur ce bouton.
+    .label2 = N’appuie plus sur ce bouton.
 
 ### en-US
 

@@ -5,14 +5,14 @@
 clear-site-data-window2 =
     .title = Borrar datos
     .style = min-width: 35em
-clear-site-data-description = Si borra todas las cookies y datos de sitios guardados por { -brand-short-name }, puede que se cierren sus sesiones en sitios web y se elimine contenido web sin conexión. Borrar la caché no afecta a sus inicios de sesión.
+clear-site-data-description = Si borras todas las cookies y datos de sitios guardados por { -brand-short-name }, puede que se cierren tus sesiones en sitios web y se elimine contenido web sin conexión. Borrar la caché no afecta a tus inicios de sesión.
 clear-site-data-cookies-with-data =
     .label = Cookies y datos de sitios ({ $amount } { $unit })
     .accesskey = s
 clear-site-data-cookies-empty =
     .label = Cookies y datos de sitios
     .accesskey = s
-clear-site-data-cookies-info = Puede que se cierren sus sesiones en sitios web
+clear-site-data-cookies-info = Puede que se cierren tus sesiones en sitios web
 clear-site-data-cache-with-data =
     .label = Contenido web en caché ({ $amount } { $unit })
     .accesskey = w

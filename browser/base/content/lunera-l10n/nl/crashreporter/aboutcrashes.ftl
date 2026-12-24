@@ -5,7 +5,7 @@
 crash-reports-title = Crashrapporten
 submit-all-button-label = Alles verzenden
 delete-button-label = Alles wissen
-delete-confirm-title = Weet u het zeker?
+delete-confirm-title = Weet je het zeker?
 delete-unsubmitted-description = Hiermee worden alle niet-verzonden crashrapporten verwijderd. Dit kan niet ongedaan worden gemaakt.
 delete-submitted-description = Hiermee wordt de lijst met verzonden crashrapporten verwijderd, maar niet de verzonden gegevens. Dit kan niet ongedaan worden gemaakt.
 crashes-unsubmitted-label = Niet-verzonden crashrapporten

@@ -3,15 +3,15 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 migration-wizard-selection-header = Importer des données de navigateur
-migration-wizard-selection-list = Sélectionnez les données à importer.
+migration-wizard-selection-list = Sélectionne les données à importer.
 migration-wizard-migrator-display-name-file-password-csv = Mots de passe depuis un fichier CSV
 migration-wizard-migrator-display-name-file-bookmarks = Marque-pages depuis un fichier HTML
 migration-imported-safari-reading-list = Liste de lecture (importée)
 migration-imported-edge-reading-list = Liste de lecture (importée)
 migration-no-permissions-message = { -brand-short-name } n’a pas accès aux profils d’autres navigateurs installés sur cet appareil.
-migration-no-permissions-instructions = Pour continuer l’importation depuis un autre navigateur, autorisez { -brand-short-name } à accéder à son dossier de profil.
-migration-no-permissions-instructions-step1 = Sélectionnez « Continuer »
-migration-no-permissions-instructions-step2 = Dans le sélecteur de fichiers, accédez à <code>{ $permissionsPath }</code> et choisissez « Sélectionner »
+migration-no-permissions-instructions = Pour continuer l’importation depuis un autre navigateur, autorise { -brand-short-name } à accéder à son dossier de profil.
+migration-no-permissions-instructions-step1 = Sélectionne « Continuer »
+migration-no-permissions-instructions-step2 = Dans le sélecteur de fichiers, accède à <code>{ $permissionsPath }</code> et choisis « Sélectionner »
 migration-all-available-data-label = Importer toutes les données disponibles
 migration-no-selected-data-label = Aucune donnée à importer sélectionnée
 migration-selected-data-label = Importer les données sélectionnées
@@ -29,7 +29,7 @@ migration-passwords-from-file-success-header = Mots de passe importés
 migration-passwords-from-file = Recherche de mots de passe dans le fichier
 migration-passwords-new = Nouveaux mots de passe
 migration-passwords-updated = Mots de passe existants
-migration-passwords-from-file-no-valid-data = Le fichier ne contient aucun mot de passe valide. Choisissez un autre fichier.
+migration-passwords-from-file-no-valid-data = Le fichier ne contient aucun mot de passe valide. Choisis un autre fichier.
 migration-passwords-from-file-picker-title = Importer un fichier de mots de passe
 migration-passwords-from-file-csv-filter-title =
     { PLATFORM() ->
@@ -55,7 +55,7 @@ migration-bookmarks-from-file-picker-title = Importer un fichier de marque-pages
 migration-bookmarks-from-file-progress-header = Importation des marque-pages
 migration-bookmarks-from-file = Marque-pages
 migration-bookmarks-from-file-success-header = Marque-pages importés
-migration-bookmarks-from-file-no-valid-data = Le fichier ne contient aucun marque-page. Choisissez un autre fichier.
+migration-bookmarks-from-file-no-valid-data = Le fichier ne contient aucun marque-page. Choisis un autre fichier.
 migration-bookmarks-from-file-html-filter-title =
     { PLATFORM() ->
         [macos] Document HTML
@@ -89,21 +89,21 @@ migration-wizard-progress-icon-in-progress =
 migration-wizard-progress-icon-completed =
     .aria-label = Terminé
 migration-safari-password-import-header = Importer les mots de passe de l’autre navigateur
-migration-safari-password-import-post-sequoia-step1 = Ouvrez l’<a data-l10n-name="macos-passwords-app">app Mots de passe</a> sur votre Mac
-migration-safari-password-import-post-sequoia-step2 = Dans la barre des menus en haut de l’écran, choisissez Fichier > Exporter tous les mots de passe vers un fichier…
-migration-safari-password-import-post-sequoia-step3 = Enregistrez le fichier
-migration-safari-password-import-post-sequoia-step4 = Sélectionnez le fichier enregistré
+migration-safari-password-import-post-sequoia-step1 = Ouvre l’<a data-l10n-name="macos-passwords-app">app Mots de passe</a> sur ton Mac
+migration-safari-password-import-post-sequoia-step2 = Dans la barre des menus en haut de l’écran, choisis Fichier > Exporter tous les mots de passe vers un fichier…
+migration-safari-password-import-post-sequoia-step3 = Enregistre le fichier
+migration-safari-password-import-post-sequoia-step4 = Sélectionne le fichier enregistré
 migration-safari-password-import-steps-header = Pour importer les mots de passe :
-migration-safari-password-import-step1 = Dans l’autre navigateur, ouvrez le menu de l’application et allez dans Préférences > Mots de passe
-migration-safari-password-import-step2 = Sélectionnez le bouton <img data-l10n-name="safari-icon-3dots"/> et choisissez « Exporter tous les mots de passe »
-migration-safari-password-import-step3 = Enregistrez le fichier de mots de passe
-migration-safari-password-import-step4 = Utilisez « Sélectionner un fichier » ci-dessous pour choisir le fichier enregistré
+migration-safari-password-import-step1 = Dans l’autre navigateur, ouvre le menu de l’application et va dans Préférences > Mots de passe
+migration-safari-password-import-step2 = Sélectionne le bouton <img data-l10n-name="safari-icon-3dots"/> et choisis « Exporter tous les mots de passe »
+migration-safari-password-import-step3 = Enregistre le fichier de mots de passe
+migration-safari-password-import-step4 = Utilise « Sélectionner un fichier » ci-dessous pour choisir le fichier enregistré
 migration-chrome-windows-password-import-header = Comment importer les mots de passe de l’autre navigateur
 migration-chrome-windows-password-import-steps-header = Dans l’autre navigateur :
-migration-chrome-windows-password-import-step1 = Ouvrez le menu principal <img data-l10n-name="chrome-icon-3dots"/> et allez dans Mots de passe et saisie automatique > Gestionnaire de mots de passe.
-migration-chrome-windows-password-import-step2 = Sélectionnez « Paramètres » dans le menu.
-migration-chrome-windows-password-import-step3 = Choisissez « Télécharger le fichier » et enregistrez-le sur votre appareil.
-migration-chrome-windows-password-import-step4 = Revenez ici et utilisez « Sélectionner un fichier » pour terminer l’importation.
+migration-chrome-windows-password-import-step1 = Ouvre le menu principal <img data-l10n-name="chrome-icon-3dots"/> et va dans Mots de passe et saisie automatique > Gestionnaire de mots de passe.
+migration-chrome-windows-password-import-step2 = Sélectionne « Paramètres » dans le menu.
+migration-chrome-windows-password-import-step3 = Choisis « Télécharger le fichier » et enregistre-le sur ton appareil.
+migration-chrome-windows-password-import-step4 = Reviens ici et utilise « Sélectionner un fichier » pour terminer l’importation.
 migration-manual-password-import-skip-button = Ignorer
 migration-manual-password-import-cancel-button = Annuler
 migration-manual-password-import-select-button = Sélectionner un fichier
@@ -143,8 +143,8 @@ migration-wizard-progress-success-payment-methods =
        *[other] { $quantity } moyens de paiement
     }
 migration-wizard-safari-permissions-sub-header = Pour importer les marque-pages et l’historique :
-migration-wizard-safari-instructions-continue = Sélectionnez « Continuer »
-migration-wizard-safari-instructions-folder = Sélectionnez le dossier de l’autre navigateur dans la liste et choisissez « Ouvrir »
+migration-wizard-safari-instructions-continue = Sélectionne « Continuer »
+migration-wizard-safari-instructions-folder = Sélectionne le dossier de l’autre navigateur dans la liste et choisis « Ouvrir »
 
 ### en-US
 

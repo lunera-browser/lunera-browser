@@ -372,6 +372,17 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, #ff5a5a 75%, transparent);
 }
 
+/* Collapsed column with a single tab: a click on its icon must not close the window. */
+#tabbrowser-tabs[orient="vertical"]:not([expanded], :has(.tabbrowser-tab:not([selected], [hidden]))) .tabbrowser-tab {
+  .tab-close-button {
+    display: none;
+  }
+
+  &:hover .tab-icon-stack {
+    visibility: visible !important;
+  }
+}
+
 /* Collapsed column: only the active tab shows the close button, in place of its site icon, and only on hover.
    All other tabs keep the site icon, also on hover. */
 #tabbrowser-tabs[orient="vertical"]:not([expanded]) {
@@ -453,10 +464,37 @@
   content: url("chrome://browser/skin/lumen/lumen-mark.svg");
 }
 
-/* Muted tabs show no speaker icon; unmute via the tab context menu or Ctrl+M. */
-.tab-audio-button[muted],
-.tab-icon-overlay[muted] {
-  display: none !important;
+#lunera-newtab-typing {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Muted tabs show a crossed-out speaker; a click on it turns the sound back on. */
+.tab-audio-button:is([muted], [soundplaying]) {
+  --icon-size: 15px;
+  color: var(--lumen-text-2);
+}
+
+.tab-audio-button[muted]:not([crashed])::part(button) {
+  background-image: url("chrome://browser/skin/lumen/icons/mute.svg") !important;
+}
+
+.tab-audio-button[soundplaying]:not([muted], [crashed])::part(button) {
+  background-image: url("chrome://browser/skin/lumen/icons/volume.svg") !important;
+}
+
+.tab-icon-overlay[muted]:not([crashed]) {
+  list-style-image: url("chrome://browser/skin/lumen/icons/mute.svg") !important;
+}
+
+.tab-icon-overlay[soundplaying]:not([muted], [crashed]) {
+  list-style-image: url("chrome://browser/skin/lumen/icons/volume.svg") !important;
 }
 
 @media not (forced-colors) {
@@ -556,7 +594,8 @@
 
 /* Obere Leiste bei Tabs links: eingeklappt ist die Referenz, aufgeklappt stehen alle Knoepfe pixelgleich.
    Leiste 36 px hoch, Knoepfe 36 px breit und hoch; rechts von den Fensterknoepfen (3 x 46 px) aus:
-   Menue (42 px, Rand zur Fensterleiste), Konto, Lunera Vault, Erweiterungen im Abstand von je 36 px. */
+   Menue (42 px, Rand zur Fensterleiste), Konto, Erweiterungen, Lunera Vault, Werbeblocker und weitere
+   angeheftete Erweiterungen im Abstand von je 36 px. */
 #nav-bar #lumen-account-button {
   box-sizing: border-box;
   width: 36px;
@@ -567,11 +606,7 @@
   align-items: center;
 }
 
-#nav-bar #lock_lumen_browser-browser-action {
-  margin-inline: 0;
-}
-
-:root[lunera-sidetop] #nav-bar :is(#unified-extensions-button, #lock_lumen_browser-browser-action, #lumen-account-button, #PanelUI-menu-button, :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action)) {
+:root[lunera-sidetop] #nav-bar :is(#unified-extensions-button, #lumen-account-button, #PanelUI-menu-button, .unified-extensions-item, [id$="-browser-action"]) {
   position: fixed;
   inset-block-start: 0 !important;
   height: var(--lumen-bar-h, 36px);
@@ -582,26 +617,27 @@
 /* Das Profilfoto ist breiter als ein Zeichen: die Nachbarn ruecken so weit ab, dass die Luecken gleich bleiben */
 :root:has(#lumen-account-button[lumen-photo]) { --lunera-photo-gap: 3px; }
 :root[lunera-sidetop] #nav-bar #lumen-account-button { inset-inline-end: calc(180px + var(--lunera-photo-gap, 0px)); }
-:root[lunera-sidetop] #nav-bar #lock_lumen_browser-browser-action { inset-inline-end: calc(216px + 2 * var(--lunera-photo-gap, 0px)); }
-:root[lunera-sidetop] #nav-bar #unified-extensions-button { inset-inline-end: calc(252px + 2 * var(--lunera-photo-gap, 0px)); }
-:root[lunera-sidetop]:not(:has(#nav-bar #lock_lumen_browser-browser-action)) #nav-bar #unified-extensions-button { inset-inline-end: calc(216px + 2 * var(--lunera-photo-gap, 0px)); }
-/* Angeheftete Erweiterungen links neben dem Erweiterungsknopf, je 36 px */
-:root[lunera-sidetop] { --lunera-ext-rand: calc(252px + 2 * var(--lunera-photo-gap, 0px)); }
-:root[lunera-sidetop]:not(:has(#nav-bar #lock_lumen_browser-browser-action)) { --lunera-ext-rand: calc(216px + 2 * var(--lunera-photo-gap, 0px)); }
+:root[lunera-sidetop] { --lunera-ext-rand: calc(216px - var(--lunera-konto-weg, 0px) + 2 * var(--lunera-photo-gap, 0px)); }
+/* Ohne Konto gibt es keinen Kontoknopf, sein Platz bleibt nicht leer */
+:root:not(:has(#nav-bar #lumen-account-button:not([hidden]))) { --lunera-konto-weg: 36px; }
+:root[lunera-sidetop] #nav-bar #unified-extensions-button { inset-inline-end: var(--lunera-ext-rand); }
+/* Angeheftete Erweiterungen links neben dem Erweiterungsknopf, je 36 px, in der gespeicherten Reihenfolge */
 :root[lunera-sidetop]:has(#nav-bar #unified-extensions-button[hidden]) { --lunera-ext-weg: 36px; }
-:root[lunera-sidetop] #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action) {
+:root[lunera-sidetop] #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]) {
   inset-inline-end: calc(var(--lunera-ext-rand) - var(--lunera-ext-weg, 0px) + 36px * var(--lunera-ext-i, 1));
   margin: 0;
+
+  &:nth-last-child(2 of :is(.unified-extensions-item, [id$="-browser-action"]):not([hidden])) { --lunera-ext-i: 2; }
+  &:nth-last-child(3 of :is(.unified-extensions-item, [id$="-browser-action"]):not([hidden])) { --lunera-ext-i: 3; }
+  &:nth-last-child(4 of :is(.unified-extensions-item, [id$="-browser-action"]):not([hidden])) { --lunera-ext-i: 4; }
+  &:nth-last-child(5 of :is(.unified-extensions-item, [id$="-browser-action"]):not([hidden])) { --lunera-ext-i: 5; }
+  &:nth-last-child(6 of :is(.unified-extensions-item, [id$="-browser-action"]):not([hidden])) { --lunera-ext-i: 6; }
+  &:nth-last-child(7 of :is(.unified-extensions-item, [id$="-browser-action"]):not([hidden])) { --lunera-ext-i: 7; }
+  &:nth-last-child(8 of :is(.unified-extensions-item, [id$="-browser-action"]):not([hidden])) { --lunera-ext-i: 8; }
+  &:nth-last-child(9 of :is(.unified-extensions-item, [id$="-browser-action"]):not([hidden])) { --lunera-ext-i: 9; }
 }
-:root[lunera-sidetop] #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action):nth-last-child(2 of :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action)) { --lunera-ext-i: 2; }
-:root[lunera-sidetop] #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action):nth-last-child(3 of :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action)) { --lunera-ext-i: 3; }
-:root[lunera-sidetop] #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action):nth-last-child(4 of :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action)) { --lunera-ext-i: 4; }
-:root[lunera-sidetop] #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action):nth-last-child(5 of :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action)) { --lunera-ext-i: 5; }
-:root[lunera-sidetop] #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action):nth-last-child(6 of :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action)) { --lunera-ext-i: 6; }
-:root[lunera-sidetop] #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action):nth-last-child(7 of :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action)) { --lunera-ext-i: 7; }
-:root[lunera-sidetop] #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action):nth-last-child(8 of :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action)) { --lunera-ext-i: 8; }
-:root:not([lunera-sidetop]) #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action) { margin-inline-end: 0 !important; }
-:root:not([lunera-sidetop]) #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action) ~ #unified-extensions-button { margin-inline-start: 0 !important; }
+:root:not([lunera-sidetop]) #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]) { margin-inline-end: 0 !important; }
+:root:not([lunera-sidetop]) #nav-bar :is(.unified-extensions-item, [id$="-browser-action"]) ~ :is(#unified-extensions-button, .unified-extensions-item, [id$="-browser-action"]) { margin-inline-start: 0 !important; }
 :root:not([lunera-sidetop]) #nav-bar #lumen-account-button { margin-inline: var(--lunera-photo-gap, 0px); }
 
 
@@ -621,7 +657,7 @@
 }
 
 /* Overlay-Modus: eingeklappt ist die Leiste ganz weg, die Seite nutzt das ganze Fenster. Sie erscheint ueber
-   der Seite, wenn die Maus an den Fensterrand geht oder oben das Leistensymbol geklickt wird (lumen-design.js). */
+   der Seite, wenn oben das Leistensymbol geklickt wird (lumen-design.js). */
 :root[sidebar-expand-on-hover] #sidebar-container:not([sidebar-launcher-expanded], [sidebar-ongoing-animations]) {
   visibility: hidden;
   width: 0 !important;
@@ -748,11 +784,11 @@ tooltip,
   }
 
   /* Angeheftete Erweiterungen und alles Weitere stehen rechts, nur die Navigation links */
-  #nav-bar-customization-target > :is(#downloads-button, #unified-extensions-button, :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action)):not([hidden]) {
+  #nav-bar-customization-target > :is(#lumen-download-row, #downloads-button, #unified-extensions-button, .unified-extensions-item, [id$="-browser-action"]):not([hidden]) {
     margin-inline-start: auto;
   }
 
-  #nav-bar-customization-target > :is(#downloads-button, :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action)):not([hidden]) ~ :is(#downloads-button, #unified-extensions-button, :is(.unified-extensions-item, [id$="-browser-action"]):not(#lock_lumen_browser-browser-action)) {
+  #nav-bar-customization-target > :is(#lumen-download-row, #downloads-button, #unified-extensions-button, .unified-extensions-item, [id$="-browser-action"]):not([hidden]) ~ :is(#downloads-button, #unified-extensions-button, .unified-extensions-item, [id$="-browser-action"]) {
     margin-inline-start: 0;
   }
 }
@@ -913,8 +949,18 @@ tooltip,
 #help_reportBrokenSite,
 #appMenu-report-broken-site-button,
 #smartwindow-ask-button,
-#lumen-appMenu-translate {
+#translations-button:not([translationsactive]),
+#translations-panel-settings,
+#full-page-translations-panel-intro-learn-more-link,
+#full-page-translations-panel-unsupported-learn-more-link {
   display: none !important;
+}
+
+#lumen-translations-size {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--lumen-text-2);
+  font-variant-numeric: tabular-nums;
 }
 
 /* With tabs on top there is no sidebar to toggle. */
@@ -1098,6 +1144,9 @@ tooltip,
   align-items: center;
   gap: 4px;
   margin: 4px var(--tab-inner-inline-margin, 6px) 6px;
+  max-height: 40vh;
+  overflow: hidden auto;
+  scrollbar-width: thin;
 }
 
 .lumen-space-btn {
@@ -1141,6 +1190,14 @@ tooltip,
     opacity: 1;
     background-color: color-mix(in srgb, var(--lumen-space-btn-color, var(--lumen-accent)) 30%, transparent);
     scale: 1.12;
+  }
+
+  &[lumen-drop-side="before"] {
+    box-shadow: -3px 0 0 -1px var(--lumen-focus);
+  }
+
+  &[lumen-drop-side="after"] {
+    box-shadow: 3px 0 0 -1px var(--lumen-focus);
   }
 }
 
@@ -1464,7 +1521,7 @@ tooltip,
   }
 }
 
-#appMenu-mainView :is(#appMenu-zoom-controls, #lumen-appMenu-theme) {
+#appMenu-mainView :is(#appMenu-zoom-controls, #lumen-appMenu-theme, #lumen-appMenu-vpn) {
   min-height: 40px;
   margin-inline: 0;
   padding-block: 4px;
@@ -1496,6 +1553,29 @@ tooltip,
 
 #lumen-appMenu-theme::before {
   background-image: url("chrome://browser/skin/lumen/icons/sun.svg");
+}
+
+#lumen-appMenu-vpn::before {
+  background-image: url("chrome://browser/skin/lumen/icons/vpn.svg");
+}
+
+#lumen-appMenu-vpn {
+  align-items: center;
+}
+
+#lumen-appMenu-vpn-state {
+  margin: 0 10px 0 0;
+  font-size: 12px;
+  color: var(--lumen-text-2);
+}
+
+#lumen-appMenu-vpn-setup {
+  flex: none;
+  min-height: 28px;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border-radius: 9px;
+  background-color: var(--lumen-field);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1627,7 +1707,6 @@ tooltip,
 @media (min-width: 900px) {
   :root:not([customizing]) #nav-bar:has(> #nav-bar-customization-target > #urlbar-container) {
     position: relative;
-    --lunera-center-w: clamp(320px, calc(100vw - 640px), 720px);
 
     > #nav-bar-customization-target {
       > * {
@@ -1651,8 +1730,8 @@ tooltip,
       > #urlbar-container {
         position: absolute;
         inset-block: 0;
-        inset-inline-start: calc(50% - var(--lunera-center-w) / 2);
-        width: var(--lunera-center-w);
+        inset-inline-start: var(--lunera-center-x, calc(50% - clamp(320px, calc(100vw - 640px), 720px) / 2));
+        width: var(--lunera-center-w, clamp(320px, calc(100vw - 640px), 720px));
         max-width: none;
         margin: 0;
       }
@@ -1688,8 +1767,18 @@ tooltip,
 :root[lunera-spotlight] {
   --lunera-spot-w: min(680px, calc(100vw - 64px));
 
+  :is(#sidebar-container, #sidebar-main, sidebar-main)[hidden] {
+    display: flex !important;
+    position: fixed;
+    visibility: hidden;
+    width: 0 !important;
+    min-width: 0 !important;
+    overflow: hidden;
+  }
+
   #urlbar#urlbar#urlbar {
     position: fixed !important;
+    visibility: visible;
     z-index: 2147483001;
     inset-block-start: 22vh !important;
     inset-inline-start: calc((100vw - var(--lunera-spot-w)) / 2) !important;
@@ -2095,4 +2184,15 @@ tooltip,
 /* Menues und Popover sind eigene Fenster, die Ebene erreicht sie nicht */
 :root[lunera-light] :is(menupopup, panel)::part(content) {
   filter: var(--lunera-light-filter);
+}
+
+/* Entfallene Eintraege in Menues */
+#context_reopenInContainer,
+#context-openlinkinusercontext-menu,
+#toolbar-context-move-to-panel,
+#goOfflineMenuitem,
+#pageStyleMenu,
+#toggle_zoom,
+menuseparator:has(+ #toggle_zoom) {
+  display: none !important;
 }

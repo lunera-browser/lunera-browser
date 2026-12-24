@@ -6,7 +6,7 @@ backup-folder-name = Obnovení { -brand-product-name }
 backup-file-name = { -brand-product-name }Záloha
 settings-data-backup-header2 =
     .label = Záloha
-    .description = Automaticky chraňte své záložky, historii a další data.
+    .description = Automaticky chraň své záložky, historii a další data.
 settings-data-backup-toggle = Spravovat zálohu
 settings-data-backup-toggle-on2 =
     .label = Zapnout zálohování
@@ -29,21 +29,21 @@ settings-data-create-backup-error = Při vytváření zálohy { DATETIME($date, 
 settings-data-backup-last-backup-filename = Název souboru: { $fileName }
 settings-data-backup-restore-scheduled-on =
     .label = Obnovení dat
-    .description = Obnovte data aplikace { -brand-product-name } z poslední zálohy.
+    .description = Obnov data aplikace { -brand-product-name } z poslední zálohy.
 settings-data-backup-restore-scheduled-off =
     .label = Obnovení dat
-    .description = Obnovte svá data ze zálohy aplikace { -brand-product-name } z jiného zařízení.
+    .description = Obnov svá data ze zálohy aplikace { -brand-product-name } z jiného zařízení.
 settings-sensitive-data =
     .label = Citlivé údaje
-settings-sensitive-data-encryption-description = Zálohujte hesla a platební metody a chraňte všechna data šifrováním.
+settings-sensitive-data-encryption-description = Zálohuj hesla a platební metody a chraň všechna data šifrováním.
 settings-data-toggle-encryption-label2 =
     .label = Zálohovat citlivé údaje
-    .description = Zálohujte hesla a platební metody a chraňte všechna data šifrováním.
+    .description = Zálohuj hesla a platební metody a chraň všechna data šifrováním.
 settings-data-toggle-encryption-support-link = Zjistit více
 settings-data-change-password2 =
     .label = Změnit heslo
 turn-on-scheduled-backups-header = Zapnout zálohování
-turn-on-scheduled-backups-description = { -brand-short-name } bude každých 24 hodin vytvářet snímek vašich dat. Můžete ho obnovit při potížích nebo na novém zařízení.
+turn-on-scheduled-backups-description = { -brand-short-name } bude každých 24 hodin vytvářet snímek tvých dat. Můžeš ho obnovit při potížích nebo na novém zařízení.
 turn-on-scheduled-backups-support-link = Co se bude zálohovat?
 turn-on-scheduled-backups-location-label = Umístění
 turn-on-scheduled-backups-location-default-folder =
@@ -58,7 +58,7 @@ turn-on-scheduled-backups-encryption-create-password-label = Heslo
 turn-on-scheduled-backups-encryption-repeat-password-label = Heslo znovu
 turn-on-scheduled-backups-cancel-button = Zrušit
 turn-on-scheduled-backups-confirm-button = Zapnout zálohování
-turn-on-scheduled-backups-error-file-system = S vybranou složkou pro zálohy je problém. Vyberte jinou složku a zkuste to znovu.
+turn-on-scheduled-backups-error-file-system = S vybranou složkou pro zálohy je problém. Vyber jinou složku a zkus to znovu.
 backup-error-file-system = Při zálohování aplikace { -brand-short-name } nastal problém s vybranou složkou pro zálohy.
 turn-off-scheduled-backups-header = Vypnout zálohování?
 turn-off-scheduled-backups-description = Smažou se tím také všechna data záloh. Tuto akci nelze vrátit zpět.
@@ -68,14 +68,14 @@ turn-off-scheduled-backups-confirm-button = Vypnout a smazat zálohu
 restore-from-backup-header = Obnovení dat
 restore-from-backup-support-link1 = Co se obnoví?
 restore-from-backup-filepicker-label = Soubor zálohy
-restore-from-backup-filepicker-title = Vyberte soubor zálohy:
+restore-from-backup-filepicker-title = Vyber soubor zálohy:
 restore-from-backup-file-choose-button =
     { PLATFORM() ->
         [macos] Vybrat…
        *[other] Procházet…
     }
 restore-from-backup-password-label = Heslo
-restore-from-backup-password-description = Odemkne vaši šifrovanou zálohu.
+restore-from-backup-password-description = Odemkne tvoji šifrovanou zálohu.
 restore-from-backup-cancel-button = Zrušit
 restore-from-backup-confirm-button = Obnovit a restartovat
 restore-from-backup-restoring-button = Obnovování…
@@ -86,22 +86,22 @@ restore-from-backup-type-replace =
 restore-from-backup-type-add =
     .label = Data ponechat a vytvořit nový profil
 restore-from-backup-profiles-disabled-message = Všechna stávající data aplikace { -brand-short-name } se nahradí zálohou.
-backup-service-error-incorrect-password = Nesprávné heslo. <a data-l10n-name="incorrect-password-support-link">Stále máte potíže?</a>
+backup-service-error-incorrect-password = Nesprávné heslo. <a data-l10n-name="incorrect-password-support-link">Stále máš potíže?</a>
 backup-service-error-corrupt-file =
     .heading = Tento soubor nefunguje
-    .message = Se souborem zálohy je problém. Vyberte jiný soubor a zkuste to znovu.
+    .message = Se souborem zálohy je problém. Vyber jiný soubor a zkus to znovu.
 backup-service-error-unsupported-version =
     .heading = Tento soubor nefunguje
-    .message = Vybraný soubor není kompatibilní s touto verzí aplikace { -brand-short-name }. Vyberte jiný soubor a zkuste to znovu.
+    .message = Vybraný soubor není kompatibilní s touto verzí aplikace { -brand-short-name }. Vyber jiný soubor a zkus to znovu.
 backup-service-error-unsupported-application =
     .heading = Tento soubor nefunguje
-    .message = Vybraný soubor nevytvořil { -brand-short-name }. Vyberte jiný soubor a zkuste to znovu.
+    .message = Vybraný soubor nevytvořil { -brand-short-name }. Vyber jiný soubor a zkus to znovu.
 backup-service-error-recovery-failed =
     .heading = { -brand-short-name } nedokázal data obnovit
-    .message = Restartujte { -brand-short-name } a zkuste zálohu obnovit znovu.
+    .message = Restartuj { -brand-short-name } a zkus zálohu obnovit znovu.
 backup-service-error-went-wrong2 =
     .heading = Při zálohování nastal problém.
-    .message = Zkuste to znovu za několik minut.
+    .message = Zkus to znovu za několik minut.
 enable-backup-encryption-header = Zálohovat citlivé údaje
 enable-backup-encryption-support-link = Zjistit více
 enable-backup-encryption-create-password-label = Heslo
@@ -111,8 +111,8 @@ enable-backup-encryption-confirm-button = Uložit
 change-backup-encryption-header = Změnit heslo zálohy
 password-rules-header = Požadavky na heslo
 password-rules-length-description = Alespoň 8 znaků
-password-rules-email-description = Ne vaše e-mailová adresa
-password-rules-disclaimer = Buďte v bezpečí — nepoužívejte hesla opakovaně. Přečtěte si další tipy, jak <a data-l10n-name="password-support-link">vytvořit silné heslo</a>.
+password-rules-email-description = Ne tvoje e-mailová adresa
+password-rules-disclaimer = Buď v bezpečí — nepoužívej hesla opakovaně. Přečti si další tipy, jak <a data-l10n-name="password-support-link">vytvořit silné heslo</a>.
 password-validity-has-email = Nesmí to být e-mailová adresa
 password-validity-do-not-match = Hesla se neshodují
 password-rules-a11y-success =
@@ -124,11 +124,11 @@ disable-backup-encryption-description2 = Uložená hesla a platební metody se t
 disable-backup-encryption-support-link = Co se bude zálohovat?
 disable-backup-encryption-cancel-button = Zrušit
 disable-backup-encryption-confirm-button = Odstranit heslo
-backup-error-password-requirements = Vaše heslo nesplňuje požadavky. Zkuste jiné heslo.
-backup-error-retry = Něco se pokazilo. Zkuste to prosím znovu.
+backup-error-password-requirements = Tvoje heslo nesplňuje požadavky. Zkus jiné heslo.
+backup-error-retry = Něco se pokazilo. Zkus to prosím znovu.
 backup-file-header = { -brand-short-name } je připraven k obnovení
 backup-file-title = Obnovení aplikace { -brand-short-name }
-backup-file-intro = Vraťte se k prohlížení a obnovte všechny záložky, historii a další data. <a data-l10n-name="backup-file-support-link">Zjistit více</a>
+backup-file-intro = Vrať se k prohlížení a obnov všechny záložky, historii a další data. <a data-l10n-name="backup-file-support-link">Zjistit více</a>
 backup-file-path-label = Soubor zálohy:
 backup-file-encryption-state-label = Šifrováno:
 backup-file-encryption-state-value-encrypted = Ano
@@ -136,14 +136,14 @@ backup-file-encryption-state-value-not-encrypted = Ne
 backup-file-creation-device-label = Zařízení:
 backup-file-creation-date-label = Vytvořeno:
 backup-file-how-to-restore-header = Jak obnovit:
-backup-file-moz-browser-restore-step-1 = Otevřete nabídku aplikace ☰ a přejděte do Nastavení > Synchronizace
-backup-file-moz-browser-restore-step-2-1 = Klikněte na „Obnovení dat“ a vyberte tento soubor
-backup-file-moz-browser-restore-step-3 = Po výzvě { -brand-short-name } restartujte
-backup-file-other-browser-restore-step-1 = Stáhněte a nainstalujte { -brand-short-name }
+backup-file-moz-browser-restore-step-1 = Otevři nabídku aplikace ☰ a přejdi do Nastavení > Synchronizace
+backup-file-moz-browser-restore-step-2-1 = Klikni na „Obnovení dat“ a vyber tento soubor
+backup-file-moz-browser-restore-step-3 = Po výzvě { -brand-short-name } restartuj
+backup-file-other-browser-restore-step-1 = Stáhni a nainstaluj { -brand-short-name }
 backup-file-download-moz-browser-button = Stáhnout
-backup-file-other-browser-restore-step-2 = Spusťte { -brand-short-name }, otevřete nabídku aplikace ☰ a přejděte do Nastavení > Synchronizace
-backup-file-other-browser-restore-step-3-1 = Klikněte na „Obnovení dat“ a vyberte tento soubor
-backup-file-other-browser-restore-step-4 = Po výzvě { -brand-short-name } restartujte
+backup-file-other-browser-restore-step-2 = Spusť { -brand-short-name }, otevři nabídku aplikace ☰ a přejdi do Nastavení > Synchronizace
+backup-file-other-browser-restore-step-3-1 = Klikni na „Obnovení dat“ a vyber tento soubor
+backup-file-other-browser-restore-step-4 = Po výzvě { -brand-short-name } restartuj
 other-backup-files-founds =
     { $numberOfOtherBackupsFound ->
         [one] <b>Poznámka:</b> nalezen { $numberOfOtherBackupsFound } další soubor zálohy
@@ -152,7 +152,7 @@ other-backup-files-founds =
     }
 backup-file-creation-metadata2 = <b>{ $profileName }</b>, vytvořeno { DATETIME($date, year: "numeric", month: "numeric", day: "numeric") } na zařízení { $machineName }
 backup-restored-profile-name = Obnoveno ze zařízení { $deviceName } dne { DATETIME($date, year: "numeric", month: "numeric", day: "numeric") } v { DATETIME($date, hour: "2-digit", minute: "2-digit") }
-backup-file-restore-file-validation-error = Tento soubor nefunguje. Zkuste vybrat jiný. <a data-l10n-name="restore-problems">Stále máte potíže?</a>
+backup-file-restore-file-validation-error = Tento soubor nefunguje. Zkus vybrat jiný. <a data-l10n-name="restore-problems">Stále máš potíže?</a>
 restore-from-backup-filepicker-input =
     .placeholder = Nevybrán žádný soubor
 

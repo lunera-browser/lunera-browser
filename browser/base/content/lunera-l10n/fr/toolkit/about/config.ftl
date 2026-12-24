@@ -2,7 +2,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-about-config-intro-warning-title = Agissez avec précaution
+about-config-intro-warning-title = Agis avec précaution
 about-config-intro-warning-text = La modification des préférences de configuration avancées peut affecter les performances ou la sécurité de { -brand-short-name }.
 about-config-intro-warning-checkbox = M’avertir lorsque je tente d’accéder à ces préférences
 about-config-intro-warning-button = Accepter le risque et continuer

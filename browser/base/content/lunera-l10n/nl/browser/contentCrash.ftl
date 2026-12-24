@@ -12,8 +12,8 @@ crashed-subframe-submit =
     .accesskey = R
 pending-crash-reports-message-new =
     { $reportCount ->
-        [one] U hebt een recent niet-verzonden crashrapport
-       *[other] U hebt { $reportCount } recente niet-verzonden crashrapporten
+        [one] Je hebt een recent niet-verzonden crashrapport
+       *[other] Je hebt { $reportCount } recente niet-verzonden crashrapporten
     }
 pending-crash-reports-view-all =
     .label = Bekijken
@@ -23,8 +23,8 @@ pending-crash-reports-always-send =
     .label = Altijd verzenden
 requested-crash-reports-message-new =
     { $reportCount ->
-        [one] U hebt een niet-verzonden crashrapport over crashes die worden onderzocht. Door het te verzenden helpt u ons { -brand-product-name } te verbeteren. Als u deze melding sluit, wordt dit rapport genegeerd.
-       *[other] U hebt { $reportCount } niet-verzonden crashrapporten over crashes die worden onderzocht. Door ze te verzenden helpt u ons { -brand-product-name } te verbeteren. Als u deze melding sluit, worden deze rapporten genegeerd.
+        [one] Je hebt een niet-verzonden crashrapport over crashes die worden onderzocht. Door het te verzenden help je ons { -brand-product-name } te verbeteren. Als je deze melding sluit, wordt dit rapport genegeerd.
+       *[other] Je hebt { $reportCount } niet-verzonden crashrapporten over crashes die worden onderzocht. Door ze te verzenden help je ons { -brand-product-name } te verbeteren. Als je deze melding sluit, worden deze rapporten genegeerd.
     }
 requested-crash-reports-dont-show-again =
     .label = Niet meer tonen

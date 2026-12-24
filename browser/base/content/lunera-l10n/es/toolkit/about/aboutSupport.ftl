@@ -5,8 +5,8 @@
 page-title = Información para solucionar problemas
 page-subtitle =
     Esta página contiene información técnica que puede resultar útil al intentar
-    resolver un problema. Si busca respuestas a preguntas frecuentes sobre
-    { -brand-short-name }, visite nuestro <a data-l10n-name="support-link">sitio web de asistencia</a>.
+    resolver un problema. Si buscas respuestas a preguntas frecuentes sobre
+    { -brand-short-name }, visita nuestro <a data-l10n-name="support-link">sitio web de asistencia</a>.
 crashes-title = Informes de fallos
 crashes-id = ID del informe
 crashes-send-date = Enviado
@@ -84,7 +84,7 @@ modified-key-prefs-title = Preferencias importantes modificadas
 modified-prefs-name = Nombre
 modified-prefs-value = Valor
 user-js-title = Preferencias de user.js
-user-js-description = La carpeta de su perfil contiene un <a data-l10n-name="user-js-link">archivo user.js</a>, que incluye preferencias que no ha creado { -brand-short-name }.
+user-js-description = La carpeta de tu perfil contiene un <a data-l10n-name="user-js-link">archivo user.js</a>, que incluye preferencias que no ha creado { -brand-short-name }.
 locked-key-prefs-title = Preferencias importantes bloqueadas
 locked-prefs-name = Nombre
 locked-prefs-value = Valor
@@ -131,10 +131,10 @@ sandbox-sys-call-number = Llamada al sistema
 sandbox-sys-call-args = Argumentos
 troubleshoot-mode-title = Diagnosticar problemas
 restart-in-troubleshoot-mode-label = Modo de resolución de problemas…
-clear-startup-cache-title = Pruebe a borrar la caché de inicio
+clear-startup-cache-title = Prueba a borrar la caché de inicio
 clear-startup-cache-label = Borrar caché de inicio…
 startup-cache-dialog-title2 = ¿Reiniciar { -brand-short-name } para borrar la caché de inicio?
-startup-cache-dialog-body2 = Esto no cambiará sus ajustes ni eliminará extensiones.
+startup-cache-dialog-body2 = Esto no cambiará tus ajustes ni eliminará extensiones.
 restart-button-label = Reiniciar
 audio-backend = Backend de audio
 max-audio-channels = Canales máximos
@@ -162,7 +162,7 @@ media-codec-support-hw-encoding = Codificación por hardware
 media-codec-support-codec-name = Nombre del códec
 media-codec-support-supported = Compatible
 media-codec-support-unsupported = No compatible
-media-codec-support-error = Información de compatibilidad de códecs no disponible. Reproduzca un archivo multimedia e inténtelo de nuevo.
+media-codec-support-error = Información de compatibilidad de códecs no disponible. Reproduce un archivo multimedia e inténtalo de nuevo.
 media-codec-support-lack-of-extension = Instalar extensión
 media-content-decryption-modules-title = Información de módulos de descifrado de contenido
 media-key-system-name = Nombre del sistema de claves
@@ -208,11 +208,11 @@ pending-reports =
     }
 raw-data-copied = Datos sin procesar copiados al portapapeles
 text-copied = Texto copiado al portapapeles
-blocked-driver = Bloqueado para la versión de su controlador gráfico.
-blocked-gfx-card = Bloqueado para su tarjeta gráfica por problemas de controlador sin resolver.
-blocked-os-version = Bloqueado para la versión de su sistema operativo.
-blocked-mismatched-version = Bloqueado porque la versión de su controlador gráfico no coincide entre el registro y la DLL.
-try-newer-driver = Bloqueado para la versión de su controlador gráfico. Pruebe a actualizarlo a la versión { $driverVersion } o posterior.
+blocked-driver = Bloqueado para la versión de tu controlador gráfico.
+blocked-gfx-card = Bloqueado para tu tarjeta gráfica por problemas de controlador sin resolver.
+blocked-os-version = Bloqueado para la versión de tu sistema operativo.
+blocked-mismatched-version = Bloqueado porque la versión de tu controlador gráfico no coincide entre el registro y la DLL.
+try-newer-driver = Bloqueado para la versión de tu controlador gráfico. Prueba a actualizarlo a la versión { $driverVersion } o posterior.
 clear-type-parameters = Parámetros de ClearType
 compositing = Composición
 support-font-determination = Información de depuración de visibilidad de fuentes
@@ -264,7 +264,7 @@ has-seccomp-bpf = Seccomp-BPF (filtrado de llamadas al sistema)
 has-seccomp-tsync = Sincronización de hilos Seccomp
 has-user-namespaces = Espacios de nombres de usuario
 has-privileged-user-namespaces = Espacios de nombres de usuario para procesos privilegiados
-support-user-namespaces-unavailable = { $status } — Su sistema no permite esta función. Esto puede limitar las funciones de seguridad de { -brand-short-name }.
+support-user-namespaces-unavailable = { $status } — Tu sistema no permite esta función. Esto puede limitar las funciones de seguridad de { -brand-short-name }.
 can-sandbox-content = Aislamiento del proceso de contenido
 can-sandbox-media = Aislamiento de plugins multimedia
 content-sandbox-level = Nivel de aislamiento del proceso de contenido
@@ -324,7 +324,7 @@ support-remote-settings-sync-history-infos = Información
 support-remote-experiments-title = Experimentos remotos
 support-remote-experiments-name = Nombre
 support-remote-experiments-branch = Rama del experimento
-support-remote-experiments-see-about-studies = Consulte <a data-l10n-name="support-about-studies-link">about:studies</a> para obtener más información, incluido cómo desactivar experimentos concretos o impedir que { -brand-short-name } ejecute este tipo de experimentos en el futuro.
+support-remote-experiments-see-about-studies = Consulta <a data-l10n-name="support-about-studies-link">about:studies</a> para obtener más información, incluido cómo desactivar experimentos concretos o impedir que { -brand-short-name } ejecute este tipo de experimentos en el futuro.
 support-remote-features-title = Funciones remotas
 support-remote-features-name = Nombre
 support-remote-features-status = Estado

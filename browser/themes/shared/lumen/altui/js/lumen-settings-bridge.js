@@ -49,7 +49,37 @@ const engineKeyOf = name => {
   return undefined;
 };
 const Search = () => ChromeUtils.importESModule("moz-src:///toolkit/components/search/SearchService.sys.mjs").SearchService;
+const customEngine = () => ({ name: Prefs.getStringPref("lumen.search.customName", ""), url: Prefs.getStringPref("lumen.search.customUrl", "") });
+async function saveCustomEngine({ name, url }) {
+  name = String(name || "").trim().slice(0, 40);
+  url = String(url || "").trim();
+  if (!name) throw new Error("Bitte einen Namen eingeben.");
+  let ok = false;
+  try { ok = /^https?:$/.test(new URL(url).protocol) && url.includes("%s"); } catch { ok = false; }
+  if (!ok) throw new Error("Die Adresse muss mit https:// beginnen und %s enthalten.");
+  const S = Search();
+  await S.init();
+  const old = customEngine();
+  const taken = S.getEngineByName(name);
+  if (taken && name !== old.name) throw new Error("Diesen Namen gibt es schon.");
+  const prev = old.name ? S.getEngineByName(old.name) : null;
+  if (prev) await S.removeEngine(prev, S.CHANGE_REASON.USER);
+  const engine = await S.addUserEngine({ name, url: url.replaceAll("%s", "{searchTerms}"), alias: "" });
+  await S.setDefault(engine, S.CHANGE_REASON.USER);
+  Prefs.setStringPref("lumen.search.customName", name);
+  Prefs.setStringPref("lumen.search.customUrl", url);
+  Prefs.setStringPref("lumen.search.engine", "custom");
+}
+if (Prefs) window.__lumenCustomEngine = { get: customEngine, set: saveCustomEngine };
 async function setEngine(key) {
+  if (key === "custom") {
+    const c = customEngine();
+    const S = Search();
+    await S.init();
+    const engine = c.name ? S.getEngineByName(c.name) : null;
+    if (engine) { await S.setDefault(engine, S.CHANGE_REASON.USER); Prefs.setStringPref("lumen.search.engine", "custom"); }
+    return;
+  }
   const def = ENGINE_DEFS[key];
   if (!def) return;
   const S = Search();
@@ -61,10 +91,83 @@ async function setEngine(key) {
   Prefs.setStringPref("lumen.search.engine", key);
 }
 
+// Beim Beenden loeschen: nur die drei gewaehlten Arten. Ohne den Merker stellt Gecko beim Beenden
+// die alten Vorgaben wieder her (alles an) und wuerde mehr loeschen als gewaehlt.
+const SHUT = "privacy.clearOnShutdown_v2.";
+const shutGuard = () => {
+  Prefs.setBoolPref("privacy.sanitize.clearOnShutdown.hasMigratedToNewPrefs3", true);
+  Prefs.setBoolPref(SHUT + "formdata", false);
+  Prefs.setBoolPref(SHUT + "siteSettings", false);
+  Prefs.setBoolPref(SHUT + "historyFormDataAndDownloads", false);
+};
+const shut = name => ({
+  read: () => Prefs.getBoolPref(SHUT + name, false),
+  write: v => { shutGuard(); Prefs.setBoolPref(SHUT + name, v === true); },
+});
+
+// Adressen verschluesselt nachschlagen (DNS ueber HTTPS), ab Werk aus. Modus 2: antwortet der Anbieter nicht,
+// fragt Gecko wie sonst das Netz; die Seite zeigt das an. Ist das VPN an, bleibt dessen Wert (5) stehen und
+// der Wunsch wird nur in dessen Sicherung eingetragen, damit er nach dem Ausschalten des VPN gilt.
+const DNS_ON = "lumen.dns.secure", DNS_WHO = "lumen.dns.provider", TRR_MODE = "network.trr.mode";
+const DNS_PROVIDERS = [
+  { id: "quad9", name: "Quad9", uri: "https://dns.quad9.net/dns-query" },
+  { id: "mullvad", name: "Mullvad", uri: "https://dns.mullvad.net/dns-query" },
+  { id: "cloudflare", name: "Cloudflare", uri: "https://mozilla.cloudflare-dns.com/dns-query" },
+];
+const vpnOn = () => Prefs.getBoolPref("lunera.private.vpn.enabled", false) && Prefs.prefHasUserValue("lunera.private.vpn.savedProxy");
+const dnsGet = () => {
+  const id = Prefs.getStringPref(DNS_WHO, "quad9");
+  return { on: Prefs.getBoolPref(DNS_ON, false), provider: DNS_PROVIDERS.some(p => p.id === id) ? id : "quad9" };
+};
+function dnsApply() {
+  const { on, provider } = dnsGet();
+  if (on) Prefs.setStringPref("network.trr.uri", DNS_PROVIDERS.find(p => p.id === provider).uri);
+  else Prefs.clearUserPref("network.trr.uri");
+  if (vpnOn()) {
+    try {
+      const saved = JSON.parse(Prefs.getStringPref("lunera.private.vpn.savedProxy", "{}")) || {};
+      saved[TRR_MODE] = on ? 2 : null;
+      Prefs.setStringPref("lunera.private.vpn.savedProxy", JSON.stringify(saved));
+    } catch (e) { console.error(e); }
+    return;
+  }
+  if (on) Prefs.setIntPref(TRR_MODE, 2);
+  else Prefs.clearUserPref(TRR_MODE);
+}
+window.__lumenDns = {
+  providers: DNS_PROVIDERS.map(p => ({ id: p.id, name: p.name })),
+  get: dnsGet,
+  set: ({ on, provider }) => {
+    if (typeof on === "boolean") Prefs.setBoolPref(DNS_ON, on);
+    if (DNS_PROVIDERS.some(p => p.id === provider)) Prefs.setStringPref(DNS_WHO, provider);
+    dnsApply();
+  },
+  state: () => {
+    if (vpnOn()) return "vpn";
+    const D = Ci.nsIDNSService, s = Services.dns.currentTrrConfirmationState;
+    return s === D.CONFIRM_OK ? "ok" : s === D.CONFIRM_FAILED || s === D.CONFIRM_TRYING_FAILED ? "failed" : "trying";
+  },
+};
+
 const MAP = {
+  shutClear: {
+    read: () => Prefs.getBoolPref("privacy.sanitize.sanitizeOnShutdown", false),
+    write: v => { shutGuard(); Prefs.setBoolPref("privacy.sanitize.sanitizeOnShutdown", v === true); },
+  },
+  shutChosen: {
+    read: () => Prefs.getBoolPref("lumen.shutclear.chosen", false),
+    write: v => Prefs.setBoolPref("lumen.shutclear.chosen", v === true),
+  },
+  shutHistory: shut("browsingHistoryAndDownloads"),
+  shutCookies: shut("cookiesAndStorage"),
+  shutCache: shut("cache"),
   engine: {
     read: () => {
-      try { return engineKeyOf(Search().defaultEngine?.name) || Prefs.getStringPref("lumen.search.engine", "ddg"); }
+      try {
+        const name = Search().defaultEngine?.name;
+        if (name && name === customEngine().name) return "custom";
+        return engineKeyOf(name) || Prefs.getStringPref("lumen.search.engine", "ddg");
+      }
       catch { return Prefs.getStringPref("lumen.search.engine", "ddg"); }
     },
     write: v => { setEngine(String(v)).catch(e => console.error("Lunera Suchmaschine", e)); },
@@ -78,6 +181,17 @@ const MAP = {
   adblock: bool("lumen.adblock.enabled"),
   suggest: bool("browser.search.suggest.enabled"),
   tabPreview: bool("browser.tabs.hoverPreview.enabled"),
+  ctrlTabRecent: bool("browser.ctrlTab.sortByRecentlyUsed"),
+  translatePages: {
+    read: () => Prefs.getBoolPref("browser.translations.enable", false),
+    write: v => {
+      Prefs.setBoolPref("browser.translations.enable", v === true);
+      if (v === true && !Prefs.getStringPref("browser.translations.mostRecentTargetLanguages", "")) {
+        const lang = ChromeUtils.importESModule("chrome://browser/content/LuneraStrings.sys.mjs").LuneraStrings.lang;
+        Prefs.setStringPref("browser.translations.mostRecentTargetLanguages", lang === "zh" ? "zh-Hans" : lang);
+      }
+    },
+  },
   // Bild-im-Bild ist ab Werk aus; der Schalter braucht beide Prefs, sonst passiert beim Tabwechsel nichts
   autoPip: {
     read: () => Prefs.getBoolPref("media.videocontrols.picture-in-picture.enabled", false) &&
@@ -131,9 +245,9 @@ const MAP = {
     read: () => (Prefs.getIntPref("browser.startup.page") === 3 ? "restore" : "newtab"),
     write: v => Prefs.setIntPref("browser.startup.page", v === "restore" ? 3 : 1),
   },
-  webDark: {
-    read: () => Prefs.getIntPref("layout.css.prefers-color-scheme.content-override") === 3,
-    write: v => Prefs.setIntPref("layout.css.prefers-color-scheme.content-override", v ? 3 : 2),
+  webScheme: {
+    read: () => ({ 0: "dark", 1: "light" })[Prefs.getIntPref("layout.css.prefers-color-scheme.content-override")] || "lumen",
+    write: v => Prefs.setIntPref("layout.css.prefers-color-scheme.content-override", v === "dark" ? 0 : v === "light" ? 1 : 3),
   },
   theme: {
     read: () => {
@@ -151,7 +265,7 @@ const MAP = {
     read: () => Prefs.getIntPref("ui.prefersReducedMotion", 0) === 1,
     write: v => (v ? Prefs.setIntPref("ui.prefersReducedMotion", 1) : Prefs.clearUserPref("ui.prefersReducedMotion")),
   },
-  smartscreen: bool("lumen.warnlist.enabled"),
+  smartscreen: bool("lumen.safety.enabled"),
   // Streng/Ausgewogen: Tracker ueberall blockieren. Einfach: nur in privaten Fenstern (Gecko Standard). Aus: nirgends.
   tracking: {
     read: () => {
@@ -186,6 +300,10 @@ const MAP = {
     read: () => Prefs.getIntPref("lunera.tabsleep.minutes", 30),
     write: v => Prefs.setIntPref("lunera.tabsleep.minutes", [15, 30, 60].includes(Number(v)) ? Number(v) : 30),
   },
+  tabSleepKeep: {
+    read: () => Prefs.getIntPref("lunera.tabsleep.keepMinutes", 0),
+    write: v => Prefs.setIntPref("lunera.tabsleep.keepMinutes", [15, 30, 60].includes(Number(v)) ? Number(v) : 0),
+  },
   brightness: {
     read: () => Prefs.getIntPref("lunera.light.brightness", 100),
     write: v => Prefs.setIntPref("lunera.light.brightness", Math.min(100, Math.max(40, Number(v) || 100))),
@@ -214,8 +332,17 @@ const MAP = {
     write: v => Prefs.setIntPref("permissions.default.desktop-notification", v ? 2 : 0),
   },
   custom: {
-    read: () => Object.fromEntries(Object.entries(CUSTOM).map(([k, p]) => [k, Prefs.getStringPref(p)])),
+    read: () => {
+      const out = Object.fromEntries(Object.entries(CUSTOM).map(([k, p]) => [k, Prefs.getStringPref(p)]));
+      const list = Prefs.getStringPref("lumen.design.customColors", "").split(",").filter(c => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 4);
+      out.colors = list.length ? list : [out.bg1];
+      return out;
+    },
     write: v => {
+      if (v && Array.isArray(v.colors)) {
+        const list = v.colors.filter(c => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 4);
+        if (list.length) Prefs.setStringPref("lumen.design.customColors", list.join(","));
+      }
       for (const [k, p] of Object.entries(CUSTOM)) {
         if (v && typeof v[k] === "string") Prefs.setStringPref(p, v[k]);
       }
@@ -299,7 +426,7 @@ function wsRow() {
   const list = make("div", { className: "lumen-ws-list", style: "width:100%;margin-top:8px" });
   const en = () => {
     const w = window.browsingContext?.topChromeWindow;
-    return w?.lumenUiGerman ? !w.lumenUiGerman() : Prefs.getStringPref("lumen.ui.lang", "de") !== "de";
+    return w?.lumenUiGerman ? !w.lumenUiGerman() : ChromeUtils.importESModule("chrome://browser/content/LuneraStrings.sys.mjs").LuneraStrings.lang !== "de";
   };
   const spaces = () => {
     const w = browserWindows()[0];
@@ -374,7 +501,7 @@ function wsRow() {
   window.addEventListener("unload", () => Prefs.removeObserver("lumen.spaces", obs));
   return make("div", { className: "srow srow-stack lumen-ws-row" },
     make("div", { className: "txt" }, make("b", { textContent: "Spaces" }),
-      make("span", { textContent: "Eigene Tab-Gruppen. Wechseln mit Strg+Alt+1 bis 9." })),
+      make("span", { textContent: "Getrennte Bereiche mit eigenen Tabs. Wechseln mit Strg+Alt+1 bis 9." })),
     list);
 }
 

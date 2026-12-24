@@ -6,11 +6,11 @@ error-title-text = Vítejte, lidé!
 error-short-desc-text = Přišli jsme vás navštívit v míru a s dobrou vůlí.
 error-long-desc1 = Robot nesmí ublížit člověku nebo svou nečinností dopustit, aby člověku bylo ublíženo.
 error-long-desc2 = Roboti viděli věci, kterým byste vy lidé nevěřili.
-error-long-desc3 = Robot je váš plastový kamarád, se kterým je zábava.
+error-long-desc3 = Robot je tvůj plastový kamarád, se kterým je zábava.
 error-long-desc4 = Roboti mají lesklé kovové pozadí, do kterého se nekouše.
 error-trailer-desc-text = A mají plán.
 error-try-again = Zkusit znovu
-    .label2 = Už prosím toto tlačítko nemačkejte.
+    .label2 = Už prosím toto tlačítko nemačkej.
 
 ### en-US
 

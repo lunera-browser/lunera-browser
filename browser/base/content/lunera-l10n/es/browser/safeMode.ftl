@@ -9,9 +9,9 @@ start-troubleshoot-mode =
     .label = Abrir
 refresh-profile =
     .label = Restablecer { -brand-short-name }
-troubleshoot-mode-description = Use este modo especial de { -brand-short-name } para diagnosticar problemas. Sus extensiones y personalizaciones se desactivarán temporalmente.
-skip-troubleshoot-refresh-profile = También puede omitir la resolución de problemas y restablecer { -brand-short-name }.
-auto-safe-mode-description = { -brand-short-name } se ha cerrado inesperadamente al iniciarse. Puede deberse a complementos u otros problemas. Puede intentar resolverlo en el modo seguro.
+troubleshoot-mode-description = Usa este modo especial de { -brand-short-name } para diagnosticar problemas. Tus extensiones y personalizaciones se desactivarán temporalmente.
+skip-troubleshoot-refresh-profile = También puedes omitir la resolución de problemas y restablecer { -brand-short-name }.
+auto-safe-mode-description = { -brand-short-name } se ha cerrado inesperadamente al iniciarse. Puede deberse a complementos u otros problemas. Puedes intentar resolverlo en el modo seguro.
 
 ### en-US
 

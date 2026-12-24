@@ -61,6 +61,7 @@ select {
 .ico-edit { background-image: url("chrome://browser/skin/lumen/icons/edit.svg"); }
 .ico-copy { background-image: url("chrome://browser/skin/lumen/icons/copy.svg"); }
 .ico-reload { background-image: url("chrome://browser/skin/lumen/icons/reload.svg"); }
+.ico-pause { background-image: url("chrome://browser/skin/lumen/icons/pause.svg"); }
 .ico-x { background-image: url("chrome://browser/skin/lumen/icons/x.svg"); }
 .ico-check { background-image: url("chrome://browser/skin/lumen/icons/check.svg"); }
 .ico-chevron { background-image: url("chrome://browser/skin/lumen/icons/chevronRight.svg"); }
@@ -279,6 +280,7 @@ select {
 #empty[hidden],
 #menu[hidden],
 #toast[hidden],
+#confirm[hidden],
 #bar[hidden] {
   display: none;
 }
@@ -346,6 +348,39 @@ select {
   padding-block-start: 4px;
 }
 
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.day-del {
+  flex: none;
+  height: 24px;
+  margin-block: -4px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--lumen-text-2);
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.day:hover > .day-del,
+.day-del:focus-visible {
+  opacity: 1;
+}
+
+.day-del:hover {
+  background-color: var(--selected);
+  color: var(--lumen-text);
+}
+
 .row {
   display: flex;
   align-items: center;
@@ -364,6 +399,19 @@ select {
 
 .row[aria-selected="true"] {
   background-color: var(--selected);
+}
+
+.row[data-drop="into"],
+.crumb[data-drop="into"] {
+  background-color: var(--selected);
+}
+
+.row[data-drop="before"] {
+  box-shadow: 0 -2px 0 var(--lumen-focus);
+}
+
+.row[data-drop="after"] {
+  box-shadow: 0 2px 0 var(--lumen-focus);
 }
 
 .row > .fav {
@@ -453,19 +501,145 @@ select {
   color: var(--lumen-text);
 }
 
-.progress {
-  flex: none;
-  width: 96px;
-  height: 4px;
-  border-radius: 2px;
-  background-color: var(--lumen-hover);
-  overflow: hidden;
+/* Downloads */
+#title > .count {
+  margin-inline-start: 10px;
+  color: var(--lumen-text-2);
+  font-size: 12px;
+  font-weight: 400;
 }
 
-.progress > span {
+.group {
+  margin: 0;
+  padding: 24px 10px 6px;
+  color: var(--lumen-text-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.group:first-child {
+  padding-block-start: 8px;
+}
+
+.row.dl {
+  gap: 12px;
+}
+
+.row.dl > .fav {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+}
+
+.row.dl .title {
+  max-width: none;
+}
+
+.dl:is(.dl-load, .dl-wait) {
+  min-height: 46px;
+  padding: 6px 6px 6px 10px;
+}
+
+.dl:is(.dl-load, .dl-wait) > .text {
   display: block;
-  height: 100%;
-  background-color: var(--lumen-accent);
+
+  > span {
+    display: block;
+  }
+}
+
+.dl.dl-load {
+  min-height: 56px;
+  margin-block: 0 6px;
+  background: linear-gradient(color-mix(in srgb, var(--lumen-accent) 18%, transparent) 0 0) 0 0 / var(--p, 0%) 100% no-repeat var(--lumen-hover);
+
+  .title {
+    font-weight: 600;
+  }
+
+  .sub {
+    color: var(--lumen-text-2);
+  }
+
+  &:dir(rtl) {
+    background-position-x: 100%;
+  }
+}
+
+.dl-load > .pct {
+  flex: none;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.dl-load > .acts {
+  display: flex;
+}
+
+.dl-wait > .btn {
+  flex: none;
+  height: 30px;
+}
+
+.dl.bad .sub {
+  color: light-dark(#8f2a23, #f0a49c) !important;
+}
+
+.dl-done > .text > .title {
+  flex: 1 1 0;
+}
+
+.dl-done > .text > .host {
+  flex: 0 0 32%;
+  min-width: 0;
+  color: var(--lumen-text-2);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dl-done > .meta {
+  color: var(--lumen-text-2);
+  text-align: end;
+}
+
+.dl-done > .size {
+  min-width: 78px;
+}
+
+.dl-done > .when {
+  min-width: 72px;
+  padding-inline-end: 6px;
+}
+
+.dl-done > .acts {
+  min-width: 162px;
+  justify-content: flex-end;
+}
+
+#confirm {
+  position: fixed;
+  z-index: 10;
+  width: min(300px, 100vw - 16px);
+  padding: 16px;
+  border-radius: 14px;
+  background-color: var(--lumen-surface-strong);
+  box-shadow:
+    0 0 0 1px var(--lumen-edge),
+    0 12px 32px -8px var(--lumen-shadow);
+
+  > p {
+    margin: 4px 0 16px;
+    color: var(--lumen-text-2);
+  }
+
+  > .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
 }
 
 #empty {
@@ -510,6 +684,9 @@ select {
   position: fixed;
   z-index: 10;
   min-width: 240px;
+  max-width: 360px;
+  max-height: min(420px, 100vh - 16px);
+  overflow-y: auto;
   padding: 6px;
   border-radius: 14px;
   background-color: var(--lumen-surface-strong);
@@ -519,10 +696,13 @@ select {
 }
 
 #menu > button {
-  display: flex;
-  align-items: center;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   width: 100%;
   min-height: 32px;
+  line-height: 32px;
   padding: 0 10px;
   border: none;
   border-radius: 8px;
@@ -542,6 +722,99 @@ select {
   margin: 4px 6px;
   border: none;
   background-color: var(--lumen-edge);
+}
+
+#clear {
+  width: min(420px, 100vw - 32px);
+  padding: 20px;
+  border: none;
+  border-radius: 14px;
+  background-color: var(--lumen-surface);
+  color: var(--lumen-text);
+  box-shadow:
+    0 0 0 1px var(--lumen-edge),
+    0 12px 32px -8px var(--lumen-shadow);
+}
+
+#clear::backdrop {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+#clear h3 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+#clear fieldset {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+}
+
+#clear legend {
+  padding: 0 0 4px;
+  font-size: 12px;
+  color: var(--lumen-text-2);
+}
+
+#clear .choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: var(--lumen-radius);
+  cursor: pointer;
+}
+
+#clear .choice:hover {
+  background-color: var(--lumen-hover);
+}
+
+#clear .choice:has([type="radio"]:checked) {
+  background-color: var(--selected);
+  font-weight: 600;
+}
+
+#clear input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--lumen-primary);
+}
+
+#clear input:focus-visible {
+  outline: none;
+}
+
+#clear .choice:has(:focus-visible) {
+  outline: 2px solid var(--lumen-focus);
+  outline-offset: -2px;
+}
+
+#clear .grow {
+  flex: 1;
+}
+
+#clear small {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--lumen-text-2);
+}
+
+#clear .count {
+  color: var(--lumen-text-2);
+  font-weight: 400;
+}
+
+#clear .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 #toast {
@@ -625,11 +898,30 @@ select {
     inset-inline-start: 50%;
   }
 
-  :root:not([data-view="downloads"]) .row .sub {
+  .row:not(.dl) .sub {
     display: none;
   }
 
   .row .title {
     max-width: calc(100% - 110px);
   }
+
+  .dl-done > .text > .host,
+  .dl-done:not(.dim) > .size {
+    display: none;
+  }
+
+  .dl-done > .acts {
+    min-width: 0;
+  }
+
+  .dl-done > :is(.size, .when) {
+    min-width: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn, .act, .nav-item, #search, .editor input, select { outline: 1px solid ButtonBorder; outline-offset: -1px; }
+  [aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 0; }
 }

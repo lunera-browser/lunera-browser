@@ -28,9 +28,9 @@ toolbar-context-menu-reopen-closed-tabs =
         }
     .accesskey = o
 toolbar-context-turn-on-vertical-tabs =
-    .label = 开启垂直标签页
+    .label = 在侧边显示标签页
 toolbar-context-turn-off-vertical-tabs =
-    .label = 关闭垂直标签页
+    .label = 在顶部显示标签页
 toolbar-context-customize-sidebar =
     .label = 定制侧栏
 toolbar-context-menu-manage-extension =

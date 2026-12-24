@@ -530,10 +530,9 @@ class TrustPanel {
       document.getElementById("trustpanel-etp-label"),
       assets.label
     );
-    document.l10n.setAttributes(
-      document.getElementById("trustpanel-etp-description"),
-      assets.description
-    );
+    const etpDescription = document.getElementById("trustpanel-etp-description");
+    etpDescription.hidden = !this.#trackingProtectionEnabled;
+    document.l10n.setAttributes(etpDescription, assets.description);
     document.l10n.setAttributes(
       document.getElementById("trustpanel-header"),
       assets.header
@@ -829,7 +828,9 @@ class TrustPanel {
       !(this.#uri.schemeIs("https") || this.#uri.schemeIs("http"));
     if (internal) {
       set("lumen-siteinfo-connection", "lumen-siteinfo-internal");
-    } else if (this.#isSecurePage()) {
+    } else if (this.#isLocalHttp) {
+      set("lumen-siteinfo-connection", "lumen-siteinfo-local");
+    } else if (this.#uri.schemeIs("https") && this.#isSecurePage()) {
       set("lumen-siteinfo-connection", "lumen-siteinfo-encrypted");
     } else {
       set("lumen-siteinfo-connection", "lumen-siteinfo-unencrypted");
@@ -868,11 +869,17 @@ class TrustPanel {
     } catch (e) {
       console.error(e);
     }
+    document.getElementById("lumen-siteinfo-rules").parentElement.hidden = !rules;
     if (rules) {
       set("lumen-siteinfo-rules", "lumen-siteinfo-rules-count", { count: rules });
-    } else {
-      set("lumen-siteinfo-rules", "lumen-siteinfo-rules-none");
     }
+  }
+
+  get #isLocalHttp() {
+    return (
+      !!this.#uri?.schemeIs("http") &&
+      /^(localhost|.+\.localhost|127(\.\d+){3}|::1)$/.test(this.#uri.host)
+    );
   }
 
   #isSecurePage() {
@@ -1305,6 +1312,9 @@ class TrustPanel {
   #connectionLabel() {
     if (this.#isAboutNetErrorPage) {
       return "identity-connection-failure";
+    }
+    if (this.#isLocalHttp) {
+      return "lumen-siteinfo-connection-local";
     }
     if (this.#isSecurePage()) {
       return "trustpanel-connection-label-secure";

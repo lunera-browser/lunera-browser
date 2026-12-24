@@ -7,8 +7,8 @@ elevation-update-wizard =
 elevation-details-link-label =
     .value = Podrobnosti
 elevation-error-manual =
-    Aplikaci { -brand-short-name } můžete aktualizovat ručně tak, že přejdete na tento
-    odkaz a stáhnete si nejnovější verzi:
+    Aplikaci { -brand-short-name } můžeš aktualizovat ručně tak, že přejdeš na tento
+    odkaz a stáhneš si nejnovější verzi:
 elevation-finished-page = Aktualizace je připravena k instalaci
 elevation-finished-background-page =
     Bezpečnostní a stabilizační aktualizace aplikace { -brand-short-name } byla
@@ -16,15 +16,15 @@ elevation-finished-background-page =
 elevation-finished-background = Aktualizace:
 elevation-more-elevated =
     Tato aktualizace vyžaduje oprávnění správce. Nainstaluje se při příštím
-    spuštění aplikace { -brand-short-name }. Můžete { -brand-short-name } restartovat
+    spuštění aplikace { -brand-short-name }. Můžeš { -brand-short-name } restartovat
     nyní, pokračovat v práci a restartovat později, nebo tuto aktualizaci
     odmítnout.
-sandbox-missing-unprivileged-namespaces = Některé bezpečnostní funkce aplikace { -brand-short-name } mohou ve vašem operačním systému poskytovat nižší ochranu.
+sandbox-missing-unprivileged-namespaces = Některé bezpečnostní funkce aplikace { -brand-short-name } mohou ve tvém operačním systému poskytovat nižší ochranu.
 sandbox-unprivileged-namespaces-dismiss-button =
     .label = Znovu nezobrazovat
     .accesskey = n
 sandbox-unprivileged-namespaces-howtofix = Jak tento problém vyřešit
-sandbox-content-disabled-warning = Bezpečnostní sandbox je vypnutý. Vaše konfigurace není podporována a je méně bezpečná.
+sandbox-content-disabled-warning = Bezpečnostní sandbox je vypnutý. Tvoje konfigurace není podporována a je méně bezpečná.
 
 ### en-US
 

@@ -4,7 +4,7 @@
 
 site-data-settings-window =
     .title = Gérer les cookies et les données de sites
-site-data-settings-description = Les sites web suivants conservent des cookies et des données sur votre ordinateur. { -brand-short-name } garde les données des sites à stockage persistant jusqu’à ce que vous les supprimiez, et supprime celles des sites à stockage non persistant quand de l’espace est nécessaire.
+site-data-settings-description = Les sites web suivants conservent des cookies et des données sur ton ordinateur. { -brand-short-name } garde les données des sites à stockage persistant jusqu’à ce que tu les supprimes, et supprime celles des sites à stockage non persistant quand de l’espace est nécessaire.
 site-data-search-textbox =
     .placeholder = Rechercher des sites web
     .accesskey = R
@@ -31,8 +31,8 @@ site-data-removing-dialog =
     .title = { site-data-removing-header }
     .buttonlabelaccept = Supprimer
 site-data-removing-header = Suppression des cookies et des données de sites
-site-data-removing-desc = La suppression des cookies et des données de sites peut vous déconnecter de sites web. Voulez-vous vraiment effectuer ces changements ?
-site-data-removing-single-desc = La suppression des cookies et des données de sites peut vous déconnecter de sites web. Voulez-vous vraiment supprimer les cookies et les données de sites de <strong>{ $baseDomain }</strong> ?
+site-data-removing-desc = La suppression des cookies et des données de sites peut te déconnecter de sites web. Veux-tu vraiment effectuer ces changements ?
+site-data-removing-single-desc = La suppression des cookies et des données de sites peut te déconnecter de sites web. Veux-tu vraiment supprimer les cookies et les données de sites de <strong>{ $baseDomain }</strong> ?
 site-data-removing-table = Les cookies et les données des sites web suivants seront supprimés
 
 ### en-US

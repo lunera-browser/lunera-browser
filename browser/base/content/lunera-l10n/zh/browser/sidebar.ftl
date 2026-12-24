@@ -11,9 +11,9 @@ menu-view-open-tabs =
 sidebar-options-menu-button =
     .title = 打开菜单
 sidebar-history-date-today =
-    .heading = 今天 - { DATETIME($date, dateStyle: "full") }
+    .heading = 今天 - { $date }
 sidebar-history-date-yesterday =
-    .heading = 昨天 - { DATETIME($date, dateStyle: "full") }
+    .heading = 昨天 - { $date }
 sidebar-history-site-localhost =
     .heading = （本地文件）
 sidebar-history-delete =
@@ -60,7 +60,7 @@ sidebar-context-menu-open-in-container-tab =
 sidebar-context-menu-open-in-window =
     .label = 在新窗口中打开
 sidebar-context-menu-open-in-private-window =
-    .label = 在新无痕窗口中打开
+    .label = 在新隐私窗口中打开
 sidebar-context-menu-forget-site =
     .label = 清除此网站的所有数据…
 sidebar-context-menu-bookmark-tab =
@@ -167,9 +167,9 @@ sidebar-pins-promo-text = 将重要的标签页拖到这里，方便随时访问
 ## Labels for sidebar history panel
 
 sidebar-history-date-this-month =
-  .heading = { DATETIME($date, dateStyle: "full") }
+  .heading = { $date }
 sidebar-history-date-prev-month =
-  .heading = { DATETIME($date, month: "long", year: "numeric") }
+  .heading = { $date }
 
 ## Labels for sidebar search
 

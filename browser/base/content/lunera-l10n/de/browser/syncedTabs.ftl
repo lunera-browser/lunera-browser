@@ -3,12 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 synced-tabs-sidebar-title = Synchronisierte Tabs
-synced-tabs-sidebar-noclients-subtitle = Möchten Sie hier Ihre Tabs von anderen Geräten sehen?
-synced-tabs-sidebar-intro = Zeigen Sie eine Liste der Tabs von Ihren anderen Geräten an.
-synced-tabs-sidebar-unverified = Ihr Konto muss bestätigt werden.
+synced-tabs-sidebar-noclients-subtitle = Möchtest du hier deine Tabs von anderen Geräten sehen?
+synced-tabs-sidebar-intro = Zeige eine Liste der Tabs von deinen anderen Geräten an.
+synced-tabs-sidebar-unverified = Dein Konto muss bestätigt werden.
 synced-tabs-sidebar-notabs = Keine offenen Tabs
 synced-tabs-sidebar-open-settings = Sync-Einstellungen öffnen
-synced-tabs-sidebar-tabsnotsyncing = Aktivieren Sie die Tab-Synchronisation, um eine Liste der Tabs von Ihren anderen Geräten anzuzeigen.
+synced-tabs-sidebar-tabsnotsyncing = Aktiviere die Tab-Synchronisation, um eine Liste der Tabs von deinen anderen Geräten anzuzeigen.
 synced-tabs-sidebar-connect-another-device = Weiteres Gerät verbinden
 synced-tabs-sidebar-search =
     .placeholder = Synchronisierte Tabs durchsuchen
@@ -25,7 +25,7 @@ synced-tabs-context-open-in-window =
     .label = In neuem Fenster öffnen
     .accesskey = e
 synced-tabs-context-open-in-private-window =
-    .label = In neuem Inkognito-Fenster öffnen
+    .label = In neuem privaten Fenster öffnen
     .accesskey = I
 synced-tabs-context-bookmark =
     .label = Lesezeichen für Tab hinzufügen…

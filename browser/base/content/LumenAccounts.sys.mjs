@@ -3,9 +3,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 /**
- * Lunera Konto: gemeinsame Anmeldung von Browser, Lunera Vault und Lunera Vault Add-in.
+ * Lunera Konto: gemeinsame Anmeldung von Browser und Lunera Vault.
  * Daten und Dateiformate bleiben wie in Lunera fuer Windows (%LOCALAPPDATA%\Lumen):
- *   lumen-data.json     Konten, lokaler Tresor, Anzeigenamen, Profilbilder (hier nur Profilfelder geschrieben)
+ *   lumen-data.json     Konten, lokaler Tresor, Anzeigenamen, Profilbilder (hier nur Eintraege, Master-Passwort und Profilfelder geschrieben)
  *   active-session.dat  gemeinsame Anmeldung, DPAPI mit Entropie "Lumen-Handoff-v1"
  * Der Tresorschluessel steht nicht in active-session.dat (Format v2), sondern im Speicher und, solange keine
  * eigene Sperrzeit gewaehlt ist, geschuetzt in key-store.dat. Ohne ihn gilt das Konto als gesperrt.
@@ -25,6 +25,12 @@ const { PrivateBrowsingUtils } = ChromeUtils.importESModule(
   "resource://gre/modules/PrivateBrowsingUtils.sys.mjs"
 );
 
+const { AsyncShutdown } = ChromeUtils.importESModule(
+  "resource://gre/modules/AsyncShutdown.sys.mjs"
+);
+const { PlacesUtils } = ChromeUtils.importESModule(
+  "resource://gre/modules/PlacesUtils.sys.mjs"
+);
 const WIN = AppConstants.platform == "win";
 let memKey = null;
 let memSession = null;
@@ -41,6 +47,74 @@ const SESSION_FILE = "active-session.dat";
 const KEY_FILE = "key-store.dat";
 const POLL_MS = 3000;
 const POLL_IDLE_MS = 15000;
+
+// Meldungen fuer die deutsche Oberflaeche, sonst Englisch
+const GERMAN = {
+  "Lunera data is busy. Please try again.":
+    "Die Daten von Lunera sind gerade belegt. Bitte erneut versuchen.",
+  "The vault key could not be decrypted.":
+    "Der Tresorschlüssel konnte nicht entschlüsselt werden.",
+  "Invalid 2FA key":
+    "Ungültiger 2FA-Schlüssel",
+  "Servers on the internet need https. Enter the address with https://.":
+    "Server im Internet brauchen https. Gib die Adresse mit https:// ein.",
+  "The server asks for insecure sign-in values. Sign-in cancelled.":
+    "Der Server verlangt unsichere Anmeldewerte. Anmeldung abgebrochen.",
+  "Server not reachable. Is the home server running and is the address correct?":
+    "Server nicht erreichbar. Läuft der Homeserver und stimmt die Adresse?",
+  "Enter username and password.":
+    "Gib Benutzername und Passwort ein.",
+  "Username: 3 to 32 characters, only a to z, 0 to 9, dot, minus, underscore.":
+    "Benutzername: 3 bis 32 Zeichen, nur a bis z, 0 bis 9, Punkt, Minus, Unterstrich.",
+  "This user already exists.":
+    "Diesen Benutzer gibt es schon.",
+  "Lunera data could not be read. Nothing was saved.":
+    "Die Daten von Lunera konnten nicht gelesen werden. Es wurde nichts gespeichert.",
+  "Your Lunera data could not be read.":
+    "Deine Lunera-Daten konnten nicht gelesen werden.",
+  "Saving failed. Is the disk full or read-only?":
+    "Speichern fehlgeschlagen. Ist die Festplatte voll oder schreibgeschützt?",
+  "Wrong master password.":
+    "Master-Passwort falsch.",
+  "Enter the 2FA code.":
+    "Gib den 2FA-Code ein.",
+  "Wrong 2FA code.":
+    "2FA-Code falsch.",
+  "Nobody is signed in.":
+    "Niemand ist angemeldet.",
+  "Enter the master password.":
+    "Gib das Master-Passwort ein.",
+  "Local account not found.":
+    "Lokales Konto nicht gefunden.",
+  "Sign in again.":
+    "Melde dich erneut an.",
+  "The vault is locked.":
+    "Der Tresor ist gesperrt.",
+  "The master password needs at least 10 characters.":
+    "Das Master-Passwort braucht mindestens 10 Zeichen.",
+  "The recovery key has 32 characters.":
+    "Der Wiederherstellungsschlüssel hat 32 Zeichen.",
+  "The recovery key is wrong.":
+    "Der Wiederherstellungsschlüssel ist falsch.",
+  "Invalid entry.":
+    "Ungültiger Eintrag.",
+  "There is no account “$1” on this device.":
+    "Auf diesem Gerät gibt es kein Konto „$1“.",
+};
+
+function fail(text, name = "") {
+  let german = false;
+  try {
+    german =
+      ChromeUtils.importESModule(
+        "chrome://browser/content/LuneraStrings.sys.mjs"
+      ).LuneraStrings.language() == "de";
+  } catch {}
+  const e = new Error(((german && GERMAN[text]) || text).replace("$1", () => name));
+  // Lunera Vault ist auf Deutsch geschrieben und uebersetzt diese Fassung selbst in die gewaehlte Sprache
+  e.german = (GERMAN[text] || text).replace("$1", () => name);
+  return e;
+}
 
 const te = new TextEncoder();
 const td = new TextDecoder();
@@ -110,23 +184,116 @@ async function makeDataDir() {
 async function replaceFile(file, bytes, backup = false) {
   const tmp = file + "." + Math.random().toString(36).slice(2) + ".tmp";
   try {
-    await IOUtils.write(tmp, bytes, { flush: !WIN });
+    await IOUtils.write(tmp, bytes, { flush: !WIN || backup });
     if (!WIN) {
       await IOUtils.setPermissions(tmp, 0o600, false);
     }
     if (backup && (await IOUtils.exists(file))) {
-      if (WIN) {
-        await IOUtils.copy(file, file + ".bak");
-      } else {
-        await IOUtils.copy(file, tmp + "2");
+      await IOUtils.copy(file, tmp + "2");
+      if (!WIN) {
         await IOUtils.setPermissions(tmp + "2", 0o600, false);
-        await IOUtils.move(tmp + "2", file + ".bak");
       }
+      await moveOver(tmp + "2", file + ".bak");
     }
-    await IOUtils.move(tmp, file);
+    await moveOver(tmp, file);
   } catch (e) {
     await IOUtils.remove(tmp, { ignoreAbsent: true }).catch(() => {});
-    throw e;
+    await IOUtils.remove(tmp + "2", { ignoreAbsent: true }).catch(() => {});
+    console.error("Lunera Konto: schreiben", e);
+    throw fail("Saving failed. Is the disk full or read-only?");
+  }
+}
+
+// Unter Windows kann ein anderes Programm (Virenscanner, Lunera Vault) die Zieldatei kurz festhalten
+async function moveOver(from, to) {
+  for (let i = 0; ; i++) {
+    try {
+      await IOUtils.move(from, to);
+      return;
+    } catch (e) {
+      if (!WIN || i == 9) {
+        throw e;
+      }
+      await new Promise(r => setTimeout(r, 50 * (i + 1)));
+    }
+  }
+}
+
+async function readObject(name) {
+  const data = JSON.parse((await IOUtils.readUTF8(dataPath(name))).replace(/^\uFEFF/, ""));
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new SyntaxError("kein Objekt");
+  }
+  return data;
+}
+
+// lumen-data.json fuer eine Aenderung lesen. Beschaedigt oder verschwunden (Stromausfall): wie in Lunera Vault aus der
+// .bak wiederherstellen, die alte Datei wird nur umbenannt. Sonst Fehler, damit nichts ueberschrieben wird.
+let tidied = false;
+async function readDataForWrite() {
+  const file = dataPath(DATA_FILE);
+  try {
+    const data = await readObject(DATA_FILE);
+    if (!tidied) {
+      tidied = true;
+      await removeLeftovers(DATA_FILE);
+    }
+    return data;
+  } catch (e) {
+    console.error("Lunera Konto: Daten lesen", e);
+    try {
+      // Nur bei kaputtem Inhalt oder fehlender Datei, nicht wenn ein anderes Programm sie gerade festhaelt
+      const bytes = (await IOUtils.exists(file)) ? await IOUtils.read(file) : null;
+      const data = await readObject(DATA_FILE + ".bak");
+      if (bytes) {
+        const now = new Date();
+        const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, "0")).join("");
+        await moveOver(file, `${file}.corrupt-${stamp(now)}-${time}.json`);
+      }
+      await replaceFile(file, te.encode(JSON.stringify(data)));
+      return data;
+    } catch (e2) {
+      console.error("Lunera Konto: aus Sicherung lesen", e2);
+    }
+    throw fail("Lunera data could not be read. Nothing was saved.");
+  }
+}
+
+const stamp = d =>
+  [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("");
+
+// Sicherung wie in Lunera Vault: der erste Stand jedes Tages, 30 Tage lang (backup\JJJJMMTT\lumen-data.json).
+// Mit extra zusaetzlich eine Kopie vor einem groesseren Eingriff. Schlaegt nur die Tageskopie fehl, wird trotzdem gespeichert.
+async function snapshotData(extra = "") {
+  const file = dataPath(DATA_FILE);
+  const root = dataPath("backup");
+  const now = new Date();
+  const copy = async (dir, name) => {
+    const dst = PathUtils.join(root, dir, name);
+    await IOUtils.makeDirectory(PathUtils.join(root, dir), { ignoreExisting: true, permissions: 0o700 });
+    if (!(await IOUtils.exists(dst))) {
+      await IOUtils.copy(file, dst);
+      if (!WIN) {
+        await IOUtils.setPermissions(dst, 0o600, false);
+      }
+    }
+  };
+  if (extra) {
+    const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, "0")).join("");
+    await copy(extra, `${stamp(now)}-${time}-${DATA_FILE}`);
+  }
+  try {
+    await copy(stamp(now), DATA_FILE);
+    // Die letzten 30 Staende bleiben immer, auch wenn die Uhr des Geraets falsch geht
+    const oldest = stamp(new Date(now.getTime() - 30 * 864e5));
+    const days = (await IOUtils.getChildren(root)).filter(p => /^\d{8}$/.test(PathUtils.filename(p))).sort();
+    for (const path of days.slice(0, -30)) {
+      if (PathUtils.filename(path) < oldest) {
+        await IOUtils.remove(path, { recursive: true });
+      }
+    }
+  } catch (e) {
+    console.error("Lunera Konto: Tagessicherung", e);
   }
 }
 
@@ -139,6 +306,7 @@ function loadDpapi() {
     "resource://gre/modules/ctypes.sys.mjs"
   );
   const crypt32 = ctypes.open("Crypt32.dll");
+  const user32 = ctypes.open("User32.dll");
   const kernel32 = ctypes.open("Kernel32.dll");
   const BLOB = new ctypes.StructType("DATA_BLOB", [
     { cbData: ctypes.uint32_t },
@@ -157,6 +325,9 @@ function loadDpapi() {
   );
   const localFree = kernel32.declare(
     "LocalFree", abi, ctypes.voidptr_t, ctypes.voidptr_t
+  );
+  const openMutex = kernel32.declare(
+    "OpenMutexW", abi, ctypes.voidptr_t, ctypes.uint32_t, ctypes.int32_t, ctypes.char16_t.ptr
   );
   const createMutex = kernel32.declare(
     "CreateMutexW", abi, ctypes.voidptr_t,
@@ -185,8 +356,14 @@ function loadDpapi() {
   const unmapView = kernel32.declare(
     "UnmapViewOfFile", abi, ctypes.int32_t, ctypes.voidptr_t
   );
+  const openInputDesktop = user32.declare(
+    "OpenInputDesktop", abi, ctypes.voidptr_t, ctypes.uint32_t, ctypes.int32_t, ctypes.uint32_t
+  );
+  const closeDesktop = user32.declare(
+    "CloseDesktop", abi, ctypes.int32_t, ctypes.voidptr_t
+  );
   dpapi = {
-    ctypes, BLOB, protect, unprotect, localFree, createMutex, waitFor, release, closeHandle,
+    openInputDesktop, closeDesktop, ctypes, BLOB, protect, unprotect, localFree, openMutex, createMutex, waitFor, release, closeHandle,
     createMapping, openMapping, mapView, unmapView,
   };
   return dpapi;
@@ -277,7 +454,7 @@ async function withFileLock(name, ms, fn) {
           crashed = true;
           await IOUtils.remove(file, { ignoreAbsent: true });
         } else if (Date.now() > end) {
-          throw new Error("Lunera data is busy. Please try again.");
+          throw fail("Lunera data is busy. Please try again.");
         } else {
           await new Promise(r => setTimeout(r, 50));
         }
@@ -301,23 +478,55 @@ async function withMutex(name, ms, fn) {
     await makeDataDir();
     return withFileLock(name, ms, fn);
   }
-  const d = loadDpapi();
-  const h = d.createMutex(null, 0, name);
-  let own = false;
-  try {
-    if (h && !h.isNull()) {
-      const r = d.waitFor(h, ms);
-      own = r === 0 || r === 0x80;
-    }
-    return await fn();
-  } finally {
-    if (h && !h.isNull()) {
+  // Ein Windows-Mutex laesst denselben Thread mehrfach hinein: im selben Browser ordnet deshalb die Kette.
+  // Gewartet wird ohne den Browser anzuhalten.
+  const before = locks.get(name) || Promise.resolve();
+  const run = before.then(async () => {
+    const d = loadDpapi();
+    const h = d.createMutex(null, 0, name);
+    const valid = h && !h.isNull();
+    let own = false;
+    try {
+      for (const end = Date.now() + ms; valid; ) {
+        const r = d.waitFor(h, 0);
+        own = r === 0 || r === 0x80;
+        if (own || Date.now() > end) {
+          break;
+        }
+        await new Promise(ok => setTimeout(ok, 25));
+      }
+      if (!own && name == DATA_MUTEX_NAME) {
+        throw fail("Lunera data is busy. Please try again.");
+      }
+      return await fn();
+    } finally {
       if (own) {
         d.release(h);
       }
-      d.closeHandle(h);
+      if (valid) {
+        d.closeHandle(h);
+      }
     }
+  });
+  locks.set(name, run.catch(() => {}));
+  return run;
+}
+
+// Laeuft Lunera Vault als Programm? Eine Testkopie des Browsers spricht nie mit dem echten Programm.
+function programRunning() {
+  if (!WIN) {
+    return false;
   }
+  if (Services.env.get("LUMEN_DATA_ROOT")) {
+    return !!Services.env.get("LUMEN_LOCK_PORT");
+  }
+  const d = loadDpapi();
+  const h = d.openMutex(0x00100000, 0, "Local\\Lumen-Lock");
+  if (!h || h.isNull()) {
+    return false;
+  }
+  d.closeHandle(h);
+  return true;
 }
 
 // Tresorschluessel der gemeinsamen Anmeldung: nur im Arbeitsspeicher (benannter Speicherbereich, Gegenstueck in
@@ -383,7 +592,7 @@ async function keyShareRead() {
     return memKey;
   }
   const d = loadDpapi();
-  const h = keyHandle || d.openMapping(0x04, 0, await keyShareName());
+  const h = keyHandle || d.openMapping(0x06, 0, await keyShareName());
   if (!h || h.isNull()) {
     return null;
   }
@@ -436,6 +645,8 @@ function keyShareRelease() {
 // macOS und Linux: Die Anmeldung an einem Server steht mit im Eintrag (dort gibt es dafuer keine eigene Datei).
 const KEYSTORE_LABEL = "Lunera Vault";
 const AUTOLOCK_PREF = "lumen.vault.autoLockMinutes";
+const LOCK_SCREEN_PREF = "lumen.vault.lockWithScreen";
+const LOCK_CLOSE_PREF = "lumen.vault.lockOnClose";
 const NO_STORE_FILE = "key-store.off";
 let storeAllowed = true;
 
@@ -483,9 +694,22 @@ function ownLockMinutes(prefs) {
   return m === 15 && !prefs.autoLockSet ? 0 : m;
 }
 
+const locksItself = () =>
+  Services.prefs.getIntPref(AUTOLOCK_PREF, 0) > 0 || Services.prefs.getBoolPref(LOCK_CLOSE_PREF, false);
+
+// Bei gesperrtem Windows gehoert die Eingabe einem anderen Desktop, den dieses Programm nicht oeffnen darf
+function screenLocked() {
+  const d = loadDpapi();
+  const h = d.openInputDesktop(0, 0, 0x0100);
+  if (!h || h.isNull()) {
+    return true;
+  }
+  d.closeDesktop(h);
+  return false;
+}
+
 async function mayStoreKey() {
-  if (!storeAllowed || PrivateBrowsingUtils.permanentPrivateBrowsing ||
-      Services.prefs.getIntPref(AUTOLOCK_PREF, 0) > 0) {
+  if (!storeAllowed || PrivateBrowsingUtils.permanentPrivateBrowsing || locksItself()) {
     return false;
   }
   return !ownLockMinutes((await LumenAccounts.readShared()).prefs);
@@ -629,7 +853,7 @@ async function unwrapVaultKey(protectedKey, encKey) {
     );
     return b64e(new Uint8Array(raw));
   } catch (e) {
-    throw new Error("The vault key could not be decrypted.");
+    throw fail("The vault key could not be decrypted.");
   }
 }
 
@@ -642,7 +866,7 @@ function base32Decode(input) {
   for (const c of s) {
     const i = B32.indexOf(c);
     if (i < 0) {
-      throw new Error("Invalid 2FA key");
+      throw fail("Invalid 2FA key");
     }
     val = ((val << 5) | i) & 0xfff;
     bits += 5;
@@ -713,7 +937,7 @@ function normalizeServer(input) {
   }
   const u = new URL(s);
   if (u.protocol === "http:" && !isPrivateHost(u.hostname)) {
-    throw new Error("Servers on the internet need https. Enter the address with https://.");
+    throw fail("Servers on the internet need https. Enter the address with https://.");
   }
   return u.origin;
 }
@@ -725,7 +949,7 @@ const MAX_ITERATIONS = 10000000;
 function checkIterations(v) {
   const n = typeof v === "string" && /^\d+$/.test(v) ? Number(v) : v;
   if (!Number.isInteger(n) || n < MIN_ITERATIONS || n > MAX_ITERATIONS) {
-    throw new Error("The server asks for insecure sign-in values. Sign-in cancelled.");
+    throw fail("The server asks for insecure sign-in values. Sign-in cancelled.");
   }
 }
 
@@ -742,7 +966,7 @@ async function serverRequest(base, method, path, body, token) {
       cache: "no-store",
     });
   } catch (e) {
-    throw new Error("Server not reachable. Is the home server running and is the address correct?");
+    throw fail("Server not reachable. Is the home server running and is the address correct?");
   }
   let data = null;
   try {
@@ -757,6 +981,49 @@ async function serverRequest(base, method, path, body, token) {
     throw err;
   }
   return data;
+}
+
+async function wrapVaultKey(vaultKeyB64, encKey) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const sealed = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, encKey, b64d(vaultKeyB64));
+  return "v1." + b64e(iv) + "." + b64e(new Uint8Array(sealed));
+}
+
+// Oeffnet der Tresorschluessel einen der Eintraege? Ohne Eintraege laesst es sich nicht pruefen.
+async function keyFits(keyB64, items) {
+  const one = Object.values(items || {}).find(v => String(v?.data).startsWith("v1."));
+  if (!one) {
+    return false;
+  }
+  try {
+    const [, iv, ct] = one.data.split(".");
+    const key = await crypto.subtle.importKey("raw", b64d(keyB64), "AES-GCM", false, ["decrypt"]);
+    await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(iv) }, key, b64d(ct));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Wiederherstellungsschluessel: 160 Bit Zufall als 32 Zeichen, umschliesst wie das Master-Passwort nur den
+// Tresorschluessel. Gespeichert wird user.recovery = {v, salt, iterations, protectedKey}, nie der Schluessel selbst.
+function newRecoveryCode() {
+  const bits = Array.from(crypto.getRandomValues(new Uint8Array(20)), b => b.toString(2).padStart(8, "0")).join("");
+  return bits.match(/.{5}/g).map(x => B32[parseInt(x, 2)]).join("").match(/.{4}/g).join(" ");
+}
+function cleanRecoveryCode(input) {
+  const code = String(input || "").toUpperCase().replace(/0/g, "O").replace(/1/g, "I").replace(/8/g, "B").replace(/[^A-Z2-7]/g, "");
+  if (code.length != 32) {
+    throw fail("The recovery key has 32 characters.");
+  }
+  return code;
+}
+
+// Vermerk, was hier geloescht wurde: Lunera Vault als Programm fuehrt seinen Stand sonst mit dem alten Eintrag zusammen
+function noteDeleted(user, del, now) {
+  const limit = new Date(Date.parse(now) - 7 * 86400000).toISOString();
+  const kept = Object.entries(user.deletedItems || {}).filter(([id, at]) => at > limit && !user.items[id]);
+  user.deletedItems = Object.fromEntries([...kept, ...del.map(id => [String(id), now])]);
 }
 
 export const LumenAccounts = {
@@ -776,6 +1043,38 @@ export const LumenAccounts = {
     this._tellProgram().catch(e => console.error("Lunera Konto: Sperrzeit weitergeben", e));
     this._poll();
     this._timer = setInterval(() => this._tick(), POLL_MS);
+    this._usedAt = Date.now();
+    Services.obs.addObserver(this, "user-interaction-active");
+    AsyncShutdown.appShutdownConfirmed.addBlocker("Lunera Vault: beim Schliessen sperren", async () => {
+      if (Services.prefs.getBoolPref(LOCK_CLOSE_PREF, false)) {
+        await this.lock();
+      }
+    });
+  },
+
+  observe() {
+    this._checkLock();
+    this._usedAt = Date.now();
+  },
+
+  // Zuletzt benutzt: jede Eingabe im Browser zaehlt, nicht nur die in Lunera Vault
+  lastUsed() {
+    return Math.max(this._usedAt || 0, this._openedAt || 0);
+  },
+
+  _checkLock() {
+    if (!this._session?.key) {
+      return;
+    }
+    const m = Services.prefs.getIntPref(AUTOLOCK_PREF, 0);
+    // Uhr zurueckgestellt: ab jetzt zaehlen, sonst sperrt es erst, wenn die alte Uhrzeit wieder erreicht ist
+    if (this.lastUsed() > Date.now()) {
+      this._usedAt = this._openedAt = Date.now();
+    }
+    if ((m > 0 && Date.now() - this.lastUsed() >= m * 60000) ||
+        (WIN && Services.prefs.getBoolPref(LOCK_SCREEN_PREF, false) && screenLocked())) {
+      this.lock().catch(e => console.error("Lunera Konto: sperren", e));
+    }
   },
 
   // Das eingebaute Add-in darf Lunera Vault auf 127.0.0.1 erreichen, ohne dass
@@ -806,6 +1105,7 @@ export const LumenAccounts = {
 
   // Kein Lunera-Fenster vorn: seltener nachsehen. Beim Zurueckkehren fragt lumen-account-ui.js sofort nach.
   _tick() {
+    this._checkLock();
     if (!Services.focus.activeWindow && Date.now() - this._polledAt < POLL_IDLE_MS) {
       return;
     }
@@ -814,6 +1114,9 @@ export const LumenAccounts = {
 
   uninit() {
     clearInterval(this._timer);
+    if (this._inited) {
+      Services.obs.removeObserver(this, "user-interaction-active");
+    }
     this._inited = false;
   },
 
@@ -829,6 +1132,20 @@ export const LumenAccounts = {
       }
     }
     return {};
+  },
+
+  // Es gibt Daten, sie lassen sich aber nicht lesen: nicht mit "noch kein Konto" verwechseln
+  async unreadable() {
+    let bad = false;
+    for (const name of [DATA_FILE, DATA_FILE + ".bak"]) {
+      try {
+        await readObject(name);
+        return false;
+      } catch (e) {
+        bad ||= e.name != "NotFoundError";
+      }
+    }
+    return bad;
   },
 
   async accounts() {
@@ -866,7 +1183,7 @@ export const LumenAccounts = {
   async signIn({ scope, username, password, code }) {
     username = String(username || "").trim().toLowerCase();
     if (!username || !password) {
-      throw new Error("Enter username and password.");
+      throw fail("Enter username and password.");
     }
     scope = scope || "local";
     if (scope === "local") {
@@ -921,7 +1238,7 @@ export const LumenAccounts = {
       return;
     }
     const file = dataPath(NO_STORE_FILE);
-    if (!storeAllowed || Services.prefs.getIntPref(AUTOLOCK_PREF, 0) > 0) {
+    if (!storeAllowed || locksItself()) {
       await makeDataDir();
       await IOUtils.write(file, new Uint8Array(0));
     } else {
@@ -941,6 +1258,26 @@ export const LumenAccounts = {
     if (s?.key) {
       await keyStoreWrite(keyEntryFor(s), s);
     } else if (m) {
+      await this._dropStoredKey();
+    }
+  },
+
+  // Zusaetzliche Anlaesse zum Sperren, beide ab Werk aus
+  lockOptions() {
+    return {
+      screen: WIN ? Services.prefs.getBoolPref(LOCK_SCREEN_PREF, false) : null,
+      close: Services.prefs.getBoolPref(LOCK_CLOSE_PREF, false),
+    };
+  },
+
+  async setLockOptions({ screen, close }) {
+    Services.prefs.setBoolPref(LOCK_SCREEN_PREF, !!screen);
+    Services.prefs.setBoolPref(LOCK_CLOSE_PREF, !!close);
+    await this._tellProgram();
+    const s = this._session;
+    if (s?.key) {
+      await keyStoreWrite(keyEntryFor(s), s);
+    } else if (close) {
       await this._dropStoredKey();
     }
   },
@@ -1044,26 +1381,20 @@ export const LumenAccounts = {
   async createLocalAccount({ username, password }) {
     username = String(username || "").trim().toLowerCase();
     if (!/^[a-z0-9._-]{3,32}$/.test(username)) {
-      throw new Error("Username: 3 to 32 characters, only a to z, 0 to 9, dot, minus, underscore.");
+      throw fail("Username: 3 to 32 characters, only a to z, 0 to 9, dot, minus, underscore.");
     }
     const salt = b64e(crypto.getRandomValues(new Uint8Array(16)));
     const iterations = 600000;
     const keys = await deriveKeys(password, salt, iterations);
-    const rawKey = crypto.getRandomValues(new Uint8Array(32));
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const sealed = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, keys.encKey, rawKey);
-    const protectedKey = "v1." + b64e(iv) + "." + b64e(new Uint8Array(sealed));
+    const protectedKey = await wrapVaultKey(b64e(crypto.getRandomValues(new Uint8Array(32))), keys.encKey);
     const file = dataPath(DATA_FILE);
     await makeDataDir();
     const result = await withMutex(DATA_MUTEX_NAME, 5000, async () => {
       let data = {};
-      if (await IOUtils.exists(file)) {
+      if ((await IOUtils.exists(file)) || (await IOUtils.exists(file + ".bak"))) {
         try {
-          data = JSON.parse((await IOUtils.readUTF8(file)).replace(/^\uFEFF/, ""));
+          data = await readDataForWrite();
         } catch (e) {
-          return "unreadable";
-        }
-        if (!data || typeof data !== "object" || Array.isArray(data)) {
           return "unreadable";
         }
       }
@@ -1092,20 +1423,24 @@ export const LumenAccounts = {
       return "ok";
     });
     if (result === "exists") {
-      throw new Error("This user already exists.");
+      throw fail("This user already exists.");
     }
     if (result !== "ok") {
-      throw new Error("Lunera data could not be read. Nothing was saved.");
+      throw fail("Lunera data could not be read. Nothing was saved.");
     }
     return this.signIn({ scope: "local", username, password });
   },
 
   async _signInLocal(username, password, code) {
     const shared = await this.readShared();
-    const user = shared.localVault && shared.localVault.users && shared.localVault.users[username];
-    const wrong = new Error("Wrong master password.");
+    const users = shared.localVault?.users || {};
+    const user = Object.hasOwn(users, username) && users[username];
+    const wrong = fail("Wrong master password.");
     if (!user) {
-      throw new Error("There is no account “" + username + "” on this device.");
+      if (await this.unreadable()) {
+        throw fail("Your Lunera data could not be read.");
+      }
+      throw fail("There is no account “$1” on this device.", username);
     }
     const keys = await deriveKeys(password, user.salt, user.iterations);
     if (!timingSafeEqual(keys.authHash, user.authHash)) {
@@ -1113,12 +1448,12 @@ export const LumenAccounts = {
     }
     if (user.totp) {
       if (!code) {
-        const err = new Error("Enter the 2FA code.");
+        const err = fail("Enter the 2FA code.");
         err.twoFactorRequired = true;
         throw err;
       }
       if (!(await totpMatches(user.totp, code))) {
-        const err = new Error("Wrong 2FA code.");
+        const err = fail("Wrong 2FA code.");
         err.twoFactorRequired = true;
         throw err;
       }
@@ -1184,6 +1519,31 @@ export const LumenAccounts = {
     }
   },
 
+  // Wer fragt nach dem Speichern: hoechstens einer, aber immer einer
+  _saveAsk: new Map(),
+
+  claimSave(browserId, submittedAt) {
+    const c = this._saveAsk.get(browserId);
+    if (c && c.owner === "browser" && c.at > submittedAt) {
+      return false;
+    }
+    this._saveAsk.set(browserId, { owner: "vault", at: Date.now() });
+    return true;
+  },
+
+  async vaultAsksToSave(browserId, wait = 8000) {
+    const start = Date.now();
+    while (Date.now() - start < wait) {
+      const c = this._saveAsk.get(browserId);
+      if (c && c.at >= start - 500) {
+        return true;
+      }
+      await new Promise(r => setTimeout(r, 250));
+    }
+    this._saveAsk.set(browserId, { owner: "browser", at: Date.now() });
+    return false;
+  },
+
   state() {
     const s = this._session;
     if (!s) {
@@ -1204,21 +1564,21 @@ export const LumenAccounts = {
   async unlock(password) {
     const s = this._session;
     if (!s) {
-      throw new Error("Nobody is signed in.");
+      throw fail("Nobody is signed in.");
     }
     if (s.key) {
       return this.state();
     }
     if (!password) {
-      throw new Error("Enter the master password.");
+      throw fail("Enter the master password.");
     }
-    const wrong = new Error("Wrong master password.");
+    const wrong = fail("Wrong master password.");
     let meta = s.meta || {};
     if (s.local) {
       const shared = await this.readShared();
       const user = shared.localVault?.users?.[s.user.username];
       if (!user) {
-        throw new Error("Local account not found.");
+        throw fail("Local account not found.");
       }
       meta = { salt: user.salt, iterations: user.iterations, protectedKey: user.protectedKey };
       const keys = await deriveKeys(password, meta.salt, meta.iterations);
@@ -1226,9 +1586,14 @@ export const LumenAccounts = {
         throw wrong;
       }
       s.key = await unwrapVaultKey(meta.protectedKey, keys.encKey);
+      if (s.meta?.protectedKey !== meta.protectedKey) {
+        s.meta = { ...s.meta, ...meta };
+        this._identity = identity(s);
+        await this._write(s, true);
+      }
     } else {
       if (!meta.salt || !meta.protectedKey) {
-        throw new Error("Sign in again.");
+        throw fail("Sign in again.");
       }
       checkIterations(meta.iterations);
       const keys = await deriveKeys(password, meta.salt, meta.iterations);
@@ -1238,6 +1603,7 @@ export const LumenAccounts = {
         throw wrong;
       }
     }
+    this._openedAt = Date.now();
     await this._noteWindow();
     await this._shareKey(s);
     Services.obs.notifyObservers(null, TOPIC);
@@ -1245,7 +1611,9 @@ export const LumenAccounts = {
   },
 
   handoff() {
-    return this._session ? JSON.parse(JSON.stringify(this._session)) : null;
+    return this._session
+      ? { ...JSON.parse(JSON.stringify(this._session)), openedAt: this._openedAt || 0 }
+      : null;
   },
 
   async profile() {
@@ -1271,27 +1639,39 @@ export const LumenAccounts = {
     return out;
   },
 
-  // Eintraege des angemeldeten lokalen Kontos speichern (nur ohne Lunera Vault als Programm, unter Windows schreibt dieses).
-  // put: [{ id, data }] mit bereits verschluesselten Daten, del: [id]. Ergebnis: { id: Zeitpunkt } oder null.
-  async saveLocalItems(put, del) {
+  // Eintraege des angemeldeten lokalen Kontos speichern. put: [{ id, data }] mit bereits verschluesselten Daten, del: [id].
+  // Ergebnis: { id: Zeitpunkt }, oder null, wenn Lunera Vault als Programm laeuft: dann schreibt dieses,
+  // damit es seinen aelteren Stand nicht darueberlegt. force: auch dann selbst schreiben.
+  async saveLocalItems(put, del, force = false) {
     const s = this._session;
-    if (WIN) {
-      return null;
-    }
     if (!s?.local || !s.key) {
-      throw new Error("The vault is locked.");
+      throw fail("The vault is locked.");
     }
     if (put.length + del.length > 1000 ||
         put.some(p => !p?.id || typeof p.id !== "string" || typeof p.data !== "string" || !p.data.startsWith("v1."))) {
-      throw new Error("Invalid entry.");
+      throw fail("Invalid entry.");
     }
-    const file = dataPath(DATA_FILE);
+    // Eintraege, die noch fuer ein anderes Konto verschluesselt sind, waeren hier nicht lesbar
+    if (put.length && !(await keyFits(s.key, put))) {
+      throw fail("Invalid entry.");
+    }
+    if (!force && programRunning()) {
+      return null;
+    }
     const out = {};
+    let meta = null;
     await withMutex(DATA_MUTEX_NAME, 5000, async () => {
-      const data = JSON.parse(await IOUtils.readUTF8(file));
-      const user = data?.localVault?.users?.[s.user.username];
-      if (!user || user.protectedKey !== s.meta?.protectedKey) {
-        throw new Error("Local account not found.");
+      const data = await readDataForWrite();
+      const user = data.localVault?.users?.[s.user.username];
+      if (!user) {
+        throw fail("Local account not found.");
+      }
+      // Master-Passwort inzwischen in Lunera Vault geaendert: der Tresorschluessel bleibt dabei gleich
+      if (user.protectedKey !== s.meta?.protectedKey) {
+        if (!(await keyFits(s.key, user.items))) {
+          throw fail("Local account not found.");
+        }
+        meta = { salt: user.salt, iterations: user.iterations, protectedKey: user.protectedKey };
       }
       const items = user.items && typeof user.items === "object" ? user.items : {};
       const now = new Date().toISOString();
@@ -1303,10 +1683,335 @@ export const LumenAccounts = {
         delete items[String(id)];
       }
       user.items = items;
-      await replaceFile(file, te.encode(JSON.stringify(data)), true);
+      noteDeleted(user, del, now);
+      await snapshotData();
+      await replaceFile(dataPath(DATA_FILE), te.encode(JSON.stringify(data)), true);
     });
+    if (meta) {
+      await this._useMeta(s, meta);
+    }
     Services.obs.notifyObservers(null, TOPIC);
     return out;
+  },
+
+  // Vom Browser selbst gespeicherte Anmeldungen zaehlen, ohne sie zu entschluesseln (fragt nie nach einem Hauptpasswort)
+  async savedLoginCount() {
+    if (!this._session?.local || !this._session.key) {
+      return 0;
+    }
+    await Services.logins.initializationPromise;
+    return (await Services.logins.countLoginsAsync("", "", "")) -
+      (await Services.logins.countLoginsAsync("chrome://FirefoxAccounts", "", ""));
+  },
+
+  // Diese Anmeldungen in den lokalen Tresor uebernehmen. Aus dem Browser entfernt wird nur mit remove und nur, was
+  // danach frisch aus der Datei gelesen und entschluesselt gleich ist. Bei jedem Fehler bleibt im Browser alles stehen.
+  async takeLogins(remove) {
+    if (this._taking) {
+      return { error: "failed" };
+    }
+    this._taking = true;
+    try {
+      return await this._takeLogins(remove);
+    } catch (e) {
+      console.error("Lunera Konto: Uebernahme", e?.name || "Fehler");
+      return { error: "failed" };
+    } finally {
+      this._taking = false;
+    }
+  },
+
+  async _takeLogins(remove) {
+    const s = this._session;
+    if (!s?.local || !s.key) {
+      return { error: "failed" };
+    }
+    // Ein laufendes Programm koennte einen aelteren Stand zurueckschreiben
+    if (programRunning()) {
+      return { error: "program" };
+    }
+    const same = () => {
+      if (this._session !== s || !s.key) {
+        throw new Error("Tresor gesperrt");
+      }
+    };
+    const key = await crypto.subtle.importKey("raw", b64d(s.key), "AES-GCM", false, ["encrypt", "decrypt"]);
+    const seal = async data => {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, te.encode(JSON.stringify(data)));
+      return "v1." + b64e(iv) + "." + b64e(new Uint8Array(ct));
+    };
+    const vault = async () => {
+      const items = (await this.readShared()).localVault?.users?.[s.user.username]?.items || {};
+      const out = new Map();
+      for (const [id, item] of Object.entries(items)) {
+        try {
+          const [, iv, ct] = item.data.split(".");
+          const raw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(iv) }, key, b64d(ct));
+          out.set(id, JSON.parse(new TextDecoder().decode(raw)));
+        } catch {
+          // unlesbarer Eintrag, bleibt unberuehrt
+        }
+      }
+      return out;
+    };
+    const origin = url => {
+      const u = URL.parse(/^[a-z][a-z0-9+.-]*:/i.test(url) ? url : "https://" + url);
+      return u && u.origin !== "null" ? u.origin : String(url);
+    };
+    const sig = (url, username, password) => JSON.stringify([origin(url), username, password]);
+
+    const logins = (await Services.logins.getAllLogins()).filter(l => l.origin !== "chrome://FirefoxAccounts");
+    const have = new Map();
+    for (const [id, d] of await vault()) {
+      if (typeof d?.password === "string") {
+        have.set(sig(String(d.url || ""), String(d.username || ""), d.password), id);
+      }
+    }
+    const put = [];
+    const plan = [];
+    for (const login of logins) {
+      const mark = sig(login.origin, login.username, login.password);
+      let id = have.get(mark);
+      const old = !!id;
+      if (!old) {
+        id = b64e(crypto.getRandomValues(new Uint8Array(18))).replace(/\+/g, "-").replace(/\//g, "_");
+        const u = URL.parse(login.origin);
+        const realm = login.httpRealm && login.httpRealm !== login.origin ? login.httpRealm : "";
+        put.push({ id, data: await seal({
+          name: u?.host.replace(/^www\./, "") || login.origin, url: login.origin, username: login.username,
+          password: login.password, totp: "", notes: realm, favorite: false, group: "",
+        }) });
+        have.set(mark, id);
+      }
+      plan.push({ login, id, mark, old });
+    }
+    for (let i = 0; i < put.length; i += 500) {
+      same();
+      if (!(await this.saveLocalItems(put.slice(i, i + 500), []))) {
+        return { error: "program" };
+      }
+    }
+    same();
+    const now = await vault();
+    const good = plan.filter(p => {
+      const d = now.get(p.id);
+      return d && sig(String(d.url || ""), String(d.username || ""), d.password) === p.mark;
+    });
+    // Anmeldefenster von Servern fuellt nur der Browser selbst aus, diese Kopie bleibt
+    const server = l => l.httpRealm !== null || !/^https?:/.test(l.origin);
+    let removed = 0;
+    if (remove && good.length) {
+      // Zweiter Schreibvorgang, damit auch die .bak alle uebernommenen Eintraege enthaelt
+      if (!(await this.saveLocalItems([], []))) {
+        return { error: "program" };
+      }
+      for (const { login } of good) {
+        same();
+        if (server(login)) {
+          continue;
+        }
+        const [cur] = await Services.logins.searchLoginsAsync({ guid: login.guid });
+        if (cur?.equals(login)) {
+          await Services.logins.removeLoginAsync(cur);
+          removed++;
+        }
+      }
+    }
+    Services.obs.notifyObservers(null, TOPIC, "items");
+    const failed = plan.length - good.length;
+    return {
+      taken: good.filter(p => !p.old).length, there: good.filter(p => p.old).length, removed, failed,
+      kept: good.length - removed, server: good.filter(p => server(p.login)).length,
+    };
+  },
+
+  // Master-Passwort des angemeldeten lokalen Kontos aendern. Der Tresorschluessel bleibt derselbe und wird nur neu
+  // verpackt, die Eintraege werden nicht angefasst. Vorher entsteht eine Kopie in backup/passwort.
+  async changePassword(current, next) {
+    const s = this._session;
+    if (!s?.local || !s.key) {
+      throw fail("The vault is locked.");
+    }
+    if (String(next || "").length < 10) {
+      throw fail("The master password needs at least 10 characters.");
+    }
+    const name = s.user.username;
+    const user = (await this.readShared()).localVault?.users?.[name];
+    if (!user) {
+      throw fail("Local account not found.");
+    }
+    const old = await deriveKeys(String(current || ""), user.salt, user.iterations);
+    if (!timingSafeEqual(old.authHash, user.authHash)) {
+      throw fail("Wrong master password.");
+    }
+    const vaultKey = await unwrapVaultKey(user.protectedKey, old.encKey);
+    if (vaultKey !== s.key) {
+      throw fail("The vault key could not be decrypted.");
+    }
+    const salt = b64e(crypto.getRandomValues(new Uint8Array(16)));
+    const iterations = 600000;
+    const keys = await deriveKeys(next, salt, iterations);
+    const protectedKey = await wrapVaultKey(vaultKey, keys.encKey);
+    if ((await unwrapVaultKey(protectedKey, keys.encKey)) !== vaultKey) {
+      throw fail("The vault key could not be decrypted.");
+    }
+    await withMutex(DATA_MUTEX_NAME, 5000, async () => {
+      const data = await readDataForWrite();
+      const cur = data.localVault?.users?.[name];
+      if (!cur || cur.protectedKey !== user.protectedKey || cur.authHash !== user.authHash) {
+        throw fail("Lunera data is busy. Please try again.");
+      }
+      Object.assign(cur, { salt, iterations, authHash: keys.authHash, protectedKey, keyAt: new Date().toISOString() });
+      await snapshotData("passwort");
+      await replaceFile(dataPath(DATA_FILE), te.encode(JSON.stringify(data)), true);
+    });
+    await this._useMeta(s, { salt, iterations, protectedKey });
+    return s.meta;
+  },
+
+  async recoveryAccounts() {
+    const users = (await this.readShared()).localVault?.users || {};
+    return Object.keys(users).filter(n => users[n]?.recovery).map(n => ({ username: n, at: users[n].recoveryAt || "" }));
+  },
+
+  // Anlegen und Erneuern (make) oder Entfernen, nur mit Master-Passwort. Liefert den neuen Schluessel ein einziges Mal.
+  async setRecovery(password, make) {
+    const s = this._session;
+    if (!s?.local || !s.key) {
+      throw fail("The vault is locked.");
+    }
+    const name = s.user.username;
+    const user = (await this.readShared()).localVault?.users?.[name];
+    if (!user) {
+      throw fail("Local account not found.");
+    }
+    const old = await deriveKeys(String(password || ""), user.salt, user.iterations);
+    if (!timingSafeEqual(old.authHash, user.authHash)) {
+      throw fail("Wrong master password.");
+    }
+    const vaultKey = await unwrapVaultKey(user.protectedKey, old.encKey);
+    let code = "";
+    let recovery = null;
+    if (make) {
+      code = newRecoveryCode();
+      const salt = b64e(crypto.getRandomValues(new Uint8Array(16)));
+      const { encKey } = await deriveKeys(cleanRecoveryCode(code), salt, 600000);
+      recovery = { v: 1, salt, iterations: 600000, protectedKey: await wrapVaultKey(vaultKey, encKey) };
+      if ((await unwrapVaultKey(recovery.protectedKey, encKey)) !== vaultKey) {
+        throw fail("The vault key could not be decrypted.");
+      }
+    }
+    await withMutex(DATA_MUTEX_NAME, 5000, async () => {
+      const data = await readDataForWrite();
+      const cur = data.localVault?.users?.[name];
+      if (!cur || cur.protectedKey !== user.protectedKey || cur.recoveryAt !== user.recoveryAt) {
+        throw fail("Lunera data is busy. Please try again.");
+      }
+      const had = !!cur.recovery;
+      delete cur.recovery;
+      if (recovery) {
+        cur.recovery = recovery;
+      }
+      cur.recoveryAt = new Date().toISOString();
+      await snapshotData();
+      const bytes = te.encode(JSON.stringify(data));
+      await replaceFile(dataPath(DATA_FILE), bytes, true);
+      if (had) {
+        // Noch einmal, damit auch die .bak den alten Schluessel nicht mehr kennt
+        await replaceFile(dataPath(DATA_FILE), bytes, true);
+      }
+    });
+    return code;
+  },
+
+  // Mit dem Wiederherstellungsschluessel oeffnen: geht nur zusammen mit einem neuen Master-Passwort
+  async recover({ username, code, next }) {
+    const name = String(username || "");
+    const clean = cleanRecoveryCode(code);
+    if (String(next || "").length < 10) {
+      throw fail("The master password needs at least 10 characters.");
+    }
+    const users = (await this.readShared()).localVault?.users || {};
+    const user = Object.hasOwn(users, name) ? users[name] : null;
+    const wrong = fail("The recovery key is wrong.");
+    if (!user?.recovery) {
+      throw wrong;
+    }
+    checkIterations(user.recovery.iterations);
+    const { encKey } = await deriveKeys(clean, user.recovery.salt, user.recovery.iterations);
+    let vaultKey;
+    try {
+      vaultKey = await unwrapVaultKey(user.recovery.protectedKey, encKey);
+    } catch {
+      throw wrong;
+    }
+    if (Object.keys(user.items || {}).length && !(await keyFits(vaultKey, user.items))) {
+      throw wrong;
+    }
+    const salt = b64e(crypto.getRandomValues(new Uint8Array(16)));
+    const keys = await deriveKeys(next, salt, 600000);
+    const protectedKey = await wrapVaultKey(vaultKey, keys.encKey);
+    if ((await unwrapVaultKey(protectedKey, keys.encKey)) !== vaultKey) {
+      throw fail("The vault key could not be decrypted.");
+    }
+    await withMutex(DATA_MUTEX_NAME, 5000, async () => {
+      const data = await readDataForWrite();
+      const cur = data.localVault?.users?.[name];
+      if (!cur || cur.protectedKey !== user.protectedKey || cur.recovery?.protectedKey !== user.recovery.protectedKey) {
+        throw fail("Lunera data is busy. Please try again.");
+      }
+      Object.assign(cur, { salt, iterations: 600000, authHash: keys.authHash, protectedKey, keyAt: new Date().toISOString() });
+      await snapshotData("passwort");
+      await replaceFile(dataPath(DATA_FILE), te.encode(JSON.stringify(data)), true);
+    });
+    const s = this._session;
+    if (s?.local && s.user.username === name) {
+      return s.key ? this.state() : this.unlock(next);
+    }
+    return this.signIn({ scope: "local", username: name, password: next });
+  },
+
+  // Neue Schluesseldaten in die gemeinsame Anmeldung uebernehmen (Passwort hier oder am Homeserver geaendert)
+  async _useMeta(s, meta) {
+    if (this._session !== s) {
+      return;
+    }
+    s.meta = { ...s.meta, ...meta };
+    this._identity = identity(s);
+    await this._write(s, true);
+    await this._shareKey(s);
+    Services.obs.notifyObservers(null, TOPIC);
+  },
+
+  async passwordChanged({ salt, iterations, protectedKey }) {
+    const s = this._session;
+    if (!s || s.local || !salt || !String(protectedKey).startsWith("v1.")) {
+      return false;
+    }
+    checkIterations(iterations);
+    await this._useMeta(s, { salt, iterations, protectedKey });
+    return true;
+  },
+
+  // Stimmt das Master-Passwort? Fuer Schritte wie den unverschluesselten Export
+  async checkPassword(password) {
+    const s = this._session;
+    if (!s) {
+      return false;
+    }
+    const user = s.local ? (await this.readShared()).localVault?.users?.[s.user.username] : null;
+    const meta = user || s.meta || {};
+    if (!meta.salt || !meta.protectedKey) {
+      return false;
+    }
+    checkIterations(meta.iterations);
+    const keys = await deriveKeys(String(password || ""), meta.salt, meta.iterations);
+    try {
+      return !!(await unwrapVaultKey(meta.protectedKey, keys.encKey));
+    } catch (e) {
+      return false;
+    }
   },
 
   // Profilbild, Farbe oder Anzeigename des angemeldeten Kontos in lumen-data.json setzen (value null = entfernen).
@@ -1329,7 +2034,7 @@ export const LumenAccounts = {
     const done = await withMutex(DATA_MUTEX_NAME, 5000, async () => {
       let data;
       try {
-        data = JSON.parse(await IOUtils.readUTF8(file));
+        data = await readDataForWrite();
       } catch (e) {
         return false; // unlesbar: nichts ueberschreiben
       }
@@ -1345,6 +2050,9 @@ export const LumenAccounts = {
       data[field] = map;
       await replaceFile(file, te.encode(JSON.stringify(data)), true);
       return true;
+    }).catch(e => {
+      console.error("Lunera Konto: Profil speichern", e);
+      return false;
     });
     if (done) {
       Services.obs.notifyObservers(null, TOPIC);
@@ -1490,6 +2198,47 @@ export const LumenAccounts = {
       return true;
     }
     return false;
+  },
+
+  // Logo einer Website, nur aus dem, was der Browser beim Surfen schon geladen hat. Es wird nichts angefragt.
+  async siteIcon(url) {
+    let uri;
+    try {
+      uri = Services.io.newURI(/^[a-z][a-z0-9+.-]*:\/\//i.test(url) ? url : "https://" + url);
+    } catch (e) {
+      return null;
+    }
+    if (!uri.schemeIs("https") && !uri.schemeIs("http")) {
+      return null;
+    }
+    const tryPage = async page => {
+      try {
+        const icon = await PlacesUtils.favicons.getFaviconForPage(page, 64);
+        return icon?.dataURI?.spec || null;
+      } catch (e) {
+        return null;
+      }
+    };
+    const found = await tryPage(uri);
+    if (found) {
+      return found;
+    }
+    const host = uri.asciiHost.replace(/^www\./, "");
+    const db = await PlacesUtils.promiseDBConnection();
+    const rows = await db.executeCached(
+      `SELECT url FROM moz_places WHERE rev_host IN (:a, :b) ORDER BY frecency DESC LIMIT 5`,
+      {
+        a: PlacesUtils.getReversedHost({ host }),
+        b: PlacesUtils.getReversedHost({ host: "www." + host }),
+      }
+    );
+    for (const row of rows) {
+      const icon = await tryPage(Services.io.newURI(row.getResultByName("url")));
+      if (icon) {
+        return icon;
+      }
+    }
+    return null;
   },
 
   createAccount() {

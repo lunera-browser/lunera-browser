@@ -84,16 +84,17 @@ function renderTiles() {
     const a = el('a', 'tile');
     a.href = t.url;
     a.title = (t.title ? t.title + '\n' : '') + t.url;
-    a.draggable = true;
+    a.draggable = !state.private;
     a.append(tileIcon(t), el('span', null, t.title || hostOf(t.url)));
+    a.addEventListener('click', e => { e.preventDefault(); post({ type: 'go', q: t.url, newTab: IS_MAC ? e.metaKey : e.ctrlKey }); });
+    a.addEventListener('auxclick', e => { if (e.button === 1) { e.preventDefault(); post({ type: 'go', q: t.url, newTab: true }); } });
+    if (state.private) return a;
     const more = el('button', 'more');
     more.type = 'button';
     more.title = tr('Umbenennen oder entfernen');
     more.append(icon('dots'));
     more.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); tileMenu(t, more); });
     a.append(more);
-    a.addEventListener('click', e => { e.preventDefault(); post({ type: 'go', q: t.url, newTab: IS_MAC ? e.metaKey : e.ctrlKey }); });
-    a.addEventListener('auxclick', e => { if (e.button === 1) { e.preventDefault(); post({ type: 'go', q: t.url, newTab: true }); } });
     a.addEventListener('contextmenu', e => { e.preventDefault(); tileMenu(t, a); });
     // Ziehen: innerhalb der Startseite umsortieren oder in die Tab-Leiste von Lunera ziehen (öffnet die Seite als Tab)
     a.addEventListener('dragstart', e => { dragUrl = t.url; e.dataTransfer.setData('text/uri-list', t.url); e.dataTransfer.setData('text/plain', t.url); e.dataTransfer.effectAllowed = 'copyMove'; });
@@ -116,7 +117,7 @@ function renderTiles() {
   plus.append(pic, el('span', null, tr(tiles.length ? 'Hinzufügen' : 'Verknüpfung hinzufügen')));
   plus.addEventListener('click', () => openDialog(null));
   const extra = [];
-  if ((state.spaces || []).length) {
+  if (!tiles.length && (state.spaces || []).length) {
     const imp = el('button', 'tile add');
     imp.type = 'button';
     imp.title = tr('Verknüpfungen aus einem anderen Space übernehmen');
@@ -126,8 +127,8 @@ function renderTiles() {
     imp.addEventListener('click', () => spaceMenu(imp));
     extra.push(imp);
   }
-  box.classList.toggle('no-favs', !tiles.length);
-  box.replaceChildren(...tiles, plus, ...extra);
+  box.classList.toggle('no-favs', !tiles.length && !state.private);
+  box.replaceChildren(...tiles, ...(state.private ? [] : [plus, ...extra]));
 }
 
 // ---------------------------------------------------------------- kleines Menü an einer Kachel
@@ -146,7 +147,7 @@ function tileMenu(t, anchor) {
   menu.append(
     item('edit', tr('Umbenennen …'), () => openDialog(t)),
     item('external', tr('In neuem Tab öffnen'), () => post({ type: 'go', q: t.url, newTab: true })),
-    item('trash', tr('Entfernen'), () => post({ type: 'fav-del', url: t.url }), 'danger'));
+    item('trash', tr('Entfernen'), () => removeTile(t), 'danger'));
   document.body.append(menu);
   const r = anchor.getBoundingClientRect();
   const w = menu.offsetWidth, h = menu.offsetHeight;
@@ -154,6 +155,31 @@ function tileMenu(t, anchor) {
   menu.style.top = (r.bottom + h + 8 > innerHeight ? r.top - h - 6 : r.bottom + 6) + 'px';
 }
 document.addEventListener('mousedown', e => { if (menu && !menu.contains(e.target)) closeMenu(); });
+
+// ---------------------------------------------------------------- Entfernen mit Rückweg
+let undoNote = null, undoTimer = 0, canUndo = false;
+function closeUndo() { clearTimeout(undoTimer); if (undoNote) { undoNote.remove(); undoNote = null; } }
+function undoRemove() { if (!canUndo) return; canUndo = false; closeUndo(); post({ type: 'fav-undo' }); }
+function removeTile(t) {
+  post({ type: 'fav-del', url: t.url });
+  canUndo = true;
+  closeUndo();
+  undoNote = el('div', 'nt-undo');
+  undoNote.setAttribute('role', 'status');
+  const back = el('button', 'nt-undo-btn', tr('Rückgängig'));
+  back.type = 'button';
+  back.addEventListener('click', undoRemove);
+  undoNote.append(el('span', 'nt-undo-t', tr('Verknüpfung entfernt')), back);
+  document.body.append(undoNote);
+  undoTimer = setTimeout(closeUndo, 8000);
+}
+document.addEventListener('keydown', e => {
+  if (!canUndo || e.key.toLowerCase() !== 'z' || !(IS_MAC ? e.metaKey : e.ctrlKey) || e.shiftKey || e.altKey) return;
+  const f = e.target;
+  if (f && f.matches && f.matches('input, textarea') && f.value) return;
+  e.preventDefault();
+  undoRemove();
+});
 function spaceMenu(anchor) {
   closeMenu();
   menu = el('div', 'nt-menu');
@@ -179,11 +205,22 @@ function openDialog(t) {
   const wrap = el('div', 'nt-modal');
   const card = el('form', 'nt-dialog glass glass-strong');
   card.autocomplete = 'off';
-  const name = el('input', 'input');
-  name.placeholder = tr('Name');
+  const head = el('h2', null, tr(t ? 'Verknüpfung ändern' : 'Verknüpfung hinzufügen'));
+  head.id = 'nt-dialog-title';
+  card.setAttribute('role', 'dialog');
+  card.setAttribute('aria-labelledby', 'nt-dialog-title');
+  const field = (label, id) => {
+    const input = el('input', 'input');
+    input.id = id;
+    const lab = el('label', 'nt-label', label);
+    lab.htmlFor = id;
+    const box = el('div', 'nt-field');
+    box.append(lab, input);
+    return [input, box];
+  };
+  const [name, nameBox] = field(tr('Name'), 'nt-f-name');
   name.value = t ? t.title : '';
-  const url = el('input', 'input');
-  url.placeholder = tr('Adresse');
+  const [url, urlBox] = field(tr('Adresse'), 'nt-f-url');
   url.value = t ? t.url : '';
   url.spellcheck = false;
   const err = el('div', 'error');
@@ -192,8 +229,8 @@ function openDialog(t) {
   const save = el('button', 'btn btn-primary', tr(t ? 'Speichern' : 'Hinzufügen'));
   save.type = 'submit';
   const row = el('div', 'row');
-  row.append(t ? (() => { const d = el('button', 'btn btn-danger', tr('Entfernen')); d.type = 'button'; d.onclick = () => { post({ type: 'fav-del', url: t.url }); close(); }; return d; })() : el('span'), el('span', 'spacer'), cancel, save);
-  card.append(name, url, err, row);
+  row.append(t ? (() => { const d = el('button', 'btn btn-danger', tr('Entfernen')); d.type = 'button'; d.onclick = () => { removeTile(t); close(); }; return d; })() : el('span'), el('span', 'spacer'), cancel, save);
+  card.append(head, nameBox, urlBox, err, row);
   wrap.append(card);
   document.body.append(wrap);
   const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); };
@@ -250,10 +287,74 @@ function apply(m, fromCache = false) {
   renderRemote(m.private ? null : m.remoteTabs);
   const old = document.querySelector('.private-note');
   if (old) old.remove();
-  if (m.private) $('.nt-bottom').append(el('div', 'private-note', m.privateText || tr('Privates Surfen: Verlauf, Cookies und Eingaben werden nach dem Schließen des Fensters gelöscht.')));
+  if (m.private) $('.nt-bottom').append(el('div', 'private-note', m.privateText || tr('Privates Surfen: Verlauf, Cookies und Eingaben werden nach dem Schließen des Fensters gelöscht. Downloads und Lesezeichen bleiben.')));
 }
 
-if (host) host.addEventListener('message', e => { if (e.data && e.data.type === 'init') apply(e.data); });
+// ---------------------------------------------------------------- Vorschläge unter dem Suchfeld
+const sug = { id: 0, rows: [], sel: -1, box: null, typed: '' };
+function closeSuggest() {
+  sug.rows = []; sug.sel = -1;
+  if (sug.box) { sug.box.remove(); sug.box = null; }
+  $('#q').setAttribute('aria-expanded', 'false');
+  $('#q').removeAttribute('aria-activedescendant');
+}
+function pickSuggest(r, newTab) {
+  closeSuggest();
+  post({ type: 'pick', kind: r.kind, value: r.value, newTab: !!newTab });
+}
+function markSuggest() {
+  [...sug.box.children].forEach((b, i) => b.setAttribute('aria-selected', i === sug.sel ? 'true' : 'false'));
+  if (sug.sel >= 0) $('#q').setAttribute('aria-activedescendant', 'nt-sug-' + sug.sel); else $('#q').removeAttribute('aria-activedescendant');
+}
+const SUG_ICON = { search: 'search', tab: 'tabs', command: 'command' };
+function renderSuggest(rows) {
+  if (!rows.length || document.activeElement !== $('#q')) { closeSuggest(); return; }
+  sug.rows = rows; sug.sel = -1;
+  if (!sug.box) { sug.box = el('div', 'nt-suggest'); sug.box.id = 'nt-suggest'; sug.box.setAttribute('role', 'listbox'); $('#search').append(sug.box); }
+  sug.box.replaceChildren(...rows.map((r, i) => {
+    const b = el('div', 'sg');
+    b.id = 'nt-sug-' + i;
+    b.setAttribute('role', 'option');
+    const ic = el('span', 'sg-ic');
+    if (r.icon) { const img = document.createElement('img'); img.alt = ''; img.src = r.icon; img.onerror = () => ic.replaceChildren(icon('globe')); ic.append(img); }
+    else ic.append(icon(SUG_ICON[r.kind] || 'globe'));
+    if (r.kind === 'command') ic.classList.add('mono');
+    b.append(ic, el('span', 'sg-t', r.title));
+    const sub = r.kind === 'tab' ? tr('Zum Tab wechseln') : r.kind === 'command' ? r.sub : r.sub ? hostOf(r.sub) || r.sub : '';
+    if (sub) b.append(el('span', 'sg-s', sub));
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', e => pickSuggest(r, IS_MAC ? e.metaKey : e.ctrlKey));
+    return b;
+  }));
+  $('#q').setAttribute('aria-expanded', 'true');
+}
+$('#q').setAttribute('role', 'combobox');
+$('#q').setAttribute('aria-controls', 'nt-suggest');
+$('#q').setAttribute('aria-expanded', 'false');
+$('#q').addEventListener('input', () => {
+  sug.typed = $('#q').value;
+  if (!sug.typed.trim()) { closeSuggest(); post({ type: 'suggest-stop' }); return; }
+  post({ type: 'suggest', id: ++sug.id, q: sug.typed });
+});
+$('#q').addEventListener('blur', () => { closeSuggest(); post({ type: 'suggest-stop' }); });
+$('#q').addEventListener('keydown', e => {
+  if (!sug.box || e.isComposing) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    const n = sug.rows.length;
+    sug.sel = e.key === 'ArrowDown' ? (sug.sel + 2) % (n + 1) - 1 : (sug.sel + n + 1) % (n + 1) - 1;
+    $('#q').value = sug.sel < 0 ? sug.typed : sug.rows[sug.sel].kind === 'search' || sug.rows[sug.sel].kind === 'command' ? sug.rows[sug.sel].value : sug.rows[sug.sel].sub;
+    markSuggest();
+  } else if (e.key === 'Escape') { e.preventDefault(); $('#q').value = sug.typed; closeSuggest(); }
+  else if (e.key === 'Enter' && sug.sel >= 0) { e.preventDefault(); pickSuggest(sug.rows[sug.sel], IS_MAC ? e.metaKey : e.ctrlKey); }
+});
+function onHost(d) {
+  if (!d) return;
+  if (d.type === 'init') apply(d);
+  else if (d.type === 'suggest' && d.id === sug.id) renderSuggest(d.rows || []);
+}
+
+if (host) host.addEventListener('message', e => onHost(e.data));
 // Vorschau ohne Programm (z. B. eingebettet in die Browser-Vorschau): Daten per postMessage
 else window.addEventListener('message', e => { if (e.data && e.data.type === 'init') apply(e.data); });
 // Android: das Suchfeld der Startseite öffnet die Such-Ansicht der App (Eingabe über der Tastatur, kein Ruckeln)

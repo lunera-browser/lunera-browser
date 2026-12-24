@@ -5,7 +5,7 @@
 third-party-page-title = Informatie over modules van derden
 third-party-section-title = Lijst van modules van derden in { -brand-short-name }
 third-party-intro =
-    Deze pagina toont de modules van derden die in uw
+    Deze pagina toont de modules van derden die in je
     { -brand-short-name } zijn geïnjecteerd. Elke module die niet is ondertekend door Microsoft of
     { -vendor-short-name } wordt beschouwd als een module van derden.
 third-party-message-empty = Er zijn geen modules van derden gedetecteerd.
@@ -22,9 +22,9 @@ third-party-th-process = Proces
 third-party-th-duration = Laadduur (ms)
 third-party-th-status = Status
 third-party-tag-ime = IME
-    .title = Dit type module wordt geladen wanneer u een IME van derden gebruikt.
+    .title = Dit type module wordt geladen wanneer je een IME van derden gebruikt.
 third-party-tag-shellex = Shell-extensie
-    .title = Dit type module wordt geladen wanneer u het bestandsvenster van het systeem opent.
+    .title = Dit type module wordt geladen wanneer je het bestandsvenster van het systeem opent.
 third-party-tag-background = Achtergrond
     .title =
         Deze module heeft de toepassing niet geblokkeerd, omdat ze

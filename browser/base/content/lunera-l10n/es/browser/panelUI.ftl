@@ -11,8 +11,8 @@ customize-menu-add-to-toolbar =
 customize-menu-add-to-overflowmenu =
     .label = Añadir al menú adicional
     .accesskey = m
-panic-button-thankyou-msg1 = Se ha borrado su historial reciente.
-panic-button-thankyou-msg2 = Navegue con seguridad.
+panic-button-thankyou-msg1 = Se ha borrado tu historial reciente.
+panic-button-thankyou-msg2 = Navega con seguridad.
 panic-button-thankyou-button =
     .label = Gracias
 

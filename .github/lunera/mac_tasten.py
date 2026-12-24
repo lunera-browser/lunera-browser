@@ -130,7 +130,7 @@ try:
       w.addEventListener("command", e => { w.__tasten.push(e.target.id, e.sourceEvent?.target?.id, e.target.getAttribute?.("key")); e.stopImmediatePropagation(); e.preventDefault(); }, true);
       return [...w.document.querySelectorAll("#mainKeyset > key[id], #devtoolsKeyset > key[id]")]
         .filter(k => k.getAttribute("internal") != "true" && k.getAttribute("disabled") != "true")
-        .map(k => ({ id: k.id, cmd: k.getAttribute("command"), combo: L.ofElement(k) })).filter(k => k.combo);""")
+        .map(k => ({ id: k.id, cmd: k.getAttribute("command"), combo: L.ofElement(k), aus: w.document.getElementById(k.getAttribute("command") || "")?.getAttribute("disabled") == "true" })).filter(k => k.combo);""")
     belegt = {}
     for k in keys:
         belegt.setdefault("+".join(sorted(k["combo"].split("+"))), []).append(k["id"])
@@ -157,17 +157,24 @@ try:
             if not druck(c):
                 ohne.append(c); continue
             r = s.m.run("return W().__tasten.filter(Boolean);")
+            if k["aus"] and not r:
+                print("Befehl hier gesperrt:", wo, c, k["id"]); continue
             ok("%s %s %s" % (wo, c, k["id"]), k["id"] in r or (k["cmd"] and k["cmd"] in r), r)
         if wo == "Textfeld":
             ok("Textfeld unveraendert", inhalt("return document.getElementById('t').value;") == "abc", inhalt("return document.getElementById('t').value;"))
     print("auf dieser Tastatur nicht erreichbar:", sorted(set(ohne)))
 
     # 2. ⌥ erzeugt weiter Zeichen
-    fokus("Textfeld")
+    fokus("Textfeld"); time.sleep(1)
+    inhalt("""window.__ev = []; for (const n of ["keydown", "keypress", "input"]) window.addEventListener(n, e => window.__ev.push(n + ":" + (e.key || e.data) + (e.altKey ? "+alt" : "") + (e.defaultPrevented ? "!" : "")), true); return 1;""")
+    LAGE = "const t = document.getElementById('t'); return [t.value, document.activeElement?.id, document.hasFocus(), (window.__ev || []).join(' ')];"
+    osa('tell application "System Events" to key code 7'); time.sleep(0.5); l = inhalt(LAGE)
+    ok("Gegenprobe: x kommt im Textfeld an", l and l[0] == "abcx", l)
+    fokus("Textfeld"); time.sleep(0.5)
     for t in ([37, 23, 26] if DE else [19, 23, 26]):
         osa('tell application "System Events" to key code %d using {option down}' % t); time.sleep(0.3)
     v = inhalt("return document.getElementById('t').value;")
-    ok("⌥ schreibt Zeichen", v == ("abc@[|" if DE else "abc™∞¶"), v)
+    ok("⌥ schreibt Zeichen", v == ("abc@[|" if DE else "abc™∞¶"), [v, inhalt(LAGE)])
 finally:
     s.stop()
 
@@ -201,7 +208,7 @@ try:
             s.m.run("W().__sp.length = 0; return 1;"); druck(c); r = s.m.run("return W().__sp;")
             ok("%s: Space %s" % (wo, c), r == ([soll] if soll else []), r)
         if wo == "Textfeld":
-            ok("Space-Tasten schreiben nichts", inhalt("return document.getElementById('t').value;") == "abc")
+            v = inhalt("return document.getElementById('t').value;"); ok("Space-Tasten schreiben nichts", v == "abc", [v])
     TAB = "return W().gBrowser.tabContainer.selectedIndex;"
     s.m.run("W().gBrowser.selectedTab = W().gBrowser.tabs[1]; await sleep(500); return 1;"); s.front()
     for c, soll in (("Control+Tab", 2), ("Control+Shift+Tab", 1), ("Ctrl+Alt+Right", 2), ("Ctrl+Alt+Left", 1)):

@@ -5,7 +5,7 @@
 elevation-update-wizard =
     .title = Software-update
 elevation-error-manual =
-    U kunt { -brand-short-name } handmatig bijwerken door naar deze koppeling te gaan
+    Je kunt { -brand-short-name } handmatig bijwerken door naar deze koppeling te gaan
     en de nieuwste versie te downloaden:
 elevation-finished-page = Update gereed om te installeren
 elevation-finished-background-page =
@@ -14,15 +14,15 @@ elevation-finished-background-page =
 elevation-finished-background = Update:
 elevation-more-elevated =
     Voor deze update zijn beheerdersrechten nodig. De update wordt
-    geïnstalleerd wanneer { -brand-short-name } de volgende keer start. U kunt
+    geïnstalleerd wanneer { -brand-short-name } de volgende keer start. Je kunt
     { -brand-short-name } nu opnieuw starten, doorwerken en later opnieuw starten, of deze
     update weigeren.
-sandbox-missing-unprivileged-namespaces = Sommige beveiligingsfuncties van { -brand-short-name } bieden op uw huidige besturingssysteem mogelijk minder bescherming.
+sandbox-missing-unprivileged-namespaces = Sommige beveiligingsfuncties van { -brand-short-name } bieden op je huidige besturingssysteem mogelijk minder bescherming.
 sandbox-unprivileged-namespaces-dismiss-button =
     .label = Niet meer tonen
     .accesskey = N
-sandbox-unprivileged-namespaces-howtofix = Hoe u dit probleem oplost
-sandbox-content-disabled-warning = De beveiligingssandbox is uitgeschakeld. Uw configuratie wordt niet ondersteund en is minder veilig.
+sandbox-unprivileged-namespaces-howtofix = Hoe je dit probleem oplost
+sandbox-content-disabled-warning = De beveiligingssandbox is uitgeschakeld. Je configuratie wordt niet ondersteund en is minder veilig.
 
 ### en-US
 

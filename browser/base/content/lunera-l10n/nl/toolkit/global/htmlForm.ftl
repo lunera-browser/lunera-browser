@@ -9,9 +9,9 @@ input-file-and-more-files =
     }
 form-post-secure-to-insecure-warning-title = Beveiligingswaarschuwing
 form-post-secure-to-insecure-warning-message =
-    De gegevens die u op deze pagina hebt ingevoerd worden via een onbeveiligde verbinding verzonden en kunnen door derden worden gelezen.
+    De gegevens die je op deze pagina hebt ingevoerd worden via een onbeveiligde verbinding verzonden en kunnen door derden worden gelezen.
     
-    Weet u zeker dat u deze gegevens wilt verzenden?
+    Weet je zeker dat je deze gegevens wilt verzenden?
 form-post-secure-to-insecure-warning-continue = Doorgaan
 
 ### en-US

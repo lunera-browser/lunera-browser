@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 serviceworker-list-header = Service workery
-serviceworker-list-aboutdebugging = Service workery z jiných domén najdete v <a>about:debugging</a>
+serviceworker-list-aboutdebugging = Service workery z jiných domén najdeš v <a>about:debugging</a>
 serviceworker-worker-unregister = Zrušit registraci
 serviceworker-worker-inspect-icon =
     .alt = Prozkoumat
@@ -13,7 +13,7 @@ serviceworker-worker-status-running = Běží
 serviceworker-worker-status-stopped = Zastaven
 serviceworker-empty-intro2 = Žádné service workery nenalezeny
 serviceworker-empty-intro-link = Zjistit více
-serviceworker-empty-suggestions2 = Pokud by aktuální stránka měla mít service worker, můžete hledat chyby v <a>Konzoli</a> nebo registraci service workeru krokovat v <span>Debuggeru</span>.
+serviceworker-empty-suggestions2 = Pokud by aktuální stránka měla mít service worker, můžeš hledat chyby v <a>Konzoli</a> nebo registraci service workeru krokovat v <span>Debuggeru</span>.
 serviceworker-empty-suggestions-aboutdebugging2 = Zobrazit service workery z jiných domén
 manifest-view-header = Manifest aplikace
 manifest-empty-intro2 = Nebyl zjištěn žádný manifest webové aplikace

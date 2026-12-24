@@ -4,10 +4,13 @@ html, body { background: var(--bg-1, #121b3c); }
 body { overflow-x: hidden; overflow-y: auto; overscroll-behavior: none; }
 /* Reines CSS-Layout, ohne Skript: Suchleiste exakt in der vertikalen Mitte der Seite (Zeile 2), darüber frei,
    darunter Verknüpfungen (oben bündig). Dadurch ist schon das erste Bild endgültig, nichts rutscht nach. */
-.nt { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; display: grid; justify-items: center;
-  grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(min-content, 1fr) auto minmax(0, 1fr); padding: 24px 24px 48px; }
+.nt { position: relative; z-index: 1; height: 100vh; height: 100dvh; box-sizing: border-box; display: grid; justify-items: center;
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); padding: 24px 24px 48px; }
 .nt-top { align-self: end; display: flex; flex-direction: column; align-items: center; padding-bottom: 22px; }
-.nt-bottom { align-self: start; width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 26px; }
+/* Viele Verknüpfungen: nur dieser Bereich scrollt bis zum Fensterrand, die Suchleiste bleibt stehen */
+.nt-bottom { box-sizing: border-box; width: calc(100% + 48px); min-height: 0; margin: 14px -24px -48px; padding: 12px 8px 48px; overflow: hidden auto; scrollbar-gutter: stable both-edges; scrollbar-color: var(--scroll-thumb) transparent;
+  display: flex; flex-direction: column; align-items: center; }
+.nt-bottom > * { flex: none; }
 .nt:not(.l-search, .l-shortcuts) > .nt-search { grid-row: 2; }
 .nt:not(.l-search, .l-shortcuts) > .nt-bottom { grid-row: 3; }
 .nt-bottom .tiles { margin-top: 0; }
@@ -16,7 +19,7 @@ body { overflow-x: hidden; overflow-y: auto; overscroll-behavior: none; }
 .nt.l-empty > * { display: none !important; }
 .nt.l-shortcuts .nt-top, .nt.l-shortcuts .nt-search, .nt.l-search .nt-bottom { display: none !important; }
 .nt.l-shortcuts { grid-template-rows: minmax(0, 1fr); align-content: center; }
-.nt.l-shortcuts .nt-bottom { align-self: center; padding-top: 0; }
+.nt.l-shortcuts .nt-bottom { align-self: center; max-height: 100%; margin-block: 0; padding-block: 0; }
 .nt.l-search .nt-top { display: none !important; }
 .nt.l-notiles .nt-bottom { visibility: hidden; }
 /* Nur Suchleiste: senkrecht mittig, nicht oben unter der Adressleiste */

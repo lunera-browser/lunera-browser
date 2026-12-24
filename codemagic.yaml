@@ -2,6 +2,32 @@
 # mac_mini_m2 ist die einzige Maschine mit freien Minuten. Keine Schluessel, keine Veroeffentlichung.
 # Scheitert ein Schritt, endet der Lauf sofort. Fertiges liegt schon in ergebnis/.
 workflows:
+  pruefung:
+    name: pruefung
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    environment:
+      xcode: "26.6"
+    scripts:
+      - name: DMG laden, Pruefsumme, Signatur, Version
+        script: bash codemagic/pruef.sh holen
+      - name: Start auf dem Apple-Chip
+        script: bash codemagic/pruef.sh start
+      - name: Seiten, Vault, Neustart
+        script: bash codemagic/pruef.sh funktion
+      - name: Update von 0.8.9
+        script: bash codemagic/pruef.sh update
+      - name: Fenster und Menue hell und dunkel
+        script: bash codemagic/pruef.sh menue
+      - name: Glas, nur mit vorhandener Erlaubnis
+        script: bash codemagic/pruef.sh glas
+      - name: Bilder B und C, nur mit vorhandener Erlaubnis
+        script: bash codemagic/pruef.sh bilder
+      - name: Fazit
+        script: bash codemagic/pruef.sh fazit
+    artifacts:
+      - ergebnis/*.zip
+      - ergebnis/*.txt
   bilder:
     name: bilder
     instance_type: mac_mini_m2

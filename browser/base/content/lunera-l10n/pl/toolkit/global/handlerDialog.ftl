@@ -47,7 +47,7 @@ choose-app-btn =
     .label = Wybierz…
     .accessKey = W
 choose-other-app-window-title = Inna aplikacja…
-choose-dialog-privatebrowsing-disabled = Wyłączone w oknach incognito
+choose-dialog-privatebrowsing-disabled = Wyłączone w oknach prywatnych
 
 ### en-US
 

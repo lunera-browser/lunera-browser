@@ -15,3 +15,17 @@
 .lumen-acc-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; cursor: pointer; }
 .lumen-acc-check input { flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--accent); }
 .lumen-acc-error:empty { display: none; }
+.lumen-acc-field { display: grid; gap: 4px; font-size: 12px; color: var(--text-2); }
+.lumen-acc-field .input { font-size: 14px; }
+.vault-transfer { display: grid; gap: 12px; }
+.vault-transfer h2, .vault-transfer p { margin: 0; line-height: 1.5; }
+.vault-transfer .error:empty { display: none; }
+.vault-transfer-check { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.45; cursor: pointer; }
+.vault-transfer-check input { flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--accent, var(--teal)); }
+.vault-transfer-sum { display: grid; gap: 6px; font-size: 14px; }
+.vault-transfer-sum div { display: flex; justify-content: space-between; gap: 16px; font-variant-numeric: tabular-nums; }
+.lumen-account .vault-transfer { max-width: 420px; padding: 12px 0 16px; }
+.lumen-account .vault-transfer h2 { font-size: 14px; }
+.lumen-account .vault-transfer p { font-size: 14px; color: var(--text-2); }
+.lumen-account .vault-transfer .error { color: var(--danger, #e5484d); }
+.lumen-account .vault-transfer .actions { display: flex; justify-content: flex-end; gap: 8px; }

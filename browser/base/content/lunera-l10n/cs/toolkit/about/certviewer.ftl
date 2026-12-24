@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 certificate-viewer-certificate-section-title = Certifikát
-certificate-viewer-error-message = Informace o certifikátu se nepodařilo najít nebo je certifikát poškozený. Zkuste to prosím znovu.
+certificate-viewer-error-message = Informace o certifikátu se nepodařilo najít nebo je certifikát poškozený. Zkus to prosím znovu.
 certificate-viewer-error-title = Něco se pokazilo.
 certificate-viewer-algorithm = Algoritmus
 certificate-viewer-certificate-authority = Certifikační autorita
@@ -86,7 +86,7 @@ certificate-viewer-export = Exportovat
     .download = { $fileName }.pem
 certificate-viewer-unknown-group-label = (neznámé)
 certificate-viewer-unknown-file-name = certifikat
-certificate-viewer-tab-mine = Vaše certifikáty
+certificate-viewer-tab-mine = Tvoje certifikáty
 certificate-viewer-tab-people = Lidé
 certificate-viewer-tab-servers = Servery
 certificate-viewer-tab-ca = Autority

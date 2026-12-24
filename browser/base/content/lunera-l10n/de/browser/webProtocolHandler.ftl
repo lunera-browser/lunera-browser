@@ -4,8 +4,8 @@
 
 protocolhandler-mailto-os-handler-yes-button = Als Standard festlegen
 protocolhandler-mailto-os-handler-no-button = Nicht jetzt
-protocolhandler-mailto-handler-set = <strong>{ $url } mit { -brand-short-name } öffnen</strong>, wenn Sie auf einen E-Mail-Link klicken?
-protocolhandler-mailto-handler-confirm = <strong>{ -brand-short-name } öffnet { $url }</strong>, wenn Sie auf einen E-Mail-Link klicken.
+protocolhandler-mailto-handler-set = <strong>{ $url } mit { -brand-short-name } öffnen</strong>, wenn du auf einen E-Mail-Link klickst?
+protocolhandler-mailto-handler-confirm = <strong>{ -brand-short-name } öffnet { $url }</strong>, wenn du auf einen E-Mail-Link klickst.
 
 ### en-US
 

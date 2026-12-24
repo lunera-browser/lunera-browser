@@ -87,8 +87,8 @@ downloads-history =
 downloads-details =
     .title = Detalles de la descarga
 downloads-private-browsing-details =
-    .title = Los archivos permanecen en su dispositivo
-downloads-private-browsing-message = Cualquiera que use este dispositivo puede ver las descargas, incluso después de cerrar todas las ventanas de incógnito.
+    .title = Los archivos permanecen en tu dispositivo
+downloads-private-browsing-message = Cualquiera que use este dispositivo puede ver las descargas, incluso después de cerrar todas las ventanas privadas.
 downloads-private-browsing-delete-button =
     .label = Borrar archivos automáticamente
     .accesskey = B
@@ -101,7 +101,7 @@ downloads-files-not-downloaded =
        *[other] { $num } archivos no descargados.
     }
 downloads-blocked-from-url = Descargas bloqueadas de { $url }.
-downloads-blocked-download-detailed-info = { $url } ha intentado descargar varios archivos automáticamente. El sitio podría estar averiado o intentando guardar archivos basura en su dispositivo.
+downloads-blocked-download-detailed-info = { $url } ha intentado descargar varios archivos automáticamente. El sitio podría estar averiado o intentando guardar archivos basura en tu dispositivo.
 downloads-clear-downloads-button =
     .label = Vaciar descargas
     .tooltiptext = Borra las descargas completadas, canceladas y fallidas
@@ -116,7 +116,7 @@ downloads-error-extension = La descarga no se puede guardar porque una extensió
 downloads-error-generic =
     La descarga no se puede guardar porque se ha producido un error desconocido.
     
-    Vuelva a intentarlo.
+    Vuelve a intentarlo.
 
 ### en-US
 

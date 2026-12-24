@@ -13,7 +13,7 @@ about-webauthn-confirm-deletion-section-title = Verwijderen bevestigen
 about-webauthn-bio-enrollment-section-title = Biometrische registraties
 about-webauthn-text-connect-device = Sluit een beveiligingssleutel aan.
 about-webauthn-text-select-device = Selecteer de gewenste beveiligingssleutel door het apparaat aan te raken.
-about-webauthn-text-non-ctap2-device = Opties kunnen niet worden beheerd omdat uw beveiligingssleutel CTAP2 niet ondersteunt.
+about-webauthn-text-non-ctap2-device = Opties kunnen niet worden beheerd omdat je beveiligingssleutel CTAP2 niet ondersteunt.
 about-webauthn-text-not-available = Niet beschikbaar op dit platform.
 about-webauthn-bio-enrollment-list-subsection-title = Registraties:
 about-webauthn-add-bio-enrollment-section-title = Nieuwe registratie toevoegen
@@ -22,24 +22,24 @@ about-webauthn-results-general-error = Fout.
 about-webauthn-results-pin-invalid-error =
     { $retriesLeft ->
         [0] Fout: onjuiste PIN. Probeer het opnieuw.
-        [one] Fout: onjuiste PIN. Probeer het opnieuw. U hebt nog één poging.
-       *[other] Fout: onjuiste PIN. Probeer het opnieuw. U hebt nog { $retriesLeft } pogingen.
+        [one] Fout: onjuiste PIN. Probeer het opnieuw. Je hebt nog één poging.
+       *[other] Fout: onjuiste PIN. Probeer het opnieuw. Je hebt nog { $retriesLeft } pogingen.
     }
-about-webauthn-results-pin-blocked-error = Fout: er zijn geen pogingen meer over en uw apparaat is vergrendeld, omdat te vaak een verkeerde PIN is ingevoerd. Het apparaat moet worden gereset.
+about-webauthn-results-pin-blocked-error = Fout: er zijn geen pogingen meer over en je apparaat is vergrendeld, omdat te vaak een verkeerde PIN is ingevoerd. Het apparaat moet worden gereset.
 about-webauthn-results-pin-not-set-error = Fout: geen PIN ingesteld. Voor deze bewerking is PIN-beveiliging nodig.
 about-webauthn-results-pin-too-short-error = Fout: de opgegeven PIN is te kort.
 about-webauthn-results-pin-too-long-error = Fout: de opgegeven PIN is te lang.
-about-webauthn-results-pin-auth-blocked-error = Fout: er waren te veel mislukte pogingen achter elkaar en PIN-authenticatie is tijdelijk geblokkeerd. Uw apparaat moet opnieuw worden gestart (loskoppelen en weer aansluiten).
+about-webauthn-results-pin-auth-blocked-error = Fout: er waren te veel mislukte pogingen achter elkaar en PIN-authenticatie is tijdelijk geblokkeerd. Je apparaat moet opnieuw worden gestart (loskoppelen en weer aansluiten).
 about-webauthn-results-cancelled-by-user-error = Fout: de bewerking is geannuleerd door de gebruiker.
 about-webauthn-new-pin-label = Nieuwe PIN:
 about-webauthn-repeat-pin-label = Nieuwe PIN herhalen:
 about-webauthn-current-pin-label = Huidige PIN:
-about-webauthn-pin-required-label = Voer uw PIN in:
+about-webauthn-pin-required-label = Voer je PIN in:
 about-webauthn-credential-list-subsection-title = Aanmeldgegevens:
 about-webauthn-enrollment-name-label = Naam van registratie (optioneel):
 about-webauthn-enrollment-list-empty = Geen registraties gevonden op het apparaat.
 about-webauthn-credential-list-empty = Geen aanmeldgegevens gevonden op het apparaat.
-about-webauthn-confirm-deletion-label = U staat op het punt het volgende te verwijderen:
+about-webauthn-confirm-deletion-label = Je staat op het punt het volgende te verwijderen:
 about-webauthn-current-set-pin-button = PIN instellen
 about-webauthn-current-change-pin-button = PIN wijzigen
 about-webauthn-list-credentials-button = Aanmeldgegevens tonen

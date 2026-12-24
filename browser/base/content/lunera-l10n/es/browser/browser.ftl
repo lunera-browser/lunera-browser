@@ -4,17 +4,17 @@
 
 browser-main-private-window-title =
     { PLATFORM() ->
-        [macos] { -brand-full-name } — Modo incógnito
-       *[other] { -brand-full-name } Modo incógnito
+        [macos] { -brand-full-name } — Navegación privada
+       *[other] { -brand-full-name } Navegación privada
     }
-browser-main-private-suffix-for-content = Modo incógnito
-private-browsing-shortcut-text-2 = Modo incógnito de { -brand-shortcut-name }
+browser-main-private-suffix-for-content = Navegación privada
+private-browsing-shortcut-text-2 = Navegación privada de { -brand-shortcut-name }
 urlbar-identity-button =
     .aria-label = Ver información del sitio
 urlbar-services-notification-anchor =
     .tooltiptext = Abrir panel de instalación
 urlbar-web-notification-anchor =
-    .tooltiptext = Cambiar si puede recibir notificaciones del sitio
+    .tooltiptext = Cambiar si puedes recibir notificaciones del sitio
 urlbar-midi-notification-anchor =
     .tooltiptext = Abrir panel MIDI
 urlbar-serial-notification-anchor =
@@ -83,45 +83,45 @@ urlbar-result-menu-dont-show-weather-suggestions =
     .label = No mostrar sugerencias del tiempo
 urlbar-splitbutton-dropmarker =
     .title = Abrir menú
-urlbar-feedback-acknowledgment = Gracias por su opinión
-urlbar-dismissal-acknowledgment-weather = Gracias por su opinión. No volverá a ver sugerencias del tiempo.
-urlbar-search-tips-onboard = Escriba menos, encuentre más: busque en { $engineName } desde la barra de direcciones.
-urlbar-search-tips-redirect-2 = Empiece su búsqueda en la barra de direcciones para ver sugerencias de { $engineName } y de su historial.
-urlbar-tabtosearch-onboard = Seleccione este atajo para encontrar antes lo que necesita.
+urlbar-feedback-acknowledgment = Gracias por tu opinión
+urlbar-dismissal-acknowledgment-weather = Gracias por tu opinión. No volverás a ver sugerencias del tiempo.
+urlbar-search-tips-onboard = Escribe menos, encuentra más: busca en { $engineName } desde la barra de direcciones.
+urlbar-search-tips-redirect-2 = Empieza tu búsqueda en la barra de direcciones para ver sugerencias de { $engineName } y de tu historial.
+urlbar-tabtosearch-onboard = Selecciona este atajo para encontrar antes lo que necesitas.
 urlbar-search-mode-bookmarks = Marcadores
 urlbar-search-mode-tabs = Pestañas
 urlbar-search-mode-history = Historial
 urlbar-search-mode-actions = Acciones
 urlbar-geolocation-blocked =
-    .tooltiptext = Ha bloqueado la información de ubicación para este sitio web.
+    .tooltiptext = Has bloqueado la información de ubicación para este sitio web.
 urlbar-localhost-blocked =
-    .tooltiptext = Ha bloqueado las conexiones con dispositivos locales para este sitio web.
+    .tooltiptext = Has bloqueado las conexiones con dispositivos locales para este sitio web.
 urlbar-local-network-blocked =
-    .tooltiptext = Ha bloqueado las conexiones de red local para este sitio web.
+    .tooltiptext = Has bloqueado las conexiones de red local para este sitio web.
 urlbar-xr-blocked =
-    .tooltiptext = Ha bloqueado el acceso a dispositivos de realidad virtual para este sitio web.
+    .tooltiptext = Has bloqueado el acceso a dispositivos de realidad virtual para este sitio web.
 urlbar-web-notifications-blocked =
-    .tooltiptext = Ha bloqueado las notificaciones para este sitio web.
+    .tooltiptext = Has bloqueado las notificaciones para este sitio web.
 urlbar-camera-blocked =
-    .tooltiptext = Ha bloqueado la cámara para este sitio web.
+    .tooltiptext = Has bloqueado la cámara para este sitio web.
 urlbar-microphone-blocked =
-    .tooltiptext = Ha bloqueado el micrófono para este sitio web.
+    .tooltiptext = Has bloqueado el micrófono para este sitio web.
 urlbar-screen-blocked =
-    .tooltiptext = Ha impedido que este sitio web comparta su pantalla.
+    .tooltiptext = Has impedido que este sitio web comparta tu pantalla.
 urlbar-persistent-storage-blocked =
-    .tooltiptext = Ha bloqueado el almacenamiento persistente para este sitio web.
+    .tooltiptext = Has bloqueado el almacenamiento persistente para este sitio web.
 urlbar-popup-blocked2 =
-    .tooltiptext = Ha bloqueado las ventanas emergentes y las redirecciones de terceros para este sitio web.
+    .tooltiptext = Has bloqueado las ventanas emergentes y las redirecciones de terceros para este sitio web.
 urlbar-autoplay-media-blocked =
-    .tooltiptext = Ha bloqueado la reproducción automática con sonido para este sitio web.
+    .tooltiptext = Has bloqueado la reproducción automática con sonido para este sitio web.
 urlbar-canvas-blocked =
-    .tooltiptext = Ha bloqueado la extracción de datos de canvas para este sitio web.
+    .tooltiptext = Has bloqueado la extracción de datos de canvas para este sitio web.
 urlbar-midi-blocked =
-    .tooltiptext = Ha bloqueado el acceso MIDI para este sitio web.
+    .tooltiptext = Has bloqueado el acceso MIDI para este sitio web.
 urlbar-serial-blocked =
-    .tooltiptext = Ha bloqueado el acceso a puertos serie para este sitio web.
+    .tooltiptext = Has bloqueado el acceso a puertos serie para este sitio web.
 urlbar-install-blocked =
-    .tooltiptext = Ha bloqueado la instalación de complementos para este sitio web.
+    .tooltiptext = Has bloqueado la instalación de complementos para este sitio web.
 urlbar-star-edit-bookmark =
     .tooltiptext = Editar este marcador ({ $shortcut })
 urlbar-star-add-bookmark =
@@ -154,7 +154,7 @@ search-one-offs-context-set-as-default =
     .label = Establecer como buscador predeterminado
     .accesskey = E
 search-one-offs-context-set-as-default-private =
-    .label = Establecer como buscador predeterminado en ventanas de incógnito
+    .label = Establecer como buscador predeterminado en ventanas privadas
     .accesskey = i
 search-one-offs-add-engine =
     .label = Añadir «{ $engineName }»
@@ -198,8 +198,8 @@ quickactions-print2 = Imprimir página
 quickactions-cmd-print = imprimir
 quickactions-savepdf = Guardar página como PDF
 quickactions-cmd-savepdf2 = pdf, guardar página
-quickactions-private2 = Abrir ventana de incógnito
-quickactions-cmd-private = modo incógnito
+quickactions-private2 = Abrir ventana privada
+quickactions-cmd-private = navegación privada
 quickactions-refresh = Restablecer { -brand-short-name }
 quickactions-cmd-refresh = restablecer
 quickactions-restart = Reiniciar { -brand-short-name }
@@ -220,7 +220,7 @@ quickactions-labs = Abrir { -firefoxlabs-brand-name }
 quickactions-cmd-labs = labs, experimento
 quickactions-learn-more =
     .title = Saber más sobre las acciones rápidas
-press-tab-label = Pulse Tab para seleccionar:
+press-tab-label = Pulsa Tab para seleccionar:
 bookmarks-add-bookmark = Añadir marcador
 bookmarks-edit-bookmark = Editar marcador
 bookmark-panel-cancel =
@@ -245,13 +245,13 @@ identity-connection-not-secure = La conexión no es segura
 identity-connection-secure = Conexión segura
 identity-connection-failure = Error de conexión
 identity-connection-internal = Esta es una página segura de { -brand-short-name }.
-identity-connection-file = Esta página está guardada en su equipo.
+identity-connection-file = Esta página está guardada en tu equipo.
 identity-connection-associated = Esta página se ha cargado desde otra página.
 identity-extension-page = Esta página se ha cargado desde una extensión.
 identity-active-blocked = { -brand-short-name } ha bloqueado partes de esta página que no son seguras.
 identity-custom-root = Conexión verificada por un emisor de certificados que Lunera no reconoce.
 identity-passive-loaded = Partes de esta página no son seguras (como las imágenes).
-identity-active-loaded = Ha desactivado la protección en esta página.
+identity-active-loaded = Has desactivado la protección en esta página.
 identity-weak-encryption = Esta página usa un cifrado débil.
 identity-https-only-connection-upgraded = (actualizada a HTTPS)
 identity-https-only-label2 = Actualizar automáticamente este sitio a una conexión segura
@@ -261,34 +261,34 @@ identity-https-only-dropdown-off =
     .label = Desactivado
 identity-https-only-dropdown-off-temporarily =
     .label = Desactivado temporalmente
-identity-https-only-info-turn-on3 = Active la actualización a HTTPS para este sitio si quiere que { -brand-short-name } actualice la conexión cuando sea posible.
-identity-https-only-info-turn-off3 = Si la página no funciona bien, puede desactivar la actualización a HTTPS para este sitio y volver a cargarla con HTTP no seguro.
+identity-https-only-info-turn-on3 = Activa la actualización a HTTPS para este sitio si quieres que { -brand-short-name } actualice la conexión cuando sea posible.
+identity-https-only-info-turn-off3 = Si la página no funciona bien, puedes desactivar la actualización a HTTPS para este sitio y volver a cargarla con HTTP no seguro.
 identity-https-only-info-no-upgrade = No se puede actualizar la conexión desde HTTP.
 identity-permissions-storage-access-header = Cookies entre sitios
-identity-permissions-storage-access-hint = Estos terceros pueden usar cookies entre sitios y datos del sitio mientras está en este sitio.
+identity-permissions-storage-access-hint = Estos terceros pueden usar cookies entre sitios y datos del sitio mientras estás en este sitio.
 identity-permissions-storage-access-learn-more = Saber más
-identity-permissions-reload-hint = Puede que deba recargar la página para que se apliquen los cambios.
+identity-permissions-reload-hint = Puede que debas recargar la página para que se apliquen los cambios.
 identity-clear-site-data =
     .label = Borrar cookies y datos del sitio…
-identity-connection-not-secure-security-view = No está conectado de forma segura a este sitio.
-identity-connection-verified = Está conectado de forma segura a este sitio.
+identity-connection-not-secure-security-view = No estás conectado de forma segura a este sitio.
+identity-connection-verified = Estás conectado de forma segura a este sitio.
 identity-ev-owner-label = Certificado emitido a:
 identity-verifier-label = Verificado por:
 identity-etsi = Cualificado según lo especificado en el Reglamento (UE) 2024/1183.
-identity-description-custom-root2 = Lunera no reconoce este emisor de certificados. Puede que lo haya añadido su sistema operativo o un administrador.
-identity-cert-exception-overridden = Ha añadido una excepción de seguridad para este sitio.
+identity-description-custom-root2 = Lunera no reconoce este emisor de certificados. Puede que lo haya añadido tu sistema operativo o un administrador.
+identity-cert-exception-overridden = Has añadido una excepción de seguridad para este sitio.
 identity-remove-cert-exception =
     .label = Eliminar excepción
     .accesskey = E
-identity-description-insecure = Su conexión con este sitio no es privada. La información que envíe podría ser vista por otros (como contraseñas, mensajes, tarjetas de crédito, etc.).
-identity-description-weak-cipher-intro = Su conexión con este sitio web usa un cifrado débil y no es privada.
-identity-description-weak-cipher-risk = Otras personas pueden ver su información o modificar el comportamiento del sitio web.
+identity-description-insecure = Tu conexión con este sitio no es privada. La información que envíes podría ser vista por otros (como contraseñas, mensajes, tarjetas de crédito, etc.).
+identity-description-weak-cipher-intro = Tu conexión con este sitio web usa un cifrado débil y no es privada.
+identity-description-weak-cipher-risk = Otras personas pueden ver tu información o modificar el comportamiento del sitio web.
 identity-description-active-blocked2 = { -brand-short-name } ha bloqueado partes de esta página que no son seguras.
-identity-description-passive-loaded = Su conexión no es privada y la información que comparta con el sitio podría ser vista por otros.
+identity-description-passive-loaded = Tu conexión no es privada y la información que compartas con el sitio podría ser vista por otros.
 identity-description-passive-loaded-insecure2 = Este sitio web contiene contenido no seguro (como imágenes).
 identity-description-passive-loaded-mixed2 = Aunque { -brand-short-name } ha bloqueado parte del contenido, la página aún tiene contenido no seguro (como imágenes).
-identity-description-active-loaded = Este sitio web contiene contenido no seguro (como scripts) y su conexión con él no es privada.
-identity-description-active-loaded-insecure = La información que comparta con este sitio podría ser vista por otros (como contraseñas, mensajes, tarjetas de crédito, etc.).
+identity-description-active-loaded = Este sitio web contiene contenido no seguro (como scripts) y tu conexión con él no es privada.
+identity-description-active-loaded-insecure = La información que compartas con este sitio podría ser vista por otros (como contraseñas, mensajes, tarjetas de crédito, etc.).
 identity-more-info-link-text =
     .label = Más información
 browser-window-minimize-button =
@@ -304,7 +304,7 @@ browser-window-return-to-opener =
 browser-import-button2 =
     .label = Importar marcadores…
     .tooltiptext = Importar marcadores de otro navegador a { -brand-short-name }.
-bookmarks-toolbar-empty-message = Para un acceso rápido, ponga sus marcadores aquí, en la barra de marcadores. <a data-l10n-name="manage-bookmarks">Administrar marcadores…</a>
+bookmarks-toolbar-empty-message = Para un acceso rápido, pon tus marcadores aquí, en la barra de marcadores. <a data-l10n-name="manage-bookmarks">Administrar marcadores…</a>
 popup-select-camera-device =
     .value = Cámara:
     .accesskey = C
@@ -320,45 +320,45 @@ popup-select-speaker-icon =
 popup-select-window-or-screen =
     .label = Ventana o pantalla:
     .accesskey = V
-popup-all-windows-shared = Se compartirán todas las ventanas visibles en su pantalla.
-sharing-warning-window = Está compartiendo { -brand-short-name }. Otras personas pueden ver cuándo cambia a una nueva pestaña.
-sharing-warning-screen = Está compartiendo toda su pantalla. Otras personas pueden ver cuándo cambia a una nueva pestaña.
+popup-all-windows-shared = Se compartirán todas las ventanas visibles en tu pantalla.
+sharing-warning-window = Estás compartiendo { -brand-short-name }. Otras personas pueden ver cuándo cambias a una nueva pestaña.
+sharing-warning-screen = Estás compartiendo toda tu pantalla. Otras personas pueden ver cuándo cambias a una nueva pestaña.
 sharing-warning-proceed-to-tab =
     .label = Ir a la pestaña
 sharing-warning-disable-for-session =
     .label = Desactivar la protección al compartir en esta sesión
-webserial-select-port-label = Seleccione un puerto serie:
+webserial-select-port-label = Selecciona un puerto serie:
 webserial-no-ports-available = No hay puertos serie disponibles
 urlbar-search-mode-indicator-close =
     .aria-label = Cerrar
 urlbar-placeholder =
     .placeholder = Buscar o escribir una dirección
 urlbar-placeholder-keyword-disabled =
-    .placeholder = Escriba una dirección
+    .placeholder = Escribe una dirección
 urlbar-placeholder-search-mode-web-2 =
     .placeholder = Buscar en la web
     .aria-label = Buscar con { $name }
 urlbar-placeholder-search-mode-other-engine =
-    .placeholder = Escriba términos de búsqueda
+    .placeholder = Escribe términos de búsqueda
     .aria-label = Buscar en { $name }
 urlbar-placeholder-search-mode-other-bookmarks =
-    .placeholder = Escriba términos de búsqueda
+    .placeholder = Escribe términos de búsqueda
     .aria-label = Buscar en marcadores
 urlbar-placeholder-search-mode-other-history =
-    .placeholder = Escriba términos de búsqueda
+    .placeholder = Escribe términos de búsqueda
     .aria-label = Buscar en el historial
 urlbar-placeholder-search-mode-other-tabs =
-    .placeholder = Escriba términos de búsqueda
+    .placeholder = Escribe términos de búsqueda
     .aria-label = Buscar pestañas
 urlbar-placeholder-search-mode-other-actions =
-    .placeholder = Escriba términos de búsqueda
+    .placeholder = Escribe términos de búsqueda
     .aria-label = Buscar acciones
 urlbar-placeholder-with-name =
     .placeholder = Buscar con { $name } o escribir una dirección
 urlbar-remote-control-notification-anchor2 =
     .tooltiptext = El navegador está bajo control remoto (motivo: { $component })
 urlbar-permissions-granted =
-    .tooltiptext = Ha concedido permisos adicionales a este sitio web.
+    .tooltiptext = Has concedido permisos adicionales a este sitio web.
 urlbar-switch-to-tab =
     .value = Cambiar a pestaña:
 urlbar-extension =
@@ -370,8 +370,8 @@ urlbar-page-action-button =
 urlbar-revert-button =
     .tooltiptext = Mostrar la dirección en la barra de direcciones
 urlbar-result-action-ai-chat = Preguntar
-urlbar-result-action-search-in-private-w-engine = Buscar con { $engine } en una ventana de incógnito
-urlbar-result-action-search-in-private = Buscar en una ventana de incógnito
+urlbar-result-action-search-in-private-w-engine = Buscar con { $engine } en una ventana privada
+urlbar-result-action-search-in-private = Buscar en una ventana privada
 urlbar-result-action-search-w-engine = Buscar con { $engine }
 urlbar-result-action-sponsored = Patrocinado
 urlbar-result-action-switch-tab = Cambiar a la pestaña
@@ -410,8 +410,8 @@ urlbar-result-weather-title = <strong>{ $temperature }°{ $unit }</strong> en { 
 urlbar-result-weather-title-with-country = <strong>{ $temperature }°{ $unit }</strong> en { $city }, { $region }, { $country }
 urlbar-result-weather-title-city-only = <strong>{ $temperature }°{ $unit }</strong> en { $city }
 urlbar-result-weather-provider-sponsored = { $provider } · Patrocinado
-urlbar-result-market-opt-in-title = Datos bursátiles directamente en su barra de búsqueda
-urlbar-result-market-opt-in-description = Vea novedades del mercado y más de nuestros socios si comparte datos de búsqueda con { -vendor-short-name }. <a data-l10n-name="learn-more-link">Saber más</a>
+urlbar-result-market-opt-in-title = Datos bursátiles directamente en tu barra de búsqueda
+urlbar-result-market-opt-in-description = Ve novedades del mercado y más de nuestros socios si compartes datos de búsqueda con { -vendor-short-name }. <a data-l10n-name="learn-more-link">Saber más</a>
 urlbar-result-realtime-opt-in-allow = Mostrar sugerencias
 urlbar-result-realtime-opt-in-not-now = Ahora no
 urlbar-result-realtime-opt-in-dismiss = Descartar
@@ -419,10 +419,10 @@ urlbar-result-realtime-opt-in-dismiss-all =
     .label = No mostrar estas sugerencias
 urlbar-result-menu-dont-show-market =
     .label = No mostrar sugerencias bursátiles
-urlbar-result-dismissal-acknowledgment-market = Gracias por su opinión. No volverá a ver sugerencias bursátiles.
+urlbar-result-dismissal-acknowledgment-market = Gracias por tu opinión. No volverás a ver sugerencias bursátiles.
 urlbar-result-aria-group-market =
     .aria-label = Sugerencias bursátiles
-urlbar-result-dismissal-acknowledgment-all = Gracias por su opinión. No volverá a ver estas sugerencias.
+urlbar-result-dismissal-acknowledgment-all = Gracias por tu opinión. No volverás a ver estas sugerencias.
 urlbar-result-dates-countdown =
     { $daysUntilStart ->
         [one] { $name } · En { $daysUntilStart } día
@@ -443,7 +443,7 @@ urlbar-result-dates-ends-today = { $name } · Termina hoy
 urlbar-searchmode-button3 =
     .title = { $engine }, elegir un buscador
 urlbar-searchmode-button-no-engine2 =
-    .title = Ningún atajo seleccionado, elija uno
+    .title = Ningún atajo seleccionado, elige uno
 urlbar-searchmode-no-keyword2 =
     .title = La búsqueda por palabra clave está desactivada
 urlbar-searchmode-dropmarker2 =
@@ -489,7 +489,7 @@ urlbar-view-context-menu-open-in-window =
     .label = Abrir en una nueva ventana
     .accesskey = v
 urlbar-view-context-menu-open-in-private-window =
-    .label = Abrir en una nueva ventana de incógnito
+    .label = Abrir en una nueva ventana privada
     .accesskey = i
 urlbar-group-firefox-suggest =
     .label = Sugerencias
@@ -504,7 +504,7 @@ urlbar-group-trending =
 urlbar-result-menu-trending-dont-show =
     .label = No mostrar búsquedas en tendencia
     .accesskey = N
-urlbar-trending-dismissal-acknowledgment = Gracias por su opinión. No volverá a ver búsquedas en tendencia.
+urlbar-trending-dismissal-acknowledgment = Gracias por tu opinión. No volverás a ver búsquedas en tendencia.
 reader-view-enter-button =
     .aria-label = Abrir vista de lectura
 reader-view-close-button =
@@ -521,10 +521,10 @@ fullscreen-warning-domain = <span data-l10n-name="domain">{ $domain }</span> est
 fullscreen-warning-no-domain = Este documento está ahora en pantalla completa
 fullscreen-exit-button = Salir de pantalla completa (Esc)
 fullscreen-exit-mac-button = Salir de pantalla completa (esc)
-fullscreen-keyboardlock-exit-button = Salir de pantalla completa (mantenga pulsada Esc)
-fullscreen-keyboardlock-exit-mac-button = Salir de pantalla completa (mantenga pulsada esc)
-pointerlock-warning-domain = <span data-l10n-name="domain">{ $domain }</span> tiene el control de su puntero. Pulse Esc para recuperarlo.
-pointerlock-warning-no-domain = Este documento tiene el control de su puntero. Pulse Esc para recuperarlo.
+fullscreen-keyboardlock-exit-button = Salir de pantalla completa (mantén pulsada Esc)
+fullscreen-keyboardlock-exit-mac-button = Salir de pantalla completa (mantén pulsada esc)
+pointerlock-warning-domain = <span data-l10n-name="domain">{ $domain }</span> tiene el control de tu puntero. Pulsa Esc para recuperarlo.
+pointerlock-warning-no-domain = Este documento tiene el control de tu puntero. Pulsa Esc para recuperarlo.
 bookmarks-manage-bookmarks =
     .label = Administrar marcadores
 bookmarks-recent-bookmarks-panel-subheader = Marcadores recientes
@@ -594,9 +594,9 @@ toolbar-button-email-link =
     .tooltiptext = Enviar por correo un enlace a esta página
 toolbar-button-logins =
     .label = Contraseñas
-    .tooltiptext = Ver y administrar sus contraseñas guardadas
+    .tooltiptext = Ver y administrar tus contraseñas guardadas
 qrcode-panel-error =
-    .message = No se ha podido generar el código QR. Inténtelo de nuevo.
+    .message = No se ha podido generar el código QR. Inténtalo de nuevo.
 qrcode-copy-button =
     .label = Copiar
 qrcode-copy-success =
@@ -626,15 +626,15 @@ toolbar-button-send-tab =
     .label = Enviar pestaña
     .tooltiptext = Enviar la pestaña actual a otro dispositivo
 toolbar-button-new-private-window =
-    .label = Nueva ventana de incógnito
-    .tooltiptext = Abrir una nueva ventana de incógnito ({ $shortcut })
+    .label = Nueva ventana privada
+    .tooltiptext = Abrir una nueva ventana privada ({ $shortcut })
 toolbar-button-share-tab =
     .label = Compartir
     .tooltiptext = Compartir esta página
 toolbar-button-tab-groups =
     .label = Carpetas
-    .tooltiptext = Mostrar sus carpetas
-eme-notifications-drm-content-playing = Parte del audio o vídeo de este sitio usa software DRM, lo que puede limitar lo que { -brand-short-name } le permite hacer con él.
+    .tooltiptext = Mostrar tus carpetas
+eme-notifications-drm-content-playing = Parte del audio o vídeo de este sitio usa software DRM, lo que puede limitar lo que { -brand-short-name } te permite hacer con él.
 eme-notifications-drm-content-playing-manage = Administrar ajustes
 eme-notifications-drm-content-playing-manage-accesskey = A
 eme-notifications-drm-content-playing-dismiss = Descartar
@@ -698,21 +698,21 @@ tabs-toolbar-new-tab =
 tabs-toolbar-list-all-tabs =
     .label = Listar todas las pestañas
     .tooltiptext = Listar todas las pestañas
-pinned-tabs-drop-indicator = Suelte aquí la pestaña para fijarla
-restore-session-startup-suggestion-message = <strong>¿Abrir las pestañas anteriores?</strong> Puede restaurar la sesión anterior desde el menú de aplicación de { -brand-short-name } <img data-l10n-name="icon"/>, en Historial.
+pinned-tabs-drop-indicator = Suelta aquí la pestaña para fijarla
+restore-session-startup-suggestion-message = <strong>¿Abrir las pestañas anteriores?</strong> Puedes restaurar la sesión anterior desde el menú de aplicación de { -brand-short-name } <img data-l10n-name="icon"/>, en Historial.
 restore-session-startup-suggestion-button = Mostrar cómo
-filepicker-blocked-infobar = Su organización ha bloqueado el acceso a los archivos locales de este equipo
-data-reporting-notification-message = { -brand-short-name } envía automáticamente algunos datos a { -vendor-short-name } para que podamos mejorar su experiencia.
+filepicker-blocked-infobar = Tu organización ha bloqueado el acceso a los archivos locales de este equipo
+data-reporting-notification-message = { -brand-short-name } envía automáticamente algunos datos a { -vendor-short-name } para que podamos mejorar tu experiencia.
 data-reporting-notification-button =
     .label = Elegir qué comparto
     .accesskey = E
-private-browsing-indicator-label = Modo incógnito
+private-browsing-indicator-label = Navegación privada
 private-browsing-indicator-tooltip =
-    .tooltiptext = Modo incógnito
+    .tooltiptext = Navegación privada
 content-analysis-indicator-tooltip =
-    .tooltiptext = Prevención de pérdida de datos (DLP) de { $agentName }. Haga clic para más información.
+    .tooltiptext = Prevención de pérdida de datos (DLP) de { $agentName }. Haz clic para más información.
 content-analysis-panel-title = Protección de datos
-content-analysis-panel-text-styled = Su organización usa <b>{ $agentName }</b> para protegerse contra la pérdida de datos. <a data-l10n-name="info">Saber más</a>
+content-analysis-panel-text-styled = Tu organización usa <b>{ $agentName }</b> para protegerse contra la pérdida de datos. <a data-l10n-name="info">Saber más</a>
 unified-extensions-button =
     .label = Extensiones
     .tooltiptext = Extensiones
@@ -732,10 +732,10 @@ unified-extensions-button-blocklisted =
         Extensiones
         Algunas extensiones están desactivadas
 reset-pbm-toolbar-button2 =
-    .label = Borrar sesión de incógnito
-    .tooltiptext = Borrar sesión de incógnito
-reset-pbm-panel-heading2 = ¿Borrar los datos y empezar una nueva sesión de incógnito?
-reset-pbm-panel-description2 = Se eliminan el historial, las cookies y los demás datos de sitios sin cerrar la ventana de incógnito.
+    .label = Borrar sesión privada
+    .tooltiptext = Borrar sesión privada
+reset-pbm-panel-heading2 = ¿Borrar los datos y empezar una nueva sesión privada?
+reset-pbm-panel-description2 = Se eliminan el historial, las cookies y los demás datos de sitios sin cerrar la ventana privada.
 reset-pbm-panel-always-ask-checkbox =
     .label = Preguntarme siempre
     .accesskey = P
@@ -743,24 +743,24 @@ reset-pbm-panel-cancel-button =
     .label = Cancelar
     .accesskey = C
 reset-pbm-panel-confirm-button2 =
-    .label = Borrar sesión de incógnito
+    .label = Borrar sesión privada
     .accesskey = B
-reset-pbm-panel-complete = Datos de la sesión de incógnito eliminados
+reset-pbm-panel-complete = Datos de la sesión privada eliminados
 refresh-blocked-refresh-label = { -brand-short-name } ha impedido que esta página se recargue automáticamente.
 refresh-blocked-redirect-label = { -brand-short-name } ha impedido que esta página redirija automáticamente a otra.
 refresh-blocked-allow =
     .label = Permitir
     .accesskey = P
-firefox-relay-offer-why-to-use-relay = Nuestras máscaras, seguras y fáciles de usar, protegen su identidad y evitan el spam al ocultar su dirección de correo.
-firefox-relay-offer-what-relay-provides = Todos los correos enviados a sus máscaras se reenviarán a <strong>{ $useremail }</strong> (a menos que decida bloquearlos).
-firefox-relay-offer-legal-notice = Al hacer clic en «Usar máscara de correo», acepta los <label data-l10n-name="tos-url">Términos del servicio</label> y el <label data-l10n-name="privacy-url">Aviso de privacidad</label>.
-firefox-relay-offer-legal-notice-1 = Al registrarse y crear una máscara de correo, acepta los <label data-l10n-name="tos-url">Términos del servicio</label> y el <label data-l10n-name="privacy-url">Aviso de privacidad</label>.
+firefox-relay-offer-why-to-use-relay = Nuestras máscaras, seguras y fáciles de usar, protegen tu identidad y evitan el spam al ocultar tu dirección de correo.
+firefox-relay-offer-what-relay-provides = Todos los correos enviados a tus máscaras se reenviarán a <strong>{ $useremail }</strong> (a menos que decidas bloquearlos).
+firefox-relay-offer-legal-notice = Al hacer clic en «Usar máscara de correo», aceptas los <label data-l10n-name="tos-url">Términos del servicio</label> y el <label data-l10n-name="privacy-url">Aviso de privacidad</label>.
+firefox-relay-offer-legal-notice-1 = Al registrarte y crear una máscara de correo, aceptas los <label data-l10n-name="tos-url">Términos del servicio</label> y el <label data-l10n-name="privacy-url">Aviso de privacidad</label>.
 popup-notification-addon-install-unsigned =
     .value = (Sin verificar)
 popup-notification-xpinstall-prompt-learn-more = Saber más sobre cómo instalar complementos de forma segura
 popup-notification-xpinstall-prompt-block-url = Ver detalles
 popup-notification-addon-privatebrowsing-checkbox2 =
-    .label = Permitir la extensión en ventanas de incógnito
+    .label = Permitir la extensión en ventanas privadas
     .accesskey = i
 popup-notification-addon-technical-and-interaction-checkbox =
     .label = Compartir datos técnicos y de interacción con el desarrollador de la extensión
@@ -772,9 +772,9 @@ popup-warning-message =
     }
 redirect-warning-with-popup-message =
     { $popupCount ->
-        [0] { -brand-short-name } ha impedido que este sitio le redirija.
-        [1] { -brand-short-name } ha impedido que este sitio abra una ventana emergente y le redirija.
-       *[other] { -brand-short-name } ha impedido que este sitio abra { $popupCount } ventanas emergentes y le redirija.
+        [0] { -brand-short-name } ha impedido que este sitio te redirija.
+        [1] { -brand-short-name } ha impedido que este sitio abra una ventana emergente y te redirija.
+       *[other] { -brand-short-name } ha impedido que este sitio abra { $popupCount } ventanas emergentes y te redirija.
     }
 popup-warning-exceeded-message =
     { $popupCount ->
@@ -782,7 +782,7 @@ popup-warning-exceeded-message =
     }
 popup-warning-exceeded-with-redirect-message =
     { $popupCount ->
-       *[other] { -brand-short-name } ha impedido que este sitio abra más de { $popupCount } ventanas emergentes y le redirija.
+       *[other] { -brand-short-name } ha impedido que este sitio abra más de { $popupCount } ventanas emergentes y te redirija.
     }
 popup-warning-button =
     .label =
@@ -813,27 +813,27 @@ onboarding-aw-finish-setup-button =
     .tooltiptext = Terminar de configurar { -brand-short-name }
 onboarding-checklist-button-label = Terminar configuración
 urlbar-trust-icon-notsecure-label = No seguro
-trustpanel-etp-label-enabled = La protección antirrastreo mejorada está activada
-trustpanel-etp-label-disabled = La protección antirrastreo mejorada está desactivada
+trustpanel-etp-label-enabled = La protección antirrastreo está activada
+trustpanel-etp-label-disabled = La protección antirrastreo está desactivada en este sitio
 trustpanel-etp-toggle-on =
     .aria-label = Protección antirrastreo mejorada: activada para { $host }
 trustpanel-etp-toggle-off =
     .aria-label = Protección antirrastreo mejorada: desactivada para { $host }
-trustpanel-etp-description-enabled = Si algo no funciona en este sitio, pruebe a desactivar las protecciones.
-trustpanel-etp-description-disabled = { -brand-product-name } cree que las empresas deberían seguirle menos. Si activa las protecciones, bloqueamos todos los rastreadores que podemos.
+trustpanel-etp-description-enabled = Si algo no funciona en este sitio, prueba a desactivar las protecciones.
+trustpanel-etp-description-disabled = { -brand-product-name } cree que las empresas deberían seguirte menos. Si activas las protecciones, bloqueamos todos los rastreadores que podemos.
 trustpanel-connection-label-secure = Conexión segura
 trustpanel-connection-label-insecure = La conexión no es segura
 trustpanel-header-enabled = { -brand-product-name } está alerta
-trustpanel-description-enabled2 = Está protegido. Si detectamos algo, le avisaremos.
-trustpanel-header-enabled-insecure = Tenga cuidado en este sitio
+trustpanel-description-enabled2 = Estás protegido. Si detectamos algo, te avisaremos.
+trustpanel-header-enabled-insecure = Ten cuidado en este sitio
 trustpanel-description-enabled-insecure = { -brand-product-name } ha detectado algo sospechoso.
-trustpanel-header-disabled = Ha desactivado las protecciones
-trustpanel-description-disabled = { -brand-product-name } no está de servicio. Le recomendamos volver a activar las protecciones.
+trustpanel-header-disabled = Has desactivado las protecciones
+trustpanel-description-disabled = { -brand-product-name } no está de servicio. Te recomendamos volver a activar las protecciones.
 trustpanel-clear-cookies-button = Borrar cookies y datos del sitio
 trustpanel-privacy-link = Ajustes de privacidad
 trustpanel-clear-cookies-header =
     .title = Borrar cookies y datos del sitio { $host }
-trustpanel-clear-cookies-description = Al eliminar las cookies y los datos del sitio, puede que se cierren sus sesiones en sitios web y se vacíen los carritos de compra.
+trustpanel-clear-cookies-description = Al eliminar las cookies y los datos del sitio, puede que se cierren tus sesiones en sitios web y se vacíen los carritos de compra.
 trustpanel-clear-cookies-subview-button-clear = Borrar
 trustpanel-clear-cookies-subview-button-cancel = Cancelar
 trustpanel-site-information-header =
@@ -847,12 +847,12 @@ trustpanel-blocker-section-header2 =
         [one] <span data-l10n-name="count">{ $count }</span> rastreador bloqueado en este sitio
        *[other] <span data-l10n-name="count">{ $count }</span> rastreadores bloqueados en este sitio
     }
-trustpanel-blocker-description = { -brand-product-name } cree que las empresas deberían seguirle menos. Por eso bloqueamos todo lo que podemos.
-trustpanel-blocked-header = { -brand-product-name } ha bloqueado esto por usted:
+trustpanel-blocker-description = { -brand-product-name } cree que las empresas deberían seguirte menos. Por eso bloqueamos todo lo que podemos.
+trustpanel-blocked-header = { -brand-product-name } ha bloqueado esto por ti:
 trustpanel-tracking-header = { -brand-product-name } ha permitido esto para que los sitios no fallen:
 trustpanel-tracking-description = Sin rastreadores, puede que algunos botones, formularios y campos de inicio de sesión no funcionen.
-trustpanel-insecure-section-header = Su conexión no es segura
-trustpanel-insecure-description = Los datos que envía a este sitio no están cifrados. Podrían ser vistos, robados o modificados.
+trustpanel-insecure-section-header = Tu conexión no es segura
+trustpanel-insecure-description = Los datos que envías a este sitio no están cifrados. Podrían ser vistos, robados o modificados.
 trustpanel-list-label-tracking-cookies =
     { $count ->
         [one] { $count } cookie de rastreo entre sitios
@@ -904,7 +904,7 @@ trustpanel-tracking-content-not-blocking-tab-header =
         [one] { -brand-product-name } ha permitido { $count } rastreador
        *[other] { -brand-product-name } ha permitido { $count } rastreadores
     }
-trustpanel-tracking-content-tab-list-header = Estos sitios intentan rastrearle:
+trustpanel-tracking-content-tab-list-header = Estos sitios intentan rastrearte:
 trustpanel-fingerprinter-blocking-tab-header =
     { $count ->
         [one] { -brand-product-name } ha bloqueado { $count } detector de huellas digitales
@@ -915,7 +915,7 @@ trustpanel-fingerprinter-not-blocking-tab-header =
         [one] { -brand-product-name } ha permitido { $count } detector de huellas digitales
        *[other] { -brand-product-name } ha permitido { $count } detectores de huellas digitales
     }
-trustpanel-fingerprinter-list-header = Estos sitios intentan obtener su huella digital:
+trustpanel-fingerprinter-list-header = Estos sitios intentan obtener tu huella digital:
 trustpanel-cryptominer-blocking-tab-header =
     { $count ->
         [one] { -brand-product-name } ha bloqueado { $count } criptominero
@@ -927,11 +927,11 @@ trustpanel-cryptominer-not-blocking-tab-header =
        *[other] { -brand-product-name } ha permitido { $count } criptomineros
     }
 trustpanel-cryptominer-tab-list-header = Estos sitios intentan minar criptomonedas:
-trustpanel-breachalerts-anonymous-breached-header = ¿Tiene una cuenta en este sitio?
-trustpanel-breachalerts-anonymous-breached-description = { -brand-product-name } ha detectado que este sitio sufrió una filtración de datos en los últimos 12 meses. Compruebe si le afectó.
+trustpanel-breachalerts-anonymous-breached-header = ¿Tienes una cuenta en este sitio?
+trustpanel-breachalerts-anonymous-breached-description = { -brand-product-name } ha detectado que este sitio sufrió una filtración de datos en los últimos 12 meses. Comprueba si te afectó.
 trustpanel-breachalerts-anonymous-breached-button-dismiss = Descartar
 trustpanel-breachalerts-anonymous-breached-button-check-monitor = Iniciar análisis gratuito
-reduced-protection-infobar-message = <strong>¿El sitio no funciona bien?</strong> Recargue la página para reducir temporalmente la protección antirrastreo.
+reduced-protection-infobar-message = <strong>¿El sitio no funciona bien?</strong> Recarga la página para reducir temporalmente la protección antirrastreo.
 reduced-protection-infobar-reload-button = Recargar
     .accesskey = R
 reduced-protection-infobar-never-show-button = No volver a mostrar

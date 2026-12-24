@@ -47,7 +47,7 @@ choose-app-btn =
     .label = 选择…
     .accessKey = C
 choose-other-app-window-title = 其他应用程序…
-choose-dialog-privatebrowsing-disabled = 在无痕窗口中已停用
+choose-dialog-privatebrowsing-disabled = 在隐私窗口中已停用
 
 ### en-US
 

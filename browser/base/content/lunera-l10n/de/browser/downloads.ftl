@@ -87,8 +87,8 @@ downloads-history =
 downloads-details =
     .title = Download-Details
 downloads-private-browsing-details =
-    .title = Dateien bleiben auf Ihrem Gerät
-downloads-private-browsing-message = Alle Personen, die dieses Gerät verwenden, können Downloads sehen, auch wenn Sie alle Inkognito-Fenster schließen.
+    .title = Dateien bleiben auf deinem Gerät
+downloads-private-browsing-message = Alle Personen, die dieses Gerät verwenden, können Downloads sehen, auch wenn du alle privaten Fenster schließt.
 downloads-private-browsing-delete-button =
     .label = Dateien automatisch löschen
     .accesskey = D
@@ -101,7 +101,7 @@ downloads-files-not-downloaded =
        *[other] { $num } Dateien nicht heruntergeladen.
     }
 downloads-blocked-from-url = Downloads von { $url } blockiert.
-downloads-blocked-download-detailed-info = { $url } hat versucht, automatisch mehrere Dateien herunterzuladen. Möglicherweise ist die Website fehlerhaft oder versucht, unerwünschte Dateien auf Ihrem Gerät zu speichern.
+downloads-blocked-download-detailed-info = { $url } hat versucht, automatisch mehrere Dateien herunterzuladen. Möglicherweise ist die Website fehlerhaft oder versucht, unerwünschte Dateien auf deinem Gerät zu speichern.
 downloads-clear-downloads-button =
     .label = Downloads leeren
     .tooltiptext = Entfernt abgeschlossene, abgebrochene und fehlgeschlagene Downloads
@@ -116,7 +116,7 @@ downloads-error-extension = Der Download kann nicht gespeichert werden, da er du
 downloads-error-generic =
     Der Download kann nicht gespeichert werden, da ein unbekannter Fehler aufgetreten ist.
     
-    Bitte versuchen Sie es erneut.
+    Bitte versuche es erneut.
 
 ### en-US
 

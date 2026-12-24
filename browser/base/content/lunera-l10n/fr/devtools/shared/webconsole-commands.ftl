@@ -8,7 +8,7 @@ webconsole-commands-usage-block =
     Commencer à bloquer des requêtes réseau
     
       Accepte un seul argument URL_STRING, une chaîne sans guillemets utilisée pour bloquer toutes les requêtes dont l’URL la contient.
-      Utilisez :unblock ou le panneau latéral de blocage de requêtes du moniteur réseau pour annuler.
+      Utilise :unblock ou le panneau latéral de blocage de requêtes du moniteur réseau pour annuler.
 webconsole-commands-usage-unblock =
     :unblock URL_STRING
     

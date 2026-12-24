@@ -11,11 +11,11 @@ account-verify = Verificar { $email }
 account-send-to-all-devices-titlecase = Enviar a todos los dispositivos
 account-manage-devices-titlecase = Administrar dispositivos…
 account-send-tab-to-device-verify-status = Cuenta sin verificar
-account-send-tab-to-device-verify2 = Verifique su cuenta
+account-send-tab-to-device-verify2 = Verifica tu cuenta
 account-connection-title-2 = Cuenta
 account-connection-connected-with = Este equipo está ahora conectado con { $deviceName }.
 account-connection-connected-with-noname = Este equipo está ahora conectado con un dispositivo nuevo.
-account-connection-connected = Ha iniciado sesión correctamente
+account-connection-connected = Has iniciado sesión correctamente
 account-connection-disconnected = Este equipo se ha desconectado.
 account-single-tab-arriving-title = Pestaña recibida
 account-single-tab-arriving-from-device-title = Pestaña de { $deviceName }
@@ -27,8 +27,8 @@ account-multiple-tabs-arriving-from-single-device =
     }
 account-multiple-tabs-arriving-from-multiple-devices =
     { $tabCount ->
-        [one] Ha llegado { $tabCount } pestaña de sus dispositivos conectados
-       *[other] Han llegado { $tabCount } pestañas de sus dispositivos conectados
+        [one] Ha llegado { $tabCount } pestaña de tus dispositivos conectados
+       *[other] Han llegado { $tabCount } pestañas de tus dispositivos conectados
     }
 account-multiple-tabs-arriving-from-unknown-device =
     { $tabCount ->

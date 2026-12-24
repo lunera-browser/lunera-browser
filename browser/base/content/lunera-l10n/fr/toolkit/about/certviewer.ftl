@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 certificate-viewer-certificate-section-title = Certificat
-certificate-viewer-error-message = Impossible de trouver les informations du certificat, ou le certificat est endommagé. Veuillez réessayer.
+certificate-viewer-error-message = Impossible de trouver les informations du certificat, ou le certificat est endommagé. Réessaie.
 certificate-viewer-error-title = Un problème est survenu.
 certificate-viewer-algorithm = Algorithme
 certificate-viewer-certificate-authority = Autorité de certification
@@ -85,7 +85,7 @@ certificate-viewer-export = Exporter
     .download = { $fileName }.pem
 certificate-viewer-unknown-group-label = (inconnu)
 certificate-viewer-unknown-file-name = certificat
-certificate-viewer-tab-mine = Vos certificats
+certificate-viewer-tab-mine = Tes certificats
 certificate-viewer-tab-people = Personnes
 certificate-viewer-tab-servers = Serveurs
 certificate-viewer-tab-ca = Autorités

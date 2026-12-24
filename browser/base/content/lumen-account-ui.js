@@ -4,7 +4,7 @@
 
 /* Lunera Konto im Browserfenster: Karte unten in der Seitenleiste (Tabs links)
  * und Konto-Knopf in der Symbolleiste (Tabs oben). Beide zeigen Profilbild und
- * Namen des Kontos, das in Lunera, Lunera Vault und dem Lunera Vault Add-in
+ * Namen des Kontos, das in Lunera und Lunera Vault
  * gemeinsam angemeldet ist (LumenAccounts.sys.mjs, active-session.dat).
  * Anmelden selbst geschieht in den Einstellungen (Bereich Konto). */
 
@@ -19,20 +19,18 @@ var gLumenAccountUI = {
     thisPc: ["Dieser PC", "This PC"],
     thisDevice: ["Dieses Gerät", "This device"],
     profile: ["Profil und Konto", "Profile and account"],
-    editProfile: ["Profil bearbeiten", "Edit profile"],
     signOut: ["Abmelden", "Sign out"],
     unlock: ["Entsperren", "Unlock"],
     locked: ["Gesperrt", "Locked"],
-    profiles: ["Profile verwalten", "Manage profiles"],
     notSignedIn: ["Nicht angemeldet", "Not signed in"],
     changePhoto: ["Profilbild ändern", "Change profile picture"],
     signOutHint: [
-      "Meldet auch Lunera Vault und das Lunera Vault Add-in ab.",
-      "Also signs out Lunera Vault and the Lunera Vault add-on.",
+      "Meldet auch Lunera Vault ab.",
+      "Also signs out Lunera Vault.",
     ],
     signedOutHint: [
-      "Ein Konto für Lunera, Lunera Vault und das Add-in.",
-      "One account for Lunera, Lunera Vault and the add-on.",
+      "Ein Konto für Lunera und Lunera Vault.",
+      "One account for Lunera and Lunera Vault.",
     ],
   },
 
@@ -336,16 +334,12 @@ var gLumenAccountUI = {
     const sub = this.html("div", "lumen-acc-sub", st.signedIn ? v.sub : this.t("signedOutHint"));
     const actions = this.html("div", "lumen-acc-actions");
     if (st.signedIn) {
-      actions.append(this.action(this.t("editProfile"), "edit", () => this.openSettings("#profil")));
       if (st.locked) {
         actions.append(this.action(this.t("unlock"), "key", () => this.openSettings()));
       }
       actions.append(this.action(this.t("profile"), "user", () => this.openSettings()));
     } else {
       actions.append(this.action(this.t("signIn"), "user", () => this.openSettings(), "lumen-acc-primary"));
-    }
-    if (!PrivateBrowsingUtils.isWindowPrivate(window)) {
-      actions.append(this.action(this.t("profiles"), "switchUser", () => openTrustedLinkIn("about:profiles", "tab")));
     }
     if (st.signedIn) {
       const out = this.action(this.t("signOut"), "logout", () => this.signOut(), "lumen-acc-signout");

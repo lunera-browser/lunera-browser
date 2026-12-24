@@ -4,8 +4,8 @@
 
 protocolhandler-mailto-os-handler-yes-button = Establecer como predeterminado
 protocolhandler-mailto-os-handler-no-button = Ahora no
-protocolhandler-mailto-handler-set = ¿Usar <strong>{ -brand-short-name } para abrir { $url }</strong> cada vez que haga clic en un enlace que abra su correo?
-protocolhandler-mailto-handler-confirm = <strong>{ -brand-short-name } abrirá { $url }</strong> cada vez que haga clic en un enlace que envíe correo.
+protocolhandler-mailto-handler-set = ¿Usar <strong>{ -brand-short-name } para abrir { $url }</strong> cada vez que hagas clic en un enlace que abra tu correo?
+protocolhandler-mailto-handler-confirm = <strong>{ -brand-short-name } abrirá { $url }</strong> cada vez que hagas clic en un enlace que envíe correo.
 
 ### en-US
 

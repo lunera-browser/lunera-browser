@@ -966,3 +966,16 @@ html[data-style="pur"] :focus-visible { outline-color: var(--text-2); }
     --mono: ui-monospace, "SF Mono", Menlo, monospace;
   }
 }
+
+@media (forced-colors: active) {
+  button, .input, .o-btn, .cc-input, .nt-search { outline: 1px solid ButtonBorder; outline-offset: -1px; }
+  :is(.set-nav-item, .chip, .engine-row, .segmented button, .ap-card, .tint-card).active { outline: 2px solid Highlight !important; outline-offset: -2px; }
+  :focus-visible { outline: 3px solid Highlight !important; outline-offset: 1px !important; }
+  .switch { forced-color-adjust: none; }
+  .switch .track { background: Canvas; box-shadow: inset 0 0 0 1px CanvasText; }
+  .switch .knob { background: CanvasText; box-shadow: none; }
+  .switch input:checked + .track { background: Highlight; }
+  .switch input:checked ~ .knob { background: HighlightText; }
+  .switch input:focus-visible + .track { outline: 3px solid Highlight; outline-offset: 2px; }
+  .tc-prev, .ap-card > :first-child { forced-color-adjust: none; }
+}

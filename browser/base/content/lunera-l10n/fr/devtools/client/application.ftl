@@ -2,7 +2,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-serviceworker-list-aboutdebugging = Ouvrez <a>about:debugging</a> pour les service workers d’autres domaines
+serviceworker-list-aboutdebugging = Ouvre <a>about:debugging</a> pour les service workers d’autres domaines
 serviceworker-worker-unregister = Désinscrire
 serviceworker-worker-inspect-icon =
     .alt = Inspecter
@@ -12,7 +12,7 @@ serviceworker-worker-status-running = En cours d’exécution
 serviceworker-worker-status-stopped = Arrêté
 serviceworker-empty-intro2 = Aucun service worker trouvé
 serviceworker-empty-intro-link = En savoir plus
-serviceworker-empty-suggestions2 = Si la page actuelle devrait avoir un service worker, vous pouvez rechercher des erreurs dans la <a>console</a> ou suivre pas à pas l’enregistrement du service worker dans le <span>débogueur</span>.
+serviceworker-empty-suggestions2 = Si la page actuelle devrait avoir un service worker, tu peux rechercher des erreurs dans la <a>console</a> ou suivre pas à pas l’enregistrement du service worker dans le <span>débogueur</span>.
 serviceworker-empty-suggestions-aboutdebugging2 = Voir les service workers d’autres domaines
 manifest-view-header = Manifeste d’application
 manifest-empty-intro2 = Aucun manifeste d’application web détecté

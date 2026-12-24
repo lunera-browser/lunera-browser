@@ -5,7 +5,7 @@
 select-bookmark-window2 =
     .title = Establecer página de inicio
     .style = min-width: 32em;
-select-bookmark-desc = Elija un marcador como página de inicio. Si elige una carpeta, sus marcadores se abrirán en pestañas.
+select-bookmark-desc = Elige un marcador como página de inicio. Si eliges una carpeta, sus marcadores se abrirán en pestañas.
 
 ### en-US
 

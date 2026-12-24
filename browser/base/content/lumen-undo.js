@@ -10,6 +10,7 @@ var gLuneraUndo = {
   busy: false,
   ready: false,
   batch: null,
+  lastId: -1,
   PLACES_EVENTS: [
     "bookmark-added",
     "bookmark-removed",
@@ -47,6 +48,7 @@ var gLuneraUndo = {
     keys.after(set);
 
     this.lastPageInput = 0;
+    this.beforePageInput = 0;
     window.addEventListener("keydown", e => this.pageKey(e), true);
     window.addEventListener("mousedown", e => {
       if (e.target.localName == "browser") {
@@ -68,6 +70,7 @@ var gLuneraUndo = {
     }
     SessionStore.promiseAllWindowsRestored.then(() => {
       this.ready = true;
+      this.lastId = this.topClosedId();
     });
     window.addEventListener("unload", () => this.uninit(), { once: true });
   },
@@ -96,6 +99,7 @@ var gLuneraUndo = {
       }
     }
     if (!["Control", "Shift", "Alt", "Meta"].includes(e.key)) {
+      this.beforePageInput = this.lastPageInput;
       this.lastPageInput = Date.now();
     }
   },
@@ -109,24 +113,43 @@ var gLuneraUndo = {
     this.redoStack.length = 0;
   },
 
+  // Die Kennungen steigen mit jedem geschlossenen Tab; die Reihenfolge der Liste ist bei gleicher
+  // Schliesszeit nicht verlaesslich
   topClosedId() {
-    const list = SessionStore.getClosedTabDataForWindow(window);
-    return list.length ? list[0].closedId : null;
+    return Math.max(-1, ...SessionStore.getClosedTabDataForWindow(window).map(t => t.closedId));
   },
 
-  tabClosed() {
+  closedSince(id) {
+    return SessionStore.getClosedTabDataForWindow(window).filter(t => t.closedId > id).length;
+  },
+
+  tabClosed(e) {
     if (this.busy || !this.ready) {
       return;
     }
+    if (Date.now() - this.lastPageInput < 1000) {
+      this.lastPageInput = this.beforePageInput;
+    }
     if (!this.batch) {
-      this.batch = { before: this.topClosedId() };
+      // nicht topClosedId(): dieser Tab kann schon in der Liste stehen
+      this.batch = { before: this.lastId, tabs: 0 };
       this.batch.timer = setTimeout(() => this.flushTabs(), 1500);
+    }
+    // Startseiten merkt sich niemand, alle anderen treffen nacheinander in der Liste ein
+    const { spec } = e.target.linkedBrowser.currentURI;
+    if (spec != "about:blank" && spec != BROWSER_NEW_TAB_URL) {
+      this.batch.tabs++;
     }
   },
 
   observe(subject, topic) {
-    if (topic == "sessionstore-closed-objects-changed" && this.batch && !this.busy) {
+    if (topic != "sessionstore-closed-objects-changed" || this.busy || !this.ready) {
+      return;
+    }
+    if (this.batch) {
       setTimeout(() => this.flushTabs(true), 0);
+    } else {
+      this.lastId = this.topClosedId();
     }
   },
 
@@ -135,16 +158,13 @@ var gLuneraUndo = {
     if (!batch) {
       return;
     }
-    const list = SessionStore.getClosedTabDataForWindow(window);
-    let count = list.findIndex(t => t.closedId === batch.before);
-    if (count < 0) {
-      count = list.length;
-    }
-    if (early && !count) {
+    const count = this.closedSince(batch.before);
+    if (early && count < Math.max(1, batch.tabs)) {
       return;
     }
     clearTimeout(batch.timer);
     this.batch = null;
+    this.lastId = this.topClosedId();
     if (count > 0) {
       this.push({ kind: "tabs", count });
     }
@@ -210,6 +230,7 @@ var gLuneraUndo = {
         }
       }
     } finally {
+      this.lastId = this.topClosedId();
       this.busy = false;
     }
   },
@@ -234,21 +255,10 @@ var gLuneraUndo = {
       }
       const before = this.topClosedId();
       gBrowser.removeTabs(tabs, { animate: true });
-      const list = SessionStore.getClosedTabDataForWindow(window);
-      const count = list.findIndex(t => t.closedId === before);
-      entry.count = count < 0 ? list.length : count;
+      entry.count = this.closedSince(before);
       return entry.count > 0;
     }
-    const reopened = [];
-    for (let i = 0; i < entry.count; i++) {
-      if (!SessionStore.getClosedTabCountForWindow(window)) {
-        break;
-      }
-      const tab = SessionStore.undoCloseTab(window, 0);
-      if (tab) {
-        reopened.push(tab);
-      }
-    }
+    const reopened = SessionWindowUI.undoCloseTabs(window, entry.count);
     entry.reopened = reopened;
     return reopened.length > 0;
   },

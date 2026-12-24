@@ -4,7 +4,7 @@
 
 about-about-title = Acerca de about:
 about-about-note =
-    Esta es una lista de páginas «about» para su comodidad.<br/>
+    Esta es una lista de páginas «about» para tu comodidad.<br/>
     Algunas pueden resultar confusas. Otras son solo para diagnóstico.<br/>
     Y algunas se omiten porque requieren cadenas de consulta.
 

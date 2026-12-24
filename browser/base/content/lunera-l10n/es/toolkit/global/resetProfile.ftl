@@ -5,8 +5,8 @@
 refresh-profile-dialog-title = ¿Restaurar { -brand-short-name } a sus ajustes predeterminados?
 refresh-profile-dialog-button =
     .label = Restaurar { -brand-short-name }
-refresh-profile-dialog-description = Empiece de cero para resolver problemas de rendimiento. Se eliminarán sus extensiones y personalizaciones. No perderá información esencial como marcadores y contraseñas.
-refresh-profile = Ponga a punto { -brand-short-name }
+refresh-profile-dialog-description = Empieza de cero para resolver problemas de rendimiento. Se eliminarán tus extensiones y personalizaciones. No perderás información esencial como marcadores y contraseñas.
+refresh-profile = Pon a punto { -brand-short-name }
 refresh-profile-button = Restaurar { -brand-short-name }…
 refresh-profile-learn-more = Saber más
 refresh-profile-progress =

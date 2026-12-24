@@ -31,8 +31,8 @@ bookmark-overlay-tags-expander-hide =
 bookmark-overlay-keyword-2 =
     .value = Mot-clé
     .accesskey = M
-bookmark-overlay-tags-caption-label = Utilisez des étiquettes pour organiser et rechercher des marque-pages depuis la barre d’adresse
-bookmark-overlay-keyword-caption-label-2 = Utilisez un mot-clé unique pour ouvrir des marque-pages directement depuis la barre d’adresse
+bookmark-overlay-tags-caption-label = Utilise des étiquettes pour organiser et rechercher des marque-pages depuis la barre d’adresse
+bookmark-overlay-keyword-caption-label-2 = Utilise un mot-clé unique pour ouvrir des marque-pages directement depuis la barre d’adresse
 
 ### en-US
 

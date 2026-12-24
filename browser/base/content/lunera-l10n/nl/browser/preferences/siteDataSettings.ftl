@@ -4,7 +4,7 @@
 
 site-data-settings-window =
     .title = Cookies en websitegegevens beheren
-site-data-settings-description = De volgende websites slaan cookies en websitegegevens op uw computer op. { -brand-short-name } bewaart gegevens van websites met blijvende opslag totdat u ze verwijdert, en verwijdert gegevens van websites met niet-blijvende opslag wanneer er ruimte nodig is.
+site-data-settings-description = De volgende websites slaan cookies en websitegegevens op je computer op. { -brand-short-name } bewaart gegevens van websites met blijvende opslag totdat je ze verwijdert, en verwijdert gegevens van websites met niet-blijvende opslag wanneer er ruimte nodig is.
 site-data-search-textbox =
     .placeholder = Websites zoeken
     .accesskey = s
@@ -33,8 +33,8 @@ site-data-removing-dialog =
     .title = { site-data-removing-header }
     .buttonlabelaccept = Verwijderen
 site-data-removing-header = Cookies en websitegegevens verwijderen
-site-data-removing-desc = Als u cookies en websitegegevens verwijdert, wordt u mogelijk afgemeld bij websites. Weet u zeker dat u de wijzigingen wilt doorvoeren?
-site-data-removing-single-desc = Als u cookies en websitegegevens verwijdert, wordt u mogelijk afgemeld bij websites. Weet u zeker dat u cookies en websitegegevens voor <strong>{ $baseDomain }</strong> wilt verwijderen?
+site-data-removing-desc = Als je cookies en websitegegevens verwijdert, word je mogelijk afgemeld bij websites. Weet je zeker dat je de wijzigingen wilt doorvoeren?
+site-data-removing-single-desc = Als je cookies en websitegegevens verwijdert, word je mogelijk afgemeld bij websites. Weet je zeker dat je cookies en websitegegevens voor <strong>{ $baseDomain }</strong> wilt verwijderen?
 site-data-removing-table = Cookies en websitegegevens van de volgende websites worden verwijderd
 
 ### en-US

@@ -6,14 +6,14 @@ places-no-title = (bez názvu)
 places-load-js-data-url-error = Adresy URL typu „javascript:“ nebo „data:“ nelze z bezpečnostních důvodů načítat z okna historie ani z postranní lišty.
 places-bookmarks-backup-title = Název souboru se zálohou záložek
 places-bookmarks-restore-alert-title = Obnovení záložek
-places-bookmarks-restore-alert = Všechny současné záložky budou nahrazeny zálohou. Opravdu chcete pokračovat?
-places-bookmarks-restore-title = Vyberte zálohu záložek
+places-bookmarks-restore-alert = Všechny současné záložky budou nahrazeny zálohou. Opravdu chceš pokračovat?
+places-bookmarks-restore-title = Vyber zálohu záložek
 places-bookmarks-restore-format-error = Nepodporovaný typ souboru.
 places-bookmarks-restore-parse-error = Soubor se zálohou nelze zpracovat.
 places-bookmarks-import = Import souboru se záložkami
 places-bookmarks-export = Export souboru se záložkami
 places-bookmarks-paste-error-title = Nalezeny neplatné adresy URL
-places-bookmarks-paste-error-message-header = Následující adresy URL se nepodařilo přidat do záložek. Zkontrolujte jejich formát a přidejte je znovu.
+places-bookmarks-paste-error-message-header = Následující adresy URL se nepodařilo přidat do záložek. Zkontroluj jejich formát a přidej je znovu.
 
 ### en-US
 

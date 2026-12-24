@@ -5,9 +5,9 @@
 crash-reports-title = Hlášení o pádech
 submit-all-button-label = Odeslat vše
 delete-button-label = Vymazat vše
-delete-confirm-title = Jste si jisti?
-delete-unsubmitted-description = Tímto smažete všechna neodeslaná hlášení o pádech a akci nelze vrátit zpět.
-delete-submitted-description = Tímto odstraníte seznam odeslaných hlášení o pádech, ale odeslaná data se nesmažou. Akci nelze vrátit zpět.
+delete-confirm-title = Jsi si jistý?
+delete-unsubmitted-description = Tímto smažeš všechna neodeslaná hlášení o pádech a akci nelze vrátit zpět.
+delete-submitted-description = Tímto odstraníš seznam odeslaných hlášení o pádech, ale odeslaná data se nesmažou. Akci nelze vrátit zpět.
 crashes-unsubmitted-label = Neodeslaná hlášení o pádech
 id-heading = ID hlášení
 date-crashed-heading = Datum pádu

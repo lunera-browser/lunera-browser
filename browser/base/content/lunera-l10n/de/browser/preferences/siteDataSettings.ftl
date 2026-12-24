@@ -4,7 +4,7 @@
 
 site-data-settings-window =
     .title = Cookies und Website-Daten verwalten
-site-data-settings-description = Die folgenden Websites speichern Cookies und Website-Daten auf Ihrem Computer. { -brand-short-name } behält Daten von Websites mit dauerhaftem Speicher, bis Sie sie löschen, und löscht Daten von Websites mit nicht dauerhaftem Speicher, wenn Platz benötigt wird.
+site-data-settings-description = Die folgenden Websites speichern Cookies und Website-Daten auf deinem Computer. { -brand-short-name } behält Daten von Websites mit dauerhaftem Speicher, bis du sie löschst, und löscht Daten von Websites mit nicht dauerhaftem Speicher, wenn Platz benötigt wird.
 site-data-search-textbox =
     .placeholder = Websites suchen
     .accesskey = s
@@ -33,8 +33,8 @@ site-data-removing-dialog =
     .title = { site-data-removing-header }
     .buttonlabelaccept = Entfernen
 site-data-removing-header = Cookies und Website-Daten entfernen
-site-data-removing-desc = Durch das Entfernen von Cookies und Website-Daten werden Sie eventuell von Websites abgemeldet. Sollen die Änderungen wirklich vorgenommen werden?
-site-data-removing-single-desc = Durch das Entfernen von Cookies und Website-Daten werden Sie eventuell von Websites abgemeldet. Sollen Cookies und Website-Daten für <strong>{ $baseDomain }</strong> wirklich entfernt werden?
+site-data-removing-desc = Durch das Entfernen von Cookies und Website-Daten wirst du eventuell von Websites abgemeldet. Sollen die Änderungen wirklich vorgenommen werden?
+site-data-removing-single-desc = Durch das Entfernen von Cookies und Website-Daten wirst du eventuell von Websites abgemeldet. Sollen Cookies und Website-Daten für <strong>{ $baseDomain }</strong> wirklich entfernt werden?
 site-data-removing-table = Cookies und Website-Daten der folgenden Websites werden entfernt
 
 ### en-US

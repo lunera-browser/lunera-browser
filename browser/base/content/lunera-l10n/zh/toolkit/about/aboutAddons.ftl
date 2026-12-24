@@ -50,17 +50,17 @@ detail-update-automatic =
 detail-update-manual =
     .label = 关
     .tooltiptext = 不自动安装更新
-detail-private-browsing-label = 在无痕窗口中运行
-detail-private-disallowed-label = 不允许在无痕窗口中运行
-detail-private-disallowed-description2 = 此扩展不会在无痕模式下运行。<a data-l10n-name="learn-more">详细了解</a>
-detail-private-required-label = 需要访问无痕窗口
-detail-private-required-description2 = 此扩展可在无痕模式下访问您的在线活动。<a data-l10n-name="learn-more">详细了解</a>
+detail-private-browsing-label = 在隐私窗口中运行
+detail-private-disallowed-label = 不允许在隐私窗口中运行
+detail-private-disallowed-description2 = 此扩展不会在隐私模式下运行。<a data-l10n-name="learn-more">详细了解</a>
+detail-private-required-label = 需要访问隐私窗口
+detail-private-required-description2 = 此扩展可在隐私模式下访问您的在线活动。<a data-l10n-name="learn-more">详细了解</a>
 detail-private-browsing-on =
     .label = 允许
-    .tooltiptext = 在无痕模式下启用
+    .tooltiptext = 在隐私模式下启用
 detail-private-browsing-off =
     .label = 不允许
-    .tooltiptext = 在无痕模式下停用
+    .tooltiptext = 在隐私模式下停用
 detail-home =
     .label = 主页
 detail-home-value =
@@ -108,10 +108,10 @@ legacy-extensions =
     .value = 旧版扩展
 legacy-extensions-description = 这些扩展不符合 { -brand-short-name } 的现行标准，因此已被停用。<label data-l10n-name="legacy-learn-more">了解附加组件的变化</label>
 private-browsing-description2 =
-    { -brand-short-name } 正在改变扩展在无痕模式下的工作方式。您新添加到
-    { -brand-short-name } 的扩展默认不会在无痕窗口中运行。除非您在设置中允许，
-    否则扩展在无痕模式下不会工作，也无法访问您在其中的在线活动。
-    我们做出此更改是为了保护您的无痕浏览隐私。
+    { -brand-short-name } 正在改变扩展在隐私模式下的工作方式。您新添加到
+    { -brand-short-name } 的扩展默认不会在隐私窗口中运行。除非您在设置中允许，
+    否则扩展在隐私模式下不会工作，也无法访问您在其中的在线活动。
+    我们做出此更改是为了让您的隐私浏览保持私密。
     <label data-l10n-name="private-browsing-learn-more">了解如何管理扩展设置</label>
 aboutaddons-sidebar =
     .heading = 附加组件
@@ -289,8 +289,8 @@ install-update-button = 更新
 addon-detail-group-label-updates =
     .aria-label = { addon-detail-updates-label }
 addon-badge-private-browsing-allowed3 =
-    .title = 允许在无痕窗口中运行
-addon-detail-private-browsing-help = 允许后，该扩展可在无痕模式下访问您的在线活动。<a data-l10n-name="learn-more">详细了解</a>
+    .title = 允许在隐私窗口中运行
+addon-detail-private-browsing-help = 允许后，该扩展可在隐私模式下访问您的在线活动。<a data-l10n-name="learn-more">详细了解</a>
 addon-detail-private-browsing-allow = 允许
 addon-detail-private-browsing-disallow = 不允许
 addon-detail-group-label-private-browsing =

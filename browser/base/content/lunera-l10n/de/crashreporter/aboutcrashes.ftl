@@ -5,7 +5,7 @@
 crash-reports-title = Absturzberichte
 submit-all-button-label = Alle senden
 delete-button-label = Alle löschen
-delete-confirm-title = Sind Sie sicher?
+delete-confirm-title = Bist du sicher?
 delete-unsubmitted-description = Alle nicht gesendeten Absturzberichte werden gelöscht. Dies kann nicht rückgängig gemacht werden.
 delete-submitted-description = Die Liste der gesendeten Absturzberichte wird entfernt, die gesendeten Daten werden aber nicht gelöscht. Dies kann nicht rückgängig gemacht werden.
 crashes-unsubmitted-label = Nicht gesendete Absturzberichte

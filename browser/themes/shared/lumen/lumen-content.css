@@ -328,13 +328,15 @@ moz-page-nav {
 
   @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "farben") {
     :root {
-      --lumen-bg: light-dark(color-mix(in srgb, var(--lumen-custom-bg1, #1a2452) 14%, #f4f6f8), var(--lumen-custom-bg1, #1a2452));
-      --lumen-surface: light-dark(color-mix(in srgb, var(--lumen-custom-bg2, #3a2a6a) 6%, #ffffff), color-mix(in srgb, var(--lumen-custom-bg1, #1a2452) 80%, var(--lumen-custom-bg2, #3a2a6a)));
+      --lumen-bg: light-dark(color-mix(in srgb, var(--lumen-custom-l1, var(--lumen-custom-bg1, #1a2452)) 14%, #f4f6f8), var(--lumen-custom-bg1, #1a2452));
+      --lumen-surface: light-dark(color-mix(in srgb, var(--lumen-custom-l2, var(--lumen-custom-bg2, #3a2a6a)) 6%, #ffffff), color-mix(in srgb, var(--lumen-custom-bg1, #1a2452) 80%, var(--lumen-custom-bg2, #3a2a6a)));
       --lumen-surface-strong: light-dark(#ffffff, color-mix(in srgb, var(--lumen-custom-bg2, #3a2a6a) 92%, #ffffff));
-      --lumen-field: light-dark(color-mix(in srgb, var(--lumen-custom-bg1, #1a2452) 22%, #f4f6f8), color-mix(in srgb, var(--lumen-custom-bg2, #3a2a6a) 90%, #ffffff));
-      --lumen-accent: light-dark(color-mix(in srgb, var(--lumen-custom-acc1, #8b7cf6) 70%, #000000), var(--lumen-custom-acc1, #8b7cf6));
+      --lumen-field: light-dark(color-mix(in srgb, var(--lumen-custom-l1, var(--lumen-custom-bg1, #1a2452)) 22%, #f4f6f8), color-mix(in srgb, var(--lumen-custom-bg2, #3a2a6a) 90%, #ffffff));
+      --lumen-accent: light-dark(var(--lumen-custom-accl, color-mix(in srgb, var(--lumen-custom-acc1, #8b7cf6) 70%, #000000)), var(--lumen-custom-acc1, #8b7cf6));
       --lumen-link: var(--lumen-accent);
-      --lumen-focus: light-dark(color-mix(in srgb, var(--lumen-custom-acc2, #3fc4d6) 60%, #000000), var(--lumen-custom-acc2, #3fc4d6));
+      --lumen-focus: var(--lumen-accent);
+      --lumen-text-2: light-dark(var(--lumen-custom-t2l, #36424d), var(--lumen-custom-t2d, #b9c3ca));
+      --lumen-text-3: light-dark(var(--lumen-custom-t3l, #4c5965), var(--lumen-custom-t3d, #97a3ad));
     }
   }
 }

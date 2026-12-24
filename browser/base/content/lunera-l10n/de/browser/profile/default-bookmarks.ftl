@@ -13,7 +13,7 @@ default-bookmarks-nightly-heading = Nightly-Ressourcen
 default-bookmarks-nightly-blog = Nightly-Blog
 default-bookmarks-bugzilla = Fehlerdatenbank
 default-bookmarks-mdn = Dokumentation für Webentwickler
-default-bookmarks-crashes = Alle Ihre Abstürze
+default-bookmarks-crashes = Alle deine Abstürze
 
 ### en-US
 

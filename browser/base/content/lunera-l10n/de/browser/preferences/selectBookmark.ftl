@@ -5,7 +5,7 @@
 select-bookmark-window2 =
     .title = Startseite festlegen
     .style = min-width: 32em;
-select-bookmark-desc = Wählen Sie ein Lesezeichen als Startseite. Wenn Sie einen Ordner wählen, werden alle Lesezeichen darin in Tabs geöffnet.
+select-bookmark-desc = Wähle ein Lesezeichen als Startseite. Wenn du einen Ordner wählst, werden alle Lesezeichen darin in Tabs geöffnet.
 
 ### en-US
 

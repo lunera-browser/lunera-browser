@@ -8,7 +8,7 @@ webconsole-commands-usage-block =
     Empieza a bloquear solicitudes de red
     
       Solo admite un argumento CADENA_URL, una cadena sin comillas que se usará para bloquear todas las solicitudes cuya URL la contenga.
-      Use :unblock o la barra lateral de bloqueo de solicitudes del Monitor de red para deshacerlo.
+      Usa :unblock o la barra lateral de bloqueo de solicitudes del Monitor de red para deshacerlo.
 webconsole-commands-usage-unblock =
     :unblock CADENA_URL
     

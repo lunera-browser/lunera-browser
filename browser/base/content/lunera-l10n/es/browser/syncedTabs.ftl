@@ -3,12 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 synced-tabs-sidebar-title = Pestañas sincronizadas
-synced-tabs-sidebar-noclients-subtitle = ¿Quiere ver aquí las pestañas de otros dispositivos?
-synced-tabs-sidebar-intro = Vea una lista de las pestañas de sus otros dispositivos.
-synced-tabs-sidebar-unverified = Es necesario verificar su cuenta.
+synced-tabs-sidebar-noclients-subtitle = ¿Quieres ver aquí las pestañas de otros dispositivos?
+synced-tabs-sidebar-intro = Ve una lista de las pestañas de tus otros dispositivos.
+synced-tabs-sidebar-unverified = Es necesario verificar tu cuenta.
 synced-tabs-sidebar-notabs = No hay pestañas abiertas
 synced-tabs-sidebar-open-settings = Abrir ajustes de Sync
-synced-tabs-sidebar-tabsnotsyncing = Active la sincronización de pestañas para ver una lista de las pestañas de sus otros dispositivos.
+synced-tabs-sidebar-tabsnotsyncing = Activa la sincronización de pestañas para ver una lista de las pestañas de tus otros dispositivos.
 synced-tabs-sidebar-connect-another-device = Conectar otro dispositivo
 synced-tabs-sidebar-search =
     .placeholder = Buscar en pestañas sincronizadas
@@ -25,7 +25,7 @@ synced-tabs-context-open-in-window =
     .label = Abrir en una ventana nueva
     .accesskey = v
 synced-tabs-context-open-in-private-window =
-    .label = Abrir en una ventana de incógnito nueva
+    .label = Abrir en una ventana privada nueva
     .accesskey = i
 synced-tabs-context-bookmark =
     .label = Añadir pestaña a marcadores…

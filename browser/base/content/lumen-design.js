@@ -36,22 +36,160 @@ var gLumenDesign = {
     };
   },
 
+  customList() {
+    const P = Services.prefs;
+    const list = P.getStringPref("lumen.design.customColors", "")
+      .split(",")
+      .filter(c => /^#[0-9a-f]{6}$/i.test(c))
+      .slice(0, 4);
+    return list.length ? list : [P.getStringPref("lumen.design.customBg1", "#1a2452")];
+  },
+
+  rgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  },
+
+  hex(c) {
+    return "#" + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+  },
+
+  mix(a, b, share) {
+    return a.map((v, i) => v * share + b[i] * (1 - share));
+  },
+
+  lum(c) {
+    const [r, g, b] = c.map(v => {
+      v /= 255;
+      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  },
+
+  // Bringt eine Farbe auf die Helligkeit, die sie vor dem Grund mit Helligkeit "ground" lesbar macht
+  readable(c, ground, dark) {
+    const ok = x => {
+      const a = this.lum(x) + 0.05, b = ground + 0.05;
+      return Math.max(a, b) / Math.min(a, b) >= 4.6;
+    };
+    const end = dark ? [255, 255, 255] : [0, 0, 0];
+    let out = c;
+    for (let i = 1; i <= 50 && !ok(out); i++) {
+      out = this.mix(end, c, i / 50);
+    }
+    return out;
+  },
+
+  /* Eigene Farben: bis zu vier, im Dunklen so weit gedaempft, dass heller Text lesbar bleibt.
+   * Flaechen, Textstufen und Akzent ergeben sich daraus; die Formeln der Flaechen stehen in lumen-sturm.css. */
+  customVars() {
+    const WHITE = [255, 255, 255], BLACK = [0, 0, 0], PAPER = [244, 246, 248];
+    const picks = this.customList().map(c => this.rgb(c));
+    const dark = picks.map(c => {
+      const l = this.lum(c);
+      if (l <= 0.05) {
+        return c;
+      }
+      let out = c;
+      for (let i = 1; i <= 100 && this.lum(out) > 0.05; i++) {
+        out = this.mix(BLACK, c, i / 100);
+      }
+      return out;
+    });
+    const light = picks.map(c => this.mix(c, PAPER, 0.14));
+    const d1 = dark[0], d2 = dark[1] || this.mix(WHITE, d1, 0.06);
+    const p1 = picks[0], p2 = picks[1] || p1;
+    const darkField = this.lum(this.mix(d2, WHITE, 0.9));
+    const lightField = Math.min(this.lum(this.mix(p1, PAPER, 0.22)), ...light.map(c => this.lum(c)), this.lum(this.mix(p2, WHITE, 0.06)));
+    const darkGround = Math.max(darkField, ...dark.map(c => this.lum(c)));
+    let best = picks[0], sat = -1;
+    for (const c of picks) {
+      const s = Math.max(...c) - Math.min(...c);
+      if (s > sat) {
+        sat = s;
+        best = c;
+      }
+    }
+    const grey = sat < 24;
+    const vars = {
+      "--lumen-custom-bg1": this.hex(d1),
+      "--lumen-custom-bg2": this.hex(d2),
+      "--lumen-custom-l1": this.hex(p1),
+      "--lumen-custom-l2": this.hex(p2),
+      "--lumen-custom-acc1": this.hex(this.readable(grey ? [201, 210, 217] : this.mix(best, WHITE, 0.55), darkGround, true)),
+      "--lumen-custom-accl": this.hex(this.readable(grey ? [54, 66, 77] : this.mix(best, BLACK, 0.7), lightField, false)),
+      "--lumen-custom-t2d": this.hex(this.readable([185, 195, 202], darkGround, true)),
+      "--lumen-custom-t3d": this.hex(this.readable([151, 163, 173], darkGround, true)),
+      "--lumen-custom-t2l": this.hex(this.readable([54, 66, 77], lightField, false)),
+      "--lumen-custom-t3l": this.hex(this.readable([76, 89, 101], lightField, false)),
+    };
+    if (picks.length > 1) {
+      vars["--lumen-custom-verlauf"] =
+        "linear-gradient(135deg, " + dark.map((c, i) => `light-dark(${this.hex(light[i])}, ${this.hex(c)})`).join(", ") + ")";
+    }
+    return vars;
+  },
+
+  CUSTOM_VARS: ["bg1", "bg2", "l1", "l2", "acc1", "accl", "t2d", "t3d", "t2l", "t3l", "verlauf", "image", "size"],
+
+  layers(image) {
+    const out = [];
+    let depth = 0, start = 0;
+    for (let i = 0; i < image.length; i++) {
+      const ch = image[i];
+      depth += ch == "(" ? 1 : ch == ")" ? -1 : 0;
+      if (ch == "," && !depth) {
+        out.push(image.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    out.push(image.slice(start).trim());
+    return out;
+  },
+
   apply() {
     const root = document.documentElement;
-    const tint = Services.prefs.getStringPref("lumen.design.tint", "");
-    const color = tint == "eigene" || tint == "farben"
-      ? this.hexTint(Services.prefs.getStringPref(tint == "farben" ? "lumen.design.customBg1" : "lumen.design.tintColor", ""))
-      : null;
+    const P = Services.prefs;
+    gLumenDesignMigrate.customColors(P);
+    if (P.getStringPref("lumen.design.tint", "") == "eigene") {
+      P.clearUserPref("lumen.design.tint");
+      return;
+    }
+    const custom = P.getStringPref("lumen.design.tint", "") == "farben";
+    const color = custom ? this.hexTint(this.customList()[0]) : null;
     const vars = {
       "--lumen-custom-h": color && color.h,
       "--lumen-custom-s": color && color.s,
       "--lumen-custom-sl": color && Math.min(Math.round(color.s * 2.4), 62),
     };
+    for (const k of this.CUSTOM_VARS) {
+      vars["--lumen-custom-" + k] = null;
+    }
+    if (custom) {
+      Object.assign(vars, this.customVars());
+    }
+    const verlauf = custom && vars["--lumen-custom-verlauf"];
+    root.removeAttribute("lumen-verlauf");
+    if (verlauf) {
+      // Sterne bleiben ueber dem Verlauf stehen: nur ihre unterste Ebene wird ersetzt
+      const own = this.layers(getComputedStyle(root).backgroundImage);
+      const stars = own.length == 3 && own[0].startsWith("url(");
+      vars["--lumen-custom-image"] = stars ? `${own[0]}, ${own[1]}, ${verlauf}` : verlauf;
+      vars["--lumen-custom-size"] = stars ? "460px 460px, 730px 730px, 100% 100%" : "100% 100%";
+    }
     for (const [name, value] of Object.entries(vars)) {
       if (value === null || value === undefined) {
         root.style.removeProperty(name);
       } else {
         root.style.setProperty(name, String(value));
+      }
+    }
+    root.toggleAttribute("lumen-verlauf", !!verlauf);
+    if (typeof gLuneraStartPage == "object" && window.gBrowser) {
+      gLuneraStartPage.markSky();
+      const doc = gLuneraStartPage.doc();
+      if (doc) {
+        gLuneraStartPage.sky(doc);
       }
     }
   },
@@ -86,7 +224,10 @@ var gLumenDesign = {
     Services.prefs.addObserver("ui.systemUsesDarkTheme", this);
     this.guardNewtabIcons();
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onScheme = () => this.applyIconsSoon();
+    const onScheme = () => {
+      this.apply();
+      this.applyIconsSoon();
+    };
     mq.addEventListener("change", onScheme);
     window.addEventListener("unload", () => {
       Services.prefs.removeObserver("lumen.design.", this);
@@ -149,6 +290,9 @@ var gLumenDesign = {
   observe(subject, topic, data) {
     if (String(data).startsWith("lumen.design.")) {
       this.apply();
+      // die Abfragen in lumen.css folgen der Einstellung einen Moment spaeter
+      clearTimeout(this._applyTimer);
+      this._applyTimer = setTimeout(() => this.apply(), 150);
     }
     this.applyIconsSoon();
   },
@@ -292,8 +436,64 @@ window.addEventListener(
 /* Fruehere Designs auf die heutigen umstellen: Farbverlauf und die Spezialdesigns
  * (Werkstoffe) gibt es nicht mehr, sie fallen auf Pur im Standard-Farbton zurueck. */
 var gLumenDesignMigrate = {
+  /* Eine Karte "Eigene" mit bis zu vier Farben. Der fruehere Stand wird vorher gesichert und bleibt liegen.
+   * Die alte Einzelfarbe wird nicht uebernommen; die beiden Hintergrundfarben werden Farbe 1 und 2. */
+  customColors(P) {
+    const DONE = "lumen.design.custom091";
+    if (P.getBoolPref(DONE, false)) {
+      return;
+    }
+    P.setBoolPref(DONE, true);
+    const D = "lumen.design.";
+    const OLD = ["tint", "tintColor", "customBg1", "customBg2", "customAcc1", "customAcc2"];
+    const prefs = {};
+    for (const k of OLD) {
+      if (P.prefHasUserValue(D + k)) {
+        prefs[k] = P.getStringPref(D + k, "");
+      }
+    }
+    const spaces = P.getStringPref("lumen.spacesettings", "");
+    if (Object.keys(prefs).length || spaces) {
+      P.setStringPref(D + "backup091", JSON.stringify({ prefs, spaces }));
+    }
+    const pair = (a, b) => [a, b].filter(c => /^#[0-9a-f]{6}$/i.test(c || "")).join(",");
+    if (!P.getStringPref(D + "customColors", "") && (prefs.tint == "farben" || prefs.customBg1 || prefs.customBg2)) {
+      const list = pair(P.getStringPref(D + "customBg1", ""), P.getStringPref(D + "customBg2", ""));
+      if (list) {
+        P.setStringPref(D + "customColors", list);
+      }
+    }
+    if (prefs.tint == "eigene") {
+      P.clearUserPref(D + "tint");
+    }
+    try {
+      const d = JSON.parse(spaces || "{}");
+      let changed = false;
+      for (const e of Object.values(d)) {
+        if (!e || typeof e != "object") {
+          continue;
+        }
+        const tint = e[D + "tint"]?.v;
+        if (tint == "eigene") {
+          delete e[D + "tint"];
+          changed = true;
+        } else if (!e[D + "customColors"]?.v && (tint == "farben" || e[D + "customBg1"] || e[D + "customBg2"])) {
+          const list = pair(e[D + "customBg1"]?.v || P.getDefaultBranch("").getStringPref(D + "customBg1", ""), e[D + "customBg2"]?.v || P.getDefaultBranch("").getStringPref(D + "customBg2", ""));
+          if (list) {
+            e[D + "customColors"] = { t: "s", v: list };
+            changed = true;
+          }
+        }
+      }
+      if (changed) {
+        P.setStringPref("lumen.spacesettings", JSON.stringify(d));
+      }
+    } catch (e) {}
+  },
+
   run() {
     const P = Services.prefs;
+    this.customColors(P);
     const style = P.getStringPref("lumen.design.style", "");
     if (style === "gradient") {
       if (P.getStringPref("lumen.design.scheme", "") === "custom") {
@@ -424,6 +624,77 @@ var gLuneraSideTop = {
 
 window.addEventListener("load", () => setTimeout(() => gLuneraSideTop.init(), 0), { once: true });
 
+var gLuneraCenterBar = {
+  LEFT: ["sidebar-button", "lumen-brand", "back-button", "forward-button", "stop-reload-button", "home-button"],
+
+  init() {
+    this.nav = document.getElementById("nav-bar");
+    this.target = document.getElementById("nav-bar-customization-target");
+    if (!this.nav || !this.target) {
+      return;
+    }
+    const soon = () => {
+      this.frame ??= requestAnimationFrame(() => {
+        this.frame = null;
+        this.update();
+      });
+    };
+    const size = new ResizeObserver(soon);
+    size.observe(this.nav);
+    size.observe(this.target);
+    new MutationObserver(soon).observe(this.target, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["hidden", "overflowedItem"],
+    });
+    soon();
+  },
+
+  update() {
+    const bar = document.getElementById("urlbar-container");
+    const style = this.nav.style;
+    if (bar?.parentNode != this.target || getComputedStyle(bar).position != "absolute") {
+      style.removeProperty("--lunera-center-w");
+      style.removeProperty("--lunera-center-x");
+      return;
+    }
+    const nav = this.nav.getBoundingClientRect();
+    let from = nav.left;
+    let to = nav.right;
+    const beside = [...this.nav.children].slice([...this.nav.children].indexOf(this.target) + 1);
+    for (const el of [...this.target.children, ...beside]) {
+      if (el == bar || el.localName == "toolbarspring") {
+        continue;
+      }
+      const box = el.getBoundingClientRect();
+      if (!box.width || getComputedStyle(el).position == "absolute") {
+        continue;
+      }
+      if (this.LEFT.includes(el.id)) {
+        from = Math.max(from, box.right);
+      } else {
+        to = Math.min(to, box.left);
+      }
+    }
+    from += 8;
+    to -= 8;
+    const centre = nav.left + nav.width / 2;
+    const centred = 2 * Math.min(centre - from, to - centre);
+    const width = Math.min(
+      720,
+      Math.max(320, innerWidth - 640),
+      Math.max(400, centred),
+      Math.max(160, to - from)
+    );
+    const left = Math.max(from, Math.min(centre - width / 2, to - width));
+    style.setProperty("--lunera-center-w", Math.round(width) + "px");
+    style.setProperty("--lunera-center-x", Math.round(left - nav.left) + "px");
+  },
+};
+
+window.addEventListener("load", () => setTimeout(() => gLuneraCenterBar.init(), 0), { once: true });
+
 var gLuneraSpotlight = {
   PREF: "lumen.spotlight.enabled",
   active: false,
@@ -442,6 +713,9 @@ var gLuneraSpotlight = {
     }
     window.addEventListener("keydown", e => this.onKey(e), true);
     gURLBar.inputField.addEventListener("blur", () => setTimeout(() => this.blurred(), 0));
+    // Ein Fenster im Hintergrund meldet den Fokuswechsel nicht
+    gBrowser.addEventListener("TabSwitchDone", () => this.blurred());
+    window.addEventListener("activate", () => setTimeout(() => this.blurred(), 0));
     new MutationObserver(() => {
       if (!this.active) {
         return;
@@ -619,6 +893,7 @@ window.addEventListener("load", () => gLuneraNoPrivatePage.init(), { once: true 
 
 /* Startseite im gewaehlten Tab: Suchfeld und Bewegung beim Ein- und Ausklappen der Tab-Leiste */
 var gLuneraStartPage = {
+  URL: "chrome://browser/content/lumen/altui/newtab.html",
   _held: [],
   _heldLeft: null,
 
@@ -637,8 +912,10 @@ var gLuneraStartPage = {
 
   // Sterne: Leiste und Startseite sind eine Flaeche, die Trennlinie entfaellt (lumen-ruhe.css)
   markSky() {
-    const on = Services.prefs.getStringPref("lumen.design.backdrop", "") == "sterne" && !!this.doc();
-    document.documentElement.toggleAttribute("lunera-sky", on);
+    const root = document.documentElement;
+    const on =
+      (Services.prefs.getStringPref("lumen.design.backdrop", "") == "sterne" || root.hasAttribute("lumen-verlauf")) && !!this.doc();
+    root.toggleAttribute("lunera-sky", on);
   },
 
   // Die Startseite zeigt den Himmel des Fensters an derselben Stelle weiter. Ruft lumen-newtab-host.js auf.
@@ -647,12 +924,17 @@ var gLuneraStartPage = {
     const root = doc.documentElement;
     const browser = page?.docShell?.chromeEventHandler;
     const cs = getComputedStyle(document.documentElement);
+    const mine = browser?.ownerDocument == document;
     const on =
-      browser?.ownerDocument == document &&
+      mine &&
       Services.prefs.getStringPref("lumen.design.backdrop", "") == "sterne" &&
       cs.backgroundImage.includes("url(");
+    const verlauf = mine && !on && document.documentElement.hasAttribute("lumen-verlauf");
     root.classList.toggle("lunera-sky", on);
-    if (!on) {
+    root.classList.toggle("lumen-verlauf", verlauf);
+    const waves = mine && Services.prefs.getStringPref("lumen.design.backdrop", "") == "wellen";
+    root.classList.toggle("lunera-wellen", waves);
+    if (!on && !verlauf && !waves) {
       return;
     }
     const box = browser.getBoundingClientRect();
@@ -662,14 +944,34 @@ var gLuneraStartPage = {
     set("y", `${-box.top * zoom}px`);
     set("w", `${window.innerWidth * zoom}px`);
     set("h", `${window.innerHeight * zoom}px`);
+    if (waves) {
+      this.waves(root, zoom);
+    }
     set("size", `${460 * zoom}px ${460 * zoom}px, ${730 * zoom}px ${730 * zoom}px, 100% 100%`);
     set("color", cs.backgroundColor);
     set("image", cs.backgroundImage);
   },
 
+  // Vier Flaechen uebereinander, gezeichnet ueber das ganze Fenster. So springt nichts, wenn die Leiste ein- oder ausklappt.
+  waves(root, zoom) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const k = Math.min(1, h / 820);
+    const p = (x, y) => `${(x * zoom).toFixed(1)},${(y * zoom).toFixed(1)}`;
+    for (let n = 0; n < 4; n++) {
+      const a = (70 - 8 * n) * k * Math.min(1, w / 900);
+      const y = h - (300 - 72 * n) * k;
+      root.style.setProperty(
+        `--welle-${n}`,
+        `path("M${p(-20, y + a)} C${p(w * 0.22, y + a * 1.5)} ${p(w * 0.3, y - a)} ${p(w * 0.55, y - a * 0.2)} ` +
+          `C${p(w * 0.8, y + a * 0.6)} ${p(w * 0.85, y + a)} ${p(w + 20, y - a * 0.9)} L${p(w + 20, h + 20)} L${p(-20, h + 20)} Z")`
+      );
+    }
+  },
+
   doc(browser = gBrowser.selectedBrowser) {
     const spec = browser?.currentURI?.spec.split(/[?#]/)[0];
-    return spec == "chrome://browser/content/lumen/altui/newtab.html"
+    return spec == this.URL
       ? browser.contentDocument
       : null;
   },
@@ -703,7 +1005,8 @@ var gLuneraStartPage = {
     };
     const right = left + width;
     const mid = left + width / 2;
-    const sky = doc.documentElement.classList.contains("lunera-sky");
+    const { classList } = doc.documentElement;
+    const sky = classList.contains("lunera-sky") || classList.contains("lunera-wellen");
     if (sky) {
       const inner = gBrowser.selectedBrowser.getBoundingClientRect().left - gBrowser.tabbox.getBoundingClientRect().left;
       this._heldLeft = left + inner;
@@ -751,10 +1054,213 @@ var gLuneraStartPage = {
   },
 };
 
+/* Neuer Tab: Der Cursor steht im Suchfeld der Startseite. Bis die Seite geladen ist, nimmt ein unsichtbares Feld die
+ * Eingabe an und gibt sie dann weiter, so geht auf langsamen Rechnern kein Buchstabe verloren. Ohne Suchfeld bleibt
+ * es bei der Adressleiste. */
+var gLuneraNewTabFocus = {
+  TIMEOUT: 20000,
+  run: null,
+  input: null,
+
+  init() {
+    if (!window.toolbar.visible) {
+      return;
+    }
+    const wrap = (name, fn) => {
+      const orig = gBrowser[name];
+      gBrowser[name] = (...args) => fn(() => orig.apply(gBrowser, args), ...args);
+    };
+    wrap("_adjustFocusBeforeTabSwitch", (orig, oldTab, newTab) => {
+      oldTab._luneraInSearch =
+        document.activeElement == oldTab.linkedBrowser &&
+        gLuneraStartPage.doc(oldTab.linkedBrowser)?.activeElement?.id == "q";
+      this.claim(newTab, oldTab);
+      const run = this.run;
+      orig();
+      if (run?.tab == newTab && run.from == oldTab) {
+        gURLBar.getBrowserState(oldTab.linkedBrowser).urlbarFocused = run.urlbar;
+        oldTab._findBarFocused = run.findbar;
+      }
+    });
+    wrap("_adjustFocusAfterTabSwitch", (orig, tab) => {
+      this.claim(tab);
+      if (this.run?.tab == tab) {
+        this.input.focus();
+        return;
+      }
+      orig();
+      if (tab._luneraInSearch) {
+        this.back(tab);
+      }
+    });
+    gBrowser.tabContainer.addEventListener("TabSelect", e =>
+      this.claim(e.target, e.detail?.previousTab)
+    );
+  },
+
+  // Zurueck zu einem Tab, dessen Suchfeld den Cursor hatte
+  async back(tab) {
+    for (let i = 0; i < 20; i++) {
+      await new Promise(r => setTimeout(r, 25));
+      if (!tab.selected || ![tab.linkedBrowser, document.body, null].includes(document.activeElement)) {
+        return;
+      }
+      if (gLuneraStartPage.focusSearch()) {
+        return;
+      }
+    }
+  },
+
+  hasField(url) {
+    if (["empty", "shortcuts"].includes(Services.prefs.getStringPref("lumen.newtab.layout", "full"))) {
+      return false;
+    }
+    const uri = URL.canParse(url) ? Services.io.newURI(url) : null;
+    return (gLuneraNoPrivatePage.target(uri) ?? url) == gLuneraStartPage.URL;
+  },
+
+  claim(tab, from = null) {
+    const url = tab._luneraNewTabURL;
+    if (!url || !tab.selected) {
+      return;
+    }
+    delete tab._luneraNewTabURL;
+    if (!this.hasField(url)) {
+      return;
+    }
+    if (this.run) {
+      this.leave(this.run);
+    }
+    const oldBar = from && gBrowser.isFindBarInitialized(from) ? gBrowser.getCachedFindBar(from) : null;
+    this.run = {
+      tab,
+      from,
+      urlbar: gURLBar.focused,
+      findbar: !!oldBar && !oldBar.hidden && oldBar._findField.getAttribute("focused") == "true",
+      enter: false,
+    };
+    gURLBar.getBrowserState(tab.linkedBrowser).urlbarFocused = false;
+    this.makeInput();
+    this.input.value = "";
+    this.input.focus();
+    this.wait(this.run);
+  },
+
+  makeInput() {
+    if (this.input) {
+      return;
+    }
+    const input = document.createElement("input");
+    input.id = "lunera-newtab-typing";
+    input.setAttribute("aria-label", lumenUiText(["Suchen", "Search"]));
+    input.addEventListener("keydown", e => {
+      if (e.isComposing) {
+        return;
+      }
+      if (e.key == "Enter") {
+        e.preventDefault();
+        if (this.run && input.value.trim()) {
+          this.run.enter = true;
+        }
+      } else if (this.run?.enter && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+      }
+    });
+    input.addEventListener("compositionstart", () => (this.composing = true));
+    input.addEventListener("compositionend", () => (this.composing = false));
+    document.body.append(input);
+    this.input = input;
+  },
+
+  async wait(run) {
+    const browser = run.tab.linkedBrowser;
+    const end = performance.now() + this.TIMEOUT;
+    let settled = 0;
+    await new Promise(r => setTimeout(r, 0));
+    while (this.run == run || (run.text && !run.tab.closing)) {
+      const active = document.activeElement;
+      if (this.run == run && (!run.tab.selected || (active && ![this.input, browser, document.body].includes(active)))) {
+        this.leave(run);
+        continue;
+      }
+      const field = gLuneraStartPage.doc(browser)?.getElementById("q");
+      if (field?.getAttribute("role") == "combobox" && field.getClientRects().length) {
+        if (this.run != run) {
+          this.fill(field, run.text);
+          return;
+        }
+        if (!this.composing && this.handOver(run, field)) {
+          return;
+        }
+      } else if (browser.currentURI.spec != "about:blank" && !browser.webProgress.isLoadingDocument) {
+        settled++;
+      }
+      if ((settled > 20 && !this.composing) || performance.now() > end) {
+        if (this.run == run) {
+          this.toUrlbar(run);
+        }
+        return;
+      }
+      await new Promise(r => setTimeout(r, 25));
+    }
+  },
+
+  // Der Nutzer ist schon woanders: Text im Suchfeld des Tabs ablegen, ohne den Cursor zu holen
+  leave(run) {
+    run.text = this.input.value;
+    this.input.value = "";
+    this.run = null;
+  },
+
+  fill(field, value) {
+    const win = field.ownerDocument.defaultView;
+    field.value = value;
+    field.dispatchEvent(new win.InputEvent("input", { bubbles: true }));
+  },
+
+  handOver(run, field) {
+    const { value, selectionStart, selectionEnd } = this.input;
+    if (!gLuneraStartPage.focusSearch()) {
+      this.input.focus();
+      this.input.setSelectionRange(selectionStart, selectionEnd);
+      return false;
+    }
+    this.leave(run);
+    run.text = "";
+    if (value) {
+      this.fill(field, value);
+      field.setSelectionRange(selectionStart, selectionEnd);
+      if (run.enter) {
+        field.form.requestSubmit();
+      }
+    }
+    return true;
+  },
+
+  toUrlbar(run) {
+    const { value } = this.input;
+    this.leave(run);
+    run.text = "";
+    if (gLuneraCollapsedUrlbar.collapsed) {
+      gLuneraSpotlight.show();
+    }
+    gURLBar.focus();
+    if (value) {
+      gURLBar.search(value);
+      if (run.enter) {
+        gURLBar.handleCommand();
+      }
+    } else {
+      gURLBar.select();
+    }
+  },
+};
+
 /* Eingeklappte Tab-Leiste: Die Adressleiste hat dort keinen Platz. Ein neuer Tab setzt den Cursor ins Suchfeld der
  * Startseite, Strg+L oeffnet die Adressleiste schwebend. Die Leiste klappt nur der Nutzer selbst auf. */
 var gLuneraCollapsedUrlbar = {
   selectedAt: -Infinity,
+  openedAt: -Infinity,
 
   get collapsed() {
     const st = window.SidebarController?._state;
@@ -762,7 +1268,6 @@ var gLuneraCollapsedUrlbar = {
       !!st &&
       !!SidebarController.sidebarMain &&
       !(st.launcherVisible && st.launcherExpanded) &&
-      !document.documentElement.hasAttribute("sidebar-expand-on-hover") &&
       !document.documentElement.hasAttribute("customizing") &&
       Services.prefs.getBoolPref("sidebar.verticalTabs", false) &&
       !!document.getElementById("urlbar-container")?.closest("sidebar-main, #sidebar-container")
@@ -784,6 +1289,9 @@ var gLuneraCollapsedUrlbar = {
       return this.toPage();
     };
     window.SidebarController?.promiseInitialized.then(() => setTimeout(() => this.windowReady(), 0));
+    gBrowser.tabContainer.addEventListener("TabOpen", () => {
+      this.openedAt = performance.now();
+    });
     gBrowser.tabContainer.addEventListener("TabSelect", () => {
       this.selectedAt = performance.now();
     });
@@ -814,6 +1322,8 @@ var gLuneraCollapsedUrlbar = {
 
   // Neue Tabs laden ihre Seite noch: kurz warten, bis das Suchfeld da und sichtbar ist
   async toPage() {
+    const fresh = performance.now() - this.openedAt < 600;
+    const noField = ["empty", "shortcuts"].includes(Services.prefs.getStringPref("lumen.newtab.layout", "full"));
     gURLBar.blur();
     // Der Tab-Wechsel ist hier noch nicht fertig und nimmt den Fokus noch einmal weg: erst danach setzen
     await new Promise(r => setTimeout(r, 0));
@@ -824,15 +1334,22 @@ var gLuneraCollapsedUrlbar = {
       if (gBrowser.selectedBrowser != browser || (active && active != browser && active != document.body)) {
         return;
       }
-      if (gLuneraStartPage.focusSearch()) {
+      if (!noField && gLuneraStartPage.focusSearch()) {
         return;
       }
       const spec = browser.currentURI?.spec;
-      if (i > 4 && spec != "about:blank" && !gLuneraStartPage.doc()) {
+      if (i > 4 && spec != "about:blank" && !isBlankPageURL(spec)) {
         browser.focus();
         return;
       }
+      if (i > 4 && fresh && (noField || (spec != "about:blank" && !gLuneraStartPage.doc()))) {
+        break;
+      }
       await new Promise(r => setTimeout(r, 25));
+    }
+    // Startseite ohne Suchfeld
+    if (fresh && this.collapsed && isBlankPageURL(browser.currentURI.spec)) {
+      gLuneraSpotlight.open();
     }
   },
 };
@@ -913,7 +1430,10 @@ var gLuneraSidebarCycle = {
     SC.updateToolbarButton?.();
   },
 };
-window.addEventListener("load", () => gLuneraCollapsedUrlbar.init(), { once: true });
+window.addEventListener("load", () => {
+  gLuneraCollapsedUrlbar.init();
+  gLuneraNewTabFocus.init();
+}, { once: true });
 
 var gLuneraOverlayResize = {
   init() {

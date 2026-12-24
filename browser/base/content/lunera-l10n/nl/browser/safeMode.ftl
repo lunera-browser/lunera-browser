@@ -9,9 +9,9 @@ start-troubleshoot-mode =
     .label = Openen
 refresh-profile =
     .label = { -brand-short-name } opfrissen
-troubleshoot-mode-description = Gebruik deze speciale modus van { -brand-short-name } om problemen te onderzoeken. Uw extensies en aanpassingen worden tijdelijk uitgeschakeld.
-skip-troubleshoot-refresh-profile = U kunt het probleemoplossen ook overslaan en { -brand-short-name } opfrissen.
-auto-safe-mode-description = { -brand-short-name } is onverwacht afgesloten tijdens het opstarten. Dit kan worden veroorzaakt door add-ons of andere problemen. U kunt proberen het probleem op te lossen via de veilige modus.
+troubleshoot-mode-description = Gebruik deze speciale modus van { -brand-short-name } om problemen te onderzoeken. Je extensies en aanpassingen worden tijdelijk uitgeschakeld.
+skip-troubleshoot-refresh-profile = Je kunt het probleemoplossen ook overslaan en { -brand-short-name } opfrissen.
+auto-safe-mode-description = { -brand-short-name } is onverwacht afgesloten tijdens het opstarten. Dit kan worden veroorzaakt door add-ons of andere problemen. Je kunt proberen het probleem op te lossen via de veilige modus.
 
 ### en-US
 

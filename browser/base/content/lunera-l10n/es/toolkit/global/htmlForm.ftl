@@ -9,9 +9,9 @@ input-file-and-more-files =
     }
 form-post-secure-to-insecure-warning-title = Advertencia de seguridad
 form-post-secure-to-insecure-warning-message =
-    La información que ha introducido en esta página se enviará a través de una conexión no segura y un tercero podría leerla.
+    La información que has introducido en esta página se enviará a través de una conexión no segura y un tercero podría leerla.
     
-    ¿Seguro que quiere enviar esta información?
+    ¿Seguro que quieres enviar esta información?
 form-post-secure-to-insecure-warning-continue = Continuar
 
 ### en-US

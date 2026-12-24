@@ -6,7 +6,7 @@ desktop-entry-comment-1 = 快速、私密的浏览器
 desktop-entry-generic-name = 网页浏览器
 desktop-entry-keywords = Internet;WWW;Browser;Web;Explorer;互联网;浏览器;网页;上网;
 desktop-action-new-window-name = 新建窗口
-desktop-action-new-private-window-name = 新建无痕窗口
+desktop-action-new-private-window-name = 新建隐私窗口
 desktop-action-open-profile-manager = 打开配置文件管理器
 
 ### en-US

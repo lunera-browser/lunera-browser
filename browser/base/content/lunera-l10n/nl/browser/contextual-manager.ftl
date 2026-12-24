@@ -18,13 +18,13 @@ contextual-manager-passwords-command-export = Wachtwoorden exporteren
 contextual-manager-passwords-command-remove-all = Alle wachtwoorden verwijderen
 contextual-manager-passwords-command-options = Opties
 contextual-manager-passwords-command-help = Help
-contextual-manager-passwords-export-os-auth-dialog-message-win = Voer uw Windows-aanmeldgegevens in om uw wachtwoorden te exporteren. Dit helpt de beveiliging van uw accounts te beschermen.
+contextual-manager-passwords-export-os-auth-dialog-message-win = Voer je Windows-aanmeldgegevens in om je wachtwoorden te exporteren. Dit helpt de beveiliging van je accounts te beschermen.
 contextual-manager-passwords-export-os-auth-dialog-message-macosx = opgeslagen wachtwoorden exporteren
-contextual-manager-passwords-reveal-password-os-auth-dialog-message-win = Voer uw Windows-aanmeldgegevens in om uw wachtwoord te bekijken. Dit helpt de beveiliging van uw accounts te beschermen.
+contextual-manager-passwords-reveal-password-os-auth-dialog-message-win = Voer je Windows-aanmeldgegevens in om je wachtwoord te bekijken. Dit helpt de beveiliging van je accounts te beschermen.
 contextual-manager-passwords-reveal-password-os-auth-dialog-message-macosx = het opgeslagen wachtwoord tonen
-contextual-manager-passwords-edit-password-os-auth-dialog-message-win = Voer uw Windows-aanmeldgegevens in om uw wachtwoord te bewerken. Dit helpt de beveiliging van uw accounts te beschermen.
+contextual-manager-passwords-edit-password-os-auth-dialog-message-win = Voer je Windows-aanmeldgegevens in om je wachtwoord te bewerken. Dit helpt de beveiliging van je accounts te beschermen.
 contextual-manager-passwords-edit-password-os-auth-dialog-message-macosx = het opgeslagen wachtwoord bewerken
-contextual-manager-passwords-copy-password-os-auth-dialog-message-win = Voer uw Windows-aanmeldgegevens in om uw wachtwoord te kopiëren. Dit helpt de beveiliging van uw accounts te beschermen.
+contextual-manager-passwords-copy-password-os-auth-dialog-message-win = Voer je Windows-aanmeldgegevens in om je wachtwoord te kopiëren. Dit helpt de beveiliging van je accounts te beschermen.
 contextual-manager-passwords-copy-password-os-auth-dialog-message-macosx = het opgeslagen wachtwoord kopiëren
 contextual-manager-passwords-import-file-picker-title = Wachtwoorden importeren
 contextual-manager-passwords-import-file-picker-import-button = Importeren
@@ -45,7 +45,7 @@ contextual-manager-passwords-import-detailed-report = Gedetailleerd rapport beki
 contextual-manager-passwords-import-success-button = Gereed
 contextual-manager-passwords-import-error-heading-and-message =
     .heading = Kan wachtwoorden niet importeren
-    .message = Zorg dat uw bestand een kolom voor websites, gebruikersnamen en wachtwoorden bevat.
+    .message = Zorg dat je bestand een kolom voor websites, gebruikersnamen en wachtwoorden bevat.
 contextual-manager-passwords-import-error-button-try-again = Opnieuw proberen
 contextual-manager-passwords-import-error-button-cancel = Annuleren
 contextual-manager-passwords-import-learn-more = Meer info over wachtwoorden importeren
@@ -53,7 +53,7 @@ contextual-manager-passwords-export-success-heading =
     .heading = Wachtwoorden geëxporteerd
 contextual-manager-passwords-export-success-button = Gereed
 contextual-manager-export-passwords-dialog-title = Wachtwoorden naar bestand exporteren?
-contextual-manager-export-passwords-dialog-message = Na het exporteren raden we aan het bestand te verwijderen, zodat anderen die dit apparaat gebruiken uw wachtwoorden niet kunnen zien.
+contextual-manager-export-passwords-dialog-message = Na het exporteren raden we aan het bestand te verwijderen, zodat anderen die dit apparaat gebruiken je wachtwoorden niet kunnen zien.
 contextual-manager-export-passwords-dialog-confirm-button = Doorgaan met exporteren
 contextual-manager-passwords-export-file-picker-title = Wachtwoorden exporteren uit { -brand-short-name }
 contextual-manager-passwords-export-file-picker-default-filename = wachtwoorden
@@ -80,13 +80,13 @@ contextual-manager-passwords-remove-all-confirm-button =
     }
 contextual-manager-passwords-remove-all-message =
     { $total ->
-        [1] Hiermee worden uw in { -brand-short-name } opgeslagen wachtwoord en eventuele datalekwaarschuwingen verwijderd. U kunt deze actie niet ongedaan maken.
-       *[other] Hiermee worden de in { -brand-short-name } opgeslagen wachtwoorden en eventuele datalekwaarschuwingen verwijderd. U kunt deze actie niet ongedaan maken.
+        [1] Hiermee worden je in { -brand-short-name } opgeslagen wachtwoord en eventuele datalekwaarschuwingen verwijderd. Je kunt deze actie niet ongedaan maken.
+       *[other] Hiermee worden de in { -brand-short-name } opgeslagen wachtwoorden en eventuele datalekwaarschuwingen verwijderd. Je kunt deze actie niet ongedaan maken.
     }
 contextual-manager-passwords-remove-all-message-sync =
     { $total ->
-        [1] Hiermee worden het in { -brand-short-name } opgeslagen wachtwoord op al uw gesynchroniseerde apparaten en eventuele datalekwaarschuwingen verwijderd. U kunt deze actie niet ongedaan maken.
-       *[other] Hiermee worden alle in { -brand-short-name } opgeslagen wachtwoorden op al uw gesynchroniseerde apparaten en eventuele datalekwaarschuwingen verwijderd. U kunt deze actie niet ongedaan maken.
+        [1] Hiermee worden het in { -brand-short-name } opgeslagen wachtwoord op al je gesynchroniseerde apparaten en eventuele datalekwaarschuwingen verwijderd. Je kunt deze actie niet ongedaan maken.
+       *[other] Hiermee worden alle in { -brand-short-name } opgeslagen wachtwoorden op al je gesynchroniseerde apparaten en eventuele datalekwaarschuwingen verwijderd. Je kunt deze actie niet ongedaan maken.
     }
 contextual-manager-passwords-username-label = Gebruikersnaam
     .data-after = Gekopieerd
@@ -115,7 +115,7 @@ contextual-manager-passwords-delete-password-success-button = Gereed
 contextual-manager-passwords-radiobutton-all = Alle ({ $total })
 contextual-manager-passwords-radiobutton-alerts = Waarschuwingen ({ $total })
 contextual-manager-passwords-remove-login-card-title = Wachtwoord verwijderen?
-contextual-manager-passwords-remove-login-card-message = U kunt dit niet ongedaan maken.
+contextual-manager-passwords-remove-login-card-message = Je kunt dit niet ongedaan maken.
 contextual-manager-passwords-remove-login-card-back-message = Terug
 contextual-manager-passwords-remove-login-card-remove-button = Verwijderen
 contextual-manager-passwords-remove-login-card-cancel-button = Annuleren
@@ -127,12 +127,12 @@ contextual-manager-passwords-alert-list =
     .aria-label = Lijst met waarschuwingen
 contextual-manager-passwords-breached-origin-heading-and-message =
     .heading = Wachtwoordwijziging aanbevolen
-    .message = Wachtwoorden van deze website zijn als gestolen of gelekt gemeld. Wijzig uw wachtwoord om uw account te beschermen.
+    .message = Wachtwoorden van deze website zijn als gestolen of gelekt gemeld. Wijzig je wachtwoord om je account te beschermen.
 contextual-manager-passwords-breached-origin-link-message = Hoe weet { -brand-product-name } van datalekken?
 contextual-manager-passwords-change-password-button = Wachtwoord wijzigen
 contextual-manager-passwords-vulnerable-password-heading-and-message =
     .heading = Wachtwoordwijziging aanbevolen
-    .message = Dit wachtwoord is eenvoudig te raden. Wijzig uw wachtwoord om uw account te beschermen.
+    .message = Dit wachtwoord is eenvoudig te raden. Wijzig je wachtwoord om je account te beschermen.
 contextual-manager-passwords-vulnerable-password-link-message = Hoe weet { -brand-product-name } van zwakke wachtwoorden?
 contextual-manager-passwords-no-username-heading-and-message =
     .heading = Voeg een gebruikersnaam toe
@@ -144,9 +144,9 @@ contextual-manager-passwords-update-label =
     .label = Wachtwoord bijwerken
 contextual-manager-passwords-remove-label =
     .title = Wachtwoord verwijderen
-contextual-manager-passwords-origin-tooltip = Voer het exacte adres in waar u zich bij deze website aanmeldt.
-contextual-manager-passwords-username-tooltip = Voer de gebruikersnaam, het e-mailadres of het accountnummer in waarmee u zich aanmeldt.
-contextual-manager-passwords-password-tooltip-2 = Voer het wachtwoord in om u bij dit account aan te melden.
+contextual-manager-passwords-origin-tooltip = Voer het exacte adres in waar je je bij deze website aanmeldt.
+contextual-manager-passwords-username-tooltip = Voer de gebruikersnaam, het e-mailadres of het accountnummer in waarmee je je aanmeldt.
+contextual-manager-passwords-password-tooltip-2 = Voer het wachtwoord in om je bij dit account aan te melden.
 contextual-manager-passwords-list-label =
     .aria-label = Wachtwoorden
 contextual-manager-website-icon =
@@ -200,13 +200,13 @@ contextual-manager-hide-password-button =
 contextual-manager-passwords-no-passwords-found-header =
     .heading = Geen wachtwoorden gevonden
 contextual-manager-passwords-no-passwords-found-message-2 = Probeer een andere term en zoek opnieuw.
-contextual-manager-passwords-no-passwords-header-2 = Bewaar uw wachtwoorden op een veilige plek
-contextual-manager-passwords-no-passwords-message = Alle wachtwoorden zijn versleuteld en we letten op datalekken en waarschuwen u als u getroffen bent.
+contextual-manager-passwords-no-passwords-header-2 = Bewaar je wachtwoorden op een veilige plek
+contextual-manager-passwords-no-passwords-message = Alle wachtwoorden zijn versleuteld en we letten op datalekken en waarschuwen je als je getroffen bent.
 contextual-manager-passwords-no-passwords-get-started-message = Voeg ze hier toe om te beginnen.
 contextual-manager-passwords-add-manually = Handmatig toevoegen
 contextual-manager-passwords-discard-changes-heading-and-message =
     .heading = Sluiten zonder opslaan?
-    .message = Uw wijzigingen worden niet opgeslagen.
+    .message = Je wijzigingen worden niet opgeslagen.
 contextual-manager-passwords-discard-changes-close-button = Sluiten
 contextual-manager-passwords-discard-changes-go-back-button = Teruggaan
 contextual-manager-passwords-remove-all-passwords-checkbox =
@@ -214,7 +214,7 @@ contextual-manager-passwords-remove-all-passwords-checkbox =
         [1] Ja, wachtwoord verwijderen
        *[other] Ja, wachtwoorden verwijderen
     }
-contextual-manager-primary-password-reauth-header = Voer uw hoofdwachtwoord in om uw opgeslagen wachtwoorden te zien.
+contextual-manager-primary-password-reauth-header = Voer je hoofdwachtwoord in om je opgeslagen wachtwoorden te zien.
 contextual-manager-primary-password-reauth-button = Hoofdwachtwoord invoeren
 contextual-manager-primary-password-learn-more-link = Meer info
 

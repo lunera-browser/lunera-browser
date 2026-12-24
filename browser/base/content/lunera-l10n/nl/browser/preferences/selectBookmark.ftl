@@ -5,7 +5,7 @@
 select-bookmark-window2 =
     .title = Startpagina instellen
     .style = min-width: 32em;
-select-bookmark-desc = Kies een bladwijzer als uw startpagina. Als u een map kiest, worden de bladwijzers in die map in tabbladen geopend.
+select-bookmark-desc = Kies een bladwijzer als je startpagina. Als je een map kiest, worden de bladwijzers in die map in tabbladen geopend.
 
 ### en-US
 

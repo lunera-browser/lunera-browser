@@ -21,11 +21,11 @@ content-sharing-modal-link-copied =
     .label = Lien copié
 content-sharing-modal-sign-in-2 =
     .label = Se connecter pour partager
-content-sharing-modal-title-2 = Partagez ces pages avec qui vous voulez
-content-sharing-modal-title-signed-in = Vos liens sont prêts à être partagés
-content-sharing-modal-description-2 = Connectez-vous pour créer une page de liens facile à partager. Elle ne peut être ni modifiée ni supprimée et expire après 7 jours.
-content-sharing-modal-description-signed-in = Nous avons créé une page facile à partager avec vos liens. Elle ne peut être ni modifiée ni supprimée et expire après 7 jours.
-content-sharing-modal-policy = En partageant, vous acceptez notre <a data-l10n-name="aup-link">politique d’utilisation acceptable</a>
+content-sharing-modal-title-2 = Partage ces pages avec qui tu veux
+content-sharing-modal-title-signed-in = Tes liens sont prêts à être partagés
+content-sharing-modal-description-2 = Connecte-toi pour créer une page de liens facile à partager. Elle ne peut être ni modifiée ni supprimée et expire après 7 jours.
+content-sharing-modal-description-signed-in = Nous avons créé une page facile à partager avec tes liens. Elle ne peut être ni modifiée ni supprimée et expire après 7 jours.
+content-sharing-modal-policy = En partageant, tu acceptes notre <a data-l10n-name="aup-link">politique d’utilisation acceptable</a>
 content-sharing-modal-too-many-links-2 =
     { $count ->
        *[other] Seuls { $count } liens seront inclus
@@ -36,14 +36,14 @@ content-sharing-modal-no-shareable-links =
 content-sharing-modal-too-many-pages =
     .heading =
         { $count ->
-            [one] Vous avez partagé { $count } page
-           *[other] Vous avez partagé { $count } pages
+            [one] Tu as partagé { $count } page
+           *[other] Tu as partagé { $count } pages
         }
-    .message = Réessayez lorsque l’une de vos pages aura expiré.
+    .message = Réessaie lorsque l’une de tes pages aura expiré.
 content-sharing-modal-some-invalid-links = Certains liens ne peuvent pas être partagés.
 content-sharing-modal-generic-error-2 =
     .heading = Une erreur s’est produite
-    .message = Impossible de créer votre page partagée cette fois. Réessayez plus tard.
+    .message = Impossible de créer ta page partagée cette fois. Réessaie plus tard.
 
 ### en-US
 

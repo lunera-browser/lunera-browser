@@ -5,7 +5,7 @@
 refresh-profile-dialog-title = { -brand-short-name } terugzetten naar de standaardinstellingen?
 refresh-profile-dialog-button =
     .label = { -brand-short-name } opfrissen
-refresh-profile-dialog-description = Begin opnieuw om prestatieproblemen op te lossen. Hiermee worden uw extensies en aanpassingen verwijderd. Essentiële informatie zoals bladwijzers en wachtwoorden blijft behouden.
+refresh-profile-dialog-description = Begin opnieuw om prestatieproblemen op te lossen. Hiermee worden je extensies en aanpassingen verwijderd. Essentiële informatie zoals bladwijzers en wachtwoorden blijft behouden.
 refresh-profile = Geef { -brand-short-name } een opknapbeurt
 refresh-profile-button = { -brand-short-name } opfrissen…
 refresh-profile-learn-more = Meer info

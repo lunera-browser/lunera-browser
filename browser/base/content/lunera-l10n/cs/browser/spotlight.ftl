@@ -9,10 +9,10 @@ spotlight-android-marketplace-button =
     .title = Nyní na Google Play
 spotlight-ios-marketplace-button =
     .title = Stáhnout v App Store
-spotlight-focus-promo-title = Získejte { -focus-brand-name }
-spotlight-focus-promo-subtitle = Pro stažení naskenujte QR kód.
+spotlight-focus-promo-title = Získej { -focus-brand-name }
+spotlight-focus-promo-subtitle = Pro stažení naskenuj QR kód.
 spotlight-focus-promo-qr-code =
-    .alt = Naskenujte QR kód a získejte { -focus-brand-name }
+    .alt = Naskenuj QR kód a získej { -focus-brand-name }
 
 ### en-US
 

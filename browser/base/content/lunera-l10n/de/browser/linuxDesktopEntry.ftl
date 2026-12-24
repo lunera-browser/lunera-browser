@@ -6,7 +6,7 @@ desktop-entry-comment-1 = Schneller und privater Browser
 desktop-entry-generic-name = Webbrowser
 desktop-entry-keywords = Internet;WWW;Browser;Web;Explorer;Webseiten;Surfen;
 desktop-action-new-window-name = Neues Fenster
-desktop-action-new-private-window-name = Neues Inkognito-Fenster
+desktop-action-new-private-window-name = Neues privates Fenster
 desktop-action-open-profile-manager = Profilverwaltung öffnen
 
 ### en-US

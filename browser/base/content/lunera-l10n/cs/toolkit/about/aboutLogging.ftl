@@ -8,7 +8,7 @@ about-logging-current-log-file = Aktuální soubor protokolu:
 about-logging-new-log-file = Nový soubor protokolu:
 about-logging-currently-enabled-log-modules = Aktuálně zapnuté moduly protokolování:
 about-logging-log-tutorial =
-    Návod k použití tohoto nástroje najdete v článku
+    Návod k použití tohoto nástroje najdeš v článku
     <a data-l10n-name="logging">HTTP Logging</a>.
 about-logging-open-log-file-dir = Otevřít složku
 about-logging-set-log-file = Nastavit soubor protokolu
@@ -64,7 +64,7 @@ about-logging-configuration-url-ignored = Konfigurační URL byla ignorována
 about-logging-file-and-profiler-override = Nelze současně vynutit výstup do souboru a přepsat možnosti profileru
 about-logging-unknown-error = Došlo k chybě: { $errorText }
 about-logging-configured-via-url = Volba nastavena přes URL
-about-logging-upload-question = Data profilu byla zachycena. Chcete je uložit, nebo nahrát?
+about-logging-upload-question = Data profilu byla zachycena. Chceš je uložit, nebo nahrát?
 about-logging-save-button = Uložit
 about-logging-upload-button = Nahrát
 about-logging-saved = Uloženo do { $path }
@@ -80,7 +80,7 @@ about-logging-no-uploaded-profiles = Zatím nebyly nahrány žádné profily.
 about-logging-delete-uploaded-profile = Smazat
 about-logging-view-uploaded-profile = Zobrazit profil
 about-logging-delete-profile-confirm-title = Smazat profil
-about-logging-delete-profile-confirm = Opravdu chcete smazat profil „{ $profileName }“? Tuto akci nelze vrátit zpět.
+about-logging-delete-profile-confirm = Opravdu chceš smazat profil „{ $profileName }“? Tuto akci nelze vrátit zpět.
 about-logging-deleting-profile = Mazání…
 
 ### en-US

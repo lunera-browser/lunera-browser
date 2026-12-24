@@ -5,8 +5,8 @@
 page-title = Technické informace
 page-subtitle =
     Tato stránka obsahuje technické informace, které se mohou hodit při
-    řešení problémů. Pokud hledáte odpovědi na časté otázky
-    o aplikaci { -brand-short-name }, navštivte náš <a data-l10n-name="support-link">web podpory</a>.
+    řešení problémů. Pokud hledáš odpovědi na časté otázky
+    o aplikaci { -brand-short-name }, navštiv náš <a data-l10n-name="support-link">web podpory</a>.
 crashes-title = Hlášení o pádech
 crashes-id = ID hlášení
 crashes-send-date = Odesláno
@@ -80,7 +80,7 @@ modified-key-prefs-title = Důležité upravené předvolby
 modified-prefs-name = Název
 modified-prefs-value = Hodnota
 user-js-title = Předvolby v user.js
-user-js-description = Složka vašeho profilu obsahuje <a data-l10n-name="user-js-link">soubor user.js</a>, v němž jsou předvolby, které nevytvořil { -brand-short-name }.
+user-js-description = Složka tvého profilu obsahuje <a data-l10n-name="user-js-link">soubor user.js</a>, v němž jsou předvolby, které nevytvořil { -brand-short-name }.
 locked-key-prefs-title = Důležité uzamčené předvolby
 locked-prefs-name = Název
 locked-prefs-value = Hodnota
@@ -124,10 +124,10 @@ sandbox-sys-call-number = Systémové volání
 sandbox-sys-call-args = Argumenty
 troubleshoot-mode-title = Diagnostika problémů
 restart-in-troubleshoot-mode-label = Režim řešení potíží…
-clear-startup-cache-title = Zkuste vymazat mezipaměť spouštění
+clear-startup-cache-title = Zkus vymazat mezipaměť spouštění
 clear-startup-cache-label = Vymazat mezipaměť spouštění…
 startup-cache-dialog-title2 = Restartovat { -brand-short-name } a vymazat mezipaměť spouštění?
-startup-cache-dialog-body2 = Vaše nastavení se tím nezmění a rozšíření nebudou odebrána.
+startup-cache-dialog-body2 = Tvoje nastavení se tím nezmění a rozšíření nebudou odebrána.
 restart-button-label = Restartovat
 audio-backend = Zvukový backend
 max-audio-channels = Maximum kanálů
@@ -155,8 +155,8 @@ media-codec-support-hw-encoding = Hardwarové kódování
 media-codec-support-codec-name = Název kodeku
 media-codec-support-supported = Podporováno
 media-codec-support-unsupported = Nepodporováno
-media-codec-support-error = Informace o podpoře kodeků nejsou k dispozici. Zkuste to znovu po přehrání mediálního souboru.
-media-codec-support-lack-of-extension = Nainstalujte rozšíření
+media-codec-support-error = Informace o podpoře kodeků nejsou k dispozici. Zkus to znovu po přehrání mediálního souboru.
+media-codec-support-lack-of-extension = Nainstaluj rozšíření
 media-content-decryption-modules-title = Informace o modulech pro dešifrování obsahu
 media-key-system-name = Název systému klíčů
 media-video-robustness = Odolnost videa
@@ -205,11 +205,11 @@ pending-reports =
     }
 raw-data-copied = Nezpracovaná data zkopírována do schránky
 text-copied = Text zkopírován do schránky
-blocked-driver = Zablokováno pro vaši verzi ovladače grafiky.
-blocked-gfx-card = Zablokováno pro vaši grafickou kartu kvůli nevyřešeným problémům s ovladačem.
-blocked-os-version = Zablokováno pro vaši verzi operačního systému.
+blocked-driver = Zablokováno pro tvoji verzi ovladače grafiky.
+blocked-gfx-card = Zablokováno pro tvoji grafickou kartu kvůli nevyřešeným problémům s ovladačem.
+blocked-os-version = Zablokováno pro tvoji verzi operačního systému.
 blocked-mismatched-version = Zablokováno, protože se verze ovladače grafiky v registru a v DLL neshodují.
-try-newer-driver = Zablokováno pro vaši verzi ovladače grafiky. Zkuste ovladač grafiky aktualizovat na verzi { $driverVersion } nebo novější.
+try-newer-driver = Zablokováno pro tvoji verzi ovladače grafiky. Zkus ovladač grafiky aktualizovat na verzi { $driverVersion } nebo novější.
 clear-type-parameters = Parametry ClearType
 compositing = Skládání
 support-font-determination = Ladicí informace o viditelnosti písem
@@ -261,7 +261,7 @@ has-seccomp-bpf = Seccomp-BPF (filtrování systémových volání)
 has-seccomp-tsync = Synchronizace vláken Seccomp
 has-user-namespaces = Uživatelské jmenné prostory
 has-privileged-user-namespaces = Uživatelské jmenné prostory pro privilegované procesy
-support-user-namespaces-unavailable = { $status } — Váš systém tuto funkci nepovoluje. To může omezit bezpečnostní funkce aplikace { -brand-short-name }.
+support-user-namespaces-unavailable = { $status } — Tvůj systém tuto funkci nepovoluje. To může omezit bezpečnostní funkce aplikace { -brand-short-name }.
 can-sandbox-content = Sandbox procesu obsahu
 can-sandbox-media = Sandbox mediálních modulů
 content-sandbox-level = Úroveň sandboxu procesu obsahu
@@ -320,7 +320,7 @@ support-remote-settings-sync-history-infos = Informace
 support-remote-experiments-title = Vzdálené experimenty
 support-remote-experiments-name = Název
 support-remote-experiments-branch = Větev experimentu
-support-remote-experiments-see-about-studies = Více informací včetně toho, jak zakázat jednotlivé experimenty nebo aplikaci { -brand-short-name } spouštění tohoto typu experimentů do budoucna, najdete na stránce <a data-l10n-name="support-about-studies-link">about:studies</a>.
+support-remote-experiments-see-about-studies = Více informací včetně toho, jak zakázat jednotlivé experimenty nebo aplikaci { -brand-short-name } spouštění tohoto typu experimentů do budoucna, najdeš na stránce <a data-l10n-name="support-about-studies-link">about:studies</a>.
 support-remote-features-title = Vzdálené funkce
 support-remote-features-name = Název
 support-remote-features-status = Stav

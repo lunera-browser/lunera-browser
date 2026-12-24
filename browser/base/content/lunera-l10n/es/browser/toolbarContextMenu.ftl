@@ -28,9 +28,9 @@ toolbar-context-menu-reopen-closed-tabs =
         }
     .accesskey = b
 toolbar-context-turn-on-vertical-tabs =
-    .label = Activar pestañas verticales
+    .label = Mostrar pestañas en el lateral
 toolbar-context-turn-off-vertical-tabs =
-    .label = Desactivar pestañas verticales
+    .label = Mostrar pestañas arriba
 toolbar-context-customize-sidebar =
     .label = Personalizar barra lateral
 toolbar-context-menu-manage-extension =

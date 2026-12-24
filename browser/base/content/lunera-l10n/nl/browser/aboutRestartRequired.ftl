@@ -4,8 +4,8 @@
 
 restart-required-title = Herstarten vereist
 restart-required-heading = Herstart om { -brand-short-name } te blijven gebruiken
-restart-required-intro = Op de achtergrond is een update van { -brand-short-name } gestart. U moet herstarten om de update te voltooien.
-window-restoration-info = Uw vensters en tabbladen worden snel hersteld, maar incognitovensters niet.
+restart-required-intro = Op de achtergrond is een update van { -brand-short-name } gestart. Je moet herstarten om de update te voltooien.
+window-restoration-info = Je vensters en tabbladen worden snel hersteld, maar privévensters niet.
 restart-button-label = { -brand-short-name } herstarten
 
 ### en-US

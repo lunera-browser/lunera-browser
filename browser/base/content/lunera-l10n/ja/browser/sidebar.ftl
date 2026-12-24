@@ -11,9 +11,9 @@ menu-view-open-tabs =
 sidebar-options-menu-button =
     .title = メニューを開く
 sidebar-history-date-today =
-    .heading = 今日 - { DATETIME($date, dateStyle: "full") }
+    .heading = 今日 - { $date }
 sidebar-history-date-yesterday =
-    .heading = 昨日 - { DATETIME($date, dateStyle: "full") }
+    .heading = 昨日 - { $date }
 sidebar-history-site-localhost =
     .heading = (ローカルファイル)
 sidebar-history-delete =
@@ -60,7 +60,7 @@ sidebar-context-menu-open-in-container-tab =
 sidebar-context-menu-open-in-window =
     .label = 新しいウィンドウで開く
 sidebar-context-menu-open-in-private-window =
-    .label = 新しいシークレットウィンドウで開く
+    .label = 新しいプライベートウィンドウで開く
 sidebar-context-menu-forget-site =
     .label = ウェブサイトのすべてのデータを消去…
 sidebar-context-menu-bookmark-tab =
@@ -167,9 +167,9 @@ sidebar-pins-promo-text = 大事なタブはここにドラッグすると、す
 ## Labels for sidebar history panel
 
 sidebar-history-date-this-month =
-  .heading = { DATETIME($date, dateStyle: "full") }
+  .heading = { $date }
 sidebar-history-date-prev-month =
-  .heading = { DATETIME($date, month: "long", year: "numeric") }
+  .heading = { $date }
 
 ## Labels for sidebar search
 

@@ -32,7 +32,7 @@ devmgr-button-disable-fips =
     .accesskey = F
 load-device =
     .title = PKCS#11-apparaatstuurprogramma laden
-load-device-info = Voer de gegevens in van de module die u wilt toevoegen.
+load-device-info = Voer de gegevens in van de module die je wilt toevoegen.
 load-device-modname =
     .value = Modulenaam
     .accesskey = M
@@ -69,7 +69,7 @@ devinfo-modpath =
 login-failed = Aanmelden mislukt
 devinfo-serialnum =
     .label = Serienummer
-fips-nonempty-primary-password-required = Voor de FIPS-modus moet u voor elk beveiligingsapparaat een hoofdwachtwoord hebben ingesteld. Stel het wachtwoord in voordat u de FIPS-modus probeert in te schakelen.
+fips-nonempty-primary-password-required = Voor de FIPS-modus moet je voor elk beveiligingsapparaat een hoofdwachtwoord hebben ingesteld. Stel het wachtwoord in voordat je de FIPS-modus probeert in te schakelen.
 unable-to-toggle-fips = Kan de FIPS-modus van het beveiligingsapparaat niet wijzigen. Het wordt aanbevolen deze toepassing af te sluiten en opnieuw te starten.
 load-pk11-module-file-picker-title = Kies een PKCS#11-apparaatstuurprogramma om te laden
 load-module-help-empty-module-name =
@@ -77,7 +77,7 @@ load-module-help-empty-module-name =
 load-module-help-root-certs-module-name =
     .value = ‘Root Certs‘ is gereserveerd en kan niet als modulenaam worden gebruikt.
 add-module-failure = Kan module niet toevoegen
-del-module-warning = Weet u zeker dat u deze beveiligingsmodule wilt verwijderen?
+del-module-warning = Weet je zeker dat je deze beveiligingsmodule wilt verwijderen?
 del-module-error = Kan module niet verwijderen
 
 ### en-US

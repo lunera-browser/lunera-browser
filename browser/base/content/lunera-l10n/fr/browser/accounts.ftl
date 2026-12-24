@@ -11,11 +11,11 @@ account-verify = Vérifier { $email }
 account-send-to-all-devices-titlecase = Envoyer à tous les appareils
 account-manage-devices-titlecase = Gérer les appareils…
 account-send-tab-to-device-verify-status = Compte non vérifié
-account-send-tab-to-device-verify2 = Vérifiez votre compte
+account-send-tab-to-device-verify2 = Vérifie ton compte
 account-connection-title-2 = Compte
 account-connection-connected-with = Cet ordinateur est désormais connecté à { $deviceName }.
 account-connection-connected-with-noname = Cet ordinateur est désormais connecté à un nouvel appareil.
-account-connection-connected = Vous avez réussi à vous connecter
+account-connection-connected = Tu as réussi à te connecter
 account-connection-disconnected = Cet ordinateur a été déconnecté.
 account-single-tab-arriving-title = Onglet reçu
 account-single-tab-arriving-from-device-title = Onglet provenant de { $deviceName }
@@ -27,8 +27,8 @@ account-multiple-tabs-arriving-from-single-device =
     }
 account-multiple-tabs-arriving-from-multiple-devices =
     { $tabCount ->
-        [one] { $tabCount } onglet est arrivé depuis vos appareils connectés
-       *[other] { $tabCount } onglets sont arrivés depuis vos appareils connectés
+        [one] { $tabCount } onglet est arrivé depuis tes appareils connectés
+       *[other] { $tabCount } onglets sont arrivés depuis tes appareils connectés
     }
 account-multiple-tabs-arriving-from-unknown-device =
     { $tabCount ->

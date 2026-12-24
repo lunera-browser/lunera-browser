@@ -3,12 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 profiles-title = Acerca de los perfiles
-profiles-subtitle = Esta página le ayuda a gestionar sus perfiles. Cada perfil es un mundo aparte con su propio historial, marcadores, ajustes y complementos.
+profiles-subtitle = Esta página te ayuda a gestionar tus perfiles. Cada perfil es un mundo aparte con su propio historial, marcadores, ajustes y complementos.
 profiles-create = Crear un perfil nuevo
 profiles-restart-title = Reiniciar
 profiles-restart-in-safe-mode = Reiniciar con los complementos desactivados…
 profiles-restart-normal = Reiniciar normalmente…
-profiles-conflict = Otra copia de { -brand-product-name } ha modificado los perfiles. Debe reiniciar { -brand-short-name } antes de hacer más cambios.
+profiles-conflict = Otra copia de { -brand-product-name } ha modificado los perfiles. Debes reiniciar { -brand-short-name } antes de hacer más cambios.
 profiles-flush-fail-title = Cambios no guardados
 profiles-flush-failed = Un error inesperado ha impedido guardar los cambios.
 profiles-flush-restart-button = Reiniciar { -brand-short-name }
@@ -34,8 +34,8 @@ profiles-invalid-profile-name = El nombre de perfil «{ $name }» no está permi
 profiles-delete-profile-title = Eliminar perfil
 profiles-delete-profile-confirm =
     Al eliminar un perfil se quitará de la lista de perfiles disponibles y no se podrá deshacer.
-    También puede eliminar los archivos de datos del perfil, incluidos sus ajustes, certificados y otros datos de usuario. Esta opción eliminará la carpeta «{ $dir }» y no se puede deshacer.
-    ¿Quiere eliminar los archivos de datos del perfil?
+    También puedes eliminar los archivos de datos del perfil, incluidos sus ajustes, certificados y otros datos de usuario. Esta opción eliminará la carpeta «{ $dir }» y no se puede deshacer.
+    ¿Quieres eliminar los archivos de datos del perfil?
 profiles-delete-files = Eliminar archivos
 profiles-dont-delete-files = No eliminar archivos
 profiles-delete-profile-failed-message = Se ha producido un error al intentar eliminar este perfil.

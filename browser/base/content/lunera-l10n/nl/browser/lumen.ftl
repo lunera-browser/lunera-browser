@@ -30,7 +30,7 @@ lumen-appmenu-new-tab =
 lumen-appmenu-new-window =
     .label = Nieuw venster
 lumen-appmenu-new-private-window =
-    .label = Nieuw incognitovenster
+    .label = Nieuw privévenster
 lumen-appmenu-history =
     .label = Geschiedenis
 lumen-appmenu-bookmarks =
@@ -94,16 +94,19 @@ lumen-appmenu-permissions =
 lumen-siteinfo-key-connection = Verbinding
 lumen-siteinfo-key-cert = Certificaat
 lumen-siteinfo-key-trackers = Geblokkeerde trackers
-lumen-siteinfo-key-rules = Eigen regels
+lumen-siteinfo-key-rules = Eigen filters
 lumen-siteinfo-internal = Interne pagina
 lumen-siteinfo-encrypted = Versleuteld (HTTPS)
 lumen-siteinfo-unencrypted = Niet versleuteld
+lumen-siteinfo-local = Op dit apparaat, niet versleuteld
+lumen-siteinfo-connection-local = Lokale verbinding
 lumen-siteinfo-cert-issuer = { $issuer }, geldig tot { $date }
 lumen-siteinfo-cert-until = Geldig tot { $date }
 lumen-siteinfo-none = Geen
 lumen-siteinfo-protection-off = Bescherming uit
 lumen-siteinfo-rules-count = { $count } geblokkeerd
 lumen-siteinfo-rules-none = Niets geblokkeerd
+lumen-address-copied = Adres gekopieerd
 
 ### en-US
 

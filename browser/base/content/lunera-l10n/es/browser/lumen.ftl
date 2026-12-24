@@ -30,7 +30,7 @@ lumen-appmenu-new-tab =
 lumen-appmenu-new-window =
     .label = Nueva ventana
 lumen-appmenu-new-private-window =
-    .label = Nueva ventana de incógnito
+    .label = Nueva ventana privada
 lumen-appmenu-history =
     .label = Historial
 lumen-appmenu-bookmarks =
@@ -94,16 +94,19 @@ lumen-appmenu-permissions =
 lumen-siteinfo-key-connection = Conexión
 lumen-siteinfo-key-cert = Certificado
 lumen-siteinfo-key-trackers = Rastreadores bloqueados
-lumen-siteinfo-key-rules = Reglas propias
+lumen-siteinfo-key-rules = Filtros propios
 lumen-siteinfo-internal = Página interna
 lumen-siteinfo-encrypted = Cifrada (HTTPS)
 lumen-siteinfo-unencrypted = Sin cifrar
+lumen-siteinfo-local = En este dispositivo, sin cifrar
+lumen-siteinfo-connection-local = Conexión local
 lumen-siteinfo-cert-issuer = { $issuer }, válido hasta el { $date }
 lumen-siteinfo-cert-until = Válido hasta el { $date }
 lumen-siteinfo-none = Ninguno
 lumen-siteinfo-protection-off = Protección desactivada
 lumen-siteinfo-rules-count = { $count } bloqueados
 lumen-siteinfo-rules-none = Nada bloqueado
+lumen-address-copied = Dirección copiada
 
 ### en-US
 

@@ -3,12 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 synced-tabs-sidebar-title = Onglets synchronisés
-synced-tabs-sidebar-noclients-subtitle = Voulez-vous voir ici les onglets de vos autres appareils ?
-synced-tabs-sidebar-intro = Affichez la liste des onglets de vos autres appareils.
-synced-tabs-sidebar-unverified = Votre compte doit être vérifié.
+synced-tabs-sidebar-noclients-subtitle = Veux-tu voir ici les onglets de tes autres appareils ?
+synced-tabs-sidebar-intro = Affiche la liste des onglets de tes autres appareils.
+synced-tabs-sidebar-unverified = Ton compte doit être vérifié.
 synced-tabs-sidebar-notabs = Aucun onglet ouvert
 synced-tabs-sidebar-open-settings = Ouvrir les paramètres de synchronisation
-synced-tabs-sidebar-tabsnotsyncing = Activez la synchronisation des onglets pour afficher la liste des onglets de vos autres appareils.
+synced-tabs-sidebar-tabsnotsyncing = Active la synchronisation des onglets pour afficher la liste des onglets de tes autres appareils.
 synced-tabs-sidebar-connect-another-device = Connecter un autre appareil
 synced-tabs-sidebar-search =
     .placeholder = Rechercher des onglets synchronisés

@@ -3,12 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 synced-tabs-sidebar-title = Gesynchroniseerde tabbladen
-synced-tabs-sidebar-noclients-subtitle = Wilt u hier uw tabbladen van andere apparaten zien?
-synced-tabs-sidebar-intro = Bekijk een lijst met tabbladen van uw andere apparaten.
-synced-tabs-sidebar-unverified = Uw account moet worden geverifieerd.
+synced-tabs-sidebar-noclients-subtitle = Wil je hier je tabbladen van andere apparaten zien?
+synced-tabs-sidebar-intro = Bekijk een lijst met tabbladen van je andere apparaten.
+synced-tabs-sidebar-unverified = Je account moet worden geverifieerd.
 synced-tabs-sidebar-notabs = Geen geopende tabbladen
 synced-tabs-sidebar-open-settings = Synchronisatie-instellingen openen
-synced-tabs-sidebar-tabsnotsyncing = Schakel synchronisatie van tabbladen in om een lijst met tabbladen van uw andere apparaten te zien.
+synced-tabs-sidebar-tabsnotsyncing = Schakel synchronisatie van tabbladen in om een lijst met tabbladen van je andere apparaten te zien.
 synced-tabs-sidebar-connect-another-device = Nog een apparaat verbinden
 synced-tabs-sidebar-search =
     .placeholder = Gesynchroniseerde tabbladen doorzoeken
@@ -25,8 +25,8 @@ synced-tabs-context-open-in-window =
     .label = Openen in nieuw venster
     .accesskey = v
 synced-tabs-context-open-in-private-window =
-    .label = Openen in nieuw incognitovenster
-    .accesskey = g
+    .label = Openen in nieuw privévenster
+    .accesskey = p
 synced-tabs-context-bookmark =
     .label = Bladwijzer voor tabblad maken…
     .accesskey = B

@@ -7,7 +7,7 @@ elevation-update-wizard =
 elevation-details-link-label =
     .value = Detalles
 elevation-error-manual =
-    Puede actualizar { -brand-short-name } manualmente visitando este enlace
+    Puedes actualizar { -brand-short-name } manualmente visitando este enlace
     y descargando la última versión:
 elevation-finished-page = Actualización lista para instalar
 elevation-finished-background-page =
@@ -16,15 +16,15 @@ elevation-finished-background-page =
 elevation-finished-background = Actualización:
 elevation-more-elevated =
     Esta actualización requiere privilegios de administrador. Se instalará
-    la próxima vez que se inicie { -brand-short-name }. Puede reiniciar
+    la próxima vez que se inicie { -brand-short-name }. Puedes reiniciar
     { -brand-short-name } ahora, seguir trabajando y reiniciar más tarde, o
     rechazar esta actualización.
-sandbox-missing-unprivileged-namespaces = Algunas funciones de seguridad de { -brand-short-name } pueden ofrecer menos protección en su sistema operativo actual.
+sandbox-missing-unprivileged-namespaces = Algunas funciones de seguridad de { -brand-short-name } pueden ofrecer menos protección en tu sistema operativo actual.
 sandbox-unprivileged-namespaces-dismiss-button =
     .label = No volver a mostrar
     .accesskey = N
 sandbox-unprivileged-namespaces-howtofix = Cómo solucionar este problema
-sandbox-content-disabled-warning = El entorno aislado de seguridad está desactivado. Su configuración no es compatible y es menos segura.
+sandbox-content-disabled-warning = El entorno aislado de seguridad está desactivado. Tu configuración no es compatible y es menos segura.
 
 ### en-US
 

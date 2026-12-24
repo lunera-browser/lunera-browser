@@ -3,14 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 profiles-title = O profilech
-profiles-subtitle = Tato stránka vám pomáhá spravovat profily. Každý profil je samostatný svět s vlastní historií, záložkami, nastavením a doplňky.
+profiles-subtitle = Tato stránka ti pomáhá spravovat profily. Každý profil je samostatný svět s vlastní historií, záložkami, nastavením a doplňky.
 profiles-create = Vytvořit nový profil
 profiles-restart-title = Restart
 profiles-restart-in-safe-mode = Restartovat s vypnutými doplňky…
 profiles-restart-normal = Restartovat normálně…
-profiles-conflict = Jiná kopie aplikace { -brand-product-name } provedla změny v profilech. Před dalšími změnami musíte { -brand-short-name } restartovat.
+profiles-conflict = Jiná kopie aplikace { -brand-product-name } provedla změny v profilech. Před dalšími změnami musíš { -brand-short-name } restartovat.
 profiles-flush-fail-title = Změny nebyly uloženy
-profiles-flush-failed = Neočekávaná chyba zabránila uložení vašich změn.
+profiles-flush-failed = Neočekávaná chyba zabránila uložení tvých změn.
 profiles-flush-restart-button = Restartovat { -brand-short-name }
 profiles-name = Profil: { $name }
 profiles-is-default = Výchozí profil
@@ -34,8 +34,8 @@ profiles-invalid-profile-name = Název profilu „{ $name }“ není povolen.
 profiles-delete-profile-title = Smazání profilu
 profiles-delete-profile-confirm =
     Smazáním se profil odebere ze seznamu dostupných profilů a tuto akci nelze vrátit zpět.
-    Můžete také smazat datové soubory profilu včetně nastavení, certifikátů a dalších uživatelských dat. Tato volba smaže složku „{ $dir }“ a nelze ji vrátit zpět.
-    Chcete smazat datové soubory profilu?
+    Můžeš také smazat datové soubory profilu včetně nastavení, certifikátů a dalších uživatelských dat. Tato volba smaže složku „{ $dir }“ a nelze ji vrátit zpět.
+    Chceš smazat datové soubory profilu?
 profiles-delete-files = Smazat soubory
 profiles-dont-delete-files = Nemazat soubory
 profiles-delete-profile-failed-title = Chyba

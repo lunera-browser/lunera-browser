@@ -7,7 +7,7 @@ webconsole-commands-usage-trace3 =
     
     Schaltet die JavaScript-Ablaufverfolgung um.
     
-    Die Ablaufverfolgung zeigt alle Funktionen an, die von Ihrer Seite aufgerufen werden.
+    Die Ablaufverfolgung zeigt alle Funktionen an, die von deiner Seite aufgerufen werden.
     
       Folgende Argumente werden unterstützt:
         --logMethod ‚console‘ für die Protokollierung in der Web-Konsole (Standard) oder ‚stdout‘ für die Protokollierung in der Standardausgabe.
@@ -19,7 +19,7 @@ webconsole-commands-usage-trace3 =
         --on-next-interaction Optional: Die Ablaufverfolgung startet erst beim nächsten mousedown- oder keydown-Ereignis.
     
         --dom-mutations Optional: Die Ablaufverfolgung protokolliert alle DOM-Änderungen.
-                        Mit einem Wert können Sie dies über eine kommagetrennte Liste auf bestimmte Änderungsarten beschränken:
+                        Mit einem Wert kannst du dies über eine kommagetrennte Liste auf bestimmte Änderungsarten beschränken:
                          - ‚add‘ verfolgt nur hinzugefügte DOM-Knoten,
                          - ‚attributes‘ verfolgt nur DOM-Knoten, deren Attribute geändert wurden,
                          - ‚remove‘ verfolgt nur entfernte DOM-Knoten.

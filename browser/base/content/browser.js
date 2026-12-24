@@ -1333,6 +1333,9 @@ function loadOneOrMoreURIs(
 
 function openLocation(event) {
   if (window.location.href == AppConstants.BROWSER_CHROME_URL) {
+    if (window.gLuneraCollapsedUrlbar?.collapsed) {
+      gLuneraSpotlight.show();
+    }
     let focusTarget = UrlbarUtils.getURLBarForFocus(window);
     focusTarget.select();
     focusTarget.view.autoOpen({ event });
@@ -2376,7 +2379,6 @@ var XULBrowserWindow = {
     }
 
     const shouldShowTranslationsMenuItems =
-      TranslationsParent.AIFeature.isEnabled &&
       TranslationsParent.getIsTranslationsEngineSupported();
 
     this._menuItemForTranslations.hidden = !shouldShowTranslationsMenuItems;
@@ -4603,6 +4605,10 @@ var gDialogBox = {
   },
 
   _open(uri, args) {
+    if (window.windowState == window.STATE_MINIMIZED) {
+      window.restore();
+    }
+
     // Get this offset before we touch style below, as touching style seems
     // to reset the cached layout bounds.
     let offset = window.windowUtils.getBoundsWithoutFlushing(
@@ -4882,38 +4888,8 @@ var FirefoxViewHandler = {
       this.button.removeAttribute("open");
     }
   },
-  openTab(section) {
-    if (!CustomizableUI.getPlacementOfWidget(this.BUTTON_ID)) {
-      CustomizableUI.addWidgetToArea(
-        this.BUTTON_ID,
-        CustomizableUI.AREA_TABSTRIP,
-        CustomizableUI.getPlacementOfWidget("tabbrowser-tabs").position
-      );
-    }
-    let viewURL = "about:firefoxview";
-    if (section) {
-      viewURL = `${viewURL}#${section}`;
-    }
-    // Need to account for navigation to Firefox View pages
-    if (
-      this.tab &&
-      this.tab.linkedBrowser.currentURI.spec.split("#")[0] != viewURL
-    ) {
-      gBrowser.removeTab(this.tab);
-      this.tab = null;
-    }
-    if (!this.tab) {
-      this.tab = gBrowser.addTrustedTab(viewURL);
-      this.tab.addEventListener("TabClose", this, { once: true });
-      gBrowser.tabContainer.addEventListener("TabSelect", this);
-      window.addEventListener("activate", this);
-      gBrowser.hideTab(this.tab);
-      this.button.setAttribute("aria-controls", this.tab.linkedPanel);
-    }
-    // we put this here to avoid a race condition that would occur
-    // if this was called in response to "TabSelect"
-    this._closeDeviceConnectedTab();
-    gBrowser.selectedTab = this.tab;
+  openTab() {
+    PlacesCommandHook.showPlacesOrganizer("History");
   },
   openToolbarMouseEvent(event, section) {
     if (event?.type == "mousedown" && event?.button != 0) {

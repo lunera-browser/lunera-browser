@@ -23,7 +23,7 @@ bookmark-overlay-tags-2 =
     .value = Štítky
     .accesskey = t
 bookmark-overlay-tags-empty-description =
-    .placeholder = Štítky oddělujte čárkami
+    .placeholder = Štítky odděluj čárkami
 bookmark-overlay-tags-expander2 =
     .tooltiptext = Zobrazit všechny štítky
 bookmark-overlay-tags-expander-hide =
@@ -32,7 +32,7 @@ bookmark-overlay-keyword-2 =
     .value = Klíčové slovo
     .accesskey = K
 bookmark-overlay-tags-caption-label = Štítky pomáhají záložky třídit a vyhledávat z adresního řádku
-bookmark-overlay-keyword-caption-label-2 = Jedním klíčovým slovem můžete otevírat záložky přímo z adresního řádku
+bookmark-overlay-keyword-caption-label-2 = Jedním klíčovým slovem můžeš otevírat záložky přímo z adresního řádku
 
 ### en-US
 

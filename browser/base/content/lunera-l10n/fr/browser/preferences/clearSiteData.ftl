@@ -5,14 +5,14 @@
 clear-site-data-window2 =
     .title = Effacer les données
     .style = min-width: 35em
-clear-site-data-description = Effacer tous les cookies et données de sites stockés par { -brand-short-name } peut vous déconnecter de sites web et supprimer du contenu web hors connexion. Vider le cache n’affecte pas vos identifiants.
+clear-site-data-description = Effacer tous les cookies et données de sites stockés par { -brand-short-name } peut te déconnecter de sites web et supprimer du contenu web hors connexion. Vider le cache n’affecte pas tes identifiants.
 clear-site-data-cookies-with-data =
     .label = Cookies et données de sites ({ $amount } { $unit })
     .accesskey = s
 clear-site-data-cookies-empty =
     .label = Cookies et données de sites
     .accesskey = s
-clear-site-data-cookies-info = Vous pourriez être déconnecté de sites web
+clear-site-data-cookies-info = Tu pourrais être déconnecté de sites web
 clear-site-data-cache-with-data =
     .label = Contenu web en cache ({ $amount } { $unit })
     .accesskey = w

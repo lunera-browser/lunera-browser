@@ -22,9 +22,9 @@ third-party-th-process = Proces
 third-party-th-duration = Doba načítání (ms)
 third-party-th-status = Stav
 third-party-tag-ime = IME
-    .title = Tento typ modulu se načte, když používáte IME třetí strany.
+    .title = Tento typ modulu se načte, když používáš IME třetí strany.
 third-party-tag-shellex = Rozšíření prostředí
-    .title = Tento typ modulu se načte, když otevřete systémový dialog pro výběr souborů.
+    .title = Tento typ modulu se načte, když otevřeš systémový dialog pro výběr souborů.
 third-party-tag-background = Pozadí
     .title =
         Tento modul neblokoval aplikaci, protože byl načten
@@ -50,15 +50,15 @@ third-party-button-to-block-module = Zablokovat tento modul
     .title = Zablokovat tento modul
     .aria-label = Zablokovat tento modul
 third-party-button-to-unblock-module = Odblokovat tento modul
-    .title = Nyní zablokován. Klepnutím ho odblokujete.
-    .aria-label = Nyní zablokován. Klepnutím ho odblokujete.
+    .title = Nyní zablokován. Klepnutím ho odblokuješ.
+    .aria-label = Nyní zablokován. Klepnutím ho odblokuješ.
 third-party-button-to-unblock-module-disabled = Odblokovat tento modul (seznam blokování je nyní vypnutý)
     .title =
         Nyní je označen jako zablokovaný, přestože je seznam blokování pro toto spuštění
-        aplikace { -brand-short-name } vypnutý. Klepnutím ho odblokujete.
+        aplikace { -brand-short-name } vypnutý. Klepnutím ho odblokuješ.
     .aria-label =
         Nyní je označen jako zablokovaný, přestože je seznam blokování pro toto spuštění
-        aplikace { -brand-short-name } vypnutý. Klepnutím ho odblokujete.
+        aplikace { -brand-short-name } vypnutý. Klepnutím ho odblokuješ.
 third-party-button-expand =
     .title = Zobrazit podrobné informace
 third-party-button-collapse =

@@ -3,15 +3,15 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 migration-wizard-selection-header = Browserdaten importieren
-migration-wizard-selection-list = Wählen Sie die Daten aus, die importiert werden sollen.
+migration-wizard-selection-list = Wähle die Daten aus, die importiert werden sollen.
 migration-wizard-migrator-display-name-file-password-csv = Passwörter aus CSV-Datei
 migration-wizard-migrator-display-name-file-bookmarks = Lesezeichen aus HTML-Datei
 migration-imported-safari-reading-list = Leseliste (importiert)
 migration-imported-edge-reading-list = Leseliste (importiert)
 migration-no-permissions-message = { -brand-short-name } hat keinen Zugriff auf Profile anderer Browser auf diesem Gerät.
-migration-no-permissions-instructions = Um Daten aus einem anderen Browser zu importieren, gewähren Sie { -brand-short-name } Zugriff auf dessen Profilordner.
-migration-no-permissions-instructions-step1 = Wählen Sie „Weiter“
-migration-no-permissions-instructions-step2 = Öffnen Sie in der Dateiauswahl <code>{ $permissionsPath }</code> und wählen Sie „Auswählen“
+migration-no-permissions-instructions = Um Daten aus einem anderen Browser zu importieren, gewähre { -brand-short-name } Zugriff auf dessen Profilordner.
+migration-no-permissions-instructions-step1 = Wähle „Weiter“
+migration-no-permissions-instructions-step2 = Öffne in der Dateiauswahl <code>{ $permissionsPath }</code> und wähle „Auswählen“
 migration-all-available-data-label = Alle verfügbaren Daten importieren
 migration-no-selected-data-label = Keine Daten zum Importieren ausgewählt
 migration-selected-data-label = Ausgewählte Daten importieren
@@ -30,7 +30,7 @@ migration-passwords-from-file-success-header = Passwörter erfolgreich importier
 migration-passwords-from-file = Datei wird auf Passwörter überprüft
 migration-passwords-new = Neue Passwörter
 migration-passwords-updated = Vorhandene Passwörter
-migration-passwords-from-file-no-valid-data = Die Datei enthält keine gültigen Passwortdaten. Wählen Sie eine andere Datei.
+migration-passwords-from-file-no-valid-data = Die Datei enthält keine gültigen Passwortdaten. Wähle eine andere Datei.
 migration-passwords-from-file-picker-title = Passwortdatei importieren
 migration-passwords-from-file-csv-filter-title =
     { PLATFORM() ->
@@ -56,7 +56,7 @@ migration-bookmarks-from-file-picker-title = Lesezeichendatei importieren
 migration-bookmarks-from-file-progress-header = Lesezeichen werden importiert
 migration-bookmarks-from-file = Lesezeichen
 migration-bookmarks-from-file-success-header = Lesezeichen erfolgreich importiert
-migration-bookmarks-from-file-no-valid-data = Die Datei enthält keine Lesezeichendaten. Wählen Sie eine andere Datei.
+migration-bookmarks-from-file-no-valid-data = Die Datei enthält keine Lesezeichendaten. Wähle eine andere Datei.
 migration-bookmarks-from-file-html-filter-title =
     { PLATFORM() ->
         [macos] HTML-Dokument
@@ -91,21 +91,21 @@ migration-wizard-progress-icon-in-progress =
 migration-wizard-progress-icon-completed =
     .aria-label = Abgeschlossen
 migration-safari-password-import-header = Passwörter aus dem anderen Browser importieren
-migration-safari-password-import-post-sequoia-step1 = Öffnen Sie die <a data-l10n-name="macos-passwords-app">App „Passwörter“</a> auf Ihrem Mac
-migration-safari-password-import-post-sequoia-step2 = Wählen Sie in der Menüleiste oben auf dem Bildschirm Ablage > Alle Passwörter in Datei exportieren…
-migration-safari-password-import-post-sequoia-step3 = Speichern Sie die Datei
-migration-safari-password-import-post-sequoia-step4 = Wählen Sie die gespeicherte Datei aus
-migration-safari-password-import-steps-header = So importieren Sie Passwörter aus dem anderen Browser:
-migration-safari-password-import-step1 = Öffnen Sie im anderen Browser das Programmmenü und gehen Sie zu Einstellungen > Passwörter
-migration-safari-password-import-step2 = Klicken Sie auf die Schaltfläche <img data-l10n-name="safari-icon-3dots"/> und wählen Sie „Alle Passwörter exportieren“
-migration-safari-password-import-step3 = Speichern Sie die Passwortdatei
-migration-safari-password-import-step4 = Wählen Sie unten mit „Datei auswählen“ die gespeicherte Passwortdatei aus
-migration-chrome-windows-password-import-header = So importieren Sie Passwörter aus dem anderen Browser
+migration-safari-password-import-post-sequoia-step1 = Öffne die <a data-l10n-name="macos-passwords-app">App „Passwörter“</a> auf deinem Mac
+migration-safari-password-import-post-sequoia-step2 = Wähle in der Menüleiste oben auf dem Bildschirm Ablage > Alle Passwörter in Datei exportieren…
+migration-safari-password-import-post-sequoia-step3 = Speichere die Datei
+migration-safari-password-import-post-sequoia-step4 = Wähle die gespeicherte Datei aus
+migration-safari-password-import-steps-header = So importierst du Passwörter aus dem anderen Browser:
+migration-safari-password-import-step1 = Öffne im anderen Browser das Programmmenü und gehe zu Einstellungen > Passwörter
+migration-safari-password-import-step2 = Klicke auf die Schaltfläche <img data-l10n-name="safari-icon-3dots"/> und wähle „Alle Passwörter exportieren“
+migration-safari-password-import-step3 = Speichere die Passwortdatei
+migration-safari-password-import-step4 = Wähle unten mit „Datei auswählen“ die gespeicherte Passwortdatei aus
+migration-chrome-windows-password-import-header = So importierst du Passwörter aus dem anderen Browser
 migration-chrome-windows-password-import-steps-header = Im anderen Browser:
-migration-chrome-windows-password-import-step1 = Öffnen Sie das Hauptmenü <img data-l10n-name="chrome-icon-3dots"/> und gehen Sie zu „Passwörter und Autofill“ > Passwortmanager.
-migration-chrome-windows-password-import-step2 = Wählen Sie im Menü „Einstellungen“.
-migration-chrome-windows-password-import-step3 = Wählen Sie „Datei herunterladen“ und speichern Sie die Datei auf Ihrem Gerät.
-migration-chrome-windows-password-import-step4 = Kehren Sie hierher zurück und klicken Sie auf „Datei auswählen“, um den Import abzuschließen.
+migration-chrome-windows-password-import-step1 = Öffne das Hauptmenü <img data-l10n-name="chrome-icon-3dots"/> und gehe zu „Passwörter und Autofill“ > Passwortmanager.
+migration-chrome-windows-password-import-step2 = Wähle im Menü „Einstellungen“.
+migration-chrome-windows-password-import-step3 = Wähle „Datei herunterladen“ und speichere die Datei auf deinem Gerät.
+migration-chrome-windows-password-import-step4 = Kehre hierher zurück und klicke auf „Datei auswählen“, um den Import abzuschließen.
 migration-manual-password-import-skip-button = Überspringen
 migration-manual-password-import-cancel-button = Abbrechen
 migration-manual-password-import-select-button = Datei auswählen
@@ -144,9 +144,9 @@ migration-wizard-progress-success-payment-methods =
         [one] { $quantity } Zahlungsmethode
        *[other] { $quantity } Zahlungsmethoden
     }
-migration-wizard-safari-permissions-sub-header = So importieren Sie Lesezeichen und Verlauf aus dem anderen Browser:
-migration-wizard-safari-instructions-continue = Wählen Sie „Weiter“
-migration-wizard-safari-instructions-folder = Wählen Sie in der Liste den Ordner des anderen Browsers aus und klicken Sie auf „Öffnen“
+migration-wizard-safari-permissions-sub-header = So importierst du Lesezeichen und Verlauf aus dem anderen Browser:
+migration-wizard-safari-instructions-continue = Wähle „Weiter“
+migration-wizard-safari-instructions-folder = Wähle in der Liste den Ordner des anderen Browsers aus und klicke auf „Öffnen“
 
 ### en-US
 

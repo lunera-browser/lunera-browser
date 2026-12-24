@@ -5,8 +5,8 @@
 refresh-profile-dialog-title = Réinitialiser { -brand-short-name } avec ses paramètres par défaut ?
 refresh-profile-dialog-button =
     .label = Réinitialiser { -brand-short-name }
-refresh-profile-dialog-description = Repartez de zéro pour résoudre les problèmes de performances. Vos extensions et personnalisations seront supprimées. Vous ne perdrez pas les informations essentielles comme les marque-pages et les mots de passe.
-refresh-profile = Donnez un coup de neuf à { -brand-short-name }
+refresh-profile-dialog-description = Repars de zéro pour résoudre les problèmes de performances. Tes extensions et personnalisations seront supprimées. Tu ne perdras pas les informations essentielles comme les marque-pages et les mots de passe.
+refresh-profile = Donne un coup de neuf à { -brand-short-name }
 refresh-profile-button = Réinitialiser { -brand-short-name }…
 refresh-profile-learn-more = En savoir plus
 refresh-profile-progress =

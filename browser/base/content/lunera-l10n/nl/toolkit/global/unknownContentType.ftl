@@ -11,10 +11,10 @@ unknowncontenttype-settingschange =
             [windows] Instellingen kunnen worden gewijzigd in de opties van { -brand-short-name }.
            *[other] Instellingen kunnen worden gewijzigd in de voorkeuren van { -brand-short-name }.
         }
-unknowncontenttype-intro = U hebt ervoor gekozen het volgende te openen:
+unknowncontenttype-intro = Je hebt ervoor gekozen het volgende te openen:
 unknowncontenttype-which-is = van het type:
 unknowncontenttype-from = van:
-unknowncontenttype-prompt = Wilt u dit bestand opslaan?
+unknowncontenttype-prompt = Wil je dit bestand opslaan?
 unknowncontenttype-action-question = Wat moet { -brand-short-name } met dit bestand doen?
 unknowncontenttype-open-with =
     .label = Openen met

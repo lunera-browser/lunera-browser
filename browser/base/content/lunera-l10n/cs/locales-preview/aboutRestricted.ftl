@@ -4,9 +4,9 @@
 
 restricted-page-title = Omezený obsah
 restricted-page-heading = Chyba: Omezený obsah
-restricted-page-explain-what = Webová stránka, kterou se pokoušíte navštívit, se označila jako obsah pro dospělé a { -brand-short-name } je nastaven tak, aby vám tento obsah nezobrazoval.
-restricted-page-explain-what-named = { -brand-short-name } je nastaven tak, aby vám nezobrazoval obsah pro dospělé, a <strong>{ $host }</strong> označil stránku, kterou se pokoušíte navštívit, jako obsah pro dospělé.
-restricted-page-explain-why = Tento server jsme zablokovali, protože jsou na vašem počítači zapnuté rodičovské kontroly. Máte-li oprávnění správce, můžete je vypnout.
+restricted-page-explain-what = Webová stránka, kterou se pokoušíš navštívit, se označila jako obsah pro dospělé a { -brand-short-name } je nastaven tak, aby ti tento obsah nezobrazoval.
+restricted-page-explain-what-named = { -brand-short-name } je nastaven tak, aby ti nezobrazoval obsah pro dospělé, a <strong>{ $host }</strong> označil stránku, kterou se pokoušíš navštívit, jako obsah pro dospělé.
+restricted-page-explain-why = Tento server jsme zablokovali, protože jsou na tvém počítači zapnuté rodičovské kontroly. Máš-li oprávnění správce, můžeš je vypnout.
 restricted-page-explain-why-always = Tento server jsme zablokovali, protože jsou v aplikaci { -brand-short-name } zapnuté rodičovské kontroly.
 restricted-go-back-button = Přejít zpět
 

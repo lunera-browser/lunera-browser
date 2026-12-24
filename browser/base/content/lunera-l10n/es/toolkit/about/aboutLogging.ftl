@@ -8,7 +8,7 @@ about-logging-current-log-file = Archivo de registro actual:
 about-logging-new-log-file = Nuevo archivo de registro:
 about-logging-currently-enabled-log-modules = Módulos de registro activados actualmente:
 about-logging-log-tutorial =
-    Consulte <a data-l10n-name="logging">Registro HTTP</a>
+    Consulta <a data-l10n-name="logging">Registro HTTP</a>
     para ver cómo usar esta herramienta.
 about-logging-open-log-file-dir = Abrir directorio
 about-logging-set-log-file = Definir archivo de registro
@@ -64,7 +64,7 @@ about-logging-configuration-url-ignored = URL de configuración ignorada
 about-logging-file-and-profiler-override = No se puede forzar la salida a un archivo y anular las opciones del perfilador a la vez
 about-logging-unknown-error = Se ha producido un error: { $errorText }
 about-logging-configured-via-url = Opción configurada mediante URL
-about-logging-upload-question = Se han capturado los datos del perfil. ¿Quiere guardarlos o subirlos?
+about-logging-upload-question = Se han capturado los datos del perfil. ¿Quieres guardarlos o subirlos?
 about-logging-save-button = Guardar
 about-logging-upload-button = Subir
 about-logging-saved = Guardado en { $path }
@@ -80,7 +80,7 @@ about-logging-no-uploaded-profiles = Aún no se ha subido ningún perfil.
 about-logging-delete-uploaded-profile = Eliminar
 about-logging-view-uploaded-profile = Ver perfil
 about-logging-delete-profile-confirm-title = Eliminar perfil
-about-logging-delete-profile-confirm = ¿Seguro que quiere eliminar el perfil «{ $profileName }»? Esta acción no se puede deshacer.
+about-logging-delete-profile-confirm = ¿Seguro que quieres eliminar el perfil «{ $profileName }»? Esta acción no se puede deshacer.
 about-logging-deleting-profile = Eliminando…
 
 ### en-US

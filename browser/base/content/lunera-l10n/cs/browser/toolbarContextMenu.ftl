@@ -28,9 +28,9 @@ toolbar-context-menu-reopen-closed-tabs =
         }
     .accesskey = b
 toolbar-context-turn-on-vertical-tabs =
-    .label = Zapnout svislé panely
+    .label = Zobrazit panely na straně
 toolbar-context-turn-off-vertical-tabs =
-    .label = Vypnout svislé panely
+    .label = Zobrazit panely nahoře
 toolbar-context-customize-sidebar =
     .label = Přizpůsobit postranní lištu
 toolbar-context-menu-manage-extension =

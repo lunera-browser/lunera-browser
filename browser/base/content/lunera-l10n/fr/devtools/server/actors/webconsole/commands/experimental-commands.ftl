@@ -7,7 +7,7 @@ webconsole-commands-usage-trace3 =
     
     Active ou désactive le traceur JavaScript.
     
-    Le traceur affiche toutes les fonctions appelées par votre page.
+    Le traceur affiche toutes les fonctions appelées par ta page.
     
       Il accepte les arguments suivants :
         --logMethod à définir sur « console » pour journaliser dans la console web (par défaut), ou « stdout » pour la sortie standard.
@@ -19,7 +19,7 @@ webconsole-commands-usage-trace3 =
         --on-next-interaction Option facultative : si elle est définie, le traceur ne démarre qu’au prochain évènement mousedown ou keydown.
     
         --dom-mutations Option facultative : si elle est définie, le traceur journalise toutes les mutations du DOM.
-                        En passant une valeur, vous pouvez vous limiter à certains types de mutation avec une liste séparée par des virgules :
+                        En passant une valeur, tu peux te limiter à certains types de mutation avec une liste séparée par des virgules :
                          - « add » ne suit que les nœuds DOM ajoutés,
                          - « attributes » ne suit que les nœuds DOM dont les attributs ont changé,
                          - « remove » ne suit que les nœuds DOM supprimés.

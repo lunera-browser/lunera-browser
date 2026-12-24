@@ -3,12 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 synced-tabs-sidebar-title = Synchronizované panely
-synced-tabs-sidebar-noclients-subtitle = Chcete tady vidět panely z ostatních zařízení?
-synced-tabs-sidebar-intro = Zobrazte si seznam panelů ze svých ostatních zařízení.
-synced-tabs-sidebar-unverified = Váš účet je potřeba ověřit.
+synced-tabs-sidebar-noclients-subtitle = Chceš tady vidět panely z ostatních zařízení?
+synced-tabs-sidebar-intro = Zobraz si seznam panelů ze svých ostatních zařízení.
+synced-tabs-sidebar-unverified = Tvůj účet je potřeba ověřit.
 synced-tabs-sidebar-notabs = Žádné otevřené panely
 synced-tabs-sidebar-open-settings = Otevřít nastavení synchronizace
-synced-tabs-sidebar-tabsnotsyncing = Zapněte synchronizaci panelů a zobrazí se seznam panelů z vašich ostatních zařízení.
+synced-tabs-sidebar-tabsnotsyncing = Zapni synchronizaci panelů a zobrazí se seznam panelů z tvých ostatních zařízení.
 synced-tabs-sidebar-connect-another-device = Připojit další zařízení
 synced-tabs-sidebar-search =
     .placeholder = Hledat v synchronizovaných panelech
@@ -25,8 +25,8 @@ synced-tabs-context-open-in-window =
     .label = Otevřít v novém okně
     .accesskey = n
 synced-tabs-context-open-in-private-window =
-    .label = Otevřít v novém anonymním okně
-    .accesskey = a
+    .label = Otevřít v novém soukromém okně
+    .accesskey = m
 synced-tabs-context-bookmark =
     .label = Přidat panel do záložek…
     .accesskey = z
@@ -48,7 +48,7 @@ synced-tabs-context-connect-another-device =
 synced-tabs-context-sync-now =
     .label = Synchronizovat nyní
     .accesskey = y
-synced-tabs-fxa-sign-in = Přihlaste se pro synchronizaci
+synced-tabs-fxa-sign-in = Přihlas se pro synchronizaci
 synced-tabs-turn-on-sync = Zapnout synchronizaci
 synced-tabs-context-close-tab = Zavřít panel v zařízení { $deviceName }
 

@@ -5,7 +5,7 @@
 clear-data-for-site-title = Vymazat všechna data tohoto webu?
 clear-data-for-site-list = Vymažou se všechna data webu { $site } včetně:
 clear-data-for-site-browsing-history = Historie prohlížení a stahování
-clear-data-for-site-cookies = Cookies a dat stránek, což vás může z webu odhlásit
+clear-data-for-site-cookies = Cookies a dat stránek, což tě může z webu odhlásit
 clear-data-for-site-cache = Souborů a stránek v mezipaměti
 cclear-data-for-site-permissions = Oprávnění a předvoleb
 clear-data-for-site-exceptions = Záložky a uložená hesla smazány nebudou

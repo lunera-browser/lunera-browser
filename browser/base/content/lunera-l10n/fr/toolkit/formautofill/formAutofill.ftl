@@ -3,15 +3,15 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 autofill-use-payment-method-os-prompt-macos = utiliser les informations de paiement enregistrées
-autofill-use-payment-method-os-prompt-windows = { -brand-short-name } essaie d’utiliser les informations de paiement enregistrées. Confirmez l’accès à ce compte Windows ci-dessous.
+autofill-use-payment-method-os-prompt-windows = { -brand-short-name } essaie d’utiliser les informations de paiement enregistrées. Confirme l’accès à ce compte Windows ci-dessous.
 autofill-use-payment-method-os-prompt-other = { -brand-short-name } essaie d’utiliser les informations de paiement enregistrées.
 autofill-edit-payment-method-os-prompt-macos = afficher les informations de paiement enregistrées
-autofill-edit-payment-method-os-prompt-windows = { -brand-short-name } essaie d’afficher les informations de paiement enregistrées. Confirmez l’accès à ce compte Windows ci-dessous.
+autofill-edit-payment-method-os-prompt-windows = { -brand-short-name } essaie d’afficher les informations de paiement enregistrées. Confirme l’accès à ce compte Windows ci-dessous.
 autofill-edit-payment-method-os-prompt-other = { -brand-short-name } essaie d’afficher les informations de paiement enregistrées.
 autofill-options-link = Options de remplissage des formulaires
 credit-card-doorhanger-credit-cards-sync-checkbox = Synchroniser toutes les cartes enregistrées sur mes appareils
 credit-card-save-doorhanger-header = Enregistrer cette carte en toute sécurité ?
-credit-card-save-doorhanger-description = { -brand-short-name } chiffre votre numéro de carte. Votre code de sécurité ne sera pas enregistré.
+credit-card-save-doorhanger-description = { -brand-short-name } chiffre ton numéro de carte. Ton code de sécurité ne sera pas enregistré.
 credit-card-capture-save-button =
     .label = Enregistrer
     .accessKey = E

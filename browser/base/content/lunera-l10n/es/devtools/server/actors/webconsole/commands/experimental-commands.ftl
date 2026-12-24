@@ -7,7 +7,7 @@ webconsole-commands-usage-trace3 =
     
     Activa o desactiva el rastreador de JavaScript.
     
-    El rastreador mostrará todas las funciones a las que llame su página.
+    El rastreador mostrará todas las funciones a las que llame tu página.
     
       Admite los siguientes argumentos:
         --logMethod puede ser ‘console’ para registrar en la consola web (predeterminado) o ‘stdout’ para registrar en la salida estándar.

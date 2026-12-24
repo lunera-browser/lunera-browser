@@ -9,10 +9,10 @@ about-unloads-intro =
     lorsque la mémoire disponible du système est faible. Le prochain onglet à décharger est
     choisi selon plusieurs critères. Cette page montre comment
     { -brand-short-name } hiérarchise les onglets et lequel sera déchargé
-    lorsque le déchargement est déclenché. Vous pouvez le déclencher manuellement
+    lorsque le déchargement est déclenché. Tu peux le déclencher manuellement
     en cliquant sur le bouton <em>Décharger</em> ci-dessous.
 about-unloads-learn-more =
-    Consultez <a data-l10n-name="doc-link">Déchargement d’onglets</a> pour en savoir plus
+    Consulte <a data-l10n-name="doc-link">Déchargement d’onglets</a> pour en savoir plus
     sur cette fonctionnalité et cette page.
 about-unloads-last-updated = Dernière mise à jour : { DATETIME($date, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hour12: "false") }
 about-unloads-button-unload = Décharger

@@ -3,12 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 profiledowngrade-window2 =
-    .title = U hebt een oudere versie van { -brand-product-name } gestart
+    .title = Je hebt een oudere versie van { -brand-product-name } gestart
     .style = min-width: 490px;
 profiledowngrade-window-create =
     .label = Nieuw profiel aanmaken
-profiledowngrade-sync2 = Als u een oudere versie van { -brand-product-name } gebruikt, kunnen bladwijzers en browsegeschiedenis beschadigd raken die al in een bestaand { -brand-product-name }-profiel zijn opgeslagen. Maak een nieuw profiel aan voor deze installatie van { -brand-short-name } om uw gegevens te beschermen. U kunt zich altijd aanmelden met een account om uw bladwijzers en browsegeschiedenis tussen profielen te synchroniseren.
-profiledowngrade-nosync = Als u een oudere versie van { -brand-product-name } gebruikt, kunnen bladwijzers en browsegeschiedenis beschadigd raken die al in een bestaand { -brand-product-name }-profiel zijn opgeslagen. Maak een nieuw profiel aan voor deze installatie van { -brand-short-name } om uw gegevens te beschermen.
+profiledowngrade-sync2 = Als je een oudere versie van { -brand-product-name } gebruikt, kunnen bladwijzers en browsegeschiedenis beschadigd raken die al in een bestaand { -brand-product-name }-profiel zijn opgeslagen. Maak een nieuw profiel aan voor deze installatie van { -brand-short-name } om je gegevens te beschermen. Je kunt je altijd aanmelden met een account om je bladwijzers en browsegeschiedenis tussen profielen te synchroniseren.
+profiledowngrade-nosync = Als je een oudere versie van { -brand-product-name } gebruikt, kunnen bladwijzers en browsegeschiedenis beschadigd raken die al in een bestaand { -brand-product-name }-profiel zijn opgeslagen. Maak een nieuw profiel aan voor deze installatie van { -brand-short-name } om je gegevens te beschermen.
 profiledowngrade-quit =
     .label =
         { PLATFORM() ->

@@ -5,7 +5,7 @@
 webpage-languages-window2 =
     .title = Nastavení jazyka webových stránek
     .style = min-width: 40em
-languages-description = Webové stránky bývají dostupné ve více jazycích. Vyberte jazyky pro jejich zobrazení v pořadí podle preference
+languages-description = Webové stránky bývají dostupné ve více jazycích. Vyber jazyky pro jejich zobrazení v pořadí podle preference
 languages-customize-spoof-english =
     .label = Kvůli většímu soukromí žádat o anglické verze stránek
 languages-customize-moveup =
@@ -18,7 +18,7 @@ languages-customize-remove =
     .label = Odebrat
     .accesskey = O
 languages-customize-select-language =
-    .placeholder = Vyberte jazyk, který chcete přidat…
+    .placeholder = Vyber jazyk, který chceš přidat…
 languages-customize-add =
     .label = Přidat
     .accesskey = P
@@ -32,11 +32,11 @@ browser-languages-searching =
 browser-languages-downloading =
     .label = Stahování…
 browser-languages-select-language =
-    .label = Vyberte jazyk, který chcete přidat…
-    .placeholder = Vyberte jazyk, který chcete přidat…
+    .label = Vyber jazyk, který chceš přidat…
+    .placeholder = Vyber jazyk, který chceš přidat…
 browser-languages-installed-label = Nainstalované jazyky
 browser-languages-available-label = Dostupné jazyky
-browser-languages-error = { -brand-short-name } teď nemůže aktualizovat vaše jazyky. Zkontrolujte připojení k internetu a zkuste to znovu.
+browser-languages-error = { -brand-short-name } teď nemůže aktualizovat tvoje jazyky. Zkontroluj připojení k internetu a zkus to znovu.
 
 ### en-US
 

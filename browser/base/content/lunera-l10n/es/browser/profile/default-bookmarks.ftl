@@ -7,14 +7,14 @@ default-bookmarks-heading = Marcadores
 default-bookmarks-firefox-heading = { -brand-short-name }
 default-bookmarks-firefox-get-help = Obtener ayuda
 default-bookmarks-firefox-customize = Personalizar Lunera
-default-bookmarks-firefox-community = Participe
+default-bookmarks-firefox-community = Participa
 default-bookmarks-firefox-about = Acerca de nosotros
 default-bookmarks-nightly-heading = Recursos de Nightly
 default-bookmarks-nightly-blog = Blog de Nightly
 default-bookmarks-bugzilla = Seguimiento de errores
 default-bookmarks-mdn = Documentación para desarrolladores web
 default-bookmarks-nightly-tester-tools = Herramientas para probadores de Nightly
-default-bookmarks-crashes = Todos sus fallos
+default-bookmarks-crashes = Todos tus fallos
 
 ### en-US
 

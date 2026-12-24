@@ -7,7 +7,7 @@ windows-messages-intro =
     Tato stránka zobrazuje nejnovější zprávy, které systém Windows odeslal
     oknům prohlížeče { -brand-short-name }. Tučně zvýrazněná položka
     představuje toto okno. Stránka zobrazuje nejnovější zprávy v době
-    svého načtení; pro zobrazení aktuálních zpráv ji obnovte.
+    svého načtení; pro zobrazení aktuálních zpráv ji obnov.
 windows-messages-copy-to-clipboard = Kopírovat do schránky
 
 ### en-US

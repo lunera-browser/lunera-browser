@@ -5,7 +5,7 @@
 select-bookmark-window2 =
     .title = Définir la page d’accueil
     .style = min-width: 32em;
-select-bookmark-desc = Choisissez un marque-page comme page d’accueil. Si vous choisissez un dossier, les marque-pages qu’il contient seront ouverts dans des onglets.
+select-bookmark-desc = Choisis un marque-page comme page d’accueil. Si tu choisis un dossier, les marque-pages qu’il contient seront ouverts dans des onglets.
 
 ### en-US
 

@@ -10,9 +10,9 @@ spotlight-android-marketplace-button =
 spotlight-ios-marketplace-button =
     .title = Télécharger dans l’App Store
 spotlight-focus-promo-title = Obtenir { -focus-brand-name }
-spotlight-focus-promo-subtitle = Scannez le code QR pour télécharger.
+spotlight-focus-promo-subtitle = Scanne le code QR pour télécharger.
 spotlight-focus-promo-qr-code =
-    .alt = Scannez le code QR pour obtenir { -focus-brand-name }
+    .alt = Scanne le code QR pour obtenir { -focus-brand-name }
 
 ### en-US
 

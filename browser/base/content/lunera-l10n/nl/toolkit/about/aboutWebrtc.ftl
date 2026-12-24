@@ -10,7 +10,7 @@ about-webrtc-aec-logging-msg-label = AEC-logboek
 about-webrtc-aec-logging-off-state-label = AEC-logboek starten
 about-webrtc-aec-logging-on-state-label = AEC-logboek stoppen
 about-webrtc-aec-logging-toggled-on-state-msg = AEC-logboek actief (praat een paar minuten met de beller en stop dan de opname)
-about-webrtc-aec-logging-unavailable-sandbox = De omgevingsvariabele MOZ_DISABLE_CONTENT_SANDBOX=1 is vereist om AEC-logboeken te exporteren. Stel deze variabele alleen in als u de mogelijke risico’s begrijpt.
+about-webrtc-aec-logging-unavailable-sandbox = De omgevingsvariabele MOZ_DISABLE_CONTENT_SANDBOX=1 is vereist om AEC-logboeken te exporteren. Stel deze variabele alleen in als je de mogelijke risico’s begrijpt.
 about-webrtc-aec-logging-toggled-off-state-msg = Vastgelegde logbestanden zijn te vinden in: { $path }
 about-webrtc-auto-refresh-label = Automatisch vernieuwen
 about-webrtc-force-refresh-button = Vernieuwen

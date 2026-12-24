@@ -4,7 +4,7 @@
 
 customize-mode-restore-defaults =
     .label = Paramètres par défaut
-customize-mode-menu-and-toolbars-header = Faites glisser vos éléments préférés dans la barre d’outils ou le menu déroulant.
+customize-mode-menu-and-toolbars-header = Fais glisser tes éléments préférés dans la barre d’outils ou le menu déroulant.
 customize-mode-overflow-list-title = Menu déroulant
 customize-mode-uidensity =
     .label = Densité
@@ -20,7 +20,7 @@ customize-mode-uidensity-menu-touch =
     .tooltiptext = Tactile
 customize-mode-uidensity-auto-touch-mode-checkbox =
     .label = Utiliser le mode tactile en mode tablette
-customize-mode-overflow-list-description = Faites glisser des éléments ici pour les garder à portée de main, hors de la barre d’outils…
+customize-mode-overflow-list-description = Fais glisser des éléments ici pour les garder à portée de main, hors de la barre d’outils…
 customize-mode-uidensity-menu-compact-unsupported =
     .label = Compacte (non prise en charge)
     .accesskey = C

@@ -23,10 +23,10 @@ password-manager-password-password-button-allow =
 password-manager-update-password-button-deny =
     .label = Neaktualizovat
     .accesskey = N
-primary-password-prompt-message = Zadejte prosím své hlavní heslo.
+primary-password-prompt-message = Zadej prosím své hlavní heslo.
 password-manager-no-username-placeholder = Bez uživatelského jména
 password-manager-confirm-password-change = Potvrzení změny hesla
-password-manager-select-username = Vyberte, které přihlašovací údaje aktualizovat:
+password-manager-select-username = Vyber, které přihlašovací údaje aktualizovat:
 
 ### en-US
 

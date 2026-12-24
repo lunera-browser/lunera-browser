@@ -4,9 +4,9 @@
 
 restricted-page-title = Beperkte inhoud
 restricted-page-heading = Fout: beperkte inhoud
-restricted-page-explain-what = De webpagina die u probeerde te bezoeken, heeft zichzelf als inhoud voor volwassenen gemarkeerd en { -brand-short-name } is ingesteld om u die inhoud niet te tonen.
-restricted-page-explain-what-named = { -brand-short-name } is ingesteld om u geen inhoud voor volwassenen te tonen en <strong>{ $host }</strong> heeft de pagina die u probeerde te bezoeken als inhoud voor volwassenen gemarkeerd.
-restricted-page-explain-why = We hebben deze website geblokkeerd omdat ouderlijk toezicht op uw computer is ingeschakeld. U kunt dit uitschakelen als u beheerderstoegang hebt.
+restricted-page-explain-what = De webpagina die je probeerde te bezoeken, heeft zichzelf als inhoud voor volwassenen gemarkeerd en { -brand-short-name } is ingesteld om je die inhoud niet te tonen.
+restricted-page-explain-what-named = { -brand-short-name } is ingesteld om je geen inhoud voor volwassenen te tonen en <strong>{ $host }</strong> heeft de pagina die je probeerde te bezoeken als inhoud voor volwassenen gemarkeerd.
+restricted-page-explain-why = We hebben deze website geblokkeerd omdat ouderlijk toezicht op je computer is ingeschakeld. Je kunt dit uitschakelen als je beheerderstoegang hebt.
 restricted-page-explain-why-always = We hebben deze website geblokkeerd omdat ouderlijk toezicht in { -brand-short-name } is ingeschakeld.
 restricted-go-back-button = Teruggaan
 

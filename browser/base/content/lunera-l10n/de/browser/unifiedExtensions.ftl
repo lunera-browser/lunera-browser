@@ -7,12 +7,12 @@ unified-extensions-manage-extensions =
     .label = Erweiterungen verwalten
 unified-extensions-discover-extensions =
     .label = Erweiterungen entdecken
-unified-extensions-empty-reason-private-browsing-not-allowed = Sie haben Erweiterungen installiert, aber nicht in Inkognito-Fenstern aktiviert
-unified-extensions-empty-reason-extension-not-enabled = Sie haben Erweiterungen installiert, aber nicht aktiviert
+unified-extensions-empty-reason-private-browsing-not-allowed = Du hast Erweiterungen installiert, aber nicht in privaten Fenstern aktiviert
+unified-extensions-empty-reason-extension-not-enabled = Du hast Erweiterungen installiert, aber nicht aktiviert
 unified-extensions-empty-reason-zero-extensions-onboarding = Den Browser mit Erweiterungen ausbauen
-unified-extensions-empty-content-explain-enable2 = Wählen Sie „{ unified-extensions-manage-extensions.label }“, um sie in den Einstellungen zu aktivieren.
-unified-extensions-empty-content-explain-manage2 = Wählen Sie „{ unified-extensions-manage-extensions.label }“, um sie in den Einstellungen zu verwalten.
-unified-extensions-empty-content-explain-extensions-onboarding = Passen Sie Aussehen und Leistung von { -brand-short-name } an oder verbessern Sie Datenschutz und Sicherheit.
+unified-extensions-empty-content-explain-enable2 = Wähle „{ unified-extensions-manage-extensions.label }“, um sie in den Einstellungen zu aktivieren.
+unified-extensions-empty-content-explain-manage2 = Wähle „{ unified-extensions-manage-extensions.label }“, um sie in den Einstellungen zu verwalten.
+unified-extensions-empty-content-explain-extensions-onboarding = Passe Aussehen und Leistung von { -brand-short-name } an oder verbessere Datenschutz und Sicherheit.
 unified-extensions-item-open-menu =
     .aria-label = Menü für { $extensionName } öffnen
 unified-extensions-item-message-manage = Erweiterung verwalten
@@ -33,7 +33,7 @@ unified-extensions-notice-safe-mode =
     .message = Alle Erweiterungen wurden durch den Fehlerbehebungsmodus deaktiviert.
 unified-extensions-mb-quarantined-domain-message-3 =
     .heading = Einige Erweiterungen sind nicht erlaubt
-    .message = Zum Schutz Ihrer Daten können einige Erweiterungen auf dieser Website keine Daten lesen oder ändern. In den Einstellungen der Erweiterung können Sie sie auf Websites erlauben, die von { -vendor-short-name } eingeschränkt werden.
+    .message = Zum Schutz deiner Daten können einige Erweiterungen auf dieser Website keine Daten lesen oder ändern. In den Einstellungen der Erweiterung kannst du sie auf Websites erlauben, die von { -vendor-short-name } eingeschränkt werden.
 unified-extensions-mb-quarantined-domain-learn-more = Weitere Informationen
     .aria-label = Weitere Informationen: Einige Erweiterungen sind nicht erlaubt
 unified-extensions-mb-about-addons-link = Zu den Erweiterungseinstellungen
@@ -41,7 +41,7 @@ unified-extensions-mb-blocklist-warning-single2 =
     .heading = { $extensionName } deaktiviert
     .message =
         Diese Erweiterung ist eingeschränkt und wurde deaktiviert.
-        Sie können sie in den Einstellungen aktivieren, dies kann jedoch riskant sein.
+        Du kannst sie in den Einstellungen aktivieren, dies kann jedoch riskant sein.
 unified-extensions-mb-blocklist-error-single =
     .heading = { $extensionName } deaktiviert
     .message = Diese Erweiterung verstößt gegen die Add-on-Richtlinien und wurde deaktiviert.
@@ -51,14 +51,14 @@ unified-extensions-mb-blocklist-warning-multiple2 =
            *[other] { $extensionsCount } Erweiterungen deaktiviert
         }
     .message =
-        Einige Ihrer Erweiterungen sind eingeschränkt und wurden deaktiviert.
-        Sie können sie in den Einstellungen aktivieren, dies kann jedoch riskant sein.
+        Einige deiner Erweiterungen sind eingeschränkt und wurden deaktiviert.
+        Du kannst sie in den Einstellungen aktivieren, dies kann jedoch riskant sein.
 unified-extensions-mb-blocklist-error-multiple =
     .heading =
         { $extensionsCount ->
            *[other] { $extensionsCount } Erweiterungen deaktiviert
         }
-    .message = Einige Ihrer Erweiterungen wurden wegen Verstoßes gegen die Add-on-Richtlinien deaktiviert.
+    .message = Einige deiner Erweiterungen wurden wegen Verstoßes gegen die Add-on-Richtlinien deaktiviert.
 
 ### en-US
 

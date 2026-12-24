@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 migration-wizard-selection-header = Browsergegevens importeren
-migration-wizard-selection-list = Selecteer de gegevens die u wilt importeren.
+migration-wizard-selection-list = Selecteer de gegevens die je wilt importeren.
 migration-wizard-migrator-display-name-file-password-csv = Wachtwoorden uit CSV-bestand
 migration-wizard-migrator-display-name-file-bookmarks = Bladwijzers uit HTML-bestand
 migration-imported-safari-reading-list = Leeslijst (geïmporteerd)
@@ -91,11 +91,11 @@ migration-wizard-progress-icon-in-progress =
 migration-wizard-progress-icon-completed =
     .aria-label = Voltooid
 migration-safari-password-import-header = Wachtwoorden uit de andere browser importeren
-migration-safari-password-import-post-sequoia-step1 = Open de <a data-l10n-name="macos-passwords-app">app Wachtwoorden</a> op uw Mac
+migration-safari-password-import-post-sequoia-step1 = Open de <a data-l10n-name="macos-passwords-app">app Wachtwoorden</a> op je Mac
 migration-safari-password-import-post-sequoia-step2 = Kies in de menubalk bovenaan het scherm Archief > Exporteer alle wachtwoorden naar bestand…
 migration-safari-password-import-post-sequoia-step3 = Sla het bestand op
 migration-safari-password-import-post-sequoia-step4 = Selecteer het opgeslagen bestand
-migration-safari-password-import-steps-header = Zo importeert u wachtwoorden:
+migration-safari-password-import-steps-header = Zo importeer je wachtwoorden:
 migration-safari-password-import-step1 = Open in de andere browser het menu met de naam van de browser en ga naar Voorkeuren > Wachtwoorden
 migration-safari-password-import-step2 = Selecteer de knop <img data-l10n-name="safari-icon-3dots"/> en kies ‘Exporteer alle wachtwoorden’
 migration-safari-password-import-step3 = Sla het wachtwoordenbestand op
@@ -104,7 +104,7 @@ migration-chrome-windows-password-import-header = Wachtwoorden uit de andere bro
 migration-chrome-windows-password-import-steps-header = In de andere browser:
 migration-chrome-windows-password-import-step1 = Open het hoofdmenu <img data-l10n-name="chrome-icon-3dots"/> en ga naar Wachtwoorden en automatisch invullen > Wachtwoordbeheer.
 migration-chrome-windows-password-import-step2 = Selecteer ‘Instellingen’ in het menu.
-migration-chrome-windows-password-import-step3 = Kies ‘Bestand downloaden’ en sla het op uw apparaat op.
+migration-chrome-windows-password-import-step3 = Kies ‘Bestand downloaden’ en sla het op je apparaat op.
 migration-chrome-windows-password-import-step4 = Kom hier terug en kies ‘Bestand selecteren’ om het importeren te voltooien.
 migration-manual-password-import-skip-button = Overslaan
 migration-manual-password-import-cancel-button = Annuleren
@@ -144,7 +144,7 @@ migration-wizard-progress-success-payment-methods =
         [one] { $quantity } betaalmethode
        *[other] { $quantity } betaalmethoden
     }
-migration-wizard-safari-permissions-sub-header = Zo importeert u bladwijzers en surfgeschiedenis:
+migration-wizard-safari-permissions-sub-header = Zo importeer je bladwijzers en surfgeschiedenis:
 migration-wizard-safari-instructions-continue = Selecteer ‘Doorgaan’
 migration-wizard-safari-instructions-folder = Selecteer de map van de andere browser in de lijst en kies ‘Open’
 
