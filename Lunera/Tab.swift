@@ -33,6 +33,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   @Published private(set) var canGoBack = false
   @Published private(set) var canGoForward = false
   @Published private(set) var failure: LoadFailure?
+  // Es laeuft gerade hoerbarer Ton. Stummes und Videos ohne Ton zaehlen nicht.
+  @Published private(set) var sounding = false
   // Auf dem iPad kommen Seiten wie am Computer.
   @Published private(set) var desktop = Pad.on
 
@@ -154,8 +156,21 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     }
   }
 
+  // Dafuer gibt es nichts Oeffentliches. WebKit weiss es aber und sagt es, sonst bleibt das Zeichen einfach weg.
+  private static let playing = NSSelectorFromString("_isPlayingAudio")
+
+  func listen() {
+    var now = false
+    if let w = view, w.responds(to: Tab.playing), let ask = w.method(for: Tab.playing) {
+      typealias Ask = @convention(c) (AnyObject, Selector) -> Bool
+      now = unsafeBitCast(ask, to: Ask.self)(w, Tab.playing)
+    }
+    if now != sounding { sounding = now }
+  }
+
   func sleep() {
     guard let w = view else { return }
+    if sounding { sounding = false }
     // Ohne geladene Seite gibt es nichts wiederherzustellen, dann zaehlt die Adresse.
     interaction = w.backForwardList.currentItem == nil ? nil : w.interactionState
     w.stopLoading()

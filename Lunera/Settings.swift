@@ -2,7 +2,93 @@ import SwiftUI
 import UIKit
 
 enum Look: String, CaseIterable { case auto, light, dark }
-enum Lang: String, CaseIterable { case auto, de, en }
+// Die Reihenfolge ab nl gilt auch fuer die Tabelle in Words.
+enum Lang: String, CaseIterable {
+  case auto, de, en, nl, fr, es, ja, pl, zh, cs
+
+  var name: String {
+    switch self {
+    case .auto: return ""
+    case .de: return "Deutsch"
+    case .en: return "English"
+    case .nl: return "Nederlands"
+    case .fr: return "Français"
+    case .es: return "Español"
+    case .ja: return "日本語"
+    case .pl: return "Polski"
+    case .zh: return "中文"
+    case .cs: return "Čeština"
+    }
+  }
+
+  var region: String {
+    switch self {
+    case .de: return "de_DE"
+    case .auto, .en: return "en_GB"
+    case .nl: return "nl_NL"
+    case .fr: return "fr_FR"
+    case .es: return "es_ES"
+    case .ja: return "ja_JP"
+    case .pl: return "pl_PL"
+    case .zh: return "zh_Hans_CN"
+    case .cs: return "cs_CZ"
+    }
+  }
+
+  // Die erste Sprache des Geraets, die Lunera kann, sonst Englisch.
+  static func system(_ preferred: [String]) -> Lang {
+    for l in preferred {
+      let code = l.lowercased().split(whereSeparator: { $0 == "-" || $0 == "_" }).first.map(String.init) ?? ""
+      if code != "auto", let found = Lang(rawValue: code) { return found }
+    }
+    return .en
+  }
+}
+
+// Ein Text mit Platzhaltern. Aus "\(n) tabs" wird der Schluessel "{0} tabs", damit er sich in anderen Sprachen findet.
+struct Phrase: ExpressibleByStringInterpolation {
+  struct StringInterpolation: StringInterpolationProtocol {
+    var key = "", values: [String] = []
+
+    init(literalCapacity: Int, interpolationCount: Int) {}
+    mutating func appendLiteral(_ literal: String) { key += literal }
+
+    mutating func appendInterpolation<T>(_ value: T) {
+      key += "{\(values.count)}"
+      values.append("\(value)")
+    }
+  }
+
+  let key: String, values: [String]
+
+  init(stringLiteral value: String) {
+    key = value
+    values = []
+  }
+
+  init(stringInterpolation i: StringInterpolation) {
+    key = i.key
+    values = i.values
+  }
+
+  // Setzt die Werte ein. Was darin selbst wie ein Platzhalter aussieht, bleibt stehen.
+  static func fill(_ text: String, _ values: [String]) -> String {
+    guard !values.isEmpty else { return text }
+    var out = "", rest = Substring(text)
+    while let open = rest.firstIndex(of: "{") {
+      out += rest[..<open]
+      rest = rest[open...]
+      if let end = rest.firstIndex(of: "}"), let n = Int(rest[rest.index(after: open)..<end]), values.indices.contains(n) {
+        out += values[n]
+        rest = rest[rest.index(after: end)...]
+      } else {
+        out += "{"
+        rest = rest.dropFirst()
+      }
+    }
+    return out + rest
+  }
+}
 enum PageText: Int, CaseIterable {
   case small = 90, normal = 100, large = 120, larger = 140
 }
@@ -76,26 +162,15 @@ final class Settings: ObservableObject {
     allowedHosts = store.stringArray(forKey: "allowedHosts") ?? []
   }
 
-  var german: Bool {
-    switch lang {
-    case .de: return true
-    case .en: return false
-    case .auto: return Settings.systemIsGerman(Locale.preferredLanguages)
-    }
-  }
+  // Die Sprache, die gerade gilt, nie .auto.
+  var tongue: Lang { lang == .auto ? Lang.system(Locale.preferredLanguages) : lang }
 
-  nonisolated static func systemIsGerman(_ preferred: [String]) -> Bool {
-    for l in preferred {
-      let code = l.lowercased().prefix(2)
-      if code == "de" { return true }
-      if code == "en" { return false }
-    }
-    return false
-  }
+  var locale: Locale { Locale(identifier: tongue.region) }
 
-  var locale: Locale { Locale(identifier: german ? "de_DE" : "en_GB") }
+  func t(_ de: Phrase, _ en: Phrase) -> String { Words.text(tongue, de, en) }
 
-  func t(_ de: String, _ en: String) -> String { german ? de : en }
+  // Fuer Namen, die nicht als fester Text im Aufruf stehen.
+  func word(_ de: String, _ en: String) -> String { t(Phrase(stringLiteral: de), Phrase(stringLiteral: en)) }
 
   func applyLook() {
     let style: UIUserInterfaceStyle = look == .auto ? .unspecified : look == .dark ? .dark : .light

@@ -472,7 +472,7 @@ struct SpaceEditor: View {
               }
               ForEach(IconData.spaceOrder, id: \.self) { k in
                 let n = Space.iconNames[k] ?? (k, k)
-                choice(on: space.icon == k, s.t(n.0, n.1)) { space.icon = k } content: { Icon(space: k, tint: SpaceMark.tint(space.color, p)) }
+                choice(on: space.icon == k, s.word(n.0, n.1)) { space.icon = k } content: { Icon(space: k, tint: SpaceMark.tint(space.color, p)) }
               }
             }
           }
@@ -481,7 +481,7 @@ struct SpaceEditor: View {
               dot("", s.t("Farbe des Designs", "Design color"))
               ForEach(Space.colors.indices, id: \.self) { i in
                 let c = Space.colors[i]
-                dot(c.key, s.t(c.de, c.en))
+                dot(c.key, s.word(c.de, c.en))
               }
             }
           }

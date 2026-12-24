@@ -538,10 +538,19 @@ final class CoreTests: XCTestCase {
   }
 
   func testLanguage() {
-    XCTAssertTrue(Settings.systemIsGerman(["de-LU", "en-US"]))
-    XCTAssertTrue(Settings.systemIsGerman(["lb-LU", "de-LU"]))
-    XCTAssertFalse(Settings.systemIsGerman(["en-US", "de-DE"]))
-    XCTAssertFalse(Settings.systemIsGerman(["pt-PT"]))
+    XCTAssertEqual(Lang.system(["de-LU", "en-US"]), .de)
+    XCTAssertEqual(Lang.system(["lb-LU", "de-LU"]), .de)
+    XCTAssertEqual(Lang.system(["en-US", "de-DE"]), .en)
+    XCTAssertEqual(Lang.system(["pt-PT"]), .en)
+    XCTAssertEqual(Lang.system(["zh-Hans-CN"]), .zh)
+    // csb ist Kaschubisch, nicht Tschechisch.
+    XCTAssertEqual(Lang.system(["csb-PL", "pl-PL"]), .pl)
+    XCTAssertEqual(Lang.system(["auto", "fr"]), .fr)
+    XCTAssertEqual(Lang.system([]), .en)
+    let n = 3, name = "{1} {0}"
+    XCTAssertEqual(Words.text(.de, "\(n) Tabs, \(name)", "\(n) tabs, \(name)"), "3 Tabs, {1} {0}")
+    XCTAssertEqual(Words.text(.en, "\(n) Tabs, \(name)", "\(n) tabs, \(name)"), "3 tabs, {1} {0}")
+    XCTAssertEqual(Phrase.fill("{1} von {0} {2} {", ["a", "b"]), "b von a {2} {")
   }
 
   func testHistory() {

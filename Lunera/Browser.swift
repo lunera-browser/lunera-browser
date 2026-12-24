@@ -69,6 +69,14 @@ final class Browser: ObservableObject {
       try? await Task.sleep(nanoseconds: 60_000_000_000)
       self?.warm = nil
     }
+    // Welche Seite gerade Ton macht, meldet WebKit nicht von selbst.
+    Task { @MainActor [weak self] in
+      while true {
+        try? await Task.sleep(nanoseconds: 1_000_000_000)
+        guard let self else { return }
+        if UIApplication.shared.applicationState == .active { self.tabs.forEach { $0.listen() } }
+      }
+    }
   }
 
   // Startet die WebKit-Prozesse, solange noch die Startseite steht.

@@ -126,7 +126,7 @@ struct SettingsScreen: View {
   private func label(_ t: String) -> some View { Text(t).typo(.meta).foregroundStyle(p.text2) }
 
   private func swatch(_ t: Tint) -> some View {
-    let q = Palette.of(t), on = s.tint == t, name = s.t(t.names.0, t.names.1)
+    let q = Palette.of(t), on = s.tint == t, name = s.word(t.names.0, t.names.1)
     return Button { s.tint = t } label: {
       VStack(spacing: 6) {
         HStack(spacing: 0) { q.bg; q.strong; q.accent }
