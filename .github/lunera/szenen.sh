@@ -12,6 +12,6 @@ case "$4" in
   bild1) lauf bild1 300 1 ;;
   farbwahl) lim 120 python3 -u "$H/einfuehrung.py" --bin "$B" --lang en --scheme light --out "$O" --work "$PWD/szenen-work/farbwahl/p" --szene9 2>&1 | tee -a "$O/protokoll.txt" ;;
   karten) lauf karten 900 2,3,6,4,5,10,7; lauf privat 200 8; lauf vault 200 vault ;;
-  filme) lauf film1 500 spaces; lauf film2 1400 oben,anheften,seite,farbe; lauf film3 300 vaultfilm ;;
+  filme) lauf film1 500 spaces; lauf film2 1400 oben,anheften,seite,farbe; lauf film3 200 vaultfilm ;;
 esac
 python3 "$H/packen.py" "$O" "$Z"; ls "$O" | head -90; exit 0

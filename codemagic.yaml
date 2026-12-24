@@ -2,6 +2,26 @@
 # mac_mini_m2 ist die einzige Maschine mit freien Minuten. Keine Schluessel, keine Veroeffentlichung.
 # Scheitert ein Schritt, endet der Lauf sofort. Fertiges liegt schon in ergebnis/.
 workflows:
+  pruef094:
+    name: pruef094
+    instance_type: mac_mini_m2
+    max_build_duration: 12
+    environment:
+      xcode: "26.6"
+      vars:
+        ENDE: "11"
+    scripts:
+      - name: DMG laden, Pruefsumme, Signatur, Version
+        script: bash codemagic/pruef.sh holen
+      - name: Update von 0.9.2
+        script: bash codemagic/pruef.sh update
+      - name: Vault, Neustart, Werbeblocker, Websites
+        script: bash codemagic/pruef.sh knapp
+      - name: Fazit
+        script: bash codemagic/pruef.sh fazit
+    artifacts:
+      - ergebnis/*.zip
+      - ergebnis/*.txt
   bilder:
     name: bilder
     instance_type: mac_mini_m2
@@ -179,3 +199,28 @@ workflows:
       - ergebnis/kurztest/bilder/iphone/*.png
       - ergebnis/kurztest/bilder/ipad/*.png
       - ergebnis/kurztest/log/*
+  bilder094:
+    name: bilder094
+    instance_type: mac_mini_m2
+    max_build_duration: 35
+    environment:
+      xcode: "26.6"
+      vars:
+        VON: "https://raw.githubusercontent.com/lunera-browser/lunera-browser/mac-teile-0.9.4"
+        DMG_URL: "https://download.lunera.lu/Lunera-0.9.4-macos-universal.dmg"
+        DMG_SHA: "0f07f1883980d92a03edd1f9977603b2ce76895c8e92a8568535686f4bddb488"
+    scripts:
+      - name: App holen
+        script: bash codemagic/szenen.sh holen
+      - name: Farbwahl
+        script: bash codemagic/szenen.sh farbwahl
+      - name: Erstes Bild
+        script: bash codemagic/szenen.sh bild1
+      - name: Karten
+        script: bash codemagic/szenen.sh karten
+      - name: Filme
+        script: bash codemagic/szenen.sh filme
+      - name: Fazit
+        script: bash codemagic/szenen.sh fazit
+    artifacts:
+      - ergebnis/szenen.zip

@@ -35,7 +35,7 @@ class Szenen(alltag.Alltag):
     def __init__(self, a):
         super().__init__(a)
         # Bewegungen rechnet der Hauptprozess, sonst fehlen sie in den gezeichneten Einzelbildern
-        self.extra_prefs.update({"intl.accept_languages": "en-US, en", "media.autoplay.default": 0, "layers.offmainthreadcomposition.async-animations": False, "browser.tabs.remote.tabCacheSize": 12, "geo.enabled": False})
+        self.extra_prefs.update({"intl.accept_languages": "en-US, en", "media.autoplay.default": 0, "media.block-autoplay-until-in-foreground": False, "layers.offmainthreadcomposition.async-animations": False, "browser.tabs.remote.tabCacheSize": 12, "geo.enabled": False})
         self.suffix, self.farbe, self.weg, self.vergeben = "-hell-en", "hell", {}, set()
 
     def url(self, name):
@@ -52,6 +52,11 @@ class Szenen(alltag.Alltag):
             return super().content()
         self.m.cmd("Marionette:SetContext", {"value": "content"})
         self.m.cmd("WebDriver:SwitchToWindow", {"handle": h, "focus": False})
+
+    def pins(self):
+        pass
+
+    pins_ready = pins
 
     def open(self, names, select=0):
         website.Website.open(self, names, select)
@@ -212,7 +217,8 @@ class Szenen(alltag.Alltag):
           for (const u of args[0]) { const t = g.addTab(u, { triggeringPrincipal: SYS }); g.pinTab(t); S.setTabSpace(t, S.ALWAYS); await loaded(t, 1500); }
           g.selectedTab = last; await sleep(1000); return 1;
         """, [SEITE["youtube"], "https://www.google.com/maps?hl=en", SEITE["github"]])
-        self.beide("angeheftet", self.leiste, 4, ganz=False)
+        # Seiten im Hintergrund wechseln ihr Symbol erst beim Ansehen auf hell oder dunkel
+        self.beide("angeheftet", self.leiste, 4, ganz=False, vorher=lambda: self.m.run("const g = W().gBrowser, v = g.selectedTab; for (const t of g.tabs.filter(t => t.pinned)) { g.selectedTab = t; await sleep(1500); } g.selectedTab = v; await sleep(500); return 1;"))
 
     def loesen(self):
         self.m.run("const g = W().gBrowser; for (const t of g.tabs.filter(t => t.pinned)) g.removeTab(t, { animate: false }); await sleep(500); return 1;")
@@ -320,6 +326,7 @@ class Szenen(alltag.Alltag):
         self.page("const e = document.querySelector('[data-item]'); e?.click(); return !!e;")
         self.page("document.activeElement?.blur(); return !!document.querySelector('.detail .totp');")
         time.sleep(1)
+        self.page("document.activeElement?.blur(); return 1;")
 
     def f_vault(self):
         self.tresor()
