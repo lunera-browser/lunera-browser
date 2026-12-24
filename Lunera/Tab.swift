@@ -121,7 +121,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     return w
   }
 
-  func repainted(_ foot: String?) { crown?.follow(foot) }
+  func repainted(_ foot: String?, end: Double?) { crown?.follow(foot, end: end) }
 
   // Schlafen legen, ausser es laeuft Ton, eine Aufnahme oder es steht Text in einem Feld.
   func rest() {

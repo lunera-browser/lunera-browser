@@ -28,6 +28,9 @@ final class Crown {
   // Das Ende der Seite ist gerade zu sehen.
   private var ended = false
   private var waiting: Task<Void, Never>?
+  // Hier endet der Inhalt, obwohl das Dokument hoeher ist. Der Grund liegt dann davor und deckt den leeren Rest zu.
+  private var bare: CGFloat?
+  private var typing = false
   // Der Grund unter der Seite hat eine andere Farbe bekommen.
   var painted: () -> Void = {}
 
@@ -45,13 +48,14 @@ final class Crown {
     w.scrollView.insertSubview(foot, at: 0)
     watchers = [
       w.scrollView.publisher(for: \.contentSize).sink { [weak self] size in
-        self?.foot.frame = CGRect(x: -2000, y: size.height, width: size.width + 4000, height: 2000)
+        self?.lay(size)
         self?.ended = false
         self?.reach()
       },
       w.scrollView.publisher(for: \.contentOffset).dropFirst().sink { [weak self] _ in
         self?.reach()
         self?.arrive()
+        if self?.bare != nil { self?.cover() }
       },
       w.publisher(for: \.underPageBackgroundColor).sink { [weak self] color in
         guard let self else { return }
@@ -60,11 +64,41 @@ final class Crown {
         self.ended = false
         self.reach()
       },
+      NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification).sink { [weak self] _ in self?.keyboard(true) },
+      NotificationCenter.default.publisher(for: UIResponder.keyboardDidHideNotification).sink { [weak self] _ in self?.keyboard(false) },
     ]
+  }
+
+  private func lay(_ size: CGSize) {
+    if let b = bare, b >= size.height { bare = nil }
+    foot.frame = CGRect(x: -2000, y: bare ?? size.height, width: size.width + 4000, height: 2000)
+    cover()
+  }
+
+  // Schiebt iOS die Seite fuer die Tastatur hoch, liegt ein festes Eingabefeld ueber dem leeren Rest. Dann deckt ihn nichts zu.
+  private func cover() {
+    guard let scroll = web?.scrollView else { return }
+    let front = bare != nil && !(typing && scroll.contentOffset.y + scroll.contentInset.top > 1)
+    let z: CGFloat = front ? 1 : -1
+    if foot.layer.zPosition != z { foot.layer.zPosition = z }
+    // In den leeren Rest laesst sich auch nicht scrollen.
+    guard #available(iOS 26.0, *), GlassMode.on, !typing, let w = web else { return }
+    let spare: CGFloat = bare.map { scroll.contentSize.height - $0 } ?? 0
+    let low: CGFloat = w.obscuredContentInsets.bottom - spare
+    if abs(scroll.contentInset.bottom - low) > 0.5 { scroll.contentInset.bottom = low }
+  }
+
+  private func keyboard(_ on: Bool) {
+    typing = on
+    cover()
   }
 
   // Eine andere Website beginnt ohne die Farbe der alten.
   func begin(_ url: URL?) {
+    if bare != nil, let w = web {
+      bare = nil
+      lay(w.scrollView.contentSize)
+    }
     if url?.host != host {
       sheet.backgroundColor = nil
       // Ist das Ende zu sehen, bleibt die letzte Farbe bis zur ersten Messung. Der Grund neuer Seiten ist oft erst weiss.
@@ -91,7 +125,16 @@ final class Crown {
   }
 
   // Die Seite meldet, dass sich ihr Rand oben oder unten geaendert hat. Eine eindeutige Farbe gilt sofort, das Bild prueft sie nach.
-  func follow(_ css: String?) {
+  func follow(_ css: String?, end low: Double?) {
+    if let w = web {
+      let now: CGFloat? = low.flatMap { $0 > 0 ? CGFloat($0) * w.scrollView.zoomScale : nil }
+      if now != bare {
+        bare = now
+        lay(w.scrollView.contentSize)
+        ended = false
+        reach()
+      }
+    }
     if let color = css.flatMap(Crown.parse), end != nil, color != foot.backgroundColor {
       foot.backgroundColor = color
       painted()
@@ -130,7 +173,7 @@ final class Crown {
   // Abstand vom oberen Rand bis zum Ende der Seite, solange es zu sehen ist.
   private var end: CGFloat? {
     guard let w = web, w.window != nil, !w.isHidden, w.bounds.width > 0 else { return nil }
-    let scroll = w.scrollView, y: CGFloat = scroll.contentSize.height - scroll.contentOffset.y
+    let scroll = w.scrollView, y: CGFloat = (bare ?? scroll.contentSize.height) - scroll.contentOffset.y
     return y > scroll.contentInset.top + 4 && y < w.bounds.height - 1 ? y : nil
   }
 

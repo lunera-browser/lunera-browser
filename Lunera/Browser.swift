@@ -528,7 +528,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     }, true);
     if (window !== window.top) return;
     // Meldet, wenn die Seite oben oder unten eine andere Farbe bekommt.
-    let key = '', timer = 0, seen = 0, until = 0;
+    let key = '', kept = -1, timer = 0, seen = 0, until = 0;
     const row = y => {
       let all = '', plain = true, first = null;
       for (const x of [0.02, 0.25, 0.5, 0.75, 0.98]) {
@@ -547,14 +547,45 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       }
       return { all, color: plain && first ? first : '' };
     };
+    // Manche Seiten passen genau in den freien Platz, ihr Dokument ist aber etwas hoeher. Unter dem Inhalt malt es dann nur seinen Grund, oft Weiss.
+    // Gibt die Stelle zurueck, an der der Inhalt endet, oder -1, wenn darunter noch etwas zu sehen ist.
+    const rest = () => {
+      const doc = document.scrollingElement, body = document.body, edge = innerHeight;
+      if (!doc || !body || (window.visualViewport && Math.abs(visualViewport.scale - 1) > 0.01 && visualViewport.scale > 1)) return -1;
+      const more = doc.scrollHeight - edge;
+      if (more < 1 || more > 200) return -1;
+      // Verschoben ist die Seite nur bei offener Tastatur. Danach gilt wieder, was vorher galt.
+      if (scrollY > 1) return kept;
+      let left = 3000, low = 0;
+      const seen = e => {
+        for (const n of e.children) {
+          if (--left < 0) return false;
+          const c = getComputedStyle(n);
+          if (c.display === 'none' || c.opacity === '0') continue;
+          const r = n.getBoundingClientRect();
+          if (c.visibility === 'visible' && r.width >= 1 && r.height >= 1) {
+            const paints = !/^rgba\\(.*, 0\\)$|^transparent$/.test(c.backgroundColor) || c.backgroundImage !== 'none' || c.boxShadow !== 'none' || parseFloat(c.borderBottomWidth) > 0
+              || /^(img|svg|canvas|video|iframe|input|textarea|select|button|object|embed)$/i.test(n.tagName) || n.shadowRoot
+              || [...n.childNodes].some(t => t.nodeType === 3 && t.data.trim());
+            if (paints) low = Math.max(low, r.bottom);
+            if (low > edge + 2) return false;
+          }
+          // Was ein Behaelter abschneidet, ist darunter nicht zu sehen.
+          if (c.overflowY !== 'visible' && r.bottom <= edge + 2) continue;
+          if (!seen(n)) return false;
+        }
+        return true;
+      };
+      return seen(body) && low >= edge - 2 ? low : -1;
+    };
     const check = () => {
       timer = 0;
       seen = Date.now();
       if (innerHeight > 20) {
-        const foot = row(innerHeight - 3), now = row(1).all + '/' + foot.all;
+        const foot = row(innerHeight - 3), end = kept = rest(), now = row(1).all + '/' + foot.all + '/' + end;
         if (now !== key) {
           key = now;
-          webkit.messageHandlers.lunera.postMessage({ painted: foot.color });
+          webkit.messageHandlers.lunera.postMessage({ painted: end > 0 && scrollY > 1 ? '' : foot.color, end });
         }
       }
       if (seen < until) kick();
@@ -565,6 +596,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     new MutationObserver(kick).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open', 'data-theme', 'data-mode', 'data-color-mode', 'data-color-scheme', 'data-bs-theme'] });
     for (const n of ['load', 'transitionrun', 'transitionend', 'animationstart', 'animationend']) document.addEventListener(n, ride, { capture: true, passive: true });
     for (const n of ['load', 'pageshow', 'popstate', 'resize']) addEventListener(n, ride, { passive: true });
+    addEventListener('scroll', () => { if (kept > 0) kick(); }, { passive: true });
     ride();
   })();
   """
@@ -599,7 +631,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     guard let body = message.body as? [String: Any], let w = message.webView,
           let tab = browser?.tabs.first(where: { $0.view === w }) else { return }
     if body["typed"] != nil { tab.typed = true }
-    if message.frameInfo.isMainFrame, let c = body["painted"] as? String { tab.repainted(c) }
+    if message.frameInfo.isMainFrame, let c = body["painted"] as? String { tab.repainted(c, end: body["end"] as? Double) }
     if let i = body["image"] as? String { tab.touchedImage = i.count < 100_000 ? URL(string: i) : nil }
   }
 }

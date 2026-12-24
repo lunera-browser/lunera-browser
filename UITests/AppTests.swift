@@ -1057,8 +1057,9 @@ final class AppTests: XCTestCase {
     _ = app.keyboards.firstMatch.waitForNonExistence(timeout: 5)
     let field = need(app.buttons["adressfeld"]).frame, all = app.windows.firstMatch.frame
     // Auf dem iPad steht die Kurve in der Ecke, links davon reicht die Seite frei bis zum Rand.
-    let x: CGFloat = all.width > 600 ? 10 : 3
-    let low: CGFloat = all.width > 600 ? all.maxY - 30 : field.minY - 18
+    let pad = UIDevice.current.userInterfaceIdiom == .pad
+    let x: CGFloat = pad ? 10 : need(app.webViews.firstMatch, 60).frame.minX + 3
+    let low: CGFloat = pad ? all.maxY - 30 : field.minY - 18
     return [CGPoint(x: x, y: field.minY - 60), CGPoint(x: x, y: low)]
   }
 
@@ -1107,6 +1108,55 @@ final class AppTests: XCTestCase {
   func testPadChatseiteDunkel() throws {
     try onPad(.landscapeLeft)
     chat("dark", pad: true)
+  }
+
+  // Festes Eingabefeld unten: ganz ueber der Leiste, bedienbar, ohne Kante darunter. Tastatur auf und zu, hoch und quer.
+  private func eingabe(_ look: String, pad: Bool) {
+    let tag = (pad ? "pad-" : "") + "eingabe-" + look
+    let ways: [(String, UIDeviceOrientation)] = [("hoch", .portrait), ("quer", .landscapeLeft)]
+    addTeardownBlock { await MainActor.run { XCUIDevice.shared.orientation = .portrait } }
+    start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner", "LUNERA_LOOK": look])
+    type(base + "/eingabe")
+    need(text("Eingabeprobe"), 60)
+    let input = app.webViews.textFields.firstMatch
+    var typed = ""
+    func smooth(_ what: String) {
+      let points = rim()
+      var c = colours(points)
+      let begin = Date()
+      while apart(c) > 0.06, Date().timeIntervalSince(begin) < 3 { c = colours(points) }
+      print("Ladezeit: Eingabe \(look), \(what): Seite \(c[0]), Rand \(c[1])")
+      XCTAssertLessThanOrEqual(apart(c), 0.06, "Kante unter der Seite, \(what)")
+      XCTAssertLessThanOrEqual(need(input).frame.maxY, need(app.buttons["adressfeld"]).frame.minY - 18, "Eingabefeld liegt hinter der Leiste, \(what)")
+      XCTAssertTrue(input.isHittable, "Eingabefeld nicht bedienbar, \(what)")
+    }
+    for (name, way) in ways {
+      XCUIDevice.shared.orientation = way
+      Thread.sleep(forTimeInterval: 2)
+      smooth(name)
+      shot(tag + "-" + name)
+      input.tap()
+      typed += "a"
+      input.typeText("a")
+      need(text("Text " + typed))
+      shot(tag + "-" + name + "-tastatur")
+      // Eine Beruehrung neben dem Feld schliesst die Tastatur.
+      need(app.webViews.buttons["Farbe wechseln"]).tap()
+      _ = app.keyboards.firstMatch.waitForNonExistence(timeout: 5)
+      smooth(name + ", Tastatur zu, Farbe gewechselt")
+      shot(tag + "-" + name + "-danach")
+    }
+  }
+
+  func testEingabe() { eingabe("light", pad: false) }
+  func testEingabeDunkel() { eingabe("dark", pad: false) }
+  func testPadEingabe() throws {
+    try onPad(.portrait)
+    eingabe("light", pad: true)
+  }
+  func testPadEingabeDunkel() throws {
+    try onPad(.portrait)
+    eingabe("dark", pad: true)
   }
 
   // Echte Seite aus dem Netz, deshalb nur auf Wunsch und nicht in den Listen.
