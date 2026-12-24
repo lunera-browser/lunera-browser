@@ -163,7 +163,7 @@ struct SettingsScreen: View {
   }
 }
 
-// Kleines Fenster in den Farben des Tons: Verlauf, zwei Tabs in Akzent, die Seite bis an den Rand.
+// Links der Ton in Hell, rechts in Dunkel, schraeg geteilt. Gilt unabhaengig davon, welches Aussehen gerade an ist.
 private struct TintCard: View {
   let palette: Palette
 
@@ -171,18 +171,33 @@ private struct TintCard: View {
     Color.clear.aspectRatio(86 / 60, contentMode: .fit)
       .overlay {
         GeometryReader { g in
-          let k = g.size.width / 86
-          ZStack(alignment: .topLeading) {
-            Ground(palette: palette, stars: true)
-            RoundedRectangle(cornerRadius: 2.5 * k).fill(palette.accent).frame(width: 22 * k, height: 5 * k).offset(x: 8 * k, y: 10 * k)
-            RoundedRectangle(cornerRadius: 2 * k).fill(palette.accent.opacity(0.5)).frame(width: 18 * k, height: 4 * k).offset(x: 8 * k, y: 20 * k)
-            // Rechts und unten steht sie ueber, rund ist nur die Ecke oben links.
-            RoundedRectangle(cornerRadius: 7 * k, style: .continuous).fill(palette.raised).frame(width: 60 * k, height: 62 * k).offset(x: 38 * k, y: 10 * k)
-          }
-          .frame(width: g.size.width, height: g.size.height, alignment: .topLeading)
+          half(false, g.size)
+          half(true, g.size).clipShape(Slant())
         }
       }
       .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+  }
+
+  private func half(_ dark: Bool, _ size: CGSize) -> LinearGradient {
+    func color(_ x: Pair) -> Color { Color(uiColor: x.value(dark: dark).ui) }
+    if let end = palette.fadePair {
+      let way = Ground.line(size)
+      return LinearGradient(stops: [.init(color: color(palette.bgPair), location: 0.08), .init(color: color(end), location: 1)], startPoint: way.from, endPoint: way.to)
+    }
+    let own = palette.grounds.count > 1 ? palette.grounds : [palette.bgPair, palette.bgPair]
+    return LinearGradient(colors: own.map { color($0) }, startPoint: .topLeading, endPoint: .bottomTrailing)
+  }
+}
+
+private struct Slant: Shape {
+  func path(in r: CGRect) -> Path {
+    Path { c in
+      c.move(to: CGPoint(x: r.minX + r.width * 0.62, y: r.minY))
+      c.addLine(to: CGPoint(x: r.maxX, y: r.minY))
+      c.addLine(to: CGPoint(x: r.maxX, y: r.maxY))
+      c.addLine(to: CGPoint(x: r.minX + r.width * 0.38, y: r.maxY))
+      c.closeSubpath()
+    }
   }
 }
 
