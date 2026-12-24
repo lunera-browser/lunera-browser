@@ -104,7 +104,7 @@ struct SettingsScreen: View {
     let version: String = "Lunera " + News.own
     return VStack(alignment: .leading, spacing: 4) {
       HStack(spacing: 8) {
-        Curve(size: 20)
+        Curve(size: 32)
         Text(version).typo(.body, .semibold).foregroundStyle(p.text)
       }
       .padding(.bottom, 4)
@@ -132,9 +132,7 @@ struct SettingsScreen: View {
   }
 
   private var backdrops: [(Backdrop, String)] {
-    var all: [(Backdrop, String)] = [(.waves, s.t("Wellen", "Waves")), (.stars, s.t("Sterne", "Stars")), (.plain, s.t("Schlicht", "Plain"))]
-    if !Pad.on { all.insert((.stripes, s.t("Streifen", "Stripes")), at: 0) }
-    return all
+    [(.stripes, s.t("Streifen", "Stripes")), (.stars, s.t("Sterne", "Stars")), (.waves, s.t("Wellen", "Waves")), (.plain, s.t("Schlicht", "Plain"))]
   }
 
   private func group<C: View>(_ title: String, @ViewBuilder content: () -> C) -> some View {

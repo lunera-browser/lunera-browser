@@ -414,7 +414,7 @@ final class AppTests: XCTestCase {
     need(text("Seite nicht gefunden"), 40)
     shot(small + "leiste-lange-adresse")
     menu("Einstellungen")
-    XCTAssertTrue(reach(app.buttons["Sterne"]).isSelected, "Sterne sind nicht die Vorgabe")
+    XCTAssertTrue(reach(app.buttons["Streifen"]).isSelected, "Streifen sind nicht die Vorgabe")
     XCTAssertEqual(app.buttons["Sterne"].frame.width, app.buttons["Streifen"].frame.width, accuracy: 3, "Felder im Umschalter sind verschieden breit")
     reach(app.buttons["Einzelne Knöpfe"]).tap()
     XCTAssertFalse(app.buttons["Ohne Feld"].exists)

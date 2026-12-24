@@ -41,6 +41,7 @@ struct RGBA: Equatable {
   }
 
   var ui: UIColor { UIColor(red: r, green: g, blue: b, alpha: a) }
+  var color: Color { Color(uiColor: ui) }
 
   var luminance: Double {
     func c(_ v: Double) -> Double { v <= 0.03928 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
@@ -105,7 +106,7 @@ struct Palette {
   // Grund der Startseite, mit mehreren eigenen Farben ein Verlauf.
   let grounds: [Pair]
 
-  // Ende des leichten Verlaufs hinter den Sternen, bei eigenen Farben leer.
+  // Ende des leichten Verlaufs hinter Streifen und Sternen, bei eigenen Farben leer.
   let fadePair: Pair?
   // Feine Linie um die Seitenleiste und an der Kurve: 82 % Kante, 18 % Akzent.
   let seamPair: Pair
@@ -205,6 +206,17 @@ struct Palette {
       dark: [0x1F1F1F, 0x2B2B2B, 0x343434, 0x3B3B3B, 0x5A5A5A, 0x4F4F4F, 0x454545, 0xF7F7F7, 0xD6D6D6, 0xB6B6B6, 0xB4B4B4]),
   ]
 
+  // Deckkraft des Mosaiks. Bei hellem Akzent auf mittlerem Grund weniger, damit Namen auch auf den kraeftigsten Kacheln lesbar sind.
+  func mosaic(dark: Bool) -> Double {
+    let a = accentPair.value(dark: dark), t = textPair.value(dark: dark)
+    let floors = Palette.steps(grounds.count > 1 ? grounds : [bgPair, fadePair ?? bgPair]).map { $0.value(dark: dark) }
+    for i in stride(from: 20, to: 0, by: -1) {
+      let f = Double(i) / 20
+      if floors.allSatisfy({ t.contrast(Palette.mixed($0, a, Mosaic.most * f)) >= 4.55 }) { return f }
+    }
+    return 0
+  }
+
   // Ohne Farbton: das Violett der privaten Tabs.
   init(_ tint: Tint?) {
     let all = tint == .eigene ? [Palette.own] + Palette.more : []
@@ -278,7 +290,7 @@ struct Palette {
 struct Ground: View {
   @Environment(\.palette) private var outer
   var palette: Palette?
-  var stars = false
+  var fade = false
 
   // Farbverlauf mit 165 Grad wie am Computer, von oben links leicht schraeg nach unten rechts.
   nonisolated static func line(_ size: CGSize) -> (from: UnitPoint, to: UnitPoint) {
@@ -290,7 +302,7 @@ struct Ground: View {
 
   var body: some View {
     let p = palette ?? outer
-    if stars, let end = p.fadePair {
+    if fade, let end = p.fadePair {
       GeometryReader { g in
         let way = Ground.line(g.size)
         LinearGradient(stops: [.init(color: p.bg, location: 0.08), .init(color: end.color, location: 1)], startPoint: way.from, endPoint: way.to)

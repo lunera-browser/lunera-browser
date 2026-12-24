@@ -1,6 +1,6 @@
 """Erzeugt Lunera/IconData.swift und das App-Symbol aus den Symbolen des Desktop-Browsers (nur lesen).
 Die Zeichen der Spaces stehen hier in SPACES.
-Aufruf: python tools/symbole.py <Ordner icons> [Vorschau.png]"""
+Aufruf: python tools/symbole.py <Ordner icons> [Vorschau.png], nur das App-Symbol: python tools/symbole.py --symbol"""
 import math, re, sys, pathlib
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw
@@ -119,7 +119,7 @@ def shapes(svg):
 
 def fmt(sh): return "|".join(f + " " + " ".join(c[0] + "".join(" " + f"{v:.2f}".rstrip("0").rstrip(".") for v in c[1:]) for c in p) for f, p in sh)
 
-def flat(p):
+def flat(p, steps=12):
     lines, cur = [], []
     for c in p:
         if c[0] == "M": cur = [c[1:]]; lines.append(cur)
@@ -127,17 +127,25 @@ def flat(p):
         elif c[0] == "Z": cur.append(cur[0])
         else:
             a = cur[-1]
-            for k in range(1, 13):
-                t = k / 12; w = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3)
+            for k in range(1, steps + 1):
+                t = k / steps; w = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3)
                 pts = (a, c[1:3], c[3:5], c[5:7]); cur.append(tuple(sum(w[q] * pts[q][z] for q in range(4)) for z in (0, 1)))
     return lines
 
-def stroke(d, p, k, ox, oy, w, col):
-    for l in flat(p):
+def stroke(d, p, k, ox, oy, w, col, steps=12):
+    for l in flat(p, steps):
         q = [(x * k + ox, y * k + oy) for x, y in l]; d.line(q, fill=col, width=round(w), joint="curve")
         for x, y in q: d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=col)
 
+def icon():
+    n = 4096; im = Image.new("RGB", (n, n), "#1C59D6"); s = n / 100
+    # Viele kurze Stuecke, sonst sieht man im grossen Symbol Ecken im Bogen.
+    stroke(ImageDraw.Draw(im), path("M30,15 V48 A34,34 0 0 0 64,82 H84"), s * .72, n * .14, n * .14, 17 * s * .72, "#FFFFFF", 240)
+    p = ROOT / "Lunera/Assets.xcassets/AppIcon.appiconset"; p.mkdir(parents=True, exist_ok=True)
+    im.resize((1024, 1024), Image.LANCZOS).save(p / "icon.png")
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--symbol": icon(); sys.exit()
     src = pathlib.Path(sys.argv[1])
     icons = {n: shapes((src / f"{n}.svg").read_text("utf8")) for n in NAMES}
     icons |= {n: shapes(f'<svg viewBox="0 0 24 24">{b}</svg>') for n, b in EXTRA.items()}
@@ -152,8 +160,5 @@ if __name__ == "__main__":
         for f, p in sh: stroke(d, p, 2.5, x, y, 4.4, "#e6eaed")
         d.text((x, y + 68), n, fill="#97a3ad")
     if len(sys.argv) > 2: sheet.save(sys.argv[2])
-    n = 4096; im = Image.new("RGB", (n, n), "#14181B"); s = n / 100
-    stroke(ImageDraw.Draw(im), path("M30,15 V48 A34,34 0 0 0 64,82 H84"), s * .72, n * .14, n * .14, 17 * s * .72, "#B9C3CA")
-    p = ROOT / "Lunera/Assets.xcassets/AppIcon.appiconset"; p.mkdir(parents=True, exist_ok=True)
-    im.resize((1024, 1024), Image.LANCZOS).save(p / "icon.png")
+    icon()
     print(len(icons), "Symbole,", len(space), "Space-Symbole")

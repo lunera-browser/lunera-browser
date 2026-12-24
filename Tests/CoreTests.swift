@@ -471,7 +471,69 @@ final class CoreTests: XCTestCase {
     XCTAssertEqual(Address.title(nil, URL(string: "http://localhost:8080/")), "localhost:8080")
   }
 
-  // Wellen: auf dem iPad statt der Streifen, Namen der Kacheln bleiben auch ueber allen vier Flaechen lesbar.
+  // Streifen sind nur bei neuen Installationen die Vorgabe, eine eigene Wahl bleibt.
+  func testHintergrundWahl() {
+    XCTAssertEqual(Backdrop.allCases, [.stripes, .stars, .waves, .plain])
+    let name = "lunera-test-\(UUID().uuidString)", d = UserDefaults(suiteName: name)!
+    defer { d.removePersistentDomain(forName: name) }
+    XCTAssertEqual(Settings(store: d).backdrop, .stars)
+    XCTAssertEqual(Settings(store: d, fresh: true).backdrop, .stars, "Ein schon gemerkter Hintergrund aendert sich")
+    d.removePersistentDomain(forName: name)
+    XCTAssertEqual(Settings(store: d, fresh: true).backdrop, .stripes)
+    XCTAssertEqual(Settings(store: d).backdrop, .stripes)
+    for b in Backdrop.allCases {
+      Settings(store: d).backdrop = b
+      XCTAssertEqual(Settings(store: d, fresh: true).backdrop, b)
+    }
+  }
+
+  // Der Bogen steht rechts ueber der Leiste, die Kacheln sind ganze Pixel, und Namen bleiben auf den kraeftigsten lesbar.
+  func testMosaik() throws {
+    XCTAssertEqual(PatternData.mosaic.count, 10)
+    for level in PatternData.mosaic {
+      let n = level.split(separator: " ").compactMap { Int($0) }
+      XCTAssertTrue(!n.isEmpty && n.count % 3 == 0)
+      for i in stride(from: 0, to: n.count - 2, by: 3) {
+        XCTAssertTrue((Mosaic.first..<Mosaic.columns).contains(n[i]) && (0..<86).contains(n[i + 1]) && (40...90).contains(n[i + 2]))
+      }
+    }
+    for (size, bar, scale) in [(CGSize(width: 402, height: 874), 122, 3), (CGSize(width: 320, height: 568), 100, 2), (CGSize(width: 874, height: 402), 94, 3),
+                               (CGSize(width: 1180, height: 820), nil, 2), (CGSize(width: 820, height: 1180), nil, 2)] as [(CGSize, CGFloat?, CGFloat)] {
+      let m = Mosaic(size: size, bar: bar, scale: scale), k = CGFloat(m.cell) / scale / 10
+      XCTAssertGreaterThan(m.cell, 0)
+      XCTAssertGreaterThan(m.origin.x, size.width * 0.15, "Bogen links abgeschnitten")
+      XCTAssertLessThan(m.origin.x + 300 * k, size.width, "Bogen rechts abgeschnitten")
+      if bar == nil { XCTAssertEqual(m.origin.y + 900 * k, size.height + 30 * k, accuracy: 1, "Bogen unten falsch") }
+      if let bar { XCTAssertEqual(m.origin.y + Mosaic.foot * k, size.height - bar - 8, accuracy: 1, "Bogen liegt hinter der Leiste") }
+    }
+    XCTAssertEqual(Mosaic(size: .zero, bar: 122, scale: 3).cell, 0)
+    let a = Mosaic.image(cell: 18, scale: 3)
+    XCTAssertTrue(a === Mosaic.image(cell: 18, scale: 3), "Das Bild wird jedes Mal neu gezeichnet")
+    XCTAssertEqual(a.cgImage?.width, 55 * 18)
+    XCTAssertEqual(a.cgImage?.height, 90 * 18)
+    for p in Tint.allCases.map({ Palette.of($0) }) + [Palette.privat] {
+      for dark in [false, true] {
+        let f = p.mosaic(dark: dark), t = p.textPair.value(dark: dark)
+        XCTAssertGreaterThanOrEqual(f, 0.5, "Mosaik kaum zu sehen")
+        for g in Palette.steps([p.bgPair, p.fadePair ?? p.bgPair]) {
+          XCTAssertGreaterThanOrEqual(t.contrast(Palette.mixed(g.value(dark: dark), p.accentPair.value(dark: dark), Mosaic.most * f)), 4.5)
+        }
+      }
+    }
+  }
+
+  func testSterne() {
+    for sky in [Stars.night, Stars.day] {
+      XCTAssertEqual(sky.map(\.edge), [820, 1270])
+      XCTAssertEqual(sky.map(\.dots.count), [330, 198])
+      XCTAssertEqual(sky[1].dots.filter { $0.kind >= 8 }.count, 24)
+      for l in sky {
+        XCTAssertTrue(l.dots.allSatisfy { (0...l.edge).contains($0.x) && (0...l.edge).contains($0.y) && $0.r > 0 && $0.alpha > 0 })
+      }
+    }
+  }
+
+  // Wellen: Namen der Kacheln bleiben auch ueber allen vier Flaechen lesbar.
   func testStartRows() {
     XCTAssertEqual(StartScreen.rows(0, 4), [0..<1])
     XCTAssertEqual(StartScreen.rows(3, 4), [0..<4])
@@ -481,12 +543,6 @@ final class CoreTests: XCTestCase {
   }
 
   func testWaves() {
-    XCTAssertEqual(Backdrop.read(nil, pad: true), .stars)
-    XCTAssertEqual(Backdrop.read("stripes", pad: true), .waves)
-    XCTAssertEqual(Backdrop.read("stars", pad: true), .stars)
-    XCTAssertEqual(Backdrop.read(nil, pad: false), .stars)
-    XCTAssertEqual(Backdrop.read("stripes", pad: false), .stripes)
-    XCTAssertEqual(Backdrop.read("waves", pad: false), .waves)
     for size in [CGSize(width: 1180, height: 820), CGSize(width: 820, height: 1180), CGSize(width: 402, height: 874), CGSize(width: 874, height: 402)] {
       for i in 0..<Waves.count {
         let r = Waves.path(i, in: size).boundingRect

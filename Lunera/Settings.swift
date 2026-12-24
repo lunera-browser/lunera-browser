@@ -100,12 +100,11 @@ enum BarLook: String, CaseIterable {
 }
 enum TabLook: String, CaseIterable { case list, images }
 enum Backdrop: String, CaseIterable {
-  case stripes, waves, stars, plain
+  case stripes, stars, waves, plain
 
-  // Auf dem iPad stehen die Wellen an der Stelle der Streifen.
-  static func read(_ saved: String?, pad: Bool) -> Backdrop {
-    let v = saved.flatMap(Backdrop.init(rawValue:)) ?? .stars
-    return pad && v == .stripes ? .waves : v
+  // Neu beginnt Lunera mit den Streifen. Wer es schon hat und nie gewaehlt hat, behaelt die Sterne.
+  static func read(_ saved: String?, fresh: Bool) -> Backdrop {
+    saved.flatMap(Backdrop.init(rawValue:)) ?? (fresh ? .stripes : .stars)
   }
 }
 
@@ -158,7 +157,9 @@ final class Settings: ObservableObject {
     let own = saved.isEmpty ? [first] : Array(saved)
     ownColors = own
     Palette.take(own)
-    backdrop = Backdrop.read(store.string(forKey: "backdrop"), pad: Pad.on)
+    let ground = Backdrop.read(store.string(forKey: "backdrop"), fresh: fresh)
+    backdrop = ground
+    store.set(ground.rawValue, forKey: "backdrop")
     lang = Lang(rawValue: store.string(forKey: "lang") ?? "") ?? .auto
     let search = Engine(rawValue: store.string(forKey: "engine") ?? "") ?? .duckduckgo
     engine = search

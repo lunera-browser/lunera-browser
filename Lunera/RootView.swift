@@ -129,7 +129,7 @@ struct RootView: View {
     let padMenu: PadMenu? = layout == .phone ? nil
       : PadMenu(open: $menuOpen, go: { n in next = n; atOnce { menuOpen = false } }, gone: menuGone)
     ZStack {
-      Ground(palette: p, stars: s.backdrop == .stars).ignoresSafeArea()
+      Ground(palette: p, fade: s.backdrop == .stripes || s.backdrop == .stars).ignoresSafeArea()
       if let tab = browser.current {
         TabScreen(tab: tab, layout: layout, side: sideWidth, panel: panelWidth, drip: drip, covered: open || (layout == .corner && searching), searching: searching,
                   search: { searching = true }, tabs: layout.header ? toggle : overview, menu: menu)
@@ -624,7 +624,12 @@ struct StartScreen: View {
       let hold = searching || typing
       let size = hold && still.holds(g.size, bottom) ? still.size : g.size
       ZStack {
-        if s.backdrop == .stars { Stars() } else if s.backdrop == .waves { Waves() }
+        switch s.backdrop {
+        case .stripes: Stripes(bar: bottom > 16 ? bottom : nil)
+        case .stars: Stars()
+        case .waves: Waves()
+        case .plain: Color.clear
+        }
         ScrollView {
           if phone { middle(size) } else { wide(size) }
         }
@@ -649,28 +654,30 @@ struct StartScreen: View {
     }
   }
 
-  // iPhone: Die Kacheln stehen in der Mitte, das Muster fuellt nur den Platz darunter und liegt nie hinter Namen.
+  // iPhone: Die Kacheln stehen in der Mitte.
   private func middle(_ size: CGSize) -> some View {
     let fit = size.width > size.height ? 6 : 4
     let room: CGFloat = max(200, min(620, size.width - 32))
     let cell: CGFloat = min(88, room / CGFloat(fit) - 4)
     return VStack(spacing: 0) {
-      // Kein Spacer: Der bekaeme erst Platz, wenn das Muster schon alles hat.
       Color.clear.frame(minHeight: max(size.height * 0.08, top == 0 ? 0 : top + 8))
       centered(fit, cell)
       if browser.isPrivate { secret.padding(.horizontal, 24).padding(.top, 16) }
       // Fester Abstand, damit stehen die Kacheln etwas ueber der Mitte.
       Color.clear.frame(height: 24)
-      if s.backdrop == .stripes { Stripes() } else { Color.clear }
+      Color.clear
     }
     .padding(.bottom, bottom)
     .frame(maxWidth: .infinity, minHeight: size.height)
   }
 
+  // Auf dem Mosaik braucht kleine Schrift die volle Textfarbe.
+  private var ink: Color { s.backdrop == .stripes ? p.text : p.text2 }
+
   private var secret: some View {
     Text(s.t("Verlauf, Cookies und Eingaben aus privaten Tabs werden beim Schließen gelöscht. Downloads und Lesezeichen bleiben.",
              "History, cookies and form entries from private tabs are deleted when you close them. Downloads and bookmarks stay."))
-      .typo(.body).foregroundStyle(p.text2).multilineTextAlignment(.center)
+      .typo(.body).foregroundStyle(ink).multilineTextAlignment(.center)
       .fixedSize(horizontal: false, vertical: true)
       .frame(maxWidth: 520)
   }
@@ -683,7 +690,6 @@ struct StartScreen: View {
     return VStack(spacing: 24) {
       centered(fit, cell, gap: 8)
       if browser.isPrivate { secret }
-      if s.backdrop == .stripes { Stripes().padding(.trailing, -16) }
     }
     .frame(maxWidth: room)
     .padding(.horizontal, 16)
@@ -728,7 +734,7 @@ struct StartScreen: View {
       content()
         .frame(width: side, height: side)
         .glass(RoundedRectangle(cornerRadius: Pad.on ? 16 : 10, style: .continuous), tint: p.field.opacity(GlassTint.tile(p)), fallback: p.field)
-      Text(name).typo(.meta).foregroundStyle(p.text2).lineLimit(1)
+      Text(name).typo(.meta).foregroundStyle(ink).lineLimit(1)
     }
     .padding(.vertical, 8)
     .frame(maxWidth: .infinity)

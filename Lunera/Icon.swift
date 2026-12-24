@@ -68,50 +68,76 @@ struct Icon: View {
   }
 }
 
+// Das Zeichen von Lunera, wie das App-Symbol.
 struct Curve: View {
-  @Environment(\.palette) private var p
   let size: CGFloat
 
   var body: some View {
-    Path { b in
-      let k = size / 100
-      b.move(to: CGPoint(x: 30 * k, y: 15 * k))
-      b.addLine(to: CGPoint(x: 30 * k, y: 48 * k))
-      b.addArc(center: CGPoint(x: 64 * k, y: 48 * k), radius: 34 * k, startAngle: .degrees(180), endAngle: .degrees(90), clockwise: true)
-      b.addLine(to: CGPoint(x: 84 * k, y: 82 * k))
-    }
-    .stroke(p.mark, style: StrokeStyle(lineWidth: 17 * size / 100, lineCap: .round, lineJoin: .round))
-    .frame(width: size, height: size)
-    .accessibilityHidden(true)
+    RoundedRectangle(cornerRadius: max(8, size * 0.22), style: .continuous)
+      .fill(RGBA(hex: 0x1C59D6).color)
+      .overlay {
+        Path { b in
+          let k = size * 0.72 / 100, o = size * 0.14
+          func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: o + x * k, y: o + y * k) }
+          b.move(to: at(30, 15))
+          b.addLine(to: at(30, 48))
+          b.addArc(center: at(64, 48), radius: 34 * k, startAngle: .degrees(180), endAngle: .degrees(90), clockwise: true)
+          b.addLine(to: at(84, 82))
+        }
+        .stroke(.white, style: StrokeStyle(lineWidth: 17 * size * 0.72 / 100, lineCap: .round, lineJoin: .round))
+      }
+      .frame(width: size, height: size)
+      .accessibilityHidden(true)
   }
 }
 
-// Feste Punkte, gleich verteilt wie in den anderen Fassungen.
+// Zwei Ebenen, jede wiederholt sich in ihrem eigenen Abstand. Die hellsten Sterne leuchten weich.
 struct Stars: View {
-  @Environment(\.palette) private var p
+  @Environment(\.colorScheme) private var scheme
 
-  private static let dots: [(x: Double, y: Double, r: Double)] = {
-    var n = 7
-    func next() -> Double {
-      n = n * 16807 % 2147483647
-      return Double(n) / 2147483647
+  struct Dot { let x, y, r: CGFloat, kind: Int, alpha: Double }
+  struct Layer { let edge: CGFloat, dots: [Dot] }
+
+  static let night = read(PatternData.night), day = read(PatternData.day)
+  private static let nightInk = [0xFFFFFF, 0xDBE7FF, 0xBCD3FF, 0xFFF0DC].map { RGBA(hex: $0).color }
+  private static let dayInk = [0x1D3F7D, 0x2B5299, 0x41619C].map { RGBA(hex: $0).color }
+  private static let nightGlow = [glow(0x8FBCFF, 0.42), glow(0xC4B8FF, 0.42)]
+  private static let dayGlow = [glow(0x3D78E0, 0.2), glow(0x6B7FE0, 0.2)]
+
+  private static func read(_ all: [(edge: Int, dots: String)]) -> [Layer] {
+    all.map { one in
+      let n = one.dots.split(separator: " ").compactMap { Int($0) }
+      let dots = stride(from: 0, to: n.count - 4, by: 5).map { i in
+        Dot(x: CGFloat(n[i]) / 10, y: CGFloat(n[i + 1]) / 10, r: CGFloat(n[i + 2]) / 100, kind: n[i + 3], alpha: Double(n[i + 4]) / 100)
+      }
+      return Layer(edge: CGFloat(one.edge), dots: dots)
     }
-    return (0..<70).map { _ in
-      let x = next(), y = next()
-      return (x: x, y: y, r: 0.6 + next() * 1.1)
-    }
-  }()
+  }
+
+  private static func glow(_ hex: UInt32, _ a: Double) -> Gradient {
+    let c = RGBA(hex: hex).color
+    return Gradient(stops: [.init(color: c.opacity(a), location: 0), .init(color: c.opacity(a * 0.5), location: 0.18),
+                            .init(color: c.opacity(a * 0.14), location: 0.5), .init(color: c.opacity(0), location: 1)])
+  }
 
   var body: some View {
-    GeometryReader { g in
-      let w = Double(g.size.width), h = Double(g.size.height)
-      Path { b in
-        for d in Stars.dots {
-          let x = d.x * w - d.r, y = d.y * h - d.r, q = d.r * 2
-          b.addEllipse(in: CGRect(x: x, y: y, width: q, height: q))
+    let dark = scheme == .dark
+    let sky = dark ? Stars.night : Stars.day, ink = dark ? Stars.nightInk : Stars.dayInk, glow = dark ? Stars.nightGlow : Stars.dayGlow
+    Canvas { c, size in
+      for layer in sky {
+        for d in layer.dots {
+          for x in stride(from: d.x - layer.edge, to: size.width + d.r, by: layer.edge) where x > -d.r {
+            for y in stride(from: d.y - layer.edge, to: size.height + d.r, by: layer.edge) where y > -d.r {
+              let spot = Path(ellipseIn: CGRect(x: x - d.r, y: y - d.r, width: d.r * 2, height: d.r * 2))
+              if d.kind >= 8 {
+                c.fill(spot, with: .radialGradient(glow[d.kind - 8], center: CGPoint(x: x, y: y), startRadius: 0, endRadius: d.r))
+              } else {
+                c.fill(spot, with: .color(ink[d.kind].opacity(d.alpha)))
+              }
+            }
+          }
         }
       }
-      .fill(p.mark.opacity(0.35))
     }
     .allowsHitTesting(false)
     .accessibilityHidden(true)
@@ -152,31 +178,73 @@ struct Waves: View {
   }
 }
 
+// Vier Bahnen aus kleinen Kacheln, unten rechts. Das Bild wird je Groesse einmal gezeichnet und dann behalten.
 struct Stripes: View {
   @Environment(\.palette) private var p
-  // Ohne festen Wert passt sich das Zeichen in die freie Flaeche ein.
-  var scale: CGFloat?
-  var offset = CGSize(width: 40, height: 30)
+  @Environment(\.colorScheme) private var scheme
+  @Environment(\.displayScale) private var scale
+  // So hoch steht unten die Leiste, ohne sie laeuft das Muster ueber den Rand hinaus.
+  var bar: CGFloat?
 
   var body: some View {
     GeometryReader { g in
-      let k = scale ?? min(900.0 / 1400, g.size.height / 538)
-      let ox = scale == nil ? g.size.width - 1420 * k : g.size.width + offset.width - 1400 * k
-      let oy = scale == nil ? g.size.height - 805 * k : g.size.height + offset.height - 900 * k
-      ForEach(0..<(scale == nil && g.size.height < 120 ? 0 : 4), id: \.self) { i in
-        Path { b in
-          let n = CGFloat(i)
-          func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: ox + x * k, y: oy + y * k) }
-          b.move(to: at(1040 - 42 * n, 420 - 48 * n))
-          b.addLine(to: at(1040 - 42 * n, 560))
-          b.addArc(center: at(1150, 560), radius: (110 + 42 * n) * k, startAngle: .degrees(180), endAngle: .degrees(90), clockwise: true)
-          b.addLine(to: at(1440, 670 + 42 * n))
-        }
-        .stroke(p.mark.opacity(0.1), style: StrokeStyle(lineWidth: 17 * k, lineCap: .round))
+      let m = Mosaic(size: g.size, bar: bar, scale: scale)
+      if m.cell > 0 {
+        Image(uiImage: Mosaic.image(cell: m.cell, scale: scale)).renderingMode(.template)
+          .foregroundStyle(p.accent)
+          .opacity(p.mosaic(dark: scheme == .dark))
+          .offset(x: m.origin.x, y: m.origin.y)
       }
     }
     .clipped()
     .allowsHitTesting(false)
     .accessibilityHidden(true)
+  }
+}
+
+struct Mosaic {
+  // Vorlage: 1400 auf 900 in Kacheln zu 10. Links von Spalte 85 ist sie leer.
+  static let first = 85, columns = 140, rows = 90, foot: CGFloat = 860
+  static let step = 0.034, most = 0.34
+
+  // Kante einer Kachel in Pixeln, immer ganz, damit alle gleich scharf sind.
+  let cell: Int
+  let origin: CGPoint
+
+  init(size: CGSize, bar: CGFloat?, scale: CGFloat) {
+    let room = size.height - (bar ?? 0)
+    let fit = min(1, size.width / 640, room / 760)
+    guard fit > 0, scale > 0 else { cell = 0; origin = .zero; return }
+    let c = max(4, Int((10 * fit * scale).rounded(.down))), k = CGFloat(c) / scale / 10
+    // Mit Leiste endet der Bogen knapp darueber.
+    let low: CGFloat = bar.map { size.height - $0 - 8 - Mosaic.foot * k } ?? (size.height - 870 * k)
+    func whole(_ v: CGFloat) -> CGFloat { (v * scale).rounded() / scale }
+    cell = c
+    origin = CGPoint(x: whole(size.width - (1360 - CGFloat(Mosaic.first * 10)) * k), y: whole(low))
+  }
+
+  @MainActor private static var kept: (cell: Int, scale: CGFloat, image: UIImage)?
+
+  @MainActor static func image(cell: Int, scale: CGFloat) -> UIImage {
+    if let k = kept, k.cell == cell, k.scale == scale { return k.image }
+    let f = UIGraphicsImageRendererFormat()
+    f.scale = scale
+    f.opaque = false
+    f.preferredRange = .standard
+    let size = CGSize(width: CGFloat((columns - first) * cell) / scale, height: CGFloat(rows * cell) / scale)
+    let image = UIGraphicsImageRenderer(size: size, format: f).image { r in
+      let c = r.cgContext
+      c.scaleBy(x: 1 / scale, y: 1 / scale)
+      for (i, level) in PatternData.mosaic.enumerated() {
+        let n = level.split(separator: " ").compactMap { Int($0) }
+        c.setFillColor(UIColor(white: 0, alpha: CGFloat(Double(i + 1) * step)).cgColor)
+        c.fill(stride(from: 0, to: n.count - 2, by: 3).map { j -> CGRect in
+          let side = max(1, Int((Double(n[j + 2] * cell) / 100).rounded())), gap = (cell - side) / 2
+          return CGRect(x: (n[j] - first) * cell + gap, y: n[j + 1] * cell + gap, width: side, height: side)
+        })
+      }
+    }
+    kept = (cell, scale, image)
+    return image
   }
 }
