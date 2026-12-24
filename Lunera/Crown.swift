@@ -84,7 +84,7 @@ final class Crown {
     // In den leeren Rest laesst sich auch nicht scrollen.
     guard #available(iOS 26.0, *), GlassMode.on, !typing, let w = web else { return }
     let spare: CGFloat = bare.map { scroll.contentSize.height - $0 } ?? 0
-    let low: CGFloat = w.obscuredContentInsets.bottom - spare
+    let low: CGFloat = ((w as? PageView)?.spare ?? w.obscuredContentInsets.bottom) - spare
     if abs(scroll.contentInset.bottom - low) > 0.5 { scroll.contentInset.bottom = low }
   }
 

@@ -353,6 +353,43 @@ struct TabsMark: View {
   }
 }
 
+// cover: Die Seite sieht selbst eine sichere Zone vor. Dann reicht sie bis zum Bildschirmrand, und die Leiste zaehlt als diese Zone.
+final class PageView: WKWebView {
+  var cover = false {
+    didSet {
+      guard cover != oldValue else { return }
+      told = nil
+      (superview as? WebHost.Container)?.fit()
+    }
+  }
+  private(set) var zone: CGFloat = 0
+  private var told: CGSize?
+
+  override var safeAreaInsets: UIEdgeInsets {
+    var e = super.safeAreaInsets
+    if zone > 0 { e.bottom = zone }
+    return e
+  }
+
+  func reserve(_ height: CGFloat) {
+    if height != zone {
+      zone = height
+      safeAreaInsetsDidChange()
+    }
+    let now = CGSize(width: zone, height: bounds.height)
+    guard cover, now != told else { return }
+    told = now
+    PageWatcher.tell(self, zone: zone, height: bounds.height)
+  }
+
+  // Lange Seiten lassen sich bis ueber die Leiste schieben. Passt die Seite genau, bleibt sie stehen.
+  @available(iOS 26.0, *)
+  var spare: CGFloat {
+    guard zone > 0 else { return obscuredContentInsets.bottom }
+    return scrollView.contentSize.height > bounds.height + 1 ? zone : 0
+  }
+}
+
 // Alle wachen Seiten bleiben in einer Flaeche, sichtbar ist nur die gewaehlte.
 struct WebHost: UIViewRepresentable {
   let view: WKWebView?
@@ -390,19 +427,26 @@ struct WebHost: UIViewRepresentable {
         }
       }
       guard #available(iOS 26.0, *), GlassMode.on, let web, let window else { return }
-      let edges = UIEdgeInsets(top: top, left: 0, bottom: bar > 0 ? bar + window.safeAreaInsets.bottom : 0, right: 0)
+      let page = web as? PageView
+      let low: CGFloat = bar > 0 ? bar + window.safeAreaInsets.bottom : 0
+      let full = page?.cover == true && low > 0
+      let edges = UIEdgeInsets(top: top, left: 0, bottom: full ? 0 : low, right: 0)
+      page?.reserve(full ? low : 0)
       // Die Leiste ist immer gleich hoch. So ist eine Seite mit 100vh genau so hoch wie der freie Platz, ihr Fuss liegt nicht dahinter.
       if web.bounds.height > edges.top + edges.bottom + 60, web.bounds.width > 60,
          web.minimumViewportInset != edges || web.maximumViewportInset != edges {
         web.setMinimumViewportInset(edges, maximumViewportInset: edges)
       }
       let old = web.obscuredContentInsets
-      guard old != edges else { return }
+      // Eine Seite mit voller Hoehe kann auch als erstes hierher kommen. Dann stimmen die Raender schon, nur iOS darf nichts dazurechnen.
+      let loose = full && web.scrollView.contentInsetAdjustmentBehavior != .never
+      guard old != edges || loose else { return }
       let scroll = web.scrollView, start = scroll.contentOffset.y <= 1 - old.top
-      web.scrollView.contentInsetAdjustmentBehavior = edges == .zero ? .automatic : .never
+      web.scrollView.contentInsetAdjustmentBehavior = edges == .zero && !full ? .automatic : .never
       web.scrollView.contentInset = edges
-      web.scrollView.verticalScrollIndicatorInsets = edges
+      web.scrollView.verticalScrollIndicatorInsets = UIEdgeInsets(top: top, left: 0, bottom: low, right: 0)
       web.obscuredContentInsets = edges
+      if let page { page.scrollView.contentInset.bottom = page.spare }
       // Wer ganz oben war, bleibt ganz oben, sonst laege der Anfang unter dem Feld.
       if Pad.on, start, old.top != edges.top { scroll.contentOffset.y = -edges.top }
     }

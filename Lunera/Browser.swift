@@ -578,9 +578,74 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       };
       return seen(body) && low >= edge - 2 ? low : -1;
     };
+    // Seiten mit viewport-fit=cover reichen bis zum Bildschirmrand, die Leiste ist ihre sichere Zone.
+    // Liegt trotzdem etwas Bedienbares oder Text laenger dahinter, meldet es die Seite und bekommt wieder die normale Hoehe.
+    let said = null, zone = 0, full = 0, bad = 0, born = 0;
+    globalThis.luneraZone = (z, h) => { zone = z; full = h; bad = 0; born = Date.now(); ride(); };
+    const wants = () => {
+      const m = document.querySelectorAll('meta[name="viewport" i]');
+      return m.length > 0 && /viewport-fit\\s*=\\s*cover/i.test(m[m.length - 1].content);
+    };
+    const hit = (x, y) => {
+      let e = document.elementFromPoint(x, y);
+      while (e && e.shadowRoot) {
+        const n = e.shadowRoot.elementFromPoint(x, y);
+        if (!n || n === e) break;
+        e = n;
+      }
+      return e;
+    };
+    const stuck = (e, x, top) => {
+      const tool = e.closest('input,textarea,select,button,a[href],label,summary,iframe,video,audio,[role=button],[role=link],[role=textbox],[role=tab],[onclick],[contenteditable]:not([contenteditable=false])')
+        || (e.tagName.includes('-') && !e.shadowRoot);
+      const words = () => [...e.childNodes].some(t => {
+        if (t.nodeType !== 3 || !t.data.trim()) return false;
+        const r = document.createRange();
+        r.selectNodeContents(t);
+        return [...r.getClientRects()].some(b => b.bottom > top && b.top < innerHeight && b.left <= x + 16 && b.right >= x - 16);
+      });
+      if (!tool && !words()) return false;
+      for (let n = e; n && n !== document.documentElement; n = n.parentElement || (n.getRootNode().host || null)) {
+        const c = getComputedStyle(n);
+        // Was sich noch hochschieben laesst, ist erreichbar.
+        if (n !== document.body && /auto|scroll/.test(c.overflowY) && n.scrollHeight - n.clientHeight - n.scrollTop > 2) return false;
+        if (c.position === 'fixed' || c.position === 'sticky') return true;
+      }
+      return document.scrollingElement.scrollHeight <= innerHeight + 2;
+    };
+    const tight = () => {
+      const f = document.activeElement;
+      // Beim Tippen rueckt iOS die Seite selbst zurecht.
+      if (f && f.matches('input,textarea,[contenteditable]:not([contenteditable=false])')) return false;
+      if (Math.abs(innerHeight - full) > 3) {
+        until = Math.max(until, Date.now() + 300);
+        return Date.now() - born > 1500;
+      }
+      const top = innerHeight - zone + 6;
+      for (let y = top; y < innerHeight - 2; y += 14) for (let x = 8; x < innerWidth; x += 16) {
+        const e = hit(x, y);
+        if (e && stuck(e, x, top)) return true;
+      }
+      return false;
+    };
+    const fits = () => {
+      const w = wants();
+      if (w !== said) {
+        said = w;
+        webkit.messageHandlers.lunera.postMessage({ cover: w });
+      }
+      if (!zone) return;
+      if (!tight()) { bad = 0; return; }
+      const now = Date.now();
+      if (!bad) bad = now;
+      if (now - bad < 450) { until = Math.max(until, now + 300); return; }
+      zone = 0;
+      webkit.messageHandlers.lunera.postMessage({ tight: true });
+    };
     const check = () => {
       timer = 0;
       seen = Date.now();
+      fits();
       if (innerHeight > 20) {
         const foot = row(innerHeight - 3), end = kept = rest(), now = row(1).all + '/' + foot.all + '/' + end;
         if (now !== key) {
@@ -596,7 +661,10 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     new MutationObserver(kick).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open', 'data-theme', 'data-mode', 'data-color-mode', 'data-color-scheme', 'data-bs-theme'] });
     for (const n of ['load', 'transitionrun', 'transitionend', 'animationstart', 'animationend']) document.addEventListener(n, ride, { capture: true, passive: true });
     for (const n of ['load', 'pageshow', 'popstate', 'resize']) addEventListener(n, ride, { passive: true });
-    addEventListener('scroll', () => { if (kept > 0) kick(); }, { passive: true });
+    document.addEventListener('scroll', () => { if (kept > 0 || zone) kick(); }, { capture: true, passive: true });
+    document.addEventListener('touchend', ride, { capture: true, passive: true });
+    document.addEventListener('focusout', () => { born = Date.now(); ride(); }, true);
+    addEventListener('pageshow', e => { if (e.persisted) { key = ''; said = null; zone = 0; ride(); } });
     ride();
   })();
   """
@@ -611,6 +679,11 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
   func install(on c: WKUserContentController) {
     c.add(self, contentWorld: PageWatcher.world, name: "lunera")
     scripts(on: c)
+  }
+
+  // Hoehe der Leiste und der ganzen Flaeche, damit die Seite nachsehen kann, ob dahinter etwas liegt.
+  static func tell(_ w: WKWebView, zone: CGFloat, height: CGFloat) {
+    w.evaluateJavaScript("globalThis.luneraZone && luneraZone(\(Double(zone)), \(Double(height)))", in: nil, in: world)
   }
 
   func resize(_ w: WKWebView) {
@@ -632,6 +705,8 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
           let tab = browser?.tabs.first(where: { $0.view === w }) else { return }
     if body["typed"] != nil { tab.typed = true }
     if message.frameInfo.isMainFrame, let c = body["painted"] as? String { tab.repainted(c, end: body["end"] as? Double) }
+    if message.frameInfo.isMainFrame, let on = body["cover"] as? Bool { tab.cover(on) }
+    if message.frameInfo.isMainFrame, body["tight"] != nil { tab.uncover() }
     if let i = body["image"] as? String { tab.touchedImage = i.count < 100_000 ? URL(string: i) : nil }
   }
 }

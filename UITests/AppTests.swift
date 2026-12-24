@@ -1111,12 +1111,12 @@ final class AppTests: XCTestCase {
   }
 
   // Festes Eingabefeld unten: ganz ueber der Leiste, bedienbar, ohne Kante darunter. Tastatur auf und zu, hoch und quer.
-  private func eingabe(_ look: String, pad: Bool) {
-    let tag = (pad ? "pad-" : "") + "eingabe-" + look
+  private func eingabe(_ look: String, pad: Bool, path: String = "/eingabe", full: Bool = false) {
+    let tag = (pad ? "pad-" : "") + path.dropFirst() + "-" + look
     let ways: [(String, UIDeviceOrientation)] = [("hoch", .portrait), ("quer", .landscapeLeft)]
     addTeardownBlock { await MainActor.run { XCUIDevice.shared.orientation = .portrait } }
     start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner", "LUNERA_LOOK": look])
-    type(base + "/eingabe")
+    type(base + path)
     need(text("Eingabeprobe"), 60)
     let input = app.webViews.textFields.firstMatch
     var typed = ""
@@ -1129,10 +1129,18 @@ final class AppTests: XCTestCase {
       XCTAssertLessThanOrEqual(apart(c), 0.06, "Kante unter der Seite, \(what)")
       XCTAssertLessThanOrEqual(need(input).frame.maxY, need(app.buttons["adressfeld"]).frame.minY - 18, "Eingabefeld liegt hinter der Leiste, \(what)")
       XCTAssertTrue(input.isHittable, "Eingabefeld nicht bedienbar, \(what)")
+      guard path.hasPrefix("/cover") else { return }
+      // Volle Hoehe: Die Seite kennt die Leiste als sichere Zone, und ihr roter Streifen liegt ganz unten.
+      let zone = Int(need(text("Zone ")).label.dropFirst(5)) ?? -1
+      let all = app.windows.firstMatch.frame
+      let foot = colours([CGPoint(x: pad ? 60 : all.midX, y: all.maxY - 6)])[0]
+      print("Ladezeit: \(path) \(what), Zone \(zone), ganz unten \(foot)")
+      if full { XCTAssertGreaterThan(zone, 50, "Seite kennt die Leiste nicht, \(what)") }
+      if full, pad { XCTAssertGreaterThan(foot[0] - foot[1], 0.5, "Seite reicht nicht bis zum Rand, \(what)") }
     }
     for (name, way) in ways {
       XCUIDevice.shared.orientation = way
-      Thread.sleep(forTimeInterval: 2)
+      Thread.sleep(forTimeInterval: path == "/cover-ohne" ? 4 : 2)
       smooth(name)
       shot(tag + "-" + name)
       input.tap()
@@ -1150,6 +1158,17 @@ final class AppTests: XCTestCase {
 
   func testEingabe() { eingabe("light", pad: false) }
   func testEingabeDunkel() { eingabe("dark", pad: false) }
+  func testCover() { eingabe("light", pad: false, path: "/cover", full: true) }
+  func testCoverDunkel() { eingabe("dark", pad: false, path: "/cover", full: true) }
+  func testCoverOhne() { eingabe("light", pad: false, path: "/cover-ohne") }
+  func testPadCover() throws {
+    try onPad(.portrait)
+    eingabe("light", pad: true, path: "/cover", full: true)
+  }
+  func testPadCoverOhne() throws {
+    try onPad(.portrait)
+    eingabe("dark", pad: true, path: "/cover-ohne")
+  }
   func testPadEingabe() throws {
     try onPad(.portrait)
     eingabe("light", pad: true)

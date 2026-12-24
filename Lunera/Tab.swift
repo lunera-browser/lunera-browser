@@ -45,6 +45,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private var interaction: Any?
   private var watchers: [AnyCancellable] = []
   private var crown: Crown?
+  // Websites, die volle Hoehe wollen, aber etwas hinter der Leiste liegen lassen.
+  private var tight: Set<String> = []
   let dusk = Dusk()
   private var pending: URL?
   unowned let browser: Browser
@@ -70,7 +72,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     crown?.look()
     dusk.look()
     guard view == nil, let url else { return }
-    let w = attach(WKWebView(frame: .zero, configuration: browser.makeConfiguration(for: space)))
+    let w = attach(PageView(frame: .zero, configuration: browser.makeConfiguration(for: space)))
     if let interaction {
       w.interactionState = interaction
       self.interaction = nil
@@ -83,7 +85,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     lastUsed = Date()
     url = Tab.blank
     if isPrivate { browser.separate(configuration) }
-    return attach(WKWebView(frame: .zero, configuration: configuration))
+    return attach(PageView(frame: .zero, configuration: configuration))
   }
 
   private func attach(_ w: WKWebView) -> WKWebView {
@@ -119,6 +121,17 @@ final class Tab: NSObject, ObservableObject, Identifiable {
       w.publisher(for: \.url).dropFirst().sink { [weak self] in self?.moved(to: $0) },
     ]
     return w
+  }
+
+  func cover(_ on: Bool) {
+    guard let page = view as? PageView else { return }
+    page.cover = on && !tight.contains(page.url?.host ?? "")
+  }
+
+  func uncover() {
+    guard let page = view as? PageView else { return }
+    tight.insert(page.url?.host ?? "")
+    page.cover = false
   }
 
   func repainted(_ foot: String?, end: Double?) { crown?.follow(foot, end: end) }
@@ -321,6 +334,7 @@ extension Tab: WKNavigationDelegate {
     Marks.add("Inhalt da")
     typed = false
     certificates = [:]
+    (w as? PageView)?.cover = false
     crown?.begin(w.url)
     dusk.begin()
     guard let u = w.url else { return }
