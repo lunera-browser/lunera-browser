@@ -345,10 +345,15 @@ struct Ride: ViewModifier {
             .transaction { if drip.start != nil { $0.animation = nil } }
         }
         .allowsHitTesting(!closing)
-        // Der Knopf wechselt zwischen Leiste und Feld. Wer noch einmal auf dieselbe Stelle tippt, trifft ihn trotzdem.
-        if drip.start != nil, !s.topWide {
-          spot(x: rest.field.minX - 44, y: 3)
-          spot(x: Side.gap + 10, y: Side.gap + Side.head(size, full: false) + 7)
+        // Der Knopf wechselt zwischen Leiste und Feld. Wer gleich noch einmal auf dieselbe Stelle tippt, trifft ihn trotzdem.
+        TimelineView(.animation(minimumInterval: nil, paused: drip.start == nil)) { now in
+          ZStack(alignment: .topLeading) {
+            Color.clear.allowsHitTesting(false)
+            if !s.topWide, drip.again(now.date) {
+              spot(x: rest.field.minX - 44, y: 3)
+              spot(x: Side.gap + 10, y: Side.gap + Side.head(size, full: false) + 7)
+            }
+          }
         }
       }
     }
@@ -423,6 +428,12 @@ struct Drip: Equatable {
   // Umgekehrt: Stelle in der alten Bewegung und Zeitpunkt.
   var old = 0.0
   var turned: Date?
+
+  // So lange zaehlt ein weiteres Tippen auf die alte Stelle des Knopfs noch, danach gehoert sie der Seite.
+  func again(_ now: Date) -> Bool {
+    guard let tapped = turned ?? start else { return false }
+    return now.timeIntervalSince(tapped) < 0.3
+  }
 
   func drop(_ now: Date, closing: Bool, panel: CGRect?, field: CGRect, knob: CGFloat?) -> Drop {
     let z: Double = start.map { now.timeIntervalSince($0) * Drop.pace } ?? Drop.time

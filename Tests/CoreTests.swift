@@ -189,6 +189,11 @@ final class CoreTests: XCTestCase {
     }
     XCTAssertEqual(Drop.at(2, closing: false, panel: panel, field: field).show, 1)
     XCTAssertEqual(Drop.at(2, closing: true, panel: panel, field: field).grip, 1)
+    let tap = Date(timeIntervalSinceReferenceDate: 1000)
+    XCTAssertTrue(Drip(start: tap).again(tap.addingTimeInterval(0.2)))
+    XCTAssertFalse(Drip(start: tap).again(tap.addingTimeInterval(0.4)))
+    XCTAssertTrue(Drip(start: tap.addingTimeInterval(-0.5), old: 0.3, turned: tap).again(tap.addingTimeInterval(0.2)))
+    XCTAssertFalse(Drip().again(tap))
     XCTAssertEqual(Drop.turn(1.19, closing: true), 0)
     XCTAssertEqual(Drop.turn(1.19, closing: false), 0)
   }
