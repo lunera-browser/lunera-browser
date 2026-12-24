@@ -338,6 +338,8 @@ class Szenen(alltag.Alltag):
         def act():
             for i in (0, 1, 2, 0):
                 self.page("const e = document.querySelectorAll('[data-item]')[%d]; e?.click(); document.activeElement?.blur(); return !!e;" % i)
+                # Die Filmuhr sieht nur die Oberflaeche: nach jedem Klick in der Seite ein neues Foto verlangen
+                self.m.ruhig = 0
                 time.sleep(1.6)
         self.film("vault-wechsel", 8, act, VAULT_KASTEN, 3, self.eintrag)
 
