@@ -287,7 +287,7 @@ function apply(m, fromCache = false) {
   renderRemote(m.private ? null : m.remoteTabs);
   const old = document.querySelector('.private-note');
   if (old) old.remove();
-  if (m.private) $('.nt-bottom').append(el('div', 'private-note', m.privateText || tr('Privates Surfen: Verlauf, Cookies und Eingaben werden nach dem Schließen des Fensters gelöscht. Downloads und Lesezeichen bleiben.')));
+  if (m.private) $('.nt-bottom').append(el('div', 'private-note', m.privateText || tr('Verlauf und Anmeldungen aus privaten Fenstern werden beim Schließen verworfen.')));
 }
 
 // ---------------------------------------------------------------- Vorschläge unter dem Suchfeld

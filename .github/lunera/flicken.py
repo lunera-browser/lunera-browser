@@ -20,6 +20,24 @@ def lesen(ja):
     return files
 
 
+def werte(alt, neu):
+    """Standardwerte lumen.* und lunera.* aus der Quelle in die gepackte firefox.js. Alles andere bleibt, die Datei laeuft durch die Vorverarbeitung."""
+    muster = re.compile(r'^pref\("((?:lumen|lunera)\.[^"]+)",.*$', re.M)
+    q, z = {}, {}
+    for d, t in ((q, neu), (z, alt)):
+        for m in muster.finditer(t):
+            d.setdefault(m[1], []).append(m[0].rstrip())
+    weg = sorted(k for k in z if k not in q)
+    zahl = sorted(k for k in z if k in q and len(q[k]) != len(z[k]) and set(q[k]) != set(z[k]))
+    if weg or zahl or not z:
+        sys.exit("Nichts geschrieben. Standardwerte passen nicht: weg %s, andere Zahl %s, in der App %d" % (weg, zahl, len(z)))
+    gleich = {k: iter(q[k]) for k in z if len(q[k]) == len(z[k])}
+    t = muster.sub(lambda m: next(gleich[m[1]]) if m[1] in gleich else m[0], alt)
+    dazu = [l for k in q if k not in z for l in q[k]]
+    print("Standardwerte geaendert:", [l for k in gleich for a, l in zip(z[k], q[k]) if a != l], "neu:", dazu)
+    return t.rstrip("\n") + "\n" + "".join(l + "\n" for l in dazu)
+
+
 def schreiben(ja, files):
     with zipfile.ZipFile(ja, "w", zipfile.ZIP_STORED) as z:
         for name, data in files.items():
@@ -64,11 +82,30 @@ haupt = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(ja))), "omn
 oben = {}
 if len(sys.argv) > 3:
     nur = open(sys.argv[3], encoding="utf-8").read().split()
+    MARKE, WERTE, PREFS = "browser/branding/lumen/", "browser/app/profile/firefox.js", "defaults/preferences/firefox.js"
+    mn = open(os.path.join(src, MARKE + "content/jar.mn"), encoding="utf-8").read()
+    for z, q in re.findall(r"^ +content/branding/(\S+)(?: +\((\S+)\))?", mn, re.M):
+        pairs.append((os.path.normpath(os.path.join(src, MARKE + "content", q or z)), C[:-8] + "branding/" + z))
+    # Bilder aus browser/base, z. B. logos/fxa-logo.svg
+    for z, q in re.findall(r"^ +content/browser/(\S+\.(?:svg|png)) +\((content/[^*\s)]+)\)", open(os.path.join(src, "browser/base/jar.mn"), encoding="utf-8").read(), re.M):
+        if C + z in files:
+            pairs.append((os.path.join(src, "browser/base", q), C + z))
+    # Zeichen und Bilder, die das Theme einzeln nennt, z. B. lumen-mark.svg
+    for z, q in re.findall(r"^ +skin/classic/browser/(\S*[^/\s]) +\(\.\./shared/(lumen/[^*\s)]+)\)", open(os.path.join(src, "browser/themes/shared/jar.inc.mn"), encoding="utf-8").read(), re.M):
+        pairs.append((os.path.join(src, "browser/themes/shared", q), "chrome/browser/skin/classic/browser/" + z))
+    schon = {os.path.normcase(os.path.abspath(p)) for p, n in pairs}
+    pairs += [(os.path.join(base, f), C + f) for f in os.listdir(base) if C + f in files and os.path.normcase(os.path.abspath(os.path.join(base, f))) not in schon]
     pairs = [(p, n) for p, n in pairs if os.path.relpath(p, src).replace(os.sep, "/") in nur]
     kern = lesen(haupt)
     ziel = lambda n: next((z for z in ("moz-src/" + n, n.replace("toolkit/components/extensions/", "chrome/toolkit/content/extensions/", 1)) if z in kern), None)
     oben = {n: open(os.path.join(src, n), "rb").read() for n in nur if ziel(n) and os.path.isfile(os.path.join(src, n))}
     da = set(oben) | {os.path.relpath(p, src).replace(os.sep, "/") for p, n in pairs if n in files}
+    # Symbole fuer Finder, Dock und DMG setzt universal.sh ein, der Rest dieser Bilder gehoert nur zu Windows und Linux
+    da |= {n for n in nur if n.startswith(MARKE) and n.rsplit(".", 1)[-1] in ("icns", "car", "ico", "bmp", "png", "jpg")}
+    # Der Ordner altui wird als Ganzes gepackt, dort duerfen Dateien dazukommen
+    da |= {n for n in nur if n.startswith("browser/themes/shared/lumen/altui/") and os.path.isfile(os.path.join(src, n))}
+    if WERTE in nur and PREFS in files:
+        da.add(WERTE)
     # Neue Lunera-Dateien aus browser/base duerfen dazukommen, wenn die Packliste sie nennt; fehlt danach eine genannte, wird nichts geschrieben
     if "browser/base/jar.mn" in nur:
         liste = dict((z, q) for z, q in re.findall(r"^ +content/browser/(\S+) +\(content/(\S+)\)", open(os.path.join(src, "browser/base/jar.mn"), encoding="utf-8").read(), re.M) if re.match("lumen|lunera", z, re.I) and not z.endswith("/"))
@@ -81,6 +118,8 @@ if len(sys.argv) > 3:
     if not nur or set(nur) - da or roh:
         sys.exit("Nichts geschrieben. Nicht austauschbar: %s, mit Vorverarbeitung: %s" % (sorted(set(nur) - da), roh))
 assert "modules/SharingUtils.sys.mjs" in files and "modules/BrowserGlue.sys.mjs" in files
+if len(sys.argv) > 3 and WERTE in nur:
+    files[PREFS] = werte(files[PREFS].decode(), open(os.path.join(src, WERTE), encoding="utf-8").read()).encode()
 new = changed = 0
 for p, name in pairs:
     data = open(p, "rb").read()

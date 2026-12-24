@@ -21,8 +21,6 @@ document.documentElement.classList.add("lumen-settings-only");
 
 // Gruppen in der Navigation. Unter Design und Startseite steht nur der Hinweis auf den Space.
 const GROUPS = { "Design": "Aussehen und Start", "Sicherheit und Datenschutz": "Schutz", "Tabs": "Browser" };
-// Farbtoene der alten Seite (TINTS in browser.js), fuer die Akzentlinie in der Mini-Vorschau
-const TINT_HS = { sturm: [210, 20], ruhe: [70, 12], nacht: [232, 20], grau: [0, 0], schiefer: [215, 12], ozean: [200, 22], salbei: [140, 10], wald: [155, 18], sand: [38, 22], terrakotta: [15, 24], pflaume: [300, 10] };
 
 // Die Oberflaeche wird nach dem Zeichnen uebersetzt: Bereiche unter dem deutschen und dem uebersetzten Namen finden
 const both = map => {
@@ -92,12 +90,6 @@ function decorate() {
       p.textContent = text;
       h.after(p);
     }
-  }
-  const light = document.documentElement.dataset.theme === "light";
-  for (const card of document.querySelectorAll(".tint-card")) {
-    const hs = card.dataset.k === "ruhe" && !light ? [168, 13] : TINT_HS[card.dataset.k];
-    const acc = hs ? `hsl(${hs[0]} ${Math.min(hs[1] * 2.4, 46)}% ${light ? 32 : 74}%)` : "var(--text-2)";
-    if (card.style.getPropertyValue("--tc-acc") !== acc) card.style.setProperty("--tc-acc", acc);
   }
 }
 decorate();

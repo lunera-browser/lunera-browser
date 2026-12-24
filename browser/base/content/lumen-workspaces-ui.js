@@ -110,7 +110,7 @@ var gLumenSpaces = {
     ],
     delKeep: ["Tabs behalten", "Keep tabs"],
     delClose: ["Tabs schließen", "Close tabs"],
-    limit: ["Mehr als 100 Spaces sind nicht möglich.", "You can have up to 100 spaces."],
+    limit: ["Mehr als 20 Spaces sind nicht möglich.", "You can have up to 20 spaces."],
     siteAlways: ["Diese Website immer in diesem Space öffnen", "Always open this website in this space"],
     sites: ["Websites, die immer hier öffnen", "Websites that always open here"],
     siteRemove: ["{site} entfernen", "Remove {site}"],
@@ -174,10 +174,11 @@ var gLumenSpaces = {
     return { id: "privat", name: "", icon: "🏠", color: "", profile: null };
   },
 
-  MAX: 100,
+  // Nur fuer neue Spaces. Wer schon mehr hat, behaelt sie alle.
+  MAX: 20,
 
   saveList(list) {
-    Services.prefs.setStringPref(this.PREF_LIST, JSON.stringify(list.slice(0, this.MAX)));
+    Services.prefs.setStringPref(this.PREF_LIST, JSON.stringify(list));
   },
 
   find(id) {
@@ -1550,6 +1551,9 @@ var gLumenSpaces = {
     window.addEventListener("SSWindowRestored", () => {
       this._restoring = false;
       this._current = "";
+      if (BrowserWindowTracker.getTopWindow() == window) {
+        gLuneraSpaceSettings.sync();
+      }
       this.apply();
     });
     gBrowser.addTabsProgressListener({

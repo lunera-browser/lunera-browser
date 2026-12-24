@@ -95,12 +95,12 @@
 }
 
 .lumen-account-name {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .lumen-account-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--lumen-text-2);
 }
 
@@ -160,7 +160,7 @@
 
 #lumen-account-panel {
   --panel-padding: 0;
-  --panel-border-radius: 16px;
+  --panel-border-radius: 14px;
   --panel-background: var(--lumen-surface-strong);
   --panel-color: var(--lumen-text);
   --panel-border-color: var(--lumen-edge);
@@ -173,10 +173,10 @@
   width: 288px;
   padding: 6px;
   box-sizing: border-box;
-  border-radius: 16px;
+  border-radius: 14px;
   background-color: var(--lumen-surface-strong);
   color: var(--lumen-text);
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .lumen-acc-head {
@@ -233,7 +233,7 @@
 
 .lumen-acc-initial {
   font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
 }
 
@@ -257,7 +257,7 @@
 
 .lumen-acc-name {
   font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 650;
   line-height: 1.25;
   overflow-wrap: anywhere;

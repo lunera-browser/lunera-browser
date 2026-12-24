@@ -977,8 +977,8 @@ html[data-lumen="on"] .auth-card .btn-block { height: 40px; border-radius: 10px;
 html[data-lumen="on"] .auth-card .btn { border-radius: 10px; }
 
 /* Bis app.js das Design kennt: ruhige Fläche in der zuletzt benutzten Farbe (early.js) */
-html[data-boot] { --boot-bg: #1f1f1f; }
-@media (prefers-color-scheme: light) { html[data-boot] { --boot-bg: #ededed; } }
+html[data-boot] { --boot-bg: #08173c; }
+@media (prefers-color-scheme: light) { html[data-boot] { --boot-bg: #dfecfe; } }
 html[data-boot] body, html[data-boot] .backdrop { background: var(--boot-bg) !important; transition: none; }
 html[data-style="pur"] .backdrop { transition: none; }
 

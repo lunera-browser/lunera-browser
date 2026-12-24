@@ -301,7 +301,7 @@
 @media not (forced-colors) {
   @media (prefers-color-scheme: dark) {
     :root:not([lwtheme]) #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] > .tab-stack > .tab-background {
-      background-color: color-mix(in srgb, var(--lumen-text) 12%, var(--lumen-bg)) !important;
+      background-color: var(--lumen-tab-active, color-mix(in srgb, var(--lumen-text) 12%, var(--lumen-bg))) !important;
     }
   }
 }

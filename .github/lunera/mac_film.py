@@ -10,11 +10,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alltag  # noqa: E402
 import website  # noqa: E402
 
-ALL = ["film-start", "film-karte", "film-seiten", "film-tabs", "film-geteilt", "film-spaces", "film-dunkel"]
+ALL = ["film-start", "film-karte", "film-seiten", "film-tabs", "film-geteilt", "film-spaces", "film-dunkel", "film-suche", "film-farben", "film-vault", "film-leiste", "film-hintergrund", "film-anpinnen"]
 alltag.SITE.update({
     "nasa": "https://science.nasa.gov/mars/",
     "bbc": "https://www.bbc.com/news",
-    "code": "https://github.com/nasa/openmct",
+    "code": "https://github.com/nasa/NASA-3D-Resources",
     "spotify": "https://open.spotify.com/",
     "netflix": "https://www.netflix.com/",
     "amazon": "https://www.amazon.com/",
@@ -28,7 +28,7 @@ alltag.SITE.update({
     "soundcloud": "https://soundcloud.com/",
 })
 SPACES = [("Home", "home", ["code", "bbc", "amazon", "reddit"]), ("Travel", "travel", ["natgeo", "nasa"]), ("Media", "art", ["spotify", "netflix"])]
-PART = {"nasa": "science.nasa.gov", "code": "github.com/nasa/openmct", "spotify": "open.spotify.com",
+PART = {"nasa": "science.nasa.gov", "code": "github.com/nasa/NASA-3D-Resources", "spotify": "open.spotify.com",
         "natgeo": "www.nationalgeographic.com", "airbnb": "www.airbnb.com", "ikea": "www.ikea.com"}
 # Erwarteter Titel je Seite; passt er nicht (Sperre, Abfrage), springt eine Ersatzseite ein, es wird nichts umgangen
 TITLE = {"nasa": "NASA|Mars", "spotify": "Spotify", "bbc": "BBC", "netflix": "Netflix", "amazon": "^Amazon\\.com", "reddit": "Reddit",
@@ -77,6 +77,21 @@ class Film(alltag.Alltag):
             if state != "frei":
                 self.missing.add(k)
                 print("   %s: Abfrage ueber der Seite oder nicht pruefbar (%s), faellt weg" % (k, state), flush=True)
+
+        # Die GitHub-Seite liegt auch vorn: keine Spuren von KI-Werkzeugen in Dateiliste oder Commits
+        for repo in ("nasa/NASA-3D-Resources", "nasa/cFS"):
+            alltag.SITE["code"], PART["code"] = "https://github.com/" + repo, "github.com/" + repo
+            try:
+                self.open(["code"])
+                time.sleep(4)
+                state = self.page("return /claude|anthropic|copilot|\\bAGENTS\\b/i.test(document.body.innerText) ? 'zu' : 'frei';")
+            except Exception as e:
+                state = e
+            print("   GitHub-Seite %s: %s" % (repo, state), flush=True)
+            if state == "frei":
+                break
+        else:
+            self.missing.add("code")
 
     def there(self, keys):
         """Die Seiten, ausgefallene durch eine feste Ersatzseite derselben Art getauscht."""
@@ -176,9 +191,9 @@ class Film(alltag.Alltag):
             """, [PART[k] for k in keys])
         self.clip("film-seiten", 11, act)
 
-    def clips(self, name, seconds, act):
-        """Jede Szene zweimal: einmal mit NASA, einmal mit National Geographic."""
-        for key in self.there(["nasa", "natgeo"]) or ["code"]:
+    def clips(self, name, seconds, act, only=2):
+        """Jede Szene mit NASA, je nach Bedarf auch mit National Geographic."""
+        for key in (self.there(["nasa", "natgeo"]) or ["code"])[:only]:
             self.step("%s-%s" % (name, key), lambda key=key: (self.base(key), self.clip("%s-%s" % (name, key), seconds, lambda: act(key))))
 
     def page_move(self, key):
@@ -240,15 +255,128 @@ class Film(alltag.Alltag):
             self.ready(rows[i][2][0])
         self.clip("film-spaces", 7, self.switch_spaces)
 
+    def typing(self):
+        """Suche von der Startseite: ein Wort wird getippt, die Vorschlaege erscheinen. Es wird nichts abgeschickt."""
+        self.base((self.there(["nasa", "natgeo"]) or ["code"])[0])
+        self.newtab()
+        def act():
+            self.m.run("""
+              const u = W().gURLBar; u.view.close(); u.handleRevert(); u.blur(); await sleep(1500); u.focus(); u.value = ""; await sleep(300);
+              for (const t of ["m", "ma", "mar", "mars"]) { u.search(t); await sleep(220); }
+              await sleep(2600); u.view.close(); u.handleRevert(); u.blur(); await sleep(1200); return 1;
+            """)
+        self.clip("film-suche", 8, act)
+
+    def recolor(self):
+        """Einstellungen, Bereich Appearance: vier Farben anklicken, zurueck zur Werkseinstellung."""
+        self.base((self.there(["nasa", "natgeo"]) or ["code"])[0])
+        try:
+            self.m.run("""
+              const g = W().gBrowser, t = g.addTab("chrome://browser/content/lumen/altui/settings.html", { triggeringPrincipal: SYS });
+              g.selectedTab = t; await loaded(t, 3000);
+              const n = [...settingsDoc().querySelectorAll(".set-nav-item:not(.lumen-acc-nav)")].find(e => e.textContent.trim() == "Appearance");
+              n.click(); await sleep(1500); for (const e of settingsDoc().querySelectorAll("*")) if (e.scrollTop > 100) e.scrollBy({ top: -28, behavior: "instant" });
+              await sleep(600); return 1;
+            """)
+            card = 'const card = k => { const e = settingsDoc().querySelector(`.tint-card[data-k="${k}"]`); if (!e) throw new Error("Farbe fehlt: " + k); return e; };'
+            start = self.m.run("return settingsDoc().querySelector('.tint-card.active')?.dataset.k || null;")
+            if not start:
+                raise RuntimeError("Keine Farbe ausgewaehlt")
+            print("   Farbe ab Werk: %s" % start, flush=True)
+            tones = [k for k in ("salbei", "terrakotta", "pflaume") if k != start] + [start]
+            self.clip("film-farben", 8, lambda: self.m.run(card + "await sleep(1300); for (const k of args[0]) { card(k).click(); await sleep(1400); } return 1;", tones))
+            for k in tones:
+                self.m.run(card + "card(args[0]).click(); await sleep(1500); return 1;", k)
+                self.shot("film-farben-" + ("standard" if k == start else k))
+        finally:
+            self.m.run('Services.prefs.clearUserPref("lumen.design.tint"); const g = W().gBrowser, t = g.tabs.find(t => t.linkedBrowser.currentURI.spec.includes("/altui/settings.html")); if (t) g.removeTab(t); await sleep(700); return 1;')
+
+    def lead_key(self):
+        return (self.there(["nasa", "natgeo"]) or ["code"])[0]
+
+    def bar(self):
+        """Seitenleiste: neuer Tab, Wechsel zu einer Seite, Leiste einklappen und wieder ausklappen."""
+        k = self.lead_key()
+        self.base(k)
+        self.clip("film-leiste", 10, lambda: self.m.run("""
+          const w = W(), g = w.gBrowser, d = w.document, old = g.selectedTab, wide = () => d.getElementById("tabbrowser-tabs").hasAttribute("expanded"), press = () => d.getElementById("sidebar-button").doCommand();
+          if (!wide()) { press(); await sleep(900); }
+          await sleep(1200); const t = g.addTab(w.BROWSER_NEW_TAB_URL, { triggeringPrincipal: SYS, skipAnimation: false }); g.selectedTab = t; await sleep(1700);
+          g.selectedTab = g.visibleTabs.find(t => !t.pinned && t.linkedBrowser.currentURI.spec.includes(args[0])); await sleep(1300); g.removeTab(t, { animate: true }); g.selectedTab = old; await sleep(1100);
+          press(); await sleep(1700); if (wide()) throw new Error("Leiste klappt nicht ein"); press(); await sleep(1600); return 1;
+        """, PART["code"]))
+
+    def backdrops(self):
+        """Startseite mit allen vier Hintergruenden: je ein Standbild und ein Clip, der mit der Werkseinstellung beginnt und endet."""
+        self.base(self.lead_key())
+        self.newtab()
+        kinds = ["sterne", "kurven", "wellen", "ruhig"]
+        start = self.m.run('return Services.prefs.getDefaultBranch("").getStringPref("lumen.design.backdrop");')
+        if start not in kinds:
+            raise RuntimeError("Unbekannter Hintergrund ab Werk: %s" % start)
+        print("   Hintergrund ab Werk: %s" % start, flush=True)
+        tour = [k for k in kinds if k != start] + [start]
+        try:
+            for k in kinds:
+                self.m.run("Services.prefs.setStringPref('lumen.design.backdrop', args[0]); await sleep(700); W().gBrowser.reload(); await sleep(2500); W().gURLBar.blur(); return 1;", k)
+                self.shot("film-hintergrund-" + k)
+            self.clip("film-hintergrund", 8, lambda: self.m.run("""
+              const set = k => Services.prefs.setStringPref("lumen.design.backdrop", k); set(args[1]); await sleep(1500);
+              for (const k of args[0]) { set(k); await sleep(1500); } return 1;
+            """, tour, start))
+        finally:
+            self.m.run("Services.prefs.clearUserPref('lumen.design.backdrop'); await sleep(700); return 1;")
+
+    def pin(self):
+        """Einen offenen Tab anpinnen und wieder loesen."""
+        k = self.lead_key()
+        self.base(k)
+        self.clip("film-anpinnen", 7, lambda: self.m.run("""
+          const g = W().gBrowser, t = g.visibleTabs.find(t => !t.pinned && t.linkedBrowser.currentURI.spec.includes(args[0]));
+          await sleep(1500); g.pinTab(t); await sleep(3300); g.unpinTab(t); g.moveTabTo(t, { tabIndex: g.pinnedTabCount }); await sleep(1300); return 1;
+        """, PART[k]))
+
+    def vault_move(self):
+        """Lunera Vault mit Demo-Eintraegen (website.vault, nur im Arbeitsspeicher): drei Eintraege nacheinander oeffnen, Passwoerter bleiben verdeckt."""
+        self.vault()
+        self.base((self.there(["nasa", "natgeo"]) or ["code"])[0])
+        self.m.run("""
+          const w = W(), p = w.WebExtensionPolicy.getByID("lock@lumen.browser");
+          const t = w.gBrowser.addTab(p.getURL("app/index.html"), { triggeringPrincipal: p.extension.principal });
+          w.gBrowser.selectedTab = t; await loaded(t, 3000); return 1;
+        """)
+        self.content()
+        try:
+            self.m.cmd("WebDriver:ExecuteAsyncScript", {"script": """
+              const done = arguments[arguments.length - 1];
+              browser.storage.local.set({ prefs: { style: "flat", tint: "sturm", lang: "en" } }).then(() => { location.reload(); done(1); }, e => done(String(e)));""", "args": []})
+        finally:
+            self.m.cmd("Marionette:SetContext", {"value": "chrome"})
+        time.sleep(2.5)
+        self.page("return document.querySelectorAll('[data-item]').length >= 6;")
+        if not self.page("return /lunera\\s*vault/i.test(document.body.innerText);", 10):
+            raise RuntimeError("Alter Name im Bild")
+        def act():
+            for i in (0, 1, 2, 0):
+                self.page("const e = document.querySelectorAll('[data-item]')[%d]; e?.click(); document.activeElement?.blur(); return !!e;" % i)
+                time.sleep(1.5)
+        self.clip("film-vault", 9, act)
+
     def scenes(self):
         every = [
-            ("film-karte", lambda: self.clips("film-karte", 7, self.page_move)),
+            ("film-leiste", self.bar),
+            ("film-hintergrund", self.backdrops),
+            ("film-suche", self.typing),
+            ("film-farben", self.recolor),
+            ("film-anpinnen", self.pin),
+            ("film-dunkel", lambda: self.clips("film-dunkel", 7, self.dark, 1)),
+            ("film-start", self.begin),
             ("film-seiten", self.pages),
             ("film-tabs", lambda: self.clips("film-tabs", 7, lambda key: self.move_tabs())),
-            ("film-geteilt", lambda: self.clips("film-geteilt", 8, self.split_move)),
-            ("film-dunkel", lambda: self.clips("film-dunkel", 7, self.dark)),
-            ("film-start", self.begin),
+            ("film-karte", lambda: self.clips("film-karte", 7, self.page_move)),
+            ("film-geteilt", lambda: self.clips("film-geteilt", 8, self.split_move, 1)),
             ("film-spaces", self.spaces),
+            ("film-vault", self.vault_move),
         ]
         self.step("seiten-pruefen", self.check)
         for n, f in every:

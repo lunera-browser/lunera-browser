@@ -37,50 +37,39 @@ html.lumen-settings-only #winbar {
   color: var(--text-2);
 }
 
-/* Designkarten Pur als Mini-Fenster: Seitenleiste mit aktivem Tab, Adressleiste, Seite */
+/* Farbkarten als kleines Fenster: Leiste im Verlauf, zwei Tabs, Seite mit runder Ecke */
 .tint-card .tc-prev {
   position: relative;
-  display: grid;
-  grid-template-columns: 30% 1fr;
-  grid-template-rows: 12px 1fr;
-  height: 56px;
-}
+  display: block;
+  height: 60px;
 
-.tint-card .tc-prev i:nth-child(1) {
-  grid-area: 1 / 1 / 3 / 3;
-}
+  i {
+    position: absolute;
 
-.tint-card .tc-prev i:nth-child(2) {
-  grid-area: 2 / 2 / 3 / 3;
-  margin: 0 4px 4px 0;
-  border-radius: 4px;
-}
+    &:nth-child(1) { inset: 0; }
 
-.tint-card .tc-prev i:nth-child(3) {
-  grid-area: 1 / 2 / 2 / 3;
-  margin: 3px 14px 3px 10px;
-  border-radius: 99px;
-}
+    &:nth-child(2) {
+      inset: 10px 0 0 40%;
+      border-start-start-radius: 8px;
+    }
 
-.tint-card .tc-prev::before,
-.tint-card .tc-prev::after {
-  content: "";
-  position: absolute;
-  left: 5px;
-  width: calc(30% - 10px);
-  height: 4px;
-  border-radius: 2px;
-}
+    &:nth-child(3) {
+      inset-block-start: 11px;
+      inset-inline-start: 9px;
+      width: 24%;
+      height: 5px;
+      border-radius: 3px;
 
-.tint-card .tc-prev::before {
-  top: 16px;
-  background: var(--tc-acc, var(--text-2));
-}
-
-.tint-card .tc-prev::after {
-  top: 24px;
-  background: currentColor;
-  opacity: 0.18;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 9px 20% -9px 0;
+        border-radius: inherit;
+        background: inherit;
+        opacity: 0.5;
+      }
+    }
+  }
 }
 
 /* Farbwaehler der Einstellungen */
@@ -92,7 +81,7 @@ html.lumen-settings-only #winbar {
   flex-direction: column;
   gap: 12px;
   padding: 14px;
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--glass-strong);
   box-shadow: inset 0 0 0 1px var(--glass-edge), 0 18px 40px -16px var(--shadow);
   color: var(--text);
@@ -117,7 +106,7 @@ html.lumen-settings-only #winbar {
 .lumen-cp-field {
   position: relative;
   height: 140px;
-  border-radius: 12px;
+  border-radius: 10px;
   cursor: crosshair;
   touch-action: none;
   background:
@@ -411,9 +400,9 @@ html.lumen-chrome-colors {
   height: 64px;
   padding: 6px;
   overflow: hidden;
-  --w-bg: #12171c;
-  --w-strong: #20262d;
-  --w-field: #232a31;
+  --w-bg: #08173c;
+  --w-strong: #132c68;
+  --w-field: #17316f;
   background: var(--w-bg);
 
   > .ap-side { grid-area: 1 / 1 / 3 / 2; border-radius: 4px; background: linear-gradient(var(--w-strong) 0 10px, transparent 10px); }
@@ -421,15 +410,15 @@ html.lumen-chrome-colors {
   > .ap-page { grid-area: 2 / 2 / 3 / 3; border-radius: 4px; background: var(--w-strong); }
 
   &.ap-win-light {
-    --w-bg: #e3e8ec;
-    --w-strong: #fbfcfc;
-    --w-field: #d9dfe4;
+    --w-bg: #dfecfe;
+    --w-strong: #fafcff;
+    --w-field: #cfe0fa;
   }
 
   &.ap-win-system {
-    --w-bg: #e3e8ec;
-    --w-strong: #fbfcfc;
-    --w-field: #d9dfe4;
+    --w-bg: #dfecfe;
+    --w-strong: #fafcff;
+    --w-field: #cfe0fa;
 
     &::after {
       content: "";
@@ -437,9 +426,9 @@ html.lumen-chrome-colors {
       inset: 0;
       clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%);
       background:
-        linear-gradient(#232a31, #232a31) 72% 6px / 24% 14px no-repeat,
-        linear-gradient(#20262d, #20262d) right 6px bottom 6px / 62% calc(100% - 30px) no-repeat,
-        #12171c;
+        linear-gradient(#17316f, #17316f) 72% 6px / 24% 14px no-repeat,
+        linear-gradient(#132c68, #132c68) right 6px bottom 6px / 62% calc(100% - 30px) no-repeat,
+        #08173c;
     }
   }
 }
@@ -456,10 +445,16 @@ html.lumen-chrome-colors {
     width: 100%;
     height: 100%;
     fill: none;
-    stroke: light-dark(#3f4a52, #b9c3ca);
+    stroke: var(--lp-accent, light-dark(#3f4a52, #b9c3ca));
     stroke-width: 17;
     stroke-linecap: round;
     stroke-opacity: 0.5;
+  }
+
+  &.ap-bgp-kurven {
+    -moz-context-properties: fill;
+    fill: var(--lp-accent, light-dark(#3f4a52, #b9c3ca));
+    background: url("../img/streifen-mosaik.svg") right 0 top -160px / 420px auto no-repeat var(--lp-bg, var(--bg-1));
   }
 
   &.ap-bgp-wellen > svg {
@@ -621,7 +616,7 @@ html.lumen-chrome-colors[data-theme="light"] .set-nav .set-search:not(:focus-vis
   background: var(--lp-surface-strong);
 }
 
-.wl-view .tint-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.wl-view .tint-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 /* Einfuehrung beim ersten Start: die Einstellungen dahinter sind nicht zu sehen */
 .wl-only {
@@ -630,4 +625,26 @@ html.lumen-chrome-colors[data-theme="light"] .set-nav .set-search:not(:focus-vis
   .panel-wrap { padding-block: 0; }
   .panel.welcome { height: min(584px, 100vh); }
   .panel.welcome.glass-strong { background: none !important; border-color: transparent !important; box-shadow: none !important; }
+
+  /* Das Fenster laesst sich ueberall anfassen, nur nicht auf Bedienelementen und der Bildlaufleiste */
+  body, .panel-wrap, .panel.welcome { -moz-window-dragging: drag; }
+  :is(button, input, select, textarea, label, a, summary, [role="button"], [tabindex]:not(.panel), .wl-picker) { -moz-window-dragging: no-drag; }
+  .wl-stage::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: 14px; pointer-events: none; -moz-window-dragging: no-drag; }
+}
+
+/* Erstes Bild, bevor die Farben des Fensters da sind */
+@media -moz-pref("lumen.design.tint", "kobalt") {
+  html:not(.lumen-chrome-colors, .lunera-privat) { background: #08173c !important; }
+  @media (prefers-color-scheme: light) {
+    html:not(.lumen-chrome-colors, .lunera-privat) { background: #dfecfe !important; }
+  }
+}
+
+/* Felder und Umschalter im Farbton statt in gemischtem Grau */
+html.lumen-chrome-colors:not(.lunera-privat),
+html.lumen-chrome-colors:not(.lunera-privat) body,
+html.lumen-chrome-colors:not(.lunera-privat) body.flat {
+  --lp-field-in: var(--lp-field);
+
+  .segmented > .thumb { background: color-mix(in srgb, var(--lp-accent) 28%, var(--lp-field)); }
 }

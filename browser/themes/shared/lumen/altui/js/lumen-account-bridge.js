@@ -209,7 +209,7 @@ if (Prefs) {
       make("div", { class: "srow" },
         make("div", { class: "txt" },
           make("b", null, tr("Nicht angemeldet", "Not signed in")),
-          make("span", null, tr("Melde dich mit deinem Lunera-Konto an. Browser und Lunera Vault teilen sich die Anmeldung.", "Sign in with your Lunera account. Browser and Lunera Vault share the sign-in.")))),
+          make("span", null, tr("Melde dich mit deinem Lunera Konto an. Browser und Lunera Vault teilen sich die Anmeldung.", "Sign in with your Lunera account. Browser and Lunera Vault share the sign-in.")))),
       chips.length ? make("div", { class: "lumen-acc-chips" }, chips) : null,
       make("div", { class: "lumen-acc-form" },
         field(tr("Benutzername", "Username"), user, "user"),

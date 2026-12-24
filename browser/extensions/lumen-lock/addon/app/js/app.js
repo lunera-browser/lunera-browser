@@ -200,7 +200,7 @@ function avatarKey(name) { return (S.local ? 'local' : (S.server || '')) + '|' +
 function displayName(name) { return (S.displayNames && S.displayNames[avatarKey(name)]) || name; }
 // Im Add-in: Konto auf diesem PC (über Lunera Vault) → „Lokal“, Homeserver-Konto → „Benutzer“ (nie „Administrator“)
 function roleLabel() {
-  if (isExtension) return S.local || S.server === DESKTOP_URL ? 'Lokal' : 'Benutzer';
+  if (isExtension) return S.local ? 'Lokal' : 'Benutzer';
   return S.local ? 'Lokal' : S.user && S.user.role === 'admin' ? 'Administrator' : 'Benutzer';
 }
 // Konten eindeutig benennen: Anzeigename und – falls anders – der Benutzername, damit nichts verwechselt wird
@@ -1477,7 +1477,6 @@ function renderConnect() {
     h('div', { class: 'stack', style: 'margin-top:14px' },
       h('div', { class: 'notice' }, icon('info'), h('span', null,
         'Der Server ist nur in deinem Heimnetz erreichbar. Deine Einträge werden auf diesem Gerät verschlüsselt, bevor sie gesendet werden.')),
-      isExtension ? h('button', { class: 'btn btn-block', onclick: e => connectDesktop(e.currentTarget) }, icon('monitor'), 'Mit Lunera Vault auf diesem PC verbinden') : null,
       h('button', { class: 'btn btn-block', onclick: () => startLocal() }, icon('vault'), 'Nur lokal verwenden (ohne Server)'))
   );
 }
@@ -1503,8 +1502,8 @@ async function makeLocalBackend(fresh = false) {
 }
 
 // Konto auf diesem PC, das der Lunera-Browser bereits entsperrt hat (Format v2): Das Add-in liest Kopf und verschlüsselte
-// Einträge über den Browser und speichert auch über ihn. Läuft Lunera Vault als Programm, schreibt es selbst, damit sein
-// eigener Stand aktuell bleibt. Antwortet es nicht, schreibt doch der Browser.
+// Einträge über den Browser und speichert auch über ihn. Läuft Lunera Vault als Programm, übernimmt
+// es die Änderung aus der Datei.
 const OTHER_ACCOUNT = 'Im Browser ist jetzt ein anderes Konto angemeldet. Speichern geht erst wieder mit dem bisherigen Konto.';
 class BrowserLocalBackend extends LocalBackend {
   handle(method, path, body, token) {
@@ -1524,18 +1523,12 @@ class BrowserLocalBackend extends LocalBackend {
     const u = this.user(token), one = method === 'POST' ? '' : decodeURIComponent(path.split('/').pop());
     const put = (method === 'PUT' ? [{ id: one, data: body.data }] : method === 'POST' ? body.put || [] : []).map(p => ({ id: p.id, data: p.data }));
     const del = (method === 'DELETE' ? [one] : method === 'POST' ? body.delete || [] : []).map(String);
-    let at = null;
     // Der Browser schreibt in das Konto, das dort gerade angemeldet ist: nie Einträge dieses Kontos in ein anderes
     const now = await fetchFromBrowser();
     if (now && now.state === 'ok' && !(now.sess.local && now.sess.user.username === u.username)) throw new ApiError(OTHER_ACCOUNT, 409);
-    let own = await inBrowser.saveLocalItems(put, del, false);
-    if (!own) {
-      const d = await this.viaProgram(method, path, body, u.username);
-      if (d) at = d.updatedAt && typeof d.updatedAt === 'object' ? d.updatedAt : { [one]: d.updatedAt };
-      else own = await inBrowser.saveLocalItems(put, del, true);
-    }
+    const own = await inBrowser.saveLocalItems(put, del, true);
     if (own && own.error) throw new ApiError(own.error, 503, own);
-    if (!at) at = (own && own.updatedAt) || {};
+    const at = (own && own.updatedAt) || {};
     for (const p of put) u.items[p.id] = { data: p.data, updatedAt: at[p.id] || new Date().toISOString() };
     for (const id of del) delete u.items[id];
     return one ? { id: one, updatedAt: (u.items[one] && u.items[one].updatedAt) || null, ok: true } : { updatedAt: at };
@@ -1548,19 +1541,6 @@ class BrowserLocalBackend extends LocalBackend {
       for (const it of list) items[it.id] = { data: it.data, updatedAt: it.updatedAt || null };
       this.users[name].items = items;
     });
-  }
-  // null: das Programm ist gesperrt, mit einem anderen Konto offen oder antwortet nicht
-  async viaProgram(method, path, body, name) {
-    try {
-      const r = await fetchLumenSessionAt(DESKTOP_URL, 4000, false);
-      if (r.state !== 'ok' || r.sess.user.username !== name) return null;
-      const res = await fetch(DESKTOP_URL + path, {
-        method, cache: 'no-store', signal: AbortSignal.timeout(8000),
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + r.sess.token },
-        body: body ? JSON.stringify(body) : undefined
-      });
-      return res.ok ? (await res.json()) || {} : null;
-    } catch { return null; }
   }
 }
 async function makeBrowserLocalBackend(sess) {
@@ -1621,29 +1601,6 @@ addEventListener('lumen-store-recovered', () => {
   setTimeout(() => toast('Die Lunera-Daten waren beschädigt und wurden aus einer Sicherung wiederhergestellt.', true), 600);
 });
 
-// Desktop-App: Anfragen der Browser-Erweiterung beantworten (kommen über das Programmfenster)
-if (host) {
-  host.addEventListener('message', async e => {
-    if (typeof e.data !== 'string' || !e.data.startsWith('bridge:')) return;
-    const sep = e.data.indexOf(':', 7);
-    const id = e.data.slice(7, sep);
-    let status = 200, data = null;
-    try {
-      const req = JSON.parse(utf8b64(e.data.slice(sep + 1)));
-      if (req.path === '/api/lumen-session') { data = await sessionForExtension(); }
-      else {
-        const backend = await makeLocalBackend();
-        data = await backend.handle(req.method, req.path, req.body, req.token || null);
-      }
-      if (req.method !== 'GET' && req.path.startsWith('/api/items')) refreshFromExtension();
-    } catch (ex) {
-      status = ex.status || 500;
-      data = ex.data || { error: ex.message || 'Fehler' };
-    }
-    host.postMessage('bridge-reply:' + id + ':' + status + ':' + b64utf8(JSON.stringify(data === undefined ? null : data)));
-  });
-}
-
 // Änderungen aus dem Lunera-Browser (Profilbild, Anzeigename, Farbe, neues Konto) sofort übernehmen
 // (das Ereignis kommt nur, wenn die Datei erfolgreich neu eingelesen wurde)
 addEventListener('lumen-store-changed', async () => {
@@ -1658,57 +1615,6 @@ addEventListener('lumen-store-changed', async () => {
   if (!S.editing && S.screen !== 'dataerror') render();
 });
 
-// Erweiterung (Add-in) automatisch mit dem Konto anmelden, das im Lunera-Browser angemeldet ist –
-// nur solange der Browser läuft und dort jemand angemeldet ist (browser-session.dat, siehe LuneraVault.cs).
-// Ist im Browser niemand angemeldet, wird die Anmeldung von Lunera Vault selbst weitergegeben (falls entsperrt).
-// Früher musste dafür die Lunera-Vault-Oberfläche mit genau diesem Konto entsperrt sein (sonst „keine Sitzung“) –
-// jetzt wird die Übergabe direkt geprüft, unabhängig davon, was im Lunera-Vault-Fenster gerade angezeigt wird.
-const extTokens = {};   // lokale Konten: ein Token je Konto für die Erweiterung (statt bei jedem Öffnen ein neues)
-// Öffnet der Schlüssel (Base64) einen Eintrag? Ohne Einträge lässt es sich nicht prüfen → ja.
-async function keyFitsItems(items, b64) {
-  const list = Object.entries(items || {}).filter(([, it]) => it && it.data);
-  if (!list.length) return true;
-  const pick = (list.find(([id]) => id !== GROUPS_ID) || list[0])[1];
-  try { const k = await C.importVaultKey(b64); await C.decryptJson(k, pick.data); return true; } catch { return false; }
-}
-async function sessionForExtension() {
-  let sess = null, source = 'browser';
-  // Gemeinsame Anmeldung gerade nicht lesbar: 503 (vorübergehend) – nie „niemand angemeldet“ melden
-  let st;
-  try { st = await readShared(); } catch { const e = new Error('Anmeldung gerade nicht lesbar – bitte gleich erneut versuchen.'); e.status = 503; throw e; }
-  sess = st.state === 'ok' ? st.sess : null;
-  if (!sess || !sess.user || !sess.key) {
-    if (!S.vaultKey || !S.user || S.offline || !S.meta) return { none: true };
-    sess = { local: !!S.local, server: S.local ? null : S.server, token: api.token, user: S.user, key: await C.exportKey(S.vaultKey), meta: S.meta };
-    source = 'lock';
-  }
-  if (sess.local) {
-    // Lokale Konten liegen in Lunera Vault: die Erweiterung greift über die Brücke (DESKTOP_URL) darauf zu.
-    // Immer den aktuellen Tresor aus der Datei nehmen (nie eine veraltete Zweitkopie); laufende Sitzungen behalten.
-    // Klappt das Einlesen nicht, bleibt der bisherige Tresor (nie aus veralteten oder leeren Daten neu bauen)
-    try {
-      if (await reloadSettings()) await rebuildLocalBackend();
-    } catch { /* dann der bisherige Stand */ }
-    const backend = await makeLocalBackend();   // nicht lesbar und noch nie gelesen: DataUnavailableError (503)
-    const name = sess.user.username;
-    const acc = backend.users[name];
-    if (!acc || !sess.meta || acc.salt !== sess.meta.salt || acc.protectedKey !== sess.meta.protectedKey) return { none: true };
-    // Passt der Schlüssel wirklich zu den Einträgen? (veraltete Anmeldedatei, z. B. nach Neuanlage des Kontos)
-    // Sonst den eigenen Schlüssel nehmen, falls Lunera Vault mit diesem Konto entsperrt ist – nie einen falschen weitergeben.
-    if (!(await keyFitsItems(acc.items, sess.key))) {
-      if (S.vaultKey && S.user && S.user.username === name && S.local) sess = { ...sess, key: await C.exportKey(S.vaultKey) };
-      else return { none: true, error: 'Der Schlüssel der Anmeldung ist veraltet. Bitte melde dich einmal mit deinem Passwort im Lunera-Browser oder in Lunera Vault an.' };
-    }
-    let token = extTokens[name];
-    if (!token || backend.sessions[token] !== name) { token = C.randomId(); extTokens[name] = token; }
-    backend.resume(token, name);
-    return { source, local: false, server: DESKTOP_URL, token, user: sess.user, key: sess.key, meta: sess.meta, shared: false };
-  }
-  if (!sess.server || !sess.token) return { none: true };
-  // Server-Konto: dasselbe Token wie Browser/Lunera Vault („shared“ – die Erweiterung meldet es beim Sperren nicht ab)
-  return { source, local: false, server: sess.server, token: sess.token, user: sess.user, key: sess.key, meta: sess.meta, shared: true };
-}
-
 // Server-Konto: Einträge anderer Geräte übernehmen, sobald man zur App zurückkehrt (und alle 2 Minuten im Vordergrund)
 let lastServerRefresh = 0;
 function refreshFromServer(force) {
@@ -1720,16 +1626,6 @@ function refreshFromServer(force) {
 window.addEventListener('focus', () => refreshFromServer(false));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshFromServer(false); });
 setInterval(() => { if (!document.hidden) refreshFromServer(false); }, 120000);
-
-// Hat die Erweiterung Einträge geändert, die App-Liste kurz danach neu laden
-let extRefreshTimer = null;
-function refreshFromExtension() {
-  clearTimeout(extRefreshTimer);
-  extRefreshTimer = setTimeout(async () => {
-    if (!S.local || !S.vaultKey || S.offline) return;
-    try { await loadItems(); if (!S.editing) render(); } catch { /* egal */ }
-  }, 300);
-}
 
 async function startLocal(quiet) {
   try { api.demo = await makeLocalBackend(); }
@@ -2043,9 +1939,7 @@ function renderLogin() {
       S.local
         ? h('button', { class: 'link', type: 'button', onclick: () => { S.newLocalAccount = true; S.screen = 'setup'; render(); } }, 'Neues Konto anlegen')
         : h('button', { class: 'link', type: 'button', onclick: () => { S.screen = 'register'; render(); } }, 'Einladung einlösen'),
-      S.local ? h('button', { class: 'link', type: 'button', onclick: leaveLocal }, 'Mit Server verbinden') : h('button', { class: 'link', type: 'button', onclick: () => { S.screen = 'connect'; render(); } }, 'Server ändern'),
-      // Erweiterung: jederzeit mit der Lunera-App auf diesem PC verbinden
-      isExtension && !isDesktopLink() ? h('button', { class: 'link', type: 'button', onclick: e => connectDesktop(e.currentTarget) }, 'Mit Lunera Vault auf diesem PC verbinden') : null
+      S.local ? h('button', { class: 'link', type: 'button', onclick: leaveLocal }, 'Mit Server verbinden') : h('button', { class: 'link', type: 'button', onclick: () => { S.screen = 'connect'; render(); } }, 'Server ändern')
     ]);
   }
   setTimeout(() => (pending ? code : (user.value && !showUserField ? pw.inp : (user.value ? pw.inp : user))).focus(), 50);
@@ -2054,8 +1948,7 @@ function renderLogin() {
     h('h1', null, pending ? 'Zwei-Faktor-Bestätigung' : 'Tresor entsperren'),
     h('p', { class: 'muted', style: 'margin:0 0 18px' }, pending ? 'Öffne deine Authenticator-App und gib den 6-stelligen Code ein.' : 'Entsperre deinen Tresor mit dem Master-Passwort.'),
     S.serverDown && !S.local ? h('div', { class: 'notice warn', style: 'margin-bottom:14px' }, icon('offline'), h('span', null,
-      isDesktopLink() ? 'Lunera Vault ist auf diesem PC nicht geöffnet. Starte die App und verbinde dich dann erneut.'
-        : 'Homeserver nicht erreichbar. Falls auf diesem Gerät eine Offline-Kopie gespeichert ist, kannst du deine Einträge trotzdem lesen.',
+      'Homeserver nicht erreichbar. Falls auf diesem Gerät eine Offline-Kopie gespeichert ist, kannst du deine Einträge trotzdem lesen.',
       h('br'), h('button', { class: 'link', type: 'button', onclick: async () => { S.serverDown = false; await checkServer(); } }, 'Erneut verbinden'))) : null,
     form, links,
     S.local && !pending ? recoverLink(null, async (name, next) => {
@@ -2212,7 +2105,7 @@ function renderSidebar() {
   return h('aside', { class: 'sidebar glass' },
     h('div', { class: 'sidebar-head' },
       h('button', { class: 'logo-link', type: 'button', title: 'Zum Hauptmenü', onclick: logoClick },
-        brand(S.offline ? 'Offline – nur lesen' : S.local ? 'Nur lokal' : isDesktopLink() ? 'Auf diesem PC' : 'Heimnetz')),
+        brand(S.offline ? 'Offline – nur lesen' : S.local ? 'Nur lokal' : 'Heimnetz')),
       helpButton()),
     h('nav', { class: 'nav' },
       NAV.map(n => navBtn(...n)),
@@ -3272,7 +3165,7 @@ function renderSettings() {
           h('button', { class: 'btn btn-sm', onclick: exportDialog }, icon('download'), 'Exportieren'))),
       h('div', { class: 'set-card glass' },
         h('h3', null, icon('server'), 'Verbindung'),
-        isExtension ? h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, isDesktopLink() ? APP_NAME + ' auf diesem PC' : S.server),
+        isExtension ? h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, S.local ? APP_NAME + ' auf diesem PC' : S.server),
           h('span', null, 'Angemeldet wie im Lunera-Browser.'))) :
         h('div', { class: 'set-row' }, h('div', { class: 'txt' }, h('b', null, S.local ? 'Nur lokal auf diesem Gerät' : S.server),
           h('span', null, S.local ? 'Verschlüsselt, ohne Server.' : 'Homeserver im Heimnetz')),
@@ -4044,61 +3937,10 @@ async function resumeSession(sess, opts = {}) {
 }
 function errText(ex) { return (ex && ex.message) || String(ex || 'unbekannter Fehler'); }
 
-// Lunera-Desktop-App auf diesem PC (die Browser-Erweiterung verbindet sich damit)
-const DESKTOP_URL = 'http://127.0.0.1:47811';
-async function desktopAvailable() {
-  if (await noDesktop) return false;
-  try {
-    const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), 1500);
-    const r = await fetch(DESKTOP_URL + '/api/status', { cache: 'no-store', signal: ctl.signal });
-    clearTimeout(t);
-    const st = await r.json();
-    return r.ok && st.app === 'nachttresor';
-  } catch { return false; }
-}
-const isDesktopLink = () => S.server === DESKTOP_URL;
-
-// „Mit Lunera auf diesem PC verbinden“ (Erweiterung)
-async function connectDesktop(btn) {
-  if (btn) busy(btn, true, 'Verbinde …');
-  if (!(await desktopAvailable())) {
-    // Lunera Vault läuft nicht: über den Lunera-Browser im Hintergrund starten lassen und kurz warten
-    let starting = false;
-    try {
-      const ctl = new AbortController();
-      const t = setTimeout(() => ctl.abort(), 1500);
-      const r = await fetch(BROWSER_BRIDGE + '/api/start-lock', { method: 'POST', cache: 'no-store', signal: ctl.signal });
-      clearTimeout(t);
-      starting = r.ok;
-    } catch { starting = false; }
-    let up = false;
-    if (starting) {
-      if (btn) busy(btn, true, 'Lunera Vault wird gestartet …');
-      for (let i = 0; i < 25 && !up; i++) { await new Promise(r => setTimeout(r, 800)); up = await desktopAvailable(); }
-    }
-    if (!up) {
-      if (btn) busy(btn, false);
-      toast('Lunera Vault läuft nicht auf diesem PC. Bitte die App starten.', true);
-      return;
-    }
-    if (btn) busy(btn, false);
-  }
-  api.demo = null;
-  S.local = false;
-  S.server = DESKTOP_URL;
-  await settings.set('server', DESKTOP_URL);
-  await settings.set('mode', 'server');
-  await checkServer();
-}
-
 // ================================================================= Add-in: Anmeldung aus dem Lunera-Browser übernehmen
-// Ablauf: Add-in öffnet sich → POST DESKTOP_URL/api/lumen-session (Lunera Vault auf diesem PC, Brücke in LuneraVault.cs)
-// → Lunera Vault liest die Übergabe des Lunera-Browsers (browser-session.dat) bzw. die eigene Anmeldung → resumeSession.
-// Ergebnis: 'ok' (angemeldet), 'none' (wirklich niemand angemeldet), 'nolock' (Lunera Vault nicht erreichbar / startet noch),
+// Die Anmeldung kommt nur vom Browser selbst (lumenAccount), nie über einen Anschluss auf diesem PC.
+// Ergebnis: 'ok' (angemeldet), 'none' (wirklich niemand angemeldet), 'unlock' (gesperrt), 'nolock' (gerade nicht erreichbar),
 // 'error' (Anmeldung kam an, Tresor ließ sich aber nicht öffnen – Grund in S.handoffError).
-// Erst beim Lunera-Browser fragen (läuft immer, wenn das Add-in darin geöffnet ist), sonst bei Lunera Vault
-const BROWSER_BRIDGE = 'http://127.0.0.1:47812';
 async function fetchFromBrowser() {
   const host = (globalThis.browser || globalThis.chrome || {}).lumenAccount;
   if (!host) return null;
@@ -4113,67 +3955,17 @@ async function fetchFromBrowser() {
   }
   if (r.state === 'none') return { state: 'none' };
   if (r.state === 'locked') return { state: 'unlock', user: r.user };
-  host.startLock().catch(() => {});
   return null;
 }
 
 async function fetchLumenSession() {
-  const direct = await fetchFromBrowser();
-  if (direct) return direct;
-  // Browser und Lunera Vault gleichzeitig fragen (spart einen ganzen Durchlauf, wenn das Konto in Lunera Vault liegt)
-  const bP = fetchLumenSessionAt(BROWSER_BRIDGE, 4000, true);
-  const lP = fetchLumenSessionAt(DESKTOP_URL, 12000, false);
-  const b = await bP;
-  // Browser-Schnittstelle nur bei „200 + Anmeldung“ oder „200 + {}“ (niemand angemeldet) übernehmen – sonst Lunera Vault fragen
-  if (b.state === 'ok' || b.state === 'none') return b;
-  const first = await lP;
-  if (first.state === 'ok' || first.state === 'none' || first.state === 'error' || first.state === 'unlock') return first;
-  // Antwortet der Browser mit 503, ist ein Konto auf diesem PC angemeldet und Lunera Vault wird gerade im Hintergrund
-  // gestartet. Dann geduldig nachfragen (der Ladebildschirm bleibt stehen), statt sofort „Bitte im Lunera-Browser
-  // öffnen“ zu zeigen – vorher musste man dafür erst auf „Erneut prüfen“ klicken.
-  const waitMs = b.state === 'starting' || (globalThis.browser || globalThis.chrome || {}).lumenAccount ? 25000 : 4000;
-  const end = Date.now() + waitMs;
-  let last;
+  const end = Date.now() + 4000;
   for (;;) {
-    last = await fetchLumenSessionAt(DESKTOP_URL, 12000, false);
-    if (last.state === 'ok' || last.state === 'none' || last.state === 'error' || last.state === 'unlock') return last;
-    if (Date.now() > end) break;
-    await new Promise(ok => setTimeout(ok, 200));   // kurz: sobald Lunera Vault bereit ist, sofort anmelden
+    const r = await fetchFromBrowser();
+    if (r) return r;
+    if (Date.now() > end) return { state: 'nolock' };
+    await sleep(300);
   }
-  return last && last.reason ? { state: 'error', reason: last.reason } : { state: 'nolock' };
-}
-const noDesktop = isExtension ? (globalThis.browser || globalThis.chrome).runtime.getPlatformInfo().then(i => i.os !== 'win', () => false) : Promise.resolve(false);
-async function fetchLumenSessionAt(base, ms, strict) {
-  if (base === DESKTOP_URL && await noDesktop) return { state: 'nolock' };
-  let r;
-  try {
-    const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), ms);
-    r = await fetch(base + '/api/lumen-session', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}', cache: 'no-store', signal: ctl.signal
-    });
-    clearTimeout(t);
-  } catch { return { state: 'nolock' }; }
-  let d = null;
-  try { d = await r.json(); } catch { /* leer */ }
-  if (r.status === 200 && d && d.locked && d.user) return { state: 'unlock', user: typeof d.user === 'string' ? { username: d.user } : d.user };
-  const usable = d && typeof d === 'object' && d.key && d.user && d.token && d.server;
-  if ((strict ? r.status === 200 : r.ok) && usable) {
-    const user = typeof d.user === 'string' ? { username: d.user } : d.user;
-    return { state: 'ok', sess: { local: false, server: d.server, token: d.token, user, key: d.key, meta: d.meta, shared: !!d.shared, lastActive: Date.now() } };
-  }
-  const empty = r.status === 200 && d && typeof d === 'object' && !Array.isArray(d) && (d.none === true || !Object.keys(d).length);
-  if (empty && d.error) return { state: 'error', reason: d.error };   // z. B. veralteter Schlüssel: Grund anzeigen
-  if (empty) return { state: 'none' };
-  // 503: Lunera Vault startet gerade (bzw. der Browser startet es gerade für ein Konto auf diesem PC) → kurz warten
-  if (r.status === 503) return { state: 'starting' };
-  // 403 von Lunera Vault: das Add-in ist dort (noch) nicht als Lunera-Add-in bekannt – direkt nach einem Update
-  // schreibt der Browser seine Einstellungen erst nach einigen Sekunden. Weiter versuchen, Grund merken.
-  if (!strict && r.status === 403) return { state: 'starting', reason: 'Lunera Vault: ' + ((d && d.error) || 'Zugriff verweigert') };
-  // Browser-Schnittstelle: jede andere Antwort (403/404/5xx, unbrauchbarer Inhalt) → weiter bei Lunera Vault
-  if (strict || r.status === 504) return { state: 'nolock' };
-  if (r.ok) return { state: 'none' };
-  return { state: 'error', reason: 'Lunera Vault: ' + ((d && d.error) || 'Fehler ' + r.status) };
 }
 
 // Letzte Aktivität je Anmeldung (wie background.js), damit die Sperrzeit auch nach einem Browser-Neustart gilt
@@ -4234,7 +4026,7 @@ async function extensionSignIn(retried = false) {
     S.unreadable = !S.hasAccounts && !!lockApi.dataUnreadable && await lockApi.dataUnreadable().catch(() => false);
   }
   // Lunera Vault läuft nicht: eine noch gültige Sitzung direkt mit dem Homeserver darf weiterlaufen
-  if (res.state === 'nolock' && fresh && stored.server && stored.server !== DESKTOP_URL && stored.shared) {
+  if (res.state === 'nolock' && fresh && stored.server && stored.shared) {
     if (await resumeSession(stored)) return 'ok';
   }
   if (r === 'error' && !retried) {
@@ -4297,7 +4089,7 @@ async function refreshStaleItems() {
   if (S.vaultKey && !S.editing) render();
 }
 // Im Browser wurde ohne Abmelden ein anderes Konto angemeldet: mitwechseln, aber nie mitten in einer Eingabe
-const accountId = (local, server, name) => (local || server === DESKTOP_URL ? 'lumen-local:' : String(server || '').replace(/\/+$/, '').toLowerCase()) + '|' + name;
+const accountId = (local, server, name) => (local ? 'lumen-local:' : String(server || '').replace(/\/+$/, '').toLowerCase()) + '|' + name;
 let accountStale = false;
 async function switchAccount() {
   if (S.editing || S.failed.length || $overlay.childElementCount) {

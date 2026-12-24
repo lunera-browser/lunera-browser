@@ -21,6 +21,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
 
 const PREF_ON = "lunera.tabsleep.enabled";
 const PREF_MIN = "lunera.tabsleep.minutes";
+const PREF_KEEP = "lunera.tabsleep.keepMinutes";
 const PREF_FREED = "lunera.tabsleep.freedMB";
 const PREF_METERED = "lunera.preload.metered";
 const PREF_SAVE = "lumen.perf.saveMem";
@@ -68,6 +69,13 @@ export const LuneraPerf = {
       !Services.prefs.prefHasUserValue(PREF_ON)
     ) {
       Services.prefs.setBoolPref(PREF_ON, false);
+    }
+    // 15 und 60 Minuten gibt es nicht mehr
+    for (const pref of [PREF_MIN, PREF_KEEP]) {
+      const min = Services.prefs.getIntPref(pref, 0);
+      if (min > 0 && min != 30 && min != 120) {
+        Services.prefs.setIntPref(pref, min < 60 ? 30 : 120);
+      }
     }
     Services.prefs.addObserver(PREF_ON, () => this._arm());
     Services.obs.addObserver(() => this._updateMetered(), "network:link-type-changed");

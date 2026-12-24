@@ -18,7 +18,7 @@ for f in shots/website/roh/*.mov shots/bekannt/roh/*.mov; do
   case "$n" in *-hoch-*) g=1080:1350 b=576;; *) g=1440:900 b=720;; esac; r=60; case "$f" in *bekannt/*) r=30;; esac
   ffmpeg -y -loglevel error -i "$f" -an -vf "fps=60:start_time=0,tpad=stop_mode=clone:stop_duration=$((s + 9)),trim=start=$a:duration=$s,setpts=PTS-STARTPTS,scale=$g:flags=lanczos,fps=$r,format=yuv420p" \
     -c:v libx264 -preset slow -crf 24 -maxrate 1900k -bufsize 3800k -movflags +faststart "$o" || rc=1
-  [ $r$b = 30720 ] && { ffmpeg -y -loglevel error -i "$f" -an -vf "fps=60:start_time=0,tpad=stop_mode=clone:stop_duration=$((s + 9)),trim=start=$a:duration=$s,setpts=PTS-STARTPTS,fps=30,format=yuv420p" -c:v libx264 -preset slow -crf 18 -movflags +faststart "$d/$n-master.mp4" || rc=1; }
+  [ $r$b = 30720 ] && { ffmpeg -y -loglevel error -i "$f" -an -vf "fps=60:start_time=0,tpad=stop_mode=clone:stop_duration=$((s + 9)),trim=start=$a:duration=$s,setpts=PTS-STARTPTS,fps=30,format=yuv420p" -c:v libx264 -preset slow -crf 10 -movflags +faststart "$d/$n-master.mp4" || rc=1; }
   ffmpeg -y -loglevel error -i "$o" -frames:v 1 "$d/$n-standbild.png" || rc=1
   ffmpeg -y -loglevel error -i "$o" -vf "fps=12,scale=$b:-2:flags=lanczos" -c:v libwebp_anim -loop 0 -quality 62 -compression_level 6 "$d/$n.webp" || rc=1
   echo "roh $(ffprobe -v error -select_streams v -show_entries stream=codec_name,width,height,nb_frames,duration -of csv=p=0 "$f")"

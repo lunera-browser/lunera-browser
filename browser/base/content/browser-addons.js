@@ -2950,14 +2950,19 @@ var gUnifiedExtensions = {
   },
 
   async onPinToToolbarChange(menu, event) {
-    let shouldPinToToolbar = event.target.hasAttribute("checked");
+    const isCheckbox = event.target.getAttribute("type") == "checkbox";
+    let shouldPinToToolbar = isCheckbox
+      ? event.target.hasAttribute("checked")
+      : !event.target.hasAttribute("pinned");
     // Revert the checkbox back to its original state. This is because the
     // addon context menu handlers are asynchronous, and there seems to be
     // a race where the checkbox state won't get set in time to show the
     // right state. So we err on the side of caution, and presume that future
     // attempts to open this context menu on an extension button will show
     // the same checked state that we started in.
-    event.target.toggleAttribute("checked", !shouldPinToToolbar);
+    if (isCheckbox) {
+      event.target.toggleAttribute("checked", !shouldPinToToolbar);
+    }
 
     let widgetId = this._getWidgetId(menu);
     if (!widgetId) {

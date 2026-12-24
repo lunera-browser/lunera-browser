@@ -175,7 +175,7 @@ var gLumenDesign = {
       const own = this.layers(getComputedStyle(root).backgroundImage);
       const stars = own.length == 3 && own[0].startsWith("url(");
       vars["--lumen-custom-image"] = stars ? `${own[0]}, ${own[1]}, ${verlauf}` : verlauf;
-      vars["--lumen-custom-size"] = stars ? "460px 460px, 730px 730px, 100% 100%" : "100% 100%";
+      vars["--lumen-custom-size"] = stars ? "820px 820px, 1270px 1270px, 100% 100%" : "100% 100%";
     }
     for (const [name, value] of Object.entries(vars)) {
       if (value === null || value === undefined) {
@@ -186,7 +186,6 @@ var gLumenDesign = {
     }
     root.toggleAttribute("lumen-verlauf", !!verlauf);
     if (typeof gLuneraStartPage == "object" && window.gBrowser) {
-      gLuneraStartPage.markSky();
       const doc = gLuneraStartPage.doc();
       if (doc) {
         gLuneraStartPage.sky(doc);
@@ -897,27 +896,6 @@ var gLuneraStartPage = {
   _held: [],
   _heldLeft: null,
 
-  init() {
-    const mark = () => this.markSky();
-    gBrowser.tabContainer.addEventListener("TabSelect", mark);
-    const progress = { onLocationChange: mark };
-    gBrowser.addProgressListener(progress);
-    Services.prefs.addObserver("lumen.design.backdrop", mark);
-    window.addEventListener("unload", () => {
-      gBrowser.removeProgressListener(progress);
-      Services.prefs.removeObserver("lumen.design.backdrop", mark);
-    }, { once: true });
-    mark();
-  },
-
-  // Sterne: Leiste und Startseite sind eine Flaeche, die Trennlinie entfaellt (lumen-ruhe.css)
-  markSky() {
-    const root = document.documentElement;
-    const on =
-      (Services.prefs.getStringPref("lumen.design.backdrop", "") == "sterne" || root.hasAttribute("lumen-verlauf")) && !!this.doc();
-    root.toggleAttribute("lunera-sky", on);
-  },
-
   // Die Startseite zeigt den Himmel des Fensters an derselben Stelle weiter. Ruft lumen-newtab-host.js auf.
   sky(doc) {
     const page = doc.defaultView;
@@ -929,7 +907,7 @@ var gLuneraStartPage = {
       mine &&
       Services.prefs.getStringPref("lumen.design.backdrop", "") == "sterne" &&
       cs.backgroundImage.includes("url(");
-    const verlauf = mine && !on && document.documentElement.hasAttribute("lumen-verlauf");
+    const verlauf = mine && !on && cs.backgroundImage.includes("gradient(");
     root.classList.toggle("lunera-sky", on);
     root.classList.toggle("lumen-verlauf", verlauf);
     const waves = mine && Services.prefs.getStringPref("lumen.design.backdrop", "") == "wellen";
@@ -947,7 +925,7 @@ var gLuneraStartPage = {
     if (waves) {
       this.waves(root, zoom);
     }
-    set("size", `${460 * zoom}px ${460 * zoom}px, ${730 * zoom}px ${730 * zoom}px, 100% 100%`);
+    set("size", `${820 * zoom}px ${820 * zoom}px, ${1270 * zoom}px ${1270 * zoom}px, 100% 100%`);
     set("color", cs.backgroundColor);
     set("image", cs.backgroundImage);
   },
@@ -1574,5 +1552,4 @@ var gLuneraLight = {
 
 window.addEventListener("load", () => {
   gLuneraLight.init();
-  gLuneraStartPage.init();
 }, { once: true });

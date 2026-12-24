@@ -844,9 +844,9 @@ function mode() {
 // Design-Vorschauen: bei „Auto“ beide Varianten (links hell, rechts dunkel), sonst die gewählte
 const previewModes = () => themeChoice() === 'system' ? ['light', 'dark'] : [mode()];
 function tintStripes(t, m) {
-  if (m !== 'light' && t.dark) return t.dark.l.map(l => h('i', { style: 'background:hsl(' + t.dark.h + ' ' + t.dark.s + '% ' + l + '%)' }));
-  const L = m === 'light' ? [93, 97, 88] : [12, 15, 19], sat = m === 'light' ? Math.min(t.s * 1.8, 45) : t.s;
-  return L.map(l => h('i', { style: 'background:hsl(' + t.h + ' ' + sat + '% ' + l + '%)' }));
+  const light = m === 'light', sat = light ? Math.min(t.s * 1.8, 60) : t.s, c = (l, s = sat) => 'hsl(' + t.h + ' ' + s + '% ' + l + '%)';
+  const list = t.stripes ? t.stripes[light ? 'light' : 'dark'] : light ? [c(93), c(99), c(36)] : [c(12), c(24), c(74, Math.min(t.s * 2, 60))];
+  return list.map(bg => h('i', { style: 'background:' + bg }));
 }
 function tintPrev(t) {
   const [a, b] = previewModes();
@@ -871,23 +871,24 @@ function designPrefs() {
 // natürlichen, gedämpften Farbton – h = Farbton (Grad), s = Sättigung (Prozent). Grau = ganz neutral.
 // Nachtblau steht vorn: Standard für neue Konten (bestehende ohne eigene Wahl behalten Grau, siehe Umstellung d3)
 const TINTS = {
-  sturm: { label: 'Sturm', h: 210, s: 20 },
-  ruhe: { label: 'Ruhe', h: 70, s: 12, dark: { h: 222, s: 13, l: [20, 24, 29] } },
-  nacht: { label: 'Nachtblau', h: 232, s: 20 },
-  grau: { label: 'Grau', h: 0, s: 0 },
-  schiefer: { label: 'Schiefer', h: 215, s: 12 },
-  ozean: { label: 'Ozean', h: 200, s: 22 },
-  salbei: { label: 'Salbei', h: 140, s: 10 },
-  wald: { label: 'Wald', h: 155, s: 18 },
-  sand: { label: 'Sand', h: 38, s: 22 },
-  terrakotta: { label: 'Terrakotta', h: 15, s: 24 },
-  pflaume: { label: 'Pflaume', h: 300, s: 10 }
+  kobalt: { label: 'Kobalt', h: 219, s: 60, stripes: { light: ['linear-gradient(165deg, #dfecfe 8%, #bdd6fb)', '#fafcff', '#1746b8'], dark: ['linear-gradient(165deg, #08173c 8%, #143c88)', '#1c3a80', '#6fb0ff'] } },
+  ozean: { label: 'Ozean', h: 188, s: 78, stripes: { light: ['linear-gradient(165deg, #e1f6fa 8%, #d5f2f6)', '#fbfefe', '#19707d'], dark: ['linear-gradient(165deg, #073036 8%, #0b3c44)', '#165660', '#71e2f4'] } },
+  wald: { label: 'Wald', h: 154, s: 62, stripes: { light: ['linear-gradient(165deg, #e3f8ef 8%, #d7f4e7)', '#fbfefd', '#21734f'], dark: ['linear-gradient(165deg, #0c3221 8%, #113e2b)', '#1e593f', '#77eeba'] } },
+  salbei: { label: 'Salbei', h: 88, s: 46, stripes: { light: ['linear-gradient(165deg, #eef6e4 8%, #e6f2d9)', '#fdfefb', '#4e7026'], dark: ['linear-gradient(165deg, #202d11 8%, #293817)', '#3d5125', '#b5de87'] } },
+  sand: { label: 'Sand', h: 42, s: 66, stripes: { light: ['linear-gradient(165deg, #fcf3de 8%, #faeed1)', '#fffdfa', '#846213'], dark: ['linear-gradient(165deg, #33270a 8%, #403110)', '#5a481c', '#f2cc73'] } },
+  terrakotta: { label: 'Terrakotta', h: 18, s: 66, stripes: { light: ['linear-gradient(165deg, #fde7de 8%, #faddd1)', '#fffcfa', '#a34117'], dark: ['linear-gradient(165deg, #33170a 8%, #401e10)', '#693620', '#f29e7a'] } },
+  rubin: { label: 'Rubin', h: 350, s: 62, stripes: { light: ['linear-gradient(165deg, #fcdee3 8%, #fad1d8)', '#fffafb', '#aa1830'], dark: ['linear-gradient(165deg, #320c12 8%, #3e1118)', '#67232e', '#f08799'] } },
+  pflaume: { label: 'Pflaume', h: 316, s: 52, stripes: { light: ['linear-gradient(165deg, #fae0f3 8%, #f7d4ee)', '#fefbfd', '#a31f80'], dark: ['linear-gradient(165deg, #2f0f26 8%, #3a1530)', '#612852', '#e68bce'] } },
+  violett: { label: 'Violett', h: 268, s: 58, stripes: { light: ['linear-gradient(165deg, #ecdefc 8%, #e4d1fa)', '#fcfaff', '#5c18aa'], dark: ['linear-gradient(165deg, #1d0d30 8%, #26123d)', '#432565', '#b88aec'] } },
+  nacht: { label: 'Nachtblau', h: 242, s: 46, stripes: { light: ['linear-gradient(165deg, #e0dffb 8%, #d4d3f8)', '#fbfafe', '#1e19a9'], dark: ['linear-gradient(165deg, #11112d 8%, #181738)', '#2d2c5e', '#9593e2'] } },
+  sturm: { label: 'Sturm', h: 208, s: 20, stripes: { light: ['linear-gradient(165deg, #e8eef3 8%, #dee6ed)', '#fcfdfd', '#45637d'], dark: ['linear-gradient(165deg, #181f25 8%, #20282f)', '#3a4650', '#a3b6c8'] } },
+  grau: { label: 'Grau', h: 0, s: 0, stripes: { light: ['linear-gradient(165deg, #ededed 8%, #e6e6e6)', '#fcfcfc', '#616161'], dark: ['linear-gradient(165deg, #1f1f1f 8%, #282828)', '#454545', '#b4b4b4'] } }
 };
 const isFlat = () => true;
 // Liquid Glass gibt es nur noch fest am Umschalter Erscheinungsbild (shared/app.css), keinen Schalter mehr dafür
 // Weniger Bewegung: Schalter „Animationen reduzieren“ oder die entsprechende Windows Einstellung
 function lessMotion() { return !!(S.settings && S.settings.reduceMotion) || matchMedia('(prefers-reduced-motion: reduce)').matches; }
-const DEFAULT_TINT = 'sturm';
+const DEFAULT_TINT = 'kobalt';
 const tintKeyNow = () => TINTS[S.settings.tint] || S.settings.tint === 'farben' ? S.settings.tint : DEFAULT_TINT;
 // Pur „Eigene“: frei gewählte Farbe → Farbton und Sättigung (die Helligkeit bestimmt weiter das Design)
 function hexTint(hex) {
@@ -898,7 +899,7 @@ function hexTint(hex) {
   const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
   return { label: 'Eigene', h: Math.round((hh * 60 + 360) % 360), s: Math.round(Math.min(60, s * 100)) };
 }
-const BACKDROPS = ['kurven', 'wellen', 'sterne', 'ruhig'];
+const BACKDROPS = ['kurven', 'sterne', 'wellen', 'ruhig'];
 const backdropKey = () => BACKDROPS.includes(S.settings.backdrop) ? S.settings.backdrop : 'kurven';
 const curTint = () => S.settings.tint === 'farben' ? hexTint(colorList()[0]) : TINTS[tintKeyNow()];
 
@@ -2986,7 +2987,7 @@ function svgImage(svg, color, size) {
   const cs = svg.isConnected ? getComputedStyle(svg) : null;
   c.setAttribute('fill', cs && cs.fill && cs.fill !== 'rgb(0, 0, 0)' ? cs.fill : 'none');
   c.setAttribute('stroke', color);
-  c.setAttribute('stroke-width', cs ? (parseFloat(cs.strokeWidth) || 1.8) : 1.8);
+  c.setAttribute('stroke-width', cs ? (parseFloat(cs.strokeWidth) || 1.75) : 1.75);
   c.setAttribute('stroke-linecap', cs ? cs.strokeLinecap : 'round');
   c.setAttribute('stroke-linejoin', cs ? cs.strokeLinejoin : 'round');
   const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(c.outerHTML.replace(/currentColor/g, color));
@@ -3532,13 +3533,14 @@ function zoom(dir) {
 
 const ENGINES = {
   ddg: ['DuckDuckGo', 'https://duckduckgo.com/?q=%s'],
-  google: ['Google', 'https://www.google.com/search?q=%s'],
-  bing: ['Bing', 'https://www.bing.com/search?q=%s'],
   startpage: ['Startpage', 'https://www.startpage.com/do/search?q=%s'],
   ecosia: ['Ecosia', 'https://www.ecosia.org/search?q=%s'],
-  brave: ['Brave Search', 'https://search.brave.com/search?q=%s'],
   qwant: ['Qwant', 'https://www.qwant.com/?q=%s'],
+  brave: ['Brave Search', 'https://search.brave.com/search?q=%s'],
+  google: ['Google', 'https://www.google.com/search?q=%s'],
+  bing: ['Bing', 'https://www.bing.com/search?q=%s'],
   kagi: ['Kagi', 'https://kagi.com/search?q=%s'],
+  // nicht mehr angeboten, bleibt aber bei allen, die sie eingestellt haben
   yahoo: ['Yahoo', 'https://search.yahoo.com/search?p=%s'],
   yandex: ['Yandex', 'https://yandex.com/search/?text=%s'],
   wikipedia: ['Wikipedia', 'https://www.wikipedia.org/search-redirect.php?family=wikipedia&search=%s']
@@ -4534,12 +4536,12 @@ function updateRow() {
 
 function uboSettings() {
   const open = async () => { if (!(await call('ubo-options'))) toast('uBlock Origin ist ausgeschaltet oder nicht installiert.', true); };
-  const info = h('span', null, translate('Blockiert Werbung und Tracker (uBlock Origin).'));
+  const info = h('span', { hidden: true }, translate('uBlock Origin ist nicht installiert.'));
   const filt = h('button', { class: 'btn btn-sm', type: 'button', onclick: open }, 'Filter anpassen …');
   const sw = switchEl(true, v => Promise.resolve(call('ubo-set', { on: v })).then(show).catch(e => { toast(e.message || String(e), true); Promise.resolve(call('ubo-state')).then(show); }));
   const cb = sw.querySelector('input');
-  cb.setAttribute('aria-label', translate('Werbeblocker'));
-  const filtRow = srow('Filter', null, filt);
+  cb.setAttribute('aria-label', translate('Werbung blockieren'));
+  const filtRow = srow('Filter', 'uBlock Origin', filt);
   const again = h('button', { class: 'btn btn-sm', type: 'button', hidden: true, onclick: () => {
     again.disabled = true;
     Promise.resolve(call('ubo-install')).then(show).catch(e => toast(e.message || String(e), true)).finally(() => { again.disabled = false; });
@@ -4551,13 +4553,13 @@ function uboSettings() {
     sw.hidden = !r.installed && !!r.canInstall;
     again.hidden = !sw.hidden;
     filtRow.hidden = !r.on;
-    info.textContent = translate(r.installed ? 'Blockiert Werbung und Tracker (uBlock Origin).' : 'uBlock Origin ist nicht installiert.');
+    info.hidden = !!r.installed;
   }
   Promise.resolve(call('ubo-state')).then(show).catch(() => {});
   window.__lumenUboView = r => { if (sw.isConnected) show(r); };
   const rows = [
     h('div', { class: 'sec-title' }, 'Werbung und Tracker'),
-    h('div', { class: 'srow' }, h('div', { class: 'txt' }, h('b', null, 'Werbeblocker'), info), again, sw)
+    h('div', { class: 'srow' }, h('div', { class: 'txt' }, h('b', null, 'Werbung blockieren'), info), again, sw)
   ];
   rows.filtRow = filtRow;
   return rows;
@@ -4623,7 +4625,7 @@ function shieldSettings() {
   const offHide = () => { const on = S.settings.adblock !== false; rows.slice(2).forEach(x => { x.hidden = !on || (x === engRow && !engAvail); }); };
   const rows = [
     h('div', { class: 'sec-title' }, 'Werbung und Tracker'),
-    srow('Werbeblocker', 'Blockiert Werbung und Tracker.', switchEl(S.settings.adblock !== false, v => { S.settings.adblock = v; saveUser('settings', 150); offHide(); })),
+    srow('Werbung blockieren', null, switchEl(S.settings.adblock !== false, v => { S.settings.adblock = v; saveUser('settings', 150); offHide(); })),
     engRow,
     lumenOnly(h('div', { class: 'srow srow-stack' }, h('div', { class: 'txt' }, h('b', null, 'Stärke'), info),
       seg(SHIELD_MODES.filter(m => m[0] !== 'off'), c.mode, v => { set('mode', v, true); info.textContent = translate(SHIELD_INFO[v] || ''); }))),
@@ -5128,7 +5130,7 @@ function openClearData() {
     h('div', { class: 'panel-head' }, icon('trash'), h('h2', null, 'Browserdaten löschen'), iconBtn('x', 'Schließen (Esc)', closeOverlay)),
     h('div', { class: 'panel-body' },
       window.__lumenGeckoSettings ? null : h('p', { class: 'hint', style: 'margin:0 0 6px' }, 'Gilt nur für dein Konto ' + (S.user.guest ? '(Gast)' : displayName(S.user)) + '. Passwörter in Lunera Vault bleiben unberührt.'),
-      window.__lumenGeckoSettings ? srow('Zeitraum', null, seg([['hour', 'Letzte Stunde'], ['today', 'Heute'], ['all', 'Alles']], range, v => { range = v; })) : null,
+      window.__lumenGeckoSettings ? srow('Welcher Zeitraum', null, selectEl([['hour', 'Letzte Stunde'], ['today', 'Heute'], ['week', 'Letzte 7 Tage'], ['all', 'Gesamter Zeitraum']], range, v => { range = v; })) : null,
       opts.map(([k, l, d, on]) => {
         boxes[k] = switchEl(on, sync);
         boxes[k].querySelector('input').setAttribute('aria-label', l);
@@ -5154,9 +5156,8 @@ function engineGrid(withOwn = false) {
     box.append(img);
     return box;
   };
-  const SHOWN = ['bing', 'brave', 'ddg', 'ecosia', 'google', 'kagi', 'qwant', 'startpage'];
-  const list = Object.entries(ENGINES).filter(([k]) => SHOWN.includes(k) || k === cur)
-    .sort((a, b) => (b[0] === cur) - (a[0] === cur) || a[1][0].localeCompare(b[1][0]));
+  const GONE = ['yahoo', 'yandex', 'wikipedia'];
+  const list = Object.entries(ENGINES).filter(([k]) => !GONE.includes(k) || k === cur);
   const grid = h('div', { class: 'engine-list', role: 'radiogroup' }, list.map(([k, v]) => h('button', { class: 'engine-row' + (cur === k ? ' active' : ''), type: 'button', role: 'radio', 'aria-checked': String(cur === k), 'data-engine': k, onclick: e => {
     S.settings.engine = k; saveUser('settings', 150);
     grid.querySelectorAll('.engine-row').forEach(b => { b.classList.toggle('active', b === e.currentTarget); b.setAttribute('aria-checked', String(b === e.currentTarget)); });
@@ -6920,10 +6921,6 @@ async function renderSettings(container) {
   const BG_STARS = [[9, 15, 0.7, 0.5], [21, 47, 1.1, 0.85], [34, 27, 0.5, 0.45], [43, 12, 0.9, 0.7], [52, 52, 0.6, 0.5], [63, 34, 1.4, 0.95], [76, 18, 0.6, 0.5], [84, 49, 0.9, 0.65], [97, 12, 0.5, 0.45], [104, 30, 0.7, 0.6], [113, 51, 1.2, 0.85], [124, 14, 1, 0.75], [133, 41, 0.5, 0.5], [147, 24, 0.7, 0.55], [155, 52, 0.6, 0.45], [163, 13, 1.3, 0.9], [174, 36, 0.9, 0.65], [182, 52, 0.7, 0.5], [191, 20, 0.6, 0.55]];
   const bgPrev = k => {
     const el = (n, a, ...c) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const x in a) e.setAttribute(x, a[x]); e.append(...c); return e; };
-    if (k === 'kurven') {
-      return el('svg', { viewBox: '360 250 1000 620', preserveAspectRatio: 'xMaxYMax meet' },
-        ...['M1040 420V560A110 110 0 0 0 1150 670H1440', 'M998 372V560A152 152 0 0 0 1150 712H1440', 'M956 324V560A194 194 0 0 0 1150 754H1440', 'M914 276V560A236 236 0 0 0 1150 796H1440'].map(d => el('path', { d })));
-    }
     if (k === 'wellen') {
       return el('svg', { viewBox: '0 0 1000 560', preserveAspectRatio: 'none' },
         ...[0, 1, 2, 3].map(n => { const a = 70 - 8 * n, y = 260 + 72 * n; return el('path', { d: `M-20 ${y + a}C220 ${y + a * 1.5} 300 ${y - a} 550 ${y - a * .2}C800 ${y + a * .6} 850 ${y + a} 1020 ${y - a * .9}V580H-20Z` }); }));
@@ -6936,7 +6933,7 @@ async function renderSettings(container) {
   };
   const bgTile = (k, l) => h('button', { type: 'button', class: 'ap-card ap-bg' + (backdropKey() === k ? ' active' : ''), onclick: e => { pickCards(bgBox, e.currentTarget); set('backdrop', k); } },
     h('span', { class: 'ap-bgp ap-bgp-' + k, 'aria-hidden': 'true' }, bgPrev(k)), h('b', null, l));
-  const bgBox = h('div', { class: 'ap-cards ap-4' }, [['kurven', 'Streifen'], ['wellen', 'Wellen'], ['sterne', 'Sterne'], ['ruhig', 'Schlicht']].map(([k, l]) => bgTile(k, l)));
+  const bgBox = h('div', { class: 'ap-cards ap-4' }, [['kurven', 'Streifen'], ['sterne', 'Sterne'], ['wellen', 'Wellen'], ['ruhig', 'Schlicht']].map(([k, l]) => bgTile(k, l)));
   // Anordnung: Tabs oben oder unten (nur bei Tabs oben), Adressleiste oben, unten oder in der Seitenleiste
   const relayout = (k, v) => { set(k, v); applyLayout(); renderStatic(); };
   const addrOpts = () => [['top', 'Oben'], ['bottom', 'Unten'], ...(S.settings.layout !== 'horizontal' ? [['side', 'In der Seitenleiste']] : [])];
@@ -6954,7 +6951,7 @@ async function renderSettings(container) {
   };
   showLayoutRows();
   const sleepRow = srow('Schlafen nach', null,
-    selectEl([['0', 'Nur bei knappem Speicher'], ['15', '15 Minuten'], ['30', '30 Minuten'], ['60', '1 Stunde']], S.settings.tabSleep ? String(S.settings.tabSleepMin || 30) : '0',
+    selectEl([['0', 'Nie'], ['30', '30 Minuten'], ['120', '2 Stunden']], S.settings.tabSleep ? String(S.settings.tabSleepMin || 30) : '0',
       v => { if (v === '0') set('tabSleep', false); else { set('tabSleepMin', Number(v)); set('tabSleep', true); } }));
   const memOn = !!(S.settings.saveMem || (window.__lumenGeckoSettings && S.settings.tabSleep));
   sleepRow.hidden = !memOn || !window.__lumenGeckoSettings;
@@ -7084,8 +7081,10 @@ async function renderSettings(container) {
     srow('Passwörter', 'Anmeldungen füllst du über das Schloss im Eingabefeld aus.',
       h('button', { class: 'btn btn-sm', type: 'button', onclick: async () => { if (!(await call('open-lock'))) toast('Lunera Vault wurde nicht gefunden.', true); } }, icon('vault'), 'Lunera Vault')),
     shield,
-    srow('Tracking-Schutz', null,
-      selectEl([['strict', 'Überall'], ['basic', 'Nur in privaten Fenstern'], ['none', 'Aus']], S.settings.tracking === 'balanced' ? 'strict' : S.settings.tracking, v => { set('tracking', v); applyTheme(); })),
+    kw(srow('Tracker blockieren', null, switchEl(S.settings.tracking !== 'none', v => {
+      set('tracking', v ? 'strict' : 'none'); applyTheme();
+      if (!PRIVAT) Promise.resolve(call('ubo-trackers', { on: v })).catch(e => toast(e.message || String(e), true));
+    })), 'Tracking-Schutz'),
     wgRow(),
     h('div', { class: 'sec-title' }, 'Tabs'),
     srow('Beim Start', null, seg([['restore', 'Letzte Tabs öffnen'], ['newtab', 'Neuer Tab']], S.settings.startup, v => set('startup', v))),

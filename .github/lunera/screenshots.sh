@@ -43,15 +43,19 @@ if [ "$PART" = website ]; then
   done
   # Clips fuer den Trailer: nur en und hell; ein Ausfall macht die Bilder nicht ungueltig
   case ",${LUNERA_ONLY:-}," in *,alltag-film,*)
-    LIMIT=2400; alt=$rc
+    LIMIT=3000; alt=$rc
     LUNERA_ONLY=alltag-film take "$HERE/mac_film.py" --bin "$BIN" --lang en --scheme light --out shots/website --work shots-work/film
     [ "$rc" = "$alt" ] || echo "Trailer: nicht alle Clips gelungen"; [ "$alt" = 0 ] && rc=0 ;;
   esac
   # Bekannte Websites fuer lunera.lu, eigener Ordner wegen gleicher Dateinamen; faellt ein Motiv aus, zaehlen die uebrigen
   case ",${LUNERA_ONLY:-}," in *,bekannt,*)
-    LIMIT=2400; alt=$rc; mkdir -p shots/bekannt; motive=bekannt
+    LIMIT=6000; alt=$rc; mkdir -p shots/bekannt; motive=bekannt
     case "$LUNERA_ONLY" in bekannt,*) motive=${LUNERA_ONLY#bekannt,};; esac
+    case ",$motive," in *,bekannt,*|*,farbauswahl,*)
+      for scheme in light dark; do take "$HERE/einfuehrung.py" --bin "$BIN" --lang en --scheme $scheme --out shots/bekannt --work "shots-work/farbauswahl-$scheme" --farben; done ;;
+    esac
     for scheme in light dark; do
+      case ",$motive," in *,nurhell,*) [ $scheme = dark ] && continue;; esac
       LUNERA_ONLY=bekannt take "$HERE/mac_bekannt.py" --bin "$BIN" --lang en --scheme $scheme --motive "$motive" --out shots/bekannt --work "shots-work/bekannt-$scheme"
     done
     rc=$alt; ls shots/bekannt/*.png >/dev/null 2>&1 || [ "${LUNERA_ONLY%%,*}" != bekannt ] || rc=1

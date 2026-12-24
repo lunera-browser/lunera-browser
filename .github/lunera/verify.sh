@@ -78,6 +78,18 @@ h System; sw_vers; uname -m; sysctl -n machdep.cpu.brand_string
 h Datei; ls -la "$DMG"; shasum -a 256 "$DMG"; hdiutil verify "$DMG" 2>&1 | tail -2; hdiutil imageinfo "$DMG" | grep -E "Format:|Compressed Ratio"
 h "Gatekeeper-Zustand des Rechners"; spctl --status; sudo spctl --status --verbose 2>&1
 
+# Update: altes DMG liegt in alt/ (LUNERA_ALT = Lauf), alte Fassung steht in dessen Info.plist
+if [ "$T" = update ]; then
+  ALT=$(find "$PWD/alt" -name '*.dmg' | head -1); [ -n "$ALT" ] || { echo "FEHLER altes DMG fehlt"; exit 1; }
+  for x in alt neu; do
+    d=$DMG; [ $x = neu ] || d=$ALT
+    mkdir -p mnt-$x app-$x; hdiutil attach "$d" -nobrowse -readonly -mountpoint "$PWD/mnt-$x" > /dev/null; ditto mnt-$x/Lunera.app app-$x/Lunera.app; hdiutil detach mnt-$x -quiet
+  done
+  ver() { /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "app-$1/Lunera.app/Contents/Info.plist"; }
+  h "Update von $(ver alt) auf $(ver neu)"; grep -h BuildID app-*/Lunera.app/Contents/Resources/application.ini
+  perl -e 'alarm shift; exec @ARGV' 900 python3 -u "$HERE/mac_update.py" --alt "$PWD/app-alt/Lunera.app/Contents/MacOS/lumen" --bin "$PWD/app-neu/Lunera.app/Contents/MacOS/lumen" --von "$(ver alt)" --auf "$(ver neu)" --out "$V/update" --work "$PWD/work-update/p"; r=$?
+  echo "Ende: $r"; exit $r
+fi
 funk() {
   for L in "$@"; do
     h "Funktionen $L"; perl -e 'alarm shift; exec @ARGV' 1700 python3 -u "$HERE/verify.py" --bin "$APP/Contents/MacOS/lumen" --lang $L --out "$V/funktionen-$L" --work "$PWD/verify-work-$L" ${NUR:+--only "$NUR"}; echo "Ende: $?"; pkill -f "$APP/Contents/MacOS"; sleep 3
@@ -85,9 +97,9 @@ funk() {
   ls "$HOME/Library/Logs/DiagnosticReports" 2>/dev/null
   rm -f "$V"/funktionen-*/druck.pdf; rm -rf "$V"/funktionen-*/ohne-schatten "$V"/funktionen-*/render-2x
 }
-if [ "$T" = de ] || [ "$T" = en ] || [ "$T" = vault ] || [ "$T" = rest ]; then
+if [ "$T" = de ] || [ "$T" = en ] || [ "$T" = vault ] || [ "$T" = vaultde ] || [ "$T" = kobalt ] || [ "$T" = rest ]; then
   mkdir -p mnt; hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$PWD/mnt" >/dev/null; ditto mnt/Lunera.app /Applications/Lunera.app; hdiutil detach mnt -quiet
-  APP=/Applications/Lunera.app; [ "$T" = rest ] && { NUR="Echte Websites,PDF,Spaces,Einstellungen,uBlock,Lunera Lock,Neustart,Lock,Tastenkuerzel,Fensterknoepfe,Menueleiste,Fehlerkonsole"; T=de; }; [ "$T" = vault ] && { NUR="Echte Websites,Einstellungen,uBlock,Lunera Lock,Vault verdeckt,Neustart,Lock,Fehlerkonsole"; T=en; }; funk "$T"; exit 0
+  APP=/Applications/Lunera.app; [ "$T" = rest ] && { NUR="Echte Websites,PDF,Spaces,Einstellungen,uBlock,Lunera Lock,Neustart,Lock,Tastenkuerzel,Fensterknoepfe,Menueleiste,Fehlerkonsole"; T=de; }; [ "$T" = vault ] && { NUR="Echte Websites,Einstellungen,uBlock,Lunera Lock,Vault verdeckt,Neustart,Lock,Fehlerkonsole"; T=en; }; [ "$T" = kobalt ] && { h "Einfuehrung ueberall anfassbar"; if grep -q windowDraggingAllowed "$APP/Contents/Resources/browser/omni.ja"; then perl -e 'alarm shift; exec @ARGV' 700 python3 -u "$HERE/einfuehrung.py" --ziehen --bin "$APP/Contents/MacOS/lumen" --lang en --scheme light --out "$V/ziehen" --work "$PWD/zieh-work"; echo "Ende: $?"; pkill -f "$APP/Contents/MacOS"; sleep 3; else echo "HINWEIS: in diesem Bau noch nicht enthalten"; fi; NUR="Kobalt,Echte Websites,Einstellungen,Fehlerkonsole"; T=en; }; [ "$T" = vaultde ] && { NUR="Lunera Lock,Vault verdeckt,Fehlerkonsole"; T=de; }; funk "$T"; exit 0
 fi
 
 h "Als Download markieren und oeffnen"
@@ -116,6 +128,18 @@ xattr "$APP"; xattr -p com.apple.quarantine "$APP" 2>&1
 h Info; P="$APP/Contents/Info.plist"
 for k in CFBundleName CFBundleDisplayName CFBundleIdentifier CFBundleShortVersionString CFBundleVersion CFBundleGetInfoString LSMinimumSystemVersion CFBundleIconFile CFBundleIconName MozillaDeveloperRepoPath CFBundleLocalizations; do echo "$k: $(/usr/libexec/PlistBuddy -c "Print :$k" "$P" 2>&1 | tr '\n' ' ')"; done
 grep -A3 '^\[App\]' "$APP/Contents/Resources/application.ini"; grep -E "BuildID|SourceRepo" "$APP/Contents/Resources/"*.ini; du -sh "$APP"
+cat > carfarbe.swift <<'S'
+import AppKit
+let b = Bundle(path: CommandLine.arguments[1])!
+guard let i = b.image(forResource: "AppIcon") else { print("Assets.car: AppIcon fehlt"); exit(1) }
+let r = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 1024, pixelsHigh: 1024, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+NSGraphicsContext.saveGraphicsState(); NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: r); i.draw(in: NSRect(x: 0, y: 0, width: 1024, height: 1024)); NSGraphicsContext.restoreGraphicsState()
+let c = r.colorAt(x: 512, y: 130)!
+print(String(format: "Assets.car Grundfarbe: #%02X%02X%02X", Int(c.redComponent * 255 + 0.5), Int(c.greenComponent * 255 + 0.5), Int(c.blueComponent * 255 + 0.5)))
+try! r.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[2]))
+S
+swiftc carfarbe.swift -o carfarbe && perl -e 'alarm shift; exec @ARGV' 60 ./carfarbe "$APP" "$V/symbol-assets-car.png"
+sips -s format png "$VOL/.VolumeIcon.icns" --out "$V/symbol-dmg.png" >/dev/null 2>&1 || echo "HINWEIS: DMG-Symbol nicht lesbar"
 qlmanage -t -s 512 -o "$V" "$APP" >/dev/null 2>&1; sips -s format png "$APP/Contents/Resources/firefox.icns" --out "$V/symbol.png" >/dev/null
 
 h "Architektur und fremde Pfade"
@@ -188,6 +212,8 @@ echo "Neue Ordner:"; ls "$S" | comm -13 before.txt - ; ls "$HOME/Library/Caches"
 find "$S" -maxdepth 4 -name prefs.js
 osascript -e "tell application \"$APP\" to quit" 2>&1 || pkill -TERM -f "$APP/Contents/MacOS/lumen"; for i in $(seq 30); do pgrep -f "$APP/Contents/MacOS" >/dev/null || { echo "beendet nach $i s"; break; }; sleep 1; done; pgrep -lf "$APP/Contents/MacOS" || echo "keine Prozesse uebrig"
 start; pic zweiter-start; find "$S" -maxdepth 4 -name prefs.js
+defaults write com.apple.dock autohide -bool false; killall Dock; sleep 8; pic dock
+open -R "$APP"; sleep 6; pic finder
 osascript -e "tell application \"$APP\" to quit" || pkill -TERM -f "$APP/Contents/MacOS/lumen"; sleep 8; pgrep -lf "$APP/Contents/MacOS" || echo "sauber beendet"
 ls "$HOME/Library/Logs/DiagnosticReports" /Library/Logs/DiagnosticReports 2>/dev/null | grep -iE "lum|lun|plugin" || echo "keine Absturzberichte"
 h "Verbindungen im Leerlauf (frisches Profil, 90 s, ohne Zutun)"

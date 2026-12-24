@@ -3,7 +3,7 @@
 # Jeder Teil legt sein Ergebnis sofort als zip nach ergebnis/. Ein Fehler steht in ergebnis/kurz.txt und haelt die anderen Teile nicht auf.
 set -uo pipefail
 L=$PWD/.github/lunera; E=$PWD/ergebnis; W=$PWD/pruefung; mkdir -p "$E" "$W"
-NEU=0.9.2; ALT=0.8.9
+NEU=${NEU:-0.9.2}; ALT=0.8.9
 SHA=ad038ab89de462c5c4f7279b890e814d564825c99fc346751de4d33b8482a8f2; VON=https://download.lunera.lu/Lunera-$NEU-macos-universal.dmg
 SHA_ALT=6a8fc40a3dc67bbbe1a44edbeb3155c1e7b34589cd4979de18fcfeef02dce62a; VON_ALT=https://download.lunera.lu/Lunera-$ALT-macos-universal.dmg
 APP=$W/neu/Lunera.app; APP_ALT=$W/alt/Lunera.app
@@ -53,6 +53,27 @@ start() {
   ls "$HOME/Library/Logs/DiagnosticReports" 2>/dev/null | grep -iE "lum|lun|plugin" && { echo "NEIN Absturzbericht"; r=1; } || echo "ok keine Absturzberichte"
   return $r
 }
+# Grundfarbe des App-Symbols aus Assets.car, firefox.icns und dem DMG-Symbol: ueberall Lunera-Blau #1C59D6
+symbol() {
+  local m r=0
+  cat > "$W/farbe.swift" <<'S'
+import AppKit
+let a = CommandLine.arguments, i = a[1] == "app" ? Bundle(path: a[2])?.image(forResource: "AppIcon") : NSImage(contentsOfFile: a[2])
+guard let i else { print("NEIN Symbol fehlt: \(a[3])"); exit(1) }
+let r = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 1024, pixelsHigh: 1024, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+NSGraphicsContext.saveGraphicsState(); NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: r); i.draw(in: NSRect(x: 0, y: 0, width: 1024, height: 1024)); NSGraphicsContext.restoreGraphicsState()
+let c = r.colorAt(x: 512, y: 130)!, v = [c.redComponent, c.greenComponent, c.blueComponent].map { Int($0 * 255 + 0.5) }
+let ok = zip(v, [0x1C, 0x59, 0xD6]).allSatisfy { abs($0 - $1) < 26 }
+print((ok ? "ok" : "NEIN") + String(format: " Farbe %@: #%02X%02X%02X", a[3], v[0], v[1], v[2]))
+try! r.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: a[4])); exit(ok ? 0 : 1)
+S
+  swiftc "$W/farbe.swift" -o "$W/farbe" || { echo "NEIN Farbprobe nicht gebaut"; return 1; }
+  "$W/farbe" app "$APP" Assets.car "$W/symbol/assets-car.png" || r=1
+  "$W/farbe" bild "$APP/Contents/Resources/firefox.icns" firefox.icns "$W/symbol/firefox-icns.png" || r=1
+  m=$(mktemp -d); hdiutil attach "$W/neu.dmg" -nobrowse -readonly -mountpoint "$m" > /dev/null && { cp "$m/.VolumeIcon.icns" "$W/volume.icns"; hdiutil detach "$m" -quiet; }
+  sips -s format png "$W/volume.icns" --out "$W/symbol/dmg.png" > /dev/null || r=1
+  return $r
+}
 case "$1" in
   _datei) datei ;;
   _start) start ;;
@@ -62,6 +83,11 @@ case "$1" in
     raus "$W/neu.dmg" "$W/neu" || exit 1
     curl -fsSL --retry 3 --max-time 240 -o "$W/alt.dmg" "$VON_ALT" && echo "$SHA_ALT  $W/alt.dmg" | shasum -a 256 -c - && raus "$W/alt.dmg" "$W/alt" || echo "NICHT GEPRUEFT update: altes Lunera nicht geladen" | tee -a "$E/kurz.txt"
     teil datei 180 bash codemagic/pruef.sh _datei ;;
+  _symbol) symbol ;;
+  # Frisch gepackte DMG aus demselben Lauf
+  fertig)
+    cp "${FERTIG:?}" "$W/neu.dmg" && raus "$W/neu.dmg" "$W/neu" || { echo "FEHLER DMG nicht lesbar" | tee -a "$E/kurz.txt"; exit 1; }
+    teil datei 180 bash codemagic/pruef.sh _datei; teil symbol 90 bash codemagic/pruef.sh _symbol; teil start 120 bash codemagic/pruef.sh _start ;;
   start) teil start 120 bash codemagic/pruef.sh _start ;;
   funktion)
     teil funktion 660 python3 -u "$L/verify.py" --bin "$(bin "$APP")" --lang en --out "$W/funktion" --work "$W/work-funktion/p" \

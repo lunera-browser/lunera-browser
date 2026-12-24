@@ -49,6 +49,12 @@ def daten():
     return [r[0], kachel, *r[2:5]] == ["Update-Probe", True, True, False, 1], "Lesezeichen %s, Kachel da %s, Konto da %s, nach Passwort gesperrt %s, Eintraege %s (beim Start gesperrt: %s)" % (r[0], kachel, *r[2:])
 
 
+def ton():
+    """Ein bestehendes Profil behaelt seinen bisherigen Farbton; Kobalt gilt nur fuer neue."""
+    r = c.m.run("return ['lumen.design.tint', 'lumen.design.backdrop'].map(k => Services.prefs.getStringPref(k, '?'));")
+    return r[0] == vorher[0], "vorher %s, nachher %s" % (vorher, r)
+
+
 def lesbar():
     c.lock_page()
     r = c.js("""const done = arguments[arguments.length - 1]; (async () => { const l = () => [...document.querySelectorAll("[data-item]")].map(e => e.innerText.replace(/\\s+/g, " ").trim());
@@ -70,6 +76,7 @@ try:
     Shooter.start(c)
     c.m.run('Cc["@mozilla.org/security/x509certdb;1"].getService(Ci.nsIX509CertDB).addCertFromBase64(args[0], "C,,"); return 1;', c.site.ca)
     c.check("Update: alte Version", lambda: version(a.von))
+    vorher = c.m.run("return ['lumen.design.tint', 'lumen.design.backdrop'].map(k => Services.prefs.getStringPref(k, '?'));")
     c.check("Update: Daten anlegen", anlegen)
     c.check("Update: altes Lunera beenden", beenden)
     a.bin = neu
@@ -77,6 +84,7 @@ try:
         c.restart_same()
         c.check("Update: %s Start, Version" % n, lambda: version(a.auf))
         c.check("Update: %s Start, Daten" % n, daten)
+        c.check("Update: %s Start, Farbton" % n, ton)
         if n == "erster":
             c.check("Update: Eintrag lesbar", lesbar)
             c.check("Update: Ausfuellen", ausfuellen)
@@ -87,4 +95,4 @@ finally:
     c.site.close()
 schlecht = [r[0] for r in c.rows if not r[1]]
 print("Update: %d von %d bestanden %s" % (len(c.rows) - len(schlecht), len(c.rows), schlecht or ""))
-sys.exit(1 if schlecht or len(c.rows) != 11 else 0)
+sys.exit(1 if schlecht or len(c.rows) != 13 else 0)

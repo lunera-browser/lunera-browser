@@ -60,6 +60,15 @@ touch "$A"
 
 [ -z "${PATCH:-}" ] || python3 "$HERE/flicken.py" "$A/Contents/Resources/browser/omni.ja" "$TOPSRC" $([ "$PATCH" != liste ] || echo "$HERE/nur.txt")
 python3 -I "$HERE/pruefe-sprachdateien.py" "$A/Contents/Resources/browser/omni.ja"
+if [ "${PATCH:-}" = liste ] && grep -qE "^browser/branding/lumen/.*\.icns$" "$HERE/nur.txt"; then
+  # Neues App-Symbol: Assets.car frisch aus firefox.icns, dazu die icns-Dateien. Ohne Assets.car naehme macOS weiter das alte
+  R="$A/Contents/Resources"; rm -f "$TOPSRC/browser/branding/lumen/Assets.car"
+  mkdir -p "$TOPSRC/browser/app/macbuild/Contents"; [ -f "$TOPSRC/browser/app/macbuild/Contents/Info.plist.in" ] || : > "$TOPSRC/browser/app/macbuild/Contents/Info.plist.in"
+  (cd "$TOPSRC" && bash "$HERE/icon.sh")
+  [ -s "$TOPSRC/browser/branding/lumen/Assets.car" ] || { echo "Assets.car nicht gebaut"; exit 1; }
+  for f in firefox.icns document.icns Assets.car; do [ -f "$R/$f" ] || { echo "Fehlt in der App: $f"; exit 1; }; cat "$TOPSRC/browser/branding/lumen/$f" > "$R/$f"; done
+  shasum -a 256 "$R/firefox.icns" "$R/document.icns" "$R/Assets.car" "$TOPSRC/browser/branding/lumen/disk.icns"
+fi
 xattr -cr "$A"
 find "$A" -type f -print0 | while IFS= read -r -d '' f; do
   m="$(dirname "$(dirname "$f")")/Info.plist"

@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import website  # noqa: E402
 
 ALL = ["kacheln", "tabs", "spaces", "start", "video", "geteilt", "suche", "spaces-wechsel", "lock-funktionen", "lock-vorschlag", "farbtoene", "aussehen"]
-TINTS = ["sturm", "ruhe", "nacht", "grau", "schiefer", "ozean", "salbei", "wald", "sand", "terrakotta", "pflaume"]
+TINTS = ["kobalt", "ozean", "wald", "salbei", "sand", "terrakotta", "rubin", "pflaume", "violett", "nacht", "sturm", "grau"]
 SITE = {
     "film": "https://video.blender.org/w/23f3ef79-15dc-44c5-aa45-cf92e78a4509?start=61s",
     "bunny": "https://video.blender.org/w/6402b77c-b61f-4a06-96ca-c8420a2becf4",

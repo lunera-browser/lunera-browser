@@ -1,6 +1,6 @@
-// Lunera (Browser) – Name und Version. build.ps1 übernimmt beides für die .exe.
-export const APP_NAME = 'Lunera Browser';
-export const APP_VERSION = '0.6';
+// Lunera (Browser) – Name und Version. Die Version steht nur in firefox.js.
+export const APP_NAME = 'Lunera';
+export const APP_VERSION = globalThis.Services?.prefs.getStringPref('lunera.version', '') || '';
 
 // Slogans fuer Registrierung und Setup, nacheinander wie getippt angezeigt.
 // Je Sprache eigene Sprüche, die dort natürlich klingen (keine Übersetzungen der deutschen).

@@ -9,6 +9,8 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from demo_site import LOGIN, Site  # noqa: E402
+import einzelbild
+import farbton  # noqa: E402
 from screenshots import H, MAC, OHNE, W, Shooter  # noqa: E402
 
 ALL = ["start", "seite", "oben", "spaces", "lock", "farben", "spaces-wechsel", "tabs-lage", "lock-ausfuellen"]
@@ -62,6 +64,7 @@ class Website(Shooter):
           Cc["@mozilla.org/security/x509certdb;1"].getService(Ci.nsIX509CertDB).addCertFromBase64(args[0], "C,,");
           return 1;
         """, self.site.ca)
+        self.ton = farbton.anwenden(self.m)
         extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nachtrag.css")
         if os.path.exists(extra):
             with open(extra, encoding="utf-8") as f:
@@ -357,6 +360,11 @@ class Website(Shooter):
         self.front()
         win = self.main_window()
         rec = None
+        # film-karte rollt in der Website selbst, das laeuft nicht nach der angehaltenen Uhr
+        if win and not name.startswith("film-karte"):
+            t = einzelbild.aufnehmen(self, win, name, seconds, act)
+            if t is not None:
+                return t
         if win:
             os.makedirs(os.path.join(self.out, "roh"), exist_ok=True)
             mov = os.path.join(self.out, "roh", "%s%s.%d.mov" % (name, self.suffix, seconds))
@@ -388,7 +396,7 @@ class Website(Shooter):
           await sleep(2112); return 1;
         """)
 
-    def fill_login(self):
+    def fill_login(self, ruhe=0):
         box = """
           const root = document.querySelector("lunera-vault-ui, lumen-lock-ui")?.openOrClosedShadowRoot;
           const e = arguments[0] ? root?.querySelector(arguments[0]) : document.querySelector("input[name=username]");
@@ -397,7 +405,7 @@ class Website(Shooter):
         m = self.m
         try:
             self.content()
-            def click(sel, tries=20):
+            def click(sel, tries=20, echt=True):
                 for _ in range(tries):
                     v = m.cmd("WebDriver:ExecuteScript", {"script": box, "args": [sel], "sandbox": "system"})
                     v = v.get("value") if isinstance(v, dict) else v
@@ -406,12 +414,16 @@ class Website(Shooter):
                     time.sleep(0.2)
                 else:
                     raise RuntimeError("Nicht gefunden: %s" % (sel or "Benutzername"))
+                if not echt:
+                    return
                 m.cmd("WebDriver:PerformActions", {"actions": [{"type": "pointer", "id": "m", "parameters": {"pointerType": "mouse"}, "actions": [
                     {"type": "pointerMove", "x": int(v[0]), "y": int(v[1]), "duration": 250},
                     {"type": "pointerDown", "button": 0}, {"type": "pointerUp", "button": 0}]}]})
             time.sleep(1.2)
             click(None)
             time.sleep(1.4)
+            if ruhe:
+                click(".panel .item", 75, False); time.sleep(ruhe)
             t0 = time.time(); click(".panel .item", 75); self.ausfuellen = round(time.time() - t0 + 1.4, 1)
             time.sleep(1.8)
             v = m.cmd("WebDriver:ExecuteScript", {"script": "return [...document.querySelectorAll('input')].map(i => i.value.length)", "args": []})

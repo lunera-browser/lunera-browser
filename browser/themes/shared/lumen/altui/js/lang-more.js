@@ -81,14 +81,14 @@ export const MORE = {
   "zh": "仍要填充吗？",
   "cs": "Přesto vyplnit?"
  },
- "Add to favorites": {
-  "nl": "Aan favorieten toevoegen",
-  "fr": "Ajouter aux favoris",
-  "es": "Añadir a favoritos",
-  "ja": "お気に入りに追加",
-  "pl": "Dodaj do ulubionych",
-  "zh": "添加到收藏",
-  "cs": "Přidat do oblíbených"
+ "Add to bookmarks": {
+  "nl": "Aan bladwijzers toevoegen",
+  "fr": "Ajouter aux marque-pages",
+  "es": "Añadir a marcadores",
+  "ja": "ブックマークに追加",
+  "pl": "Dodaj do zakładek",
+  "zh": "添加到书签",
+  "cs": "Přidat do záložek"
  },
  "Saved sessions": {
   "nl": "Opgeslagen sessies",
@@ -315,23 +315,23 @@ export const MORE = {
   "zh": "将标签页静音",
   "cs": "Ztlumit panel"
  },
- "Save page as favorite": {
-  "nl": "Pagina als favoriet opslaan",
-  "fr": "Enregistrer la page dans les favoris",
-  "es": "Guardar página como favorito",
-  "ja": "ページをお気に入りに保存",
-  "pl": "Zapisz stronę w ulubionych",
-  "zh": "将页面保存到收藏",
-  "cs": "Uložit stránku do oblíbených"
+ "Save page as bookmark": {
+  "nl": "Pagina als bladwijzer opslaan",
+  "fr": "Enregistrer la page dans les marque-pages",
+  "es": "Guardar página como marcador",
+  "ja": "ページをブックマークに保存",
+  "pl": "Zapisz stronę w zakładkach",
+  "zh": "将页面保存到书签",
+  "cs": "Uložit stránku do záložek"
  },
- "Favorites bar on or off": {
-  "nl": "Favorietenbalk aan of uit",
-  "fr": "Afficher ou masquer la barre des favoris",
-  "es": "Mostrar u ocultar la barra de favoritos",
-  "ja": "お気に入りバーの表示/非表示",
-  "pl": "Włącz lub wyłącz pasek ulubionych",
-  "zh": "显示或隐藏收藏栏",
-  "cs": "Zapnout nebo vypnout lištu oblíbených"
+ "Bookmarks bar on or off": {
+  "nl": "Bladwijzerbalk aan of uit",
+  "fr": "Afficher ou masquer la barre des marque-pages",
+  "es": "Mostrar u ocultar la barra de marcadores",
+  "ja": "ブックマークバーの表示/非表示",
+  "pl": "Włącz lub wyłącz pasek zakładek",
+  "zh": "显示或隐藏书签栏",
+  "cs": "Zapnout nebo vypnout lištu záložek"
  },
  "Expand, collapse or hide the sidebar": {
   "nl": "Zijbalk uitklappen, inklappen of verbergen",
@@ -906,14 +906,14 @@ export const MORE = {
   "zh": "未找到此浏览器。",
   "cs": "Tento prohlížeč nebyl nalezen."
  },
- "Export favorites": {
-  "nl": "Favorieten exporteren",
-  "fr": "Exporter les favoris",
-  "es": "Exportar favoritos",
-  "ja": "お気に入りをエクスポート",
-  "pl": "Eksportuj ulubione",
-  "zh": "导出收藏",
-  "cs": "Exportovat oblíbené"
+ "Export bookmarks": {
+  "nl": "Bladwijzers exporteren",
+  "fr": "Exporter les marque-pages",
+  "es": "Exportar marcadores",
+  "ja": "ブックマークをエクスポート",
+  "pl": "Eksportuj zakładki",
+  "zh": "导出书签",
+  "cs": "Exportovat záložky"
  },
  "Export history": {
   "nl": "Geschiedenis exporteren",

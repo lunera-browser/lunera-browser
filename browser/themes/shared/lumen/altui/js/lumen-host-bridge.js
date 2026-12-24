@@ -24,7 +24,7 @@ async function clearData(pick) {
   if (pick.cache) items.push("cache");
   if (pick.autofill) items.push("formdata");
   const span = { hour: Sanitizer.TIMESPAN_HOUR, today: Sanitizer.TIMESPAN_TODAY }[pick.range];
-  const range = span ? Sanitizer.getClearRange(span) : null;
+  const range = pick.range === "week" ? [(Date.now() - 7 * 86400000) * 1000, Date.now() * 1000] : span ? Sanitizer.getClearRange(span) : null;
   if (items.length) await Sanitizer.sanitize(items, range ? { ignoreTimespan: false, range } : { ignoreTimespan: true });
   // Suchverlauf gehoert zum Verlauf, die uebrigen Formulareingaben nur zu „Formulardaten“
   if (pick.history && !pick.autofill && !range) {
@@ -490,11 +490,13 @@ if (Prefs) {
       const t = setInterval(() => { if (window.__lumenPreview && window.__lumenPreview.openWelcome && document.querySelector(".set-sec-h")) { clearInterval(t); r(window.__lumenPreview); } }, 50);
     });
     if (again) history.replaceState(null, "", location.pathname);
+    else window.docShell.windowDraggingAllowed = true;
     P.openWelcome();
     // Erster Start: danach die Startseite. Aus den Einstellungen aufgerufen: zurueck zu den Einstellungen
     const watch = new MutationObserver(() => {
       if (document.querySelector(".panel.welcome")) return;
       watch.disconnect();
+      if (!again) window.docShell.windowDraggingAllowed = false;
       if (again) P.openSettings(); else chromeWin().gBrowserInit.lumenFinishWelcome(window.browsingContext.embedderElement);
     });
     setTimeout(() => watch.observe(document.body, { childList: true, subtree: true }), 300);

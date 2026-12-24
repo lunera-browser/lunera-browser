@@ -5,23 +5,6 @@
 lumen-sidebar-profile-private-name = Host
 lumen-sidebar-profile-private-hint = Nic se neukládá
 lumen-sidebar-profile-local-hint = Místní profil
-lumen-ws-none = Žádný space
-lumen-ws-new = Nový space…
-lumen-ws-rename = Přejmenovat space…
-lumen-ws-color = Barva space
-lumen-ws-delete = Smazat space
-lumen-ws-move = Přesunout do space
-lumen-ws-new-prompt = Název nového space:
-lumen-ws-rename-prompt = Nový název:
-lumen-ws-delete-prompt = Smazat tento space? Jeho panely se přesunou do „Žádný space“.
-lumen-ws-color-violet = Fialová
-lumen-ws-color-blue = Modrá
-lumen-ws-color-teal = Modrozelená
-lumen-ws-color-green = Zelená
-lumen-ws-color-yellow = Žlutá
-lumen-ws-color-orange = Oranžová
-lumen-ws-color-red = Červená
-lumen-ws-color-gray = Šedá
 lumen-urlbar-dismiss =
     .title = Odstranit
 lumen-appmenu-new-tab =
@@ -110,10 +93,6 @@ lumen-address-copied = Adresa zkopírována
 ### en-US
 
 ## Lunera profile area at the bottom of the vertical tabs sidebar.
-
-## Workspaces dropdown in the vertical tabs sidebar and tab context menu.
-
-lumen-ws-name-default = Workspace
 
 ## Address bar results.
 

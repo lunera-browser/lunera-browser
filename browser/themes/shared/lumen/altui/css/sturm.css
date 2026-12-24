@@ -5,10 +5,17 @@
 /* Steht sofort: ohne diese Zeile gleitet die Grafik in jedem neuen Fenster von links oben herein */
 .backdrop { transition: none; }
 
-/* Unbekannte und alte Werte zeigen die Streifen */
+/* Mosaik-Streifen in der Akzentfarbe, gezeichnet von build/hintergrund.py. Unbekannte und alte Werte zeigen sie auch. */
 @media (not -moz-pref("lumen.design.backdrop", "sterne")) and (not -moz-pref("lumen.design.backdrop", "wellen")) and (not -moz-pref("lumen.design.backdrop", "ruhig")) {
-  html.flat body .backdrop, html body.flat .backdrop { background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271400%27 height=%27900%27 viewBox=%270 0 1400 900%27%3E%3Cg fill=%27none%27 stroke-width=%2717%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M1040,420 V560 A110,110 0 0 0 1150,670 H1440%27 stroke=%27%23B9C3CA%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M998,372 V560 A152,152 0 0 0 1150,712 H1440%27 stroke=%27%23B9C3CA%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M956,324 V560 A194,194 0 0 0 1150,754 H1440%27 stroke=%27%23B9C3CA%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M914,276 V560 A236,236 0 0 0 1150,796 H1440%27 stroke=%27%23B9C3CA%27 stroke-opacity=%270.1%27/%3E%3C/g%3E%3C/svg%3E") !important; background-size: var(--streifen) auto !important; background-position: right -40px bottom -30px !important; background-repeat: no-repeat !important; }
-  html[data-theme="light"].flat body .backdrop, html[data-theme="light"] body.flat .backdrop { background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271400%27 height=%27900%27 viewBox=%270 0 1400 900%27%3E%3Cg fill=%27none%27 stroke-width=%2717%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M1040,420 V560 A110,110 0 0 0 1150,670 H1440%27 stroke=%27%233F4A52%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M998,372 V560 A152,152 0 0 0 1150,712 H1440%27 stroke=%27%233F4A52%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M956,324 V560 A194,194 0 0 0 1150,754 H1440%27 stroke=%27%233F4A52%27 stroke-opacity=%270.1%27/%3E%3Cpath d=%27M914,276 V560 A236,236 0 0 0 1150,796 H1440%27 stroke=%27%233F4A52%27 stroke-opacity=%270.1%27/%3E%3C/g%3E%3C/svg%3E") !important; background-size: var(--streifen) auto !important; background-position: right -40px bottom -30px !important; background-repeat: no-repeat !important; }
+  html.flat body .backdrop, html body.flat .backdrop {
+    -moz-context-properties: fill;
+    fill: var(--lp-accent, light-dark(#3f4a52, #b9c3ca));
+    background-image: url("../img/streifen-mosaik.svg") !important;
+    background-size: var(--streifen) auto !important;
+    background-position: right -40px bottom -30px !important;
+    background-repeat: no-repeat !important;
+  }
+  html.flat .private-note { color: var(--lp-text); }
 }
 @media -moz-pref("lumen.design.backdrop", "ruhig") {
   html.flat body .backdrop, html body.flat .backdrop { background-image: none !important; }

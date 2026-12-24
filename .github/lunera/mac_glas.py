@@ -130,7 +130,12 @@ def durchlauf(vor):
         if not vor.endswith("reduziert-"):
             dock(vor + "dock")
         # Zuletzt: der Dialog kann auf Leihrechnern haengen
-        s.front(); taste(1, "command down"); time.sleep(5); bild(vor + "sichern"); taste(53); time.sleep(2)
+        s.front(); taste(1, "command down"); time.sleep(5); bild(vor + "sichern")
+        if not lage[vor + "sichern"]:
+            # Beleg, woran es liegt: haengt der Hauptfaden in Apples Symboldienst, oder ging gar kein Dialog auf?
+            t = lauf("/usr/bin/sample", str(s.proc.pid), "2", t=60)
+            print("       Stapel:", {k: t.count(k) for k in ("ISIconManager", "NSSavePanel", "NSOpenPanel", "nsFilePicker", "mach_msg")})
+        taste(53); time.sleep(2)
 
 
 GLAS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "glas.css"), encoding="utf-8").read()

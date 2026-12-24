@@ -329,6 +329,18 @@ class Shooter:
         with open(os.path.join(self.out, "render-2x", name + ".png"), "wb") as f:
             f.write(base64.b64decode(b64))
 
+    def nah(self, name, box, zoom=4, rand=24):
+        """Ausschnitt des Fensters in vierfacher Aufloesung neu gezeichnet (nicht hochgerechnet). box in CSS-Pixeln: x, y, w, h."""
+        b64 = self.m.run("""
+          const w = W(), [b, z, r] = args, x = Math.max(0, Math.floor(b.x - r)), y = Math.max(0, Math.floor(b.y - r));
+          const q = new w.DOMRect(x, y, Math.min(w.innerWidth, Math.ceil(b.x + b.w + r)) - x, Math.min(w.innerHeight, Math.ceil(b.y + b.h + r)) - y);
+          const bmp = await w.browsingContext.currentWindowGlobal.drawSnapshot(q, z, "rgb(255,255,255)");
+          const c = w.document.createElementNS("http://www.w3.org/1999/xhtml", "canvas"); c.width = bmp.width; c.height = bmp.height;
+          c.getContext("2d").drawImage(bmp, 0, 0); return c.toDataURL("image/png").split(",")[1];
+        """, box, zoom, rand)
+        with open(os.path.join(self.out, name + "-%dx.png" % zoom), "wb") as f:
+            f.write(base64.b64decode(b64))
+
     def step(self, name, fn):
         if getattr(self.a, "only", "") and name not in self.a.only.split(","):
             return

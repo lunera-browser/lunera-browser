@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""einfuehrung.py --bin <programm> --lang <sprache> --scheme light|dark --out <ordner> --work <ordner> [--texte]
+"""einfuehrung.py --bin <programm> --lang <sprache> --scheme light|dark --out <ordner> --work <ordner> [--texte|--farben]
 Echter erster Start im eigenen kleinen Fenster. Jeder Schritt der Einfuehrung als Bild, Lage und Verhalten der drei Knoepfe von macOS, dazu alle Texte aus Einfuehrung, Import und Einstellungen in einstellungen-<sprache>.json"""
 import argparse, json, os, subprocess, sys, time
 from screenshots import Shooter
@@ -8,6 +8,8 @@ p = argparse.ArgumentParser()
 for x in ("bin", "lang", "scheme", "out", "work"):
     p.add_argument("--" + x, required=True)
 p.add_argument("--texte", action="store_true")
+p.add_argument("--farben", action="store_true", help="nur das Bild der Farbauswahl, Werkseinstellung gewaehlt")
+p.add_argument("--ziehen", action="store_true", help="nur: Fenster ueberall anfassbar, Bedienelemente ausgenommen")
 a = p.parse_args()
 s = Shooter(a)
 # Wie beim ersten Start: keine eigenen lumen-Werte im Profil, sonst gilt es als benutzt
@@ -97,6 +99,69 @@ def knoepfe(schritt):
     ok("nichts verdeckt " + schritt, not drauf, drauf)
 
 
+def helfer():
+    h = os.path.join(os.path.dirname(os.path.abspath(a.work)), "helfer")
+    if not os.path.exists(h):
+        q = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mac_tasten.py"), encoding="utf-8").read()
+        open(h + ".swift", "w").write(q.split('HELFER = r"""', 1)[1].split('"""', 1)[0]); subprocess.run(["swiftc", "-O", h + ".swift", "-o", h], timeout=300)
+    return h
+
+
+def knopfklicks(h):
+    """Fensterknoepfe von macOS mit echten Mausklicks, zuletzt Schliessen"""
+    s.m.run("W().moveTo(300, 200); await sleep(1200); return 1;"); s.front(); time.sleep(.8)
+    k = {}
+    for z in osa(KNOEPFE % s.proc.pid).splitlines():
+        t = z.split()
+        if len(t) == 6 and t[0].startswith("AX"):
+            k[t[0]] = [int(t[1]) + int(t[3]) // 2, int(t[2]) + int(t[4]) // 2, t[5]]
+    ok("drei Fensterknoepfe bedienbar", len(k) == 3 and all(v[2] == "true" for v in k.values()), k)
+    klick = lambda a: subprocess.run([h, "klick", "-", str(k[a][0]), str(k[a][1])], timeout=20)
+    if s.kann_minimieren():
+        for a, art in (("AXMinimizeButton", 2), ("AXFullScreenButton", 4)):
+            if a in k:
+                klick(a); f = bis(art); ok("Klick " + a, f["art"] == art, f)
+                s.m.run("const w = W(); if (w.fullScreen) w.fullScreen = false; else w.restore(); return 1;"); bis(3); time.sleep(3); s.front()
+    else:
+        print("HINWEIS Minimieren und Vollbild auf diesem Rechner nicht pruefbar")
+    if "AXCloseButton" in k:
+        fenster = 'tell application "System Events" to tell (first process whose unix id is %d) to count windows' % s.proc.pid
+        vor = osa(fenster); klick("AXCloseButton"); time.sleep(4); nach = osa(fenster)
+        ok("Klick auf Schliessen", vor == "1" and nach == "0" or s.proc.poll() is not None, (vor, nach))
+
+
+def ziehen():
+    """Echte Mausbewegungen vom System: 80 nach rechts, 40 nach unten. Auf Flaeche und Text wandert das Fenster mit, auf Bedienelementen bleibt es stehen"""
+    h = helfer()
+
+    def zug(name, stelle, soll):
+        r = s.m.run("const w = W(); w.moveTo(300, 200); await sleep(1200);" + DOC + "const b = w.gBrowser.selectedBrowser, p = (() => { %s })(); if (!p) return null; const e = d.elementFromPoint(p[0], p[1]); return { x: b.screenX + p[0], y: b.screenY + p[1], von: [w.screenX, w.screenY], trifft: e?.localName + '.' + (e?.getAttribute('class') || '') };" % stelle)
+        if not r:
+            return ok("Ziehen: " + name, False, "Stelle nicht gefunden")
+        s.front(); time.sleep(.8)
+        subprocess.run([h, "zieh", "-", str(r["x"]), str(r["y"])], timeout=20); time.sleep(1.5)
+        n = s.m.run("return [W().screenX, W().screenY];")
+        weg = [n[0] - r["von"][0], n[1] - r["von"][1]]
+        ok("Ziehen: " + name, weg[0] > 50 and weg[1] > 20 if soll else weg == [0, 0], "%s bewegt %s, soll %s" % (r["trifft"], weg, "wandern" if soll else "stehen"))
+
+    mitte = "const e = [...d.querySelectorAll('%s')].find(e => e.checkVisibility() && !e.closest('.out')); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2];"
+    ok("Ziehen erlaubt", s.m.run("return settingsDoc().defaultView.docShell.windowDraggingAllowed;"))
+    n = s.m.run(DOC + "return d.querySelectorAll('.wl-dots span').length;")
+    for i in range(1, n + 1):
+        zug("Schritt %d, Ueberschrift" % i, mitte % ".wl-view :is(h1, h2)", True)
+        zug("Schritt %d, linker Rand" % i, "return [12, win.innerHeight / 2];", True)
+        zug("Schritt %d, unterer Rand" % i, "return [win.innerWidth / 2, win.innerHeight - 8];", True)
+        zug("Schritt %d, Knopf Weiter" % i, mitte % ".wl-foot .btn-primary", False)
+        if s.m.run(DOC + "return [...d.querySelectorAll('.wl-view:not(.out) :is(.tint-card, .wl-choice, .wl-action, select, input)')].some(e => e.checkVisibility());"):
+            zug("Schritt %d, Auswahl" % i, mitte % ".wl-view:not(.out) :is(.tint-card, .wl-choice, .wl-action, select, input)", False)
+        f = s.m.run(FENSTER)
+        ok("Schritt %d steht noch" % i, f["klein"] and f["punkt"] == i - 1, f)
+        if i < n:
+            s.m.run(DOC + "d.querySelector('.wl-foot .btn-primary').click(); await sleep(1500); return 1;")
+    knopfklicks(h)
+    sys.exit(1 if fehler else 0)
+
+
 def eigene_farbe():
     """Eigene Farbe: echter Klick, damit der Farbwaehler von macOS aufgehen darf; danach wieder zu und die alte Farbe zurueck"""
     kasten = DOC + """const e = d.querySelector('.wl-view:not(.out) .tint-own'), g = e?.parentNode; if (!e) return null; e.scrollIntoView({ block: 'center', behavior: 'instant' }); await sleep(400);
@@ -104,13 +169,10 @@ def eigene_farbe():
     r = s.m.run(kasten)
     if not r:
         return
-    ok("zwoelf Farben", r["karten"] == 12, r)
+    ok("zwoelf Farben und die eigene", r["karten"] == 13, r)
     fenster = 'tell application "System Events" to tell (first process whose unix id is %d) to get name of windows' % s.proc.pid
     s.front(); vor = osa(fenster)
-    h = os.path.join(os.path.dirname(os.path.abspath(a.work)), "helfer")
-    if not os.path.exists(h):
-        q = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mac_tasten.py"), encoding="utf-8").read()
-        open(h + ".swift", "w").write(q.split('HELFER = r"""', 1)[1].split('"""', 1)[0]); subprocess.run(["swiftc", "-O", h + ".swift", "-o", h], timeout=300)
+    h = helfer()
     print("       Klick:", subprocess.run([h, "klick", "-", str(r["x"]), str(r["y"])], timeout=20).returncode); time.sleep(3)
     nach, n = osa(fenster), s.m.run(kasten)
     subprocess.run(["screencapture", "-x", os.path.join(s.out, "einfuehrung-farbwaehler-" + suf + ".png")])
@@ -122,6 +184,21 @@ def eigene_farbe():
     s.m.run(DOC + "d.querySelectorAll('.tint-grid > *')[args[0]]?.click(); await sleep(800); return 1;", max(r["vorher"], 0))
 
 
+def farbauswahl():
+    """Zweiter Schritt, nichts angeklickt: Kobalt gewaehlt, alle Kacheln ganz im Fenster. Ganzer Bildschirm wie bei 0.9.1, damit der Zuschnitt passt"""
+    s.m.run(DOC + "d.querySelector('.wl-foot .btn-primary').click(); await sleep(1500); return 1;")
+    r = s.m.run(DOC + """const v = d.querySelector('.wl-view:not(.out)'), k = [...v.querySelectorAll('.tint-card')], q = v.getBoundingClientRect();
+      return { aktiv: k.filter(e => e.classList.contains('active')).map(e => e.dataset.k), namen: k.map(e => e.textContent.trim()), ganz: k.every(e => { const r = e.getBoundingClientRect(); return r.top >= q.top - 1 && r.bottom <= q.bottom + 1 && r.left >= q.left - 1 && r.right <= q.right + 1; }), rollt: v.scrollHeight > v.clientHeight + 1 };""")
+    ok("Kobalt gewaehlt", r["aktiv"] == ["kobalt"], r["aktiv"])
+    ok("zwoelf Farben und die eigene", len(r["namen"]) == 13, r["namen"])
+    ok("alle Kacheln ganz im Bild", r["ganz"] and not r["rollt"], r)
+    if MAC:
+        s.front(); time.sleep(1)
+        subprocess.run(["screencapture", "-x", os.path.join(s.out, "einfuehrung-farbwaehler-" + suf + ".png")], timeout=20)
+    s.nah("einfuehrung-farbwaehler-" + suf, s.m.run(DOC + "const w = W(), b = w.gBrowser.selectedBrowser.getBoundingClientRect(), r = d.querySelector('.wl-view:not(.out)').getBoundingClientRect(); return { x: b.left + r.x, y: b.top + r.y, w: r.width, h: r.height };"))
+    sys.exit(1 if fehler else 0)
+
+
 def warten():
     s.m.run("""for (let i = 0; i < 120; i++) { await sleep(150); if (settingsDoc()?.querySelector(".panel.welcome .wl-view")) break; } await sleep(900); return 1;""")
 
@@ -131,6 +208,10 @@ try:
     warten()
     f = s.m.run(FENSTER)
     ok("eigenes kleines Fenster", f["klein"] and f["b"] <= 760 and f["h"] <= 700, f)
+    if a.farben:
+        farbauswahl()
+    if a.ziehen:
+        ziehen()
     if a.lang != "en":
         # Erst jetzt umstellen, vorher waere das Profil "benutzt"
         s.m.run("Services.prefs.setStringPref('lumen.ui.lang', args[0]); W().gBrowser.selectedBrowser.reload(); await sleep(1500); return 1;", a.lang)

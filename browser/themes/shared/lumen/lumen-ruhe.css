@@ -17,12 +17,12 @@
    Durchscheinend wird es nur, wenn "Durchscheinendes Fenster" (widget.windows.mica) eingeschaltet ist. */
 @media not (forced-colors) {
   :root {
-    background-color: var(--lumen-bg, light-dark(#e3e8ec, #12171c));
+    background-color: var(--lumen-bg, light-dark(#dfecfe, #08173c));
   }
 
   @media not (-moz-windows-mica) {
     :root:not([lwtheme]) {
-      background-color: var(--lumen-bg, light-dark(#e3e8ec, #12171c)) !important;
+      background-color: var(--lumen-bg, light-dark(#dfecfe, #08173c)) !important;
     }
   }
 
@@ -30,23 +30,12 @@
     :root:not([lwtheme]),
     :root:not([lwtheme]) #browser,
     :root:not([lwtheme]) #navigator-toolbox {
-      background-color: var(--lumen-bg, light-dark(#e3e8ec, #12171c)) !important;
+      background-color: var(--lumen-bg, light-dark(#dfecfe, #08173c)) !important;
     }
   }
 }
 
-/* Sturm: ruhigere Felder und Kanten */
 @media not (forced-colors) {
-  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "sturm") {
-    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
-      --lumen-bg: light-dark(#e3e8ec, #12171c);
-      --lumen-surface-strong: light-dark(#fbfcfc, #20262d);
-      --lumen-field: light-dark(#d9dfe4, #232a31);
-      --lumen-edge: light-dark(rgba(20, 35, 50, 0.13), #2f373f);
-      --lumen-tab-selected: light-dark(#fbfcfc, #20262d);
-    }
-  }
-
   /* Privatfenster: gleicher Aufbau wie ein normales Fenster, nur in Lila. */
   :root[privatebrowsingmode="temporary"]:not([lwtheme]) {
     --lumen-th: 278;
@@ -608,14 +597,6 @@ menupopup menu {
   }
 }
 
-/* Sterne auf der Startseite: Leiste und Seite sind eine Flaeche, ohne Kante dazwischen */
-:root[lunera-sky]:not([inDOMFullscreen], [lwtheme]) #tabbrowser-tabbox:not([splitview]) {
-  border-color: transparent !important;
-}
-:root:root[lunera-sky]:not([inDOMFullscreen], [lwtheme]) #browser #tabbrowser-tabbox .browserContainer {
-  outline-color: transparent !important;
-}
-
 /* Einfuehrung beim ersten Start: kleines Fenster, nur sie, Minimieren und Schliessen */
 :root[lumen-welcome] {
   #browser > :not(#tabbrowser-tabbox), #PersonalToolbar, #notifications-toolbar,
@@ -629,6 +610,9 @@ menupopup menu {
   #TabsToolbar .toolbar-items {
     visibility: hidden !important;
   }
+
+  /* Die Einfuehrung bestimmt selbst, wo sich das Fenster ziehen laesst */
+  #tabbrowser-tabbox, browser { -moz-window-dragging: default !important; }
 
   &:root:root #browser #tabbrowser-tabbox {
     margin: 0 !important;

@@ -15,7 +15,7 @@ var gLumenAccountUI = {
 
   TEXT: {
     signIn: ["Anmelden", "Sign in"],
-    account: ["Lunera-Konto", "Lunera account"],
+    account: ["Lunera Konto", "Lunera account"],
     thisPc: ["Dieser PC", "This PC"],
     thisDevice: ["Dieses Gerät", "This device"],
     profile: ["Profil und Konto", "Profile and account"],

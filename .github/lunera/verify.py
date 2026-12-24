@@ -183,6 +183,30 @@ class Check(Website):
         self.m.run("for (const k of ['scheme', 'tint']) Services.prefs.clearUserPref('lumen.design.' + k); await sleep(500); return 1;")
         return len({x.split(" ", 1)[1] for x in r}) >= 2, " | ".join(r)
 
+    def kobalt(self):
+        """Werkseinstellung im frischen Profil: Farbton Kobalt mit Sternen, Startseite und Einstellungen hell und dunkel."""
+        keys = ["lumen.design.tint", "lumen.design.backdrop"]
+        werk = self.m.run("return args[0].map(k => Services.prefs.getStringPref(k, '?') + (Services.prefs.prefHasUserValue(k) ? ' (gesetzt)' : ''));", keys)
+        out, gut = [], werk in (["kobalt", "sterne"], ["kobalt", "kurven"])
+        try:
+            for scheme, name in (("hell", "hell"), ("nacht", "dunkel")):
+                self.m.run("Services.prefs.setStringPref('lumen.design.scheme', args[0]); await sleep(1200); return 1;", scheme)
+                self.newtab()
+                time.sleep(4)
+                r = self.m.run("""const w = W(), d = w.gBrowser.selectedBrowser.contentDocument, e = d.documentElement, b = d.querySelector(".backdrop"), c = w.getComputedStyle(w.document.documentElement);
+                  const p = v => { const x = w.document.createElementNS("http://www.w3.org/1999/xhtml", "span"); x.style.color = v; w.document.documentElement.append(x); const y = w.getComputedStyle(x).color; x.remove(); return y; };
+                  return { sky: e.classList.contains("lunera-sky"), bild: b ? d.defaultView.getComputedStyle(b).backgroundImage.length : 0, bg: p(c.getPropertyValue("--lumen-bg")), text: p(c.getPropertyValue("--lumen-text")), text2: p(c.getPropertyValue("--lumen-text-2")) };""")
+                self.pic("kobalt-start-" + name)
+                self.close()
+                self.tab("chrome://browser/content/lumen/altui/settings.html", 3000)
+                self.pic("kobalt-einstellungen-" + name)
+                self.close()
+                gut = gut and r["sky"] == (werk[1] == "sterne") and r["bild"] > 10
+                out.append("%s: Sterne %s, Bild %s, Grund %s, Schrift %s, zweite %s" % (name, r["sky"], r["bild"], r["bg"], r["text"], r["text2"]))
+        finally:
+            self.m.run("Services.prefs.clearUserPref('lumen.design.scheme'); await sleep(500); return 1;")
+        return gut, "Werk %s | %s" % (werk, " | ".join(out))
+
     def private(self):
         r = self.m.run("""
           const { PlacesUtils } = ChromeUtils.importESModule("resource://gre/modules/PlacesUtils.sys.mjs"); const w0 = W();
@@ -341,7 +365,7 @@ class Check(Website):
             self.tab("https://" + LOGIN + "/", 2500)
             try:
                 self.front()
-                self.fill_login()
+                self.fill_login(1.5)
                 fill = "ausgefuellt, Vorschlag nach %s s" % self.ausfuellen
             except RuntimeError as e:
                 self.pic("lock-4-ausfuellen")
@@ -356,8 +380,8 @@ class Check(Website):
         """Vault fuellt nur aus, was der Nutzer wirklich sieht: Die Seite verdeckt die offene Auswahl oder macht sie unsichtbar, dann bleiben die Felder leer.
         Dazu Rahmen: gleiche Herkunft ja, fremde nein. Vorlage: Alltagstest l2.py und m7.py. Klicks sind echte Eingaben ueber den Browser."""
         alle = """const docs = (d, x = 0, y = 0) => [[d, x, y], ...[...d.querySelectorAll("iframe")].flatMap(f => { try { const r = f.getBoundingClientRect(); return f.contentDocument ? docs(f.contentDocument, x + r.x + f.clientLeft, y + r.y + f.clientTop) : []; } catch (e) { return []; } })];"""
-        ort = lambda sel: self.js(alle + """for (const [d, x, y] of docs(document)) { const root = arguments[0] ? d.querySelector("lunera-vault-ui")?.openOrClosedShadowRoot : d, e = root?.querySelector(arguments[0] || "input[name=username]");
-          if (e) { const r = e.getBoundingClientRect(); if (r.width) return [x + r.x + r.width / 2, y + r.y + r.height / 2]; } } return null;""", sel, system=True)
+        ort = lambda sel: self.js(alle + """for (const [d, x, y] of docs(document)) { const roots = arguments[0] ? [...d.querySelectorAll("lunera-vault-ui")].map(h => h.openOrClosedShadowRoot) : [d];
+          for (const root of roots) { const e = root?.querySelector(arguments[0] || "input[name=username]"), r = e?.getBoundingClientRect(); if (r?.width) return [x + r.x + r.width / 2, y + r.y + r.height / 2]; } } return null;""", sel, system=True)
         # Ohne front(): ein Fokuswechsel koennte die offene Auswahl schliessen
         foto = lambda fall, n: self.render("verdeckt-%s-%d" % (fall.replace(" ", "-"), n)) if OHNE else MAC and subprocess.run(["screencapture", "-x", os.path.join(self.out, "verdeckt-%s-%d.png" % (fall.replace(" ", "-"), n))], timeout=20)
         werte = "return [...document.querySelectorAll('input')].map(i => i.value.length)"
@@ -399,9 +423,17 @@ class Check(Website):
                 if not fremd and not p:
                     out.append("%s: keine Auswahl erschienen" % fall); gut = False; self.close(); continue
                 if fall not in ("frei", "Rahmen gleich", "Rahmen fremd"):
-                    self.js(falle, fall, system=True); time.sleep(.5)
-                klick(p or wahl or mitte); time.sleep(3)
-                foto(fall, 2)
+                    self.js(falle, fall, system=True); time.sleep(.5); foto(fall + " gesetzt", 1)
+                    wirkt = self.js("const c = getComputedStyle(document.querySelector('lunera-vault-ui')); return [c.opacity, c.zoom];", system=True)
+                frage = False
+                try:
+                    klick(p or wahl or mitte); time.sleep(3)
+                    foto(fall, 2); self.m.run("return 1;")
+                except RuntimeError as e:
+                    # Marionette bricht eine offene Rueckfrage beim naechsten Befehl ab
+                    if "confirmEx" not in str(e):
+                        raise
+                    frage = True; time.sleep(1); self.m.cmd("Marionette:SetContext", {"value": "chrome"})
                 self.content()
                 try:
                     if fall.startswith("Rahmen"):
@@ -411,9 +443,11 @@ class Check(Website):
                         self.m.cmd("WebDriver:SwitchToFrame", {"id": None})
                 finally:
                     self.m.cmd("Marionette:SetContext", {"value": "chrome"})
-                soll = fall in ("frei", "Rahmen gleich")
+                # Laesst sich die Auswahl gar nicht veraendern, bleibt sie sichtbar und darf ausfuellen
+                heil = fall in ("durchsichtig", "klein") and [str(x) for x in wirkt] == ["1", "1"]
+                soll = fall in ("frei", "Rahmen gleich") or heil
                 richtig = len(v) == 2 and (all(v) if soll else not any(v)); gut = gut and richtig
-                out.append("%s: %s%s" % (fall, "ausgefuellt" if v and all(v) else "leer" if not any(v) else v, "" if richtig else " FALSCH")); print("      ", out[-1], flush=True)
+                out.append("%s: %s%s" % (fall, "ausgefuellt" if v and all(v) else "leer" if not any(v) else v, (", Auswahl blieb sichtbar" if heil else "") + (", Browser fragt nach" if frage else "") + ("" if richtig else " FALSCH"))); print("      ", out[-1], flush=True)
                 self.close()
         finally:
             self.m.run("for (const k of args[0]) Services.prefs.clearUserPref(k); return 1;", list(self.site.prefs()))
@@ -612,6 +646,8 @@ class Check(Website):
             self.check("Menuesprache", self.menu_lang)
         if "Ohne Konto" in self.a.only:
             self.check("Ohne Konto", self.no_account)
+        if "Kobalt" in self.a.only:
+            self.check("Kobalt", self.kobalt)
         self.check("Lock aendern und loeschen", self.lock_edit)
         self.check("Lock Absturz beim Schreiben", self.lock_crash)
         # Zuletzt: auf macos-26-intel antwortet der Symboldienst nicht, die Liste der Downloads haelt dort alles an

@@ -173,6 +173,10 @@ if (Prefs) {
     if (c === "ubo-set") {
       return AM().getAddonByID(UBO_ID).then(x => (x ? (a && a.on ? x.enable() : x.disable()) : null)).then(uboState);
     }
+    // Tracker-Listen in uBlock Origin an- oder abwaehlen
+    if (c === "ubo-trackers") {
+      return ChromeUtils.importESModule("chrome://browser/content/LuneraTrackers.sys.mjs").LuneraTrackers.set(!!(a && a.on));
+    }
     // Einstellungen des mitgelieferten uBlock Origin in einem neuen Tab
     if (c === "ubo-options") {
       return AM().getAddonByID(UBO_ID).then(x => {

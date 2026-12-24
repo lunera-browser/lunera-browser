@@ -292,17 +292,18 @@ const MAP = {
     read: () => Prefs.getBoolPref("lumen.perf.saveMem", false),
     write: v => { Prefs.setBoolPref("lumen.perf.saveMem", v === true); applySleep(); },
   },
+  // Nie, 30 Minuten oder 2 Stunden; 15 und 60 Minuten aus frueheren Versionen werden 30 und 120
   tabSleep: {
     read: () => Prefs.getBoolPref("lunera.tabsleep.enabled", false),
     write: v => Prefs.setBoolPref("lunera.tabsleep.enabled", v === true),
   },
   tabSleepMin: {
     read: () => Prefs.getIntPref("lunera.tabsleep.minutes", 30),
-    write: v => Prefs.setIntPref("lunera.tabsleep.minutes", [15, 30, 60].includes(Number(v)) ? Number(v) : 30),
+    write: v => Prefs.setIntPref("lunera.tabsleep.minutes", Number(v) >= 60 ? 120 : 30),
   },
   tabSleepKeep: {
     read: () => Prefs.getIntPref("lunera.tabsleep.keepMinutes", 0),
-    write: v => Prefs.setIntPref("lunera.tabsleep.keepMinutes", [15, 30, 60].includes(Number(v)) ? Number(v) : 0),
+    write: v => Prefs.setIntPref("lunera.tabsleep.keepMinutes", Number(v) >= 60 ? 120 : Number(v) > 0 ? 30 : 0),
   },
   brightness: {
     read: () => Prefs.getIntPref("lunera.light.brightness", 100),

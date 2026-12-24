@@ -2,8 +2,7 @@
 // Ersetzt die WebView2-Bruecke (window.chrome.webview) durch Gecko-Prefs.
 (function () {
   const TINTS = {
-    sturm: [210, 20], ruhe: [70, 12], nacht: [232, 20], grau: [0, 0], schiefer: [205, 16], ozean: [192, 42], salbei: [95, 26],
-    wald: [150, 32], sand: [40, 32], terrakotta: [14, 38], pflaume: [285, 32],
+    kobalt: [219, 60], ozean: [188, 78], wald: [154, 62], salbei: [88, 46], sand: [42, 66], terrakotta: [18, 66], rubin: [350, 62], pflaume: [316, 52], violett: [268, 58], nacht: [242, 46], sturm: [208, 20], grau: [0, 0],
   };
   const hexTint = hex => {
     const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ""));
@@ -191,8 +190,8 @@
   const darkQuery = (window.browsingContext?.topChromeWindow || window).matchMedia("(prefers-color-scheme: dark)");
   const data = () => {
     const dark = darkQuery.matches;
-    const key = getStr("lumen.design.tint", "sturm");
-    const tint = key === "farben" ? hexTint(getStr("lumen.design.customColors", "").split(",")[0] || getStr("lumen.design.customBg1", "")) : key === "ruhe" && dark ? [222, 13] : TINTS[key] || TINTS.sturm;
+    const key = getStr("lumen.design.tint", "kobalt");
+    const tint = key === "farben" ? hexTint(getStr("lumen.design.customColors", "").split(",")[0] || getStr("lumen.design.customBg1", "")) : TINTS[key] || TINTS.kobalt;
     let name = "";
     let priv = false;
     try {
@@ -238,6 +237,7 @@
   window.addEventListener("resize", sky);
   document.addEventListener("visibilitychange", sky);
   const isPrivate = () => { try { const w = chromeWin(); return !!w && ChromeUtils.importESModule("resource://gre/modules/PrivateBrowsingUtils.sys.mjs").PrivateBrowsingUtils.isWindowPrivate(w); } catch { return false; } };
+  document.documentElement.classList.toggle("lunera-privat", isPrivate());
   const lumenPages = () => ChromeUtils.importESModule("moz-src:///browser/components/urlbar/UrlbarProviderLumenPages.sys.mjs").LumenPages;
   const command = q => { try { const w = chromeWin(), L = lumenPages(), page = L.lookup(q); return !!(w && page && L.open(w, page)); } catch { return false; } };
   let query = null;

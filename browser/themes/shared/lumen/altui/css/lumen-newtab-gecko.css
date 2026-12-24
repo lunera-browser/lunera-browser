@@ -73,3 +73,11 @@ body:has(.nt-modal) .tiles { visibility: visible; }
 .nt-undo-btn { height: 32px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .nt-undo-btn:hover { background: var(--glass-hover); }
 .nt-undo-btn:focus-visible { outline: 2px solid var(--lp-focus, currentColor); outline-offset: 0; }
+
+/* Erstes Bild, bevor die Farben des Fensters da sind */
+@media -moz-pref("lumen.design.tint", "kobalt") {
+  html:not(.lumen-chrome-colors, .lunera-privat) { background: #08173c !important; }
+  @media (prefers-color-scheme: light) {
+    html:not(.lumen-chrome-colors, .lunera-privat) { background: #dfecfe !important; }
+  }
+}

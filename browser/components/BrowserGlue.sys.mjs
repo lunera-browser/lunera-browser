@@ -1631,6 +1631,41 @@ BrowserGlue.prototype = {
     } else if (profileDataVersion < APP_DATA_VERSION) {
       lazy.ProfileDataUpgrader.upgrade(profileDataVersion, APP_DATA_VERSION);
     }
+    this._keepLuneraTint();
+  },
+
+  // Kobalt is the default for new profiles only. Older versions did not store a chosen
+  // default, so every existing profile and space without a stored tint keeps Sturm.
+  // Ruhe and Schiefer were merged into Sturm.
+  _keepLuneraTint() {
+    const DONE = "lumen.design.default094";
+    const TINT = "lumen.design.tint";
+    const SPACES = "lumen.spacesettings";
+    const GONE = ["eigene", "ruhe", "schiefer"];
+    const prefs = Services.prefs;
+    if (prefs.getBoolPref(DONE, false)) {
+      return;
+    }
+    prefs.setBoolPref(DONE, true);
+    if (this._isNewProfile) {
+      return;
+    }
+    if (!prefs.prefHasUserValue(TINT) || GONE.includes(prefs.getStringPref(TINT))) {
+      prefs.setStringPref(TINT, "sturm");
+    }
+    try {
+      const spaces = JSON.parse(prefs.getStringPref(SPACES, "{}"));
+      for (const space of Object.values(spaces)) {
+        if (space && (!space[TINT]?.v || GONE.includes(space[TINT].v))) {
+          space[TINT] = { t: "s", v: "sturm" };
+        }
+      }
+      if (Object.keys(spaces).length) {
+        prefs.setStringPref(SPACES, JSON.stringify(spaces));
+      }
+    } catch (e) {
+      console.error("Lunera design", e);
+    }
   },
 
   async _showUpgradeDialog() {

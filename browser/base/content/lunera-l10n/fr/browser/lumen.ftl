@@ -5,22 +5,6 @@
 lumen-sidebar-profile-private-name = Invité
 lumen-sidebar-profile-private-hint = Rien n’est enregistré
 lumen-sidebar-profile-local-hint = Profil local
-lumen-ws-none = Aucun space
-lumen-ws-new = Nouveau space…
-lumen-ws-rename = Renommer le space…
-lumen-ws-color = Couleur du space
-lumen-ws-delete = Supprimer le space
-lumen-ws-move = Déplacer vers un space
-lumen-ws-new-prompt = Nom du nouveau space :
-lumen-ws-rename-prompt = Nouveau nom :
-lumen-ws-delete-prompt = Supprimer ce space ? Ses onglets seront déplacés vers « Aucun space ».
-lumen-ws-name-default = Space
-lumen-ws-color-blue = Bleu
-lumen-ws-color-teal = Turquoise
-lumen-ws-color-green = Vert
-lumen-ws-color-yellow = Jaune
-lumen-ws-color-red = Rouge
-lumen-ws-color-gray = Gris
 lumen-urlbar-dismiss =
     .title = Retirer
 lumen-appmenu-new-tab =
@@ -109,12 +93,6 @@ lumen-address-copied = Adresse copiée
 ### en-US
 
 ## Lunera profile area at the bottom of the vertical tabs sidebar.
-
-## Workspaces dropdown in the vertical tabs sidebar and tab context menu.
-
-lumen-ws-color-violet = Violet
-
-lumen-ws-color-orange = Orange
 
 ## Address bar results.
 

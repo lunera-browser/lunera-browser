@@ -142,21 +142,41 @@ workflows:
       - ergebnis/film/*.mp4
       - ergebnis/film/log/*
 
-  ios092:
-    name: ios092
+  mac094:
+    name: mac094
     instance_type: mac_mini_m2
-    max_build_duration: 30
+    max_build_duration: 25
     environment:
       xcode: "26.6"
       vars:
-        STAND: "2f196fd16b891ddc024a4b6561f0c3ca22604705"
-        REIHE: "iphone:testCover ipad:testPadCover iphone:testDuck,testEingabe,testChatseite,testCoverFeld,testSurfen ipad:testPadEingabe,testPadBisUnten,testPadChatseite,testPadTastatur"
+        VON: "https://download.lunera.lu"
     scripts:
-      - name: .ipa, danach Tests auf iPhone und iPad
-        script: bash codemagic/mobil.sh "$PWD/ergebnis/mobil" 1500
+      - name: Uebersetzte Teile laden, Pruefsummen
+        script: bash codemagic/pack.sh holen
+      - name: App und DMG packen
+        script: bash codemagic/pack.sh packen
+      - name: Signatur, beide Chips, Symbol, Start
+        script: bash codemagic/pack.sh pruefen
     artifacts:
-      - ergebnis/mobil-alles.zip
-      - ergebnis/mobil/bilder/iphone/*.png
-      - ergebnis/mobil/bilder/ipad/*.png
-      - ergebnis/mobil/ipa/*.ipa
-      - ergebnis/mobil/log/*
+      - ergebnis/*.dmg
+      - ergebnis/*.txt
+      - ergebnis/*.zip
+
+  ios094:
+    name: ios094
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    environment:
+      xcode: "26.6"
+      vars:
+        STAND: "3c72aff6f98c7a92c6e3eff2c81bf88ff5463792"
+    scripts:
+      - name: Nur die .ipa
+        script: |
+          git clone -q --depth 1 -b ios-quelle https://github.com/lunera-browser/lunera-browser.git "$PWD/ios" || exit 1
+          [ "$(git -C ios rev-parse HEAD)" = "$STAND" ] || { echo "Falscher Stand auf ios-quelle"; exit 1; }
+          bash ios/tools/kurz.sh "$PWD/ergebnis/kurz" 1050 || exit 1
+          cd ergebnis/kurz/ipa && shasum -a 256 *.ipa
+    artifacts:
+      - ergebnis/kurz/ipa/*.ipa
+      - ergebnis/kurz/log/*

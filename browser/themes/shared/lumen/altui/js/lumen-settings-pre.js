@@ -1,6 +1,7 @@
 // Lunera: Vorgaben fuer die Einstellungsseite der bisherigen Oberflaeche im Gecko-Build.
 window.__lumenGeckoSettings = true;
 document.documentElement.classList.add("lumen-settings-only");
+document.documentElement.classList.toggle("lunera-privat", !!window.browsingContext?.usePrivateBrowsing);
 if (location.hash === "#welcome") document.documentElement.classList.add("wl-only");
 const lumenSetUiLang = lang => {
   Services.prefs.setStringPref("lumen.ui.lang", lang);

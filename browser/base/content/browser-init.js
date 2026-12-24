@@ -514,6 +514,7 @@ var gBrowserInit = {
     if (!Services.prefs.getBoolPref("lunera.private.edition", false)) {
       await this.lumenUboRestore();
       await this.lumenUboPrivateWindows();
+      ChromeUtils.importESModule("chrome://browser/content/LuneraTrackers.sys.mjs").LuneraTrackers.init();
       return;
     }
     // Private Ausgabe: genau ein Werbeblocker laeuft, Lunera Schutz (lumen.adblock.engine "lumen")
