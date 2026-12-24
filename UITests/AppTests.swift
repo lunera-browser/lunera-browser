@@ -559,8 +559,10 @@ final class AppTests: XCTestCase {
   func testGlasReglerDunkel() { glasRegler("dark") }
 
   private func glasRegler(_ look: String = "light", pad: Bool = false) {
-    start(["LUNERA_COUNT": "8", "LUNERA_GLASS": "1", "LUNERA_LOOK": look])
+    start(["LUNERA_COUNT": "8", "LUNERA_LINKS": "8", "LUNERA_GLASS": "1", "LUNERA_LOOK": look, "LUNERA_BACKDROP": "stars"])
     let pre = (pad ? "pad-" : "") + "regler-" + (look == "dark" ? "dunkel-" : "")
+    need(app.buttons["neue-verknuepfung"])
+    shot(pre + "klar-sterne")
     type(base + "/bunt")
     firstPage("Streifen 1")
     shot(pre + "klar")
