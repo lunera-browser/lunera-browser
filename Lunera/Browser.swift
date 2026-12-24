@@ -612,11 +612,12 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       return e;
     };
     // Sagt, ob etwas hinter der Leiste bleibt, auch wenn man alles darunter hochschiebt.
-    const held = (e, low) => {
+    // Bei Text zaehlt auch, was sich in e selbst schieben laesst. Ein Feld bleibt dagegen stehen, wenn man seinen Text schiebt.
+    const held = (e, low, own) => {
       let over = low - (innerHeight - zone);
       for (let n = e; n && n !== document.documentElement; n = n.parentElement || (n.getRootNode().host || null)) {
         const c = getComputedStyle(n);
-        if (n !== document.body && /auto|scroll/.test(c.overflowY)) over -= c.flexDirection === 'column-reverse' ? -n.scrollTop : n.scrollHeight - n.clientHeight - n.scrollTop;
+        if ((own || n !== e) && n !== document.body && /auto|scroll/.test(c.overflowY)) over -= c.flexDirection === 'column-reverse' ? -n.scrollTop : n.scrollHeight - n.clientHeight - n.scrollTop;
         if (over <= 2) return false;
         if (c.position === 'fixed' || (c.position === 'sticky' && c.bottom !== 'auto')) return true;
       }
@@ -627,7 +628,12 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     const stuck = (e, x, top, hand) => {
       const tool = e.closest('input,textarea,select,button,a[href],label,summary,iframe,video,audio,[role=button],[role=link],[role=textbox],[role=tab],[onclick],[contenteditable]:not([contenteditable=false])')
         || ((e.tagName.includes('-') && !e.shadowRoot) || (hand && getComputedStyle(e).cursor === 'pointer') ? e : null);
-      if (tool && held(tool, tool.getBoundingClientRect().bottom)) return true;
+      if (tool) {
+        const r = tool.getBoundingClientRect();
+        // Was weit genug ueber die Leiste ragt, laesst sich dort bedienen. In fremde Rahmen ist nicht hineinzusehen, sie zaehlen immer.
+        const blind = tool.tagName === 'IFRAME' || (tool.tagName.includes('-') && !tool.shadowRoot && !tool.childElementCount);
+        if ((blind || r.top > innerHeight - zone - 44) && held(tool, r.bottom, false)) return true;
+      }
       let low = 0;
       for (const t of e.childNodes) {
         if (t.nodeType !== 3 || !t.data.trim()) continue;
@@ -635,7 +641,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
         r.selectNodeContents(t);
         for (const b of r.getClientRects()) if (b.bottom > top && b.top < innerHeight && b.left <= x + 16 && b.right >= x - 16) low = Math.max(low, b.bottom);
       }
-      return low > 0 && held(e, low);
+      return low > 0 && held(e, low, true);
     };
     const tight = () => {
       const view = window.visualViewport;
@@ -649,7 +655,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       // Eingabefelder auch dann, wenn etwas Durchsichtiges darueber liegt.
       for (const e of document.querySelectorAll('input:not([type=hidden]),textarea,select,[contenteditable]:not([contenteditable=false])')) {
         const r = e.getBoundingClientRect();
-        if (r.width > 1 && r.height > 1 && r.bottom > top && r.top < innerHeight && r.right > 0 && r.left < innerWidth && getComputedStyle(e).visibility === 'visible' && held(e, r.bottom)) return true;
+        if (r.width > 1 && r.height > 1 && r.bottom > top && r.top < innerHeight && r.right > 0 && r.left < innerWidth && getComputedStyle(e).visibility === 'visible' && held(e, r.bottom, false)) return true;
       }
       // Manche Seiten setzen den Zeiger fuer alles, dann sagt er nichts.
       const hand = getComputedStyle(document.body).cursor !== 'pointer';
@@ -748,8 +754,8 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
           let tab = browser?.tabs.first(where: { $0.view === w }) else { return }
     if body["typed"] != nil { tab.typed = true }
     if message.frameInfo.isMainFrame, let c = body["painted"] as? String { tab.repainted(c, bare: body["bare"] as? Bool ?? false) }
-    if message.frameInfo.isMainFrame, let on = body["cover"] as? Bool { tab.cover(on) }
-    if message.frameInfo.isMainFrame, body["tight"] != nil { tab.uncover() }
+    if message.frameInfo.isMainFrame, let on = body["cover"] as? Bool { tab.cover(on, host: message.frameInfo.securityOrigin.host) }
+    if message.frameInfo.isMainFrame, body["tight"] != nil { tab.uncover(message.frameInfo.securityOrigin.host) }
     if let i = body["image"] as? String { tab.touchedImage = i.count < 100_000 ? URL(string: i) : nil }
   }
 }

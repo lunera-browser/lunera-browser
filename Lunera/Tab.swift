@@ -50,6 +50,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   // Website, fuer die die volle Hoehe zuletzt gefragt war, und ob die jetzige Seite sich schon gemeldet hat.
   private var covered: String?
   private var asked = false
+  private var loads = 0
   let dusk = Dusk()
   private var pending: URL?
   unowned let browser: Browser
@@ -126,18 +127,18 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     return w
   }
 
-  func cover(_ on: Bool) {
+  // host kommt von der Seite selbst. page.url ist waehrend eines Aufrufs schon die naechste Adresse.
+  func cover(_ on: Bool, host: String) {
     guard let page = view as? PageView else { return }
-    let now = on && !tight.contains(page.url?.host ?? "")
+    let now = on && !tight.contains(host)
     asked = true
-    covered = page.url?.host
+    covered = host
     if now, page.cover { page.again() } else { page.cover = now }
   }
 
-  func uncover() {
-    guard let page = view as? PageView else { return }
-    tight.insert(page.url?.host ?? "")
-    page.cover = false
+  func uncover(_ host: String) {
+    tight.insert(host)
+    if host == covered { (view as? PageView)?.cover = false }
   }
 
   func repainted(_ foot: String?, bare: Bool) { crown?.follow(foot, bare: bare) }
@@ -238,6 +239,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   }
 
   func reload() {
+    // Neu laden gibt der Website eine neue Gelegenheit fuer die volle Hoehe.
+    tight.remove(view?.url?.host ?? "")
     if let f = failure {
       failure = nil
       start(f.url)
@@ -342,7 +345,8 @@ extension Tab: WKNavigationDelegate {
     certificates = [:]
     // Innerhalb einer Website bleibt die Hoehe, bis die neue Seite sich meldet. Sonst springt sie bei jedem Laden.
     asked = false
-    if w.url?.host != covered { (w as? PageView)?.cover = false }
+    loads += 1
+    if (w.url?.host ?? "") != covered { (w as? PageView)?.cover = false }
     crown?.begin(w.url)
     dusk.begin()
     guard let u = w.url else { return }
@@ -360,8 +364,12 @@ extension Tab: WKNavigationDelegate {
   }
 
   func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
-    // Dateien wie PDF melden sich nie und brauchen die normale Hoehe.
-    if !asked { (w as? PageView)?.cover = false }
+    // Dateien wie PDF melden sich nie und brauchen die normale Hoehe. Schnelle Seiten melden sich erst kurz nach dem Laden.
+    let mine = loads
+    Task { [weak self, weak w] in
+      try? await Task.sleep(nanoseconds: 700_000_000)
+      if let self, self.loads == mine, !self.asked { (w as? PageView)?.cover = false }
+    }
     crown?.look()
     dusk.look()
     if !isPrivate { browser.icons.fetch(from: w) }

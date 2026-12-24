@@ -1179,8 +1179,9 @@ final class AppTests: XCTestCase {
   func testEingabeDunkel() { eingabe("dark", pad: false) }
   // Felder ohne eigenen Abstand landen auch dann ueber der Leiste, wenn sie den Fokus schon haben oder die Seite sich ein Stueck schieben laesst.
   func testCoverFeld() {
-    start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner"])
     for path in ["/cover-fokus", "/cover-absolut"] {
+      // Jedes Mal neu, denn der Tab merkt sich die Website nach dem ersten Fund.
+      start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner"])
       type(base + path)
       need(text("Eingabeprobe"), 60)
       Thread.sleep(forTimeInterval: 4)
