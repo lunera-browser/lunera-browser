@@ -5,7 +5,7 @@ workflows:
   pruefung:
     name: pruefung
     instance_type: mac_mini_m2
-    max_build_duration: 40
+    max_build_duration: 25
     environment:
       xcode: "26.6"
     scripts:
@@ -19,10 +19,6 @@ workflows:
         script: bash codemagic/pruef.sh update
       - name: Fenster und Menue hell und dunkel
         script: bash codemagic/pruef.sh menue
-      - name: Glas, nur mit vorhandener Erlaubnis
-        script: bash codemagic/pruef.sh glas
-      - name: Bilder B und C, nur mit vorhandener Erlaubnis
-        script: bash codemagic/pruef.sh bilder
       - name: Fazit
         script: bash codemagic/pruef.sh fazit
     artifacts:

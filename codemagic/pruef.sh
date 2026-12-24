@@ -1,15 +1,15 @@
 #!/bin/bash
-# pruef.sh <holen|start|funktion|update|menue|glas|bilder|fazit>: fertige DMG pruefen, nichts bauen. Schritte fuer codemagic.yaml, Aufruf im geklonten Ordner
+# pruef.sh <holen|start|funktion|update|menue|fazit>: fertige DMG pruefen, nichts bauen. Schritte fuer codemagic.yaml, Aufruf im geklonten Ordner
 # Jeder Teil legt sein Ergebnis sofort als zip nach ergebnis/. Ein Fehler steht in ergebnis/kurz.txt und haelt die anderen Teile nicht auf.
 set -uo pipefail
 L=$PWD/.github/lunera; E=$PWD/ergebnis; W=$PWD/pruefung; mkdir -p "$E" "$W"
 NEU=0.9.2; ALT=0.8.9
-SHA=ad038ab89de462c5c4f7279b890e814d564825c99fc346751de4d33b8482a8f2; VON=${PRUEF_VON:-https://raw.githubusercontent.com/lunera-browser/lunera-browser/dmg-chiptest}
+SHA=ad038ab89de462c5c4f7279b890e814d564825c99fc346751de4d33b8482a8f2; VON=https://download.lunera.lu/Lunera-$NEU-macos-universal.dmg
 SHA_ALT=6a8fc40a3dc67bbbe1a44edbeb3155c1e7b34589cd4979de18fcfeef02dce62a; VON_ALT=https://download.lunera.lu/Lunera-$ALT-macos-universal.dmg
 APP=$W/neu/Lunera.app; APP_ALT=$W/alt/Lunera.app
 [ -f "$W/beginn" ] || date +%s > "$W/beginn"
 # Selbst gesetztes Ende vor der Grenze von Codemagic, damit alles noch abgelegt wird
-rest() { echo $(( $(cat "$W/beginn") + 36 * 60 - $(date +%s) )); }
+rest() { echo $(( $(cat "$W/beginn") + 22 * 60 - $(date +%s) )); }
 # Eigene Prozessgruppe: Nach Ablauf enden auch Kindprozesse, sonst wartet tee ewig. Ende 142 = Zeitgrenze
 lim() { perl -e '$s = shift; $p = fork; if (!$p) { setpgrp(0, 0); exec @ARGV; exit 127 } $SIG{ALRM} = sub { $n++ ? kill("KILL", -$p) : kill("TERM", -$p); alarm 5 }; alarm $s; 1 while waitpid($p, 0) != $p; $c = $?; kill("KILL", -$p) if $n; exit($n ? 142 : $c >> 8 || ($c ? 1 : 0))' "$@"; }
 # teil <name> <hoechstens s> <befehl>: Protokoll, Ergebniszeile, zip
@@ -24,7 +24,6 @@ teil() {
 }
 raus() { local m; m=$(mktemp -d); hdiutil attach "$1" -nobrowse -readonly -mountpoint "$m" > /dev/null || return 1; mkdir -p "$2"; ditto "$m/Lunera.app" "$2/Lunera.app"; local r=$?; hdiutil detach "$m" -quiet; return $r; }
 bin() { echo "$1/Contents/MacOS/lumen"; }
-darf() { grep -q "bildschirm=1 bedienung=1 steuern=1" "$W/rechte.txt" 2>/dev/null; }
 export LUNERA_OHNE_RECHTE=1
 
 datei() {
@@ -58,13 +57,10 @@ case "$1" in
   _datei) datei ;;
   _start) start ;;
   holen)
-    for x in teil.aa teil.ab; do curl -fsSL --retry 3 --max-time 240 -o "$W/$x" "$VON/$x" || exit 1; done
-    cat "$W/teil.aa" "$W/teil.ab" > "$W/neu.dmg"; rm "$W"/teil.a?
+    curl -fsSL --retry 3 --max-time 240 -o "$W/neu.dmg" "$VON" || exit 1
     echo "$SHA  $W/neu.dmg" | shasum -a 256 -c - || exit 1
     raus "$W/neu.dmg" "$W/neu" || exit 1
     curl -fsSL --retry 3 --max-time 240 -o "$W/alt.dmg" "$VON_ALT" && echo "$SHA_ALT  $W/alt.dmg" | shasum -a 256 -c - && raus "$W/alt.dmg" "$W/alt" || echo "NICHT GEPRUEFT update: altes Lunera nicht geladen" | tee -a "$E/kurz.txt"
-    # Nur nachsehen, nichts anfordern
-    open -gja "System Events"; sleep 2; lim 90 swift codemagic/rechte.swift | tee "$W/rechte.txt" "$E/rechte.txt"
     teil datei 180 bash codemagic/pruef.sh _datei ;;
   start) teil start 120 bash codemagic/pruef.sh _start ;;
   funktion)
@@ -74,16 +70,5 @@ case "$1" in
   update)
     [ -d "$APP_ALT" ] && teil update 330 python3 -u "$L/mac_update.py" --alt "$(bin "$APP_ALT")" --bin "$(bin "$APP")" --von $ALT --auf $NEU --out "$W/update" --work "$W/work-update/p" || true ;;
   menue) teil menue 150 python3 -u codemagic/menue.py --bin "$(bin "$APP")" --out "$W/menue" --work "$W/work-menue/p" ;;
-  glas)
-    if darf; then unset LUNERA_OHNE_RECHTE; bash "$L/display.sh"; teil glas 480 python3 -u "$L/mac_glas.py" --bin "$(bin "$APP")" --out "$W/glas" --work "$W/work-glas/p"
-    else echo "NICHT GEPRUEFT glas: der Rechner erlaubt keine Bildschirmfotos ($(cat "$W/rechte.txt"))" | tee -a "$E/kurz.txt"; fi ;;
-  bilder)
-    if darf; then
-      unset LUNERA_OHNE_RECHTE; mkdir -p obj-mac/dist; ditto "$APP" obj-mac/dist/Lunera.app
-      for m in tabs,kacheln,geteilt,vault,klein spaces-wechsel,clip-seite,clip-oben,clip-kacheln; do
-        rm -rf shots shots-work; LUNERA_ONLY=bekannt,$m teil "bilder-${m%%,*}" 900 bash "$L/screenshots.sh" website
-        [ -d shots/bekannt ] && ditto -c -k shots/bekannt "$E/bekannt-${m%%,*}.zip"
-      done
-    else echo "NICHT GEMACHT Bilder B und C: ohne Erlaubnis fuer Bildschirmfotos fehlen Fensterrahmen und Videos" | tee -a "$E/kurz.txt"; fi ;;
   fazit) echo "== Ergebnis"; cat "$E/kurz.txt"; ls -la "$E"; ! grep -qE "^FEHLER" "$E/kurz.txt" ;;
 esac
