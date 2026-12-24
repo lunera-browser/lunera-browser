@@ -7,6 +7,7 @@ struct SiteButton: View {
   @Environment(\.palette) private var p
   @Environment(\.colorScheme) private var scheme
   @Environment(\.outerScheme) private var outer
+  @Environment(\.horizontalSizeClass) private var wide
   @ObservedObject var tab: Tab
   let height: CGFloat
   @State private var open = false
@@ -21,7 +22,7 @@ struct SiteButton: View {
     .accessibilityLabel(s.t("Infos zur Website", "Site information"))
     .accessibilityIdentifier("website-infos")
     .popover(isPresented: $open) {
-      SitePanel(tab: tab).data(browser).environment(\.palette, p).tint(p.accent).environment(\.colorScheme, outer ?? scheme)
+      SitePanel(tab: tab, floats: Pad.on && wide == .regular).data(browser).environment(\.palette, p).tint(p.accent).environment(\.colorScheme, outer ?? scheme)
     }
   }
 }
@@ -31,12 +32,14 @@ private struct SitePanel: View {
   @EnvironmentObject private var browser: Browser
   @Environment(\.palette) private var p
   @ObservedObject var tab: Tab
+  // Schwebt neben dem Schloss. In schmalen Fenstern kommt es auch auf dem iPad als Blatt von unten.
+  let floats: Bool
 
   private var blockable: Bool { (s.blockAds || s.blockTrackers) && BlockRules.cleanHost(tab.url?.host) != nil }
 
   var body: some View {
     Group {
-      if Pad.on {
+      if floats {
         content.frame(width: 340).fixedSize(horizontal: false, vertical: true)
       } else {
         ScrollView { content }.scrollBounceBehavior(.basedOnSize)
@@ -59,12 +62,14 @@ private struct SitePanel: View {
           .typo(.body).foregroundStyle(p.text).fixedSize(horizontal: false, vertical: true)
       }
       if blockable {
-        // Waehrend die Seite laedt, zaehlt es weiter.
-        TimelineView(.periodic(from: .now, by: 1)) { _ in count }
-        SwitchRow(title: s.t("Werbeblocker auf dieser Website", "Ad blocker on this site"),
-                  hint: s.t("Ausschalten, wenn die Seite nicht richtig funktioniert", "Turn off if the page does not work properly"),
-                  on: Binding(get: { !browser.isAllowed(tab.url, in: tab) }, set: { browser.setAllowed(!$0, for: tab.url, in: tab) }))
-          .accessibilityIdentifier("blocker-hier")
+        VStack(alignment: .leading, spacing: 0) {
+          // Waehrend die Seite laedt, zaehlt es weiter.
+          TimelineView(.periodic(from: .now, by: 1)) { _ in VStack(spacing: 0) { count } }
+          SwitchRow(title: s.t("Werbeblocker auf dieser Website", "Ad blocker on this site"),
+                    hint: s.t("Ausschalten, wenn die Seite nicht richtig funktioniert", "Turn off if the page does not work properly"),
+                    on: Binding(get: { !browser.isAllowed(tab.url, in: tab) }, set: { browser.setAllowed(!$0, for: tab.url, in: tab) }))
+            .accessibilityIdentifier("blocker-hier")
+        }
       }
     }
     .padding(.horizontal, 24).padding(.top, 28).padding(.bottom, 20)
@@ -82,6 +87,7 @@ private struct SitePanel: View {
       }
       .accessibilityElement(children: .combine)
       .accessibilityIdentifier("blockiert")
+      .padding(.bottom, 16)
     }
   }
 }

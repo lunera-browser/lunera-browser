@@ -173,7 +173,7 @@ private struct MacPage: View {
           HStack(spacing: 0) {
             Button(action: search) {
               HStack(spacing: 8) {
-                Icon(browser.isSecure(tab.url) ? "lock" : "warn", size: 16).foregroundStyle(p.text2)
+                Icon(tab.failure == nil && browser.isSecure(tab.url) ? "lock" : "warn", size: 16).foregroundStyle(p.text2)
                 Text(Address.display(tab.url)).typo(.body).foregroundStyle(p.text).lineLimit(1)
                 Spacer(minLength: 0)
               }

@@ -433,7 +433,8 @@ struct WebHost: UIViewRepresentable {
     var top: CGFloat = 0, bar: CGFloat = 0
     // Die Leisten sind weggeschoben: Was die Seite selbst unten oder oben festhaelt, rueckt an den Rand.
     var reading = false
-    private var slid = false
+    // Die Seite, deren Leisten zuletzt weggeschoben waren. Ein anderer Tab bekommt immer alle Raender.
+    private weak var slid: WKWebView?
     private let applied = NSMapTable<WKWebView, NSNumber>.weakToStrongObjects()
 
     override func didMoveToWindow() {
@@ -475,9 +476,10 @@ struct WebHost: UIViewRepresentable {
       let slide = reading && !full
       let hidden = slide ? UIEdgeInsets(top: 0, left: 0, bottom: min(low, window.safeAreaInsets.bottom), right: 0) : edges
       let old = web.obscuredContentInsets
-      defer { slid = slide }
+      let was = slid === web
+      defer { slid = slide ? web : nil }
       // Der freie Platz am Anfang und Ende bleibt, sonst spraenge die Seite beim Lesen.
-      if slide || slid {
+      if slide || (was && web.scrollView.contentInset == edges) {
         if old != hidden { web.obscuredContentInsets = hidden }
         return
       }

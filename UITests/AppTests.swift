@@ -824,6 +824,7 @@ final class AppTests: XCTestCase {
     type("https://www.betrug.example/anmelden")
     need(text("Gefährliche Seite"))
     need(text("www.betrug.example ist als Betrugs"))
+    XCTAssertFalse(app.buttons["website-infos"].exists, "Infos zu einer Seite, die nie geladen wurde")
     shot(small + "warnung")
     need(app.buttons["Trotzdem öffnen"])
     need(app.buttons["fehler-weiter"]).tap()
@@ -876,6 +877,22 @@ final class AppTests: XCTestCase {
       XCTAssertTrue(menu.isHittable, "Leiste kommt nicht zurueck")
       app.terminate()
     }
+  }
+
+  // Ein Link in einen neuen Tab, waehrend die Leisten weg sind: Auch dort liegt der Anfang unter der Adresse.
+  func testLesenNeuerTab() {
+    start(["LUNERA_HIDE": "1", "LUNERA_ADDRESS": "top"])
+    type(base + "/lesen")
+    need(text("Zeile 1"), 60)
+    app.swipeUp(velocity: .slow)
+    Thread.sleep(forTimeInterval: 1)
+    XCTAssertFalse(app.buttons["menue"].isHittable, "Leiste ist beim Lesen noch da")
+    tapAtPlace(need(app.links["Neuer Tab"]))
+    let head = need(text("Seite zwei"), 60)
+    Thread.sleep(forTimeInterval: 1)
+    shot(small + "lesen-neuer-tab")
+    XCTAssertTrue(app.buttons["menue"].isHittable, "Leiste fehlt im neuen Tab")
+    XCTAssertGreaterThan(head.frame.minY, app.buttons["adressfeld"].frame.maxY - 1, "Anfang der Seite liegt unter der Adresse")
   }
 
   func testVorschlaege() {

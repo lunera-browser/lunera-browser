@@ -102,6 +102,7 @@ enum Words {
     "Remove from list": ["Uit lijst verwijderen", "Retirer de la liste", "Quitar de la lista", "リストから取り除く", "Usuń z listy", "从列表中移除", "Odebrat ze seznamu"],
     "Today": ["Vandaag", "Aujourd’hui", "Hoy", "今日", "Dzisiaj", "今天", "Dnes"],
     "Yesterday": ["Gisteren", "Hier", "Ayer", "昨日", "Wczoraj", "昨天", "Včera"],
+    "1 hour": ["1 uur", "1 heure", "1 hora", "1 時間", "1 godzina", "1 小时", "1 hodina"],
     "Last hour": ["Afgelopen uur", "Dernière heure", "Última hora", "過去 1 時間", "Ostatnia godzina", "过去一小时", "Poslední hodina"],
     "Everything": ["Alles", "Tout", "Todo", "すべて", "Wszystko", "全部", "Vše"],
     "History": ["Geschiedenis", "Historique", "Historial", "履歴", "Historia", "历史记录", "Historie"],

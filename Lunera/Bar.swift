@@ -407,18 +407,20 @@ struct AddressField: View {
   var centered = false, lead: CGFloat = 12, trail: CGFloat = 0
   let search: () -> Void
 
-  private var secure: Bool { browser.isSecure(tab.url) }
+  private var secure: Bool { browser.isSecure(tab.url) && tab.failure?.kind != .insecure && tab.failure?.kind != .danger }
 
   var body: some View {
     // Ohne Seite gibt es rechts kein Neu laden, die Mitte bleibt trotzdem die Mitte.
+    // Ohne geladene Seite gibt es keine Verbindung, ueber die sich etwas sagen laesst.
+    let failed = tab.failure != nil
     let empty = tab.url == nil, shift = centered && empty ? trail + 44 : trail
     HStack(spacing: 0) {
       Button(action: search) {
         HStack(spacing: 6) {
           if centered { Spacer(minLength: 0) }
           // Mit Seite haelt es nur den Platz fuer das Schloss frei, das ein eigener Knopf ist.
-          Icon(empty ? "search" : "lock", size: 16).foregroundStyle(p.text).opacity(empty ? 1 : 0)
-            .anchorPreference(key: LockSpot.self, value: .bounds) { empty ? nil : $0 }
+          Icon(empty ? "search" : failed ? "warn" : "lock", size: 16).foregroundStyle(p.text).opacity(empty || failed ? 1 : 0)
+            .anchorPreference(key: LockSpot.self, value: .bounds) { empty || failed ? nil : $0 }
           Text(empty ? s.t("Suchen oder Adresse", "Search or address") : Address.display(tab.url)).typo(.body, .medium).foregroundStyle(p.text)
             .lineLimit(1).minimumScaleFactor(0.75).truncationMode(empty ? .tail : .head)
           Spacer(minLength: 0)
@@ -449,7 +451,7 @@ struct AddressField: View {
     .frame(height: height)
     .overlayPreferenceValue(LockSpot.self) { spot in
       GeometryReader { g in
-        if let spot { SiteButton(tab: tab, height: height).position(x: g[spot].midX, y: g[spot].midY) }
+        if let spot { SiteButton(tab: tab, height: height).position(x: max(22, g[spot].midX), y: g[spot].midY) }
       }
     }
     .modifier(AddressSwipe(tab: tab))

@@ -401,7 +401,7 @@ private struct ClearSheet: View {
         .padding(.horizontal, 8).padding(.top, 16)
       ScrollView {
         VStack(alignment: .leading, spacing: 4) {
-          Segments(options: [(.hour, s.t("Letzte Stunde", "Last hour")), (.today, s.t("Heute", "Today")), (.week, s.t("7 Tage", "7 days")), (.all, s.t("Alles", "All"))], value: $span)
+          Segments(options: [(.hour, s.t("1 Stunde", "1 hour")), (.today, s.t("Heute", "Today")), (.week, s.t("7 Tage", "7 days")), (.all, s.t("Alles", "All"))], value: $span)
             .padding(.bottom, 8)
           SwitchRow(title: s.t("Verlauf", "History"), on: $history)
           SwitchRow(title: s.t("Cookies und Websitedaten", "Cookies and site data"), on: $cookies)

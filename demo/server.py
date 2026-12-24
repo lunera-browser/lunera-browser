@@ -49,6 +49,7 @@ PAGES = {
 <p>Am häufigsten ist grünes Licht. Es stammt von Sauerstoff in rund hundert Kilometern Höhe.</p>
 <a href="/zweite">Zweite Seite</a><a href="/lang" target="_blank">Neues Fenster</a>
 <button onclick="document.getElementById('a').textContent=confirm('Wirklich senden?')?'Antwort ja':'Antwort nein'">Nachfrage</button><p id=a></p><a href="/datei">Datei laden</a>"""),
+    "/lesen": ("Lesen", "<a href='/zweite' target='_blank' style='position:fixed;left:20px;top:30%;padding:12px;background:#fff'>Neuer Tab</a>" + "".join(f"<p>Zeile {i}</p>" for i in range(1, 80))),
     "/zweite": ("Zweite Seite", "<h1>Seite zwei</h1><p>Ein kurzer Text.</p>"),
     "/lang": (LONG, "<h1>Langer Titel</h1><p>Diese Seite hat einen sehr langen Titel.</p>"),
     "/schwarz": ("Schwarz", "<style>html{background:#000;color:#fff}</style><h1>Schwarz</h1><p>Dunkler Grund</p><div style='height:1500px'></div><p>Letzte Zeile</p>"),

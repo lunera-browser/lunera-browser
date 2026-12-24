@@ -38,7 +38,13 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   @Published private(set) var progress = 0.0
   @Published private(set) var canGoBack = false
   @Published private(set) var canGoForward = false
-  @Published private(set) var failure: LoadFailure?
+  @Published private(set) var failure: LoadFailure? {
+    didSet {
+      // Von der Warnung fuehrt Zurueck immer weg, auch wenn WebKit davor nichts kennt.
+      let stop = failure?.kind == .danger
+      if stop || oldValue?.kind == .danger { canGoBack = stop || view?.canGoBack ?? false }
+    }
+  }
   // Es laeuft gerade hoerbarer Ton. Stummes und Videos ohne Ton zaehlen nicht.
   @Published private(set) var sounding = false
   // iPhone: Die Leisten sind beim Lesen weggeschoben.
