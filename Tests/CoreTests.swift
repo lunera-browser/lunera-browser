@@ -389,6 +389,16 @@ final class CoreTests: XCTestCase {
     }
   }
 
+  // Ein Video hinter der Leiste gilt als Bewegung, eine stehende Seite nicht.
+  func testDuskBewegung() {
+    let a = [Veil.gray(255), Veil.gray(0)]
+    XCTAssertFalse(Dusk.differs(nil, a))
+    XCTAssertFalse(Dusk.differs(a, a))
+    XCTAssertFalse(Dusk.differs(a, [Veil.gray(250), Veil.gray(5)]))
+    XCTAssertTrue(Dusk.differs(a, [Veil.gray(255), Veil.gray(60)]))
+    XCTAssertTrue(Dusk.differs(a, [Veil.gray(255)]))
+  }
+
   // Menue, Boegen und Tab-Uebersicht: lesbar ueber schwarzen, weissen und bunten Seiten, auch mit eigenen Farben.
   func testGlasBoegen() {
     let before = Palette.own

@@ -11,6 +11,8 @@ final class Dusk: ObservableObject {
   nonisolated static let least = 0.46 * 255, gap = 0.1 * 255, pause = 0.5, cell: CGFloat = 24
   // So lange muss das andere Aussehen durchgehend besser passen, sonst springt die Leiste beim Scrollen ueber Bilder hin und her.
   nonisolated static let hold = 0.9
+  // So weit ueber und unter der Leiste zaehlt klares Glas beim Scrollen mit.
+  nonisolated static let ahead: CGFloat = 96
   // Aus: Die Seitenleiste behaelt ihr helles Aussehen, das Feld oben daneben ebenso.
   nonisolated static let panels = true
 
@@ -68,6 +70,11 @@ final class Dusk: ObservableObject {
   private var waiting: Task<Void, Never>?
   private var looking: Task<Void, Never>?
   private var last = Date.distantPast
+  // Klares Glas: bis dahin gilt die Seite als bewegt, und das wurde zuletzt gemessen.
+  private var moving = Date.distantPast
+  // Bis dahin wird weiter gemessen, weil sich die Farben von selbst geaendert haben. Ein Video hat auch ruhige Stellen.
+  private var lively = Date.distantPast
+  private var trail: [[RGBA]] = []
   private var round = 0
   // Neue Seite, noch kein Bild gemessen: Bis dahin zaehlt ihr Hintergrund.
   private var fresh = true
@@ -86,12 +93,18 @@ final class Dusk: ObservableObject {
     let touch = Touch()
     touch.cancelsTouchesInView = false
     touch.begun = { [weak self] in
+      // Was in der Seite selbst scrollt, meldet sich nicht.
+      self?.moving = Date().addingTimeInterval(1.4)
       self?.look()
       self?.touched()
     }
     w.addGestureRecognizer(touch)
     watchers = [
-      w.scrollView.publisher(for: \.contentOffset).dropFirst().sink { [weak self] _ in self?.ask() },
+      w.scrollView.publisher(for: \.contentOffset).dropFirst().sink { [weak self] _ in
+        guard let self else { return }
+        self.moving = max(self.moving, Date().addingTimeInterval(0.4))
+        self.ask()
+      },
       w.publisher(for: \.underPageBackgroundColor).sink { [weak self] _ in
         self?.guess()
         self?.ask()
@@ -111,6 +124,8 @@ final class Dusk: ObservableObject {
   func set(_ p: Plan) {
     plan = p
     wish = nil
+    trail = []
+    lively = .distantPast
     if p.zones.isEmpty {
       round += 1
       fresh = true
@@ -123,6 +138,8 @@ final class Dusk: ObservableObject {
 
   func begin() {
     fresh = true
+    trail = []
+    lively = .distantPast
     guess()
     look()
   }
@@ -145,7 +162,8 @@ final class Dusk: ObservableObject {
   // Beim Scrollen kommt das sehr oft. Es wartet immer nur eine Messung, die letzte folgt nach dem Ende.
   private func ask() {
     guard !plan.zones.isEmpty, !Dusk.forced, waiting == nil, let w = web, w.window != nil else { return }
-    let wait = max(0.05, min(Dusk.pause, Dusk.pause - Date().timeIntervalSince(last)))
+    let pause = plan.clear != nil && moving > Date() ? Dusk.pause / 2 : Dusk.pause
+    let wait = max(0.05, min(pause, pause - Date().timeIntervalSince(last)))
     waiting = Task { [weak self] in
       try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
       guard !Task.isCancelled, let self else { return }
@@ -158,9 +176,12 @@ final class Dusk: ObservableObject {
   private func measure() async {
     guard let w = web, w.window != nil, !w.isHidden, w.bounds.width > 0 else { return }
     let used = plan, safe = w.window?.safeAreaInsets.bottom ?? 0
+    let moves = used.clear != nil && moving > Date()
     var low = 255.0, seen: [RGBA] = []
     for z in used.zones {
-      let r = z.rect(in: w.bounds.size, safe: safe)
+      var r = z.rect(in: w.bounds.size, safe: safe)
+      // Beim Scrollen zaehlt schon, was gleich hinter die Leiste kommt.
+      if moves, !r.isNull { r = r.insetBy(dx: 0, dy: -Dusk.ahead).intersection(CGRect(origin: .zero, size: w.bounds.size)) }
       guard !r.isNull, r.width >= 1, r.height >= 1 else { continue }
       guard let image = await shot(w, r) else { return }
       if used.clear != nil {
@@ -171,7 +192,13 @@ final class Dusk: ObservableObject {
     }
     guard plan == used, web === w, !used.zones.isEmpty else { return }
     if let clear = used.clear {
-      if !seen.isEmpty { show(clear, seen) }
+      if !seen.isEmpty {
+        let other = Dusk.differs(trail.last, seen), busy = moves || other
+        if other, !moves, trail.last?.count == seen.count { lively = Date().addingTimeInterval(10) }
+        trail = busy ? Array((trail + [seen]).suffix(4)) : [seen]
+        show(clear, Array(trail.joined()))
+        if busy || lively > Date() { ask() }
+      }
     } else {
       turn(Dusk.next(on, gray: low, level: used.level))
     }
@@ -234,6 +261,11 @@ final class Dusk: ObservableObject {
   }
 
   // MARK: Rechnen
+
+  nonisolated static func differs(_ a: [RGBA]?, _ b: [RGBA]) -> Bool {
+    guard let a else { return false }
+    return a.count != b.count || zip(a, b).contains { abs($0.r - $1.r) + abs($0.g - $1.g) + abs($0.b - $1.b) > 0.15 }
+  }
 
   nonisolated static func next(_ on: Bool, gray: Double, level: Double) -> Bool { gray < (on ? level + gap : level) }
 
