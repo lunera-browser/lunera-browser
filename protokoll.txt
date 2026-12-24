@@ -1,0 +1,40 @@
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-24 22:49:13.255 system_profiler[1459:7522] Device PreExisted [00000001000002ee] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 22:49:30 System ==
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 22:49:30 Datei ==
+-rw-r--r--  1 runner  staff  152439423 Dec 24 22:48 /Users/runner/Downloads/Lunera-0.9.4-macos-universal.dmg
+0f07f1883980d92a03edd1f9977603b2ce76895c8e92a8568535686f4bddb488  /Users/runner/Downloads/Lunera-0.9.4-macos-universal.dmg
+verified   CRC32 $31136E04
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.4-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.28048049632692446
+Format: ULMO
+
+== 22:49:42 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 22:50:00 sichern mit 0.9.4 ==
+System: 15.8.3 x86_64
+STAND fremde App: Fenster ['65 fremd 430 195'], {'ISIconManager': 0, 'NSSavePanel': 0, 'nsFilePicker': 0, 'ModalLoop': 0, 'mach_msg': 9}
+        Dialog gebaut nach 2.426936984062195; Dialog gerufen nach 2.4626400470733643
+STAND Lunera: Fenster ['60 Dock 1680 1050', '71 Lunera 430 223'], {'ISIconManager': 0, 'NSSavePanel': 0, 'nsFilePicker': 0, 'ModalLoop': 0, 'mach_msg': 13}
+        Lunera antwortet dabei: True
+ok Seite speichern: Dialog ist offen
+Ende: 0
