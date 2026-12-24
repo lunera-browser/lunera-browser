@@ -1,0 +1,29 @@
+Schluesselbund Standard: 
+Liste: 
+Zustand: 
+Alter Eintrag nach dem Aufraeumen noch da: nein
+
+== 19:35:17 1-alt-leer
+Eintrag vorher da: nein
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (38 s)
+STAND nach dem Anlegen: Version 0.9.4, angemeldet True, gesperrt False, Eintrag im Schluesselbund False, Datei keine
+STAND nach Neustart 1: Version 0.9.4, angemeldet True, gesperrt True, Eintrag im Schluesselbund False, Datei keine
+STAND nach Neustart 2: Version 0.9.4, angemeldet True, gesperrt True, Eintrag im Schluesselbund False, Datei keine
+NEIN Neustart                           beim Schliessen sperren False: beendet nach 0.4 s, Code 0, Lesezeichen da True, Konto da True, gesperrt True, Eintraege 1; beim Schliessen sperren True: beendet nach 0.3 s, Code 0, Lesezeichen da True, Konto da True, gesperrt True, Eintraege 1 (13 s)
+Schluesselbund meldet:
+Abfragefenster des Systems aktiv: 0 mal
+Eintrag nachher da: nein
+ERGEBNIS 1-alt-leer: nicht bestanden (1), 62 s
+Alter Eintrag nach dem Aufraeumen noch da: nein
+
+== 19:36:19 2-neu-leer
+Eintrag vorher da: nein
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (37 s)
+STAND nach dem Anlegen: Version 0.9.4, angemeldet True, gesperrt False, Eintrag im Schluesselbund False, Datei keine
+STAND nach Neustart 1: Version 0.9.4, angemeldet True, gesperrt True, Eintrag im Schluesselbund False, Datei keine
+STAND nach Neustart 2: Version 0.9.4, angemeldet True, gesperrt True, Eintrag im Schluesselbund False, Datei keine
+NEIN Neustart                           beim Schliessen sperren False: beendet nach 0.4 s, Code 0, Lesezeichen da True, Konto da True, gesperrt True, Eintraege 1; beim Schliessen sperren True: beendet nach 0.3 s, Code 0, Lesezeichen da True, Konto da True, gesperrt True, Eintraege 1 (13 s)
+Schluesselbund meldet:
+Abfragefenster des Systems aktiv: 0 mal
+Eintrag nachher da: nein
+ERGEBNIS 2-neu-leer: nicht bestanden (1), 59 s
