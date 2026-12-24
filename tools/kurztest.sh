@@ -3,7 +3,7 @@
 # Zuerst die unsignierte .ipa, danach aus demselben Commit der Pflichttest im Simulator, erst iPhone, dann iPad.
 # Am Ende steht eine kleine Uebersicht aller Bilder als JPEG in einer base64-Zeile im Protokoll.
 set -uo pipefail
-mkdir -p "$1"; ziel="$(cd "$1" && pwd)"; grenze="${2:-1080}"; SECONDS=0
+mkdir -p "$1"; ziel="$(cd "$1" && pwd)"; grenze="${2:-1800}"; SECONDS=0
 cd "$(dirname "$0")/.." || exit 1
 B="$ziel/bilder"; L="$ziel/log"; mkdir -p "$B/iphone" "$B/ipad" "$L"
 server= iphone= ipad= ok=0
@@ -57,10 +57,10 @@ lim 400 xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "id=$ip
   build-for-testing >"$L/bau.log" 2>&1 || { sag "Baufehler"; grep -E 'error:' "$L/bau.log" | sort -u | tee -a "$L/kurz.txt"; tail -5 "$L/bau.log"; exit 1; }
 sag "Gebaut"; wait $h; sag "iPhone bereit"
 teste iphone "$iphone" 360 90 testEinsHell testZweiDunkel testVierChat || ok=1
-# Dem iPad bleiben immer 480 Sekunden.
-f=240; [ -z "$ipad" ] || [ $(($(rest) - 480)) -ge $f ] || f=$(($(rest) - 480))
+# Dem iPad bleiben immer 540 Sekunden.
+f=240; [ -z "$ipad" ] || [ $(($(rest) - 540)) -ge $f ] || f=$(($(rest) - 540))
 teste iphone "$iphone" $f 90 testFuenfAdresse || ok=1
-f=160; [ -z "$ipad" ] || [ $(($(rest) - 480)) -ge $f ] || f=$(($(rest) - 480))
+f=160; [ -z "$ipad" ] || [ $(($(rest) - 540)) -ge $f ] || f=$(($(rest) - 540))
 teste iphone "$iphone" $f 60 testSechsAuswahl || ok=1
 if [ -n "$ipad" ]; then
   lim 40 xcrun simctl shutdown "$iphone" >/dev/null 2>&1

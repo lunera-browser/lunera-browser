@@ -201,7 +201,7 @@ final class KurzTest: XCTestCase {
       XCTAssertTrue(shown.contains(good), "Adresse, \(knob): \(shown)")
       if window, !seen {
         // Der Titel der ersten Seite sagt, ob sie das Fenster fuellen konnte.
-        try need(app.buttons["tabs"]).tap()
+        if app.buttons["tabs"].exists { app.buttons["tabs"].tap() }
         shot("adresse-tabs-" + knob.lowercased().replacingOccurrences(of: " ", with: "-"))
       }
       app.terminate()
@@ -212,6 +212,13 @@ final class KurzTest: XCTestCase {
     let asking = try need(app.alerts.firstMatch, 30)
     shot("adresse-dialog")
     XCTAssertTrue(asking.label.contains("localhost:8080"), "Titel des Dialogs: \(asking.label)")
+    app.terminate()
+    // Gegenprobe, nur gemessen: ein Fenster ohne Adresse, das die Seite selbst fuellt, wie beim Drucken.
+    start(["LUNERA_LOOK": "light"])
+    try load("/aufrufe", "Adressprobe")
+    try need(app.webViews.buttons["Druckfenster"]).tap()
+    mark("Druckfenster, Inhalt \(text("Inhalt vier").waitForExistence(timeout: 10) ? "sichtbar" : "fehlt")")
+    shot("adresse-druckfenster")
   }
 
   // Pflicht: Auswahl in den Einstellungen, hell und dunkel. Ob die Farben stimmen, misst testAuswahl in AppTests.

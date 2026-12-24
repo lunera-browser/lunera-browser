@@ -82,6 +82,7 @@ PAGES = {
     # Adressanzeige beim Laden.
     "/aufrufe": ("Aufrufe", """<h1>Adressprobe</h1><button onclick="const w=window.open('http://127.0.0.1:8080/langsam');setTimeout(()=>{try{(w.document.body||w.document.documentElement).innerHTML='<h1>Inhalt eins</h1>';document.title='Gefuellt eins'}catch(e){document.title=e.name}},1500)">Fenster eins</button>
 <button onclick="const w=window.open('http://127.0.0.1:8080/langsam');setTimeout(()=>{try{w.document.write('<h1>Inhalt zwei</h1>');w.document.close();document.title='Gefuellt zwei'}catch(e){document.title=e.name}},1500)">Fenster zwei</button>
+<button onclick="const w=window.open('');w.document.write('<h1>Inhalt vier</h1>');w.document.close()">Druckfenster</button>
 <button onclick="location='http://127.0.0.1:8080/langsam';setTimeout(()=>document.querySelector('h1').textContent='Inhalt drei',1500)">Weiter</button>
 <button onclick="location='http://127.0.0.1:8079/';setTimeout(()=>prompt('Name?'),2500)">Dialog</button>"""),
     "/nebenan": ("Nebenan", """<h1>Ursprungsseite</h1><a href="http://127.0.0.1:8080/werbung" target="_blank">Anderer Name</a><button onclick="n()">Nachladen</button><p id=n>Nachtrag wartet</p>

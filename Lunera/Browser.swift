@@ -777,11 +777,17 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     document.addEventListener('touchend', ride, { capture: true, passive: true });
     document.addEventListener('focusout', () => { born = Date.now(); ride(); }, true);
     // iOS schiebt ein Feld ueber die Tastatur, bevor sie ihre volle Hoehe hat. Was danach noch verdeckt ist, kommt hier hinterher.
-    let turn = 0;
-    const lift = after => {
+    let turn = 0, chosen = 0, tall = 0;
+    // Haengt das Feld am Fenster statt an der Seite?
+    const pinned = e => {
+      for (; e && e !== document.documentElement; e = e.parentElement || (e.getRootNode() || {}).host) if (getComputedStyle(e).position === 'fixed') return true;
+      return false;
+    };
+    const lift = () => {
       const v = window.visualViewport;
       // Solange WebKit die Tastatur nicht eingerechnet hat, stellt sich manche Seite noch selbst um. Kommt nichts, geht es spaeter ohne.
-      if (v && after < 1500 && v.height > innerHeight - 60) return;
+      tall = Math.max(tall, innerHeight);
+      if (v && Date.now() - chosen < 1450 && v.height > tall - 60) return;
       let e = document.activeElement;
       while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
       if (!v || !e || v.scale > 1.01 || !(e.isContentEditable || /^(input|textarea)$/i.test(e.tagName))) return;
@@ -789,11 +795,11 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       // Von der Seite aus gemessen. visualViewport hinkt beim Schieben hinterher und passt dann nicht zu r.
       const root = document.documentElement, look = getComputedStyle(root);
       const zero = look.position === 'fixed' ? 0 : root.getBoundingClientRect().top - (parseFloat(look.marginTop) || 0);
-      if (r.width > 1) webkit.messageHandlers.lunera.postMessage({ lift: turn, high: r.top - zero, low: r.bottom - zero, seen: [r.bottom, zero, v.offsetTop, v.height, innerHeight].map(Math.round).join(' ') });
+      if (r.width > 1) webkit.messageHandlers.lunera.postMessage({ lift: turn, high: r.top - zero, low: r.bottom - zero, pinned: pinned(e), seen: [r.bottom, zero, v.offsetTop, v.height, innerHeight].map(Math.round).join(' ') });
     };
     let lifts = [];
-    const raise = () => { lifts.forEach(clearTimeout); lifts = [350, 900, 1500, 2300].map(t => setTimeout(() => lift(t), t)); };
-    document.addEventListener('focusin', () => { turn++; raise(); }, true);
+    const raise = () => { lifts.forEach(clearTimeout); lifts = [350, 900, 1500, 2300, 3200, 4100].map(t => setTimeout(lift, t)); };
+    document.addEventListener('focusin', () => { turn++; chosen = Date.now(); tall = innerHeight; raise(); }, true);
     document.addEventListener('input', raise, true);
     if (window.visualViewport) visualViewport.addEventListener('resize', raise);
     addEventListener('pageshow', e => { if (e.persisted) { key = ''; said = null; zone = 0; ride(); } });
@@ -844,7 +850,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       #if DEBUG
       Demo.note("Seite \(body["seen"] as? String ?? "")")
       #endif
-      tab.lift(turn, high: high, low: low)
+      tab.lift(turn, high: high, low: low, pinned: body["pinned"] as? Bool ?? false)
     }
     if let i = body["image"] as? String { tab.touchedImage = i.count < 100_000 ? URL(string: i) : nil }
   }

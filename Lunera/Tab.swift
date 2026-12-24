@@ -180,7 +180,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
 
   // Holt das Feld, in das getippt wird, ueber die Tastatur. Der Finger geht vor. turn zaehlt, wie oft ein Feld gewaehlt wurde.
   // high und low zaehlen ab dem Anfang der Seite, contentOffset sagt, wie viel davon oben hinausgeschoben ist.
-  func lift(_ turn: Int, high: Double, low: Double) {
+  func lift(_ turn: Int, high: Double, low: Double, pinned: Bool) {
     guard let w = view, browser.current === self, let keys = Keys.shared.top(in: w) else { return }
     let scroll = w.scrollView
     guard !scroll.isTracking, !scroll.isDecelerating, !scroll.isZooming else { return }
@@ -200,16 +200,17 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     #endif
     if let last = lifted, last.turn == turn {
       // So lange kann die letzte Bewegung noch laufen.
-      if Date().timeIntervalSince(last.at) < 0.7 { return }
+      if Date().timeIntervalSince(last.at) < 0.7 || !hidden { return }
       lifted = nil
-      // Das Feld liegt tiefer, als es nach dem Schieben muesste: Die Seite hat sich selbst umgestellt und rechnet jetzt mit unserem Schieben.
-      let due: CGFloat = last.top - (last.to - last.from)
-      if hidden, abs(now - last.to) < 2, top - due > 8 {
-        if undone?.turn != turn {
+      let went: CGFloat = last.to - last.from
+      if abs(now - last.to) < 2 {
+        // Ein Feld, das am Fenster haengt, liegt tiefer als erwartet: Die Seite hat es selbst umgesetzt und rechnet mit unserem Schieben.
+        if pinned, top - (last.top - went) > 8, undone?.turn != turn {
           undone = (turn: turn, at: Date())
           return giveBack(to: last.from)
         }
-        stays = turn
+        // Die Seite haelt ihr Feld fest. Weiter zu schieben hilft nicht.
+        if last.top - top < went / 2 { stays = turn }
       }
     }
     if let u = undone, u.turn == turn, Date().timeIntervalSince(u.at) < 0.5 { return }
