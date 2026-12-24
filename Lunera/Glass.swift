@@ -58,12 +58,19 @@ struct Well<S: Shape>: ViewModifier {
 struct Pane<S: Shape>: ViewModifier {
   @Environment(\.palette) private var p
   let shape: S
+  // Nur bei einer Auswahl gesetzt. Ihre Flaechen sind deckend, damit die Schrift ueberall lesbar bleibt.
+  var chosen: Bool?
   // live: antwortet auf den Finger, nur fuer Knoepfe.
-  var raised = false, live = false
+  var live = false
+
+  private var fill: Color {
+    guard let chosen else { return p.field }
+    return chosen ? p.chosen : p.calm
+  }
 
   func body(content: Content) -> some View {
-    let fill = raised ? p.raised : p.field
-    content.glass(shape, tint: fill.opacity(raised ? GlassTint.strong : GlassTint.pane), fallback: fill, interactive: live)
+    content.background(chosen == nil ? Color.clear : fill, in: shape)
+      .glass(shape, tint: fill.opacity(GlassTint.pane), fallback: fill, interactive: live)
   }
 }
 

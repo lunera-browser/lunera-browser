@@ -118,11 +118,13 @@ extension SheetHeader where Extra == EmptyView {
 struct Segments<T: Hashable>: View {
   let options: [(T, String)]
   @Binding var value: T
+  @Environment(\.palette) private var p
 
   var body: some View {
     SegmentControl(titles: options.map { $0.1 }, index: options.firstIndex { $0.0 == value } ?? UISegmentedControl.noSegment) { i in
       if options.indices.contains(i) { value = options[i].0 }
     }
+    .background(GlassMode.on ? p.calm : .clear, in: Capsule())
   }
 }
 
@@ -154,7 +156,6 @@ private final class EvenSegments: UISegmentedControl {
 
 private struct SegmentControl: UIViewRepresentable {
   @Environment(\.palette) private var p
-  @Environment(\.colorScheme) private var scheme
   @Environment(\.dynamicTypeSize) private var typeSize
   let titles: [String], index: Int
   let pick: (Int) -> Void
@@ -177,6 +178,7 @@ private struct SegmentControl: UIViewRepresentable {
 
   func updateUIView(_ c: EvenSegments, context: Context) {
     _ = typeSize
+    _ = context.environment.colorScheme
     context.coordinator.pick = pick
     if c.numberOfSegments != titles.count {
       c.removeAllSegments()
@@ -186,13 +188,10 @@ private struct SegmentControl: UIViewRepresentable {
     if c.selectedSegmentIndex != index { c.selectedSegmentIndex = index }
     c.full = min(18, UIFontMetrics.default.scaledValue(for: 14))
     c.plain = UIColor(p.text2)
-    // Das Glas unter dem gewaehlten Feld ist im Dunkeln recht hell, dort zaehlt jeder Kontrast.
-    c.chosen = GlassMode.on && scheme == .dark ? .white : UIColor(p.text)
+    c.chosen = UIColor(p.onChosen)
     c.fit()
-    if !GlassMode.on {
-      c.backgroundColor = UIColor(p.field)
-      c.selectedSegmentTintColor = UIColor(p.raised)
-    }
+    c.selectedSegmentTintColor = UIColor(p.chosen)
+    if !GlassMode.on { c.backgroundColor = UIColor(p.calm) }
   }
 
   func sizeThatFits(_ size: ProposedViewSize, uiView c: EvenSegments, context: Context) -> CGSize? {
@@ -233,14 +232,15 @@ struct SearchField: View {
 struct SiteRow: View {
   @Environment(\.palette) private var p
   let url: URL?, title: String, detail: String
+  var chosen = false
 
   var body: some View {
     HStack(spacing: 12) {
       SiteIcon(url: url)
       VStack(alignment: .leading, spacing: 2) {
-        Text(title).typo(.body).foregroundStyle(p.text).lineLimit(1)
+        Text(title).typo(.body).foregroundStyle(chosen ? p.onChosen : p.text).lineLimit(1)
         if !detail.isEmpty, detail != title {
-          Text(detail).typo(.meta).foregroundStyle(p.text2).lineLimit(1)
+          Text(detail).typo(.meta).foregroundStyle(chosen ? p.onChosen : p.text2).lineLimit(1)
         }
       }
       Spacer(minLength: 0)

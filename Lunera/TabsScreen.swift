@@ -165,11 +165,10 @@ struct TabsScreen: View {
   private var large: Bool { Pad.on && panelClose == nil && size.width >= 600 }
 
   private var grid: some View {
-    let ring: Color? = glassy && panelClose != nil ? GlassTint.accent(p) : nil
     return ScrollView {
       LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 280 : large ? 220 : 150), spacing: large ? 16 : 12)], spacing: large ? 16 : 12) {
         ForEach(browser.spaceTabs) { t in
-          TabTile(tab: t, selected: t === browser.current, ring: ring, ratio: large || panelClose != nil ? 1.25 : 1.03, open: { open(t) }, close: { browser.close(t) })
+          TabTile(tab: t, selected: t === browser.current, ratio: large || panelClose != nil ? 1.25 : 1.03, open: { open(t) }, close: { browser.close(t) })
           .id(t.id)
         }
       }
@@ -311,20 +310,20 @@ struct TabRow: View {
     HStack(spacing: 0) {
       Button { if !swipe.busy { open() } } label: {
         HStack(spacing: 0) {
-          SiteRow(url: tab.url, title: title, detail: Address.display(tab.url))
-          if tab.sounding { SoundMark() }
+          SiteRow(url: tab.url, title: title, detail: Address.display(tab.url), chosen: selected)
+          if tab.sounding { SoundMark(chosen: selected) }
         }
       }
       .buttonStyle(.plain)
       .accessibilityValue(tab.sounding ? s.t("Spielt Ton", "Playing sound") : "")
       .accessibilityAddTraits(selected ? .isSelected : [])
       Button { if !swipe.busy { close() } } label: {
-        Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
+        Icon("x", size: 18).foregroundStyle(selected ? p.onChosen : p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
       }
       .buttonStyle(.plain)
       .accessibilityLabel(s.t("Tab schließen", "Close tab"))
     }
-    .background(selected ? p.strong : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    .background(selected ? p.chosen : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     .modifier(TabActions(tab: tab))
     .modifier(SwipeAway(swipe: swipe, close: close))
   }
@@ -333,7 +332,9 @@ struct TabRow: View {
 struct SoundMark: View {
   @Environment(\.palette) private var p
 
-  var body: some View { Icon("sound", size: 18).foregroundStyle(p.text2).accessibilityHidden(true) }
+  var chosen = false
+
+  var body: some View { Icon("sound", size: 18).foregroundStyle(chosen ? p.onChosen : p.text2).accessibilityHidden(true) }
 }
 
 struct TabTile: View {
@@ -344,7 +345,7 @@ struct TabTile: View {
   @State private var swipe = Swipe()
   @ObservedObject var tab: Tab
   let selected: Bool
-  var head: Color?, ring: Color?
+  var head: Color?
   var ratio: CGFloat = 1.03
   let open: () -> Void, close: () -> Void
 
@@ -356,14 +357,14 @@ struct TabTile: View {
     Button { if !swipe.busy { open() } } label: {
       VStack(spacing: 0) {
         HStack(spacing: 8) {
-          Text(title).typo(.body, .semibold).foregroundStyle(p.text).lineLimit(1)
-          if tab.sounding { SoundMark() }
+          Text(title).typo(.body, .semibold).foregroundStyle(selected ? p.onChosen : p.text).lineLimit(1)
+          if tab.sounding { SoundMark(chosen: selected) }
         }
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .padding(.leading, 14).padding(.trailing, 44)
         picture
       }
-      .background(head ?? p.surface)
+      .background(selected ? p.chosen : head ?? p.surface)
       .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
       .contentShape(Rectangle())
     }
@@ -373,16 +374,10 @@ struct TabTile: View {
     .accessibilityAddTraits(selected ? .isSelected : [])
     .overlay(alignment: .topTrailing) {
       Button { if !swipe.busy { close() } } label: {
-        Icon("x", size: 18).foregroundStyle(p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
+        Icon("x", size: 18).foregroundStyle(selected ? p.onChosen : p.text2).frame(width: 44, height: 44).contentShape(Rectangle())
       }
       .buttonStyle(.plain)
       .accessibilityLabel(s.t("Tab schließen", "Close tab"))
-    }
-    .overlay {
-      if selected {
-        RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(ring ?? p.accent, lineWidth: 2.5)
-          .padding(-1.5).allowsHitTesting(false)
-      }
     }
     .modifier(TabActions(tab: tab))
     .modifier(SwipeAway(swipe: swipe, close: close))
@@ -486,7 +481,7 @@ struct SpaceEditor: View {
               }
               ForEach(IconData.spaceOrder, id: \.self) { k in
                 let n = Space.iconNames[k] ?? (k, k)
-                choice(on: space.icon == k, s.word(n.0, n.1)) { space.icon = k } content: { Icon(space: k, tint: SpaceMark.tint(space.color, p)) }
+                choice(on: space.icon == k, s.word(n.0, n.1)) { space.icon = k } content: { Icon(space: k, tint: space.icon == k ? p.onChosen : SpaceMark.tint(space.color, p)) }
               }
             }
           }
@@ -548,9 +543,9 @@ struct SpaceEditor: View {
   private func choice<C: View>(on: Bool, _ label: String, action: @escaping () -> Void, @ViewBuilder content: () -> C) -> some View {
     Button(action: action) {
       content()
-        .foregroundStyle(on ? p.text : p.text2)
+        .foregroundStyle(on ? p.onChosen : p.text2)
         .frame(maxWidth: .infinity, minHeight: 44)
-        .background(on ? p.accent.opacity(0.2) : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .background(on ? p.chosen : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
         .contentShape(Rectangle())
     }
     .buttonStyle(.plain)

@@ -121,6 +121,10 @@ struct Palette {
   // Feine Linie um die Seitenleiste und an der Kurve: 82 % Kante, 18 % Akzent.
   let seamPair: Pair
 
+  // Auswahl: Gewaehltes traegt den Farbton, alles andere bleibt hell und ruhig.
+  let chosenPair, onChosenPair, calmPair: Pair
+  let chosen, onChosen, calm: Color
+
   let bg, surface, strong, field, raised, edge, seam, text, text2, text3, accent, mark, danger: Color
 
   // So durchsichtig sind die Glasflaechen, aus den Einstellungen: 0 deckend, 1 ohne eigene Farbe.
@@ -339,6 +343,15 @@ struct Palette {
       accentPair = Pair(RGBA(h: vivid.h, s: deep, l: 36), RGBA(h: vivid.h, s: pale, l: 74))
     }
     seamPair = Pair(Palette.mixed(edgePair.light, accentPair.light, 0.18), Palette.mixed(edgePair.dark, accentPair.dark, 0.18))
+    let white = RGBA(1, 1, 1), night: RGBA = bgPair.dark
+    let day: RGBA = accentPair.light.readable(on: [white], towards: textPair.light)
+    let late: RGBA = accentPair.dark.readable(on: [night], towards: textPair.dark)
+    chosenPair = Pair(day, late)
+    onChosenPair = Pair(white, night)
+    calmPair = Pair(raisedPair.light, fieldPair.dark)
+    chosen = chosenPair.color
+    onChosen = onChosenPair.color
+    calm = calmPair.color
     bg = bgPair.color
     surface = surfacePair.color
     strong = strongPair.color

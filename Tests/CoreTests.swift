@@ -636,6 +636,9 @@ final class CoreTests: XCTestCase {
           for g in grounds { XCTAssertGreaterThanOrEqual(c.value(dark: dark).contrast(g), 4.5, "\(t) \(n) dark=\(dark)") }
         }
         XCTAssertGreaterThanOrEqual(p.textPair.value(dark: dark).contrast(p.raisedPair.value(dark: dark)), 4.5, "\(t) raised dark=\(dark)")
+        XCTAssertGreaterThanOrEqual(p.onChosenPair.value(dark: dark).contrast(p.chosenPair.value(dark: dark)), 4.5, "\(t) gewaehlt dark=\(dark)")
+        XCTAssertGreaterThanOrEqual(p.text2Pair.value(dark: dark).contrast(p.calmPair.value(dark: dark)), 4.5, "\(t) nicht gewaehlt dark=\(dark)")
+        XCTAssertGreaterThanOrEqual(p.chosenPair.value(dark: dark).contrast(p.calmPair.value(dark: dark)), 3, "\(t) Auswahl hebt sich nicht ab dark=\(dark)")
         XCTAssertGreaterThanOrEqual(p.text3Pair.value(dark: dark).contrast(p.fieldPair.value(dark: dark)), 4.5, "\(t) text3 dark=\(dark)")
         XCTAssertGreaterThanOrEqual(Palette.dangerPair.value(dark: dark).contrast(p.bgPair.value(dark: dark)), 4.5, "\(t) danger dark=\(dark)")
       }
@@ -654,6 +657,9 @@ final class CoreTests: XCTestCase {
               XCTAssertGreaterThanOrEqual(c.value(dark: dark).contrast(g.value(dark: dark)), 4.5, "h=\(h) s=\(s) dark=\(dark)")
             }
           }
+          XCTAssertGreaterThanOrEqual(p.onChosenPair.value(dark: dark).contrast(p.chosenPair.value(dark: dark)), 4.5, "h=\(h) s=\(s) gewaehlt dark=\(dark)")
+          XCTAssertGreaterThanOrEqual(p.text2Pair.value(dark: dark).contrast(p.calmPair.value(dark: dark)), 4.5, "h=\(h) s=\(s) nicht gewaehlt dark=\(dark)")
+          XCTAssertGreaterThanOrEqual(p.chosenPair.value(dark: dark).contrast(p.calmPair.value(dark: dark)), 3, "h=\(h) s=\(s) Auswahl hebt sich nicht ab dark=\(dark)")
           XCTAssertGreaterThanOrEqual(p.textPair.value(dark: dark).contrast(p.raisedPair.value(dark: dark)), 4.5, "raised h=\(h) s=\(s)")
           XCTAssertGreaterThanOrEqual(Palette.dangerPair.value(dark: dark).contrast(p.bgPair.value(dark: dark)), 4.5, "danger h=\(h) s=\(s)")
         }

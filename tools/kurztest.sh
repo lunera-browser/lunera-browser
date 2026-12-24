@@ -60,12 +60,15 @@ teste iphone "$iphone" 300 90 testEinsHell testZweiDunkel || ok=1
 # Dem iPad bleiben immer 420 Sekunden.
 f=240; [ -z "$ipad" ] || [ $(($(rest) - 420)) -ge $f ] || f=$(($(rest) - 420))
 teste iphone "$iphone" $f 90 testFuenfAdresse || ok=1
+f=160; [ -z "$ipad" ] || [ $(($(rest) - 420)) -ge $f ] || f=$(($(rest) - 420))
+teste iphone "$iphone" $f 60 testSechsAuswahl || ok=1
 # Messungen ohne Einfluss auf das Ergebnis, nur solange dem iPad genug Zeit bleibt.
 [ -z "$ipad" ] || teste iphone "$iphone" $(($(rest) - 420)) 90 testDreiSprung testVierChat
 if [ -n "$ipad" ]; then
   lim 40 xcrun simctl shutdown "$iphone" >/dev/null 2>&1
   hoch "$ipad" >"$L/start-ipad.log" 2>&1; sag "iPad bereit"
   teste ipad "$ipad" 330 90 testEinsHell testZweiDunkel || ok=1
+  teste ipad "$ipad" 160 60 testSechsAuswahl || ok=1
   teste ipad "$ipad" 200 90 testVierChat
 fi
 sag "Ende, Ergebnis $ok"; exit $ok

@@ -725,7 +725,7 @@ struct SideBar: View {
     ScrollView {
       LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
         ForEach(browser.spaceTabs) { t in
-          TabTile(tab: t, selected: t === browser.current, head: p.strong, ring: BarTint.accent(p, side: true), ratio: 1.25, open: { open(t) }, close: { browser.close(t) })
+          TabTile(tab: t, selected: t === browser.current, head: p.strong, ratio: 1.25, open: { open(t) }, close: { browser.close(t) })
             .id(t.id)
         }
       }
@@ -784,10 +784,7 @@ private struct SideRow: View {
   private var title: String { tab.url == nil ? s.t("Startseite", "Start page") : Address.title(tab.title, tab.url) }
 
   private var fill: Color {
-    if selected {
-      let cover: Double = 1 - 0.4 * p.clarity
-      return p.field.opacity(cover)
-    }
+    if selected { return p.chosen }
     return hover ? p.text.opacity(0.06) : .clear
   }
 
@@ -795,10 +792,10 @@ private struct SideRow: View {
     HStack(spacing: 0) {
       Button { if !swipe.busy { open() } } label: {
         HStack(spacing: 12) {
-          SiteIcon(url: tab.url, size: 24)
-          Text(title).typo(.body, selected ? .semibold : .regular).foregroundStyle(p.text).lineLimit(1)
+          SiteIcon(url: tab.url, size: 24, chosen: selected)
+          Text(title).typo(.body).foregroundStyle(selected ? p.onChosen : p.text).lineLimit(1)
           Spacer(minLength: 0)
-          if tab.sounding { SoundMark() }
+          if tab.sounding { SoundMark(chosen: selected) }
         }
         .padding(.leading, 12).padding(.trailing, selected || hover ? 0 : 12)
         .frame(minHeight: 48)
@@ -811,7 +808,7 @@ private struct SideRow: View {
       .accessibilityAction(named: s.t("Tab schließen", "Close tab"), close)
       if selected || hover {
         Button { if !swipe.busy { close() } } label: {
-          Icon("x", size: 16).foregroundStyle(p.text).frame(width: 44, height: 44).contentShape(Rectangle())
+          Icon("x", size: 16).foregroundStyle(selected ? p.onChosen : p.text).frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(s.t("Tab schließen", "Close tab"))
@@ -1013,10 +1010,10 @@ struct PadChoice: View {
       VStack(spacing: 8) {
         sketch(look).frame(height: 96).frame(maxWidth: .infinity)
           .background(p.bg).clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-        Text(name).typo(.body, .medium).foregroundStyle(on ? p.text : p.text2).lineLimit(1).minimumScaleFactor(0.75)
+        Text(name).typo(.body, .medium).foregroundStyle(on ? p.onChosen : p.text2).lineLimit(1).minimumScaleFactor(0.75)
       }
       .padding(8)
-      .modifier(Pane(shape: RoundedRectangle(cornerRadius: 14, style: .continuous), raised: on, live: true))
+      .modifier(Pane(shape: RoundedRectangle(cornerRadius: 14, style: .continuous), chosen: on, live: true))
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)

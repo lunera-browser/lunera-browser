@@ -1,6 +1,6 @@
 import XCTest
 
-// Kurzer Pflichttest fuer iPhone und iPad, siehe tools/kurztest.sh. Eins, Zwei und Fuenf sind Pflicht, Drei und Vier messen nur.
+// Kurzer Pflichttest fuer iPhone und iPad, siehe tools/kurztest.sh. Eins, Zwei, Fuenf und Sechs sind Pflicht, Drei und Vier messen nur.
 @MainActor
 final class KurzTest: XCTestCase {
   private struct Missing: Error {}
@@ -201,5 +201,28 @@ final class KurzTest: XCTestCase {
     let asking = try need(app.alerts.firstMatch, 30)
     shot("adresse-dialog")
     XCTAssertTrue(asking.label.contains("localhost:8080"), "Titel des Dialogs: \(asking.label)")
+  }
+
+  // Pflicht: Auswahl in den Einstellungen, hell und dunkel. Ob die Farben stimmen, misst testAuswahl in AppTests.
+  func testSechsAuswahl() throws {
+    let pad = UIDevice.current.userInterfaceIdiom == .pad
+    let on = pad ? "Seitenleiste" : "Kurve"
+    for (look, tag) in [("light", "hell"), ("dark", "dunkel")] {
+      start(["LUNERA_LOOK": look, "LUNERA_TINT": "kobalt", "LUNERA_BAR": "curve", "LUNERA_PAD": "side", "LUNERA_COUNT": "3"])
+      try need(app.buttons["tabs"]).tap()
+      shot("auswahl-tabs-" + tag)
+      // Auf dem iPad bleibt die Liste daneben stehen.
+      if !pad { try need(app.buttons["schliessen"].firstMatch).tap() }
+      try need(app.buttons["menue"].firstMatch).tap()
+      try need(button("Einstellungen")).tap()
+      try need(app.buttons["Automatisch"].firstMatch)
+      shot("auswahl-oben-" + tag)
+      let tile = app.buttons[on]
+      for _ in 0..<8 where !(tile.exists && tile.isHittable) { app.swipeUp(velocity: .slow) }
+      try need(tile)
+      shot("auswahl-leiste-" + tag)
+      XCTAssertTrue(tile.isSelected, "\(on) ist nicht als gewaehlt gemeldet")
+      app.terminate()
+    }
   }
 }

@@ -161,10 +161,10 @@ struct SettingsScreen: View {
     return Button { s.tint = t } label: {
       VStack(alignment: .leading, spacing: 4) {
         TintCard(palette: q)
-          .padding(4)
-          .overlay { if on { RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(glassy ? GlassTint.accent(p) : p.accent, lineWidth: 2) } }
-        Text(name).typo(.meta).foregroundStyle(p.text).lineLimit(1).minimumScaleFactor(0.8).padding(.horizontal, 6)
+        Text(name).typo(.meta).foregroundStyle(on ? p.onChosen : p.text2).lineLimit(1).minimumScaleFactor(0.8).padding(.horizontal, 4)
       }
+      .padding(4).padding(.bottom, 2)
+      .background(on ? p.chosen : p.calm, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)

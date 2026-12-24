@@ -239,6 +239,7 @@ struct SiteIcon: View {
   @Environment(\.palette) private var p
   let url: URL?
   var size: CGFloat = 22
+  var chosen = false
 
   var body: some View {
     Group {
@@ -251,7 +252,7 @@ struct SiteIcon: View {
         Icon("globe", size: size)
       }
     }
-    .foregroundStyle(p.text2)
+    .foregroundStyle(chosen ? p.onChosen : p.text2)
     .frame(width: size, height: size)
     .accessibilityHidden(true)
   }

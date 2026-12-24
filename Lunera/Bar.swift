@@ -810,10 +810,10 @@ struct BarChoice: View {
             if s.fieldTop { RoundedRectangle(cornerRadius: 5, style: .continuous).fill(p.text3).frame(height: 10).padding(.horizontal, 10).padding(.top, 8) }
           }
           .background(p.bg).clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-        Text(name).typo(.body, .medium).foregroundStyle(on ? p.text : p.text2).lineLimit(1).minimumScaleFactor(0.75)
+        Text(name).typo(.body, .medium).foregroundStyle(on ? p.onChosen : p.text2).lineLimit(1).minimumScaleFactor(0.75)
       }
       .padding(8)
-      .modifier(Pane(shape: RoundedRectangle(cornerRadius: 14, style: .continuous), raised: on, live: true))
+      .modifier(Pane(shape: RoundedRectangle(cornerRadius: 14, style: .continuous), chosen: on, live: true))
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
