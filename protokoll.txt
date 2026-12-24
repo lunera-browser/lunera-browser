@@ -1,0 +1,162 @@
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-24 10:11:39.162 system_profiler[1852:10637] Device PreExisted [00000001000002e7] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 10:11:45 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 10:11:45 Datei ==
+-rw-r--r--  1 runner  staff  152486051 Dec 24 10:11 /Users/runner/Downloads/Lunera-0.9.2-macos-universal.dmg
+ad038ab89de462c5c4f7279b890e814d564825c99fc346751de4d33b8482a8f2  /Users/runner/Downloads/Lunera-0.9.2-macos-universal.dmg
+verified   CRC32 $31739CC1
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.2-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.28061066774231247
+Format: ULMO
+
+== 10:11:59 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 10:12:08 Funktionen en ==
+ok   Echte Websites                     Aurora - Wikipedia | Lisbon – Travel guide at Wikivoyage | Cookbook:Bread - Wikibooks, open books for an open world | OpenStreetMap | Free eBooks | Project Gutenberg (7 s)
+ok   Einstellungen                      13 Bereiche: Sign in, Appearance, Layout, Start page, Search, Security and privacy, Ads and trackers, Tabs, Controls, Extensions, Data, Advanced, About (22 s)
+ok   uBlock                             uBlock 1.77.4 an: {'cdn.taboola.com': 'blockiert', 'upload.wikimedia.org': 'geladen'}; aus: {'cdn.taboola.com': 'geladen', 'upload.wikimedia.org': 'geladen'} (18 s)
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (45 s)
+       frei: ausgefuellt
+       popover: leer
+       schatten: leer
+       durchsichtig: ausgefuellt FALSCH
+       klein: ausgefuellt FALSCH
+       backdrop: leer
+NEIN Vault verdeckt                     Fehler: WebDriver:ExecuteAsyncScript: ReferenceError: Services is not defined (84 s)
+ok   Neustart mit demselben Profil      beim Schliessen sperren False: beendet nach 0.6 s, Code 0, Lesezeichen da True, Konto da True, gesperrt False, Eintraege 1; beim Schliessen sperren True: beendet nach 0.4 s, Code 0, Lesezeichen da True, Konto da True, gesperrt True, Eintraege 1 (44 s)
+ok   Lock aendern und loeschen          geaendert: ['S Stadtarchiv ausweis-2041'] (1 Eintrag); geloescht: [] (1 Eintraege); Schluessel, Passwort oder Klartext in Dateien: nirgends; Rechte: 700, active-session.dat 600, lumen-data.json 600, lumen-data.json.bak 600, key-store.dat 600, lumen-data.json 600 (17 s)
+ok   Lock Absturz beim Schreiben        je Absturz (Eintraege lesbar, danach gespeichert, Reste vorher, Reste nachher, Sekunden): [(9, True, 1, 0, 0.2), (10, True, 3, 0, 0.1), (10, True, 3, 0, 0.1)] (46 s)
+ok   Fehlerkonsole                      0 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+Ende: 0
+com.apple.dock.extra-2026-12-14-214217.000.ips
+com.apple.dock.extra-2026-12-14-214217.ips
+com.apple.dock.extra-2026-12-14-214218.000.ips
+com.apple.dock.extra-2026-12-14-214218.ips
+com.apple.dock.extra-2026-12-14-214229.ips
+com.apple.dock.extra-2026-12-14-214239.ips
+com.apple.dock.extra-2026-12-14-214249.ips
+com.apple.dock.extra-2026-12-14-214259.ips
+com.apple.dock.extra-2026-12-14-214321.ips
+com.apple.dock.extra-2026-12-14-214401.ips
+com.apple.dock.extra-2026-12-14-214520.ips
+com.apple.dock.extra-2026-12-14-214800.ips
+com.apple.dock.extra-2026-12-15-055138.ips
+com.apple.dock.extra-2026-12-15-055139.000.ips
+com.apple.dock.extra-2026-12-15-055139.ips
+com.apple.dock.extra-2026-12-15-055142.ips
+com.apple.dock.extra-2026-12-15-055150.ips
+com.apple.dock.extra-2026-12-15-055200.ips
+com.apple.dock.extra-2026-12-15-055211.ips
+com.apple.dock.extra-2026-12-15-055221.ips
+com.apple.dock.extra-2026-12-15-055231.ips
+com.apple.dock.extra-2026-12-15-055241.ips
+com.apple.dock.extra-2026-12-15-055301.ips
+com.apple.dock.extra-2026-12-15-055341.ips
+com.apple.dock.extra-2026-12-15-055502.ips
+com.apple.dock.extra-2026-12-15-055742.ips
+com.apple.dock.extra-2026-12-15-061601.ips
+com.apple.dock.extra-2026-12-24-100950.000.ips
+com.apple.dock.extra-2026-12-24-100950.ips
+com.apple.dock.extra-2026-12-24-100951.ips
+com.apple.dock.extra-2026-12-24-101000.ips
+com.apple.dock.extra-2026-12-24-101012.ips
+com.apple.dock.extra-2026-12-24-101021.ips
+com.apple.dock.extra-2026-12-24-101030.000.ips
+com.apple.dock.extra-2026-12-24-101040.ips
+com.apple.dock.extra-2026-12-24-101052.ips
+com.apple.dock.extra-2026-12-24-101109.ips
+com.apple.dock.extra-2026-12-24-101149.ips
+com.apple.dock.extra-2026-12-24-101311.ips
+iconservicesagent-2026-12-14-214151.000.ips
+iconservicesagent-2026-12-14-214151.ips
+iconservicesagent-2026-12-14-214228.ips
+iconservicesagent-2026-12-14-214238.ips
+iconservicesagent-2026-12-14-214248.ips
+iconservicesagent-2026-12-14-214258.ips
+iconservicesagent-2026-12-14-214319.ips
+iconservicesagent-2026-12-14-214359.ips
+iconservicesagent-2026-12-14-214518.ips
+iconservicesagent-2026-12-14-214759.ips
+iconservicesagent-2026-12-15-055129.000.ips
+iconservicesagent-2026-12-15-055129.ips
+iconservicesagent-2026-12-15-055149.ips
+iconservicesagent-2026-12-15-055159.ips
+iconservicesagent-2026-12-15-055210.ips
+iconservicesagent-2026-12-15-055220.ips
+iconservicesagent-2026-12-15-055230.ips
+iconservicesagent-2026-12-15-055240.ips
+iconservicesagent-2026-12-15-055300.ips
+iconservicesagent-2026-12-15-055340.ips
+iconservicesagent-2026-12-15-055501.ips
+iconservicesagent-2026-12-15-055741.ips
+iconservicesagent-2026-12-15-060302.ips
+iconservicesagent-2026-12-15-061542.ips
+iconservicesagent-2026-12-15-063353.ips
+iconservicesagent-2026-12-15-065406.ips
+iconservicesagent-2026-12-24-100948.000.ips
+iconservicesagent-2026-12-24-100948.ips
+iconservicesagent-2026-12-24-100959.ips
+iconservicesagent-2026-12-24-101010.ips
+iconservicesagent-2026-12-24-101019.000.ips
+iconservicesagent-2026-12-24-101029.ips
+iconservicesagent-2026-12-24-101039.ips
+iconservicesagent-2026-12-24-101051.ips
+iconservicesagent-2026-12-24-101108.ips
+iconservicesagent-2026-12-24-101148.ips
+iconservicesagent-2026-12-24-101310.ips
+iconservicesagent-2026-12-24-101549.ips
+Retired
+Spotlight-2026-12-14-214221.ips
+Spotlight-2026-12-14-214232.ips
+Spotlight-2026-12-14-214242.ips
+Spotlight-2026-12-14-214252.ips
+Spotlight-2026-12-14-214326.ips
+Spotlight-2026-12-14-214405.ips
+Spotlight-2026-12-14-214523.ips
+Spotlight-2026-12-14-214804.ips
+Spotlight-2026-12-15-055148.ips
+Spotlight-2026-12-15-055153.ips
+Spotlight-2026-12-15-055203.ips
+Spotlight-2026-12-15-055214.ips
+Spotlight-2026-12-15-055224.ips
+Spotlight-2026-12-15-055234.ips
+Spotlight-2026-12-15-055244.ips
+Spotlight-2026-12-15-055305.ips
+Spotlight-2026-12-15-055345.ips
+Spotlight-2026-12-15-055505.ips
+Spotlight-2026-12-15-055746.ips
+Spotlight-2026-12-15-060307.ips
+Spotlight-2026-12-15-061606.ips
+Spotlight-2026-12-15-063407.ips
+Spotlight-2026-12-15-065451.ips
+Spotlight-2026-12-15-071054.ips
+Spotlight-2026-12-15-073257.ips
+Spotlight-2026-12-24-101019.ips
+Spotlight-2026-12-24-101023.ips
+Spotlight-2026-12-24-101030.ips
+Spotlight-2026-12-24-101037.ips
+Spotlight-2026-12-24-101050.ips
+Spotlight-2026-12-24-101058.ips
+Spotlight-2026-12-24-101115.ips
+Spotlight-2026-12-24-101153.ips
+Spotlight-2026-12-24-101316.ips
+Spotlight-2026-12-24-101556.ips
