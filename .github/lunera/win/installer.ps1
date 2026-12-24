@@ -21,4 +21,5 @@ Get-ChildItem $tmp -Recurse -File -Include *.exe, *.dll | ForEach-Object {
 Get-ChildItem $aus -File | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName).Hash.ToLower(), $_.Name } | Out-File -Encoding ascii "$arbeit/SHA256SUMS.txt"
 "commit $env:GITHUB_SHA`nlauf $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID" | Out-File -Append -Encoding ascii "$arbeit/SHA256SUMS.txt"
 Move-Item "$arbeit/SHA256SUMS.txt" $aus
+'::notice title=Ergebnis::' + ((Get-ChildItem $aus -File | ForEach-Object { '{0} {1:n1} MB' -f $_.Name, ($_.Length / 1MB) }) -join ' | ')
 Get-Content "$aus/SHA256SUMS.txt"

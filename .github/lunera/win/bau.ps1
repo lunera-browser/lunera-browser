@@ -1,16 +1,24 @@
 # Baut bis zur Zeitgrenze. Wird der Bau nicht fertig, sichert er den Zwischenstand für den nächsten Auftrag desselben Laufs.
-param([Parameter(Mandatory = $true)][int]$Minuten, [switch]$NurEinrichten, [int]$Takt = 120)
+param([Parameter(Mandatory = $true)][int]$Minuten, [switch]$NurEinrichten, [switch]$Weitergeben, [int]$Takt = 120)
 $ErrorActionPreference = 'Stop'
 $arbeit = $env:LUNERA_ARBEIT; $obj = $env:LUNERA_OBJ
 $python = 'C:\mozilla-build\python3\python.exe'
-$ende = (Get-Date).AddMinutes($Minuten)
+$start = Get-Date
+$ende = $start.AddMinutes($Minuten)
+$script:platz = 9999; $script:speicher = 9999
+
+function Write-Messung([string]$Was) {
+  '{0}: {1:n0} min, am wenigsten frei {2:n1} GB Platz und {3:n1} GB zusagbarer Speicher, Bauordner {4:n1} GB' -f $Was, ((Get-Date) - $start).TotalMinutes, $script:platz, $script:speicher, ((Get-ChildItem $obj -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1GB) | ForEach-Object { "::notice title=Messwerte::$_" } | Out-Host
+}
 
 function Invoke-Mach([string]$Name, [string[]]$Befehl, [datetime]$Bis) {
   $log = "$arbeit/logs/$Name.txt"
   $p = Start-Process $python -ArgumentList (@('mach', '--no-interactive') + $Befehl) -NoNewWindow -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.fehler"
   $null = $p.Handle
   while (-not $p.WaitForExit($Takt * 1000)) {
-    '{0:HH:mm} {1}: frei {2:n1} GB, zusagbar {3:n1} GB | {4}' -f (Get-Date), $Name, ((Get-PSDrive $arbeit.Substring(0, 1)).Free / 1GB), ((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory / 1MB), (Get-Content $log -Tail 1) | Out-Host
+    $p1 = (Get-PSDrive $arbeit.Substring(0, 1)).Free / 1GB; $s1 = (Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory / 1MB
+    $script:platz = [math]::Min($script:platz, $p1); $script:speicher = [math]::Min($script:speicher, $s1)
+    '{0:HH:mm} {1}: frei {2:n1} GB, zusagbar {3:n1} GB | {4}' -f (Get-Date), $Name, $p1, $s1, (Get-Content $log -Tail 1) | Out-Host
     if ((Get-Date) -gt $Bis) {
       taskkill /T /F /PID $p.Id | Out-Null
       $p.WaitForExit()
@@ -19,7 +27,12 @@ function Invoke-Mach([string]$Name, [string[]]$Befehl, [datetime]$Bis) {
   }
   Get-Content $log -Tail 40 | Out-Host
   Get-Content "$log.fehler" -Tail 20 | Out-Host
-  if ($p.ExitCode) { throw "$Name beendet mit $($p.ExitCode)" }
+  if ($p.ExitCode) {
+    Write-Messung "$Name gescheitert"
+    $fehler = @(Select-String -Path $log, "$log.fehler" -Pattern 'error:|error\[|\*\*\*|FATAL|No space|out of memory|Error:' | Select-Object -Last 15 | ForEach-Object Line) + @(Get-Content $log -Tail 5)
+    "::error title=$Name::" + (($fehler | ForEach-Object { $_.Replace('%', '%25') }) -join '%0A') | Out-Host
+    throw "$Name beendet mit $($p.ExitCode)"
+  }
   return 'fertig'
 }
 
@@ -39,6 +52,8 @@ if ($NurEinrichten) {
 }
 
 if ((Invoke-Mach "bau-$(Get-Date -Format HHmm)" @('build') $ende) -eq 'zeit') {
+  Write-Messung 'Zeitgrenze erreicht'
+  if (-not $Weitergeben) { throw 'Nicht in der Höchstzeit fertig, abgebrochen' }
   # Was beim Abbruch gerade geschrieben wurde, kann halb fertig sein
   $grenze = (Get-Date).AddMinutes(-3)
   Get-ChildItem $obj -Recurse -File | Where-Object { $_.LastWriteTime -gt $grenze -and $_.Extension -in '.obj', '.lib', '.dll', '.exe', '.rlib', '.rmeta', '.pdb', '.pp', '.o' } | Remove-Item -Force
@@ -50,6 +65,13 @@ if ((Invoke-Mach "bau-$(Get-Date -Format HHmm)" @('build') $ende) -eq 'zeit') {
   return
 }
 
-Copy-Item "$arbeit/teile/Lunera Vault.exe" "$obj/dist/bin/Lunera Vault.exe"
+Write-Messung "Bau $env:LUNERA_ART"
+if (Test-Path "$arbeit/teile/Lunera Vault.exe") { Copy-Item "$arbeit/teile/Lunera Vault.exe" "$obj/dist/bin/Lunera Vault.exe" }
+elseif ((Get-Content "$PSScriptRoot/auftrag.txt") -contains 'vault=ohne') {
+  $liste = 'browser/installer/package-manifest.in'
+  $neu = @(Get-Content $liste | Where-Object { $_ -ne '@BINPATH@/Lunera Vault.exe' })
+  if ($neu.Count -ne @(Get-Content $liste).Count - 1) { throw 'Vault-Zeile in der Paketliste nicht gefunden' }
+  Set-Content $liste $neu
+} else { throw 'Lunera Vault.exe fehlt' }
 if ((Invoke-Mach 'paket' @('package') (Get-Date).AddMinutes(30)) -ne 'fertig') { throw 'package zu langsam' }
 'fertig=ja' | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT

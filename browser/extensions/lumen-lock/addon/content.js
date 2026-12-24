@@ -32,23 +32,44 @@
   let uiWin = window, uiDoc = document, foreign = false;
   const outer = () => { const l = []; for (let w = window; w !== uiWin; w = w.parent) { const f = w.frameElement; if (!f) throw new Error('Rahmen'); l.push(f); } return l; };
   try { if (!TOP) { uiDoc = window.top.document; uiWin = window.top; if (outer().some(f => f.ownerDocument.location.origin !== location.origin)) throw new Error('Rahmen'); } } catch { uiWin = window; uiDoc = document; foreign = true; }
+  // Ecke des Rahmeninhalts in der Seite darüber
+  function inner(f) {
+    const r = f.getBoundingClientRect(), cs = getComputedStyle(f);
+    return [r.left + f.clientLeft + parseFloat(cs.paddingLeft), r.top + f.clientTop + parseFloat(cs.paddingTop)];
+  }
   function offset() {
-    let x = 0, y = 0;
-    for (const f of outer()) {
-      const r = f.getBoundingClientRect(), cs = getComputedStyle(f);
-      x += r.left + f.clientLeft + parseFloat(cs.paddingLeft); y += r.top + f.clientTop + parseFloat(cs.paddingTop);
-    }
-    return [x, y];
+    return outer().map(inner).reduce(([x, y], [a, b]) => [x + a, y + b], [0, 0]);
   }
   function rectOf(input) {
     const r = input.getBoundingClientRect(), [x, y] = TOP ? [0, 0] : offset();
     return { left: r.left + x, right: r.right + x, top: r.top + y, bottom: r.bottom + y, width: r.width, height: r.height };
   }
-  // Der Rahmen selbst ist sichtbar, deckend und unverzerrt
-  function frameSeen() {
+  // Liegt das Feld im Bild, auch in jedem Rahmen darüber
+  function inView(input) {
+    const r = input.getBoundingClientRect();
+    let w = window, x = 0, y = 0;
+    const on = () => r.bottom + y > 0 && r.top + y < w.innerHeight && r.right + x > 0 && r.left + x < w.innerWidth;
+    if (!on()) return false;
+    if (TOP) return true;
+    for (const f of outer()) {
+      const [fx, fy] = inner(f);
+      x += fx; y += fy; w = w.parent;
+      if (!on()) return false;
+    }
+    return true;
+  }
+  // Der Rahmen selbst ist sichtbar, deckend und unverzerrt, am Feld liegt nichts von außen darüber
+  function frameSeen(input) {
     if (TOP) return true;
     try {
+      const q = input && input.getBoundingClientRect();
+      let x = q && q.left + q.width / 2, y = q && q.top + q.height / 2;
       return outer().every(f => {
+        if (q) {
+          const [fx, fy] = inner(f);
+          x += fx; y += fy;
+          if (f.getRootNode().elementsFromPoint(x, y).find(n => !ui || n !== ui.hostEl) !== f) return false;
+        }
         const r = f.getBoundingClientRect();
         if (Math.abs(r.width - f.offsetWidth) > 1 || Math.abs(r.height - f.offsetHeight) > 1) return false;
         for (let n = f; n && n.nodeType !== 9; n = n.parentNode || n.host) {
@@ -327,7 +348,7 @@
     if (!e.isTrusted || !w) return 'fake';
     // Beim Einblenden meldet der Browser das Fenster noch als nicht sichtbar
     if (w.io === false && performance.now() - w.born < 1000) return 'soon';
-    if (!plainNow(w.box) || w.io === false || !frameSeen()) return 'covered';
+    if (!plainNow(w.box) || w.io === false || !frameSeen(panelFor)) return 'covered';
     const points = [...boxPoints(button.getBoundingClientRect()), ...boxPoints(w.box.getBoundingClientRect())];
     if (e.detail) points.push([e.clientX, e.clientY]);
     if (!points.every(([x, y]) => atPoint(x, y) === ui.hostEl)) return 'covered';
@@ -461,9 +482,8 @@
     ensureUi();
     for (const [input, t] of tracked) {
       if (!input.isConnected) { if (t.icon) t.icon.remove(); tracked.delete(input); continue; }
-      const i = input.getBoundingClientRect(), r = rectOf(input);
-      const show = isVisible(input) && r.width >= 80 && i.bottom > 0 && i.top < innerHeight && i.right > 0 && i.left < innerWidth &&
-        r.bottom > 0 && r.top < uiWin.innerHeight && r.right > 0 && r.left < uiWin.innerWidth && frameSeen();
+      const r = rectOf(input);
+      const show = isVisible(input) && r.width >= 80 && inView(input) && frameSeen(input);
       if (!show) { if (t.icon) t.icon.style.display = 'none'; continue; }
       if (!t.icon) {
         const b = el('button', 'icon');
@@ -486,6 +506,9 @@
       if (!panelFor.isConnected || !isVisible(panelFor)) { closePanel(); return; }
       const r = rectOf(panelFor);
       const p = ui.panel;
+      // Feld aus dem Bild gescrollt: Auswahl ausblenden, beim Zurückscrollen ist sie wieder da
+      p.style.display = inView(panelFor) ? '' : 'none';
+      if (p.style.display) return;
       const w = p.offsetWidth || 300, hgt = p.offsetHeight || 120;
       const left = Math.max(8, Math.min(r.left, uiWin.innerWidth - w - 8));
       const below = r.bottom + 6;
@@ -624,7 +647,7 @@
     closePanel();
     const r = await send({ lumen: 'fill', id, ask });
     if (r.refused) return;
-    if (!frameSeen()) { toast(T.covered); return; }
+    if (!frameSeen(input)) { toast(T.covered); return; }
     if (r.error || r.password === undefined) { toast(r.error || T.fillFailed); return; }
     const pw = input.type === 'password' ? input : passwordFor(input);
     const user = input.type === 'password' ? (userFieldFor(input) || [...tracked].find(([, t]) => t.pw === input)?.[0] || null) : input;
@@ -640,7 +663,7 @@
     closePanel();
     const r = await send({ lumen: 'code', id, ask });
     if (r.refused) return;
-    if (!frameSeen()) { toast(T.covered); return; }
+    if (!frameSeen(input)) { toast(T.covered); return; }
     if (!r.code) { toast(r.error || T.fillFailed); return; }
     filling = true;
     try {

@@ -2225,7 +2225,7 @@ pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
 // farben (customColors: one to four colors, set as --lumen-custom-* by lumen-design.js);
 // backdrop: kurven, wellen, sterne, ruhig;
 // tone: "gray" for the muted light variant.
-pref("lunera.version", "0.9.2");
+pref("lunera.version", "0.9.3");
 pref("lunera.update.check", true);
 pref("lunera.update.url", "https://update.lunera.lu/lumen/update/%OS%/version.json");
 pref("lumen.design.style", "flat");

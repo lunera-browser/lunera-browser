@@ -22,8 +22,6 @@
   },
   "icons": { "48": "app/img/icon.svg", "96": "app/img/icon.svg" },
   "permissions": ["storage", "activeTab", "scripting"],
-  "host_permissions": ["http://127.0.0.1/*"],
-  "granted_host_permissions": true,
   "background": { "scripts": ["background.js"], "type": "module" },
   "content_scripts": [
     {

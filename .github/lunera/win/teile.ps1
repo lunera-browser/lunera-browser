@@ -8,7 +8,7 @@ if (Test-Path "$quelle/lunera/vault/build.ps1") {
   powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$quelle/lunera/vault/build.ps1"
   if ($LASTEXITCODE) { throw 'Vault nicht gebaut' }
   Copy-Item "$quelle/lunera/vault/dist/Lunera Vault.exe" $Ziel
-} elseif ((Get-Content "$PSScriptRoot/auftrag.txt") -contains 'modus=probe') { '::notice::Probe ohne Vault' }
+} elseif ((Get-Content "$PSScriptRoot/auftrag.txt") -contains 'vault=ohne') { '::notice::Ohne Vault' }
 else { throw 'Vault-Quellcode fehlt' }
 
 $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath

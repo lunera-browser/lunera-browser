@@ -49,7 +49,7 @@ catch { "::warning::Auslagerungsdatei: $($_.Exception.Message)" }
 $setup = "$arbeit/MozillaBuildSetup.exe"
 curl.exe -sSfL --retry 5 -o $setup https://ftp.mozilla.org/pub/mozilla/libraries/win32/MozillaBuildSetup-4.2.1.exe
 if ($LASTEXITCODE) { throw 'MozillaBuild nicht geladen' }
-if ((Get-FileHash $setup -Algorithm MD5).Hash -ne '07EBCF2374A8960930182FFD47172903') { throw 'MozillaBuild: Prüfsumme falsch' }
+if ((Get-FileHash $setup).Hash -ne '8EF5B3D2087E4867DC75BF19F5E62F12E917F518239415723CC70896B6F1E3D8') { throw 'MozillaBuild: Prüfsumme falsch' }
 $sig = Get-AuthenticodeSignature $setup
 if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'O=Mozilla Corporation') { throw "MozillaBuild: Signatur $($sig.Status)" }
 "MozillaBuild SHA-256 $((Get-FileHash $setup).Hash)" | Tee-Object -Append "$arbeit/logs/system.txt"

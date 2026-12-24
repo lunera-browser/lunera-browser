@@ -7,8 +7,12 @@ $env:LUMEN_DATA_ROOT = "$arbeit/daten"
 Push-Location $obj
 try {
   & C:\mozilla-build\python3\python.exe "$env:GITHUB_WORKSPACE/mach" python "$env:GITHUB_WORKSPACE/build/pgo/profileserver.py" 2>&1 | Out-File -Encoding utf8 "$arbeit/logs/profil.txt"
-  if ($LASTEXITCODE) { Get-Content "$arbeit/logs/profil.txt" -Tail 60; throw "Profillauf beendet mit $LASTEXITCODE" }
+  if ($LASTEXITCODE) {
+    $rc = $LASTEXITCODE
+    '::error title=Profillauf::' + ((Get-Content "$arbeit/logs/profil.txt" -Tail 30 | ForEach-Object { $_.Replace('%', '%25') }) -join '%0A')
+    throw "Profillauf beendet mit $rc"
+  }
 } finally { Pop-Location }
 Move-Item "$obj/merged.profdata" "$arbeit/profil/merged.profdata"
-Get-ChildItem "$arbeit/profil" | Format-Table Name, Length
+'::notice title=Profil::' + ((Get-ChildItem "$arbeit/profil" | ForEach-Object { '{0} {1:n1} MB' -f $_.Name, ($_.Length / 1MB) }) -join ' | ')
 foreach ($f in 'merged.profdata', 'en-US.log') { if ((Get-Item "$arbeit/profil/$f").Length -lt 100KB) { throw "$f ist zu klein" } }

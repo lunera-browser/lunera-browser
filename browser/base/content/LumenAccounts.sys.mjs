@@ -1026,6 +1026,15 @@ function noteDeleted(user, del, now) {
   user.deletedItems = Object.fromEntries([...kept, ...del.map(id => [String(id), now])]);
 }
 
+async function dataSig() {
+  try {
+    const info = await IOUtils.stat(dataPath(DATA_FILE));
+    return `${info.lastModified}:${info.size}`;
+  } catch (e) {
+    return "";
+  }
+}
+
 export const LumenAccounts = {
   TOPIC,
   _session: null,
@@ -1039,7 +1048,7 @@ export const LumenAccounts = {
       return;
     }
     this._inited = true;
-    this._allowLockLoopback();
+    this._dropLockLoopback();
     this._tellProgram().catch(e => console.error("Lunera Konto: Sperrzeit weitergeben", e));
     this._poll();
     this._timer = setInterval(() => this._tick(), POLL_MS);
@@ -1077,9 +1086,8 @@ export const LumenAccounts = {
     }
   },
 
-  // Das eingebaute Add-in darf Lunera Vault auf 127.0.0.1 erreichen, ohne dass
-  // die Abfrage zum lokalen Netzwerk erscheint. Gilt nur fuer dieses Add-in.
-  _allowLockLoopback() {
+  // Fruehere Freigabe fuer 127.0.0.1 zuruecknehmen: das eingebaute Add-in spricht nur noch mit dem Browser
+  _dropLockLoopback() {
     if (this._lnaDone) {
       return;
     }
@@ -1092,14 +1100,23 @@ export const LumenAccounts = {
         Services.io.newURI(policy.getURL("/")),
         {}
       );
-      Services.perms.addFromPrincipal(
-        principal,
-        "loopback-network",
-        Services.perms.ALLOW_ACTION
-      );
+      Services.perms.removeFromPrincipal(principal, "loopback-network");
       this._lnaDone = true;
     } catch (e) {
-      console.error("Lunera Vault: Freigabe fuer 127.0.0.1 fehlgeschlagen", e);
+      console.error("Lunera Vault: Freigabe fuer 127.0.0.1 zuruecknehmen", e);
+    }
+  },
+
+  // Hat das Programm die Tresordatei geaendert, laden offene Vault-Seiten ihre Eintraege neu
+  async _checkData() {
+    const sig = await dataSig();
+    if (!sig) {
+      return;
+    }
+    const changed = this._dataSig && this._dataSig !== sig;
+    this._dataSig = sig;
+    if (changed && this._session?.local && this._session.key) {
+      Services.obs.notifyObservers(null, TOPIC, "items");
     }
   },
 
@@ -1686,6 +1703,7 @@ export const LumenAccounts = {
       noteDeleted(user, del, now);
       await snapshotData();
       await replaceFile(dataPath(DATA_FILE), te.encode(JSON.stringify(data)), true);
+      this._dataSig = await dataSig();
     });
     if (meta) {
       await this._useMeta(s, meta);
@@ -2275,8 +2293,9 @@ export const LumenAccounts = {
     }
     this._polling = true;
     this._polledAt = Date.now();
-    this._allowLockLoopback();
+    this._dropLockLoopback();
     try {
+      await this._checkData();
       const r = await this._read();
       if (r.state === "missing") {
         if (this._session) {

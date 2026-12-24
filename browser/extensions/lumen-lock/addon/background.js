@@ -5,15 +5,14 @@
 // Webseiten-Integration (content.js): Der Hintergrund hält die Anmeldung, entschlüsselt die Einträge und beantwortet
 // Anfragen des Inhaltsskripts. Passwörter verlassen den Hintergrund nur bei einem ausdrücklichen „Ausfüllen“ –
 // und nur für Einträge, die zur Seite passen, von der die Anfrage kommt (Absender wird von Chrome festgelegt).
-// Angemeldet ist die Erweiterung immer mit dem Konto aus dem Lunera-Browser (Übergabe über Lunera Vault auf diesem PC).
+// Angemeldet ist die Erweiterung immer mit dem Konto aus dem Lunera-Browser (api.lumenAccount).
 
 import * as C from './app/js/crypto.js';
 import { pageTexts, pickLang } from './page-texts.js';
 import { parseTotp, totpCode } from './app/js/totp.js';
 import { withHistory, liveGenerated } from './app/js/vaultdata.js';
 
-const DESKTOP_URL = 'http://127.0.0.1:47811';
-// Lokales Konto aus dem Lunera-Browser: Einträge kommen lesend über api.lumenAccount, Speichern über Lunera Vault
+// Lokales Konto aus dem Lunera-Browser: Lesen und Speichern über api.lumenAccount
 const BROWSER_LOCAL = 'lumen-local:';
 const GROUPS_ID = 'lumen-groups';
 const api = globalThis.browser || chrome;
@@ -46,14 +45,11 @@ if (api.lumenAccount) {
   api.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes.prefs) tell(changes.prefs.newValue); });
 }
 
-// Dieselbe Übergabe wie im Add-in-Fenster (app.js → fetchLumenSession)
-// Erst beim Lunera-Browser fragen (läuft immer, wenn das Add-in darin geöffnet ist), sonst bei Lunera Vault
-const BROWSER_BRIDGE = 'http://127.0.0.1:47812';
-async function fetchFromBrowser() {
-  const host = api.lumenAccount;
-  if (!host) return null;
+// Die Anmeldung kommt nur vom Browser selbst, nie über einen Anschluss auf diesem PC
+// Ergebnis: 'ok', 'none' (niemand angemeldet), 'locked', 'busy' (gerade nicht lesbar)
+async function fetchHandoff() {
   let r;
-  try { r = await host.getSession(); } catch { return null; }
+  try { r = await api.lumenAccount.getSession(); } catch { return { state: 'busy' }; }
   if (r.state === 'ok') {
     return { state: 'ok', sess: { local: false, server: r.server, token: r.token, user: r.user, key: r.key, meta: r.meta, openedAt: r.openedAt, shared: true, lastActive: Date.now() } };
   }
@@ -61,59 +57,7 @@ async function fetchFromBrowser() {
     return { state: 'ok', sess: { local: true, server: BROWSER_LOCAL, token: r.token, user: r.user, key: r.key, meta: r.meta, openedAt: r.openedAt, shared: true, lastActive: Date.now() } };
   }
   if (r.state === 'none') return { state: 'none' };
-  // Im Browser angemeldet, aber gesperrt (Schlüssel nur im Speicher): Lunera Vault kann ihn haben, wenn es entsperrt ist
-  if (r.state === 'locked') {
-    const l = await fetchHandoffAt(DESKTOP_URL, 4000, false);
-    const same = l.state === 'ok' && l.sess.user && r.user && l.sess.user.username === r.user.username && (r.local || l.sess.server === r.server);
-    return same && !r.local ? l : { state: 'locked' };
-  }
-  host.startLock().catch(() => {});
-  return null;
-}
-
-async function fetchHandoff() {
-  const direct = await fetchFromBrowser();
-  if (direct) return direct;
-  const b = api.lumenAccount ? { state: 'nolock' } : await fetchHandoffAt(BROWSER_BRIDGE, 4000, true);
-  // Browser-Schnittstelle nur bei „200 + Anmeldung“ oder „200 + {}“ (niemand angemeldet) übernehmen.
-  if (b.state === 'ok' || b.state === 'none') return b;
-  // Alles andere – auch 503 – weiter bei Lunera Vault: lokale Konten bedient nur Lunera Vault (die Browser-Schnittstelle
-  // antwortet dafür immer mit 503). Ist Lunera Vault nicht erreichbar, gilt ein 503 des Browsers als „vorübergehend“.
-  const l = await fetchHandoffAt(DESKTOP_URL, 12000, false);
-  if (l.state === 'nolock' && b.state === 'busy') return b;
-  return l;
-}
-// Ergebnis: 'ok', 'none' (wirklich niemand angemeldet), 'busy' (gerade nicht lesbar – vorübergehend),
-// 'nolock' (nicht erreichbar), 'error' (Lunera Vault meldet Fehler)
-// Lunera Vault als Programm gibt es nur unter Windows. Woanders keinem fremden Dienst auf diesem Anschluss trauen.
-const noDesktop = api.runtime.getPlatformInfo().then(i => i.os !== 'win', () => false);
-async function fetchHandoffAt(base, ms, strict) {
-  if (base === DESKTOP_URL && await noDesktop) return { state: 'nolock' };
-  let r;
-  try {
-    const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), ms);
-    r = await fetch(base + '/api/lumen-session', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}', cache: 'no-store', signal: ctl.signal
-    });
-    clearTimeout(t);
-  } catch { return { state: 'nolock' }; }
-  let d = null;
-  try { d = await r.json(); } catch { /* leer */ }
-  const usable = d && typeof d === 'object' && d.key && d.user && d.token && d.server;
-  if ((strict ? r.status === 200 : r.ok) && usable) {
-    const user = typeof d.user === 'string' ? { username: d.user } : d.user;
-    return { state: 'ok', sess: { local: false, server: d.server, token: d.token, user, key: d.key, meta: d.meta, shared: !!d.shared, lastActive: Date.now() } };
-  }
-  // Nur eine ausdrückliche Antwort „niemand angemeldet“ (200 mit { none: true } bzw. leerem Objekt) meldet ab
-  if (r.status === 200 && d && d.locked === true) return { state: 'locked' };
-  const empty = r.status === 200 && d && typeof d === 'object' && !Array.isArray(d) && (d.none === true || !Object.keys(d).length);
-  if (empty) return { state: 'none' };
-  // 503 mit Inhalt: Anmeldung gerade nicht lesbar (oder Lunera Vault startet noch) → vorübergehend
-  if (r.status === 503 || r.status === 504) return { state: 'busy' };
-  // Browser-Schnittstelle: jede andere Antwort (403/404/5xx, unbrauchbarer Inhalt) → weiter bei Lunera Vault
-  if (strict) return { state: 'nolock' };
-  return { state: 'error' };
+  return { state: r.state === 'locked' ? 'locked' : 'busy' };
 }
 
 let checkedAt = 0;
@@ -190,12 +134,8 @@ async function getSession(force = false) {
     return null;
   }
   // Vorübergehend nicht lesbar (503) oder Fehler: nichts ändern, die bisherige Sitzung bleibt (nicht abmelden)
-  if (h.state === 'busy' || h.state === 'error') {
-    checkedAt = Date.now() - 25000;   // bald erneut nachsehen
-    return sess;
-  }
-  // Lunera Vault nicht erreichbar: nur eine direkte Homeserver-Sitzung kann weiterlaufen – nicht abmelden
-  return sess && sess.server !== DESKTOP_URL ? sess : null;
+  checkedAt = Date.now() - 25000;   // bald erneut nachsehen
+  return sess;
 }
 
 async function touch() {
@@ -234,13 +174,12 @@ async function apiReq(sess, method, path, body) {
   return data;
 }
 
-// Der Browser schreibt den lokalen Tresor selbst. null heißt: Lunera Vault läuft als Programm und ist zuständig.
-async function saveInBrowser(method, path, body, force = false) {
+// Der Browser schreibt den lokalen Tresor selbst, auch wenn Lunera Vault als Programm läuft: es übernimmt die Änderung
+async function saveInBrowser(method, path, body) {
   const id = /^\/api\/items\/(?!batch$)/.test(path) ? decodeURIComponent(path.split('/').pop()) : '';
   const put = id ? (method === 'PUT' ? [{ id, data: body.data }] : []) : ((body && body.put) || []).map(p => ({ id: p.id, data: p.data }));
   const del = id ? (method === 'DELETE' ? [id] : []) : ((body && body.delete) || []).map(String);
-  const r = await api.lumenAccount.saveLocalItems(put, del, force);
-  if (!r) return null;
+  const r = await api.lumenAccount.saveLocalItems(put, del, true);
   if (r.error) { const e = new Error(r.error); e.status = 503; throw e; }
   return id ? { id, updatedAt: r.updatedAt[id] || null, ok: true } : { updatedAt: r.updatedAt };
 }
@@ -251,14 +190,7 @@ async function localReq(sess, method, path, body) {
     if (!items) { const e = new Error('Session expired'); e.status = 401; throw e; }
     return { items };
   }
-  const own = await saveInBrowser(method, path, body);
-  if (own) return own;
-  // Lunera Vault läuft: es schreibt, damit sein eigener Stand aktuell bleibt. Antwortet es nicht, schreibt doch der Browser.
-  const h = await fetchHandoffAt(DESKTOP_URL, 4000, false);
-  if (h.state === 'ok' && h.sess.user && h.sess.user.username === sess.user.username) {
-    try { return await apiReq({ ...h.sess, server: DESKTOP_URL }, method, path, body); } catch { /* dann hier */ }
-  }
-  return saveInBrowser(method, path, body, true);
+  return saveInBrowser(method, path, body);
 }
 
 let cache = null;   // { id, at, sess, vaultKey, items: [{ id, data }] }
