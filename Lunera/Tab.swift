@@ -187,13 +187,17 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     #if DEBUG
     Demo.note("Feld \(Int(bottom)), Tastatur \(Int(keys)), fehlt \(Int(by)), Stand \(Int(now)), Ende \(Int(end))")
     #endif
-    if let last = lifted, last.turn == turn, abs(now - last.to) < 2, last.top - top < (last.to - last.from) / 2 {
-      // Die Seite haelt ihr Feld selbst fest, Schieben hilft nicht. Zurueck, und fuer dieses Feld nicht noch einmal.
+    let hidden: Bool = bottom > keys + 1
+    // Steht die Seite noch nicht dort, laeuft die letzte Bewegung noch.
+    if let last = lifted, last.turn == turn, abs(now - last.to) < 2 {
       lifted = nil
-      stays = turn
-      return scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: last.from), animated: true)
+      if hidden, last.top - top < (last.to - last.from) / 2 {
+        // Die Seite haelt ihr Feld selbst fest, Schieben hilft nicht. Zurueck, und fuer dieses Feld nicht noch einmal.
+        stays = turn
+        return scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: last.from), animated: true)
+      }
     }
-    guard stays != turn, by > 4, by < w.bounds.height else { return }
+    guard hidden, stays != turn, by > 4, by < w.bounds.height else { return }
     let to: CGFloat = now + by
     if to > end {
       let old: CGFloat = padded == scroll.contentInset.bottom ? extra : 0
@@ -213,9 +217,10 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     let more: CGFloat = extra, mine = padded
     extra = 0
     padded = nil
-    guard let scroll = view?.scrollView, scroll.contentInset.bottom == mine else { return }
+    guard let scroll = view?.scrollView else { return }
     UIView.animate(withDuration: 0.25) {
-      scroll.contentInset.bottom -= more
+      // Wurden die Raender inzwischen neu gesetzt, ist der Platz schon weg.
+      if scroll.contentInset.bottom == mine { scroll.contentInset.bottom -= more }
       let edge: UIEdgeInsets = scroll.adjustedContentInset
       let end: CGFloat = max(-edge.top, scroll.contentSize.height + edge.bottom - scroll.bounds.height)
       if scroll.contentOffset.y > end { scroll.contentOffset.y = end }
@@ -552,6 +557,9 @@ extension Tab: WKNavigationDelegate {
     Marks.add("Inhalt da")
     typed = false
     certificates = [:]
+    // Die neue Seite zaehlt ihre Felder wieder von vorn.
+    lifted = nil
+    stays = nil
     // Innerhalb einer Website bleibt die Hoehe, bis die neue Seite sich meldet. Sonst springt sie bei jedem Laden.
     asked = false
     loads += 1
