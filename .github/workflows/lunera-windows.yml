@@ -33,7 +33,7 @@ jobs:
 
   teile:
     needs: plan
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 30
     steps:
       - run: git config --global core.autocrlf false
@@ -53,7 +53,7 @@ jobs:
   probe:
     needs: [plan]
     if: ${{ needs.plan.outputs.modus == 'probe' }}
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 90
     steps:
       - run: git config --global core.autocrlf false; git config --global core.longpaths true
@@ -73,7 +73,7 @@ jobs:
   gen-1:
     needs: [plan, teile]
     if: ${{ needs.plan.outputs.modus == 'voll' }}
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 358
     outputs:
       fertig: ${{ steps.bau.outputs.fertig }}
@@ -118,7 +118,7 @@ jobs:
   gen-2:
     needs: [teile, gen-1]
     if: ${{ !cancelled() && needs.gen-1.outputs.fertig == 'nein' }}
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 358
     outputs:
       fertig: ${{ steps.bau.outputs.fertig }}
@@ -179,7 +179,7 @@ jobs:
   pgo-1:
     needs: [plan, teile, profil]
     if: ${{ !cancelled() && needs.profil.result == 'success' }}
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 358
     outputs:
       fertig: ${{ steps.bau.outputs.fertig }}
@@ -228,7 +228,7 @@ jobs:
   pgo-2:
     needs: [teile, pgo-1, profil]
     if: ${{ !cancelled() && needs.pgo-1.outputs.fertig == 'nein' }}
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 358
     outputs:
       fertig: ${{ steps.bau.outputs.fertig }}
@@ -281,7 +281,7 @@ jobs:
   pgo-3:
     needs: [teile, pgo-2, profil]
     if: ${{ !cancelled() && needs.pgo-2.outputs.fertig == 'nein' }}
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 358
     outputs:
       fertig: ${{ steps.bau.outputs.fertig }}
@@ -328,7 +328,7 @@ jobs:
   vergleich:
     needs: [pgo-1, pgo-2, pgo-3]
     if: ${{ !cancelled() && (needs.pgo-1.outputs.fertig == 'ja' || needs.pgo-2.outputs.fertig == 'ja' || needs.pgo-3.outputs.fertig == 'ja') }}
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 30
     steps:
       - run: git config --global core.autocrlf false

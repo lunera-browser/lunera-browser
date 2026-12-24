@@ -12,6 +12,14 @@ Get-PSDrive -PSProvider FileSystem | ForEach-Object { '{0}: frei {1:n1} GB, bele
 $cs = Get-CimInstance Win32_ComputerSystem
 '{0} Kerne, {1:n1} GB Speicher' -f $cs.NumberOfLogicalProcessors, ($cs.TotalPhysicalMemory / 1GB) | Tee-Object -Append "$arbeit/logs/system.txt"
 
+# Mozillas Clang 21 kann nur mit den C++-Bibliotheken bis Visual Studio 2022 bauen
+$vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.ATL -property installationPath
+$cpp = @(Get-ChildItem "$vs\VC\Tools\MSVC" -Directory | ForEach-Object Name)
+$frei = (Get-PSDrive $laufwerk[0]).Free / 1GB
+"::notice title=Rechner::Visual Studio $vs, C++ $($cpp -join ', '), $laufwerk frei $('{0:n1}' -f $frei) GB"
+if (-not $cpp -or @($cpp | Where-Object { [version]$_ -ge [version]'14.50' })) { throw "C++-Werkzeuge passen nicht: $($cpp -join ', ')" }
+if ($frei -lt 60) { throw 'Zu wenig Platz für den Bau' }
+
 # LTO braucht mehr als 16 GB zusagbaren Speicher
 Add-Type -TypeDefinition @'
 using System;
