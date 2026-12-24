@@ -707,10 +707,18 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       }
       return low > 0 && held(e, low, true);
     };
+    // Das Feld, in das gerade getippt werden kann.
+    const field = () => {
+      let e = document.activeElement;
+      while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
+      return e && (e.isContentEditable || /^(input|textarea)$/i.test(e.tagName)) ? e : null;
+    };
     const tight = () => {
       const view = window.visualViewport;
+      // Schiebt die App ein Feld ueber die Tastatur, wird auch innerHeight kleiner. Dann zaehlt die ganze Hoehe.
+      const whole = field() ? Math.max(innerHeight, full) : innerHeight;
       // Vergroessert oder mit offener Tastatur rueckt iOS die Seite selbst zurecht. Der Fokus allein sagt nichts, die Tastatur kann trotzdem zu sein.
-      if (!document.body || (view && (view.scale > 1.01 || view.height < innerHeight - 100))) return false;
+      if (!document.body || (view && (view.scale > 1.01 || view.height < whole - 100))) return false;
       if (Math.abs(innerHeight - full) > 3) {
         until = Math.max(until, Date.now() + 300);
         return Date.now() - born > 1500;
@@ -788,9 +796,8 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       // Solange WebKit die Tastatur nicht eingerechnet hat, stellt sich manche Seite noch selbst um. Kommt nichts, geht es spaeter ohne.
       tall = Math.max(tall, innerHeight);
       if (v && Date.now() - chosen < 1450 && v.height > tall - 60) return;
-      let e = document.activeElement;
-      while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
-      if (!v || !e || v.scale > 1.01 || !(e.isContentEditable || /^(input|textarea)$/i.test(e.tagName))) return;
+      const e = field();
+      if (!v || !e || v.scale > 1.01) return;
       const r = e.getBoundingClientRect();
       // Von der Seite aus gemessen. visualViewport hinkt beim Schieben hinterher und passt dann nicht zu r.
       const root = document.documentElement, look = getComputedStyle(root);

@@ -219,9 +219,14 @@ private struct GlassSlider: View {
 
   private var value: String { s.glass > 0 ? "\(Int((s.glass * 100).rounded())) %" : s.t("Aus", "Off") }
 
+  // Beim Ziehen gilt die genaue Stelle des Fingers. Bekaeme der Regler die gerundete zurueck, bliebe er hinter ihm zurueck.
+  @State private var hand: Double?
+  @State private var held = false
+
   // Fuenferschritte. Mit step zeichnet iOS 26 Striche unter den Regler.
   private var place: Binding<Double> {
-    Binding(get: { s.glass }, set: { v in
+    Binding(get: { hand ?? s.glass }, set: { v in
+      if held { hand = v }
       let next = (v * 20).rounded() / 20
       if next != s.glass { s.glass = next }
     })
@@ -236,7 +241,10 @@ private struct GlassSlider: View {
       }
       .typo(.meta).foregroundStyle(p.text2)
       .accessibilityHidden(true)
-      Slider(value: place, in: 0...1)
+      Slider(value: place, in: 0...1, onEditingChanged: { on in
+        held = on
+        if !on { hand = nil }
+      })
         .tint(glassy ? GlassTint.accent(p) : p.accent)
         .frame(minHeight: 44)
         .accessibilityLabel("Liquid Glass")

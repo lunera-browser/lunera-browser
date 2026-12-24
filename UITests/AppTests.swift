@@ -527,7 +527,9 @@ final class AppTests: XCTestCase {
     need(text("Selbst gefuellt"), 30)
     let shown = need(app.buttons["adressfeld"]).value as? String ?? ""
     shot("fenster-leer")
-    XCTAssertTrue(shown.contains("about:blank"), "Fremde Adresse ueber selbst gefuelltem Fenster: \(shown)")
+    // Mit document.write bekommt ein Fenster die Adresse der Seite, die es fuellt.
+    XCTAssertFalse(shown.contains("127.0.0.1"), "Fremde Adresse ueber selbst gefuelltem Fenster: \(shown)")
+    XCTAssertTrue(shown.contains("about:blank") || shown.contains("localhost:8080"), "Adresse ueber selbst gefuelltem Fenster: \(shown)")
   }
 
   // Auswahl in den Einstellungen: Gewaehltes traegt den Farbton, alles andere ist hell und ruhig. Laeuft auf iPhone und iPad.
@@ -593,7 +595,10 @@ final class AppTests: XCTestCase {
       if knob == "Weiter" { need(text(sign), 30) } else { _ = text(sign).waitForExistence(timeout: 8) }
       let shown = need(app.buttons["adressfeld"]).value as? String ?? ""
       shot("aufrufe-" + knob.lowercased().replacingOccurrences(of: " ", with: "-"))
-      XCTAssertTrue(shown.contains(good), "Adresse, \(knob): \(shown)")
+      // Mit document.write bekommt ein Fenster die Adresse der Seite, die es fuellt.
+      let filled = knob == "Fenster zwei" && shown.contains("localhost:8080")
+      XCTAssertTrue(shown.contains(good) || filled, "Adresse, \(knob): \(shown)")
+      XCTAssertFalse(shown.contains("127.0.0.1"), "Fremde Adresse, \(knob): \(shown)")
       app.terminate()
     }
     start()
@@ -655,6 +660,7 @@ final class AppTests: XCTestCase {
     XCTAssertEqual(slider.value as? String, "100 %")
     let end = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.96, dy: 0.5))
     end.press(forDuration: 0.2, thenDragTo: slider.coordinate(withNormalizedOffset: CGVector(dx: -0.15, dy: 0.5)))
+    print("Ladezeit: Glasregler nach dem Ziehen: \(slider.value as? String ?? "")")
     XCTAssertEqual(slider.value as? String, "Aus")
     shot(pre + "einstellungen-aus")
     close(); waitClosed()

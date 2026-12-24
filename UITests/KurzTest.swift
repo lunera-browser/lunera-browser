@@ -198,7 +198,10 @@ final class KurzTest: XCTestCase {
       let shown = try need(app.buttons["adressfeld"]).value as? String ?? ""
       mark("Adresse, \(knob): \(shown), Inhalt \(seen ? "sichtbar" : "fehlt")")
       shot("adresse-" + knob.lowercased().replacingOccurrences(of: " ", with: "-"))
-      XCTAssertTrue(shown.contains(good), "Adresse, \(knob): \(shown)")
+      // Mit document.write bekommt ein Fenster die Adresse der Seite, die es fuellt.
+      let filled = knob == "Fenster zwei" && shown.contains("localhost:8080")
+      XCTAssertTrue(shown.contains(good) || filled, "Adresse, \(knob): \(shown)")
+      XCTAssertFalse(shown.contains("127.0.0.1"), "Fremde Adresse, \(knob): \(shown)")
       if window, !seen {
         // Der Titel der ersten Seite sagt, ob sie das Fenster fuellen konnte.
         if app.buttons["tabs"].exists { app.buttons["tabs"].tap() }
