@@ -1,0 +1,16 @@
+2026-12-25 05:57:41.517 Lunera Browser GPU Helper[11328:36329] Failure on line 687 in function id scheduleApplicationNotification(LSNotificationCode, NSWorkspaceNotificationCenter *): noErr == _LSModifyNotification(notificationID, 1, &code, 0, NULL, NULL, NULL)
+2026-12-25 05:57:41.712 Lunera Browser GPU Helper[11328:36344] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-12-25 05:57:41.712 Lunera Browser GPU Helper[11328:36329] Error received in message reply handler: Connection invalid
+Crash Annotation GraphicsCriticalError: |[G0][GFX1-]: Failed GL context creation for WebRender: 0x0 (t=4.69476) [GFX1-]: Failed GL context creation for WebRender: 0x0
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true (t=6.62073) [GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true (t=6.62073) |[1][GFX1-]: Fallback WR to SW-WR (t=6.62164) [GFX1-]: Fallback WR to SW-WR
+console.error: "Lunera-Einstellung lesen" "mica" [Exception... "Component returned failure code: 0x8000ffff (NS_ERROR_UNEXPECTED) [nsIPrefBranch.getBoolPref]"  nsresult: "0x8000ffff (NS_ERROR_UNEXPECTED)"  location: "JS frame :: chrome://browser/content/lumen/altui/js/lumen-settings-bridge.js :: read :: line 7"  data: no]
+console.warn: RSLoader: Recipe new-tab-train-hop-16212026111830642-to-release-160 not returned from collection nimbus-secure-experiments because it does not contain at least one required feature ID.
+console.warn: RSLoader: Recipe new-tab-train-hop-163020261126170749-to-release-161 not returned from collection nimbus-secure-experiments because it does not contain at least one required feature ID.
+console.warn: RSLoader: Recipe new-tab-train-hop-164020261204220424-to-release-162 not returned from collection nimbus-secure-experiments because it does not contain at least one required feature ID.
+console.warn: RSLoader: Recipe new-tab-train-hop-16212026111830642-to-release-160 not returned from collection nimbus-secure-experiments because it does not contain at least one required feature ID.
+console.warn: RSLoader: Recipe new-tab-train-hop-163020261126170749-to-release-161 not returned from collection nimbus-secure-experiments because it does not contain at least one required feature ID.
+console.warn: RSLoader: Recipe new-tab-train-hop-164020261204220424-to-release-162 not returned from collection nimbus-secure-experiments because it does not contain at least one required feature ID.
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.

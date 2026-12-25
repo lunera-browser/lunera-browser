@@ -1,0 +1,290 @@
+DMG geprueft: d762eea998b0dd2b94f29a2490a886971727cadeff69e9942fb90fdf983e69f1, erwartet: d762eea998b0dd2b94f29a2490a886971727cadeff69e9942fb90fdf983e69f1
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-25 05:50:02.369 system_profiler[1652:8716] Device PreExisted [00000001000002e8] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 05:50:11 System ==
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 05:50:11 Datei ==
+-rw-r--r--  1 runner  staff  150677801 Dec 25 05:49 /Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg
+d762eea998b0dd2b94f29a2490a886971727cadeff69e9942fb90fdf983e69f1  /Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg
+verified   CRC32 $33E5704D
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27816888092185627
+Format: ULMO
+
+== 05:50:27 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 05:50:27 Als Download markieren und oeffnen ==
+com.apple.diskimages.recentcksum: i:12888203064 on 9BF63B6D-A8A3-32F1-9535-868608D8A105 @ 1798177750 - CRC32:$33E5704D
+com.apple.quarantine: 0083;6b2e0423;Safari;9BA516F1-AE45-43B1-9712-E9F94D6A7DCF
+Window Server | Menubar | ["Width": 1920.0, "Y": 0.0, "X": 1680.0, "Height": 24.0]
+Window Server | Menubar | ["Width": 1680.0, "Y": 0.0, "X": 0.0, "Height": 24.0]
+Finder | Lunera | ["Width": 660.0, "Y": 450.0, "X": 240.0, "Height": 420.0]
+[CoreServicesUIAgent] 
+Volume: /Volumes/Lunera
+total 272
+drwxr-xr-x@ 7 runner  staff    306 Dec 25 04:33 .
+drwxr-xr-x  4 root    wheel    128 Dec 25 05:50 ..
+-rw-r--r--  1 runner  staff  60366 Dec 25 04:33 .background.tiff
+-rw-r--r--  1 runner  staff  16388 Dec 25 04:33 .DS_Store
+-rw-r--r--  1 runner  staff  49646 Dec 25 04:33 .VolumeIcon.icns
+lrwxr-xr-x  1 runner  staff     13 Dec 25 04:33 Applications -> /Applications
+drwxr-xr-x  3 runner  staff    102 Dec 25 04:31 Lunera.app
+
+== 05:50:44 Nach Programme ziehen (Finder) ==
+29:145: execution error: Finder got an error: The operation can’t be completed. (-8058)
+[CoreServicesUIAgent] 
+Gegenprobe: dieselbe App per Finder auf den Schreibtisch
+application file Lunera.app of folder Desktop of folder runner of folder Users of startup disk
+/Users/runner/Desktop/Lunera.app
+Gegenprobe: leere fremde App per Finder nach Programme
+29:188: execution error: Finder got an error: The operation can’t be completed. (-8058)
+ls: /Applications/Gegenprobe.app: No such file or directory
+Finder-Kopie ging nicht, nehme ditto
+com.apple.quarantine
+0083;6b2e0423;Safari;9BA516F1-AE45-43B1-9712-E9F94D6A7DCF
+
+== 05:51:08 Info ==
+CFBundleName: Lunera 
+CFBundleDisplayName: Lunera 
+CFBundleIdentifier: lu.lunera.browser 
+CFBundleShortVersionString: 0.9.5 
+CFBundleVersion: 15326.12.25 
+CFBundleGetInfoString: Lunera 0.9.5 
+LSMinimumSystemVersion: 10.15.0 
+CFBundleIconFile: firefox.icns 
+CFBundleIconName: AppIcon 
+MozillaDeveloperRepoPath: Print: Entry, ":MozillaDeveloperRepoPath", Does Not Exist 
+CFBundleLocalizations: Array {     en     de     nl     fr     es     ja     pl     zh-Hans     cs } 
+[App]
+Vendor=Lumen
+Name=Lumen
+RemotingName=lumen-default
+/Applications/Lunera.app/Contents/Resources/application.ini:BuildID=20261225002027
+/Applications/Lunera.app/Contents/Resources/platform.ini:BuildID=20261225002027
+522M	/Applications/Lunera.app
+Assets.car Grundfarbe: #1C59D6
+
+== 05:51:57 Architektur und fremde Pfade ==
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/pingsender
+   RPATH: @executable_path
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/libfreebl3.dylib
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/liblgpllibs.dylib
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/plugin-container.app/Contents/MacOS/plugin-container
+   RPATH: @executable_path
+   RPATH: @executable_path/../../../
+x86_64 arm64 | min 10.12 11.0  | Contents/MacOS/nmhproxy
+   RPATH: @executable_path
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/libsoftokn3.dylib
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/XUL
+   RPATH: @executable_path/../Frameworks/ChannelPrefs.framework
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/libmozavutil.dylib
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/libmozglue.dylib
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/libgkcodecs.dylib
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/gpu-helper.app/Contents/MacOS/Lunera Browser GPU Helper
+   RPATH: @executable_path
+   RPATH: @executable_path/../../../
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/libmozavcodec.dylib
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/lumen
+   RPATH: @executable_path
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/media-plugin-helper.app/Contents/MacOS/Lunera Browser Media Plugin Helper
+   RPATH: @executable_path
+   RPATH: @executable_path/../../../
+x86_64 arm64 | min 10.15 1167.5 15.0  | Contents/MacOS/libonnxruntime.dylib
+x86_64 arm64 | min 10.15 11.0  | Contents/MacOS/libnss3.dylib
+x86_64 arm64 | min 10.15 11.0  | Contents/Resources/gmp-clearkey/0.1/libclearkey.dylib
+x86_64 arm64 | min 10.15 11.0  | Contents/Frameworks/ChannelPrefs.framework/ChannelPrefs
+Bau-Pfade in Dateien:
+
+== 05:52:31 Signatur ==
+--prepared:/Applications/Lunera.app/Contents/MacOS/pingsender
+--validated:/Applications/Lunera.app/Contents/MacOS/pingsender
+--prepared:/Applications/Lunera.app/Contents/MacOS/libfreebl3.dylib
+--validated:/Applications/Lunera.app/Contents/MacOS/libfreebl3.dylib
+--prepared:/Applications/Lunera.app/Contents/MacOS/liblgpllibs.dylib
+--validated:/Applications/Lunera.app/Contents/MacOS/liblgpllibs.dylib
+--prepared:/Applications/Lunera.app/Contents/MacOS/plugin-container.app
+--validated:/Applications/Lunera.app/Contents/MacOS/plugin-container.app
+--prepared:/Applications/Lunera.app/Contents/MacOS/nmhproxy
+--validated:/Applications/Lunera.app/Contents/MacOS/nmhproxy
+--prepared:/Applications/Lunera.app/Contents/MacOS/libsoftokn3.dylib
+--validated:/Applications/Lunera.app/Contents/MacOS/libsoftokn3.dylib
+--prepared:/Applications/Lunera.app/Contents/MacOS/XUL
+--validated:/Applications/Lunera.app/Contents/MacOS/XUL
+--prepared:/Applications/Lunera.app/Contents/MacOS/libmozavutil.dylib
+--validated:/Applications/Lunera.app/Contents/MacOS/libmozavutil.dylib
+--prepared:/Applications/Lunera.app/Contents/MacOS/libmozglue.dylib
+--validated:/Applications/Lunera.app/Contents/MacOS/libmozglue.dylib
+--prepared:/Applications/Lunera.app/Contents/MacOS/libgkcodecs.dylib
+--validated:/Applications/Lunera.app/Contents/MacOS/libgkcodecs.dylib
+--prepared:/Applications/Lunera.app/Contents/MacOS/gpu-helper.app
+--validated:/Applications/Lunera.app/Contents/MacOS/gpu-helper.app
+--prepared:/Applications/Lunera.app/Contents/MacOS/libmozavcodec.dylib
+--validated:/Applications/Lunera.app/Contents/MacOS/libmozavcodec.dylib
+--prepared:/Applications/Lunera.app/Contents/MacOS/media-plugin-helper.app
+--validated:/Applications/Lunera.app/Contents/MacOS/media-plugin-helper.app
+--prepared:/Applications/Lunera.app/Contents/MacOS/libonnxruntime.dylib
+--validated:/Applications/Lunera.app/Contents/MacOS/libonnxruntime.dylib
+--prepared:/Applications/Lunera.app/Contents/MacOS/libnss3.dylib
+--validated:/Applications/Lunera.app/Contents/MacOS/libnss3.dylib
+--prepared:/Applications/Lunera.app/Contents/Frameworks/ChannelPrefs.framework
+--validated:/Applications/Lunera.app/Contents/Frameworks/ChannelPrefs.framework
+/Applications/Lunera.app: valid on disk
+/Applications/Lunera.app: satisfies its Designated Requirement
+codesign: 0
+Executable=/Applications/Lunera.app/Contents/MacOS/lumen
+Identifier=lu.lunera.browser
+Format=app bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20400 size=586 flags=0x2(adhoc) hashes=12+3 location=embedded
+Signature=adhoc
+Info.plist entries=39
+TeamIdentifier=not set
+Sealed Resources version=2 rules=13 files=70
+Internal requirements count=0 size=12
+Executable=/Applications/Lunera.app/Contents/MacOS/lumen
+/Applications/Lunera.app: rejected
+spctl App: 3
+/Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg: rejected
+source=no usable signature
+spctl DMG: 3
+App has failed one or more pre-distribution checks.
+---------------------------------------------------------------
+Notary Ticket Missing
+    File: Lunera.app 
+    Severity: Fatal 
+    Full Error: A Notarization ticket is not stapled to this application. 
+    Type: Distribution Error 
+
+Internal Xprotect Error
+    Severity: Fatal 
+    Full Error: One or more files in your application triggered an Xprotect 
+        error. 
+    Type: Distribution Error 
+
+---------------------------------------------------------------
+
+== 05:53:13 Erster Start als heruntergeladene App ==
+.github/lunera/verify.sh: line 16:  5513 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$s" "$@"
+ZEITGRENZE 45 s: /usr/bin/open
+open: 142
+Window Server | Menubar | ["Y": 0.0, "Width": 1920.0, "X": 1680.0, "Height": 24.0]
+Window Server | Menubar | ["Y": 0.0, "Width": 1680.0, "X": 0.0, "Height": 24.0]
+CoreServicesUIAgent |  | ["Y": 224.0, "Width": 260.0, "X": 710.0, "Height": 232.0]
+Finder | Lunera | ["Y": 450.0, "Width": 660.0, "X": 240.0, "Height": 420.0]
+[CoreServicesUIAgent] TEXT: “Lunera” Not Opened
+[CoreServicesUIAgent] TEXT: Apple could not verify “Lunera” is free of malware that may harm your Mac or compromise your privacy.
+[CoreServicesUIAgent] KNOPF: missing value
+[CoreServicesUIAgent] KNOPF: Done
+[CoreServicesUIAgent] KNOPF: Move to Trash
+[CoreServicesUIAgent] 
+button Done of window 1 of application process CoreServicesUIAgent
+Window Server | Menubar | ["X": 1680.0, "Width": 1920.0, "Height": 24.0, "Y": 0.0]
+Window Server | Menubar | ["X": 0.0, "Y": 0.0, "Width": 1680.0, "Height": 24.0]
+Finder | Lunera | ["X": 240.0, "Y": 450.0, "Width": 660.0, "Height": 420.0]
+
+== 05:54:39 Dasselbe mit deutschem System ==
+.github/lunera/verify.sh: line 16:  7388 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$s" "$@"
+ZEITGRENZE 45 s: /usr/bin/open
+open: 142
+[CoreServicesUIAgent] TEXT: “Lunera” Not Opened
+[CoreServicesUIAgent] TEXT: Apple could not verify “Lunera” is free of malware that may harm your Mac or compromise your privacy.
+[CoreServicesUIAgent] KNOPF: missing value
+[CoreServicesUIAgent] KNOPF: Done
+[CoreServicesUIAgent] KNOPF: Move to Trash
+[CoreServicesUIAgent] 
+button Done of window 1 of application process CoreServicesUIAgent
+Knopf nicht gefunden
+Window Server | Menubar | ["Height": 24.0, "Width": 1920.0, "X": 1680.0, "Y": 0.0]
+Window Server | Menubar | ["Height": 24.0, "Width": 1680.0, "X": 0.0, "Y": 0.0]
+System­einstellungen | Datenschutz & Sicherheit | ["Height": 625.0, "Width": 816.0, "X": 482.0, "Y": 186.0]
+Finder | Lunera | ["Height": 420.0, "Width": 660.0, "X": 240.0, "Y": 450.0]
+[CoreServicesUIAgent] 
+2026-12-25 05:56:18.428 defaults[9178:29963] 
+Domain (kCFPreferencesAnyApplication) not found.
+Defaults have not been changed.
+2026-12-25 05:56:18.465 defaults[9179:30014] 
+Domain (kCFPreferencesAnyApplication) not found.
+Defaults have not been changed.
+2026-12-25 05:54:45.167 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:45.236 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:45.305 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:45.409 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:48.395 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:51.059 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:51.146 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:51.618 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:51.915 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:52.030 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:52.153 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:52.426 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:52.886 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:53.676 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+2026-12-25 05:54:53.711 Df syspolicyd[183:61b0] [com.apple.securityd:SecError] Error checking with notarization daemon: 3
+
+== 05:56:24 Gegenprobe: leere fremde App oeffnen ==
+open fremde App: 0
+total 0
+drwxrwxr-x  36 root    admin  1152 Dec 25 05:50 .
+drwxr-xr-x  22 root    wheel   704 Nov  5 07:31 ..
+-rw-r--r--   1 root    wheel     0 Nov  5 07:31 .localized
+0
+
+== 05:56:24 Start nach Freigabe (Quarantaene dieser Kopie entfernt) ==
+Fenster nach 9 s
+Window Server | Menubar | ["Width": 1920.0, "X": 1680.0, "Y": 0.0, "Height": 24.0]
+Window Server | Menubar | ["Width": 1680.0, "X": 0.0, "Y": 0.0, "Height": 24.0]
+Lunera | Einstellungen | ["Width": 720.0, "X": 4.0, "Y": 25.0, "Height": 640.0]
+Apple, Lunera, Datei, Bearbeiten, Ansicht, Verlauf, Lesezeichen, Profile, Extras, Fenster, Hilfe
+Neue Ordner:
+Lumen
+Lumen
+lu.lunera.browser.plist
+/Users/runner/Library/Application Support/Lumen/Profiles/brbtjiww.default-default/prefs.js
+beendet nach 2 s
+keine Prozesse uebrig
+Fenster nach 3 s
+Window Server | Menubar | ["Height": 24.0, "Y": 0.0, "X": 1680.0, "Width": 1920.0]
+Window Server | Menubar | ["Width": 1680.0, "Y": 0.0, "Height": 24.0, "X": 0.0]
+Lunera | Startseite | ["Width": 1280.0, "Y": 25.0, "Height": 922.0, "X": 4.0]
+/Users/runner/Library/Application Support/Lumen/Profiles/brbtjiww.default-default/prefs.js
+sauber beendet
+keine Absturzberichte
+
+== 05:57:39 Verbindungen im Leerlauf (frisches Profil, 90 s, ohne Zutun) ==
+.github/lunera/verify.sh: line 234: 11258 Terminated: 15          MOZ_LOG="nsHostResolver:4,nsHttp:3" MOZ_LOG_FILE="$PWD/net" LUMEN_DATA_ROOT="$PWD/ndata" "$APP/Contents/MacOS/lumen" -profile "$PWD/nprof" -no-remote -new-instance > "$V/ausgabe.txt" 2>&1
+ 653 uri=https://firefox-settings-attachments.cdn.mozilla.net
+  43 uri=https://content-signature-2.cdn.mozilla.net
+  36 uri=https://firefox.settings.services.mozilla.com
+   8 uri=https://cdn.jsdelivr.net
+   2 uri=https://www.google.com
+   1 uri=https://versioncheck-bg.addons.mozilla.org
+   1 uri=https://update.lunera.lu
+   1 uri=https://update.googleapis.com
+   1 uri=https://ublockorigin.pages.dev
+   1 uri=https://ublockorigin.github.io
+   1 uri=https://push.services.mozilla.com
+   1 uri=https://publicsuffix.org
+   1 uri=https://pgl.yoyo.org
+   1 uri=https://malware-filter.gitlab.io
+   1 uri=https://easylist.to
+   1 uri=https://easylist-downloads.adblockplus.org
+   1 uri=https://ciscobinary.openh264.org
+   1 uri=https://aus5.mozilla.org
+Namen: aus5.mozilla.org cdn.jsdelivr.net ciscobinary.openh264.org content-signature-2.cdn.mozilla.net easylist-downloads.adblockplus.org easylist.to firefox-settings-attachments.cdn.mozilla.net firefox.settings.services.mozilla.com malware-filter.gitlab.io pgl.yoyo.org publicsuffix.org push.services.mozilla.com ublockorigin.github.io ublockorigin.pages.dev update.googleapis.com update.lunera.lu versioncheck-bg.addons.mozilla.org www.google.com 
