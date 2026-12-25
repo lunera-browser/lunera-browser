@@ -1,0 +1,15 @@
+Farbton: kobalt (Werkseinstellung)
+12:57:16 Szene eigene
+      Tabs: ['Goodreads | Meet your next favorite book', 'National Geographic', 'The Man in Seat 61 | The train travel gu']
+      hell: {"feld": [22, 327, 620, 140], "fenster": [687, 564], "unten": 548, "farbe": "#4075d6", "gesamt": [960, 600], "sichtbar": ["Terracotta", "Ruby", "Plum", "Violet", "Night blue", "Storm", "Gray", "Custom", "Your colors", "Background"], "umschalter": 0}
+      Farben: ['#4075d6', '#4dd64e', '#ccd640', '#4075d6']
+      ffmpeg version 9.0.2-tessus  https://evermeet.cx/ffmpeg/  Copyright (c) 2000-202
+      Farben: ['#4075d6', '#4dd64e', '#ccd640', '#4075d6']
+      Einzelbilder: 168 Fotos fuer 235 Bilder, 143 s Arbeit, 1.2 MB
+      farbe-eigene hell: 7.8 s, 30 Bilder je Sekunde, 0.40 s je Foto
+      dunkel: {"feld": [22, 327, 620, 140], "fenster": [687, 564], "unten": 548, "farbe": "#4075d6", "gesamt": [960, 600], "sichtbar": ["Terracotta", "Ruby", "Plum", "Violet", "Night blue", "Storm", "Gray", "Custom", "Your colors", "Background"], "umschalter": 0}
+      Farben: ['#4075d6', '#4dd64e', '#ccd640', '#4075d6']
+      Farben: ['#4075d6', '#4dd64e', '#ccd640', '#4075d6']
+      Einzelbilder: 168 Fotos fuer 235 Bilder, 113 s Arbeit, 1.6 MB
+      farbe-eigene dunkel: 7.8 s, 30 Bilder je Sekunde, 0.25 s je Foto
+   Szene eigene: 370 s

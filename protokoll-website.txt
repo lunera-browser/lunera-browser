@@ -1,0 +1,45 @@
+App: obj-mac/dist/Lunera.app
+CFBundleName: Lunera
+CFBundleDisplayName: Lunera
+CFBundleIdentifier: lu.lunera.browser
+CFBundleIconFile: firefox.icns
+CFBundleIconName: AppIcon
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-25 12:56:22.894 system_profiler[4670:19851] Device PreExisted [00000001000002ee] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+12:56:24 Bildschirm bereit
+12:56:24 Gruppe eigene, hoechstens 2400 s
+Farbton: kobalt (Werkseinstellung)
+12:57:16 Szene eigene
+      Tabs: ['Goodreads | Meet your next favorite book', 'National Geographic', 'The Man in Seat 61 | The train travel gu']
+      hell: {"feld": [22, 327, 620, 140], "fenster": [687, 564], "unten": 548, "farbe": "#4075d6", "gesamt": [960, 600], "sichtbar": ["Terracotta", "Ruby", "Plum", "Violet", "Night blue", "Storm", "Gray", "Custom", "Your colors", "Background"], "umschalter": 0}
+      Farben: ['#4075d6', '#4dd64e', '#ccd640', '#4075d6']
+      ffmpeg version 9.0.2-tessus  https://evermeet.cx/ffmpeg/  Copyright (c) 2000-202
+      Farben: ['#4075d6', '#4dd64e', '#ccd640', '#4075d6']
+      Einzelbilder: 168 Fotos fuer 235 Bilder, 143 s Arbeit, 1.2 MB
+      farbe-eigene hell: 7.8 s, 30 Bilder je Sekunde, 0.40 s je Foto
+      dunkel: {"feld": [22, 327, 620, 140], "fenster": [687, 564], "unten": 548, "farbe": "#4075d6", "gesamt": [960, 600], "sichtbar": ["Terracotta", "Ruby", "Plum", "Violet", "Night blue", "Storm", "Gray", "Custom", "Your colors", "Background"], "umschalter": 0}
+      Farben: ['#4075d6', '#4dd64e', '#ccd640', '#4075d6']
+      Farben: ['#4075d6', '#4dd64e', '#ccd640', '#4075d6']
+      Einzelbilder: 168 Fotos fuer 235 Bilder, 113 s Arbeit, 1.6 MB
+      farbe-eigene dunkel: 7.8 s, 30 Bilder je Sekunde, 0.25 s je Foto
+   Szene eigene: 370 s
+Zip 3.7 MB
+ausschnitte.json
+farbe-eigene-dunkel-en-master.mp4
+farbe-eigene-dunkel-en-standbild.png
+farbe-eigene-hell-en-master.mp4
+farbe-eigene-hell-en-standbild.png
+protokoll.txt
+Abgelegt nach eigene95
+Szenen: 2 Bilder
+shots/szenen/farbe-eigene-dunkel-en-standbild.png 2880 1800 
+shots/szenen/farbe-eigene-hell-en-standbild.png 2880 1800 
