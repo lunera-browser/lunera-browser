@@ -1,0 +1,48 @@
+DMG geprueft: d762eea998b0dd2b94f29a2490a886971727cadeff69e9942fb90fdf983e69f1, erwartet: d762eea998b0dd2b94f29a2490a886971727cadeff69e9942fb90fdf983e69f1
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-25 06:13:28.760 system_profiler[8666:29775] Device PreExisted [00000001000002ed] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 06:13:38 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 06:13:38 Datei ==
+-rw-r--r--  1 runner  staff  150677801 Dec 25 06:13 /Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg
+d762eea998b0dd2b94f29a2490a886971727cadeff69e9942fb90fdf983e69f1  /Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg
+verified   CRC32 $33E5704D
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27816888092185627
+Format: ULMO
+
+== 06:13:48 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 06:14:57 Dauer beim Sperren ==
+9dd916e1069cf990fc25be07dd368bd99167b10fcdbe122725d664e779e3be5a  /Users/runner/work/lunera-browser/lunera-browser/alt/Lunera-0.9.5-macos-universal.dmg
+ok   Konto und Eintrag anlegen          Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 2805]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (58 s)
+MESSUNG Durchgang 1, alt: lock() [[204, true], [19, true], [81, true], [24, true], [24, true], [108, true]] | Klick bis leere Liste [[136, true], [67, true], [205, true], [74, true], [50, true], [145, true]] [ms, gesperrt]
+ok   Konto und Eintrag anlegen          Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 62]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (43 s)
+MESSUNG Durchgang 2, neu: lock() [[22, true], [18, true], [19, true], [50, true], [21, true], [19, true]] | Klick bis leere Liste [[83, true], [116, true], [168, true], [42, true], [132, true], [33, true]] [ms, gesperrt]
+ok   Konto und Eintrag anlegen          Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 65]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (39 s)
+MESSUNG Durchgang 3, alt: lock() [[18, true], [14, true], [18, true], [12, true], [16, true], [24, true]] | Klick bis leere Liste [[125, true], [45, true], [150, true], [117, true], [133, true], [127, true]] [ms, gesperrt]
+ok   Konto und Eintrag anlegen          Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 204]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (39 s)
+MESSUNG Durchgang 4, neu: lock() [[44, true], [31, true], [30, true], [22, true], [31, true], [15, true]] | Klick bis leere Liste [[152, true], [191, true], [142, true], [43, true], [151, true], [110, true]] [ms, gesperrt]
+ERGEBNIS Klick alt: 12 Messungen, Mitte 127 ms, laengste 205 ms
+ERGEBNIS Klick neu: 12 Messungen, Mitte 132 ms, laengste 191 ms
+ERGEBNIS lock() alt: 12 Messungen, Mitte 24 ms, laengste 204 ms
+ERGEBNIS lock() neu: 12 Messungen, Mitte 22 ms, laengste 50 ms
+Ende: 0
