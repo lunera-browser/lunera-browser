@@ -82,6 +82,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private var undone: (turn: Int, at: Date)?
   // Haengt das Feld am Fenster, geht die Seite nach der Tastatur dorthin zurueck, wo sie vor dem Schieben stand.
   private var parked: (from: CGFloat, to: CGFloat, size: CGFloat)?
+  // Stand der Seite beim Antippen des ersten Feldes. WebKit schiebt oft schon, bevor die Tastatur gemeldet ist.
+  private var begun: (turn: Int, at: CGFloat?)?
   // Zusaetzlicher Platz unter der Seite und der Rand, der damit gesetzt wurde.
   private var extra: CGFloat = 0
   private var padded: CGFloat?
@@ -181,7 +183,10 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private func scrolled() {
     guard let scroll = view?.scrollView else { return }
     // Wer selbst schiebt, bleibt dort.
-    if parked != nil, scroll.isTracking || scroll.isDecelerating { parked = nil }
+    if scroll.isTracking || scroll.isDecelerating {
+      parked = nil
+      if let b = begun { begun = (turn: b.turn, at: nil) }
+    }
     let on = browser.settings.hideBars && !Pad.on && !UIAccessibility.isVoiceOverRunning && !UIAccessibility.isSwitchControlRunning && failure == nil
     if !on { return showBars() }
     let top: CGFloat = -scroll.adjustedContentInset.top
@@ -193,7 +198,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
 
   // Holt das Feld, in das getippt wird, ueber die Tastatur. Der Finger geht vor. turn zaehlt, wie oft ein Feld gewaehlt wurde.
   // high und low zaehlen ab dem Anfang der Seite, contentOffset sagt, wie viel davon oben hinausgeschoben ist.
-  func lift(_ turn: Int, high: Double, low: Double, pinned: Bool) {
+  func lift(_ turn: Int, high: Double, low: Double, pinned: Bool, start: Double?) {
     guard let w = view, browser.current === self, let keys = Keys.shared.top(in: w) else { return }
     let scroll = w.scrollView
     guard !scroll.isTracking, !scroll.isDecelerating, !scroll.isZooming else { return }
@@ -205,6 +210,13 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     let by: CGFloat = min(bottom + 8 - keys, top - above - 8)
     let end: CGFloat = scroll.contentSize.height + scroll.adjustedContentInset.bottom - scroll.bounds.height
     let hidden: Bool = bottom > keys + 1
+    let size: CGFloat = scroll.contentSize.height
+    if begun == nil { begun = (turn: turn, at: start.map { -CGFloat($0) * zoom - above }) }
+    // Nur so weit, wie WebKit fuer die Tastatur schiebt. Alles andere war die Seite selbst.
+    var first: CGFloat?
+    if let b = begun, b.turn == turn, let at = b.at, now - at > 2, now - at < w.bounds.height - keys + 60 { first = at }
+    // Hat WebKit das Feld allein freigeschoben, geht es nachher ebenso zurueck.
+    if pinned, !hidden, lifted?.turn != turn, let first { parked = (from: first, to: now, size: parked?.size ?? size) }
     var animated = true
     #if DEBUG
     let edge: CGFloat = w.convert(CGPoint(x: 0, y: keys), to: nil).y
@@ -242,12 +254,11 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     }
     lifted = Lifted(turn: turn, at: Date(), top: top, from: now, to: to)
     if pinned {
-      var from: CGFloat = now, size: CGFloat = scroll.contentSize.height
       if let p = parked, abs(now - p.to) < 2 {
-        from = p.from
-        size = p.size
+        parked = (from: p.from, to: to, size: p.size)
+      } else {
+        parked = (from: first ?? now, to: to, size: size)
       }
-      parked = (from: from, to: to, size: size)
     } else {
       parked = nil
     }
@@ -261,6 +272,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     undone = nil
     let back: CGFloat? = origin()
     parked = nil
+    begun = nil
     if extra > 0 || back != nil { giveBack(to: back) }
   }
 
@@ -675,6 +687,7 @@ extension Tab: WKNavigationDelegate {
     stays = nil
     undone = nil
     parked = nil
+    begun = nil
     // Innerhalb einer Website bleibt die Hoehe, bis die neue Seite sich meldet. Sonst springt sie bei jedem Laden.
     asked = false
     loads += 1

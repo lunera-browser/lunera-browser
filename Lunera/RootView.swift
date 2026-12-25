@@ -106,6 +106,9 @@ struct RootView: View {
   }
 
   private func menu() {
+    #if DEBUG
+    Demo.note("Menue angetippt, vorher \(menuOpen ? "offen" : "zu"), Liste \(open ? "offen" : "zu")")
+    #endif
     if layout == .phone { panel = .menu } else { menuOpen = true }
   }
 
@@ -146,11 +149,15 @@ struct RootView: View {
           .transition(.identity)
           .accessibilityHidden(searching || showTabs || !s.sideOpen)
       }
-      if open, layout == .drawer {
+      if layout == .drawer {
+        // Bleibt stehen und laesst geschlossen jeden Finger durch.
         DrawerShade(full: s.topWide)
+          .opacity(open ? 1 : 0)
           .onTapGesture { move { open = false } }
+          .allowsHitTesting(open)
           .accessibilityHidden(true)
-          .transition(.opacity)
+      }
+      if open, layout == .drawer {
         SidePanel(width: Side.drawer, full: s.topWide) { sidebar({ move { open = false } }, done: { move { open = false } }) }
           .modifier(BarLight(dusk: panelDusk))
           .frame(maxWidth: .infinity, alignment: .leading)

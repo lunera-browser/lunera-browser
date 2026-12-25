@@ -126,6 +126,11 @@ final class KurzTest: XCTestCase {
     guard strict else { return }
     XCTAssertTrue(free, "Tastatur verdeckt das Feld")
     XCTAssertTrue(input.isHittable, "Auf dem Feld liegt etwas")
+    if area {
+      let send = try need(app.webViews.buttons["Senden"]).frame
+      print("Ladezeit: \(name), Senden \(send)")
+      XCTAssertLessThanOrEqual(send.maxY, limit + 1, "Tastatur verdeckt den Knopf zum Senden")
+    }
     XCTAssertTrue(text("Text Hallo").exists, "Eingabe kommt nicht an")
     // In einem mehrzeiligen Feld macht die Eingabetaste nur eine neue Zeile.
     if area { return }
@@ -239,6 +244,7 @@ final class KurzTest: XCTestCase {
   func testSechsAuswahl() throws {
     let pad = UIDevice.current.userInterfaceIdiom == .pad
     let on = pad ? "Seitenleiste" : "Kurve"
+    var missed: [String] = []
     for (look, tag) in [("light", "hell"), ("dark", "dunkel")] {
       start(["LUNERA_LOOK": look, "LUNERA_TINT": "kobalt", "LUNERA_BAR": "curve", "LUNERA_PAD": "side", "LUNERA_COUNT": "3"])
       try need(app.buttons["tabs"]).tap()
@@ -247,6 +253,16 @@ final class KurzTest: XCTestCase {
       try need(app.buttons[pad ? "seitenleiste" : "schliessen"].firstMatch).tap()
       if pad { try need(app.buttons["tabs"]) }
       try need(app.buttons["menue"].firstMatch).tap()
+      if !button("Einstellungen").waitForExistence(timeout: 12) {
+        let knob = app.buttons["menue"].firstMatch
+        for line in notes().suffix(4) { mark("Menue fehlt, \(line)") }
+        mark("Menue fehlt, Knopf \(knob.frame), bedienbar \(knob.isHittable)")
+        shot("fehler-menue-" + tag)
+        knob.tap()
+        let late = button("Einstellungen").waitForExistence(timeout: 12)
+        mark("Menue nach dem zweiten Antippen \(late ? "offen" : "zu"), \(notes().last ?? "")")
+        missed.append(tag)
+      }
       try need(button("Einstellungen")).tap()
       try need(app.buttons["Automatisch"].firstMatch)
       shot("auswahl-oben-" + tag)
@@ -257,5 +273,6 @@ final class KurzTest: XCTestCase {
       XCTAssertTrue(tile.isSelected, "\(on) ist nicht als gewaehlt gemeldet")
       app.terminate()
     }
+    XCTAssertTrue(missed.isEmpty, "Menue ging nicht beim ersten Antippen auf: \(missed)")
   }
 }

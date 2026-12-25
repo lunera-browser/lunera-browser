@@ -804,11 +804,25 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     document.addEventListener('touchend', ride, { capture: true, passive: true });
     document.addEventListener('focusout', () => { born = Date.now(); ride(); }, true);
     // iOS schiebt ein Feld ueber die Tastatur, bevor sie ihre volle Hoehe hat. Was danach noch verdeckt ist, kommt hier hinterher.
-    let turn = 0, chosen = 0, tall = 0;
+    let turn = 0, chosen = 0, tall = 0, start = null;
+    // Anfang der Seite. visualViewport hinkt beim Schieben hinterher und passt dann nicht zu den Massen der Felder.
+    const begin = () => {
+      const root = document.documentElement, look = getComputedStyle(root);
+      return look.position === 'fixed' ? null : root.getBoundingClientRect().top - (parseFloat(look.marginTop) || 0);
+    };
     // Haengt das Feld am Fenster statt an der Seite?
     const pinned = e => {
-      for (; e && e !== document.documentElement; e = e.assignedSlot || e.parentElement || (e.getRootNode() || {}).host) if (getComputedStyle(e).position === 'fixed') return true;
-      return false;
+      for (; e && e !== document.documentElement; e = e.assignedSlot || e.parentElement || (e.getRootNode() || {}).host) if (getComputedStyle(e).position === 'fixed') return e;
+      return null;
+    };
+    // Knoepfe unter dem Feld im selben Kasten, etwa zum Senden, gehoeren dazu.
+    const lowest = (r, box) => {
+      let low = r.bottom;
+      if (box) for (const b of Array.from(box.querySelectorAll('button,select,[role=button],input:not([type=hidden])')).slice(0, 60)) {
+        const n = b.getBoundingClientRect();
+        if (n.width > 1 && n.height > 1 && n.bottom > low && n.bottom - r.bottom < 120 && getComputedStyle(b).visibility === 'visible') low = n.bottom;
+      }
+      return low;
     };
     const lift = () => {
       const v = window.visualViewport;
@@ -818,14 +832,12 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       const e = field();
       if (!v || !e || v.scale > 1.01) return;
       const r = e.getBoundingClientRect();
-      // Von der Seite aus gemessen. visualViewport hinkt beim Schieben hinterher und passt dann nicht zu r.
-      const root = document.documentElement, look = getComputedStyle(root);
-      const zero = look.position === 'fixed' ? 0 : root.getBoundingClientRect().top - (parseFloat(look.marginTop) || 0);
-      if (r.width > 1) webkit.messageHandlers.lunera.postMessage({ lift: turn, high: r.top - zero, low: r.bottom - zero, pinned: pinned(e), seen: [r.bottom, zero, v.offsetTop, v.height, innerHeight].map(Math.round).join(' ') });
+      const zero = begin() || 0, box = pinned(e);
+      if (r.width > 1) webkit.messageHandlers.lunera.postMessage({ lift: turn, high: r.top - zero, low: lowest(r, box) - zero, pinned: !!box, start: Date.now() - chosen < 6000 ? start : null, seen: [r.bottom, zero, v.offsetTop, v.height, innerHeight].map(Math.round).join(' ') });
     };
     let lifts = [];
     const raise = () => { lifts.forEach(clearTimeout); lifts = [350, 900, 1500, 2300, 3200, 4100].map(t => setTimeout(lift, t)); };
-    document.addEventListener('focusin', () => { turn++; chosen = Date.now(); tall = innerHeight; raise(); }, true);
+    document.addEventListener('focusin', () => { turn++; chosen = Date.now(); tall = innerHeight; start = begin(); raise(); }, true);
     document.addEventListener('input', raise, true);
     if (window.visualViewport) visualViewport.addEventListener('resize', raise);
     addEventListener('pageshow', e => { if (e.persisted) { key = ''; said = null; zone = 0; ride(); } });
@@ -881,7 +893,7 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       #if DEBUG
       Demo.note("Seite \(body["seen"] as? String ?? "")")
       #endif
-      tab.lift(turn, high: high, low: low, pinned: body["pinned"] as? Bool ?? false)
+      tab.lift(turn, high: high, low: low, pinned: body["pinned"] as? Bool ?? false, start: body["start"] as? Double)
     }
     if let i = body["image"] as? String { tab.touchedImage = i.count < 100_000 ? URL(string: i) : nil }
   }
