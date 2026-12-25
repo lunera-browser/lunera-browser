@@ -1,0 +1,126 @@
+beide Chips: ./Contents/Frameworks/ChannelPrefs.framework/ChannelPrefs
+beide Chips: ./Contents/MacOS/gpu-helper.app/Contents/MacOS/Lunera Browser GPU Helper
+beide Chips: ./Contents/MacOS/libfreebl3.dylib
+beide Chips: ./Contents/MacOS/libgkcodecs.dylib
+beide Chips: ./Contents/MacOS/liblgpllibs.dylib
+beide Chips: ./Contents/MacOS/libmozavcodec.dylib
+beide Chips: ./Contents/MacOS/libmozavutil.dylib
+beide Chips: ./Contents/MacOS/libmozglue.dylib
+beide Chips: ./Contents/MacOS/libnss3.dylib
+beide Chips: ./Contents/MacOS/libonnxruntime.dylib
+beide Chips: ./Contents/MacOS/libsoftokn3.dylib
+beide Chips: ./Contents/MacOS/lumen
+beide Chips: ./Contents/MacOS/media-plugin-helper.app/Contents/MacOS/Lunera Browser Media Plugin Helper
+beide Chips: ./Contents/MacOS/nmhproxy
+beide Chips: ./Contents/MacOS/pingsender
+beide Chips: ./Contents/MacOS/plugin-container.app/Contents/MacOS/plugin-container
+beide Chips: ./Contents/MacOS/XUL
+beide Chips: ./Contents/Resources/gmp-clearkey/0.1/libclearkey.dylib
+  verschieden: chrome/toolkit/content/global/buildconfig.html 
+2475 und 2475 Dateien verglichen
+Aus dem Intel-Bau: ./Contents/Resources/omni.ja
+Delete: Entry, ":MozillaDeveloperRepoPath", Does Not Exist
+Delete: Entry, ":MozillaDeveloperObjPath", Does Not Exist
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Info.plist: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/cs.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/de.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/en.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/es.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/fr.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/ja.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/nl.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/pl.lproj/InfoPlist.strings: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/zh-Hans.lproj/InfoPlist.strings: OK
+In der oberen omni.ja ersetzt: toolkit/components/extensions/ExtensionPageChild.sys.mjs toolkit/components/extensions/parent/ext-backgroundPage.js
+7313 Dateien, davon 1 ersetzt, 0 neu
+ok     /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/browser/omni.ja 8 Sprachen, 32 Dateien je Sprache []
+lumen-shield im Paket: 0 Funde in 83 Dateien und 3 Archiven
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.actool.compilation-results</key>
+	<dict>
+		<key>output-files</key>
+		<array>
+			<string>/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.HutHrGs2vz/out/AppIcon.icns</string>
+			<string>/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.HutHrGs2vz/out/Assets.car</string>
+			<string>/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.HutHrGs2vz/partial.plist</string>
+		</array>
+	</dict>
+</dict>
+</plist>
+Assets.car aus dem Lunera-Icon gebaut
+11
+7b6f2f303ed8b8e35f59c08006361869f47a2f59f84651c2f0891d03a2fb7725  /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/firefox.icns
+1dd1fbdd434679a29de9b89ab65dcdcb9d36f34a740e4fb0f1d9ddfa0da2620f  /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/document.icns
+948d8a8e011f939d9302e9ff30a0d5543436784464c2d691ce69eb5b92304709  /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Resources/Assets.car
+7b6f2f303ed8b8e35f59c08006361869f47a2f59f84651c2f0891d03a2fb7725  /Users/runner/work/lunera-browser/lunera-browser/browser/branding/lumen/disk.icns
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Frameworks/ChannelPrefs.framework: replacing existing signature
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/pingsender
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/pingsender
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libfreebl3.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libfreebl3.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/liblgpllibs.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/liblgpllibs.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/plugin-container.app
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/plugin-container.app
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/nmhproxy
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/nmhproxy
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libsoftokn3.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libsoftokn3.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/XUL
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/XUL
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libmozavutil.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libmozavutil.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libmozglue.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libmozglue.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libgkcodecs.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libgkcodecs.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/gpu-helper.app
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/gpu-helper.app
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libmozavcodec.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libmozavcodec.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/media-plugin-helper.app
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/media-plugin-helper.app
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libonnxruntime.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libonnxruntime.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libnss3.dylib
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/MacOS/libnss3.dylib
+--prepared:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Frameworks/ChannelPrefs.framework
+--validated:/private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app/Contents/Frameworks/ChannelPrefs.framework
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app: valid on disk
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/dmg/Lunera.app: satisfies its Designated Requirement
+Signatur x86_64 gueltig
+Signatur arm64 gueltig
+2 images written to /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.nBioXQtpmh/bild.tiff.
+Checksumming Protective Master Boot Record (MBR : 0)…
+Protective Master Boot Record (MBR :: verified   CRC32 $87083DA7
+Checksumming GPT Header (Primary GPT Header : 1)…
+ GPT Header (Primary GPT Header : 1): verified   CRC32 $66790269
+Checksumming GPT Partition Data (Primary GPT Table : 2)…
+GPT Partition Data (Primary GPT Tabl: verified   CRC32 $AD2C13E7
+Checksumming  (Apple_Free : 3)…
+                    (Apple_Free : 3): verified   CRC32 $00000000
+Checksumming disk image (Apple_HFS : 4)…
+          disk image (Apple_HFS : 4): verified   CRC32 $835CD578
+Checksumming GPT Partition Data (Backup GPT Table : 5)…
+GPT Partition Data (Backup GPT Table: verified   CRC32 $AD2C13E7
+Checksumming GPT Header (Backup GPT Header : 6)…
+  GPT Header (Backup GPT Header : 6): verified   CRC32 $DE31DE67
+verified   CRC32 $425ABFB6
+hdiutil: verify: checksum of "/Users/runner/work/lunera-browser/lunera-browser/out/Lunera-0.9.5-macos-universal.dmg" is VALID
+NACHWEIS gleich browser/base/content/LumenAccounts.sys.mjs
+  Quelle afb94d972a3c54035b5566eed4620ba245df0e549452e7898166302d5f8e8d88
+  Paket  afb94d972a3c54035b5566eed4620ba245df0e549452e7898166302d5f8e8d88 browser/omni.ja!chrome/browser/content/browser/LumenAccounts.sys.mjs
+NACHWEIS gleich toolkit/components/extensions/ExtensionPageChild.sys.mjs
+  Quelle 61c0872ec003487271efe309f147248f0d2f40684c3b10817461a41872f3ba93
+  Paket  61c0872ec003487271efe309f147248f0d2f40684c3b10817461a41872f3ba93 omni.ja!modules/ExtensionPageChild.sys.mjs
+NACHWEIS gleich toolkit/components/extensions/parent/ext-backgroundPage.js
+  Quelle 90a65f30642a017f5a90f5d7da690db4b9a96509a59c0925bfb970f925d60dfb
+  Paket  90a65f30642a017f5a90f5d7da690db4b9a96509a59c0925bfb970f925d60dfb omni.ja!chrome/toolkit/content/extensions/parent/ext-backgroundPage.js
+lumen-shield im Paket: 0 Funde in 88 Dateien und 3 Archiven
+
+-rw-r--r--@ 1 runner  staff  150678465 Dec 25 06:51 /Users/runner/work/lunera-browser/lunera-browser/out/Lunera-0.9.5-macos-universal.dmg
+3c8e5613623e5ae17b76df586a641e373863caa062e64f492d63086891a3c0b3  /Users/runner/work/lunera-browser/lunera-browser/out/Lunera-0.9.5-macos-universal.dmg
