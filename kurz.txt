@@ -1,0 +1,75 @@
+1 s: ios-quelle: 8ece4c6d48c680ba862f9cf37f132e9c0766c83e Bis zum ersten Bild einer Website gilt die Farbe, die sie meldet, x86_64, macOS 26.7.3
+7 s: Simulator: com.apple.CoreSimulator.SimRuntime.iOS-26-5
+141 s: Gebaut
+590 s: ipad bereit
+Ladezeit: 68 s App gestartet
+Ladezeit: 172 s Seite /chatfeld geladen
+Ladezeit: 180 s Feld steht bei (28.0, 1032.0, 764.0, 52.0)
+Ladezeit: chat-tastatur, Feld (28.0, 715.0, 764.0, 52.0), Tasten ab 898.0, Tastatur ab 843.0, Verlauf 767 767 767 767 767 767 767 767
+Ladezeit: chat-tastatur, Finger 454 57 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: chat-tastatur, Finger 410 1058 auf UIView
+Ladezeit: chat-tastatur, Seite 1002 0 0 1098 1098
+Ladezeit: chat-tastatur, Feld 1100, Tastatur 811, fehlt 297, Stand -50, Ende -30, Kante 843
+Ladezeit: chat-tastatur, Seite 685 -317 317 761 761
+Ladezeit: chat-tastatur, Feld 783, Tastatur 811, fehlt -20, Stand 267, Ende 267, Kante 843
+Ladezeit: chat-tastatur, Seite 685 -317 317 761 761
+Ladezeit: chat-tastatur, Feld 783, Tastatur 811, fehlt -20, Stand 267, Ende 267, Kante 843
+Ladezeit: chat-tastatur, Seite 685 -317 317 761 761
+Ladezeit: chat-tastatur, Feld 783, Tastatur 811, fehlt -20, Stand 267, Ende 267, Kante 843
+Ladezeit: chat-tastatur, Seite 685 -317 317 761 761
+Ladezeit: chat-tastatur, Feld 783, Tastatur 811, fehlt -20, Stand 267, Ende 267, Kante 843
+Ladezeit: 240 s Bild chat-tastatur
+Ladezeit: chat-tastatur, FREI
+Ladezeit: chat-tastatur, Senden (28.0, 775.0, 94.0, 40.0)
+996 s: testVierChat: bestanden
+997 s: testVierChat: bisher 0 Aufzeichnungen, 0 Fehler
+1164 s: ipad bereit
+Ladezeit: 22 s App gestartet
+Ladezeit: 47 s Seite /aufrufe geladen
+Ladezeit: 53 s Adresse, Fenster eins: about:blank, nicht sicher, Inhalt sichtbar
+Ladezeit: 54 s Bild adresse-fenster-eins
+Ladezeit: 74 s App gestartet
+Ladezeit: 96 s Seite /aufrufe geladen
+Ladezeit: 102 s Adresse, Fenster zwei: localhost:8080, nicht sicher, Inhalt sichtbar
+Ladezeit: 103 s Bild adresse-fenster-zwei
+Ladezeit: 118 s App gestartet
+Ladezeit: 138 s Seite /aufrufe geladen
+Ladezeit: 146 s Adresse, Weiter: localhost:8080, nicht sicher, Inhalt sichtbar
+Ladezeit: 146 s Bild adresse-weiter
+Ladezeit: 162 s App gestartet
+Ladezeit: 176 s Seite /aufrufe geladen
+Ladezeit: 183 s Bild adresse-dialog
+Ladezeit: 200 s App gestartet
+Ladezeit: 223 s Seite /aufrufe geladen
+Ladezeit: 227 s Druckfenster, Inhalt sichtbar
+Ladezeit: 228 s Bild adresse-druckfenster
+1515 s: testFuenfAdresse: bestanden
+1515 s: testFuenfAdresse: bisher 0 Aufzeichnungen, 0 Fehler
+1612 s: ipad bereit
+Ladezeit: 23 s App gestartet
+Ladezeit: 31 s seitenleiste: (186.0, 35.0, 44.0, 44.0) (18.0, 47.0, 44.0, 44.0)
+Ladezeit: 31 s Bild auswahl-tabs-hell
+Ladezeit: 32 s Finger auf seitenleiste
+Ladezeit: 36 s Bild auswahl-zu-hell
+Ladezeit: 38 s Finger auf menue
+Ladezeit: 43 s Auswahl, Finger 208 57 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: 43 s Auswahl, Finger 40 69 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: 43 s Auswahl, Finger 656 57 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: 43 s Auswahl, Menue angetippt, vorher zu, Liste zu
+Ladezeit: 53 s Bild auswahl-oben-hell
+Ladezeit: 67 s Bild auswahl-leiste-hell
+Ladezeit: 81 s App gestartet
+Ladezeit: 86 s seitenleiste: (186.0, 35.0, 44.0, 44.0) (18.0, 47.0, 44.0, 44.0)
+Ladezeit: 87 s Bild auswahl-tabs-dunkel
+Ladezeit: 88 s Finger auf seitenleiste
+Ladezeit: 92 s Bild auswahl-zu-dunkel
+Ladezeit: 95 s Finger auf menue
+Ladezeit: 99 s Auswahl, Finger 208 57 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: 99 s Auswahl, Finger 40 69 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: 99 s Auswahl, Finger 656 57 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: 99 s Auswahl, Menue angetippt, vorher zu, Liste zu
+Ladezeit: 107 s Bild auswahl-oben-dunkel
+Ladezeit: 122 s Bild auswahl-leiste-dunkel
+1804 s: testSechsAuswahl: bestanden
+1804 s: testSechsAuswahl: bisher 0 Aufzeichnungen, 0 Fehler
+1818 s: Bilder: 14, Ergebnis 0

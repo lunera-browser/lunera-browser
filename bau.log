@@ -1,0 +1,1019 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO build-for-testing
+
+Build settings from command line:
+    ARCHS = x86_64
+    CODE_SIGNING_ALLOWED = NO
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'LuneraUITests' in project 'Lunera'
+        ➜ Explicit dependency on target 'Lunera' in project 'Lunera'
+    Target 'LuneraTests' in project 'Lunera'
+        ➜ Explicit dependency on target 'Lunera' in project 'Lunera'
+    Target 'Lunera' in project 'Lunera' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/_temp/ios/Lunera/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: cc29e8f9f87d5bd5832dda3c045383f2
+Build description path: /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/XCBuildData/cc29e8f9f87d5bd5832dda3c045383f2.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/_temp/ios/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/_temp/ios/Lunera.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/_temp/ios/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/_temp/ios/dd/Build/Products
+    cd /Users/runner/work/_temp/ios/Lunera.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/ios/dd/Build/Products
+
+CreateBuildDirectory /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex
+    cd /Users/runner/work/_temp/ios/Lunera.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera-b6ce2cae49b8257445296bd66ae1774f-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/_temp/ios/Lunera.xcodeproj
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera-b6ce2cae49b8257445296bd66ae1774f-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/_temp/ios/Lunera.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/_temp/ios/Lunera.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/_temp/ios/Lunera.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/_temp/ios/Lunera.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/empty-LuneraUITests.plist (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/empty-LuneraUITests.plist
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests_const_extract_protocols.json (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.SwiftFileList (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.SwiftConstValuesFileList (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.LinkFileList (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests-OutputFileMap.json (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests.hmap (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests.DependencyStaticMetadataFileList (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests.DependencyMetadataFileList (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-project-headers.hmap (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-own-target-headers.hmap (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-generated-files.hmap (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-all-target-headers.hmap (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-all-non-framework-target-headers.hmap (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/empty-LuneraTests.plist (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/empty-LuneraTests.plist
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests_const_extract_protocols.json (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.SwiftFileList (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.SwiftConstValuesFileList (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.LinkFileList (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests-OutputFileMap.json (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests.hmap (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests.DependencyStaticMetadataFileList (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests.DependencyMetadataFileList (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-project-headers.hmap (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-own-target-headers.hmap (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-generated-files.hmap (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-all-target-headers.hmap (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-all-non-framework-target-headers.hmap (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera_const_extract_protocols.json (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.SwiftFileList (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.SwiftConstValuesFileList (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.LinkFileList (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera-OutputFileMap.json (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera.hmap (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera.DependencyStaticMetadataFileList (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera.DependencyMetadataFileList (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-project-headers.hmap (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-own-target-headers.hmap (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-generated-files.hmap (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-all-target-headers.hmap (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-all-non-framework-target-headers.hmap (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-DebugDylibPath-normal-x86_64.txt (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-DebugDylibInstallName-normal-x86_64.txt (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    write-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-DebugDylibInstallName-normal-x86_64.txt
+
+MkDir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /bin/mkdir -p /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest
+
+MkDir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /bin/mkdir -p /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest
+
+MkDir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /bin/mkdir -p /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns
+
+MkDir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /bin/mkdir -p /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks
+
+MkDir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /bin/mkdir -p /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app
+
+Ld /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/__preview.dylib normal (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.4-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -install_name @rpath/Lunera.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera_dependency_info.dat -o /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/__preview.dylib
+
+MkDir /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_output/unthinned (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /bin/mkdir -p /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_output/thinned (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /bin/mkdir -p /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/_temp/ios/Lunera/Assets.xcassets (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/_temp/ios/Lunera/Assets.xcassets --compile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region de --target-device iphone --target-device ipad --minimum-deployment-target 16.4 --platform iphonesimulator --bundle-identifier lu.lunera.browser --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CopyStringsFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/zh-Hans.lproj/InfoPlist.strings /Users/runner/work/_temp/ios/Lunera/zh-Hans.lproj/InfoPlist.strings (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/zh-Hans.lproj -- /Users/runner/work/_temp/ios/Lunera/zh-Hans.lproj/InfoPlist.strings
+/Users/runner/work/_temp/ios/Lunera/zh-Hans.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lunera' from project 'Lunera')
+
+CopyStringsFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/pl.lproj/InfoPlist.strings /Users/runner/work/_temp/ios/Lunera/pl.lproj/InfoPlist.strings (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/pl.lproj -- /Users/runner/work/_temp/ios/Lunera/pl.lproj/InfoPlist.strings
+/Users/runner/work/_temp/ios/Lunera/pl.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lunera' from project 'Lunera')
+
+CopyStringsFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/nl.lproj/InfoPlist.strings /Users/runner/work/_temp/ios/Lunera/nl.lproj/InfoPlist.strings (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/nl.lproj -- /Users/runner/work/_temp/ios/Lunera/nl.lproj/InfoPlist.strings
+/Users/runner/work/_temp/ios/Lunera/nl.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lunera' from project 'Lunera')
+
+CopyStringsFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/ja.lproj/InfoPlist.strings /Users/runner/work/_temp/ios/Lunera/ja.lproj/InfoPlist.strings (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/ja.lproj -- /Users/runner/work/_temp/ios/Lunera/ja.lproj/InfoPlist.strings
+/Users/runner/work/_temp/ios/Lunera/ja.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lunera' from project 'Lunera')
+
+CopyStringsFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/fr.lproj/InfoPlist.strings /Users/runner/work/_temp/ios/Lunera/fr.lproj/InfoPlist.strings (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/fr.lproj -- /Users/runner/work/_temp/ios/Lunera/fr.lproj/InfoPlist.strings
+/Users/runner/work/_temp/ios/Lunera/fr.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lunera' from project 'Lunera')
+
+CopyStringsFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/es.lproj/InfoPlist.strings /Users/runner/work/_temp/ios/Lunera/es.lproj/InfoPlist.strings (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/es.lproj -- /Users/runner/work/_temp/ios/Lunera/es.lproj/InfoPlist.strings
+/Users/runner/work/_temp/ios/Lunera/es.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lunera' from project 'Lunera')
+
+CopyStringsFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/en.lproj/InfoPlist.strings /Users/runner/work/_temp/ios/Lunera/en.lproj/InfoPlist.strings (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/en.lproj -- /Users/runner/work/_temp/ios/Lunera/en.lproj/InfoPlist.strings
+/Users/runner/work/_temp/ios/Lunera/en.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lunera' from project 'Lunera')
+
+CopyStringsFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/de.lproj/InfoPlist.strings /Users/runner/work/_temp/ios/Lunera/de.lproj/InfoPlist.strings (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/de.lproj -- /Users/runner/work/_temp/ios/Lunera/de.lproj/InfoPlist.strings
+/Users/runner/work/_temp/ios/Lunera/de.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lunera' from project 'Lunera')
+
+CopyStringsFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/cs.lproj/InfoPlist.strings /Users/runner/work/_temp/ios/Lunera/cs.lproj/InfoPlist.strings (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/cs.lproj -- /Users/runner/work/_temp/ios/Lunera/cs.lproj/InfoPlist.strings
+/Users/runner/work/_temp/ios/Lunera/cs.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lunera' from project 'Lunera')
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks/libXCTestBundleInject.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks
+
+CompileAssetCatalogVariant thinned /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app /Users/runner/work/_temp/ios/Lunera/Assets.xcassets (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/_temp/ios/Lunera/Assets.xcassets --compile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region de --target-device iphone --target-device ipad --minimum-deployment-target 16.4 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Lunera normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lunera -Onone @/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.4-simulator -g -module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/ios/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/ios/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-generated-files.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-project-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera-Swift.h -working-directory /Users/runner/work/_temp/ios -experimental-emit-module-separately -disable-cmo
+
+LinkAssetCatalog /Users/runner/work/_temp/ios/Lunera/Assets.xcassets (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app --plist-output /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/AppIcon60x60@2x.png (in target 'Lunera' from project 'Lunera')
+note: Emplaced /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Assets.car (in target 'Lunera' from project 'Lunera')
+note: Emplaced /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/AppIcon76x76@2x~ipad.png (in target 'Lunera' from project 'Lunera')
+
+ProcessInfoPlistFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Info.plist /Users/runner/work/_temp/ios/Generated/Info.plist (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-infoPlistUtility /Users/runner/work/_temp/ios/Generated/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/assetcatalog_generated_info.plist -o /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Info.plist
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_Builtin_stdarg-7EP97CL1X0JC523LH34SVBTL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/ptrauth-1Z46IW8CU4TTJQUR8ELWB9JLP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/DeveloperToolsSupport-CAJM10MTY5HCJUEYB6QMGOGD7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_AvailabilityInternal-50ZV0VNEGFC7LNYCIAR9KD9F5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_SwiftConcurrencyShims-72RU5M7Q9AM86EDGKYUUCJ62B.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_Builtin_float-6MCP5V4NEYK7293CAFTDYH0JJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/SwiftShims-84EHHCX3FIK56KL6UPTDAECEZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_Builtin_stddef-88CS5678JCUWU9HW6WGU7SX3A.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_Builtin_stdbool-8TLU2D51DT028W62A6K24JI0B.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/ptrcheck-13EOSX9Q63KGSGA4HZZCFJBMB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_DarwinFoundation1-46X1D004J0JQFXSMKCN1G48Z3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_Builtin_limits-1SNK19N5KEVL24MLJKV8YZYNK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/ExtensionFoundation-4I6EJPBWIILJSEK97OFUMYU9V.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_DarwinFoundation2-9KUWAP7VUSXI3UQMZUG7PHQTP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/sys_types-DJTUM0ITAZAALNEYTZJ7IVTCC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_Builtin_tgmath-AZQBTFGWH50SSGPONZX7DXSTN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_Builtin_stdint-7QCUMQ1PJAEG6PGKYLRIWUQ70.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_Builtin_stdatomic-4FR6EIE7CE08BVDW6KK2FBEHK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_DarwinFoundation3-2PNM0LBDDYXUFC8RSAEDXXVEK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_Builtin_inttypes-D16BI6RZS2FEEA51D689M6EB3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/_Builtin_intrinsics-706FR2UN6UM8XEE3TDNL9FXJA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Darwin-8CE8TIAIF9E2LBBJOUAYIPYQW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/MachO-BWXG295ZP9H3EHAPWRHYCESDO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/ObjectiveC-6X1EMQWRO88A91AN3GSQHUKGJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/os_object-1S2V25Z0WL2PPEGDJH0FMTF04.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/os_workgroup-8XTGEXLULWG8NFWTMMAIEXB8S.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Dispatch-7XLR2ICBQDRFTI0L8DSXH6VYI.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/simd-BRMDWCSASPBD8RYIFJRLTFPT9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/CoreFoundation-6FTWJZKSZQ13ITUS900LI3DQU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/dnssd-CAIQCYZR14N7W127BJ4UAM8BA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/XPC-91EFJ8OJRFPO9F1BZMFGSBZ2T.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/os-E9AQRQPDDSX4SLI19AWGU3DOK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Security-C32JHENVESW66Z9G35QRUOGAX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/CFNetwork-CPE6APRI9G2JY7AROP5L8V5XJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/CoreGraphics-781PC4EADFY5NH40HOW1IQ7Y1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Foundation-92Z9X4Q7BNEWSF0BA2CYUHGPI.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/ImageIO-9UOE68MRTKULEQM1ATRI7EE37.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/CoreText-A43ZM7YSBXX70G5BXM3CRXF30.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Spatial-E4SROAOIL7TMOOOPZTAU5VUYD.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/LocalAuthentication-A7171DG6U73PX1N74IP66NHBR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/CoreTransferable-9R9AT6LVBJSMWRFNZI6AP14Z.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/UniformTypeIdentifiers-BN62SG79VPVA6ZCKTV3VVPCUO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/UIUtilities-CGAKX9ZUZQMQ4RSKU2JSBX28E.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/OpenGLES-6J52SA91XGMSCQ86SNU50WJAH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/OSLog-DLCFSPIY54IUCIMN2UC16YZHW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/QuickLookThumbnailing-7CE92DHVWSKHXM6MT7KXBK8NK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Symbols-3UFFCPPC9PO0MRY0R9US1VD1Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/UserNotifications-2MEMFR87DUCJQ51EM4FW1HFH5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/CoreData-CRU9BETGEUXZL66QKTIKZCZHH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/IOSurface-DPVZEFCKBWDVP14P3JNH3H4HU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Accessibility-8528B0YQFTRAWZKE7T9BBH6S0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Network-7SIKBM8N1M2DN1HP0WR31KAFG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/FileProvider-BTL8KBJN24RJWZFMS2P7O7XO1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Metal-1LO0KATPB5U9HXYI12ZTSTZZI.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/DataDetection-7I08U9G4N49JK4W0TTDQLLTCP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/CoreVideo-B6M8ALP3V98UXU0YEZRPPU6GH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/CoreImage-D88NDKUWRBUO0ZRVVQF86ER63.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/QuartzCore-71MA1N9QTH7Z3VCQP4OTR9X8Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/SwiftUICore-5TKRI7D8F9FWS8R934VFY9LWU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/UIKit-ZE62DUHDPPPCB106IGZ1DEUL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/ExtensionKit-58GHT5LRSSCISNM4WHQLRZZHG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/PDFKit-2RS41YXGTVMLGL3FE7P0IWUCB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/SwiftUI-H537CXIVOUNDZGLAXU0SV87.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/WebKit-E0XX5NFV18DPPRIVR44QZTU6G.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/QuickLook-E2PFZFPXZMKZ7S4DUWUTKY56V.pcm
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ Lunera (in target 'Lunera' from project 'Lunera')
+
+EmitSwiftModule normal x86_64 (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ Address.swift,\ Bar.swift,\ Blocker.swift,\ Browser.swift,\ Crown.swift,\ Demo.swift,\ Downloads.swift,\ Dusk.swift,\ Glass.swift /Users/runner/work/_temp/ios/Lunera/Address.swift /Users/runner/work/_temp/ios/Lunera/Bar.swift /Users/runner/work/_temp/ios/Lunera/Blocker.swift /Users/runner/work/_temp/ios/Lunera/Browser.swift /Users/runner/work/_temp/ios/Lunera/Crown.swift /Users/runner/work/_temp/ios/Lunera/Demo.swift /Users/runner/work/_temp/ios/Lunera/Downloads.swift /Users/runner/work/_temp/ios/Lunera/Dusk.swift /Users/runner/work/_temp/ios/Lunera/Glass.swift (in target 'Lunera' from project 'Lunera')
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Address.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Bar.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Blocker.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Browser.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Crown.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Demo.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Downloads.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Dusk.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Glass.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ Icon.swift,\ IconData.swift,\ Keys.swift,\ LibraryScreen.swift,\ LuneraApp.swift,\ MacRoot.swift,\ Marks.swift,\ MenuSheet.swift,\ News.swift /Users/runner/work/_temp/ios/Lunera/Icon.swift /Users/runner/work/_temp/ios/Lunera/IconData.swift /Users/runner/work/_temp/ios/Lunera/Keys.swift /Users/runner/work/_temp/ios/Lunera/LibraryScreen.swift /Users/runner/work/_temp/ios/Lunera/LuneraApp.swift /Users/runner/work/_temp/ios/Lunera/MacRoot.swift /Users/runner/work/_temp/ios/Lunera/Marks.swift /Users/runner/work/_temp/ios/Lunera/MenuSheet.swift /Users/runner/work/_temp/ios/Lunera/News.swift (in target 'Lunera' from project 'Lunera')
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Icon.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/IconData.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Keys.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/LibraryScreen.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/LuneraApp.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/MacRoot.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Marks.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/MenuSheet.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/News.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ Shots.swift,\ SiteIcons.swift,\ SitePanel.swift,\ Store.swift,\ Tab.swift,\ TabsScreen.swift,\ Tips.swift,\ Words.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/_temp/ios/Lunera/Shots.swift /Users/runner/work/_temp/ios/Lunera/SiteIcons.swift /Users/runner/work/_temp/ios/Lunera/SitePanel.swift /Users/runner/work/_temp/ios/Lunera/Store.swift /Users/runner/work/_temp/ios/Lunera/Tab.swift /Users/runner/work/_temp/ios/Lunera/TabsScreen.swift /Users/runner/work/_temp/ios/Lunera/Tips.swift /Users/runner/work/_temp/ios/Lunera/Words.swift /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Lunera' from project 'Lunera')
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Shots.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/SiteIcons.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/SitePanel.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Store.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Tab.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/TabsScreen.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Tips.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Words.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ Pad.swift,\ Palette.swift,\ Parts.swift,\ PatternData.swift,\ Previews.swift,\ RootView.swift,\ Safety.swift,\ Settings.swift,\ SettingsScreen.swift /Users/runner/work/_temp/ios/Lunera/Pad.swift /Users/runner/work/_temp/ios/Lunera/Palette.swift /Users/runner/work/_temp/ios/Lunera/Parts.swift /Users/runner/work/_temp/ios/Lunera/PatternData.swift /Users/runner/work/_temp/ios/Lunera/Previews.swift /Users/runner/work/_temp/ios/Lunera/RootView.swift /Users/runner/work/_temp/ios/Lunera/Safety.swift /Users/runner/work/_temp/ios/Lunera/Settings.swift /Users/runner/work/_temp/ios/Lunera/SettingsScreen.swift (in target 'Lunera' from project 'Lunera')
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Pad.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Palette.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+/Users/runner/work/_temp/ios/Lunera/Palette.swift:176:50: warning: main actor-isolated static property 'ownStart' can not be referenced from a nonisolated autoclosure; this is an error in the Swift 6 language mode
+    own = all.first ?? RGBA(hex: UInt32(Settings.ownStart))
+                                                 ^
+/Users/runner/work/_temp/ios/Lunera/Settings.swift:118:14: note: static property declared here
+  static let ownStart = 0x3F6E8C, ownLimit = 4
+             ^
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Parts.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/PatternData.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Previews.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/RootView.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+/Users/runner/work/_temp/ios/Lunera/RootView.swift:904:26: warning: 'detectPatterns(for:completionHandler:)' was deprecated in iOS 15.0
+    UIPasteboard.general.detectPatterns(for: wanted) { result in
+                         ^
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Safety.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/Settings.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Lunera/SettingsScreen.swift (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for Lunera (in target 'Lunera' from project 'Lunera')
+
+SwiftDriver\ Compilation\ Requirements Lunera normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lunera -Onone @/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.4-simulator -g -module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/ios/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/ios/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-generated-files.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-project-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera-Swift.h -working-directory /Users/runner/work/_temp/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Icon.swift, IconData.swift, Keys.swift, LibraryScreen.swift, LuneraApp.swift, MacRoot.swift, Marks.swift, MenuSheet.swift, News.swift (in target 'Lunera' from project 'Lunera')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/Lunera-Swift.h /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera-Swift.h (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-swiftHeaderTool -arch x86_64 /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera-Swift.h -o /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/Lunera-Swift.h
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.swiftmodule (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.swiftmodule /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.swiftdoc (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.swiftdoc /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.abi.json (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.abi.json /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.swiftsourceinfo (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.swiftsourceinfo /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver LuneraUITests normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LuneraUITests -Onone @/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.4-simulator -g -module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/ios/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/ios/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-generated-files.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-project-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests-Swift.h -working-directory /Users/runner/work/_temp/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Shots.swift, SiteIcons.swift, SitePanel.swift, Store.swift, Tab.swift, TabsScreen.swift, Tips.swift, Words.swift, GeneratedAssetSymbols.swift (in target 'Lunera' from project 'Lunera')
+
+SwiftDriver LuneraTests normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LuneraTests -Onone @/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.4-simulator -g -module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/ios/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/ios/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-generated-files.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-project-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests-Swift.h -working-directory /Users/runner/work/_temp/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-DCMDKTQNEW2632CVJ9XW8ZB4A.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-7JPHNAAWFRKB5SAQJXSOALEST.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface x86_64 /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-3OENA48KCNC8E.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface x86_64 /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-3TREKWLKRW4FE.swiftmodule
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Address.swift, Bar.swift, Blocker.swift, Browser.swift, Crown.swift, Demo.swift, Downloads.swift, Dusk.swift, Glass.swift (in target 'Lunera' from project 'Lunera')
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ LuneraUITests (in target 'LuneraUITests' from project 'Lunera')
+
+EmitSwiftModule normal x86_64 (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ LuneraTests (in target 'LuneraTests' from project 'Lunera')
+
+EmitSwiftModule normal x86_64 (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ KurzTest.swift /Users/runner/work/_temp/ios/UITests/KurzTest.swift (in target 'LuneraUITests' from project 'Lunera')
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/UITests/KurzTest.swift (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ FilmTests.swift /Users/runner/work/_temp/ios/UITests/FilmTests.swift (in target 'LuneraUITests' from project 'Lunera')
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/UITests/FilmTests.swift (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for LuneraTests (in target 'LuneraTests' from project 'Lunera')
+
+SwiftDriver\ Compilation\ Requirements LuneraTests normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LuneraTests -Onone @/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.4-simulator -g -module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/ios/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/ios/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-generated-files.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-project-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests-Swift.h -working-directory /Users/runner/work/_temp/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for LuneraUITests (in target 'LuneraUITests' from project 'Lunera')
+
+SwiftDriver\ Compilation\ Requirements LuneraUITests normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LuneraUITests -Onone @/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.4-simulator -g -module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/ios/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/ios/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-generated-files.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-project-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests-Swift.h -working-directory /Users/runner/work/_temp/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/DerivedSources/LuneraTests-Swift.h /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests-Swift.h (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-swiftHeaderTool -arch x86_64 /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests-Swift.h -o /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/DerivedSources/LuneraTests-Swift.h
+
+SwiftMergeGeneratedHeaders /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/DerivedSources/LuneraUITests-Swift.h /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests-Swift.h (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-swiftHeaderTool -arch x86_64 /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests-Swift.h -o /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/DerivedSources/LuneraUITests-Swift.h
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.swiftmodule (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.swiftmodule /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.swiftdoc (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.swiftdoc /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.abi.json (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.abi.json /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.swiftsourceinfo (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.swiftsourceinfo /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraTests.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.swiftmodule (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.swiftmodule /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraTests.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraTests.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.swiftdoc (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.swiftdoc /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraTests.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraTests.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.abi.json (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.abi.json /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraTests.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraTests.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.swiftsourceinfo (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.swiftsourceinfo /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraTests.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal x86_64 Compiling\ AppTests.swift /Users/runner/work/_temp/ios/UITests/AppTests.swift (in target 'LuneraUITests' from project 'Lunera')
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/UITests/AppTests.swift (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftCompile normal x86_64 Compiling\ CoreTests.swift /Users/runner/work/_temp/ios/Tests/CoreTests.swift (in target 'LuneraTests' from project 'Lunera')
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Tests/CoreTests.swift (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling FilmTests.swift (in target 'LuneraUITests' from project 'Lunera')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling KurzTest.swift (in target 'LuneraUITests' from project 'Lunera')
+
+SwiftCompile normal x86_64 Compiling\ IconTests.swift /Users/runner/work/_temp/ios/Tests/IconTests.swift (in target 'LuneraTests' from project 'Lunera')
+
+SwiftCompile normal x86_64 /Users/runner/work/_temp/ios/Tests/IconTests.swift (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling IconTests.swift (in target 'LuneraTests' from project 'Lunera')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling AppTests.swift (in target 'LuneraUITests' from project 'Lunera')
+
+SwiftDriver\ Compilation LuneraUITests normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LuneraUITests -Onone @/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.4-simulator -g -module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/ios/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/ios/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-generated-files.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests-project-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests-Swift.h -working-directory /Users/runner/work/_temp/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling CoreTests.swift (in target 'LuneraTests' from project 'Lunera')
+
+SwiftDriver\ Compilation LuneraTests normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LuneraTests -Onone @/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.4-simulator -g -module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/ios/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/ios/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-generated-files.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests-project-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests-Swift.h -working-directory /Users/runner/work/_temp/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Pad.swift, Palette.swift, Parts.swift, PatternData.swift, Previews.swift, RootView.swift, Safety.swift, Settings.swift, SettingsScreen.swift (in target 'Lunera' from project 'Lunera')
+
+SwiftDriver\ Compilation Lunera normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lunera -Onone @/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.4-simulator -g -module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/ios/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/ios/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/ios/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-generated-files.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-project-headers.hmap -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera-Swift.h -working-directory /Users/runner/work/_temp/ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Lunera.debug.dylib normal (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.4-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.LinkFileList -install_name @rpath/Lunera.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.swiftmodule @/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Lunera.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-ExecutorLinkFileList-normal-x86_64.txt (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    construct-stub-executor-link-file-list /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Lunera.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'Lunera' from project 'Lunera')
+
+Ld /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Lunera normal (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.4-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Lunera.debug.dylib -o /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Lunera
+
+ExtractAppIntentsMetadata (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --module-name Lunera --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.4 --bundle-identifier lu.lunera.browser --output /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app --target-triple x86_64-apple-ios16.4-simulator --binary-file /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Lunera --dependency-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.SwiftFileList --metadata-file-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Objects-normal/x86_64/Lunera.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 13:58:54.010 appintentsmetadataprocessor[10639:34770] Starting appintentsmetadataprocessor export
+2026-12-25 13:58:54.056 appintentsmetadataprocessor[10639:34770] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Lunera.debug.dylib --scan-folder /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks --scan-folder /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns --scan-folder /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/SystemExtensions --scan-folder /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Extensions --platform iphonesimulator --toolchain /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Info.plist --temp-dir-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/ssu --bundle-id lu.lunera.browser --product-path /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app --extracted-metadata-path /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/Lunera.build/Lunera.DependencyMetadataFileList --source-file /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Info.plist --archive-ssu-assets
+2026-12-25 13:58:54.490 appintentsnltrainingprocessor[10646:34802] Parsing options for appintentsnltrainingprocessor
+2026-12-25 13:58:54.495 appintentsnltrainingprocessor[10646:34802] Starting AppIntents SSU YAML Generation
+2026-12-25 13:58:54.496 appintentsnltrainingprocessor[10646:34802] No AppShortcuts found - Skipping.
+
+ProcessInfoPlistFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/Info.plist /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/empty-LuneraTests.plist (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-infoPlistUtility /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/empty-LuneraTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/Info.plist
+
+Ld /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/LuneraTests normal (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.4-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Lunera -Xlinker -object_path_lto -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.swiftmodule @/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/Lunera.debug.dylib -o /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/LuneraTests
+
+ExtractAppIntentsMetadata (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --module-name LuneraTests --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.4 --bundle-identifier lu.lunera.browser.tests --output /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest --target-triple x86_64-apple-ios16.4-simulator --binary-file /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/LuneraTests --dependency-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.SwiftFileList --metadata-file-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/Objects-normal/x86_64/LuneraTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 13:58:55.881 appintentsmetadataprocessor[10686:34931] Starting appintentsmetadataprocessor export
+2026-12-25 13:58:55.885 appintentsmetadataprocessor[10686:34931] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/LuneraTests --scan-folder /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/Frameworks --scan-folder /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/PlugIns --scan-folder /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/SystemExtensions --scan-folder /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/Extensions --platform iphonesimulator --toolchain /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/Info.plist --temp-dir-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/ssu --bundle-id lu.lunera.browser.tests --product-path /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest --extracted-metadata-path /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraTests.build/LuneraTests.DependencyMetadataFileList --source-file /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest/Info.plist --archive-ssu-assets
+2026-12-25 13:58:55.921 appintentsnltrainingprocessor[10693:34944] Parsing options for appintentsnltrainingprocessor
+2026-12-25 13:58:55.922 appintentsnltrainingprocessor[10693:34944] Starting AppIntents SSU YAML Generation
+2026-12-25 13:58:55.922 appintentsnltrainingprocessor[10693:34944] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest
+
+Touch /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest (in target 'LuneraTests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /usr/bin/touch -c /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app/PlugIns/LuneraTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app
+
+Validate /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-validationUtility /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app (in target 'Lunera' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /usr/bin/touch -c /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/Lunera.app
+
+ProcessInfoPlistFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/Info.plist /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/empty-LuneraUITests.plist (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-infoPlistUtility /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/empty-LuneraUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/Info.plist
+
+Ld /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/LuneraUITests normal (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.4-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.swiftmodule @/Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/LuneraUITests
+
+ExtractAppIntentsMetadata (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --module-name LuneraUITests --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.4 --bundle-identifier lu.lunera.browser.uitests --output /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest --target-triple x86_64-apple-ios16.4-simulator --binary-file /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/LuneraUITests --dependency-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.SwiftFileList --metadata-file-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/Objects-normal/x86_64/LuneraUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 13:58:57.030 appintentsmetadataprocessor[10720:35022] Starting appintentsmetadataprocessor export
+2026-12-25 13:58:57.033 appintentsmetadataprocessor[10720:35022] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/LuneraUITests --scan-folder /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/Frameworks --scan-folder /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/PlugIns --scan-folder /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/Extensions --platform iphonesimulator --toolchain /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/ssu --bundle-id lu.lunera.browser.uitests --product-path /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest --extracted-metadata-path /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/ios/dd/Build/Intermediates.noindex/Lunera.build/Debug-iphonesimulator/LuneraUITests.build/LuneraUITests.DependencyMetadataFileList --source-file /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/Info.plist --archive-ssu-assets
+2026-12-25 13:58:57.097 appintentsnltrainingprocessor[10722:35028] Parsing options for appintentsnltrainingprocessor
+2026-12-25 13:58:57.098 appintentsnltrainingprocessor[10722:35028] Starting AppIntents SSU YAML Generation
+2026-12-25 13:58:57.098 appintentsnltrainingprocessor[10722:35028] No AppShortcuts found - Skipping.
+
+CopyAndPreserveArchs /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/LuneraUITests-Runner (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/LuneraUITests-Runner -extract x86_64
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app
+
+MkDir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /bin/mkdir -p /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app
+
+CopyPlistFile /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME LuneraUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER lu.lunera.browser.uitests.xctrunner --macro-expansion TESTPRODUCTNAME LuneraUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER lu.lunera.browser.uitests --copy-value UIDeviceFamily /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest/Info.plist --outdir /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest
+
+Touch /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest (in target 'LuneraUITests' from project 'Lunera')
+    cd /Users/runner/work/_temp/ios
+    /usr/bin/touch -c /Users/runner/work/_temp/ios/dd/Build/Products/Debug-iphonesimulator/LuneraUITests-Runner.app/PlugIns/LuneraUITests.xctest
+
+** TEST BUILD SUCCEEDED **
+

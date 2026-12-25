@@ -1,0 +1,251 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination id=1802F89D-72D3-4228-AA28-914D38C04064 -derivedDataPath dd -parallel-testing-enabled NO "-only-testing:LuneraUITests/KurzTest/testSechsAuswahl" CODE_SIGNING_ALLOWED=NO test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+2026-12-25 14:24:13.344252+0000 LuneraUITests-Runner[35674:109613] [Default] Running tests...
+2026-12-25 14:24:13.445477+0000 LuneraUITests-Runner[35674:109613] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+2026-12-25 14:24:13.453737+0000 LuneraUITests-Runner[35674:110002] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-25 14:24:13.495976+0000 LuneraUITests-Runner[35674:110002] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 14:24:29.686.
+Test Suite 'LuneraUITests.xctest' started at 2026-12-25 14:24:29.687.
+Test Suite 'KurzTest' started at 2026-12-25 14:24:29.688.
+Test Case '-[LuneraUITests.KurzTest testSechsAuswahl]' started.
+    t =     0.00s Start Test at 2026-12-25 14:24:29.692
+    t =     1.27s Set Up
+    t =     1.30s Open lu.lunera.browser
+    t =     1.30s     Launch lu.lunera.browser
+2026-12-25 14:24:31.798 xcodebuild[34454:105977] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 14:24:31.798 xcodebuild[34454:105977] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    11.95s         Setting up automation session
+    t =    18.99s         Wait for lu.lunera.browser to idle
+Ladezeit: 23 s App gestartet
+    t =    25.24s Waiting 20.0s for "tabs" Button to exist
+    t =    26.28s     Checking `Expect predicate `existsNoRetry == 1` for object "tabs" Button`
+    t =    26.28s         Checking existence of `"tabs" Button`
+    t =    26.55s Tap "tabs" Button
+    t =    26.55s     Wait for lu.lunera.browser to idle
+    t =    26.59s     Find the "tabs" Button
+    t =    26.85s     Check for interrupting elements affecting "tabs" Button
+    t =    27.08s         Wait for com.apple.springboard to idle
+    t =    27.37s     Synthesize event
+    t =    27.96s     Wait for lu.lunera.browser to idle
+    t =    29.39s Get all elements bound by index for: Elements matching predicate '"seitenleiste" IN identifiers'
+    t =    29.82s Checking existence of `"seitenleiste" Button`
+    t =    30.60s Checking existence of `"seitenleiste" Button`
+    t =    31.00s Find the "seitenleiste" Button
+    t =    31.35s Find the "seitenleiste" Button
+    t =    31.61s Find the "seitenleiste" Button
+    t =    32.01s Find the "seitenleiste" Button
+    t =    32.23s Find the "seitenleiste" Button
+Ladezeit: 31 s seitenleiste: (186.0, 35.0, 44.0, 44.0) (18.0, 47.0, 44.0, 44.0)
+Ladezeit: 31 s Bild auswahl-tabs-hell
+    t =    34.08s Find the "seitenleiste" Button
+Ladezeit: 32 s Finger auf seitenleiste
+    t =    34.25s Tap "seitenleiste" Button[0.50, 0.50]
+    t =    34.25s     Wait for lu.lunera.browser to idle
+    t =    34.26s     Find the "seitenleiste" Button
+    t =    34.44s     Check for interrupting elements affecting "seitenleiste" Button
+    t =    34.60s         Wait for com.apple.springboard to idle
+    t =    34.72s     Synthesize event
+    t =    34.73s         Find the "seitenleiste" Button
+    t =    34.97s         Find the "seitenleiste" Button
+    t =    35.23s         Find the "seitenleiste" Button
+    t =    35.83s     Wait for lu.lunera.browser to idle
+    t =    35.96s Waiting 20.0s for "tabs" Button to exist
+    t =    36.97s     Checking `Expect predicate `existsNoRetry == 1` for object "tabs" Button`
+    t =    36.97s         Checking existence of `"tabs" Button`
+Ladezeit: 36 s Bild auswahl-zu-hell
+    t =    38.69s Waiting 20.0s for "menue" Button to exist
+    t =    39.69s     Checking `Expect predicate `existsNoRetry == 1` for object "menue" Button`
+    t =    39.70s         Checking existence of `"menue" Button`
+    t =    39.80s Find the "menue" Button
+Ladezeit: 38 s Finger auf menue
+    t =    39.88s Tap "menue" Button[0.50, 0.50]
+    t =    39.88s     Wait for lu.lunera.browser to idle
+    t =    39.89s     Find the "menue" Button
+    t =    40.08s     Check for interrupting elements affecting "menue" Button
+    t =    40.17s         Wait for com.apple.springboard to idle
+    t =    40.29s     Synthesize event
+    t =    40.29s         Find the "menue" Button
+    t =    40.51s         Find the "menue" Button
+    t =    40.65s         Find the "menue" Button
+    t =    41.19s     Wait for lu.lunera.browser to idle
+    t =    42.35s Waiting 12.0s for Button (First Match) to exist
+    t =    43.42s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    43.42s         Checking existence of `Button (First Match)`
+Ladezeit: 43 s Auswahl, Finger 208 57 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: 43 s Auswahl, Finger 40 69 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: 43 s Auswahl, Finger 656 57 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: 43 s Auswahl, Menue angetippt, vorher zu, Liste zu
+    t =    45.01s Waiting 20.0s for Button (First Match) to exist
+    t =    46.04s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    46.04s         Checking existence of `Button (First Match)`
+    t =    46.80s Tap Button (First Match)
+    t =    46.80s     Wait for lu.lunera.browser to idle
+    t =    46.81s     Find the Button (First Match)
+    t =    47.91s     Check for interrupting elements affecting "m-einstellungen" Button
+    t =    48.12s         Wait for com.apple.springboard to idle
+    t =    48.21s     Synthesize event
+    t =    48.62s     Wait for lu.lunera.browser to idle
+    t =    49.10s Waiting 20.0s for "Automatisch" Button to exist
+    t =    50.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Automatisch" Button`
+    t =    50.14s         Checking existence of `"Automatisch" Button`
+Ladezeit: 53 s Bild auswahl-oben-hell
+    t =    56.03s Checking existence of `"Seitenleiste" Button`
+    t =    56.37s Find the "Seitenleiste" Button
+    t =    56.73s Swipe up Target Application 'lu.lunera.browser'
+    t =    56.73s     Wait for lu.lunera.browser to idle
+    t =    56.74s     Find the Target Application 'lu.lunera.browser'
+    t =    57.02s     Check for interrupting elements affecting "Lunera" Application
+    t =    57.37s         Wait for com.apple.springboard to idle
+    t =    57.49s     Synthesize event
+    t =    58.05s     Wait for lu.lunera.browser to idle
+    t =    60.46s Checking existence of `"Seitenleiste" Button`
+    t =    60.84s Find the "Seitenleiste" Button
+    t =    61.68s Checking existence of `"Seitenleiste" Button`
+    t =    62.12s Find the "Seitenleiste" Button
+    t =    62.58s Checking existence of `"Seitenleiste" Button`
+    t =    62.91s Find the "Seitenleiste" Button
+    t =    63.38s Checking existence of `"Seitenleiste" Button`
+    t =    63.79s Find the "Seitenleiste" Button
+    t =    64.20s Checking existence of `"Seitenleiste" Button`
+    t =    64.66s Find the "Seitenleiste" Button
+    t =    65.14s Checking existence of `"Seitenleiste" Button`
+    t =    65.46s Find the "Seitenleiste" Button
+    t =    65.88s Checking existence of `"Seitenleiste" Button`
+    t =    66.25s Find the "Seitenleiste" Button
+    t =    66.75s Waiting 20.0s for "Seitenleiste" Button to exist
+    t =    67.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Seitenleiste" Button`
+    t =    67.76s         Checking existence of `"Seitenleiste" Button`
+Ladezeit: 67 s Bild auswahl-leiste-hell
+    t =    69.47s Find the "Seitenleiste" Button
+    t =    69.68s Terminate lu.lunera.browser:36491
+    t =    70.69s Open lu.lunera.browser
+    t =    70.70s     Launch lu.lunera.browser
+2026-12-25 14:25:40.999 xcodebuild[34454:105977] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 14:25:41.012 xcodebuild[34454:105977] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    73.96s         Setting up automation session
+    t =    78.03s         Wait for lu.lunera.browser to idle
+Ladezeit: 81 s App gestartet
+    t =    82.39s Waiting 20.0s for "tabs" Button to exist
+    t =    83.40s     Checking `Expect predicate `existsNoRetry == 1` for object "tabs" Button`
+    t =    83.40s         Checking existence of `"tabs" Button`
+    t =    83.73s Tap "tabs" Button
+    t =    83.73s     Wait for lu.lunera.browser to idle
+    t =    83.84s     Find the "tabs" Button
+    t =    84.11s     Check for interrupting elements affecting "tabs" Button
+    t =    84.25s         Wait for com.apple.springboard to idle
+    t =    84.36s     Synthesize event
+    t =    84.71s     Wait for lu.lunera.browser to idle
+    t =    85.43s Get all elements bound by index for: Elements matching predicate '"seitenleiste" IN identifiers'
+    t =    85.70s Checking existence of `"seitenleiste" Button`
+    t =    85.98s Checking existence of `"seitenleiste" Button`
+    t =    86.27s Find the "seitenleiste" Button
+    t =    86.69s Find the "seitenleiste" Button
+    t =    87.22s Find the "seitenleiste" Button
+    t =    87.39s Find the "seitenleiste" Button
+    t =    87.53s Find the "seitenleiste" Button
+Ladezeit: 86 s seitenleiste: (186.0, 35.0, 44.0, 44.0) (18.0, 47.0, 44.0, 44.0)
+Ladezeit: 87 s Bild auswahl-tabs-dunkel
+    t =    89.56s Find the "seitenleiste" Button
+Ladezeit: 88 s Finger auf seitenleiste
+    t =    89.85s Tap "seitenleiste" Button[0.50, 0.50]
+    t =    89.85s     Wait for lu.lunera.browser to idle
+    t =    89.87s     Find the "seitenleiste" Button
+    t =    90.25s     Check for interrupting elements affecting "seitenleiste" Button
+    t =    90.57s         Wait for com.apple.springboard to idle
+    t =    90.73s     Synthesize event
+    t =    90.73s         Find the "seitenleiste" Button
+    t =    90.98s         Find the "seitenleiste" Button
+    t =    91.26s         Find the "seitenleiste" Button
+    t =    91.75s     Wait for lu.lunera.browser to idle
+    t =    91.77s Waiting 20.0s for "tabs" Button to exist
+    t =    92.77s     Checking `Expect predicate `existsNoRetry == 1` for object "tabs" Button`
+    t =    92.77s         Checking existence of `"tabs" Button`
+Ladezeit: 92 s Bild auswahl-zu-dunkel
+    t =    95.15s Waiting 20.0s for "menue" Button to exist
+    t =    96.16s     Checking `Expect predicate `existsNoRetry == 1` for object "menue" Button`
+    t =    96.16s         Checking existence of `"menue" Button`
+    t =    96.26s Find the "menue" Button
+Ladezeit: 95 s Finger auf menue
+    t =    96.49s Tap "menue" Button[0.50, 0.50]
+    t =    96.49s     Wait for lu.lunera.browser to idle
+    t =    96.50s     Find the "menue" Button
+    t =    96.65s     Check for interrupting elements affecting "menue" Button
+    t =    96.84s         Wait for com.apple.springboard to idle
+    t =    96.96s     Synthesize event
+    t =    96.97s         Find the "menue" Button
+    t =    97.12s         Find the "menue" Button
+    t =    97.23s         Find the "menue" Button
+    t =    97.81s     Wait for lu.lunera.browser to idle
+    t =    98.40s Waiting 12.0s for Button (First Match) to exist
+    t =    99.43s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    99.44s         Checking existence of `Button (First Match)`
+Ladezeit: 99 s Auswahl, Finger 208 57 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: 99 s Auswahl, Finger 40 69 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: 99 s Auswahl, Finger 656 57 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: 99 s Auswahl, Menue angetippt, vorher zu, Liste zu
+    t =   101.04s Waiting 20.0s for Button (First Match) to exist
+    t =   102.06s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   102.06s         Checking existence of `Button (First Match)`
+    t =   102.68s Tap Button (First Match)
+    t =   102.68s     Wait for lu.lunera.browser to idle
+    t =   102.69s     Find the Button (First Match)
+    t =   103.39s     Check for interrupting elements affecting "m-einstellungen" Button
+    t =   103.53s         Wait for com.apple.springboard to idle
+    t =   103.64s     Synthesize event
+    t =   104.00s     Wait for lu.lunera.browser to idle
+    t =   104.41s Waiting 20.0s for "Automatisch" Button to exist
+    t =   105.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Automatisch" Button`
+    t =   105.42s         Checking existence of `"Automatisch" Button`
+Ladezeit: 107 s Bild auswahl-oben-dunkel
+    t =   110.52s Checking existence of `"Seitenleiste" Button`
+    t =   110.87s Find the "Seitenleiste" Button
+    t =   111.31s Swipe up Target Application 'lu.lunera.browser'
+    t =   111.31s     Wait for lu.lunera.browser to idle
+    t =   111.33s     Find the Target Application 'lu.lunera.browser'
+    t =   111.63s     Check for interrupting elements affecting "Lunera" Application
+    t =   112.12s         Wait for com.apple.springboard to idle
+    t =   112.26s     Synthesize event
+    t =   112.79s     Wait for lu.lunera.browser to idle
+    t =   115.32s Checking existence of `"Seitenleiste" Button`
+    t =   115.67s Find the "Seitenleiste" Button
+    t =   116.62s Checking existence of `"Seitenleiste" Button`
+    t =   116.93s Find the "Seitenleiste" Button
+    t =   117.33s Checking existence of `"Seitenleiste" Button`
+    t =   117.61s Find the "Seitenleiste" Button
+    t =   118.01s Checking existence of `"Seitenleiste" Button`
+    t =   118.39s Find the "Seitenleiste" Button
+    t =   118.82s Checking existence of `"Seitenleiste" Button`
+    t =   119.19s Find the "Seitenleiste" Button
+    t =   119.69s Checking existence of `"Seitenleiste" Button`
+    t =   119.96s Find the "Seitenleiste" Button
+    t =   120.38s Checking existence of `"Seitenleiste" Button`
+    t =   120.79s Find the "Seitenleiste" Button
+    t =   121.41s Waiting 20.0s for "Seitenleiste" Button to exist
+    t =   122.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Seitenleiste" Button`
+    t =   122.42s         Checking existence of `"Seitenleiste" Button`
+Ladezeit: 122 s Bild auswahl-leiste-dunkel
+    t =   124.64s Find the "Seitenleiste" Button
+    t =   124.93s Terminate lu.lunera.browser:38370
+    t =   126.02s Tear Down
+Test Case '-[LuneraUITests.KurzTest testSechsAuswahl]' passed (129.189 seconds).
+Test Suite 'KurzTest' passed at 2026-12-25 14:26:38.880.
+	 Executed 1 test, with 0 failures (0 unexpected) in 129.189 (129.193) seconds
+Test Suite 'LuneraUITests.xctest' passed at 2026-12-25 14:26:38.882.
+	 Executed 1 test, with 0 failures (0 unexpected) in 129.189 (129.195) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 14:26:38.883.
+	 Executed 1 test, with 0 failures (0 unexpected) in 129.189 (129.197) seconds
+2026-12-25 14:26:39.549 xcodebuild[34454:105977] [MT] IDETestOperationsObserverDebug: 178.333 elapsed -- Testing started completed.
+2026-12-25 14:26:39.549 xcodebuild[34454:105977] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 14:26:39.549 xcodebuild[34454:105977] [MT] IDETestOperationsObserverDebug: 178.333 sec, +178.333 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/ios/dd/Logs/Test/Test-Lunera-2026.12.25_14-23-38-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

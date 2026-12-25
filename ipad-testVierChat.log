@@ -1,0 +1,133 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination id=1802F89D-72D3-4228-AA28-914D38C04064 -derivedDataPath dd -parallel-testing-enabled NO "-only-testing:LuneraUITests/KurzTest/testVierChat" CODE_SIGNING_ALLOWED=NO test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+2026-12-25 14:08:29.940808+0000 LuneraUITests-Runner[19394:61696] [Default] Running tests...
+2026-12-25 14:08:30.078124+0000 LuneraUITests-Runner[19394:61696] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 14:08:49.341.
+Test Suite 'LuneraUITests.xctest' started at 2026-12-25 14:08:49.343.
+Test Suite 'KurzTest' started at 2026-12-25 14:08:49.344.
+Test Case '-[LuneraUITests.KurzTest testVierChat]' started.
+    t =     0.00s Start Test at 2026-12-25 14:08:49.349
+    t =     1.04s Set Up
+2026-12-25 14:09:13.252 xcodebuild[15464:51801] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 14:09:13.253 xcodebuild[15464:51801] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.07s Open lu.lunera.browser
+    t =     1.07s     Launch lu.lunera.browser
+    t =    53.28s         Setting up automation session
+    t =    57.98s         Wait for lu.lunera.browser to idle
+Ladezeit: 68 s App gestartet
+    t =    69.83s Waiting 20.0s for "adressfeld" Button to exist
+    t =    70.85s     Checking `Expect predicate `existsNoRetry == 1` for object "adressfeld" Button`
+    t =    70.87s         Checking existence of `"adressfeld" Button`
+    t =    76.33s Tap "adressfeld" Button
+    t =    76.33s     Wait for lu.lunera.browser to idle
+    t =    76.46s     Find the "adressfeld" Button
+    t =    81.21s     Check for interrupting elements affecting "adressfeld" Button
+    t =    82.77s         Wait for com.apple.springboard to idle
+    t =    83.09s     Synthesize event
+    t =    84.11s     Wait for lu.lunera.browser to idle
+    t =   119.79s Waiting 20.0s for "adresse" TextField to exist
+    t =   120.83s     Checking `Expect predicate `existsNoRetry == 1` for object "adresse" TextField`
+    t =   120.83s         Checking existence of `"adresse" TextField`
+    t =   133.62s Checking existence of `"leeren" Button`
+    t =   135.62s Type 'localhost:8080/cha...' into "adresse" TextField
+    t =   135.63s     Wait for lu.lunera.browser to idle
+    t =   135.85s     Find the "adresse" TextField
+    t =   136.63s     Check for interrupting elements affecting "adresse" TextField
+    t =   138.61s         Wait for com.apple.springboard to idle
+    t =   138.78s     Synthesize event
+    t =   140.38s     Wait for lu.lunera.browser to idle
+    t =   154.40s Waiting 60.0s for StaticText (First Match) to exist
+    t =   155.41s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   155.42s         Checking existence of `StaticText (First Match)`
+    t =   169.40s         Capturing element debug description
+    t =   170.42s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   170.43s         Checking existence of `StaticText (First Match)`
+Ladezeit: 172 s Seite /chatfeld geladen
+    t =   173.54s Waiting 20.0s for TextView (First Match) to exist
+    t =   174.61s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =   174.62s         Checking existence of `TextView (First Match)`
+    t =   175.41s Waiting 20.0s for "adressfeld" Button to exist
+    t =   176.44s     Checking `Expect predicate `existsNoRetry == 1` for object "adressfeld" Button`
+    t =   176.44s         Checking existence of `"adressfeld" Button`
+    t =   176.58s Find the "adressfeld" Button
+    t =   176.73s Find the Window (First Match)
+    t =   177.32s Find the TextView (First Match)
+    t =   178.24s Find the "Nachricht" TextView
+    t =   179.62s Find the "Nachricht" TextView
+    t =   180.47s Find the "Nachricht" TextView
+    t =   181.30s Find the "Nachricht" TextView
+Ladezeit: 180 s Feld steht bei (28.0, 1032.0, 764.0, 52.0)
+    t =   181.59s Find the StaticText (First Match)
+    t =   181.91s Tap "Nachricht" TextView
+    t =   181.91s     Wait for lu.lunera.browser to idle
+    t =   181.93s     Find the "Nachricht" TextView
+    t =   182.21s     Check for interrupting elements affecting "Nachricht" TextView
+    t =   182.35s         Wait for com.apple.springboard to idle
+    t =   182.47s     Synthesize event
+    t =   193.15s     Wait for lu.lunera.browser to idle
+    t =   208.46s Waiting 8.0s for Keyboard (First Match) to exist
+    t =   209.50s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =   209.50s         Checking existence of `Keyboard (First Match)`
+    t =   212.28s Type 'Hallo' into "Nachricht" TextView
+    t =   212.28s     Wait for lu.lunera.browser to idle
+    t =   212.31s     Find the "Nachricht" TextView
+    t =   215.49s     Check for interrupting elements affecting "Nachricht" TextView
+    t =   215.86s         Wait for com.apple.springboard to idle
+    t =   216.07s     Synthesize event
+    t =   216.38s     Wait for lu.lunera.browser to idle
+    t =   216.73s Find the "Nachricht" TextView
+    t =   219.69s Find the "Nachricht" TextView
+    t =   222.03s Find the "Nachricht" TextView
+    t =   226.85s Find the "Nachricht" TextView
+    t =   233.13s Find the "Nachricht" TextView
+    t =   235.86s Find the "Nachricht" TextView
+    t =   237.10s Find the "Nachricht" TextView
+    t =   238.21s Find the "Nachricht" TextView
+    t =   239.48s Find the "Nachricht" TextView
+    t =   240.24s Find the Keyboard (First Match)
+    t =   240.39s Find the Keyboard at {{0.0, 898.0}, {820.0, 279.0}}
+Ladezeit: chat-tastatur, Feld (28.0, 715.0, 764.0, 52.0), Tasten ab 898.0, Tastatur ab 843.0, Verlauf 767 767 767 767 767 767 767 767
+Ladezeit: chat-tastatur, Finger 454 57 auf _UIHostingView<ModifiedContent<AnyView, RootModifier>>
+Ladezeit: chat-tastatur, Finger 410 1058 auf UIView
+Ladezeit: chat-tastatur, Seite 1002 0 0 1098 1098
+Ladezeit: chat-tastatur, Feld 1100, Tastatur 811, fehlt 297, Stand -50, Ende -30, Kante 843
+Ladezeit: chat-tastatur, Seite 685 -317 317 761 761
+Ladezeit: chat-tastatur, Feld 783, Tastatur 811, fehlt -20, Stand 267, Ende 267, Kante 843
+Ladezeit: chat-tastatur, Seite 685 -317 317 761 761
+Ladezeit: chat-tastatur, Feld 783, Tastatur 811, fehlt -20, Stand 267, Ende 267, Kante 843
+Ladezeit: chat-tastatur, Seite 685 -317 317 761 761
+Ladezeit: chat-tastatur, Feld 783, Tastatur 811, fehlt -20, Stand 267, Ende 267, Kante 843
+Ladezeit: chat-tastatur, Seite 685 -317 317 761 761
+Ladezeit: chat-tastatur, Feld 783, Tastatur 811, fehlt -20, Stand 267, Ende 267, Kante 843
+Ladezeit: 240 s Bild chat-tastatur
+Ladezeit: chat-tastatur, FREI
+    t =   245.20s Find the "Nachricht" TextView
+    t =   246.63s Waiting 20.0s for "Senden" Button to exist
+    t =   247.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Senden" Button`
+    t =   247.65s         Checking existence of `"Senden" Button`
+    t =   247.86s Find the "Senden" Button
+Ladezeit: chat-tastatur, Senden (28.0, 775.0, 94.0, 40.0)
+    t =   248.30s Checking existence of `StaticText (First Match)`
+    t =   249.34s Tear Down
+Test Case '-[LuneraUITests.KurzTest testVierChat]' passed (251.543 seconds).
+Test Suite 'KurzTest' passed at 2026-12-25 14:13:00.908.
+	 Executed 1 test, with 0 failures (0 unexpected) in 251.543 (251.564) seconds
+Test Suite 'LuneraUITests.xctest' passed at 2026-12-25 14:13:00.911.
+	 Executed 1 test, with 0 failures (0 unexpected) in 251.543 (251.567) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 14:13:00.912.
+	 Executed 1 test, with 0 failures (0 unexpected) in 251.543 (251.571) seconds
+2026-12-25 14:13:04.347 xcodebuild[15464:51801] [MT] IDETestOperationsObserverDebug: 365.408 elapsed -- Testing started completed.
+2026-12-25 14:13:04.348 xcodebuild[15464:51801] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2026-12-25 14:13:04.348 xcodebuild[15464:51801] [MT] IDETestOperationsObserverDebug: 365.408 sec, +365.407 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/ios/dd/Logs/Test/Test-Lunera-2026.12.25_14-06-52-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
