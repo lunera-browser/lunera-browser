@@ -1,0 +1,197 @@
+DMG geprueft: d762eea998b0dd2b94f29a2490a886971727cadeff69e9942fb90fdf983e69f1, erwartet: d762eea998b0dd2b94f29a2490a886971727cadeff69e9942fb90fdf983e69f1
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-25 06:34:35.652 system_profiler[2301:12453] Device PreExisted [00000001000002ef] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 06:34:53 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 06:34:53 Datei ==
+-rw-r--r--  1 runner  staff  150677801 Dec 25 06:33 /Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg
+d762eea998b0dd2b94f29a2490a886971727cadeff69e9942fb90fdf983e69f1  /Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg
+verified   CRC32 $33E5704D
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27816888092185627
+Format: ULMO
+
+== 06:35:10 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 06:35:30 Einfuehrung ueberall anfassbar ==
+OK     eigenes kleines Fenster {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 4, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+OK     Ziehen erlaubt 
+OK     Ziehen: Schritt 1, Ueberschrift h1. bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 1, linker Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 1, unterer Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 1, Knopf Weiter button.btn btn-primary bewegt [0, 0], soll stehen
+OK     Schritt 1 steht noch {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 300, 'y': 200, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+OK     Ziehen: Schritt 2, Ueberschrift h2. bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 2, linker Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 2, unterer Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 2, Knopf Weiter button.btn btn-primary bewegt [0, 0], soll stehen
+OK     Ziehen: Schritt 2, Auswahl i. bewegt [0, 0], soll stehen
+OK     Schritt 2 steht noch {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 300, 'y': 200, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 1}
+OK     Ziehen: Schritt 3, Ueberschrift h2. bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 3, linker Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 3, unterer Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 3, Knopf Weiter button.btn btn-primary bewegt [0, 0], soll stehen
+OK     Ziehen: Schritt 3, Auswahl span.wl-illu vertical mac bewegt [0, 0], soll stehen
+OK     Schritt 3 steht noch {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 300, 'y': 200, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 2}
+OK     Ziehen: Schritt 4, Ueberschrift h2. bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 4, linker Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 4, unterer Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 4, Knopf Weiter button.btn btn-primary bewegt [0, 0], soll stehen
+OK     Schritt 4 steht noch {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 300, 'y': 200, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 3}
+OK     Ziehen: Schritt 5, Ueberschrift h2. bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 5, linker Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 5, unterer Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 5, Knopf Weiter button.btn btn-primary bewegt [0, 0], soll stehen
+OK     Ziehen: Schritt 5, Auswahl button.wl-action bewegt [0, 0], soll stehen
+OK     Schritt 5 steht noch {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 300, 'y': 200, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 4}
+OK     Ziehen: Schritt 6, Ueberschrift h2. bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 6, linker Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 6, unterer Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 6, Knopf Weiter button.btn btn-primary bewegt [0, 0], soll stehen
+OK     Schritt 6 steht noch {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 300, 'y': 200, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 5}
+OK     Ziehen: Schritt 7, Ueberschrift h1. bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 7, linker Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 7, unterer Rand div.layer-dim dimmed bewegt [80, 40], soll wandern
+OK     Ziehen: Schritt 7, Knopf Weiter button.btn btn-primary bewegt [0, 0], soll stehen
+OK     Schritt 7 steht noch {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 300, 'y': 200, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 6}
+OK     drei Fensterknoepfe bedienbar {'AXCloseButton': [319, 218, 'true'], 'AXFullScreenButton': [365, 218, 'true'], 'AXMinimizeButton': [342, 218, 'true']}
+GEGENPROBE Minimieren mit TextEdit: geht auf diesem Rechner nicht TextEdit nicht pruefbar
+HINWEIS Minimieren und Vollbild auf diesem Rechner nicht pruefbar
+OK     Klick auf Schliessen ('1', '0')
+Fehler: 0
+Ende: 0
+
+== 06:40:04 Funktionen en ==
+ok   Echte Websites                     Aurora - Wikipedia | Lisbon – Travel guide at Wikivoyage | Cookbook:Bread - Wikibooks, open books for an open world | OpenStreetMap | Free eBooks | Project Gutenberg (20 s)
+ok   Einstellungen                      13 Bereiche: Sign in, Appearance, Layout, Start page, Search, Security and privacy, Ads and trackers, Tabs, Controls, Extensions, Data, Advanced, About (24 s)
+ok   Kobalt                             Werk ['kobalt', 'kurven'] | hell: Sterne False, Bild 67, Grund rgb(223, 236, 254), Schrift rgb(11, 31, 85), zweite rgb(43, 65, 118) | dunkel: Sterne False, Bild 67, Grund rgb(8, 23, 60), Schrift rgb(242, 247, 255), zweite rgb(195, 211, 240) (37 s)
+ok   Fehlerkonsole                      1 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+Ende: 0
+com.apple.dock.extra-2026-12-14-214217.000.ips
+com.apple.dock.extra-2026-12-14-214217.ips
+com.apple.dock.extra-2026-12-14-214218.000.ips
+com.apple.dock.extra-2026-12-14-214218.ips
+com.apple.dock.extra-2026-12-14-214229.ips
+com.apple.dock.extra-2026-12-14-214239.ips
+com.apple.dock.extra-2026-12-14-214249.ips
+com.apple.dock.extra-2026-12-14-214259.ips
+com.apple.dock.extra-2026-12-14-214321.ips
+com.apple.dock.extra-2026-12-14-214401.ips
+com.apple.dock.extra-2026-12-14-214520.ips
+com.apple.dock.extra-2026-12-14-214800.ips
+com.apple.dock.extra-2026-12-15-055138.ips
+com.apple.dock.extra-2026-12-15-055139.000.ips
+com.apple.dock.extra-2026-12-15-055139.ips
+com.apple.dock.extra-2026-12-15-055142.ips
+com.apple.dock.extra-2026-12-15-055150.ips
+com.apple.dock.extra-2026-12-15-055200.ips
+com.apple.dock.extra-2026-12-15-055211.ips
+com.apple.dock.extra-2026-12-15-055221.ips
+com.apple.dock.extra-2026-12-15-055231.ips
+com.apple.dock.extra-2026-12-15-055241.ips
+com.apple.dock.extra-2026-12-15-055301.ips
+com.apple.dock.extra-2026-12-15-055341.ips
+com.apple.dock.extra-2026-12-15-055502.ips
+com.apple.dock.extra-2026-12-15-055742.ips
+com.apple.dock.extra-2026-12-15-061601.ips
+com.apple.dock.extra-2026-12-25-063128.ips
+com.apple.dock.extra-2026-12-25-063129.ips
+com.apple.dock.extra-2026-12-25-063130.ips
+com.apple.dock.extra-2026-12-25-063140.ips
+com.apple.dock.extra-2026-12-25-063148.ips
+com.apple.dock.extra-2026-12-25-063201.ips
+com.apple.dock.extra-2026-12-25-063213.ips
+com.apple.dock.extra-2026-12-25-063223.ips
+com.apple.dock.extra-2026-12-25-063240.ips
+com.apple.dock.extra-2026-12-25-063321.ips
+com.apple.dock.extra-2026-12-25-063445.ips
+iconservicesagent-2026-12-14-214151.000.ips
+iconservicesagent-2026-12-14-214151.ips
+iconservicesagent-2026-12-14-214228.ips
+iconservicesagent-2026-12-14-214238.ips
+iconservicesagent-2026-12-14-214248.ips
+iconservicesagent-2026-12-14-214258.ips
+iconservicesagent-2026-12-14-214319.ips
+iconservicesagent-2026-12-14-214359.ips
+iconservicesagent-2026-12-14-214518.ips
+iconservicesagent-2026-12-14-214759.ips
+iconservicesagent-2026-12-15-055129.000.ips
+iconservicesagent-2026-12-15-055129.ips
+iconservicesagent-2026-12-15-055149.ips
+iconservicesagent-2026-12-15-055159.ips
+iconservicesagent-2026-12-15-055210.ips
+iconservicesagent-2026-12-15-055220.ips
+iconservicesagent-2026-12-15-055230.ips
+iconservicesagent-2026-12-15-055240.ips
+iconservicesagent-2026-12-15-055300.ips
+iconservicesagent-2026-12-15-055340.ips
+iconservicesagent-2026-12-15-055501.ips
+iconservicesagent-2026-12-15-055741.ips
+iconservicesagent-2026-12-15-060302.ips
+iconservicesagent-2026-12-15-061542.ips
+iconservicesagent-2026-12-15-063353.ips
+iconservicesagent-2026-12-15-065406.ips
+iconservicesagent-2026-12-25-063122.ips
+iconservicesagent-2026-12-25-063123.ips
+iconservicesagent-2026-12-25-063139.ips
+iconservicesagent-2026-12-25-063147.ips
+iconservicesagent-2026-12-25-063158.000.ips
+iconservicesagent-2026-12-25-063210.ips
+iconservicesagent-2026-12-25-063219.ips
+iconservicesagent-2026-12-25-063238.ips
+iconservicesagent-2026-12-25-063319.ips
+iconservicesagent-2026-12-25-063443.ips
+iconservicesagent-2026-12-25-063721.ips
+Retired
+Spotlight-2026-12-14-214221.ips
+Spotlight-2026-12-14-214232.ips
+Spotlight-2026-12-14-214242.ips
+Spotlight-2026-12-14-214252.ips
+Spotlight-2026-12-14-214326.ips
+Spotlight-2026-12-14-214405.ips
+Spotlight-2026-12-14-214523.ips
+Spotlight-2026-12-14-214804.ips
+Spotlight-2026-12-15-055148.ips
+Spotlight-2026-12-15-055153.ips
+Spotlight-2026-12-15-055203.ips
+Spotlight-2026-12-15-055214.ips
+Spotlight-2026-12-15-055224.ips
+Spotlight-2026-12-15-055234.ips
+Spotlight-2026-12-15-055244.ips
+Spotlight-2026-12-15-055305.ips
+Spotlight-2026-12-15-055345.ips
+Spotlight-2026-12-15-055505.ips
+Spotlight-2026-12-15-055746.ips
+Spotlight-2026-12-15-060307.ips
+Spotlight-2026-12-15-061606.ips
+Spotlight-2026-12-15-063407.ips
+Spotlight-2026-12-15-065451.ips
+Spotlight-2026-12-15-071054.ips
+Spotlight-2026-12-15-073257.ips
+Spotlight-2026-12-25-063152.ips
+Spotlight-2026-12-25-063158.ips
+Spotlight-2026-12-25-063209.ips
+Spotlight-2026-12-25-063222.ips
+Spotlight-2026-12-25-063227.ips
+Spotlight-2026-12-25-063244.ips
+Spotlight-2026-12-25-063326.ips
+Spotlight-2026-12-25-063450.ips
+Spotlight-2026-12-25-063729.ips
