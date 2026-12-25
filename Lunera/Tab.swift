@@ -80,6 +80,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   private var stays: Int?
   // Einmal je Feld zurueckgenommen, weil die Seite sich nach dem Schieben selbst umgestellt hat.
   private var undone: (turn: Int, at: Date)?
+  // Haengt das Feld am Fenster, geht die Seite nach der Tastatur dorthin zurueck, wo sie vor dem Schieben stand.
+  private var parked: (from: CGFloat, to: CGFloat)?
   // Zusaetzlicher Platz unter der Seite und der Rand, der damit gesetzt wurde.
   private var extra: CGFloat = 0
   private var padded: CGFloat?
@@ -178,6 +180,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   // Nach unten lesen schiebt die Leisten weg, zurueckwischen holt sie wieder.
   private func scrolled() {
     guard let scroll = view?.scrollView else { return }
+    // Wer selbst schiebt, bleibt dort.
+    if parked != nil, scroll.isTracking || scroll.isDecelerating { parked = nil }
     let on = browser.settings.hideBars && !Pad.on && !UIAccessibility.isVoiceOverRunning && !UIAccessibility.isSwitchControlRunning && failure == nil
     if !on { return showBars() }
     let top: CGFloat = -scroll.adjustedContentInset.top
@@ -220,6 +224,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
         // Ein Feld, das am Fenster haengt, liegt tiefer als erwartet: Die Seite hat es selbst umgesetzt und rechnet mit unserem Schieben.
         if pinned, top - (last.top - went) > 8, undone?.turn != turn {
           undone = (turn: turn, at: Date())
+          parked = nil
           return giveBack(to: last.from)
         }
         // Die Seite haelt ihr Feld fest. Weiter zu schieben hilft nicht.
@@ -236,6 +241,13 @@ final class Tab: NSObject, ObservableObject, Identifiable {
       padded = scroll.contentInset.bottom
     }
     lifted = Lifted(turn: turn, at: Date(), top: top, from: now, to: to)
+    if pinned {
+      var from: CGFloat = now
+      if let p = parked, abs(now - p.to) < 2 { from = p.from }
+      parked = (from: from, to: to)
+    } else {
+      parked = nil
+    }
     scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: to), animated: animated)
   }
 
@@ -244,7 +256,17 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     lifted = nil
     stays = nil
     undone = nil
-    if extra > 0 { giveBack() }
+    let back: CGFloat? = origin()
+    parked = nil
+    if extra > 0 || back != nil { giveBack(to: back) }
+  }
+
+  // Nur wenn die Seite noch dort steht, wohin sie geschoben wurde, oder WebKit sie seitdem ans Ende gerueckt hat.
+  private func origin() -> CGFloat? {
+    guard let p = parked, let scroll = view?.scrollView, !scroll.isZooming else { return nil }
+    let now: CGFloat = scroll.contentOffset.y
+    let end: CGFloat = scroll.contentSize.height + scroll.adjustedContentInset.bottom - scroll.bounds.height
+    return abs(now - p.to) < 2 || (now < p.to && abs(now - end) < 2) ? p.from : nil
   }
 
   // Raeumt WebKit seinen Platz fuer die Tastatur erst nach uns weg, bliebe die Seite zu weit oben stehen und darunter alles leer.
@@ -648,6 +670,7 @@ extension Tab: WKNavigationDelegate {
     lifted = nil
     stays = nil
     undone = nil
+    parked = nil
     // Innerhalb einer Website bleibt die Hoehe, bis die neue Seite sich meldet. Sonst springt sie bei jedem Laden.
     asked = false
     loads += 1

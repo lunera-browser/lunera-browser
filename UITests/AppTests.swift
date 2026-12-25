@@ -1376,7 +1376,8 @@ final class AppTests: XCTestCase {
     let tag = "\(pad ? "pad-" : "")\(path.dropFirst())-\(look)"
     let ways: [(String, UIDeviceOrientation)] = [("hoch", .portrait), ("quer", .landscapeLeft)]
     addTeardownBlock { await MainActor.run { XCUIDevice.shared.orientation = .portrait } }
-    start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner", "LUNERA_LOOK": look])
+    let way = "/tmp/lunera-lift-\(UUID().uuidString).txt"
+    start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner", "LUNERA_LOOK": look, "LUNERA_LIFT": way])
     type(base + path)
     need(text("Eingabeprobe"), 60)
     let input = app.webViews.textFields.firstMatch
@@ -1388,6 +1389,8 @@ final class AppTests: XCTestCase {
       while apart(c) > 0.06, Date().timeIntervalSince(begin) < 3 { c = colours(points) }
       let state = path.hasPrefix("/cover") ? need(text("Zone ")).label : ""
       print("Ladezeit: Eingabe \(look), \(what): Seite \(c[0]), Rand \(c[1]), \(state)")
+      // Millisekunden seit die Seite die Leiste kennt, ihre Hoehe, die erwartete Hoehe, Stand.
+      for line in ((try? String(contentsOfFile: way, encoding: .utf8)) ?? "").split(separator: "\n") where line.contains("Volle") { print("Ladezeit: \(what), \(line)") }
       if apart(c) > 0.06 { shot("\(tag)-kante") }
       XCTAssertLessThanOrEqual(apart(c), 0.06, "Kante unter der Seite, \(what), \(state)")
       // Im Querformat hat die Leiste keine Linie und weniger Rand ueber der Adresse.

@@ -660,8 +660,8 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     };
     // Seiten mit viewport-fit=cover reichen bis zum Bildschirmrand, die Leiste ist ihre sichere Zone.
     // Liegt trotzdem etwas Bedienbares oder Text laenger dahinter, meldet es die Seite und bekommt wieder die normale Hoehe.
-    let said = null, zone = 0, full = 0, bad = 0, born = 0;
-    globalThis.luneraZone = (z, h) => { zone = z; full = h; bad = 0; born = Date.now(); ride(); };
+    let said = null, zone = 0, full = 0, bad = 0, born = 0, told = 0, there = false;
+    globalThis.luneraZone = (z, h) => { zone = z; full = h; bad = 0; born = told = Date.now(); there = false; ride(); };
     const wants = () => {
       const m = document.querySelectorAll('meta[name="viewport" i]');
       return m.length > 0 && /viewport-fit\\s*=\\s*cover/i.test(m[m.length - 1].content);
@@ -737,6 +737,16 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       }
       return false;
     };
+    // Kennt die Seite den Abstand zur Leiste schon? WebKit reicht ihn getrennt nach, auf langsamen Geraeten erst nach Sekunden.
+    const reached = () => {
+      if (Math.abs(innerHeight - full) > 3) return false;
+      const p = document.createElement('i');
+      p.style.cssText = 'all:initial!important;display:block!important;position:fixed!important;top:0!important;width:0!important;height:env(safe-area-inset-bottom)!important;visibility:hidden!important';
+      document.documentElement.append(p);
+      const h = p.getBoundingClientRect().height;
+      p.remove();
+      return h >= zone - 2;
+    };
     const fits = () => {
       const w = wants();
       // Vor dem Inhalt steht noch nicht fest, was die Seite will.
@@ -748,10 +758,17 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       if (!tight()) { bad = 0; return; }
       const now = Date.now();
       if (!bad) bad = now;
+      // Vorher ist kein Urteil moeglich. Kommt der Abstand gar nicht an, gilt es trotzdem.
+      if (!there) {
+        there = reached();
+        if (!there && now - told < 8000) { until = Math.max(until, now + 300); return; }
+        there = true;
+        bad = now;
+      }
       // Kurz nach dem Laden kann der Abstand zur Leiste noch unterwegs sein.
       if (now - bad < (now - born < 3000 ? 1200 : 450)) { until = Math.max(until, now + 300); return; }
       zone = 0;
-      webkit.messageHandlers.lunera.postMessage({ tight: true });
+      webkit.messageHandlers.lunera.postMessage({ tight: true, seen: [now - told, innerHeight, full, scrollY].map(Math.round).join(' ') });
     };
     // Nur wenn die Seite ganz unten steht, ist die unterste sichtbare Zeile auch ihre letzte.
     const atEnd = () => {
@@ -853,7 +870,12 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     if body["typed"] != nil { tab.typed = true }
     if message.frameInfo.isMainFrame, let c = body["painted"] as? String { tab.repainted(c, bare: body["bare"] as? Bool ?? false) }
     if message.frameInfo.isMainFrame, let on = body["cover"] as? Bool { tab.cover(on, host: message.frameInfo.securityOrigin.host) }
-    if message.frameInfo.isMainFrame, body["tight"] != nil { tab.uncover(message.frameInfo.securityOrigin.host) }
+    if message.frameInfo.isMainFrame, body["tight"] != nil {
+      #if DEBUG
+      Demo.note("Volle Hoehe weg: \(body["seen"] as? String ?? "")")
+      #endif
+      tab.uncover(message.frameInfo.securityOrigin.host)
+    }
     if message.frameInfo.isMainFrame, let turn = body["lift"] as? Int, let high = body["high"] as? Double, let low = body["low"] as? Double {
       #if DEBUG
       Demo.note("Seite \(body["seen"] as? String ?? "")")
