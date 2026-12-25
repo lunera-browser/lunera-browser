@@ -1,0 +1,9 @@
+Lunera: About Lunera, missing value, Settings…, missing value, Services, missing value, Hide Lunera, Hide Others, Show All, missing value, Quit Lunera
+File: New Tab, New Container Tab, New Window, New Private Window, Open File…, Close Tab, missing value, Save Page As…, Share, missing value, Print…, missing value, Import From Another Browser…, missing value, Work Offline
+Edit: Undo, Redo, missing value, Cut, Copy, Paste, Delete, missing value, Select All, missing value, Find in Page…, Find Again, missing value, AutoFill, Start Dictation…, Emoji & Symbols
+View: Toolbars, Sidebar, missing value, Zoom, Page Style, Repair Text Encoding, missing value, Enter Full Screen, Enter Reader View
+History: Show All History, Clear Recent History…, missing value, Restore Previous Session, Hidden Tabs, Search History, Recently Closed Tabs, Recently Closed Windows, missing value, The sea in winter, Town library, Example Domain, Wikidata, Sleeping car - Wikipedia, Lisbon – Travel guide at Wikivoyage, Commons:Featured pictures - Wikimedia Commons, Cookbook:Bread - Wikibooks, open books for an open world, Lighthouse - Wikipedia, Wikidata, The Python Tutorial — Python 3.15.3 documentation, Sleeping car - Wikipedia, OpenStreetMap, OpenStreetMap, Lisbon – Travel guide at Wikivoyage
+Bookmarks: Manage Bookmarks, missing value, Bookmark Current Tab…, Search Bookmarks, Bookmark All Tabs…, missing value, Bookmarks Toolbar, Other Bookmarks, missing value
+Tools: Downloads, Extensions and Themes, Lunera View, missing value, Browser Tools, Page Info
+Window: Fill, Center, missing value, Move & Resize, Full Screen Tile, missing value, Remove Window from Set, missing value, Move to Built-in Display, missing value, Minimize, Zoom, missing value, Lighthouse - Wikipedia
+Help: 
