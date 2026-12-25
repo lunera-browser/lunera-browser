@@ -1,0 +1,1031 @@
+name: Lunera macOS
+
+on:
+  push:
+    branches: [mac-build]
+
+concurrency:
+  group: mac-${{ github.sha }}
+
+permissions:
+  contents: write
+  actions: read
+
+defaults:
+  run:
+    shell: bash
+
+# .github/lunera/auftrag.txt sagt, was laeuft: build (Liste der Architekturen als JSON oder []), date (Bau-Kennung),
+# x64 und arm (Laeufe mit den fertigen Apps), dmg (Lauf mit der DMG), shots (yes oder leer), verify und lock (Liste mit n Name, r Rechner, folge Durchlaeufe)
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.plan.outputs.build }}
+      date: ${{ steps.plan.outputs.date }}
+      x64: ${{ steps.plan.outputs.x64 }}
+      arm: ${{ steps.plan.outputs.arm }}
+      dmg: ${{ steps.plan.outputs.dmg }}
+      shots: ${{ steps.plan.outputs.shots }}
+      verify: ${{ steps.plan.outputs.verify }}
+      lock: ${{ steps.plan.outputs.lock }}
+      clips: ${{ steps.plan.outputs.clips }}
+      patch: ${{ steps.plan.outputs.patch }}
+      teile: ${{ steps.plan.outputs.teile }}
+      ablage: ${{ steps.plan.outputs.ablage }}
+      fassung: ${{ steps.plan.outputs.fassung }}
+      rechner: ${{ steps.plan.outputs.rechner }}
+      version: ${{ steps.plan.outputs.version }}
+      sammel: ${{ steps.plan.outputs.sammel }}
+      chiptest: ${{ steps.plan.outputs.chiptest }}
+      iphone: ${{ steps.plan.outputs.iphone }}
+      ipa: ${{ steps.plan.outputs.ipa }}
+      tests: ${{ steps.plan.outputs.tests }}
+      linux: ${{ steps.plan.outputs.linux }}
+      alt: ${{ steps.plan.outputs.alt }}
+      holen: ${{ steps.plan.outputs.holen }}
+      holsha: ${{ steps.plan.outputs.holsha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github/lunera
+      - id: plan
+        run: tee -a "$GITHUB_OUTPUT" < .github/lunera/auftrag.txt
+
+  # Fertige DMG von einer Adresse holen, Pruefsumme, als Anhang dieses Laufs: danach laufen alle Pruefungen wie gewohnt mit dmg=<dieser Lauf>
+  holen:
+    needs: plan
+    if: ${{ needs.plan.outputs.holen }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - env:
+          U: ${{ needs.plan.outputs.holen }}
+          SHA: ${{ needs.plan.outputs.holsha }}
+          V: ${{ needs.plan.outputs.version }}
+        run: |
+          mkdir out; f="out/Lunera-$V-macos-universal.dmg"
+          curl -fsSL --retry 3 --max-time 600 -o "$f" "$U"; ls -l out; echo "$SHA  $f" | sha256sum -c -
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lunera-macos-dmg
+          path: out/*.dmg
+          if-no-files-found: error
+
+  build:
+    needs: plan
+    if: ${{ needs.plan.outputs.build != '[]' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJSON(needs.plan.outputs.build) }}
+    runs-on: ${{ needs.plan.outputs.rechner }}
+    timeout-minutes: 358
+    env:
+      MOZBUILD_STATE_PATH: /Users/runner/mozbuild
+      SCCACHE_DIR: /Users/runner/sccache-data
+      SCCACHE_CACHE_SIZE: 5G
+      SCCACHE_IDLE_TIMEOUT: 0
+      MOZ_NOSPAM: "1"
+      MOZ_BUILD_DATE: ${{ needs.plan.outputs.date }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Restore compiler cache
+        uses: actions/cache/restore@v6
+        with:
+          path: /Users/runner/sccache-data
+          key: sccache2-${{ matrix.arch == 'aarch64' && 'arm' || 'X64' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sccache2-${{ matrix.arch == 'aarch64' && 'arm' || 'X64' }}-
+
+      - name: Free disk space
+        run: |
+          mkdir -p logs "$MOZBUILD_STATE_PATH" "$SCCACHE_DIR"
+          df -h / | tee logs/system.txt
+          sudo rm -rf ~/Library/Android || true
+          X=$(readlink -f "$(xcode-select -p)/../..")
+          for d in /Applications/Xcode_*.app; do
+            [ -L "$d" ] || [ "$(readlink -f "$d")" = "$X" ] || sudo rm -rf "$d" || true
+          done
+          df -h / | tee -a logs/system.txt
+          xcode-select -p | tee -a logs/system.txt
+          python3 --version | tee -a logs/system.txt
+
+      - name: Rust
+        run: |
+          rustup toolchain install 1.94.1 --profile minimal
+          rustup default 1.94.1
+          rustup target add ${{ matrix.arch }}-apple-darwin
+          B=$(rustc +1.94.1 --print sysroot)/bin
+          echo "$B" >> "$GITHUB_PATH"
+          echo "RUSTC=$B/rustc" >> "$GITHUB_ENV"
+          echo "CARGO=$B/cargo" >> "$GITHUB_ENV"
+          "$B/rustc" -vV; "$B/cargo" -V
+          { "$B/rustc" +stable 2>&1 || true; } | grep -F "+stable"
+          "$B/cargo" +stable > /dev/null 2>&1 || [ $? = 101 ]
+
+      - name: mozconfig
+        run: |
+          cat > mozconfig <<EOF
+          ac_add_options --enable-application=browser
+          ac_add_options --target=${{ matrix.arch }}-apple-darwin
+          ac_add_options --enable-bootstrap
+          ac_add_options --enable-optimize
+          ac_add_options --disable-debug
+          ac_add_options --disable-tests
+          ac_add_options --disable-crashreporter
+          ac_add_options --disable-updater
+          ac_add_options --disable-debug-symbols
+          ac_add_options --with-branding=browser/branding/lumen
+          ac_add_options --with-app-name=lumen
+          ac_add_options --with-distribution-id=lu.lunera
+          ac_add_options --with-ccache=sccache
+          mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-mac
+          EOF
+
+      - name: Bootstrap
+        run: |
+          set -o pipefail
+          ./mach --no-interactive bootstrap --application-choice browser --no-system-changes 2>&1 | tee logs/bootstrap.txt
+
+      - name: App icon
+        run: |
+          set -o pipefail
+          bash .github/lunera/icon.sh 2>&1 | tee logs/icon.txt
+
+      - name: Configure
+        run: |
+          set -o pipefail
+          ./mach configure 2>&1 | tee logs/configure.txt
+
+      - name: Build
+        id: build
+        timeout-minutes: 315
+        run: |
+          set -o pipefail
+          date +%s > build-start
+          ./mach build 2>&1 | tee logs/build-full.txt
+          touch build-done
+
+      - name: Package
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          ./mach package 2>&1 | tee logs/package.txt
+          tar -cf app.tar -C obj-mac/dist/lumen "$(basename obj-mac/dist/lumen/*.app)"
+          ls -la app.tar; lipo -archs obj-mac/dist/lumen/*.app/Contents/MacOS/lumen
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app-${{ matrix.arch }}
+          path: app.tar
+          if-no-files-found: error
+
+      - name: Collect logs
+        id: logs
+        if: always()
+        run: |
+          set +e
+          df -h / >> logs/system.txt
+          S=$(find "$MOZBUILD_STATE_PATH" -name sccache -type f -perm -u+x | head -1)
+          if [ -n "$S" ]; then "$S" --show-stats > logs/sccache.txt 2>&1; "$S" --stop-server >/dev/null 2>&1; fi
+          du -sh "$SCCACHE_DIR" >> logs/system.txt
+          if [ -f logs/build-full.txt ]; then
+            grep -n -E "error:|error\[|Error [0-9]|FATAL|fatal error|No space left|Killed" logs/build-full.txt | tail -200 > logs/build-errors.txt
+            tail -3000 logs/build-full.txt > logs/build-tail.txt
+          fi
+          rm -f logs/build-full.txt
+          cp obj-mac/config.log logs/ 2>/dev/null
+          true
+
+      - name: Publish logs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/lunera/publish.sh mac-log-${{ matrix.arch }} logs
+
+      - name: Save compiler cache
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: /Users/runner/sccache-data
+          key: sccache2-${{ matrix.arch == 'aarch64' && 'arm' || 'X64' }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # Derselbe Bau auf einem Linux-Rechner, wie Mozilla es selbst macht. Belegt keinen Mac; signiert wird erst im DMG-Lauf.
+  linuxbau:
+    needs: plan
+    if: ${{ needs.plan.outputs.linux }}
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJSON(needs.plan.outputs.linux || '[]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    env:
+      MOZBUILD_STATE_PATH: /home/runner/mozbuild
+      SCCACHE_DIR: /home/runner/sccache-data
+      SCCACHE_CACHE_SIZE: 5G
+      SCCACHE_IDLE_TIMEOUT: 0
+      MOZ_NOSPAM: "1"
+      MOZ_BUILD_DATE: ${{ needs.plan.outputs.date }}
+    steps:
+      - name: Platz schaffen
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - uses: actions/cache/restore@v6
+        with:
+          path: /home/runner/sccache-data
+          key: sccacheL-${{ matrix.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sccacheL-${{ matrix.arch }}-
+
+      # Das App-Symbol kann nur ein Mac erzeugen: aus dem Bau 0.9.2, das Lunera-Icon ist seitdem gleich
+      - uses: actions/download-artifact@v8
+        with:
+          name: app-x86_64
+          path: alt
+          run-id: "51513241757"
+          github-token: ${{ github.token }}
+
+      - name: Vorbereiten
+        run: |
+          set -o pipefail
+          mkdir -p logs "$MOZBUILD_STATE_PATH" "$SCCACHE_DIR"
+          tar -xf alt/app.tar -C alt --wildcards '*/Contents/Resources/Assets.car'
+          cp alt/*.app/Contents/Resources/Assets.car browser/branding/lumen/Assets.car
+          rm -rf alt; sha256sum browser/branding/lumen/Assets.car | tee logs/icon.txt
+          { df -h /; free -m; nproc; } | tee logs/system.txt
+          rustup toolchain install 1.94.1 --profile minimal
+          rustup default 1.94.1
+          rustup target add ${{ matrix.arch }}-apple-darwin
+          B=$(rustc +1.94.1 --print sysroot)/bin
+          echo "$B" >> "$GITHUB_PATH"
+          echo "RUSTC=$B/rustc" >> "$GITHUB_ENV"
+          echo "CARGO=$B/cargo" >> "$GITHUB_ENV"
+          cat > mozconfig <<EOF
+          ac_add_options --enable-application=browser
+          ac_add_options --target=${{ matrix.arch }}-apple-darwin
+          ac_add_options --enable-bootstrap
+          ac_add_options --enable-optimize
+          ac_add_options --disable-debug
+          ac_add_options --disable-tests
+          ac_add_options --disable-crashreporter
+          ac_add_options --disable-updater
+          ac_add_options --disable-debug-symbols
+          ac_add_options --with-branding=browser/branding/lumen
+          ac_add_options --with-app-name=lumen
+          ac_add_options --with-distribution-id=lu.lunera
+          ac_add_options --with-ccache=sccache
+          mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-mac
+          EOF
+
+      - name: Bootstrap
+        run: |
+          set -o pipefail
+          ./mach --no-interactive bootstrap --application-choice browser --no-system-changes 2>&1 | tee logs/bootstrap.txt
+
+      - name: Configure
+        run: |
+          set -o pipefail
+          ./mach configure 2>&1 | tee logs/configure.txt
+
+      - name: Build
+        id: build
+        timeout-minutes: 310
+        run: |
+          set -o pipefail
+          ./mach build 2>&1 | tee logs/build-full.txt
+
+      - name: Package
+        timeout-minutes: 20
+        run: |
+          set -o pipefail
+          ./mach package 2>&1 | tee logs/package.txt || make -C obj-mac/browser/installer stage-package 2>&1 | tee -a logs/package.txt
+          ls -d obj-mac/dist/lumen/*.app/Contents/MacOS/lumen obj-mac/dist/lumen/*.app/Contents/Resources/Assets.car
+          tar -cf app.tar -C obj-mac/dist/lumen "$(basename obj-mac/dist/lumen/*.app)"
+          ls -la app.tar; file obj-mac/dist/lumen/*.app/Contents/MacOS/lumen
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app-${{ matrix.arch }}
+          path: app.tar
+          if-no-files-found: error
+
+      - name: Collect logs
+        if: always()
+        run: |
+          set +e
+          df -h / >> logs/system.txt
+          S=$(find "$MOZBUILD_STATE_PATH" -name sccache -type f -perm -u+x | head -1)
+          if [ -n "$S" ]; then "$S" --show-stats > logs/sccache.txt 2>&1; "$S" --stop-server >/dev/null 2>&1; fi
+          du -sh "$SCCACHE_DIR" >> logs/system.txt
+          if [ -f logs/build-full.txt ]; then
+            grep -n -E "error:|error\[|Error [0-9]|FATAL|fatal error|No space left|Killed" logs/build-full.txt | tail -200 > logs/build-errors.txt
+            tail -3000 logs/build-full.txt > logs/build-tail.txt
+          fi
+          rm -f logs/build-full.txt
+          cp obj-mac/config.log logs/ 2>/dev/null
+          true
+
+      - name: Publish logs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/lunera/publish.sh mac-log-linux-${{ matrix.arch }} logs
+
+      # Nur nach einem abgebrochenen Bau sichern, damit der Platz den Mac-Bauten bleibt
+      - uses: actions/cache/save@v6
+        if: ${{ always() && steps.build.outcome == 'failure' }}
+        with:
+          path: /home/runner/sccache-data
+          key: sccacheL-${{ matrix.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  universal:
+    needs: plan
+    if: ${{ needs.plan.outputs.x64 }}
+    name: universal
+    strategy:
+      fail-fast: false
+      matrix:
+        # Der erste freie Rechner packt, die anderen hoeren auf
+        art: [macos-26-intel, macos-26, macos-15-intel, macos-15]
+    runs-on: ${{ matrix.art }}
+    timeout-minutes: 40
+    steps:
+      - name: Schon gepackt?
+        id: da
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "lunera-macos-dmg")] | length')
+          echo "Vorhanden: $n"; [ "$n" = 0 ] || echo "da=ja" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        if: ${{ steps.da.outputs.da != 'ja' }}
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/lunera
+            python/mozbuild
+            testing/mozbase/mozfile
+            third_party/python/six
+            third_party/python/packaging
+            toolkit/mozapps/installer
+            toolkit/components/extensions
+            browser/app/profile
+            browser/app/macbuild/Contents
+            browser/branding/lumen
+            browser/base/content
+            browser/modules
+            browser/components/about
+            browser/components/urlbar
+            browser/themes/shared/lumen
+            browser/extensions/lumen-lock
+      - uses: actions/setup-python@v7
+        if: ${{ steps.da.outputs.da != 'ja' }}
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        if: ${{ steps.da.outputs.da != 'ja' }}
+        with:
+          name: app-x86_64
+          path: in/x64
+          run-id: ${{ needs.plan.outputs.x64 }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        if: ${{ needs.plan.outputs.arm && steps.da.outputs.da != 'ja' }}
+        with:
+          name: app-aarch64
+          path: in/arm
+          run-id: ${{ needs.plan.outputs.arm }}
+          github-token: ${{ github.token }}
+      - name: Universal app and DMG
+        if: ${{ steps.da.outputs.da != 'ja' }}
+        env:
+          PATCH: ${{ needs.plan.outputs.patch }}
+        run: |
+          mkdir -p logs
+          for a in in/*; do tar -xf "$a/app.tar" -C "$a"; done
+          bash .github/lunera/universal.sh "$(ls -d in/x64/*.app)" "$(ls -d in/arm/*.app 2>/dev/null)" "${{ needs.plan.outputs.version }}" "$PWD/out/Lunera-${{ needs.plan.outputs.version }}-macos-${{ needs.plan.outputs.fassung || 'universal' }}.dmg" 2>&1 | tee logs/universal.txt
+      - uses: actions/upload-artifact@v7
+        if: ${{ steps.da.outputs.da != 'ja' }}
+        with:
+          name: lunera-macos-dmg
+          path: out/*.dmg
+          if-no-files-found: error
+      - name: Publish logs
+        if: ${{ always() && steps.da.outputs.da != 'ja' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/lunera/publish.sh mac-log-universal${{ needs.plan.outputs.arm && '-beide' }} logs
+
+  verify:
+    needs: [plan, universal]
+    if: ${{ !cancelled() && needs.plan.outputs.verify && (needs.plan.outputs.dmg || needs.universal.result == 'success') }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        runner: ${{ fromJSON(needs.plan.outputs.verify) }}
+        teil: ${{ fromJSON(needs.plan.outputs.teile || '["install","de","en"]') }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github/lunera
+      # Das Herunterladen bleibt auf den Leihrechnern manchmal stehen: Zeitgrenze und zweiter Versuch
+      - uses: actions/download-artifact@v8
+        id: laden
+        timeout-minutes: 5
+        continue-on-error: true
+        with:
+          name: lunera-macos-dmg
+          path: dmg
+          run-id: ${{ needs.plan.outputs.dmg || github.run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        if: ${{ steps.laden.outcome != 'success' }}
+        timeout-minutes: 8
+        with:
+          name: lunera-macos-dmg
+          path: dmg
+          run-id: ${{ needs.plan.outputs.dmg || github.run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        if: ${{ matrix.teil == 'update' || matrix.teil == 'sperren' }}
+        timeout-minutes: 8
+        with:
+          name: lunera-macos-dmg
+          path: alt
+          run-id: ${{ needs.plan.outputs.alt }}
+          github-token: ${{ github.token }}
+      - name: Verify
+        timeout-minutes: 65
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZWEIG: mac-verify-${{ matrix.runner }}-${{ matrix.teil }}
+        run: bash .github/lunera/verify.sh "$(find dmg -name '*.dmg' | head -1)" ${{ matrix.teil }}
+      - name: Publish results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/lunera/publish.sh "mac-verify-${{ matrix.runner }}-${{ matrix.teil }}" verify
+
+  lock:
+    needs: plan
+    if: ${{ needs.plan.outputs.lock && needs.plan.outputs.dmg }}
+    strategy:
+      fail-fast: false
+      matrix:
+        lauf: ${{ fromJSON(needs.plan.outputs.lock) }}
+    runs-on: ${{ matrix.lauf.r }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/lunera
+            browser/base/content
+            browser/modules
+            browser/components/about
+            browser/themes/shared/lumen
+            browser/extensions/lumen-lock
+      - uses: actions/download-artifact@v8
+        with:
+          name: lunera-macos-dmg
+          path: dmg
+          run-id: ${{ needs.plan.outputs.dmg }}
+          github-token: ${{ github.token }}
+      - name: Lock
+        timeout-minutes: 38
+        run: bash .github/lunera/lock.sh "$(find dmg -name '*.dmg' | head -1)" ${{ matrix.lauf.folge }}
+      - name: Publish results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/lunera/publish.sh "mac-verify-lock-${{ matrix.lauf.n }}" lock
+
+  shots:
+    needs: [plan, universal]
+    if: ${{ !cancelled() && needs.plan.outputs.shots && (needs.plan.outputs.dmg || needs.universal.result == 'success') }}
+    runs-on: ${{ needs.plan.outputs.rechner }}
+    timeout-minutes: 345
+    outputs:
+      started: ${{ steps.started.outputs.started }}
+    steps:
+      - id: started
+        run: echo started=yes >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/lunera
+            browser/base/content
+            browser/modules
+            browser/components/about
+            browser/components/tabbrowser/content
+            browser/themes/shared/lumen
+            browser/extensions/lumen-lock
+
+      # Das Herunterladen bleibt auf den Leihrechnern manchmal stehen: Zeitgrenze und zweiter Versuch
+      - uses: actions/download-artifact@v8
+        id: laden
+        timeout-minutes: 5
+        continue-on-error: true
+        with:
+          name: lunera-macos-dmg
+          path: dmg
+          run-id: ${{ needs.plan.outputs.dmg || github.run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        if: ${{ steps.laden.outcome != 'success' }}
+        timeout-minutes: 8
+        with:
+          name: lunera-macos-dmg
+          path: dmg
+          run-id: ${{ needs.plan.outputs.dmg || github.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Unpack app
+        env:
+          PATCH: ${{ needs.plan.outputs.patch }}
+        run: |
+          mkdir -p obj-mac/dist mnt
+          hdiutil attach "$(find dmg -name '*.dmg' | head -1)" -nobrowse -readonly -mountpoint "$PWD/mnt"
+          cp -R mnt/*.app obj-mac/dist/
+          hdiutil detach mnt
+          ls obj-mac/dist
+          if [ "$PATCH" = oberflaeche ]; then
+            APP=$(find "$PWD/obj-mac/dist" -maxdepth 1 -name '*.app')
+            python3 .github/lunera/flicken.py "$APP/Contents/Resources/browser/omni.ja" "$PWD"
+            xattr -cr "$APP"; codesign --force --deep --sign - "$APP"; codesign --verify --deep "$APP"
+          fi
+
+      # Vor den Aufnahmen kurz die .ipa auf demselben Rechner; scheitert sie, laufen die Aufnahmen trotzdem
+      - name: .ipa vorab
+        if: ${{ needs.plan.outputs.ipa && needs.plan.outputs.shots == 'en:szenen' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          u="https://github.com/$GITHUB_REPOSITORY.git"
+          m=$(git clone -q --depth 1 -b ios-ipa "$u" "$RUNNER_TEMP/da" && git -C "$RUNNER_TEMP/da" log -1 --format=%s) || m=
+          [ "$m" != "ios-ipa $GITHUB_RUN_ID" ] || { echo "Schon fertig"; exit 0; }
+          x=/Applications/Xcode_26.6.app; [ ! -d $x ] || export DEVELOPER_DIR=$x/Contents/Developer
+          git clone -q --depth 1 -b ios-quelle "$u" "$RUNNER_TEMP/ios" && cd "$RUNNER_TEMP/ios" && bash tools/kurz.sh "$RUNNER_TEMP/kurz" 420
+          grep -h 'ios-quelle:' "$RUNNER_TEMP/kurz/log/kurz.txt" | sed 's/^/::notice::/' || true
+
+      - name: Website screenshots
+        timeout-minutes: 320
+        env:
+          SHOTS: ${{ needs.plan.outputs.shots }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$SHOTS" != yes ]; then export LUNERA_LANGS="${SHOTS%%:*}" LUNERA_ONLY="${SHOTS#*:}"; fi
+          bash .github/lunera/screenshots.sh website
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: shots
+          path: shots
+
+  chiptest:
+    needs: plan
+    if: ${{ needs.plan.outputs.chiptest }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github/lunera
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: lunera-macos-dmg
+          path: dmg
+          run-id: ${{ needs.plan.outputs.chiptest }}
+          github-token: ${{ github.token }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/lunera/chiptest.sh dmg
+
+  # Ein Mac fuer alles: Bilder, iPhone, Mac-Bau (Intel), Pruefung, Apple-Chip. Jeder Teil legt sein Ergebnis sofort ab, ein Fehler haelt die anderen nicht auf
+  sammel:
+    needs: plan
+    if: ${{ needs.plan.outputs.sammel }}
+    runs-on: macos-26-intel
+    timeout-minutes: 358
+    outputs:
+      bilder: ${{ steps.bilder.outcome }}
+    env:
+      MOZBUILD_STATE_PATH: /Users/runner/mozbuild
+      SCCACHE_DIR: /Users/runner/sccache-data
+      SCCACHE_CACHE_SIZE: 5G
+      SCCACHE_IDLE_TIMEOUT: 0
+      MOZ_NOSPAM: "1"
+      MOZ_BUILD_DATE: ${{ needs.plan.outputs.date }}
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - run: echo "ENDE=$(( $(date +%s) + 345 * 60 ))" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: lunera-macos-dmg
+          path: dmg
+          run-id: ${{ needs.plan.outputs.dmg }}
+          github-token: ${{ github.token }}
+
+      - name: Platz und App fuer die Bilder
+        id: app
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          bash .github/lunera/sammel.sh platz 20
+          bash .github/lunera/sammel.sh app
+
+      - name: Bilder aufnehmen
+        id: bilder
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 55
+        env:
+          SHOTS: ${{ needs.plan.outputs.sammel }}
+        run: |
+          export LUNERA_LANGS="${SHOTS%%:*}" LUNERA_ONLY="${SHOTS#*:}"
+          bash .github/lunera/screenshots.sh website
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        continue-on-error: true
+        with:
+          name: shots
+          path: shots
+
+      - name: Bilder ablegen
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/lunera/sammel.sh bilder-ablegen
+
+      - name: iPhone-App und WebKit-Probe
+        id: iphone
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 120
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/lunera/sammel.sh aufraeumen
+          bash .github/lunera/sammel.sh platz 15
+          bash .github/lunera/ios_alles.sh "$RUNNER_TEMP/ios-ergebnis"
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.iphone.outcome != 'skipped' }}
+        continue-on-error: true
+        with:
+          name: iphone
+          path: ${{ runner.temp }}/ios-ergebnis
+
+      - name: Platz fuer den Mac-Bau
+        id: platz
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          bash .github/lunera/sammel.sh aufraeumen xcode
+          bash .github/lunera/sammel.sh platz 45
+
+      - uses: actions/setup-python@v7
+        if: ${{ !cancelled() }}
+        with:
+          python-version: "3.12"
+
+      - name: Rust
+        id: rust
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 10
+        run: bash .github/lunera/sammel.sh rust
+
+      - name: Cache leeren x86_64
+        if: ${{ !cancelled() && steps.platz.outcome == 'success' && steps.rust.outcome == 'success' }}
+        continue-on-error: true
+        run: rm -rf /Users/runner/sccache-data
+
+      - uses: actions/cache/restore@v6
+        if: ${{ !cancelled() && steps.platz.outcome == 'success' && steps.rust.outcome == 'success' }}
+        continue-on-error: true
+        with:
+          path: /Users/runner/sccache-data
+          key: sccache2-X64-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sccache2-X64-
+
+      - name: Mac-Bau x86_64
+        id: intel
+        if: ${{ !cancelled() && steps.platz.outcome == 'success' && steps.rust.outcome == 'success' }}
+        continue-on-error: true
+        run: bash .github/lunera/sammel.sh bauen x86_64 60
+
+      - name: Zwischenstand x86_64
+        if: ${{ !cancelled() && steps.platz.outcome == 'success' && steps.rust.outcome == 'success' && steps.intel.outcome != 'skipped' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        run: bash .github/lunera/sammel.sh cache x86_64
+
+      - uses: actions/cache/save@v6
+        if: ${{ !cancelled() && steps.platz.outcome == 'success' && steps.rust.outcome == 'success' && steps.intel.outcome != 'skipped' }}
+        continue-on-error: true
+        with:
+          path: /Users/runner/sccache-data
+          key: sccache2-X64-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Paket x86_64
+        id: intelpaket
+        if: ${{ !cancelled() && steps.intel.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 26
+        run: bash .github/lunera/sammel.sh paket x86_64
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.intelpaket.outcome == 'success' }}
+        continue-on-error: true
+        with:
+          name: app-x86_64
+          path: app-x86_64.tar
+
+      - name: DMG Intel
+        id: dmg
+        if: ${{ !cancelled() && steps.intelpaket.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 30
+        run: bash .github/lunera/sammel.sh dmg x86_64
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.dmg.outcome == 'success' }}
+        continue-on-error: true
+        with:
+          name: lunera-macos-dmg
+          path: out/x86_64/*.dmg
+
+      - name: Protokolle
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/lunera/publish.sh mac-log-sammel logs
+
+      - name: Pruefung der neuen DMG
+        id: pruefung
+        if: ${{ !cancelled() && steps.dmg.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 85
+        run: bash .github/lunera/sammel.sh pruefen
+
+      - name: Pruefung ablegen
+        if: ${{ !cancelled() && steps.pruefung.outcome != 'skipped' }}
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/lunera/publish.sh mac-verify-einf verify
+
+      - name: Cache leeren aarch64
+        if: ${{ !cancelled() && steps.intelpaket.outcome == 'success' }}
+        continue-on-error: true
+        run: rm -rf /Users/runner/sccache-data
+
+      - uses: actions/cache/restore@v6
+        if: ${{ !cancelled() && steps.intelpaket.outcome == 'success' }}
+        continue-on-error: true
+        with:
+          path: /Users/runner/sccache-data
+          key: sccache2-arm-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sccache2-arm-
+
+      - name: Mac-Bau aarch64
+        id: chip
+        if: ${{ !cancelled() && steps.intelpaket.outcome == 'success' }}
+        continue-on-error: true
+        run: bash .github/lunera/sammel.sh bauen aarch64 90
+
+      - name: Zwischenstand aarch64
+        if: ${{ !cancelled() && steps.intelpaket.outcome == 'success' && steps.chip.outcome != 'skipped' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        run: bash .github/lunera/sammel.sh cache aarch64
+
+      - uses: actions/cache/save@v6
+        if: ${{ !cancelled() && steps.intelpaket.outcome == 'success' && steps.chip.outcome != 'skipped' }}
+        continue-on-error: true
+        with:
+          path: /Users/runner/sccache-data
+          key: sccache2-arm-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Paket aarch64
+        id: chippaket
+        if: ${{ !cancelled() && steps.chip.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 26
+        run: bash .github/lunera/sammel.sh paket aarch64
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.chippaket.outcome == 'success' }}
+        continue-on-error: true
+        with:
+          name: app-aarch64
+          path: app-aarch64.tar
+
+      - name: DMG beide Chips
+        id: dmg2
+        if: ${{ !cancelled() && steps.chippaket.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 30
+        run: bash .github/lunera/sammel.sh dmg universal
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.dmg2.outcome == 'success' }}
+        continue-on-error: true
+        with:
+          name: lunera-macos-dmg-universal
+          path: out/universal/*.dmg
+
+      - name: Protokolle zum Schluss
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/lunera/publish.sh mac-log-sammel logs
+
+      - name: Ergebnis
+        if: ${{ !cancelled() }}
+        env:
+          TEILE: bilder=${{ steps.bilder.outcome }} iphone=${{ steps.iphone.outcome }} intel=${{ steps.intel.outcome }} dmg=${{ steps.dmg.outcome }} pruefung=${{ steps.pruefung.outcome }} chip=${{ steps.chip.outcome }} dmg2=${{ steps.dmg2.outcome }}
+        run: |
+          echo "$TEILE"
+          ! echo "$TEILE" | grep -q failure
+
+  # Nur die .ipa, auf mehreren Rechnern zugleich angemeldet. Wer spaeter drankommt und sie schon vorfindet, hoert sofort auf
+  ipa:
+    needs: plan
+    if: ${{ needs.plan.outputs.ipa }}
+    strategy:
+      fail-fast: false
+      matrix:
+        rechner: ${{ fromJSON(needs.plan.outputs.ipa || '[]') }}
+    runs-on: ${{ matrix.rechner }}
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github/lunera
+      - name: .ipa bauen
+        id: ipa
+        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          u="https://github.com/$GITHUB_REPOSITORY.git"
+          git clone -q --depth 1 -b ios-ipa "$u" "$RUNNER_TEMP/da" && m=$(git -C "$RUNNER_TEMP/da" log -1 --format=%s) || m=
+          if [ "$m" = "ios-ipa $GITHUB_RUN_ID" ]; then echo "Schon fertig"; echo "da=ja" >> "$GITHUB_OUTPUT"; exit 0; fi
+          x=/Applications/Xcode_26.6.app; [ ! -d $x ] || export DEVELOPER_DIR=$x/Contents/Developer
+          # quelle=<commit> im Auftrag: ein aelterer Stand aus ios-quelle statt der Spitze
+          q=$(sed -n 's/^quelle=//p' "$GITHUB_WORKSPACE/.github/lunera/auftrag.txt")
+          git clone -q --depth 1 -b ios-quelle "$u" "$RUNNER_TEMP/ios" && cd "$RUNNER_TEMP/ios" && { [ -z "$q" ] || { git fetch -q --depth 1 origin "$q" && git checkout -q "$q"; }; } && bash tools/kurz.sh "$RUNNER_TEMP/kurz" 1200 || {
+            r=$?; grep -hE 'error:' "$RUNNER_TEMP"/kurz/log/*.log | sort -u | head -20 | sed 's/^/::error::/' || true
+            [ -d "$RUNNER_TEMP/kurz/log" ] && bash tools/ablegen.sh ios-log "$RUNNER_TEMP/kurz/log" || true; exit $r; }
+          grep -h 'ios-quelle:' "$RUNNER_TEMP/kurz/log/kurz.txt" | sed 's/^/::notice::/' || true
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: ipa-${{ matrix.rechner }}
+          path: ${{ runner.temp }}/kurz
+      # Kurztest aus demselben Klon. Intel-Rechner sind fuer seine Zeitgrenzen zu langsam: dort laufen dieselben Tests einzeln vorn in den Bedientests
+      - name: Kurztest
+        if: ${{ contains(needs.plan.outputs.tests, 'KurzTest.') && steps.ipa.outputs.da != 'ja' && runner.arch == 'ARM64' }}
+        timeout-minutes: 35
+        run: |
+          k="$RUNNER_TEMP/kurztest"; t="$RUNNER_TEMP/tests"; r=0
+          bash "$RUNNER_TEMP/ios/tools/kurztest.sh" "$k" 1800 || r=$?
+          mkdir -p "$t/bilder/kurztest" "$t/log/kurztest"
+          cp -R "$k/bilder/." "$t/bilder/kurztest/"; cp "$k/uebersicht.jpg" "$t/bilder/kurztest/" || true; cp -R "$k/log/." "$t/log/kurztest/"
+          exit $r
+      # Derselbe Rechner macht danach die Bedientests, die .ipa ist dann schon abgelegt
+      - name: Bedientests
+        if: ${{ !cancelled() && steps.ipa.outcome == 'success' && needs.plan.outputs.tests && steps.ipa.outputs.da != 'ja' }}
+        timeout-minutes: 235
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS: ${{ needs.plan.outputs.tests }}
+        run: bash .github/lunera/ios_tests.sh "$RUNNER_TEMP/ios" "$RUNNER_TEMP/tests" "$TESTS"
+
+  iphone:
+    needs: plan
+    if: ${{ needs.plan.outputs.iphone }}
+    runs-on: ${{ needs.plan.outputs.iphone }}
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github/lunera
+      - name: iPhone-App, Tests und Bilder
+        timeout-minutes: 180
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/lunera/ios_alles.sh "$RUNNER_TEMP/ios-ergebnis"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: iphone
+          path: ${{ runner.temp }}/ios-ergebnis
+
+  clips:
+    needs: [plan, shots, sammel]
+    if: ${{ !cancelled() && (needs.shots.outputs.started == 'yes' || needs.sammel.outputs.bilder == 'success' || needs.sammel.outputs.bilder == 'failure' || needs.plan.outputs.clips) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github/lunera
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: shots
+          path: shots
+          run-id: ${{ needs.plan.outputs.clips || github.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Convert clips
+        run: |
+          command -v ffmpeg || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; } > /dev/null
+          bash .github/lunera/clips.sh
+
+      - name: Publish screenshots
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for d in shots/website/roh shots/bekannt/roh; do [ ! -d $d ] || find $d -type f ! -name 'film-*' -delete; done
+          find shots/website/roh -type f -size +95M -print -delete 2>/dev/null || true
+          bash .github/lunera/publish.sh mac-shots shots
+
+  ablage:
+    needs: plan
+    if: ${{ needs.plan.outputs.ablage && needs.plan.outputs.dmg }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github/lunera
+      - uses: actions/download-artifact@v8
+        with:
+          name: lunera-macos-dmg
+          path: dmg
+          run-id: ${{ needs.plan.outputs.dmg }}
+          github-token: ${{ github.token }}
+      - name: Publish checked DMG
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.plan.outputs.ablage }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          ls -la dmg
+          [ "$(find dmg -type f | wc -l)" = 1 ]
+          echo "$SHA  $(find dmg -name '*.dmg')" | sha256sum -c -
+          bash .github/lunera/publish.sh "dmg-$VERSION" dmg

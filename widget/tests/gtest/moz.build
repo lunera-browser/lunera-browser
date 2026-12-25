@@ -3,6 +3,7 @@
 # file, you can obtain one at http://mozilla.org/MPL/2.0/.
 
 UNIFIED_SOURCES = [
+    "TestFilePickerInputProtection.cpp",
     "TestGfxInfo.cpp",
     "TestTimeConverter.cpp",
     "TestTouchResampler.cpp",
@@ -12,6 +13,7 @@ UNIFIED_SOURCES = [
 
 if CONFIG["MOZ_WIDGET_TOOLKIT"] == "cocoa":
     UNIFIED_SOURCES += [
+        "TestCocoaFilePickerQueue.mm",
         "TestNativeKeyBindings.cpp",
     ]
 

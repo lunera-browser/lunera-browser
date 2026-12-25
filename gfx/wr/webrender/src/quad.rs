@@ -28,7 +28,7 @@ use crate::space::SpaceMapper;
 use crate::spatial_tree::{CoordinateSpaceMapping, SpatialNodeIndex, SpatialTree};
 use crate::transform::GpuTransformId;
 use crate::util::{extract_inner_rect_k, MaxRect, ScaleOffset};
-use crate::visibility::compute_conservative_visible_rect;
+use crate::visibility::compute_surface_visible_rect;
 
 /// This type reflects the unfortunate situation with quad coordinates where we
 /// sometimes use layout and sometimes device coordinates.
@@ -426,19 +426,28 @@ pub fn prepare_repeatable_quad(
 
     // Repeat by duplicating the primitive.
 
-    let visible_rect = compute_conservative_visible_rect(
+    let visible_rect = compute_surface_visible_rect(
+        &frame_state.surfaces[pic_context.surface_index.0],
         clip_chain,
-        frame_state.current_dirty_region().combined,
-        frame_state.current_dirty_region().visibility_spatial_node,
         transform.prim_spatial_node_index(),
+        local_clip_rect,
         frame_context.spatial_tree,
-    ).intersection_unchecked(local_clip_rect);
+    );
 
     let stride = stretch_size + tile_spacing;
     let repetitions = crate::image_tiling::repetitions(&local_rect, &visible_rect, stride);
     for tile in repetitions {
         let tile_rect = LayoutRect::from_origin_and_size(tile.origin, stretch_size);
-        let clip_rect = local_clip_rect.intersection_unchecked(&tile_rect);
+        // The last tile of each row/column typically extends past the primitive
+        // rect, so clip against it in addition to the local clip rect. We can't
+        // rely on the local clip rect bounding the primitive: some primitives
+        // (radial gradients, see `optimize_radial_gradient`) shrink their local
+        // rect without shrinking the clip rect.
+        let clip_rect =  local_clip_rect.intersection_unchecked(&tile_rect)
+            .intersection_unchecked(&local_rect);
+        if clip_rect.is_empty() {
+            continue;
+        }
         let pattern_offset = tile.origin - local_rect.min;
         let pattern = pattern_builder.build(
             None,
@@ -657,6 +666,10 @@ fn prepare_quad_impl(
         transfomed_aa_edges
     };
 
+    let local_clip_rect = local_clip_rect
+        .intersection_unchecked(local_rect)
+        .intersection_unchecked(&clip_chain.local_clip_rect);
+
     // We round the coordinates of non-antialiased edges of the primitive.
     // This allows us to ensure that indirect axis-aligned primitives cover the render
     // task exactly. Since we do this for indirect primitives, we have to also do it for
@@ -670,7 +683,7 @@ fn prepare_quad_impl(
 
         let quad = create_quad_primitive(
             local_rect,
-            local_clip_rect,
+            &local_clip_rect,
             &DeviceRect::max_rect(),
             transform.as_2d_scale_offset(),
             round_edges,
@@ -728,9 +741,18 @@ fn prepare_quad_impl(
     let mut clipped_surface_rect = (clipped_raster_rect * device_scale).round();
 
     if let Some(t) = transform.as_2d_scale_offset() {
-        let clipped_local_rect = local_rect.intersection_unchecked(local_clip_rect);
+        let clipped_local_rect = local_rect.intersection_unchecked(&local_clip_rect);
+        let prim_surface_rect = t.map_rect(&clipped_local_rect);
+        // Snap the rectangle to the pixel grid...
+        let prim_surface_rect = round_edges.select(
+            // ... to the nearest pixel for non-antialiased edges.
+            prim_surface_rect.round(),
+            // ... conservatively for antialiased edges so that the AA
+            // is included.
+            prim_surface_rect.round_out()
+        );
         clipped_surface_rect = clipped_surface_rect.intersection_unchecked(
-            &t.map_rect(&clipped_local_rect).round_out(),
+            &prim_surface_rect,
         );
     }
 
@@ -746,7 +768,7 @@ fn prepare_quad_impl(
                 transform.prim_spatial_node_index(),
                 transform.raster_spatial_node_index(),
                 local_rect,
-                local_clip_rect,
+                &local_clip_rect,
                 &clipped_surface_rect,
                 transform.as_2d_scale_offset(),
                 transform.device_pixel_scale(),
@@ -776,7 +798,7 @@ fn prepare_quad_impl(
             prepare_tiles(
                 prim_instance_index,
                 local_rect,
-                local_clip_rect,
+                &local_clip_rect,
                 &clipped_surface_rect,
                 pattern,
                 quad_flags,
@@ -796,7 +818,7 @@ fn prepare_quad_impl(
             prepare_nine_patch(
                 prim_instance_index,
                 local_rect,
-                local_clip_rect,
+                &local_clip_rect,
                 &clipped_surface_rect,
                 &clip_rect,
                 radius,
@@ -857,14 +879,15 @@ fn prepare_indirect_pattern(
         clipped_surface_rect = quad.clip.cast_unit();
     }
 
-    let task_size = clipped_surface_rect.size().to_i32();
+    let task_size = clipped_surface_rect.size().try_cast::<i32>()?;
+    let origin  = clipped_surface_rect.min.try_cast::<i32>()?;
     if task_size.is_empty() {
         return None;
     }
 
     let cache_key = cache_key.as_ref().map(|key| {
         RenderTaskCacheKey {
-            origin: clipped_surface_rect.min.to_i32(),
+            origin,
             size: task_size,
             kind: RenderTaskCacheKeyKind::Quad(key.clone()),
         }
@@ -876,16 +899,17 @@ fn prepare_indirect_pattern(
 
     let needs_scissor = local_to_device_scale_offset.is_none();
 
-    let mut local_coverage_rect = *local_rect;
+    let mut pattern_rect = *local_rect;
     let mut clips_range = ClipNodeRange { first: 0, count: 0 };
     if let Some(clip_chain) = clip_chain {
-        local_coverage_rect = local_coverage_rect.intersection_unchecked(local_clip_rect);
+        // TODO: intersecting the pattern rect with the clip is incorrect.
+        pattern_rect = pattern_rect.intersection_unchecked(local_clip_rect);
         clips_range = clip_chain.clips_range;
     }
 
     Some(add_render_task_with_mask(
         &pattern,
-        &local_coverage_rect,
+        &pattern_rect,
         task_size,
         clipped_surface_rect.min,
         clips_range,
@@ -1029,7 +1053,9 @@ fn prepare_nine_patch(
             };
 
             if should_create_task(mode, x, y) {
-                let task_size = segment_device_rect.size().to_i32();
+                let Some(task_size) = segment_device_rect.size().try_cast::<i32>() else {
+                    continue;
+                };
                 let task_id = add_render_task_with_mask(
                     pattern,
                     &local_rect,
@@ -1262,7 +1288,9 @@ fn prepare_tiles(
         // f32 precision, causing a panic in new_dynamic, so just
         // skip segments that would produce zero size tasks.
         // https://bugzilla.mozilla.org/show_bug.cgi?id=1941838#c13
-        let tile_size = tile.rect.size().to_i32();
+        let Some(tile_size) = tile.rect.size().try_cast::<i32>() else {
+            continue;
+        };
         if tile_size.is_empty() {
             continue;
         }
@@ -1306,7 +1334,7 @@ fn prepare_tiles(
     }
 
     if !scratch.frame.quad_direct_segments.is_empty() {
-        // Nine-patch segments are only allowed for axis-aligned primitives.
+        // Tile segments are only allowed for axis-aligned primitives.
         let local_to_device = transform.as_2d_scale_offset().unwrap();
 
         let device_prim_rect: DeviceRect = local_to_device.map_rect(&local_rect);
@@ -1404,9 +1432,12 @@ fn get_prim_render_strategy(
                     );
 
                     if let Some(clip_rect) = map_clip_to_prim.map(&clip_instance.clip_rect) {
+                        // The two spaces can be flipped with respect to one another,
+                        // in which case the mapped vector has negative components.
+                        // The nine-patch decomposition needs positive corner extents.
                         let radius = map_clip_to_prim.map_vector(
                             LayoutVector2D::new(max_corner_width, max_corner_height)
-                        );
+                        ).abs();
                         return QuadRenderStrategy::NinePatch {
                             radius,
                             clip_rect,
@@ -2306,7 +2337,7 @@ impl QuadTileClassifier {
             .min(MAX_TILES_PER_QUAD_X as f32)
             .max(1.0)
             .ceil() as usize;
-        let y_tiles = (rect.width() / MIN_QUAD_SPLIT_SIZE)
+        let y_tiles = (rect.height() / MIN_QUAD_SPLIT_SIZE)
             .min(MAX_TILES_PER_QUAD_Y as f32)
             .max(1.0)
             .ceil() as usize;

@@ -41,151 +41,191 @@
       <toolbarseparator id="appMenu-fxa-separator" class="proton-zap"/>
       <toolbarbutton id="appMenu-new-tab-button2"
                      class="subviewbutton"
-                     data-l10n-id="appmenuitem-new-tab"
+                     data-l10n-id="lumen-appmenu-new-tab"
                      key="key_newNavigatorTab"
                      command="cmd_newNavigatorTab"/>
       <toolbarbutton id="appMenu-new-window-button2"
                      class="subviewbutton"
-                     data-l10n-id="appmenuitem-new-window"
+                     data-l10n-id="lumen-appmenu-new-window"
                      key="key_newNavigator"
                      command="cmd_newNavigator"/>
-      <toolbarbutton id="appMenu-new-ai-window-button"
-                     class="subviewbutton"
-                     command="Tools:AIWindow"
-                     aria-describedby="appMenu-new-ai-window-badge">
-        <label class="toolbarbutton-text" crop="end"
-               data-l10n-id="appmenuitem-new-ai-window"/>
-        <html:moz-badge id="appMenu-new-ai-window-badge"
-                        type="beta"/>
-      </toolbarbutton>
-      <toolbarbutton id="appMenu-new-classic-window-button"
-                     class="subviewbutton"
-                     data-l10n-id="appmenuitem-new-classic-window"
-                     command="Tools:ClassicWindow"/>
       <toolbarbutton id="appMenu-new-private-window-button2"
                      class="subviewbutton"
-                     data-l10n-id="appmenuitem-new-private-window"
+                     data-l10n-id="lumen-appmenu-new-private-window"
                      key="key_privatebrowsing"
                      command="Tools:PrivateBrowsing"/>
       <toolbarseparator/>
-      <toolbarbutton id="appMenu-bookmarks-button"
-                     class="subviewbutton subviewbutton-nav"
-                     data-l10n-id="library-bookmarks-menu"
-                     closemenu="none"
-                     />
       <toolbarbutton id="appMenu-history-button"
                      class="subviewbutton subviewbutton-nav"
-                     data-l10n-id="appmenuitem-history"
+                     data-l10n-id="lumen-appmenu-history"
+                     key="key_gotoHistory"
                      closemenu="none"
                      />
-      <toolbarbutton id="appMenu-tab-groups-button"
+      <toolbarbutton id="appMenu-bookmarks-button"
                      class="subviewbutton subviewbutton-nav"
-                     data-l10n-id="appmenuitem-tab-groups"
+                     data-l10n-id="lumen-appmenu-bookmarks"
+                     key="manBookmarkKb"
                      closemenu="none"
-                     hidden="true"
                      />
-      <toolbarbutton id="appMenu-chats-history-button"
-                     class="subviewbutton"
-                     data-l10n-id="menu-history-chats"
-                     command="Tools:ChatsHistory"/>
       <toolbarbutton id="appMenu-downloads-button"
                      class="subviewbutton"
-                     data-l10n-id="appmenuitem-downloads"
+                     data-l10n-id="lumen-appmenu-downloads"
                      key="key_openDownloads"
                      command="Tools:Downloads"/>
-      <toolbarbutton id="appMenu-passwords-button"
-                     class="subviewbutton"
-                     data-l10n-id="appmenuitem-passwords"
-                     />
-      <toolbarbutton id="appMenu-extensions-themes-button"
-                     class="subviewbutton"
-                     data-l10n-id="appmenuitem-extensions-and-themes"
-                     key="key_openAddons"
-                     command="Tools:Addons"
-                     />
-      <toolbarbutton id="appMenu-unified-extensions-button"
-                     class="subviewbutton"
-                     data-l10n-id="appmenuitem-extensions"
-                     command="cmd_openUnifiedExtensionsPanel"
-                     hidden="true"
-                     />
-      <toolbarseparator/>
-      <toolbarbutton id="appMenu-print-button2"
-                     class="subviewbutton"
-                     data-l10n-id="appmenuitem-print"
-                     key="printKb"
-                     command="cmd_print"
-                     />
-      <toolbarbutton id="appMenu-save-file-button2"
-                     class="subviewbutton"
-                     data-l10n-id="appmenuitem-save-page"
-                     key="key_savePage"
-                     command="Browser:SavePage"/>
       <toolbarbutton id="appMenu-find-button2"
                      class="subviewbutton"
-                     data-l10n-id="appmenuitem-find-in-page"
+                     data-l10n-id="lumen-appmenu-find"
                      key="key_find"
                      command="cmd_find"/>
-      <toolbarbutton id="appMenu-translate-button"
-                     class="subviewbutton"
-                     data-l10n-id="appmenuitem-translate"
-                     command="cmd_translate"/>
       <toolbaritem id="appMenu-zoom-controls" class="subviewbutton toolbaritem-combined-buttons" closemenu="none">
-        <label class="toolbarbutton-text" data-l10n-id="appmenuitem-zoom"/>
+        <label class="toolbarbutton-text" data-l10n-id="lumen-appmenu-zoom"/>
         <toolbarbutton id="appMenu-zoomReduce-button2"
                        class="subviewbutton subviewbutton-iconic"
                        command="cmd_fullZoomReduce"
-                       data-l10n-id="appmenuitem-zoom-reduce"
-                       tooltip="dynamic-shortcut-tooltip"/>
+                       data-l10n-id="lumen-appmenu-zoom-out"/>
         <toolbarbutton id="appMenu-zoomReset-button2"
                        class="subviewbutton"
                        command="cmd_fullZoomReset"
-                       tooltip="dynamic-shortcut-tooltip"/>
+                       tooltiptext="Reset (Ctrl+0)"/>
         <toolbarbutton id="appMenu-zoomEnlarge-button2"
                        class="subviewbutton subviewbutton-iconic"
                        command="cmd_fullZoomEnlarge"
-                       data-l10n-id="appmenuitem-zoom-enlarge"
-                       tooltip="dynamic-shortcut-tooltip"/>
+                       data-l10n-id="lumen-appmenu-zoom-in"/>
         <toolbarbutton id="appMenu-fullscreen-button2"
                        class="subviewbutton subviewbutton-iconic"
-                       data-l10n-id="appmenuitem-fullscreen"
-                       type="checkbox"
-                       tooltip="dynamic-shortcut-tooltip">
+                       data-l10n-id="lumen-appmenu-fullscreen"
+                       type="checkbox">
            <observes element="View:FullScreen" attribute="checked"/>
         </toolbarbutton>
+      </toolbaritem>
+      <toolbarbutton id="appMenu-print-button2"
+                     class="subviewbutton"
+                     data-l10n-id="lumen-appmenu-print"
+                     key="printKb"
+                     command="cmd_print"
+                     />
+      <toolbarbutton id="lumen-appMenu-tools-button"
+                     class="subviewbutton subviewbutton-nav"
+                     data-l10n-id="lumen-appmenu-tools"
+                     closemenu="none"
+                     />
+      <toolbarseparator/>
+      <toolbaritem id="lumen-appMenu-theme" class="subviewbutton toolbaritem-combined-buttons" closemenu="none">
+        <label class="toolbarbutton-text" data-l10n-id="lumen-appmenu-appearance"/>
+        <toolbarbutton id="lumen-appMenu-theme-system" class="subviewbutton subviewbutton-iconic lumen-theme-button" data-theme="system" data-l10n-id="lumen-appmenu-theme-system"/>
+        <toolbarbutton id="lumen-appMenu-theme-light" class="subviewbutton subviewbutton-iconic lumen-theme-button" data-theme="light" data-l10n-id="lumen-appmenu-theme-light"/>
+        <toolbarbutton id="lumen-appMenu-theme-dark" class="subviewbutton subviewbutton-iconic lumen-theme-button" data-theme="dark" data-l10n-id="lumen-appmenu-theme-dark"/>
       </toolbaritem>
       <toolbarseparator/>
       <toolbarbutton id="appMenu-settings-button"
                      class="subviewbutton"
-                     data-l10n-id="appmenuitem-settings"
-#ifdef XP_MACOSX
-                     key="key_preferencesCmdMac"
-#endif
+                     data-l10n-id="lumen-appmenu-settings"
+                     key="key_lumenSettings"
                      />
-      <toolbarbutton id="appMenu-more-button2"
-                     class="subviewbutton subviewbutton-nav"
-                     data-l10n-id="appmenuitem-more-tools"
-                     closemenu="none"
+      <toolbarbutton id="lumen-appMenu-devtools-button"
+                     class="subviewbutton"
+                     data-l10n-id="lumen-appmenu-devtools"
+                     shortcut="F12"
                      />
-      <toolbarbutton id="appMenu-report-broken-site-button"
-                     class="subviewbutton subviewbutton-nav"
-                     data-l10n-id="appmenuitem-report-broken-site"
-                     closemenu="none"
-                     disabled="true"
-                     command="cmd_reportBrokenSite"/>
-      <toolbarbutton id="appMenu-help-button2"
-                     class="subviewbutton subviewbutton-nav"
-                     data-l10n-id="appmenuitem-help"
-                     closemenu="none"
-                     />
-#ifndef XP_MACOSX
       <toolbarseparator/>
       <toolbarbutton id="appMenu-quit-button2"
                      class="subviewbutton"
-                     data-l10n-id="appmenuitem-exit2"
+                     data-l10n-id="lumen-appmenu-quit"
                      key="key_quitApplication"
                      command="cmd_quitApplication"/>
-#endif
+      <vbox id="lumen-appMenu-firefox-items" hidden="true">
+        <toolbarbutton id="appMenu-new-ai-window-button"
+                       class="subviewbutton"
+                       command="Tools:AIWindow"
+                       aria-describedby="appMenu-new-ai-window-badge">
+          <label class="toolbarbutton-text" crop="end"
+                 data-l10n-id="appmenuitem-new-ai-window"/>
+          <html:moz-badge id="appMenu-new-ai-window-badge"
+                          type="beta"/>
+        </toolbarbutton>
+        <toolbarbutton id="appMenu-new-classic-window-button"
+                       class="subviewbutton"
+                       data-l10n-id="appmenuitem-new-classic-window"
+                       command="Tools:ClassicWindow"/>
+        <toolbarbutton id="appMenu-tab-groups-button"
+                       class="subviewbutton subviewbutton-nav"
+                       data-l10n-id="appmenuitem-tab-groups"
+                       closemenu="none"
+                       hidden="true"
+                       />
+        <toolbarbutton id="appMenu-chats-history-button"
+                       class="subviewbutton"
+                       data-l10n-id="menu-history-chats"
+                       command="Tools:ChatsHistory"/>
+        <toolbarbutton id="appMenu-passwords-button"
+                       class="subviewbutton"
+                       data-l10n-id="appmenuitem-passwords"
+                       />
+        <toolbarbutton id="appMenu-extensions-themes-button"
+                       class="subviewbutton"
+                       data-l10n-id="appmenuitem-extensions-and-themes"
+                       key="key_openAddons"
+                       command="Tools:Addons"
+                       />
+        <toolbarbutton id="appMenu-unified-extensions-button"
+                       class="subviewbutton"
+                       data-l10n-id="appmenuitem-extensions"
+                       command="cmd_openUnifiedExtensionsPanel"
+                       hidden="true"
+                       />
+        <toolbarbutton id="appMenu-save-file-button2"
+                       class="subviewbutton"
+                       data-l10n-id="appmenuitem-save-page"
+                       key="key_savePage"
+                       command="Browser:SavePage"/>
+        <toolbarbutton id="appMenu-translate-button"
+                       class="subviewbutton"
+                       data-l10n-id="appmenuitem-translate"
+                       command="cmd_translate"/>
+        <toolbarbutton id="appMenu-more-button2"
+                       class="subviewbutton subviewbutton-nav"
+                       data-l10n-id="appmenuitem-more-tools"
+                       closemenu="none"
+                       />
+        <toolbarbutton id="appMenu-report-broken-site-button"
+                       class="subviewbutton subviewbutton-nav"
+                       data-l10n-id="appmenuitem-report-broken-site"
+                       closemenu="none"
+                       disabled="true"
+                       command="cmd_reportBrokenSite"/>
+        <toolbarbutton id="appMenu-help-button2"
+                       class="subviewbutton subviewbutton-nav"
+                       data-l10n-id="appmenuitem-help"
+                       closemenu="none"
+                       />
+      </vbox>
+    </vbox>
+  </panelview>
+
+  <panelview id="lumen-appMenu-toolsView" class="PanelUI-subView" data-l10n-id="lumen-appmenu-tools-view" lumenfitheight="true">
+    <vbox class="panel-subview-body">
+      <toolbarbutton id="lumen-appMenu-screenshot"
+                     class="subviewbutton"
+                     data-l10n-id="lumen-appmenu-screenshot"
+                     key="key_screenshot"
+                     command="Browser:Screenshot"/>
+      <toolbarbutton id="lumen-appMenu-reader"
+                     class="subviewbutton"
+                     data-l10n-id="lumen-appmenu-reader"
+                     key="key_toggleReaderMode"
+                     command="View:ReaderView"/>
+      <toolbarbutton id="lumen-appMenu-translate"
+                     class="subviewbutton"
+                     data-l10n-id="lumen-appmenu-translate"
+                     command="cmd_translate"/>
+      <toolbarbutton id="lumen-appMenu-pip"
+                     class="subviewbutton"
+                     data-l10n-id="lumen-appmenu-pip"
+                     command="View:PictureInPicture"/>
+      <toolbarseparator/>
+      <toolbarbutton id="lumen-appMenu-permissions"
+                     class="subviewbutton"
+                     data-l10n-id="lumen-appmenu-permissions"/>
     </vbox>
   </panelview>
 

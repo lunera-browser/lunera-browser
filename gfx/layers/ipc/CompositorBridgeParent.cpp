@@ -156,6 +156,11 @@ bool CompositorBridgeParentBase::OwnsExternalImageId(
   return mNamespace == static_cast<uint32_t>(wr::AsUint64(aId) >> 32);
 }
 
+bool CompositorBridgeParentBase::OwnsPipelineId(
+    const wr::PipelineId& aPipelineId) const {
+  return mNamespace == aPipelineId.mNamespace;
+}
+
 CompositorBridgeParent::LayerTreeState::LayerTreeState()
     : mApzcTreeManagerParent(nullptr),
       mApzInputBridgeParent(nullptr),
@@ -648,7 +653,7 @@ already_AddRefed<PAPZParent> CompositorBridgeParent::AllocPAPZParent(
   // The main process should pass in 0 because we assume mRootLayerTreeID
   MOZ_RELEASE_ASSERT(!aLayersId.IsValid());
 
-  auto controller = MakeRefPtr<RemoteContentController>();
+  auto controller = MakeRefPtr<RemoteContentController>(mRootLayerTreeID);
 
   StaticMonitorAutoLock lock(sIndirectLayerTreesLock);
   CompositorBridgeParent::LayerTreeState& state =
@@ -893,7 +898,15 @@ void CompositorBridgeParent::ScheduleForcedComposition(
   auto layersId = wr::AsLayersId(aWrBridge->PipelineId());
 
   if (!aWrBridge->IsRootWebRenderBridgeParent()) {
-    EraseLayerState(layersId);
+    bool ownedByOtherBridge = WithIndirectLayerTreesLock(
+        [&](const StaticMonitorAutoLock& aProofOfLock) {
+          LayerTreeState* state =
+              GetLayerTreeStateUnderLock(layersId, aProofOfLock);
+          return state && state->mWrBridge && state->mWrBridge != aWrBridge;
+        });
+    if (!ownedByOtherBridge) {
+      EraseLayerState(layersId);
+    }
     return;
   }
 
@@ -921,43 +934,100 @@ void CompositorBridgeParent::DisconnectApzcTreeManager(
 }
 
 mozilla::ipc::IPCResult CompositorBridgeParent::RecvNotifyChildCreated(
-    const LayersId& child, CompositorOptions* aOptions) {
-  StaticMonitorAutoLock lock(sIndirectLayerTreesLock);
-  NotifyChildCreated(child);
+    const LayersId& aChild, const LayersId& aEmbedderId,
+    CompositorOptions* aOptions) {
+  LayersId oldEmbedder;
+  {
+    StaticMonitorAutoLock lock(sIndirectLayerTreesLock);
+    oldEmbedder = NotifyChildCreated(aChild, aEmbedderId);
+  }
+  RefreshEmbedPolicies(aEmbedderId, oldEmbedder);
   *aOptions = mOptions;
   return IPC_OK();
 }
 
 mozilla::ipc::IPCResult CompositorBridgeParent::RecvNotifyChildRecreated(
-    const LayersId& aChild, CompositorOptions* aOptions) {
-  StaticMonitorAutoLock lock(sIndirectLayerTreesLock);
+    const LayersId& aChild, const LayersId& aEmbedderId,
+    CompositorOptions* aOptions) {
+  {
+    StaticMonitorAutoLock lock(sIndirectLayerTreesLock);
 
-  if (sIndirectLayerTrees.find(aChild) != sIndirectLayerTrees.end()) {
-    NS_WARNING("Invalid to register the same layer tree twice");
-    return IPC_FAIL_NO_REASON(this);
+    if (sIndirectLayerTrees.find(aChild) != sIndirectLayerTrees.end()) {
+      NS_WARNING("Invalid to register the same layer tree twice");
+      return IPC_FAIL_NO_REASON(this);
+    }
+
+    NotifyChildCreated(aChild, aEmbedderId);
   }
-
-  NotifyChildCreated(aChild);
+  RefreshEmbedPolicies(aEmbedderId, LayersId{});
   *aOptions = mOptions;
   return IPC_OK();
 }
 
-void CompositorBridgeParent::NotifyChildCreated(LayersId aChild) {
+LayersId CompositorBridgeParent::NotifyChildCreated(LayersId aChild,
+                                                    LayersId aEmbedderId) {
   sIndirectLayerTreesLock.AssertCurrentThreadOwns();
-  sIndirectLayerTrees.try_emplace(aChild).first->second.mParent = this;
+  LayerTreeState& state = sIndirectLayerTrees.try_emplace(aChild).first->second;
+  LayersId oldEmbedder = state.mEmbedderLayersId;
+  state.mParent = this;
+  state.mEmbedderLayersId = aEmbedderId;
+  return oldEmbedder;
+}
+
+/* static */
+void CompositorBridgeParent::RefreshEmbedPolicies(LayersId aNewEmbedder,
+                                                  LayersId aOldEmbedder) {
+  if (!StaticPrefs::gfx_webrender_enforce_embed_policy_AtStartup()) {
+    return;
+  }
+  AutoTArray<RefPtr<WebRenderBridgeParent>, 2> bridges;
+  {
+    StaticMonitorAutoLock lock(sIndirectLayerTreesLock);
+    auto addBridge = [&](LayersId aEmbedder) {
+      LayerTreeState* state = GetLayerTreeStateUnderLock(aEmbedder, lock);
+      if (state && state->mWrBridge) {
+        bridges.AppendElement(state->mWrBridge);
+      }
+    };
+    addBridge(aNewEmbedder);
+    if (aOldEmbedder != aNewEmbedder) {
+      addBridge(aOldEmbedder);
+    }
+  }
+  for (const auto& bridge : bridges) {
+    bridge->RefreshEmbedPolicy();
+  }
+}
+
+/* static */
+void CompositorBridgeParent::CollectEmbeddedChildNamespaces(
+    LayersId aEmbedder, nsTArray<uint32_t>& aOut) {
+  if (!aEmbedder.IsValid()) {
+    return;
+  }
+  StaticMonitorAutoLock lock(sIndirectLayerTreesLock);
+  for (const auto& [layersId, state] : sIndirectLayerTrees) {
+    if (state.mEmbedderLayersId == aEmbedder) {
+      aOut.AppendElement(wr::AsPipelineId(layersId).mNamespace);
+    }
+  }
 }
 
 mozilla::ipc::IPCResult CompositorBridgeParent::RecvMapAndNotifyChildCreated(
-    const LayersId& aChild, const base::ProcessId& aOwnerPid,
-    CompositorOptions* aOptions) {
+    const LayersId& aChild, const LayersId& aEmbedderId,
+    const base::ProcessId& aOwnerPid, CompositorOptions* aOptions) {
   // We only use this message when the remote compositor is in the GPU process.
   // It is harmless to call it, though.
   MOZ_ASSERT(XRE_IsGPUProcess());
 
   LayerTreeOwnerTracker::Get()->Map(aChild, aOwnerPid);
 
-  StaticMonitorAutoLock lock(sIndirectLayerTreesLock);
-  NotifyChildCreated(aChild);
+  LayersId oldEmbedder;
+  {
+    StaticMonitorAutoLock lock(sIndirectLayerTreesLock);
+    oldEmbedder = NotifyChildCreated(aChild, aEmbedderId);
+  }
+  RefreshEmbedPolicies(aEmbedderId, oldEmbedder);
   *aOptions = mOptions;
   return IPC_OK();
 }
@@ -980,7 +1050,7 @@ static CompositorOptionsChangeKind ClassifyCompositorOptionsChange(
 }
 
 mozilla::ipc::IPCResult CompositorBridgeParent::RecvAdoptChild(
-    const LayersId& child) {
+    const LayersId& child, const LayersId& embedderId) {
   RefPtr<APZUpdater> oldApzUpdater;
   RefPtr<APZCTreeManagerParent> parent;
   bool apzEnablementChanged = false;
@@ -1049,12 +1119,14 @@ mozilla::ipc::IPCResult CompositorBridgeParent::RecvAdoptChild(
                            now, now, now);
   }
 
+  LayersId oldEmbedder;
   {
     StaticMonitorAutoLock lock(sIndirectLayerTreesLock);
     // Update sIndirectLayerTrees[child].mParent after
     // WebRenderBridgeParent::UpdateWebRender().
-    NotifyChildCreated(child);
+    oldEmbedder = NotifyChildCreated(child, embedderId);
   }
+  RefreshEmbedPolicies(embedderId, oldEmbedder);
 
   if (oldApzUpdater) {
     // If we are moving a child from an APZ-enabled window to an APZ-disabled
@@ -1782,16 +1854,6 @@ static CompositorBridgeParent::LayerTreeState* GetStateForRoot(
 
   // Don't return contentState, that would be a lie!
   return nullptr;
-}
-
-/* static */
-RefPtr<APZCTreeManagerParent>
-CompositorBridgeParent::GetApzcTreeManagerParentForRoot(
-    LayersId aContentLayersId) {
-  StaticMonitorAutoLock lock(sIndirectLayerTreesLock);
-  CompositorBridgeParent::LayerTreeState* state =
-      GetStateForRoot(aContentLayersId, lock);
-  return state ? state->mApzcTreeManagerParent : nullptr;
 }
 
 /* static */

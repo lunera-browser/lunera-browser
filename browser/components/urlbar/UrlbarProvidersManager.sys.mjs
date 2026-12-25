@@ -158,6 +158,12 @@ var localProviderModules = [
     supportedSAPs: ["smartbar", "urlbar"],
   },
   {
+    name: "UrlbarProviderLumenPages",
+    module:
+      "moz-src:///browser/components/urlbar/UrlbarProviderLumenPages.sys.mjs",
+    supportedSAPs: ["urlbar"],
+  },
+  {
     name: "UrlbarProviderRestrictKeywords",
     module:
       "moz-src:///browser/components/urlbar/UrlbarProviderRestrictKeywords.sys.mjs",

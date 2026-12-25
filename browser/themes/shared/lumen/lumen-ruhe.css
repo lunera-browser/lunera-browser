@@ -1,0 +1,614 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Ruhe: flache, niedrige Leisten, buendige Flaechen, Bewegung nur ueber transform und opacity.
+   Wird nach allen anderen lumen-*.css geladen und gestaltet nur um. */
+
+:root,
+:root:not([lwtheme]) {
+  --lumen-bar-h: 36px;
+  --lumen-row-h: 34px;
+  --lumen-radius-lg: 14px;
+  --lumen-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Deckender Boden fuer jedes Fenster, unabhaengig von Stil, Farbton, Privatmodus und Plattform.
+   Durchscheinend wird es nur, wenn "Durchscheinendes Fenster" (widget.windows.mica) eingeschaltet ist. */
+@media not (forced-colors) {
+  :root {
+    background-color: var(--lumen-bg, light-dark(#e3e8ec, #12171c));
+  }
+
+  @media not (-moz-windows-mica) {
+    :root:not([lwtheme]) {
+      background-color: var(--lumen-bg, light-dark(#e3e8ec, #12171c)) !important;
+    }
+  }
+
+  @media (-moz-platform: linux) {
+    :root:not([lwtheme]),
+    :root:not([lwtheme]) #browser,
+    :root:not([lwtheme]) #navigator-toolbox {
+      background-color: var(--lumen-bg, light-dark(#e3e8ec, #12171c)) !important;
+    }
+  }
+}
+
+/* Sturm: ruhigere Felder und Kanten */
+@media not (forced-colors) {
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "sturm") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#e3e8ec, #12171c);
+      --lumen-surface-strong: light-dark(#fbfcfc, #20262d);
+      --lumen-field: light-dark(#d9dfe4, #232a31);
+      --lumen-edge: light-dark(rgba(20, 35, 50, 0.13), #2f373f);
+      --lumen-tab-selected: light-dark(#fbfcfc, #20262d);
+    }
+  }
+
+  /* Privatfenster: gleicher Aufbau wie ein normales Fenster, nur in Lila. */
+  :root[privatebrowsingmode="temporary"]:not([lwtheme]) {
+    --lumen-th: 278;
+    --lumen-bg: light-dark(#e7ddf1, #1e1527);
+    --lumen-surface: light-dark(#f2ecf8, #261b31);
+    --lumen-surface-strong: light-dark(#fcfaff, #30233d);
+    --lumen-field: light-dark(#dbcdea, #33263f);
+    --lumen-field-focus: light-dark(#fcfaff, #3b2d49);
+    --lumen-edge: light-dark(rgba(60, 25, 95, 0.15), #43354f);
+    --lumen-hover: light-dark(rgba(60, 25, 95, 0.07), rgba(236, 226, 248, 0.08));
+    --lumen-text: light-dark(#1d1428, #efe8f6);
+    --lumen-text-2: light-dark(#3f3152, #cdbfe0);
+    --lumen-text-3: light-dark(#56466b, #b09fc6);
+    --lumen-accent: light-dark(#6a3fa0, #c9aaf2);
+    --lumen-link: light-dark(#6a3fa0, #d4bcf5);
+    --lumen-focus: light-dark(#3f3152, #efe8f6);
+    --lumen-primary: var(--lumen-text);
+    --lumen-on-primary: var(--lumen-bg);
+    --lumen-tab-selected: light-dark(#fcfaff, #30233d);
+    --lumen-mark-color: light-dark(#4a3f5a, #c6bad6);
+    --lumen-bg-image-dark: none;
+    --lumen-bg-image-light: none;
+  }
+}
+
+/* Privatfenster: kein eigenes Kennzeichen in der Leiste, das Lila reicht. */
+.private-browsing-indicator-with-label,
+.private-browsing-indicator-icon,
+#private-browsing-indicator-with-label {
+  display: none !important;
+}
+
+/* Leisten: eine Hoehe fuer alles, Feld 28 px mit je 4 px Luft, in der Seitenleiste 32 px. */
+:root:not([uidensity]),
+:root[uidensity] {
+  --urlbar-min-height: 28px;
+  --urlbar-container-padding: 4px;
+  --toolbarbutton-inner-padding: 6px;
+}
+
+:root #vertical-tabs #urlbar-container {
+  --urlbar-min-height: 32px;
+}
+
+#TabsToolbar,
+#tabbrowser-tabs[orient="horizontal"] {
+  --tab-min-height: 28px !important;
+  --tab-block-margin: 4px !important;
+  --tabstrip-min-height: var(--lumen-bar-h) !important;
+}
+
+#nav-bar {
+  min-height: var(--lumen-bar-h) !important;
+  padding-block: 0 !important;
+}
+
+@media not -moz-pref("sidebar.verticalTabs") {
+  #TabsToolbar#TabsToolbar[id] {
+    min-height: var(--lumen-bar-h);
+    max-height: var(--lumen-bar-h);
+    background-color: transparent;
+
+    .toolbarbutton-1 {
+      max-height: var(--lumen-bar-h);
+    }
+  }
+}
+
+#urlbar-container {
+  max-width: 640px;
+}
+
+#urlbar > .urlbar-background,
+#urlbar:not([focused], [open]) > .urlbar-background {
+  border-radius: var(--lumen-radius) !important;
+  border-color: transparent !important;
+}
+
+#urlbar #urlbar-input {
+  padding-inline: 10px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([lwtheme]) #urlbar:not([focused], [open]) > .urlbar-background {
+    border-color: transparent !important;
+  }
+}
+
+/* Fensterknoepfe: genau so hoch wie die Leiste, 46 px breit, buendig rechts. */
+.titlebar-buttonbox-container {
+  align-self: stretch;
+  align-items: stretch;
+}
+
+.titlebar-buttonbox {
+  gap: 0;
+  align-items: stretch;
+}
+
+@media (-moz-platform: windows) {
+  .titlebar-button {
+    width: 46px;
+    min-height: var(--lumen-bar-h);
+    padding: 0 !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--lumen-radius);
+    color: var(--lumen-text-2, currentColor);
+
+    > .toolbarbutton-icon {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:hover {
+      background-color: var(--lumen-hover);
+      color: var(--lumen-text, currentColor);
+    }
+  }
+
+  .titlebar-close:hover {
+    background-color: #c42b1c;
+    color: #fff;
+  }
+}
+
+@media (-moz-platform: linux) {
+  .titlebar-button {
+    color: var(--lumen-text-2, currentColor);
+
+    &:hover {
+      color: var(--lumen-text, currentColor);
+    }
+  }
+}
+
+:root[lunera-sidetop] {
+  #nav-bar .titlebar-buttonbox-container {
+    height: var(--lumen-bar-h);
+    padding-inline-end: 0;
+    align-items: stretch;
+
+    > .titlebar-buttonbox {
+      gap: 0;
+      height: var(--lumen-bar-h);
+    }
+
+    @media (-moz-platform: windows) {
+      .titlebar-button {
+        width: 46px;
+        height: var(--lumen-bar-h);
+        border-radius: var(--lumen-radius);
+      }
+    }
+  }
+
+}
+
+/* Tabs oben: 28 px hoch, rund, der aktive Tab ist nur heller. Keine Reiterform, keine Sondergroesse. */
+:root #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab {
+  > .tab-stack > .tab-background {
+    margin-block: 4px !important;
+    min-height: 28px !important;
+    border-radius: var(--lumen-radius) !important;
+  }
+
+  &:not([selected], [multiselected]) > .tab-stack > .tab-background {
+    background-color: transparent;
+  }
+
+  &:not([selected], [multiselected]):hover > .tab-stack > .tab-background {
+    background-color: var(--lumen-hover);
+  }
+
+  .tab-label,
+  .tab-icon-stack,
+  &[selected] .tab-label,
+  &[selected] .tab-icon-stack {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .tab-label {
+    font-size: 14px !important;
+  }
+}
+
+.tabbrowser-tab[visuallyselected] .tab-label {
+  font-weight: normal;
+}
+
+/* Aktiver Tab: hellere Flaeche, die mit einem feinen Schatten leicht ueber der Leiste liegt.
+   Mit fremdem Design oder Kontrastmodus bleibt die Kennzeichnung von Mozilla. */
+@media not (forced-colors) {
+  :root:not([lwtheme]) {
+    --lumen-lift: 0 0.5px 1px light-dark(rgba(16, 24, 32, 0.10), rgba(0, 0, 0, 0.40)), 0 1px 3px light-dark(rgba(16, 24, 32, 0.06), rgba(0, 0, 0, 0.25));
+  }
+
+  :root:not([lwtheme]) #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[selected] > .tab-stack > .tab-background {
+    background-color: var(--lumen-surface-strong) !important;
+    box-shadow: var(--lumen-lift) !important;
+  }
+
+  :root:not([lwtheme]) #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] > .tab-stack > .tab-background {
+    box-shadow: var(--lumen-lift) !important;
+  }
+
+  :root:not([lwtheme]) .lumen-space-btn[lumen-current] {
+    box-shadow: var(--lumen-lift);
+  }
+}
+
+/* Tabbreite springt, statt mitzulaufen: keine Layout-Animation pro Bild. */
+#tabbrowser-tabs {
+  --tab-width-transition: none !important;
+}
+
+#tabbrowser-arrowscrollbox > #tabbrowser-arrowscrollbox-periphery > .closing-tabs-spacer {
+  transition: none !important;
+}
+
+.tabbrowser-tab > .tab-stack > .tab-background {
+  transition: background-color 150ms var(--lumen-ease);
+}
+
+@keyframes lumen-tab-in {
+  from {
+    opacity: 0;
+    translate: var(--lumen-tab-from, 0 4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabbrowser-tab[lumen-new]:not([pinned]) > .tab-stack {
+    animation: lumen-tab-in 180ms var(--lumen-ease);
+  }
+}
+
+/* Inhalt buendig: keine schwebende Karte, 1 px Kante zwischen den Flaechen.
+   Mit "Seite als Karte" (lumen.layout.card) bleibt die Karte. */
+@media not -moz-pref("lumen.layout.card") {
+  :root:not([inDOMFullscreen]) #browser #tabbrowser-tabbox .browserContainer,
+  :root[lunera-sidetop]:not([inDOMFullscreen]) #browser #tabbrowser-tabbox .browserContainer {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  @media -moz-pref("sidebar.verticalTabs") {
+    :root:not([inDOMFullscreen], [sidebar-expand-on-hover]) #tabbrowser-tabbox {
+      border-inline-start: 1px solid var(--lumen-edge);
+    }
+  }
+}
+
+/* Alle Ebenen aus denselben Farben: Menues, Popover, Hinweise und Bildlaufleisten. */
+@media not (forced-colors) {
+  :root:not([lwtheme]) {
+    --panel-background-color: var(--lumen-surface);
+    --panel-background: var(--lumen-surface);
+    --panel-color: var(--lumen-text);
+    --panel-border-color: var(--lumen-edge);
+    --arrowpanel-background: var(--lumen-surface);
+    --arrowpanel-color: var(--lumen-text);
+    --arrowpanel-border-color: var(--lumen-edge);
+    --menu-background-color: var(--lumen-surface);
+    --menu-color: var(--lumen-text);
+    --menu-border-color: var(--lumen-edge);
+    --menu-disabled-color: var(--lumen-text-3);
+    --menuitem-hover-background-color: var(--lumen-hover);
+    --menuitem-disabled-hover-background-color: transparent;
+    --panel-item-hover-bgcolor: var(--lumen-hover);
+    --panel-item-active-bgcolor: color-mix(in srgb, var(--lumen-text) 14%, var(--lumen-surface));
+    --panel-separator-color: var(--lumen-edge);
+    --panel-description-color: var(--lumen-text-2);
+    --text-color-deemphasized: var(--lumen-text-2);
+    --focus-outline-color: var(--lumen-focus);
+    --input-bgcolor: var(--lumen-field);
+    --input-color: var(--lumen-text);
+    --input-border-color: var(--lumen-edge);
+    scrollbar-color: color-mix(in srgb, var(--lumen-text) 28%, transparent) transparent;
+  }
+
+  /* Menues und Popover: weicher, kurzer Schatten statt hartem Rand */
+  :root:not([lwtheme]) :is(menupopup, panel) {
+    --panel-box-shadow: 0 2px var(--panel-box-shadow-margin) light-dark(rgba(16, 24, 32, 0.18), rgba(0, 0, 0, 0.55));
+  }
+
+  :root:not([lwtheme]) :is(menupopup, panel):where(:not([type="arrow"])) {
+    --panel-background-color: var(--lumen-surface) !important;
+    --panel-text-color: var(--lumen-text) !important;
+    --panel-border-color: var(--lumen-edge) !important;
+  }
+
+  :root:not([lwtheme]) tooltip:not([type="remotebrowser"], .places-tooltip) {
+    appearance: none;
+    padding: 6px 10px;
+    border: 1px solid var(--lumen-edge);
+    border-radius: var(--lumen-radius);
+    background: var(--lumen-surface-strong);
+    color: var(--lumen-text);
+    font-size: 12px;
+  }
+
+  :root:not([lwtheme]) .places-tooltip {
+    border-radius: var(--lumen-radius);
+    background: var(--lumen-surface-strong);
+    color: var(--lumen-text);
+  }
+}
+
+/* Menues und Popover: Radius 14, Eintraege 32 px mit Radius 10. */
+panel,
+menupopup {
+  --panel-border-radius: var(--lumen-radius-lg);
+  --panel-menuitem-border-radius: var(--lumen-radius);
+}
+
+#appMenu-popup {
+  --panel-border-radius: var(--lumen-radius-lg);
+  --panel-separator-margin: 6px 4px;
+  font-size: 14px;
+}
+
+:is(#appMenu-mainView, #lumen-appMenu-toolsView) {
+  .subviewbutton:not(toolbaritem, .toolbaritem-combined-buttons > .subviewbutton) {
+    min-height: 32px;
+
+    &[shortcut]::after {
+      font-size: 12px;
+      font-weight: normal;
+      letter-spacing: 0;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  toolbarseparator {
+    margin: 6px 4px;
+  }
+}
+
+menupopup menuitem,
+menupopup menu {
+  min-height: 32px;
+  border-radius: var(--lumen-radius);
+}
+
+/* Adress-Vorschlaege: Radius 14, Zeilen 36 px mit Radius 10. */
+#urlbar[open] > .urlbar-background,
+#urlbar[breakout-extend] > .urlbar-background {
+  border-radius: var(--lumen-radius-lg) !important;
+}
+
+.urlbarView-row {
+  --urlbarView-row-border-radius: var(--lumen-radius);
+  border-radius: var(--lumen-radius);
+}
+
+.urlbarView-row-inner {
+  min-height: 36px;
+  border-radius: var(--lumen-radius);
+}
+
+.urlbarView-title,
+.urlbarView-url,
+.urlbarView-action {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Adresse in der Seitenleiste: die Vorschlaege wachsen aus dem Feld, statt mittig ueber der Seite zu schweben. */
+:root[lunera-sidetop] {
+  #vertical-tabs #urlbar[open],
+  #urlbar[breakout][breakout-extend] {
+    inset-block-start: calc(var(--lumen-bar-h) + 6px) !important;
+    inset-inline-start: 9px !important;
+    width: min(680px, calc(100vw - 8px)) !important;
+  }
+}
+
+/* Adresse ist immer ein gefuelltes Feld, oben wie in der Seitenleiste. */
+:root:not([lwtheme]) #urlbar-container #urlbar:not([focused], [open]) > .urlbar-background {
+  background-color: var(--lumen-field) !important;
+}
+
+:root:not([lwtheme]) #urlbar-container #urlbar:not([focused], [open]):hover > .urlbar-background {
+  background-color: color-mix(in srgb, var(--lumen-text) 6%, var(--lumen-field)) !important;
+}
+
+/* Viele Tabs oben: ab der Mindestbreite nur noch das Zeichen, kein abgeschnittener Buchstabe. */
+#tabbrowser-tabs[orient="horizontal"][overflow] .tabbrowser-tab:not([pinned], [selected]) {
+  .tab-label-container,
+  .tab-close-button {
+    display: none;
+  }
+
+  .tab-content {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .tab-icon-stack {
+    margin-inline-end: 0;
+  }
+}
+
+#tabbrowser-tabs[orient="horizontal"][overflow] .tabbrowser-tab[selected]:not([pinned]) .tab-label-container {
+  display: none;
+}
+
+/* Seitenleiste: eine Schriftgroesse, ein Signal pro Zustand. */
+
+#tabbrowser-tabs[orient="vertical"] #tabs-newtab-button .toolbarbutton-text,
+#vertical-tabs-newtab-button .toolbarbutton-text {
+  font-size: 14px;
+}
+
+#sidebar-button[checked] > .toolbarbutton-badge-stack {
+  background-color: transparent !important;
+}
+
+#sidebar-button[checked]:hover > .toolbarbutton-badge-stack {
+  background-color: var(--lumen-hover) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([pinned]) .tab-label-container[textoverflow] {
+  mask-image: linear-gradient(to left, transparent, black 24px);
+
+  &:-moz-locale-dir(rtl) {
+    mask-image: linear-gradient(to right, transparent, black 24px);
+  }
+}
+
+.lumen-account-face > .lumen-account-initial {
+  color: var(--lumen-text-2);
+}
+
+/* Erweiterungen: Bausteine statt Puzzleteil. */
+#unified-extensions-button,
+#appMenu-extensions-themes-button,
+#appMenu-unified-extensions-button {
+  list-style-image: url("chrome://browser/skin/lumen/icons/blocks.svg") !important;
+  -moz-context-properties: fill;
+  fill: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabbrowser-tab > .tab-stack > .tab-background {
+    transition: none;
+  }
+}
+
+/* macOS: Ampelknoepfe links in der oberen Leiste (auf- und eingeklappt an derselben Stelle), keine eigenen
+   Fensterknoepfe, Systemschrift, Menues und Popover mit Radius 14 und dem feinen Fensterschatten des Systems. */
+@media (-moz-platform: macos) {
+  :root,
+  panel,
+  menupopup,
+  tooltip,
+  #trustpanel-popup,
+  #lumen-siteinfo,
+  #lumen-siteinfo *,
+  :is(panel, menupopup) :is(menuitem, menu, toolbarbutton, label, description, button),
+  .panel-header > h1,
+  .panel-header > h2 {
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  /* Farbton statt grauer System-Titelleiste */
+  :root:not([lwtheme]) {
+    appearance: none !important;
+  }
+
+  :root[customtitlebar]:not([lwtheme]) body {
+    background-color: var(--toolbox-background-color) !important;
+
+    &::after {
+      appearance: none !important;
+    }
+  }
+
+  .tab-label-container:not([selected], [multiselected]) {
+    opacity: 1;
+  }
+
+  .titlebar-buttonbox-container {
+    align-items: center;
+  }
+
+  .titlebar-buttonbox {
+    align-items: center;
+  }
+
+  #TabsToolbar .titlebar-buttonbox-container {
+    margin-inline-end: 10px;
+  }
+
+  @media -moz-pref("sidebar.verticalTabs") {
+    #nav-bar {
+      padding-inline: 0 !important;
+    }
+  }
+
+  :root[lunera-sidetop] {
+    #nav-bar .titlebar-buttonbox-container {
+      position: static;
+      inset: auto;
+      z-index: auto;
+      height: var(--lumen-bar-h);
+      justify-content: flex-start;
+      align-items: center;
+
+      > .titlebar-buttonbox {
+        height: auto;
+        align-items: center;
+      }
+    }
+
+    /* Ampel, Seitenleisten-Knopf, Zurueck, Vor, Neu laden und Erweiterungen passen ohne Ueberlauf in die Leiste */
+    --lunera-knopf-min: 216px;
+
+    /* Freie Flaeche rechts neben der Seitenleiste zieht das Fenster wie die Titelleiste */
+    #nav-bar::after {
+      content: "";
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: var(--lunera-knopf-w) 0;
+      height: var(--lumen-bar-h);
+      z-index: 1;
+      -moz-window-dragging: drag;
+    }
+
+    #nav-bar #PanelUI-menu-button { inset-inline-end: 0; }
+    #nav-bar #lumen-account-button { inset-inline-end: calc(42px + var(--lunera-photo-gap, 0px)); }
+    #nav-bar #lock_lumen_browser-browser-action { inset-inline-end: calc(78px + 2 * var(--lunera-photo-gap, 0px)); }
+    #nav-bar #unified-extensions-button { inset-inline-end: calc(114px + 2 * var(--lunera-photo-gap, 0px)); }
+  }
+
+  :root[lunera-sidetop] { --lunera-ext-rand: calc(114px + 2 * var(--lunera-photo-gap, 0px)); }
+  :root[lunera-sidetop]:not(:has(#nav-bar #lock_lumen_browser-browser-action)) { --lunera-ext-rand: calc(78px + 2 * var(--lunera-photo-gap, 0px)); }
+
+  :root[lunera-sidetop]:not(:has(#nav-bar #lock_lumen_browser-browser-action)) #nav-bar #unified-extensions-button {
+    inset-inline-end: calc(78px + 2 * var(--lunera-photo-gap, 0px));
+  }
+
+  :root:not([lwtheme]) :is(menupopup, panel) {
+    --panel-box-shadow: none;
+    appearance: none;
+    background-color: transparent;
+  }
+
+  panel,
+  menupopup,
+  #appMenu-popup {
+    --panel-border-radius: 14px;
+    --arrowpanel-border-radius: 14px;
+  }
+}
+
+/* Sterne auf der Startseite: Leiste und Seite sind eine Flaeche, ohne Kante dazwischen */
+:root[lunera-sky]:not([inDOMFullscreen], [lwtheme]) #tabbrowser-tabbox:not([splitview]) {
+  border-color: transparent !important;
+}
+:root:root[lunera-sky]:not([inDOMFullscreen], [lwtheme]) #browser #tabbrowser-tabbox .browserContainer {
+  outline-color: transparent !important;
+}

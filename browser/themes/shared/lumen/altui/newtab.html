@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>New tab</title>
+  <script src="js/lumen-newtab-host.js"></script>
+  <script src="js/android-shim.js"></script>
+  <script src="js/nt-boot.js"></script>
+  <link rel="icon" href="chrome://browser/skin/lumen/icons/home.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/app.css">
+  <link rel="stylesheet" href="css/newtab.css">
+  <link rel="stylesheet" href="css/lumen-newtab-gecko.css">
+  <link rel="stylesheet" href="shared/pur-sky.css">
+  <link rel="stylesheet" href="css/sturm.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main class="nt">
+    <form id="search" class="nt-search glass" autocomplete="off">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input id="q" type="text" spellcheck="false" placeholder="Suchen oder Adresse eingeben" aria-label="Suchen">
+    </form>
+    <div class="nt-bottom">
+      <div id="tiles" class="tiles"></div>
+    </div>
+  </main>
+  <script src="js/newtab.js" type="module"></script>
+</body>
+</html>

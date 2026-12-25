@@ -1,0 +1,59 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+customkeys-title = Sneltoetsen
+customkeys-search = Zoeken:
+customkeys-change = Wijzigen
+customkeys-reset = Herstellen
+customkeys-clear = Wissen
+customkeys-new-key = Druk op een nieuwe toets:
+customkeys-reset-all = Alle sneltoetsen naar standaard herstellen
+customkeys-conflict-confirm = Deze toets is al toegewezen aan { $conflict }. Wilt u deze vervangen?
+customkeys-reset-all-confirm = Weet u zeker dat u alle sneltoetsen naar de standaardwaarden wilt herstellen?
+customkeys-file-duplicate-tab = Tabblad dupliceren
+customkeys-file-focus-search = Focus op de zoekbalk
+customkeys-history-reopen-tab = Laatst gesloten tabblad opnieuw openen
+customkeys-history-reopen-window = Laatst gesloten venster opnieuw openen
+customkeys-sidebar-toggle = Zijbalk in-/uitschakelen
+customkeys-view-bookmarks-toolbar = Bladwijzerwerkbalk in-/uitschakelen
+customkeys-view-add-split-view = Gesplitste weergave toevoegen
+customkeys-view-separate-split-view = Gesplitste weergave scheiden
+customkeys-dev-tools = Webontwikkelaarshulpmiddelen
+customkeys-dev-inspector = DOM- en stijlinspector
+customkeys-dev-webconsole = Webconsole
+customkeys-dev-debugger = JavaScript-debugger
+customkeys-dev-network = Netwerkmonitor
+customkeys-dev-style = Stijleditor
+customkeys-dev-performance = Prestaties
+customkeys-dev-storage = Opslaginspector
+customkeys-dev-accessibility = Toegankelijkheid
+customkeys-dev-profiler-toggle = Prestatieprofiler starten/stoppen
+customkeys-dev-profiler-capture = Een prestatieprofiel vastleggen
+customkeys-category-navigation = Navigatie
+customkeys-nav-back = Terug
+customkeys-nav-forward = Vooruit
+customkeys-nav-home = Startpagina
+customkeys-nav-reload = Vernieuwen
+customkeys-nav-reload-skip-cache = Vernieuwen (buffer negeren)
+customkeys-nav-stop = Stoppen
+customkeys-nav-select-tab-1 = Naar tabblad 1
+customkeys-nav-select-tab-2 = Naar tabblad 2
+customkeys-nav-select-tab-3 = Naar tabblad 3
+customkeys-nav-select-tab-4 = Naar tabblad 4
+customkeys-nav-select-tab-5 = Naar tabblad 5
+customkeys-nav-select-tab-6 = Naar tabblad 6
+customkeys-nav-select-tab-7 = Naar tabblad 7
+customkeys-nav-select-tab-8 = Naar tabblad 8
+customkeys-nav-select-last-tab = Naar laatste tabblad
+customkeys-nav-toggle-mute = Geluid dempen/dempen opheffen
+customkeys-edit-find-previous = Vorige zoeken
+customkeys-tools-screenshot = Een schermafbeelding maken
+customkeys-caution-message = Deze functie is experimenteel en werkt mogelijk niet zoals verwacht.
+customkeys-key-invalid = Ongeldig
+
+### en-US
+
+customkeys-view-picture-in-picture = Picture-in-Picture
+
+customkeys-dev-dom = DOM

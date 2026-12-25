@@ -356,8 +356,11 @@ struct nsTextFrame::PaintTextSelectionParams : nsTextFrame::PaintTextParams {
 };
 
 struct nsTextFrame::DrawTextRunParams {
+  DrawTextRunParams(gfxContext* aContext,
+                    gfx::FontPaletteValueSet* aPaletteValueSet)
+      : context(aContext), paletteValueSet(aPaletteValueSet) {}
+
   gfxContext* context;
-  mozilla::gfx::PaletteCache& paletteCache;
   PropertyProvider* provider = nullptr;
   gfxFloat* advanceWidth = nullptr;
   mozilla::SVGContextPaint* contextPaint = nullptr;
@@ -365,13 +368,11 @@ struct nsTextFrame::DrawTextRunParams {
   nscolor textColor = NS_RGBA(0, 0, 0, 0);
   nscolor textStrokeColor = NS_RGBA(0, 0, 0, 0);
   nsAtom* fontPalette = nullptr;
+  gfx::FontPaletteValueSet* paletteValueSet = nullptr;
   float textStrokeWidth = 0.0f;
   bool drawSoftHyphen = false;
   bool hasTextShadow = false;
   bool paintingShadows = false;
-  DrawTextRunParams(gfxContext* aContext,
-                    mozilla::gfx::PaletteCache& aPaletteCache)
-      : context(aContext), paletteCache(aPaletteCache) {}
 };
 
 struct nsTextFrame::ClipEdges {
@@ -402,15 +403,16 @@ struct nsTextFrame::ClipEdges {
 };
 
 struct nsTextFrame::DrawTextParams : nsTextFrame::DrawTextRunParams {
+  DrawTextParams(gfxContext* aContext,
+                 gfx::FontPaletteValueSet* aPaletteValueSet)
+      : DrawTextRunParams(aContext, aPaletteValueSet) {}
+
   Point framePt;
   LayoutDeviceRect dirtyRect;
   const nsTextPaintStyle* textStyle = nullptr;
   const ClipEdges* clipEdges = nullptr;
   const nscolor* decorationOverrideColor = nullptr;
   Range glyphRange;
-  DrawTextParams(gfxContext* aContext,
-                 mozilla::gfx::PaletteCache& aPaletteCache)
-      : DrawTextRunParams(aContext, aPaletteCache) {}
 };
 
 struct nsTextFrame::PaintShadowParams {
@@ -1466,8 +1468,16 @@ BuildTextRunsScanner::FindBoundaryResult BuildTextRunsScanner::FindBoundaries(
     }
     const CharacterDataBuffer& characterDataBuffer =
         textFrame->CharacterDataBuffer();
-    uint32_t start = textFrame->GetContentOffset();
-    uint32_t length = textFrame->GetContentLength();
+    const int32_t start = textFrame->GetContentOffset();
+    const int32_t end = textFrame->GetContentEnd();
+    const int32_t bufferLength = characterDataBuffer.GetLength();
+
+    if (MOZ_UNLIKELY(start < 0 || end < start || end > bufferLength)) {
+      MOZ_ASSERT_UNREACHABLE("Invalid text-frame content range");
+      return FB_CONTINUE;
+    }
+
+    int32_t length = end - start;
     const void* text;
     const nsAtom* language = textFrame->StyleFont()->mLanguage;
     if (characterDataBuffer.Is2b()) {
@@ -1775,53 +1785,61 @@ bool BuildTextRunsScanner::IsTextRunValidForMappedFlows(
 void BuildTextRunsScanner::FlushFrames(bool aFlushLineBreaks,
                                        bool aSuppressTrailingBreak) {
   RefPtr<gfxTextRun> textRun;
-  if (!mMappedFlows.IsEmpty()) {
-    if (!mSkipIncompleteTextRuns && mCurrentFramesAllSameTextRun &&
-        !!(mCurrentFramesAllSameTextRun->GetFlags2() &
-           nsTextFrameUtils::Flags::IncomingWhitespace) ==
-            !!(mCurrentRunContextInfo &
-               nsTextFrameUtils::INCOMING_WHITESPACE) &&
-        !!(mCurrentFramesAllSameTextRun->GetFlags() &
-           gfx::ShapedTextFlags::TEXT_INCOMING_ARABICCHAR) ==
-            !!(mCurrentRunContextInfo &
-               nsTextFrameUtils::INCOMING_ARABICCHAR) &&
-        IsTextRunValidForMappedFlows(mCurrentFramesAllSameTextRun)) {
-      // Optimization: We do not need to (re)build the textrun.
-      textRun = mCurrentFramesAllSameTextRun;
 
-      if (mDoLineBreaking) {
-        // Feed this run's text into the linebreaker to provide context.
-        if (!SetupLineBreakerContext(textRun)) {
-          return;
+  // Single-iteration do-while to allow `break` to jump to finalization code in
+  // case of allocation failure in SetupLineBreakerContext or AppendElements.
+  do {
+    if (!mMappedFlows.IsEmpty()) {
+      if (!mSkipIncompleteTextRuns && mCurrentFramesAllSameTextRun &&
+          !!(mCurrentFramesAllSameTextRun->GetFlags2() &
+             nsTextFrameUtils::Flags::IncomingWhitespace) ==
+              !!(mCurrentRunContextInfo &
+                 nsTextFrameUtils::INCOMING_WHITESPACE) &&
+          !!(mCurrentFramesAllSameTextRun->GetFlags() &
+             gfx::ShapedTextFlags::TEXT_INCOMING_ARABICCHAR) ==
+              !!(mCurrentRunContextInfo &
+                 nsTextFrameUtils::INCOMING_ARABICCHAR) &&
+          IsTextRunValidForMappedFlows(mCurrentFramesAllSameTextRun)) {
+        // Optimization: We do not need to (re)build the textrun.
+        textRun = mCurrentFramesAllSameTextRun;
+
+        if (mDoLineBreaking) {
+          // Feed this run's text into the linebreaker to provide context.
+          // Note that SetupLineBreakerContext returns false in case of an
+          // internal allocation failure.
+          if (!SetupLineBreakerContext(textRun)) {
+            break;
+          }
         }
-      }
 
-      // Update mNextRunContextInfo appropriately
-      mNextRunContextInfo = nsTextFrameUtils::INCOMING_NONE;
-      if (textRun->GetFlags2() & nsTextFrameUtils::Flags::TrailingWhitespace) {
-        mNextRunContextInfo |= nsTextFrameUtils::INCOMING_WHITESPACE;
-      }
-      if (textRun->GetFlags() &
-          gfx::ShapedTextFlags::TEXT_TRAILING_ARABICCHAR) {
-        mNextRunContextInfo |= nsTextFrameUtils::INCOMING_ARABICCHAR;
-      }
-    } else {
-      AutoTArray<uint8_t, BIG_TEXT_NODE_SIZE> buffer;
-      uint32_t bufferSize = mMaxTextLength * (mDoubleByteText ? 2 : 1);
-      if (bufferSize < mMaxTextLength || bufferSize == UINT32_MAX ||
-          !buffer.AppendElements(bufferSize, fallible)) {
-        return;
-      }
-      textRun = BuildTextRunForFrames(buffer.Elements());
-      if (textRun) {
-        if (gfxPlatform::GetPlatform()->OpenTypeSVGEnabled()) {
-          // Record the textrun for call to CreateObserversForAnimatedGlyphs,
-          // done after line-breaking etc is complete.
-          mCreatedTextRuns.AppendElement(textRun);
+        // Update mNextRunContextInfo appropriately
+        mNextRunContextInfo = nsTextFrameUtils::INCOMING_NONE;
+        if (textRun->GetFlags2() &
+            nsTextFrameUtils::Flags::TrailingWhitespace) {
+          mNextRunContextInfo |= nsTextFrameUtils::INCOMING_WHITESPACE;
+        }
+        if (textRun->GetFlags() &
+            gfx::ShapedTextFlags::TEXT_TRAILING_ARABICCHAR) {
+          mNextRunContextInfo |= nsTextFrameUtils::INCOMING_ARABICCHAR;
+        }
+      } else {
+        AutoTArray<uint8_t, BIG_TEXT_NODE_SIZE> buffer;
+        uint32_t bufferSize = mMaxTextLength * (mDoubleByteText ? 2 : 1);
+        if (bufferSize < mMaxTextLength || bufferSize == UINT32_MAX ||
+            !buffer.AppendElements(bufferSize, fallible)) {
+          break;
+        }
+        textRun = BuildTextRunForFrames(buffer.Elements());
+        if (textRun) {
+          if (gfxPlatform::GetPlatform()->OpenTypeSVGEnabled()) {
+            // Record the textrun for call to CreateObserversForAnimatedGlyphs,
+            // done after line-breaking etc is complete.
+            mCreatedTextRuns.AppendElement(textRun);
+          }
         }
       }
     }
-  }
+  } while (false);
 
   if (aFlushLineBreaks) {
     FlushLineBreaks(aSuppressTrailingBreak ? nullptr : textRun.get());
@@ -6865,7 +6883,7 @@ void nsTextFrame::PaintOneShadow(const PaintShadowParams& aParams,
   // need to translate any coordinates to fit on the surface.
   gfxFloat advanceWidth;
   nsTextPaintStyle textPaintStyle(this);
-  DrawTextParams params(shadowContext, PresContext()->FontPaletteCache());
+  DrawTextParams params(shadowContext, PresContext()->GetFontPaletteValueSet());
   params.paintingShadows = true;
   params.advanceWidth = &advanceWidth;
   params.dirtyRect = aParams.dirtyRect;
@@ -7191,7 +7209,8 @@ bool nsTextFrame::PaintTextWithSelectionColors(
   }
 
   gfxFloat advance;
-  DrawTextParams params(aParams.context, PresContext()->FontPaletteCache());
+  DrawTextParams params(aParams.context,
+                        PresContext()->GetFontPaletteValueSet());
   params.dirtyRect = aParams.dirtyRect;
   params.framePt = aParams.framePt;
   params.provider = aParams.provider;
@@ -7476,13 +7495,13 @@ void nsTextFrame::DrawEmphasisMarks(gfxContext* aContext, WritingMode aWM,
       pt.x += info->baselineOffset;
     }
   }
+  auto* paletteValueSet = PresContext()->GetFontPaletteValueSet();
   if (!isTextCombined) {
     mTextRun->DrawEmphasisMarks(aContext, info->textRun.get(), info->advance,
-                                pt, aRange, aProvider,
-                                PresContext()->FontPaletteCache());
+                                pt, aRange, aProvider, paletteValueSet);
   } else {
     pt.y += (GetSize().height - info->advance) / 2;
-    gfxTextRun::DrawParams params(aContext, PresContext()->FontPaletteCache());
+    gfxTextRun::DrawParams params(aContext, paletteValueSet);
     info->textRun->Draw(Range(info->textRun.get()), pt, params);
   }
 }
@@ -7826,7 +7845,8 @@ void nsTextFrame::PaintText(const PaintTextParams& aParams,
   }
 
   gfxFloat advanceWidth;
-  DrawTextParams params(aParams.context, PresContext()->FontPaletteCache());
+  DrawTextParams params(aParams.context,
+                        PresContext()->GetFontPaletteValueSet());
   params.dirtyRect = aParams.dirtyRect;
   params.framePt = aParams.framePt;
   params.provider = &provider;
@@ -7851,7 +7871,7 @@ static void DrawTextRun(const gfxTextRun* aTextRun,
                         gfxTextRun::Range aRange,
                         const nsTextFrame::DrawTextRunParams& aParams,
                         nsTextFrame* aFrame) {
-  gfxTextRun::DrawParams params(aParams.context, aParams.paletteCache);
+  gfxTextRun::DrawParams params(aParams.context, aParams.paletteValueSet);
   params.provider = aParams.provider;
   params.advanceWidth = aParams.advanceWidth;
   params.contextPaint = aParams.contextPaint;
@@ -9661,7 +9681,7 @@ static bool FindFirstLetterRange(const CharacterDataBuffer& aBuffer,
   // after the virama would be acceptable). So results may be imperfect,
   // depending how the font has chosen to implement visible viramas.
   if (usesIndicHalfForms) {
-    while (i + 1 < length &&
+    while (i + 1 < length && iter.GetSkippedOffset() < aTextRun->GetLength() &&
            !aTextRun->IsLigatureGroupStart(iter.GetSkippedOffset())) {
       char32_t c = aBuffer.ScalarValueAt(AssertedCast<uint32_t>(aOffset + i));
       if (intl::UnicodeProperties::GetCombiningClass(c) ==
@@ -9941,7 +9961,7 @@ void nsTextFrame::AddInlineMinISizeForFlow(gfxContext* aRenderingContext,
           wordAdvance += g->GetSimpleAdvance();
         } else if (!hasSpacing) {
           if (uint32_t count = g->GetGlyphCount()) {
-            const auto* details = textRun->GetDetailedGlyphs(g - glyphs);
+            const auto* details = textRun->GetDetailedGlyphs(g - glyphs, count);
             while (count--) {
               wordAdvance += details->mAdvance;
               ++details;
@@ -9992,7 +10012,7 @@ void nsTextFrame::AddInlineMinISizeForFlow(gfxContext* aRenderingContext,
         wordAdvance = 0;
         if (!preformattedNewline && !preformattedTab && !hasSpacing) {
           if (uint32_t count = g->GetGlyphCount()) {
-            const auto* details = textRun->GetDetailedGlyphs(g - glyphs);
+            const auto* details = textRun->GetDetailedGlyphs(g - glyphs, count);
             while (count--) {
               wordAdvance += details->mAdvance;
               ++details;
@@ -10257,7 +10277,7 @@ void nsTextFrame::AddInlinePrefISizeForFlow(gfxContext* aRenderingContext,
       // PropertyProvider; we'll call textRun->GetAdvanceWidth instead.
       if (canUseSimpleAdvance) {
         if (uint32_t count = g->GetGlyphCount()) {
-          const auto* details = textRun->GetDetailedGlyphs(g - glyphs);
+          const auto* details = textRun->GetDetailedGlyphs(g - glyphs, count);
           while (count--) {
             runAdvance += details->mAdvance;
             ++details;
@@ -10691,7 +10711,7 @@ void nsTextFrame::SetFirstLetterLength(int32_t aLength) {
     next = letterFrame->CreateContinuationForFramesAfter(this);
   }
 
-  next->mContentOffset = GetContentOffset() + aLength;
+  SetLength(aLength, nullptr, 0);
 
   ClearTextRuns();
 }

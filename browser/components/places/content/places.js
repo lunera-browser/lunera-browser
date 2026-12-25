@@ -184,6 +184,8 @@ var PlacesOrganizer = {
     var leftPaneSelection = "AllBookmarks"; // default to all-bookmarks
     if (window.arguments && window.arguments[0]) {
       leftPaneSelection = window.arguments[0];
+    } else if (["#History", "#Downloads"].includes(location.hash)) {
+      leftPaneSelection = location.hash.slice(1);
     }
 
     this.selectLeftPaneContainerByHierarchy(leftPaneSelection);

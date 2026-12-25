@@ -15,6 +15,8 @@
   skin/classic/global/aboutHttpsOnlyError.css              (../../shared/aboutHttpsOnlyError.css)
   skin/classic/global/aboutMemory.css                      (../../shared/aboutMemory.css)
   skin/classic/global/aboutNetError.css                    (../../shared/aboutNetError.css)
+  skin/classic/global/lumen-offline.css                    (../../shared/lumen-offline.css)
+  skin/classic/global/lumen-offline-mark.svg               (../../shared/lumen-offline-mark.svg)
   skin/classic/global/aboutNetworking.css                  (../../shared/aboutNetworking.css)
   skin/classic/global/aboutReader.css                      (../../shared/aboutReader.css)
   skin/classic/global/aboutLicense.css                     (../../shared/aboutLicense.css)

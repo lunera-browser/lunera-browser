@@ -284,6 +284,29 @@ export var ChromeMigrationUtils = {
         Opera: [["AppData", "Opera Software", "Opera Stable"]],
         "Opera GX": [["AppData", "Opera Software", "Opera GX Stable"]],
         Vivaldi: [["LocalAppData", "Vivaldi", "User Data"]],
+        "Chrome Dev": [["LocalAppData", "Google", "Chrome Dev", "User Data"]],
+        "Edge Dev": [["LocalAppData", "Microsoft", "Edge Dev", "User Data"]],
+        "Edge Canary": [["LocalAppData", "Microsoft", "Edge SxS", "User Data"]],
+        Helium: [["LocalAppData", "imput", "Helium", "User Data"]],
+        Yandex: [["LocalAppData", "Yandex", "YandexBrowser", "User Data"]],
+        Thorium: [["LocalAppData", "Thorium", "User Data"]],
+        Supermium: [["LocalAppData", "Supermium", "User Data"]],
+        Comet: [["LocalAppData", "Perplexity", "Comet", "User Data"]],
+        Arc: [
+          [
+            "LocalAppData",
+            "Packages",
+            "TheBrowserCompany.Arc_ttt1ap7aakyb4",
+            "LocalCache",
+            "Local",
+            "Arc",
+            "User Data",
+          ],
+        ],
+        "Avast Secure Browser": [
+          ["LocalAppData", "AVAST Software", "Browser", "User Data"],
+        ],
+        "Cent Browser": [["LocalAppData", "CentBrowser", "User Data"]],
       },
       macosx: {
         Brave: [

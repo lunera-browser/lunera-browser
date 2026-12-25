@@ -19,6 +19,102 @@
   skin/classic/browser/blockedSite.css                         (../shared/blockedSite.css)
   skin/classic/browser/browser-colors.css                      (../shared/browser-colors.css)
   skin/classic/browser/browser-shared.css                      (../shared/browser-shared.css)
+  skin/classic/browser/lumen.css                               (../shared/lumen/lumen.css)
+  skin/classic/browser/lumen-content.css                       (../shared/lumen/lumen-content.css)
+  skin/classic/browser/lumen-layout.css                        (../shared/lumen/lumen-layout.css)
+  skin/classic/browser/lumen-kurve.css                         (../shared/lumen/lumen-kurve.css)
+  skin/classic/browser/lumen-sturm.css                         (../shared/lumen/lumen-sturm.css)
+  skin/classic/browser/lumen-account.css                       (../shared/lumen/lumen-account.css)
+  skin/classic/browser/lumen-ruhe.css                          (../shared/lumen/lumen-ruhe.css)
+  skin/classic/browser/lumen-spaces.css                        (../shared/lumen/lumen-spaces.css)
+  skin/classic/browser/lumen-guss.css                          (../shared/lumen/lumen-guss.css)
+  skin/classic/browser/lumen-pages.css                         (../shared/lumen/lumen-pages.css)
+  skin/classic/browser/lumen-dialog.css                        (../shared/lumen/lumen-dialog.css)
+  skin/classic/browser/lumen/lumen-mark.svg                    (../shared/lumen/lumen-mark.svg)
+  skin/classic/browser/lumen/icons/                            (../shared/lumen/icons/*.svg)
+  skin/classic/browser/lumen/lumen-mark-mono.svg               (../shared/lumen/lumen-mark-mono.svg)
+  skin/classic/browser/lumen/lumen-illustration.svg            (../shared/lumen/lumen-illustration.svg)
+  skin/classic/browser/lumen/lumen-illustration-error.svg      (../shared/lumen/lumen-illustration-error.svg)
+  skin/classic/browser/lumen/lumen-trust-enabled.svg               (../shared/lumen/lumen-trust-enabled.svg)
+  skin/classic/browser/lumen/lumen-trust-disabled.svg              (../shared/lumen/lumen-trust-disabled.svg)
+  skin/classic/browser/lumen/lumen-trust-warning.svg               (../shared/lumen/lumen-trust-warning.svg)
+  content/browser/lumen/altui/browser.html                     (../shared/lumen/altui/browser.html)
+  content/browser/lumen/altui/settings.html                    (../shared/lumen/altui/settings.html)
+  content/browser/lumen/altui/newtab.html                      (../shared/lumen/altui/newtab.html)
+  content/browser/lumen/altui/library.html                     (../shared/lumen/altui/library.html)
+  content/browser/lumen/altui/css/                             (../shared/lumen/altui/css/*.css)
+  content/browser/lumen/altui/js/                              (../shared/lumen/altui/js/*.js)
+  content/browser/lumen/altui/shared/                          (../shared/lumen/altui/shared/*)
+  content/browser/lumen/altui/fonts/                           (../shared/lumen/altui/fonts/*)
+  content/browser/lumen/altui/img/                             (../shared/lumen/altui/img/*.*)
+  content/browser/lumen/altui/img/engines/                     (../shared/lumen/altui/img/engines/*.png)
+% override chrome://global/skin/illustrations/no-connection.svg chrome://browser/skin/lumen/lumen-illustration-error.svg
+% override chrome://global/skin/illustrations/error-malformed-url.svg chrome://browser/skin/lumen/lumen-illustration-error.svg
+% override chrome://global/skin/illustrations/security-error.svg chrome://browser/skin/lumen/lumen-illustration-error.svg
+% override chrome://global/skin/illustrations/about-license.svg chrome://browser/skin/lumen/lumen-illustration.svg
+% override chrome://global/skin/icons/settings.svg chrome://browser/skin/lumen/icons/settings.svg
+% override chrome://global/skin/icons/search-glass.svg chrome://browser/skin/lumen/icons/search.svg
+% override chrome://global/skin/icons/reload.svg chrome://browser/skin/lumen/icons/reload.svg
+% override chrome://global/skin/icons/close.svg chrome://browser/skin/lumen/icons/x.svg
+% override chrome://global/skin/icons/plus.svg chrome://browser/skin/lumen/icons/plus.svg
+% override chrome://global/skin/icons/minus.svg chrome://browser/skin/lumen/icons/minus.svg
+% override chrome://global/skin/icons/info.svg chrome://browser/skin/lumen/icons/info.svg
+% override chrome://global/skin/icons/warning.svg chrome://browser/skin/lumen/icons/warn.svg
+% override chrome://global/skin/icons/edit.svg chrome://browser/skin/lumen/icons/edit.svg
+% override chrome://global/skin/icons/delete.svg chrome://browser/skin/lumen/icons/trash.svg
+% override chrome://global/skin/icons/eye.svg chrome://browser/skin/lumen/icons/eye.svg
+% override chrome://global/skin/icons/eye-slash.svg chrome://browser/skin/lumen/icons/eyeOff.svg
+% override chrome://global/skin/icons/open-in-new.svg chrome://browser/skin/lumen/icons/external.svg
+% override chrome://global/skin/icons/folder.svg chrome://browser/skin/lumen/icons/folder.svg
+% override chrome://global/skin/icons/highlights.svg chrome://browser/skin/lumen/icons/sparkle.svg
+% override chrome://global/skin/icons/defaultFavicon.svg chrome://browser/skin/lumen/icons/site-placeholder.svg
+% override chrome://browser/skin/trustpanel-graphic-enabled.svg chrome://browser/skin/lumen/lumen-trust-enabled.svg
+% override chrome://browser/skin/trustpanel-graphic-disabled.svg chrome://browser/skin/lumen/lumen-trust-disabled.svg
+% override chrome://browser/skin/trustpanel-graphic-warning.svg chrome://browser/skin/lumen/lumen-trust-warning.svg
+% override chrome://global/skin/icons/print.svg chrome://browser/skin/lumen/icons/print.svg
+% override chrome://global/skin/icons/more.svg chrome://browser/skin/lumen/icons/dots.svg
+% override chrome://browser/skin/home.svg chrome://browser/skin/lumen/icons/home.svg
+% override chrome://browser/skin/history.svg chrome://browser/skin/lumen/icons/history.svg
+% override chrome://browser/skin/bookmark-hollow.svg chrome://browser/skin/lumen/icons/star.svg
+% override chrome://browser/skin/privateBrowsing.svg chrome://browser/skin/lumen/icons/incognito.svg
+% override chrome://browser/skin/screenshot.svg chrome://browser/skin/lumen/icons/camera.svg
+% override chrome://browser/skin/synced-tabs.svg chrome://browser/skin/lumen/icons/devices.svg
+% override chrome://browser/skin/login.svg chrome://browser/skin/lumen/icons/key.svg
+% override chrome://browser/skin/new-tab.svg chrome://browser/skin/lumen/icons/plus.svg
+% override chrome://browser/skin/window.svg chrome://browser/skin/lumen/icons/window.svg
+% override chrome://browser/skin/fullscreen.svg chrome://browser/skin/lumen/icons/expand.svg
+% override chrome://browser/skin/menu.svg chrome://browser/skin/lumen/icons/dots.svg
+% override chrome://browser/skin/forget.svg chrome://browser/skin/lumen/icons/broom.svg
+% override chrome://browser/skin/back.svg chrome://browser/skin/lumen/icons/back.svg
+% override chrome://browser/skin/forward.svg chrome://browser/skin/lumen/icons/forward.svg
+% override chrome://browser/skin/sidebar-collapsed.svg chrome://browser/skin/lumen/icons/sidebar.svg
+% override chrome://browser/skin/sidebar-expanded.svg chrome://browser/skin/lumen/icons/sidebar.svg
+% override chrome://browser/skin/translations.svg chrome://browser/skin/lumen/icons/translate.svg
+% override chrome://browser/skin/reader-mode.svg chrome://browser/skin/lumen/icons/book.svg
+% override chrome://browser/skin/firefox-view.svg chrome://browser/skin/lumen/icons/tabs.svg
+% override chrome://browser/skin/downloads/downloads.svg chrome://browser/skin/lumen/icons/download.svg
+% override chrome://browser/skin/preferences/category-general.svg chrome://browser/skin/lumen/icons/user.svg
+% override chrome://browser/skin/preferences/category-sync.svg chrome://browser/skin/lumen/icons/devices.svg
+% override chrome://browser/skin/preferences/category-search.svg chrome://browser/skin/lumen/icons/search.svg
+% override chrome://browser/skin/preferences/category-privacy-security.svg chrome://browser/skin/lumen/icons/shieldCheck.svg
+% override chrome://mozapps/skin/extensions/extension.svg chrome://browser/skin/lumen/icons/puzzle.svg
+% override chrome://browser/skin/trust-icon-active.svg chrome://browser/skin/lumen/icons/shield.svg
+% override chrome://global/skin/icons/chevron.svg chrome://browser/skin/lumen/icons/down.svg
+% override chrome://global/skin/icons/arrow-right.svg chrome://browser/skin/lumen/icons/chevronRight.svg
+% override chrome://global/skin/icons/help.svg chrome://browser/skin/lumen/icons/info.svg
+% override chrome://browser/skin/import.svg chrome://browser/skin/lumen/icons/download2.svg
+% override chrome://browser/skin/permissions.svg chrome://browser/skin/lumen/icons/lock.svg
+% override chrome://browser/skin/sync.svg chrome://browser/skin/lumen/icons/devices.svg
+% override chrome://global/skin/icons/cursor-arrow.svg chrome://browser/skin/lumen/icons/tabs.svg
+% override chrome://browser/skin/fxa/avatar-empty.svg chrome://browser/skin/lumen/icons/user.svg
+% override chrome://global/skin/icons/search-textbox.svg chrome://browser/skin/lumen/icons/search.svg
+% override chrome://global/skin/illustrations/kit-happy.svg chrome://browser/skin/lumen/lumen-illustration.svg
+% override chrome://global/skin/illustrations/kit-concerned.svg chrome://browser/skin/lumen/lumen-illustration.svg
+% override chrome://global/skin/illustrations/kit-in-circle.svg chrome://browser/skin/lumen/lumen-illustration.svg
+% override chrome://browser/skin/preferences/fox-ai.svg chrome://browser/skin/lumen/lumen-illustration.svg
+% override chrome://browser/skin/sidebar/firefox.svg chrome://browser/skin/lumen/lumen-mark-mono.svg
+% override chrome://browser/skin/preferences/mozilla-16.svg chrome://browser/skin/lumen/lumen-mark-mono.svg
+% override chrome://browser/skin/preferences/mozilla-logo.svg chrome://browser/skin/lumen/lumen-mark-mono.svg
   skin/classic/browser/formautofill-notification.css           (../shared/formautofill-notification.css)
   skin/classic/browser/identity-credential-notification.css    (../shared/identity-credential-notification.css)
   skin/classic/browser/menupanel.css                           (../shared/menupanel.css)

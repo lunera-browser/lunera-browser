@@ -29,7 +29,6 @@ ChromeUtils.defineESModuleGetters(lazy, {
   EveryWindow: "resource:///modules/EveryWindow.sys.mjs",
   ExperimentAPI: "resource://nimbus/ExperimentAPI.sys.mjs",
   MigrationUtils: "resource:///modules/MigrationUtils.sys.mjs",
-  NimbusFeatures: "resource://nimbus/ExperimentAPI.sys.mjs",
   PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
   setTimeout: "resource://gre/modules/Timer.sys.mjs",
   TelemetryUtils: "resource://gre/modules/TelemetryUtils.sys.mjs",
@@ -102,6 +101,7 @@ export const PROFILE_THEMES_MAP = new Map([
       dataL10nTitle: "profiles-yellow-theme-title",
       downloadURL:
         "https://addons.mozilla.org/firefox/downloads/file/4552782/profiles_yellow-1.0.xpi",
+      version: "1.0",
       colors: {
         light: {
           chromeColor: "rgb(255, 230, 153)",
@@ -123,6 +123,7 @@ export const PROFILE_THEMES_MAP = new Map([
       dataL10nTitle: "profiles-orange-theme-title",
       downloadURL:
         "https://addons.mozilla.org/firefox/downloads/file/4552788/profiles_orange-1.0.xpi",
+      version: "1.0",
       colors: {
         light: {
           chromeColor: "rgb(255, 205, 158)",
@@ -144,6 +145,7 @@ export const PROFILE_THEMES_MAP = new Map([
       dataL10nTitle: "profiles-red-theme-title",
       downloadURL:
         "https://addons.mozilla.org/firefox/downloads/file/4552785/profiles_red-1.0.xpi",
+      version: "1.0",
       colors: {
         light: {
           chromeColor: "rgb(255, 195, 201)",
@@ -165,6 +167,7 @@ export const PROFILE_THEMES_MAP = new Map([
       dataL10nTitle: "profiles-pink-theme-title",
       downloadURL:
         "https://addons.mozilla.org/firefox/downloads/file/4552787/profiles_pink-1.0.xpi",
+      version: "1.0",
       colors: {
         light: {
           chromeColor: "rgb(255, 194, 219)",
@@ -186,6 +189,7 @@ export const PROFILE_THEMES_MAP = new Map([
       dataL10nTitle: "profiles-purple-theme-title",
       downloadURL:
         "https://addons.mozilla.org/firefox/downloads/file/4552786/profiles_purple-1.0.xpi",
+      version: "1.0",
       colors: {
         light: {
           chromeColor: "rgb(247, 202, 255)",
@@ -207,6 +211,7 @@ export const PROFILE_THEMES_MAP = new Map([
       dataL10nTitle: "profiles-violet-theme-title",
       downloadURL:
         "https://addons.mozilla.org/firefox/downloads/file/4552784/profiles_violet-1.0.xpi",
+      version: "1.0",
       colors: {
         light: {
           chromeColor: "rgb(221, 207, 255)",
@@ -228,6 +233,7 @@ export const PROFILE_THEMES_MAP = new Map([
       dataL10nTitle: "profiles-blue-theme-title",
       downloadURL:
         "https://addons.mozilla.org/firefox/downloads/file/4551961/profiles_blue-1.0.xpi",
+      version: "1.0",
       colors: {
         light: {
           chromeColor: "rgb(171, 223, 255)",
@@ -249,6 +255,7 @@ export const PROFILE_THEMES_MAP = new Map([
       dataL10nTitle: "profiles-green-theme-title",
       downloadURL:
         "https://addons.mozilla.org/firefox/downloads/file/4552789/profiles_green-1.0.xpi",
+      version: "1.0",
       colors: {
         light: {
           chromeColor: "rgb(181, 240, 181)",
@@ -270,6 +277,7 @@ export const PROFILE_THEMES_MAP = new Map([
       dataL10nTitle: "profiles-cyan-theme-title",
       downloadURL:
         "https://addons.mozilla.org/firefox/downloads/file/4552790/profiles_cyan-1.0.xpi",
+      version: "1.0",
       colors: {
         light: {
           chromeColor: "rgb(166, 236, 244)",
@@ -379,7 +387,6 @@ class SelectableProfileServiceClass extends EventEmitter {
   constructor() {
     super();
 
-    this.onNimbusUpdate = this.onNimbusUpdate.bind(this);
     this.themeObserver = this.themeObserver.bind(this);
     this.matchMediaObserver = this.matchMediaObserver.bind(this);
     this.prefObserver = (subject, topic, prefName) =>
@@ -524,12 +531,6 @@ class SelectableProfileServiceClass extends EventEmitter {
     await this.#attemptFlushProfileService();
   }
 
-  onNimbusUpdate() {
-    if (lazy.NimbusFeatures.selectableProfiles.getVariable("enabled")) {
-      Services.prefs.setBoolPref(PROFILES_PREF_NAME, true);
-    }
-  }
-
   /**
    * At startup, store the nsToolkitProfile for the group.
    * Get the groupDBPath from the nsToolkitProfile, and connect to it.
@@ -552,8 +553,6 @@ class SelectableProfileServiceClass extends EventEmitter {
     if (this.#initialized) {
       return;
     }
-
-    lazy.NimbusFeatures.selectableProfiles.onUpdate(this.onNimbusUpdate);
 
     this.#profileService = ProfilesDatastoreService.toolkitProfileService;
 
@@ -707,8 +706,6 @@ class SelectableProfileServiceClass extends EventEmitter {
       this.themeObserver,
       "lightweight-theme-styling-update"
     );
-
-    lazy.NimbusFeatures.selectableProfiles.offUpdate(this.onNimbusUpdate);
 
     this.#currentProfile = null;
     this.#badge = null;
@@ -1016,7 +1013,12 @@ class SelectableProfileServiceClass extends EventEmitter {
       if (themeEntry?.downloadURL) {
         let themeInstall = await lazy.AddonManager.getInstallForURL(
           themeEntry.downloadURL,
-          { telemetryInfo }
+          {
+            id: themeId,
+            telemetryInfo,
+            type: "theme",
+            version: themeEntry.version,
+          }
         );
         await themeInstall.install();
         theme = await lazy.AddonManager.getAddonByID(themeId);
@@ -1429,34 +1431,30 @@ class SelectableProfileServiceClass extends EventEmitter {
   async addSelectableProfilePrefs(profileDirPath) {
     const sharedPrefs = await this.getAllDBPrefs();
 
-    const filteredPrefs = sharedPrefs.filter(
-      pref =>
-        !SelectableProfileServiceClass.ignoredSharedPrefs.includes(pref.name)
+    let prefsToAdd = new Map(
+      sharedPrefs
+        .filter(
+          pref =>
+            !SelectableProfileServiceClass.ignoredSharedPrefs.includes(
+              pref.name
+            )
+        )
+        .map(({ name, value }) => [name, value])
     );
-
-    const prefsToAdd = [];
-    for (let pref of filteredPrefs) {
-      prefsToAdd.push(
-        `user_pref("${pref.name}", ${
-          pref.type === "string" ? `"${pref.value}"` : `${pref.value}`
-        });`
-      );
-    }
 
     // Preferences that must be set for selectable profiles.
-    prefsToAdd.push(`user_pref("browser.profiles.enabled", true);`);
-    prefsToAdd.push(`user_pref("browser.profiles.created", true);`);
-    prefsToAdd.push(
-      `user_pref("toolkit.profiles.storeID", "${this.storeID}");`
-    );
-    prefsToAdd.push(
-      `user_pref("${DAU_GROUPID_PREF_NAME}", "${await this.getDBPref(DAU_GROUPID_PREF_NAME)}");`
-    );
+    prefsToAdd.set("browser.profiles.enabled", true);
+    prefsToAdd.set("browser.profiles.created", true);
+    prefsToAdd.set("toolkit.profiles.storeID", this.storeID);
 
     const LINEBREAK = AppConstants.platform === "win" ? "\r\n" : "\n";
     await IOUtils.writeUTF8(
       PathUtils.join(profileDirPath, "prefs.js"),
-      prefsToAdd.join(LINEBREAK) + LINEBREAK,
+      Array.from(
+        prefsToAdd,
+        ([name, value]) =>
+          `user_pref(${JSON.stringify(name)}, ${typeof value === "string" ? JSON.stringify(value) : value});`
+      ).join(LINEBREAK) + LINEBREAK,
       { mode: "appendOrCreate" }
     );
   }

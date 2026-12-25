@@ -45,12 +45,12 @@ ManifestDPIAware true
 
 Var TmpVal
 Var MaintCertKey
-Var ShouldOpenSurvey
 Var ShouldSendPing
 Var InstalledVersion
 Var InstalledBuildID
 Var ShouldPromptForRefresh
 Var RefreshRequested
+Var RemoveUserData
 ; AddTaskbarSC is defined here in order to silence warnings from inside
 ; MigrateTaskBarShortcut and is not intended to be used here.
 ; See Bug 1329869 for more.
@@ -150,8 +150,6 @@ OutFile "helper.exe"
 !endif
 ShowUnInstDetails nevershow
 
-!define URLUninstallSurvey "https://qsurvey.mozilla.com/s3/FF-Desktop-Post-Uninstall?channel=${UpdateChannel}&version=${AppVersion}&osversion="
-
 ; Support for the profile refresh feature
 !define URLProfileRefreshHelp "https://support.mozilla.org/kb/refresh-firefox-reset-add-ons-and-settings"
 
@@ -193,16 +191,12 @@ ShowUnInstDetails nevershow
 !insertmacro MUI_UNPAGE_WELCOME
 
 ; Custom Uninstall Confirm Page
-UninstPage custom un.preConfirm
+UninstPage custom un.preConfirm un.leaveConfirm
 
 ; Remove Files Page
 !insertmacro MUI_UNPAGE_INSTFILES
 
 ; Finish Page
-!define MUI_FINISHPAGE_SHOWREADME
-!define MUI_FINISHPAGE_SHOWREADME_NOTCHECKED
-!define MUI_FINISHPAGE_SHOWREADME_TEXT $(UN_SURVEY_CHECKBOX_LABEL)
-!define MUI_FINISHPAGE_SHOWREADME_FUNCTION un.Survey
 !define MUI_PAGE_CUSTOMFUNCTION_PRE un.preFinish
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.showFinish
 !insertmacro MUI_UNPAGE_FINISH
@@ -212,15 +206,6 @@ ChangeUI IDD_VERIFY "${NSISDIR}\Contrib\UIs\default.exe"
 
 ################################################################################
 # Helper Functions
-
-Function un.Survey
-  ; We can't actually call ExecInExplorer here because it's going to have to
-  ; make some marshalled COM calls and those are not allowed from within a
-  ; synchronous message handler (where we currently are); we'll be thrown
-  ; RPC_E_CANTCALLOUT_ININPUTSYNCCALL if we try. So all we can do is record
-  ; that we need to make the call later, which we'll do from un.onGUIEnd.
-  StrCpy $ShouldOpenSurvey "1"
-FunctionEnd
 
 ; This function is used to uninstall the maintenance service if the
 ; application currently being uninstalled is the last application to use the
@@ -328,6 +313,8 @@ Function un.OpenRefreshHelpURL
 FunctionEnd
 
 Function un.SendUninstallPing
+  ; Lunera: keine Meldung an fremde Server
+  Return
   ; Notably, we only check the non-private AUMID here. There's no good reason
   ; to send the uninstall ping twice.
   ${If} $AppUserModelID == ""
@@ -462,6 +449,7 @@ Section "Uninstall"
   ${un.RegCleanPrefs} "Software\Mozilla\${AppName}"
   ${un.RegCleanUninstall}
   ${un.DeleteShortcuts}
+  ${DeleteOldBrandShortcuts}
 
   ${If} "$AppUserModelID" != ""
     ; Unregister resources associated with taskbar jump lists.
@@ -495,6 +483,7 @@ Section "Uninstall"
     ${un.RegCleanMain} "Software\Mozilla"
     ${un.RegCleanUninstall}
     ${un.DeleteShortcuts}
+    ${DeleteOldBrandShortcuts}
     ${un.SetAppLSPCategories}
   ${EndIf}
 
@@ -680,6 +669,9 @@ Section "Uninstall"
   ${If} ${FileExists} "$INSTDIR\defaults\pref\channel-prefs.js"
     Delete /REBOOTOK "$INSTDIR\defaults\pref\channel-prefs.js"
   ${EndIf}
+  ; Dateien der privaten Ausgabe stehen nicht in precomplete
+  Delete /REBOOTOK "$INSTDIR\defaults\pref\lunera-privat.js"
+  RmDir /r /REBOOTOK "$INSTDIR\vpn"
   RmDir "$INSTDIR\defaults\pref"
   RmDir "$INSTDIR\defaults"
   ${If} ${FileExists} "$INSTDIR\uninstall"
@@ -767,6 +759,13 @@ Section "Uninstall"
   ${If} "$0" == "true"
     liteFirewallW::RemoveRule "$INSTDIR\${FileMainEXE}" "${BrandShortName} ($INSTDIR)"
   ${EndIf}
+
+  ${If} $RemoveUserData == "1"
+    SetShellVarContext current
+    RMDir /r "$APPDATA\Lumen\Lumen"
+    RMDir /r "$LOCALAPPDATA\Lumen\Lumen"
+    RMDir "$APPDATA\Lumen"
+  ${EndIf}
 SectionEnd
 
 ################################################################################
@@ -794,6 +793,10 @@ Function un.preWelcome
 !ifdef MOZ_BITS_DOWNLOAD
   BitsUtils::StartBitsServiceBackground
 !endif
+
+  ${If} $ShouldPromptForRefresh != "1"
+    Abort
+  ${EndIf}
 
   ; We don't want the header bitmap showing on the welcome page.
   GetDlgItem $0 $HWNDPARENT 1046
@@ -944,7 +947,7 @@ Function un.preConfirm
   ${un.ChangeMUIHeaderImage} "$PLUGINSDIR\modern-header.bmp"
 
   ; Setup the unconfirm.ini file for the Custom Uninstall Confirm Page
-  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Settings" NumFields "3"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Settings" NumFields "4"
 
   WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 1" Type   "label"
   WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 1" Text   "$(UN_CONFIRM_UNINSTALLED_FROM)"
@@ -964,15 +967,30 @@ Function un.preConfirm
   WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 2" Bottom "30"
   WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 2" flags  "READONLY"
 
-  ${If} "$TmpVal" == "true"
-    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" Type   "label"
-    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" Text   "$(SUMMARY_REBOOT_REQUIRED_UNINSTALL)"
-    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" Left   "0"
-    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" Right  "-1"
-    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" Top    "35"
-    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" Bottom "45"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" Type   "checkbox"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" Text   "$(UN_REMOVE_DATA_CHECKBOX)"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" Left   "0"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" Right  "-1"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" Top    "42"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" Bottom "52"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 3" State  "0"
 
-    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Settings" NumFields "3"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 4" Type   "label"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 4" Text   "$(UN_REMOVE_DATA_DESC)"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 4" Left   "12"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 4" Right  "-1"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 4" Top    "54"
+  WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 4" Bottom "74"
+
+  ${If} "$TmpVal" == "true"
+    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 5" Type   "label"
+    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 5" Text   "$(SUMMARY_REBOOT_REQUIRED_UNINSTALL)"
+    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 5" Left   "0"
+    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 5" Right  "-1"
+    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 5" Top    "84"
+    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Field 5" Bottom "94"
+
+    WriteINIStr "$PLUGINSDIR\unconfirm.ini" "Settings" NumFields "5"
   ${EndIf}
 
   !insertmacro MUI_HEADER_TEXT "$(UN_CONFIRM_PAGE_TITLE)" ""
@@ -980,11 +998,19 @@ Function un.preConfirm
   ; The Summary custom page has a textbox that will automatically receive
   ; focus. This sets the focus to the Install button instead.
   !insertmacro MUI_INSTALLOPTIONS_INITDIALOG "unconfirm.ini"
+  ${If} $ShouldPromptForRefresh != "1"
+    GetDlgItem $0 $HWNDPARENT 3
+    ShowWindow $0 ${SW_HIDE}
+  ${EndIf}
   GetDlgItem $0 $HWNDPARENT 1
   System::Call "user32::SetFocus(i r0, i 0x0007, i,i)i"
   ${MUI_INSTALLOPTIONS_READ} $1 "unconfirm.ini" "Field 2" "HWND"
   SendMessage $1 ${WM_SETTEXT} 0 "STR:$INSTDIR"
   !insertmacro MUI_INSTALLOPTIONS_SHOW
+FunctionEnd
+
+Function un.leaveConfirm
+  ${MUI_INSTALLOPTIONS_READ} $RemoveUserData "unconfirm.ini" "Field 3" "State"
 FunctionEnd
 
 Function un.onUninstSuccess
@@ -1060,7 +1086,6 @@ Function un.onInit
   System::Call 'kernel32::SetDllDirectoryW(w "")'
 
   StrCpy $LANGUAGE 0
-  StrCpy $ShouldOpenSurvey "0"
 
   ${un.UninstallUnOnInitCommon}
 
@@ -1074,11 +1099,9 @@ Function un.onInit
   GetFullPathName $1 $1
 
   ; If there is an existing default profile, offer profile refresh.
+  ; Lunera: keine Abfrage zum Bereinigen, sie verweist auf fremde Hilfeseiten
   StrCpy $ShouldPromptForRefresh "0"
   StrCpy $RefreshRequested "0"
-  ${If} $1 != ""
-    StrCpy $ShouldPromptForRefresh "1"
-  ${EndIf}
 
   ; Load version info for uninstall ping (sent after uninstall is complete)
   ReadINIStr $InstalledVersion "$INSTDIR\application.ini" "App" "Version"
@@ -1113,29 +1136,6 @@ FunctionEnd
 
 Function un.onGUIEnd
   ${un.OnEndCommon}
-
-  ${If} $ShouldOpenSurvey == "1"
-    ; Though these values are sometimes incorrect due to bug 444664 it happens
-    ; so rarely it isn't worth working around it by reading the registry values.
-    ${WinVerGetMajor} $0
-    ${WinVerGetMinor} $1
-    ${WinVerGetBuild} $2
-    ${WinVerGetServicePackLevel} $3
-    StrCpy $R1 "${URLUninstallSurvey}$0.$1.$2.$3"
-
-    ; We can't just open the URL normally because we are most likely running
-    ; elevated without an unelevated process to redirect through, and we're
-    ; not going to go around starting elevated web browsers. But to start an
-    ; unelevated process directly from here we need a pretty nasty hack; see
-    ; the ExecInExplorer plugin code itself for the details.
-    ; If we were the default browser and we've now been uninstalled, we need
-    ; to take steps to make sure the user doesn't see an "open with" dialog;
-    ; they're helping us out by answering this survey, they don't need more
-    ; friction.
-    ; Windows 10 always seems to just clear the default browser, so for it
-    ; we'll manually invoke Edge using Edge's custom URI scheme.
-    ExecInExplorer::Exec "microsoft-edge:$R1"
-  ${EndIf}
 
   ; Finally send the ping, there's no GUI to freeze in case it is slow.
   ${If} $ShouldSendPing == "1"

@@ -19,5 +19,6 @@
 
 button {
   font: menu;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, Cantarell, sans-serif; /* lumen-font */
   margin-top: 6px;
 }

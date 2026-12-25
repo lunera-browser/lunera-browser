@@ -8,7 +8,7 @@ CONFIG_DIR = instgen
 ifeq ($(TARGET_CPU), aarch64)
 SFX_MODULE = $(topsrcdir)/other-licenses/7zstub/firefox/7zSD.ARM64.sfx
 else
-SFX_MODULE = $(topsrcdir)/other-licenses/7zstub/firefox/7zSD.Win32.sfx
+SFX_MODULE = $(topsrcdir)/other-licenses/7zstub/lumen/7zSD.Win32.sfx
 endif
 
 INSTALLER_FILES = \

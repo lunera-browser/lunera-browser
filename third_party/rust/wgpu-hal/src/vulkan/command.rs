@@ -138,8 +138,9 @@ impl crate::CommandEncoder for super::CommandEncoder {
         // previous name assigned to this.
         unsafe { self.device.set_object_name(raw, label.unwrap_or_default()) };
 
-        // Reset this in case the last renderpass was never ended.
+        // Reset some state in case the last renderpass was never ended.
         self.rpass_debug_marker_active = false;
+        self.end_of_pass_timer_query = None;
 
         let vk_info = vk::CommandBufferBeginInfo::default()
             .flags(vk::CommandBufferUsageFlags::ONE_TIME_SUBMIT);
@@ -994,7 +995,7 @@ impl crate::CommandEncoder for super::CommandEncoder {
 
     unsafe fn set_index_buffer<'a>(
         &mut self,
-        binding: crate::BufferBinding<'a, super::Buffer>,
+        binding: crate::BufferBinding<'a, super::Buffer, wgt::BufferAddress>,
         format: wgt::IndexFormat,
     ) {
         unsafe {
@@ -1009,7 +1010,7 @@ impl crate::CommandEncoder for super::CommandEncoder {
     unsafe fn set_vertex_buffer<'a>(
         &mut self,
         index: u32,
-        binding: crate::BufferBinding<'a, super::Buffer>,
+        binding: crate::BufferBinding<'a, super::Buffer, wgt::BufferAddress>,
     ) {
         let vk_buffers = [binding.buffer.raw];
         let vk_offsets = [binding.offset];

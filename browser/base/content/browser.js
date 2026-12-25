@@ -3268,6 +3268,37 @@ var gUIDensity = {
   },
 };
 
+function lumenUiText(pair) {
+  if (lumenUiGerman()) {
+    return pair[0];
+  }
+  return ChromeUtils.importESModule(
+    "chrome://browser/content/LuneraStrings.sys.mjs"
+  ).LuneraStrings.own(pair[1]);
+}
+
+// Lunera: Ist die Oberflaeche deutsch? "auto" (Automatisch) folgt der Sprache des Systems, wie auf der
+// Startseite und in den Einstellungen. Alle Stellen, die nur Deutsch oder Englisch kennen, fragen hier.
+function lumenUiGerman() {
+  return (
+    ChromeUtils.importESModule("chrome://browser/content/LuneraStrings.sys.mjs").LuneraStrings
+      .lang == "de"
+  );
+}
+
+// Lunera: browser.properties ist deutsch; bei englischer Oberflaeche (lumen.ui.lang) diese Texte ersetzen.
+function lumenFormattedString(id, args) {
+  const EN = {
+    "newTabButton.tooltip": "Open a new tab (%S)",
+    "identity.extension.label": "Extension (%S)",
+  };
+  if (id in EN && !lumenUiGerman()) {
+    let i = 0;
+    return EN[id].replace(/%S/g, () => args[i++] ?? "");
+  }
+  return gNavigatorBundle.getFormattedString(id, args);
+}
+
 const DynamicShortcutTooltip = {
   nodeToTooltipMap: {
     "bookmarks-menu-button": "bookmarksMenuButton.tooltip",
@@ -3312,7 +3343,9 @@ const DynamicShortcutTooltip = {
   },
 
   getText(nodeId) {
-    if (!this.cache.has(nodeId) && nodeId in this.nodeToTooltipMap) {
+    const key =
+      nodeId + "|" + Services.prefs.getStringPref("lumen.ui.lang", "de");
+    if (!this.cache.has(key) && nodeId in this.nodeToTooltipMap) {
       let strId = this.nodeToTooltipMap[nodeId];
       let args = [];
       let shouldCache = true;
@@ -3327,13 +3360,13 @@ const DynamicShortcutTooltip = {
           }
         }
       }
-      let string = gNavigatorBundle.getFormattedString(strId, args);
+      let string = lumenFormattedString(strId, args);
       if (shouldCache) {
-        this.cache.set(nodeId, string);
+        this.cache.set(key, string);
       }
       return string;
     }
-    return this.cache.get(nodeId);
+    return this.cache.get(key);
   },
 
   updateText(aTooltip) {

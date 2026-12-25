@@ -571,6 +571,7 @@ impl SceneBuilderThread {
                     epoch,
                     pipeline_id,
                     display_list,
+                    namespace,
                 } => {
                     let (builder_start_time_ns, builder_end_time_ns, send_time_ns) =
                       display_list.times();
@@ -597,6 +598,7 @@ impl SceneBuilderThread {
                     scene.set_display_list(
                         pipeline_id,
                         epoch,
+                        namespace,
                         display_list,
                     );
                 }
@@ -629,10 +631,26 @@ impl SceneBuilderThread {
                         scene.set_root_pipeline_id(pipeline_id);
                     }
                 }
+                SceneMsg::SetEmbedPolicy { pipeline_id, policy } => {
+                    if scene.embed_policies.get(&pipeline_id) != Some(&policy) {
+                        scene.embed_policies.insert(pipeline_id, policy);
+                        rebuild_scene = true;
+                    }
+                }
+                SceneMsg::SetEmbedPolicyEnforcement(enabled) => {
+                    if scene.enforce_embed_policy != enabled {
+                        scene.enforce_embed_policy = enabled;
+                        rebuild_scene = true;
+                    }
+                }
                 SceneMsg::RemovePipeline(pipeline_id) => {
                     scene.remove_pipeline(pipeline_id);
                     self.removed_pipelines.insert(pipeline_id);
                     removed_pipelines.push((pipeline_id, txn.document_id));
+
+                    // A pipeline reported as removed has its external images
+                    // released, so the scene must be rebuilt without it.
+                    rebuild_scene = true;
                 }
             }
         }

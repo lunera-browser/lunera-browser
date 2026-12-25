@@ -192,6 +192,12 @@ BrowserGlue.prototype = {
       case "notifications-open-settings":
         this._openPreferences("privacy-permissions");
         break;
+      case "profile-after-change":
+        // The hidden window loads the menubar texts before any browser window.
+        ChromeUtils.importESModule(
+          "chrome://browser/content/LuneraStrings.sys.mjs"
+        ).LuneraStrings.init();
+        break;
       case "final-ui-startup":
         this._beforeUIStartup();
         break;
@@ -352,6 +358,9 @@ BrowserGlue.prototype = {
       "xpi-signature-changed",
       "handlersvc-store-initialized",
     ].forEach(topic => os.addObserver(this, topic, true));
+    if (AppConstants.platform == "macosx") {
+      os.addObserver(this, "profile-after-change", true);
+    }
     if (OBSERVE_LASTWINDOW_CLOSE_TOPICS) {
       os.addObserver(this, "browser-lastwindow-close-requested", true);
       os.addObserver(this, "browser-lastwindow-close-granted", true);

@@ -18,6 +18,7 @@
 #include "mozilla/glean/NetwerkProtocolHttpMetrics.h"
 #include "mozilla/net/SSLTokensCache.h"
 #include "mozilla/ScopeExit.h"
+#include "mozilla/SlicedInputStream.h"
 #include "mozilla/Tokenizer.h"
 #include "mozilla/StaticPrefs_network.h"
 #include "MockHttpAuth.h"
@@ -304,6 +305,47 @@ nsresult nsHttpTransaction::Init(
     mHasRequestBody = false;
   }
 
+  // The originating channel keeps its own reference to this upload stream and
+  // may seek or clone it on the main thread (to rewind for a 307/308 redirect
+  // or an auth retry) while this transaction reads it on the socket thread.
+  // Input streams are not safe for concurrent access from multiple threads, so
+  // read from a private clone and leave the channel's stream untouched by the
+  // socket thread. Parent-process upload streams are normalized to be cloneable
+  // (see HttpBaseChannel's NormalizeUploadStream).
+  nsCOMPtr<nsIInputStream> requestBodyClone;
+  if (mHasRequestBody) {
+    rv = NS_CloneInputStream(requestBody, getter_AddRefs(requestBodyClone));
+    if (NS_SUCCEEDED(rv)) {
+      requestBody = requestBodyClone;
+    } else if (XRE_IsParentProcess()) {
+      nsCOMPtr<nsISeekableStream> seekable = do_QueryInterface(requestBody);
+      if (seekable) {
+        // The channel can rewind this stream on the main thread, so reading it
+        // here would mean two threads sharing it.  InternalSetUploadStream
+        // refuses a stream that can't be cloned, so this shouldn't happen.
+        // The socket process gets its own deserialized copy, which may not be
+        // cloneable (e.g. a file stream sent as a descriptor), and nothing
+        // else touches it there, so sharing is fine.
+        MOZ_DIAGNOSTIC_ASSERT(false, "Upload stream should be cloneable");
+        return rv;
+      }
+    }
+  }
+
+  // Bug 2059211: cap the body stream at the declared Content-Length.  A body
+  // stream whose backing data grew after the size was declared (e.g. a
+  // FileBlobImpl whose file was extended via OPFS) could otherwise push excess
+  // bytes onto a keep-alive connection, enabling HTTP request smuggling.
+  nsCOMPtr<nsIInputStream> cappedRequestBody;
+  if (mHasRequestBody && requestContentLength) {
+    nsCOMPtr<nsIInputStream> bodyToWrap =
+        requestBodyClone ? requestBodyClone.forget()
+                         : nsCOMPtr<nsIInputStream>(requestBody);
+    cappedRequestBody =
+        new SlicedInputStream(bodyToWrap.forget(), 0, requestContentLength);
+    requestBody = cappedRequestBody;
+  }
+
   requestContentLength += mReqHeaderBuf.Length();
 
   if (mHasRequestBody) {
@@ -429,6 +471,12 @@ void nsHttpTransaction::OnPendingQueueInserted(
     MutexAutoLock lock(mLock);
     mHashKeyOfConnectionEntry.Assign(aConnectionHashKey);
   }
+
+  MaybeStartHttp3BackupTimer();
+}
+
+void nsHttpTransaction::MaybeStartHttp3BackupTimer() {
+  MOZ_ASSERT(OnSocketThread(), "not on socket thread");
 
   // Don't create mHttp3BackupTimer if HTTPS RR is used or Happy Eyeballs is
   // enabled. The Happy Eyeballs state machine will handle fallback to h2.
@@ -2463,6 +2511,11 @@ nsresult nsHttpTransaction::HandleContentStart() {
     nsresult rv = mConnection->OnHeadersAvailable(this, mRequestHead,
                                                   mResponseHead, &reset);
     NS_ENSURE_SUCCESS(rv, rv);
+
+    // OnHeadersAvailable can re-enter and set mConnection to null.
+    if (!mConnection) {
+      return NS_ERROR_NET_RESET;
+    }
 
     // looks like we should ignore this response, resetting...
     if (reset) {

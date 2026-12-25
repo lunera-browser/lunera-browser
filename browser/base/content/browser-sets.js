@@ -241,6 +241,9 @@ document.addEventListener(
           case "Tools:Search":
             SearchUIUtils.webSearch(window);
             break;
+          case "Lumen:Settings":
+            gLumenAppMenu.openSettings();
+            break;
           case "Tools:Downloads":
             BrowserCommands.downloadsUI();
             break;
@@ -315,7 +318,7 @@ document.addEventListener(
           PlacesCommandHook.bookmarkTabs();
           break;
         case "viewBookmarksSidebarKb":
-          SidebarController.toggle("viewBookmarksSidebar");
+          gLuneraSidebarCycle.step();
           break;
         case "viewOpenTabsSidebarKb":
           SidebarController.toggle("viewOpenTabsSidebar");

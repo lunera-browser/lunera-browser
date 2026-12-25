@@ -211,7 +211,8 @@ export class UpdateServiceStub {
     return (
       (Services.policies && !Services.policies.isAllowed("appUpdate")) ||
       this.updateDisabledForTesting ||
-      Services.sysinfo.getProperty("isPackagedApp")
+      Services.sysinfo.getProperty("isPackagedApp") ||
+      !Services.appinfo.updateURL
     );
   }
 

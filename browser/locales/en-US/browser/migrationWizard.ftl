@@ -214,11 +214,22 @@ migration-wizard-progress-icon-completed =
   .aria-label = Completed
 
 migration-safari-password-import-header = Import passwords from Safari
+migration-safari-password-import-post-sequoia-step1 = Open the <a data-l10n-name="macos-passwords-app">Passwords app</a> on your Mac
+migration-safari-password-import-post-sequoia-step2 = From the menu bar at the top of the screen, choose File > Export All Passwords to File…
+migration-safari-password-import-post-sequoia-step3 = Save the file
+migration-safari-password-import-post-sequoia-step4 = Select the file you saved
+
+## These instructions only appear and are applicable on versions of macOS before
+## Sequoia (macOS 15). They can be removed once importing on pre-Sequoia macOS
+## is no longer supported.
+
 migration-safari-password-import-steps-header = To import Safari passwords:
 migration-safari-password-import-step1 = In Safari, open “Safari” menu and go to Preferences > Passwords
 migration-safari-password-import-step2 = Select the <img data-l10n-name="safari-icon-3dots"/> button and choose “Export All Passwords”
 migration-safari-password-import-step3 = Save the passwords file
 migration-safari-password-import-step4 = Use “Select file” below to choose the passwords file you saved
+
+##
 
 migration-chrome-windows-password-import-header = How to import passwords from Chrome
 migration-chrome-windows-password-import-steps-header = In Chrome:
@@ -228,6 +239,7 @@ migration-chrome-windows-password-import-step3 = Choose “Download file” and 
 migration-chrome-windows-password-import-step4 = Return here and “Select file” to finish import.
 
 migration-manual-password-import-skip-button = Skip
+migration-manual-password-import-cancel-button = Cancel
 migration-manual-password-import-select-button = Select file
 
 # Shown in the migration wizard after importing bookmarks from another
@@ -324,3 +336,19 @@ migration-wizard-progress-success-payment-methods =
 migration-wizard-safari-permissions-sub-header = To import Safari bookmarks and browsing history:
 migration-wizard-safari-instructions-continue = Select “Continue”
 migration-wizard-safari-instructions-folder = Select Safari folder in the list and choose “Open”
+
+migration-wizard-migrator-display-name-chromium-edge-dev = Microsoft Edge Dev
+migration-wizard-migrator-display-name-chromium-edge-canary = Microsoft Edge Canary
+migration-wizard-migrator-display-name-helium = Helium
+migration-wizard-migrator-display-name-yandex = Yandex Browser
+migration-wizard-migrator-display-name-thorium = Thorium
+migration-wizard-migrator-display-name-supermium = Supermium
+migration-wizard-migrator-display-name-comet = Comet
+migration-wizard-migrator-display-name-arc = Arc
+migration-wizard-migrator-display-name-avast-secure = Avast Secure Browser
+migration-wizard-migrator-display-name-cent = Cent Browser
+migration-wizard-migrator-display-name-mozilla-firefox = Firefox
+migration-wizard-migrator-display-name-zen = Zen Browser
+migration-wizard-migrator-display-name-librewolf = LibreWolf
+migration-wizard-migrator-display-name-waterfox = Waterfox
+migration-wizard-migrator-display-name-floorp = Floorp

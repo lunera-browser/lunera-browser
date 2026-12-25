@@ -195,6 +195,8 @@
         ASRouter: "resource:///modules/asrouter/ASRouter.sys.mjs",
         AsyncTabSwitcher:
           "moz-src:///browser/components/tabbrowser/AsyncTabSwitcher.sys.mjs",
+        LumenPages:
+          "moz-src:///browser/components/urlbar/UrlbarProviderLumenPages.sys.mjs",
         OpenInTabsUtils:
           "moz-src:///browser/components/tabbrowser/OpenInTabsUtils.sys.mjs",
         PictureInPicture: "resource://gre/modules/PictureInPicture.sys.mjs",
@@ -2268,6 +2270,15 @@
         title = this.tabLocalization.formatValueSync(
           "tabbrowser-customizemode-tab-title"
         );
+      } else {
+        title =
+          this.LumenPages.tabTitle(browser.currentURI?.spec) ?? title;
+      }
+      const lumenPage = this.LumenPages.pageName(browser.currentURI?.spec);
+      if (lumenPage) {
+        aTab.setAttribute("lumen-page", lumenPage);
+      } else {
+        aTab.removeAttribute("lumen-page");
       }
 
       // Don't replace an initially set label with the URL while the tab
@@ -5692,7 +5703,6 @@
         isLastTab ||
         aTab.pinned ||
         !isVisibleTab ||
-        this.tabContainer.verticalMode ||
         this._removingTabs.size >
           3 /* don't want lots of concurrent animations */ ||
         !aTab.hasAttribute(
@@ -5710,6 +5720,33 @@
       // We're animating, so we can cancel the non-animation stopwatch.
       Glean.browserTabclose.timeNoAnim.cancel(aTab._closeTimeNoAnimTimerId);
       aTab._closeTimeNoAnimTimerId = null;
+
+      // Lunera: senkrechte Tabs blenden nach links aus und die Zeile schliesst sich
+      // (Gecko entfernt sie dort sonst ohne Animation).
+      if (this.tabContainer.verticalMode) {
+        let done = false;
+        let finish = () => {
+          if (!done) {
+            done = true;
+            this._endRemoveTab(aTab);
+          }
+        };
+        let h = aTab.getBoundingClientRect().height;
+        aTab.removeAttribute("bursting");
+        aTab.style.overflow = "clip";
+        aTab
+          .animate(
+            [
+              { opacity: 1, transform: "none", height: h + "px", minHeight: "0px" },
+              { opacity: 0, transform: "translateX(-10px)", height: h + "px", minHeight: "0px", offset: 0.55 },
+              { opacity: 0, transform: "translateX(-10px)", height: "0px", minHeight: "0px", marginBlock: "0px", paddingBlock: "0px" },
+            ],
+            { duration: 220, easing: "ease-in", fill: "forwards" }
+          )
+          .finished.then(finish, finish);
+        setTimeout(finish, 1000);
+        return;
+      }
 
       aTab.style.maxWidth = ""; // ensure that fade-out transition happens
       aTab.removeAttribute("fadein");
@@ -9244,7 +9281,10 @@
       // pointing to local resources.
       if (
         aRequest instanceof Ci.nsIChannel &&
-        aRequest.originalURI.schemeIs("about")
+        (aRequest.originalURI.schemeIs("about") ||
+          aRequest.originalURI.spec.startsWith(
+            "chrome://browser/content/lumen/altui/newtab.html"
+          ))
       ) {
         return false;
       }

@@ -1,0 +1,285 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Spaces: Linien-Symbole in Leiste, Umschalter und Menues; Fenster "Neuer Space" und "Space bearbeiten" */
+
+#lumen-workspace-bar[lumen-icon]::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask: var(--lumen-space-icon) center / 16px no-repeat;
+}
+
+.lumen-space-btn[lumen-icon] > .toolbarbutton-icon {
+  display: flex;
+  width: 18px;
+  height: 18px;
+  list-style-image: none;
+  background-color: currentColor;
+  mask: var(--lumen-space-icon) center / 18px no-repeat;
+}
+
+.lumen-space-btn[lumen-icon] > .toolbarbutton-text {
+  display: none;
+}
+
+.lumen-space-btn[lumen-letter] > .toolbarbutton-text {
+  color: var(--lumen-text);
+}
+
+menuitem[lumen-space-icon] > .menu-icon {
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask: var(--lumen-space-icon) center / 16px no-repeat;
+}
+
+#lumen-space-editor {
+  --panel-padding: 0;
+  --arrowpanel-padding: 0;
+  --arrowpanel-border-radius: 14px;
+}
+
+.lsd-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 340px;
+  box-sizing: border-box;
+  padding: 22px;
+  color: var(--lumen-text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.lsd-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.lsd-name {
+  box-sizing: border-box;
+  height: 40px;
+  margin-top: -6px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--lumen-field);
+  color: var(--lumen-text);
+  font: inherit;
+
+  &::placeholder {
+    color: var(--lumen-text-3);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lumen-focus);
+    outline-offset: 0;
+  }
+}
+
+.lsd-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lsd-label,
+.lsd-hint {
+  font-size: 12px;
+  color: var(--lumen-text-2);
+}
+
+.lsd-label {
+  font-weight: 600;
+}
+
+.lsd-icons {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.lsd-icons-item {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--lumen-text-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  > svg {
+    pointer-events: none;
+  }
+
+  &:hover {
+    background: var(--lumen-hover);
+    color: var(--lumen-text);
+  }
+
+  &[aria-checked="true"] {
+    background: color-mix(in srgb, var(--lumen-accent) 20%, transparent);
+    color: var(--lumen-text);
+  }
+}
+
+.lsd-colors {
+  display: flex;
+  gap: 12px;
+  padding: 2px;
+}
+
+.lsd-colors-item {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lsd-c);
+  cursor: pointer;
+
+  &.lsd-design {
+    background: var(--lumen-accent);
+  }
+
+  &[aria-checked="true"] {
+    box-shadow: 0 0 0 2px var(--arrowpanel-background, var(--lumen-surface)), 0 0 0 4px var(--lumen-text);
+  }
+}
+
+.lsd-icons-item:focus-visible,
+.lsd-colors-item:focus-visible,
+.lsd-switch:focus-visible,
+.lsd-btn:focus-visible,
+.lsd-select:focus-visible {
+  outline: 2px solid var(--lumen-focus);
+  outline-offset: 2px;
+}
+
+.lsd-colors-item:focus-visible {
+  outline-offset: 5px;
+}
+
+.lsd-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lsd-ptext {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.lsd-switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--lumen-surface-strong);
+  box-shadow: inset 0 0 0 1px var(--lumen-edge);
+  cursor: pointer;
+
+  > .lsd-knob {
+    position: absolute;
+    top: 3px;
+    inset-inline-start: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--lumen-text-2);
+    transition: inset-inline-start 0.15s ease;
+  }
+
+  &[aria-checked="true"] {
+    background: var(--lumen-primary);
+    box-shadow: none;
+
+    > .lsd-knob {
+      inset-inline-start: 19px;
+      background: var(--lumen-on-primary);
+    }
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > .lsd-knob {
+      transition: none;
+    }
+  }
+}
+
+.lsd-select {
+  height: 36px;
+  margin-top: -8px;
+  padding-inline: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--lumen-field);
+  color: var(--lumen-text);
+  font: inherit;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.lsd-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.lsd-btn {
+  appearance: none;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--lumen-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--lumen-hover);
+  }
+
+  &.lsd-primary {
+    background: var(--lumen-primary);
+    color: var(--lumen-on-primary);
+
+    &:hover {
+      background: color-mix(in srgb, var(--lumen-primary) 88%, var(--lumen-text));
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+  }
+}

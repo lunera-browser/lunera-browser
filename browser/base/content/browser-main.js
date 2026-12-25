@@ -6,6 +6,11 @@
 // eslint-disable-next-line no-lone-blocks
 {
   Services.scriptloader.loadSubScript("chrome://browser/content/browser-init.js", this);
+  Services.scriptloader.loadSubScript("chrome://browser/content/lumen-workspaces-ui.js", this);
+  Services.scriptloader.loadSubScript("chrome://browser/content/lumen-design.js", this);
+  Services.scriptloader.loadSubScript("chrome://browser/content/lumen-undo.js", this);
+  Services.scriptloader.loadSubScript("chrome://browser/content/lumen-account-ui.js", this);
+  Services.scriptloader.loadSubScript("chrome://browser/content/lumen-extensions-ui.js", this);
   Services.scriptloader.loadSubScript("chrome://global/content/contentAreaUtils.js", this);
   Services.scriptloader.loadSubScript("chrome://browser/content/browser-captivePortal.js", this);
   if (AppConstants.MOZ_DATA_REPORTING) {

@@ -361,10 +361,16 @@
   ; Do this for both shell contexts in case the user has shortcuts in multiple
   ; locations, then restore the previous context at the end.
   SetShellVarContext all
+  ${DeleteOldBrandShortcuts}
+  ${RenameVaultShortcut} "$DESKTOP" "Lunera Lock"
+  ${RenameVaultShortcut} "$DESKTOP" "Lumen Lock"
   ${UpdateShortcutsBranding}
   ${TouchStartMenuShortcut}
   Call FixShortcutAppModelIDs
   SetShellVarContext current
+  ${DeleteOldBrandShortcuts}
+  ${RenameVaultShortcut} "$DESKTOP" "Lunera Lock"
+  ${RenameVaultShortcut} "$DESKTOP" "Lumen Lock"
   ${UpdateShortcutsBranding}
   ${TouchStartMenuShortcut}
   Call FixShortcutAppModelIDs

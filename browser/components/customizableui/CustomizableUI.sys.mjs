@@ -67,7 +67,7 @@ const kSubviewEvents = ["ViewShowing", "ViewHiding"];
  * The current version. We can use this to auto-add new default widgets as necessary.
  * (would be const but isn't because of testing purposes)
  */
-var kVersion = 24;
+var kVersion = 25;
 
 /**
  * Buttons removed from built-ins by version they were removed. kVersion must be
@@ -352,22 +352,21 @@ var CustomizableUIInternal = {
       false
     );
 
+    // Lunera: minimal layout of the previous Lunera release. Sidebar toggle,
+    // brand, navigation, centered address bar. Downloads, home and account
+    // buttons stay available in the customize palette.
     let navbarPlacements = [
       lazy.sidebarRevampEnabled ? "sidebar-button" : null,
+      "lumen-brand",
       "back-button",
       "forward-button",
       "stop-reload-button",
-      Services.policies.isAllowed("removeHomeButtonByDefault")
-        ? null
-        : "home-button",
       "spring",
       "vertical-spacer",
       "urlbar-container",
       "spring",
-      "downloads-button",
       AppConstants.MOZ_DEV_EDITION ? "developer-button" : null,
       lazy.ippEnabled ? "ipprotection-button" : null,
-      "fxa-toolbar-menu-button",
       lazy.resetPBMToolbarButtonEnabled ? "reset-pbm-toolbar-button" : null,
     ].filter(name => name);
 
@@ -377,10 +376,7 @@ var CustomizableUIInternal = {
         type: CustomizableUI.TYPE_TOOLBAR,
         overflowable: true,
         defaultPlacements: navbarPlacements,
-        verticalTabsDefaultPlacements: [
-          "firefox-view-button",
-          "alltabs-button",
-        ],
+        verticalTabsDefaultPlacements: navbarPlacements,
         defaultCollapsed: false,
       },
       true
@@ -403,7 +399,6 @@ var CustomizableUIInternal = {
       {
         type: CustomizableUI.TYPE_TOOLBAR,
         defaultPlacements: [
-          "firefox-view-button",
           "tabbrowser-tabs",
           "new-tab-button",
           "alltabs-button",
@@ -850,6 +845,14 @@ var CustomizableUIInternal = {
         !navbarPlacements.includes("reset-pbm-toolbar-button")
       ) {
         navbarPlacements.push("reset-pbm-toolbar-button");
+      }
+    }
+
+    if (currentVersion < 25) {
+      let navbarPlacements = gSavedState.placements[CustomizableUI.AREA_NAVBAR];
+      let index = navbarPlacements?.indexOf("downloads-button") ?? -1;
+      if (index != -1) {
+        navbarPlacements.splice(index, 1);
       }
     }
   },
@@ -1428,7 +1431,8 @@ var CustomizableUIInternal = {
           provider == CustomizableUI.PROVIDER_XUL &&
           !this.isWidgetRemovable(node) &&
           node.parentNode != container &&
-          !aAreaNode.overflowable?.isInOverflowList(node)
+          !aAreaNode.overflowable?.isInOverflowList(node) &&
+          !this.isLumenSidebarUrlbar(id, aAreaId)
         ) {
           placementsToRemove.add(id);
           continue;
@@ -1440,6 +1444,15 @@ var CustomizableUIInternal = {
 
         if (!inPrivateWindow && widget?.hideInNonPrivateBrowsing) {
           continue;
+        }
+
+        if (this.isLumenSidebarUrlbar(id, aAreaId)) {
+          let navbar = gPlacements.get(CustomizableUI.AREA_NAVBAR);
+          let index = navbar ? navbar.indexOf(id) : -1;
+          if (index != -1) {
+            navbar.splice(index, 1);
+            gDirty = true;
+          }
         }
 
         this.ensureButtonContextMenu(node, aAreaNode);
@@ -1488,7 +1501,12 @@ var CustomizableUIInternal = {
                   container.removeChild(node);
                 }
               });
-            } else {
+            } else if (
+              !this.isLumenSidebarUrlbar(
+                node.id,
+                CustomizableUI.AREA_VERTICAL_TABSTRIP
+              )
+            ) {
               node.setAttribute("removable", false);
               lazy.log.debug(
                 "Adding non-removable widget to placements of " +
@@ -4660,6 +4678,22 @@ var CustomizableUIInternal = {
    * @returns {boolean}
    *   True if the widget is removable.
    */
+  /**
+   * Lunera: die Adressleiste darf in der senkrechten Tableiste stehen, obwohl sie
+   * nicht entfernbar ist. Jedes neue Fenster baut sie dann dort statt oben.
+   *
+   * @param {string} aWidgetId
+   * @param {string} aAreaId
+   * @returns {boolean}
+   */
+  isLumenSidebarUrlbar(aWidgetId, aAreaId) {
+    return (
+      aWidgetId == "urlbar-container" &&
+      aAreaId == CustomizableUI.AREA_VERTICAL_TABSTRIP &&
+      !!gPlacements.get(aAreaId)?.includes(aWidgetId)
+    );
+  },
+
   isWidgetRemovable(aWidget) {
     let widgetId;
     let widgetNode;

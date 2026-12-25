@@ -36,6 +36,62 @@ const lazy = XPCOMUtils.declareLazy({
  * search engines and returns the applicable engines depending
  * on their region + locale.
  */
+// Lumen: DuckDuckGo is the default search engine and AI search engines are
+// left out, also after remote updates.
+const LUMEN_REMOVED_ENGINES = ["perplexity"];
+
+// Lumen: keine Partnercodes und keine Mozilla Kennungen in den Such URLs
+// (z. B. DuckDuckGo t=ffab, Google client=firefox-b-d, Bing pc=MOZI).
+// Nur die Such URL, Vorschlags URLs bleiben (Google braucht dort client=firefox fuer das Format).
+const LUMEN_PARTNER_PARAM = /\{partnerCode\}|moz|firefox|^ff$|^ffsr$/i;
+const LUMEN_PARTNER_NAME = /^(mozhint|FF-SearchBox)$/i;
+function lumenStripPartner(node) {
+  if (!node || typeof node != "object") {
+    return node;
+  }
+  if (Array.isArray(node)) {
+    node.forEach(lumenStripPartner);
+    return node;
+  }
+  if ("partnerCode" in node) {
+    node.partnerCode = "";
+  }
+  let search = node.urls?.search;
+  if (Array.isArray(search?.params)) {
+    search.params = search.params.filter(
+      p =>
+        !LUMEN_PARTNER_NAME.test(p.name || "") &&
+        !(typeof p.value == "string" && LUMEN_PARTNER_PARAM.test(p.value))
+    );
+  }
+  for (let key of ["base", "variants", "subVariants"]) {
+    lumenStripPartner(node[key]);
+  }
+  return node;
+}
+
+function lumenDefaults(config) {
+  config = (config || []).filter(
+    record =>
+      !(
+        record.recordType == "engine" &&
+        LUMEN_REMOVED_ENGINES.includes(record.identifier)
+      )
+  );
+  for (let record of config) {
+    if (record.recordType == "engine") {
+      lumenStripPartner(record);
+    }
+    if (record.recordType == "defaultEngines") {
+      record.globalDefault = "ddg";
+      record.specificDefaults = (record.specificDefaults || []).filter(
+        d => d.environment?.distributions
+      );
+    }
+  }
+  return config;
+}
+
 export class SearchEngineSelector {
   /**
    * @param {() => void} listener
@@ -96,7 +152,7 @@ export class SearchEngineSelector {
       this.#getConfigurationOverrides(),
     ]);
     let remoteSettingsData = await this.#getConfigurationPromise;
-    this.#configuration = remoteSettingsData[0];
+    this.#configuration = lumenDefaults(remoteSettingsData[0]);
     this.#getConfigurationPromise = null;
 
     if (!this.#configuration?.length) {
@@ -122,7 +178,7 @@ export class SearchEngineSelector {
       JSON.stringify({ data: this.#configuration })
     );
     this.#selector.setConfigOverrides(
-      JSON.stringify({ data: remoteSettingsData[1] })
+      JSON.stringify({ data: lumenStripPartner(remoteSettingsData[1] || []) })
     );
 
     return this.#configuration;
@@ -366,7 +422,7 @@ export class SearchEngineSelector {
    *   The new configuration object
    */
   _onConfigurationUpdated({ data: { current } }) {
-    this.#configuration = current;
+    this.#configuration = lumenDefaults(current);
 
     this.#selector.setSearchConfig(
       JSON.stringify({ data: this.#configuration })
@@ -393,7 +449,9 @@ export class SearchEngineSelector {
    *   The new configuration object
    */
   _onConfigurationOverridesUpdated({ data: { current } }) {
-    this.#selector.setConfigOverrides(JSON.stringify({ data: current }));
+    this.#selector.setConfigOverrides(
+      JSON.stringify({ data: lumenStripPartner(current || []) })
+    );
 
     lazy.logConsole.debug("Search configuration overrides updated remotely");
     if (this.#changeListener) {

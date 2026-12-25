@@ -361,8 +361,7 @@ CookieServiceChild::RecordDocumentCookie(Cookie* aCookie,
     }
   }
 
-  int64_t currentTimeInMSec = PR_Now() / PR_USEC_PER_MSEC;
-  if (aCookie->ExpiryInMSec() <= currentTimeInMSec) {
+  if (aCookie->IsExpired()) {
     return cookieFound ? CookieNotificationAction::CookieDeleted
                        : CookieNotificationAction::NoActionNeeded;
   }
@@ -402,8 +401,15 @@ void CookieServiceChild::GetCookiesFromHost(
   CookiesList* cookiesList = nullptr;
   mCookiesMap.Get(key, &cookiesList);
 
-  if (cookiesList) {
-    aCookies.AppendElements(*cookiesList);
+  if (!cookiesList) {
+    return;
+  }
+
+  int64_t currentTimeInMSec = PR_Now() / PR_USEC_PER_MSEC;
+  for (Cookie* cookie : *cookiesList) {
+    if (!cookie->IsExpired(currentTimeInMSec)) {
+      aCookies.AppendElement(cookie);
+    }
   }
 }
 
@@ -419,7 +425,18 @@ bool CookieServiceChild::HasExistingCookies(
   CookieKey key(aBaseDomain, aOriginAttributes);
   mCookiesMap.Get(key, &cookiesList);
 
-  return cookiesList ? cookiesList->Length() : false;
+  if (!cookiesList) {
+    return false;
+  }
+
+  int64_t currentTimeInMSec = PR_Now() / PR_USEC_PER_MSEC;
+  for (Cookie* cookie : *cookiesList) {
+    if (!cookie->IsExpired(currentTimeInMSec)) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 void CookieServiceChild::AddCookieFromDocument(
@@ -483,13 +500,13 @@ void CookieServiceChild::AddCookieFromDocument(
 
     // If there is no WindowGlobalChild fall back to PCookieService SetCookies.
     if (NS_WARN_IF(!windowGlobalChild)) {
-      SendSetCookies(aBaseDomain, aOriginAttributes, aDocumentURI, aThirdParty,
+      SendSetCookies(aOriginAttributes, aDocumentURI, aThirdParty,
                      cookiesToSend);
       return;
     }
 
-    windowGlobalChild->SendSetCookies(aBaseDomain, aOriginAttributes,
-                                      aDocumentURI, aThirdParty, cookiesToSend);
+    windowGlobalChild->SendSetCookies(aOriginAttributes, aDocumentURI,
+                                      aThirdParty, cookiesToSend);
   }
 }
 

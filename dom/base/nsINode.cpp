@@ -221,8 +221,13 @@ nsINode::nsSlots::~nsSlots() {
     mChildNodes->InvalidateCacheIfAvailable();
   }
 
+  ClearWeakReference();
+}
+
+void nsINode::nsSlots::ClearWeakReference() {
   if (mWeakReference) {
     mWeakReference->NoticeNodeDestruction();
+    mWeakReference = nullptr;
   }
 }
 
@@ -250,6 +255,7 @@ void nsINode::nsSlots::Unlink(nsINode& aNode) {
     mChildNodes->InvalidateCacheIfAvailable();
     ImplCycleCollectionUnlink(mChildNodes);
   }
+  ClearWeakReference();
   ClearBoundObjects(*this, aNode);
 }
 
@@ -2005,7 +2011,8 @@ void nsINode::InsertChildBefore(
     return;
   }
 
-  MOZ_ASSERT(!aKid->GetParentNode(), "Inserting node that already has parent");
+  MOZ_DIAGNOSTIC_ASSERT(!aKid->GetParentNode(),
+                        "Inserting node that already has parent");
   MOZ_ASSERT(!IsAttr());
 
   // The id-handling code, and in the future possibly other code, need to

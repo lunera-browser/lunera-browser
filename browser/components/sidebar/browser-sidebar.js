@@ -170,7 +170,6 @@ var SidebarController = {
               ? "chrome://browser/content/sidebar/sidebar-bookmarks.html"
               : "chrome://browser/content/places/bookmarksSidebar.xhtml",
           menuId: "menu_bookmarksSidebar",
-          keyId: "viewBookmarksSidebarKb",
           menuL10nId: "menu-view-bookmarks",
           revampL10nId: "sidebar-menu-bookmarks-label",
           iconUrl: "chrome://browser/skin/bookmark-hollow.svg",
@@ -931,7 +930,10 @@ var SidebarController = {
       // Ensure CPM isn't shown.
       const cpmMenuItem = document.querySelector("#sidebar-switcher-megalist");
       this.lastOpenedId = this.DEFAULT_SIDEBAR_ID;
-      cpmMenuItem.hidden = true;
+      // The menu item can get removed or may not be created yet
+      if (cpmMenuItem) {
+        cpmMenuItem.hidden = true;
+      }
     }
     if (!this._sidebars.get(this.lastOpenedId)) {
       this.lastOpenedId = this.DEFAULT_SIDEBAR_ID;
@@ -1168,7 +1170,10 @@ var SidebarController = {
     if (!this.sidebarRevampEnabled) {
       const cpmMenuItem = document.querySelector("#sidebar-switcher-megalist");
       this.lastOpenedId = this.DEFAULT_SIDEBAR_ID;
-      cpmMenuItem.hidden = true;
+      // The menu item can get removed or may not be created yet
+      if (cpmMenuItem) {
+        cpmMenuItem.hidden = true;
+      }
     }
 
     return this.show(commandID, triggerNode);
@@ -1219,6 +1224,7 @@ var SidebarController = {
       ];
     }
     let resetElements = () => {
+      window.gLuneraStartPage?.release();
       for (let el of animatingElements) {
         el.style.minWidth =
           el.style.maxWidth =
@@ -1402,6 +1408,14 @@ var SidebarController = {
           )
         );
       }
+    }
+    if (!expandOnHoverEnabled && !novaMode) {
+      // Lunera: Streifen und Suchfeld der Startseite stehen still bzw. gleiten, statt zu springen
+      const [, from] = fromRects[animatingElements.indexOf(tabbox)];
+      const [, to] = toRects[animatingElements.indexOf(tabbox)];
+      animations.push(
+        ...(window.gLuneraStartPage?.hold(from, to, sidebarOnLeft, options) ?? [])
+      );
     }
     this._ongoingAnimations = animations;
     this.sidebarContainer.toggleAttribute("sidebar-ongoing-animations", true);

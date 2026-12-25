@@ -600,6 +600,13 @@ class nsINode : public mozilla::dom::EventTarget {
     return false;
   }
 
+  /**
+   * Return true if the concrete class inherits ScriptElement.
+   */
+  [[nodiscard]] bool IsScriptElement() const {
+    return IsHTMLElement(nsGkAtoms::script) || IsSVGElement(nsGkAtoms::script);
+  }
+
   // Returns non-null if this element subclasses `LinkStyle`.
   virtual const mozilla::dom::LinkStyle* AsLinkStyle() const { return nullptr; }
   mozilla::dom::LinkStyle* AsLinkStyle() {
@@ -1527,6 +1534,8 @@ class nsINode : public mozilla::dom::EventTarget {
     virtual void Traverse(nsCycleCollectionTraversalCallback&);
     virtual void Unlink(nsINode&);
 
+    void ClearWeakReference();
+
     /**
      * A list of mutation observers
      */
@@ -1541,7 +1550,8 @@ class nsINode : public mozilla::dom::EventTarget {
 
     /**
      * Weak reference to this node.  This is cleared by the destructor of
-     * nsNodeWeakReference.
+     * nsNodeWeakReference, and by ClearWeakReference when the node is
+     * unlinked or destroyed.
      */
     nsNodeWeakReference* MOZ_NON_OWNING_REF mWeakReference;
 

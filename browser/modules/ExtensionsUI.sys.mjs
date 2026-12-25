@@ -144,17 +144,12 @@ export var ExtensionsUI = {
       shouldShowTechnicalAndInteractionCheckbox = false,
     } = {}
   ) {
-    let global = tabbrowser.selectedBrowser.documentGlobal;
-    return global.BrowserAddonUI.openAddonsMgr("addons://list/extension").then(
-      aomWin => {
-        let aomBrowser = aomWin.docShell.chromeEventHandler;
-        return this.showPermissionsPrompt(aomBrowser, strings, icon, {
-          addon,
-          shouldShowIncognitoCheckbox,
-          shouldShowTechnicalAndInteractionCheckbox,
-        });
-      }
-    );
+    // Lunera: keine Seite about:addons, die Abfrage erscheint am aktuellen Tab
+    return this.showPermissionsPrompt(tabbrowser.selectedBrowser, strings, icon, {
+      addon,
+      shouldShowIncognitoCheckbox,
+      shouldShowTechnicalAndInteractionCheckbox,
+    });
   },
 
   showSideloaded(tabbrowser, addon) {

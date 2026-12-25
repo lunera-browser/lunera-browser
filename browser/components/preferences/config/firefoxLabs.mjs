@@ -263,7 +263,10 @@ let enrollmentsObserver = {
 
 // If Firefox Labs is disabled (e.g. via enterprise policy), hide the nav
 // button and skip all rendering setup.
-if (!ExperimentAPI.labsEnabled) {
+if (
+  !ExperimentAPI.labsEnabled ||
+  Services.prefs.getBoolPref("lumen.labs.hidden", true)
+) {
   setCategoryVisibility(true);
 } else {
   let settingPane = document.querySelector(

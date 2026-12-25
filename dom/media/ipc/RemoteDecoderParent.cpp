@@ -7,6 +7,10 @@
 #include "RemoteMediaManagerParent.h"
 #include "mozilla/EnumeratedRange.h"
 
+#ifdef MOZ_WMF_MEDIA_ENGINE
+#  include "MFMediaEngineParent.h"
+#endif
+
 namespace mozilla {
 
 namespace {
@@ -50,8 +54,12 @@ mozilla::ipc::IPCResult RemoteDecoderParent::RecvInit(
     return IPC_OK();
   }
 
-  MOZ_DIAGNOSTIC_ASSERT(!mPendingInitResolver,
-                        "overlapping Init in RemoteDecoderParent");
+  if (mInitAttempted) {
+    aResolver(MediaResult(NS_ERROR_ALREADY_INITIALIZED, __func__));
+    return IPC_OK();
+  }
+  mInitAttempted = true;
+
   mPendingInitResolver.emplace(std::move(aResolver));
   RefPtr<RemoteDecoderParent> self = this;
   mInitRequest.DisconnectIfExists();
@@ -311,6 +319,15 @@ void RemoteDecoderParent::AbortPendingRequests() {
 
 bool RemoteDecoderParent::OnManagerThread() {
   return mParent->OnManagerThread();
+}
+
+bool RemoteDecoderParent::IsMediaEngineIdAllowed() const {
+#ifdef MOZ_WMF_MEDIA_ENGINE
+  return !mMediaEngineId ||
+         MFMediaEngineParent::IsMediaEngineIdAllowed(*mMediaEngineId, mParent);
+#else
+  return true;
+#endif
 }
 
 }  // namespace mozilla

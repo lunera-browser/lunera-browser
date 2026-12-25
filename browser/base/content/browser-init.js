@@ -2,6 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+try {
+  ChromeUtils.importESModule(
+    "chrome://browser/content/LuneraStrings.sys.mjs"
+  ).LuneraStrings.init();
+} catch (e) {
+  console.error(e);
+}
+
 var gSerialDeviceObserver = {
   _activePortCounts: new WeakMap(),
 
@@ -308,7 +316,748 @@ var gBrowserInit = {
     this.domContentLoaded = true;
   },
 
+  lumenApplyToolbarPrefs() {
+    const brand = document.getElementById("lumen-brand");
+    Services.prefs.clearUserPref("lumen.brand.visible");
+    if (brand) {
+      brand.hidden = true;
+    }
+    const minimal = Services.prefs.getBoolPref("lumen.toolbar.minimal", true);
+    const home = document.getElementById("home-button");
+    if (home) {
+      home.hidden = minimal;
+    }
+    const root = document.documentElement;
+    root.toggleAttribute("lumenminimal", minimal);
+    const custom =
+      Services.prefs.getStringPref("lumen.design.tint", "") == "farben";
+    const vars = {
+      "--lumen-custom-bg1": "lumen.design.customBg1",
+      "--lumen-custom-bg2": "lumen.design.customBg2",
+      "--lumen-custom-acc1": "lumen.design.customAcc1",
+      "--lumen-custom-acc2": "lumen.design.customAcc2",
+    };
+    for (const [cssVar, pref] of Object.entries(vars)) {
+      const value = custom ? Services.prefs.getStringPref(pref, "") : "";
+      if (value) {
+        root.style.setProperty(cssVar, value);
+      } else {
+        root.style.removeProperty(cssVar);
+      }
+    }
+    if (!Services.prefs.prefIsLocked("browser.ml.linkPreview.optin")) {
+      Services.prefs
+        .getDefaultBranch("")
+        .setBoolPref("browser.ml.linkPreview.optin", false);
+      Services.prefs.lockPref("browser.ml.linkPreview.optin");
+    }
+    const previewWanted = Services.prefs.getBoolPref(
+      "lumen.linkpreview.enabled",
+      true
+    );
+    if (
+      Services.prefs.getBoolPref("browser.ml.linkPreview.enabled", false) !=
+      previewWanted
+    ) {
+      Services.prefs.setBoolPref(
+        "browser.ml.linkPreview.enabled",
+        previewWanted
+      );
+    }
+    const tabsToolbar = document.getElementById("TabsToolbar");
+    if (tabsToolbar) {
+      const tabsAtBottom =
+        Services.prefs.getStringPref("lumen.tabbar.position", "top") ==
+          "bottom" && !Services.prefs.getBoolPref("sidebar.verticalTabs", false);
+      if (tabsAtBottom) {
+        tabsToolbar.removeAttribute("flex");
+      } else {
+        tabsToolbar.setAttribute("flex", "1");
+      }
+    }
+    const switcher = document.querySelector("#urlbar .searchmode-switcher");
+    if (switcher) {
+      switcher.hidden = !Services.prefs.getBoolPref(
+        "lumen.urlbar.searchSwitcher",
+        false
+      );
+    }
+  },
+
+  lumenApplyUrlbarArea() {
+    const url = document.getElementById("urlbar-container");
+    if (!url) {
+      return;
+    }
+    const wantSidebar =
+      Services.prefs.getStringPref("lumen.urlbar.position", "top") === "sidebar" &&
+      Services.prefs.getBoolPref("sidebar.verticalTabs", false);
+    const placement = CustomizableUI.getPlacementOfWidget("urlbar-container");
+    if (!placement) {
+      return;
+    }
+    const inSidebar = placement.area == CustomizableUI.AREA_VERTICAL_TABSTRIP;
+    if (wantSidebar == inSidebar) {
+      return;
+    }
+    url.setAttribute("removable", "true");
+    CustomizableUI.addWidgetToArea(
+      "urlbar-container",
+      wantSidebar
+        ? CustomizableUI.AREA_VERTICAL_TABSTRIP
+        : CustomizableUI.AREA_NAVBAR,
+      wantSidebar ? this.lumenSidebarSnapIndex() : null
+    );
+    url.setAttribute("removable", "false");
+  },
+
+  lumenSidebarSnapIndex() {
+    return Services.prefs.getStringPref("lumen.urlbar.sidebarSnap", "top") ==
+      "bottom"
+      ? null
+      : 0;
+  },
+
+  lumenInitSidebarUrlbarDrag() {
+    const url = document.getElementById("urlbar-container");
+    const sidebar = document.getElementById("vertical-tabs");
+    if (!url || !sidebar) {
+      return;
+    }
+    let drag = false;
+    url.addEventListener("mousedown", e => {
+      if (
+        e.button !== 0 ||
+        Services.prefs.getStringPref("lumen.urlbar.position", "top") !=
+          "sidebar" ||
+        e.target.closest(
+          "input, button, toolbarbutton, #urlbar, .urlbar-input-container"
+        )
+      ) {
+        return;
+      }
+      drag = true;
+      e.preventDefault();
+    });
+    window.addEventListener("mousemove", e => {
+      if (!drag) {
+        return;
+      }
+      const r = sidebar.getBoundingClientRect();
+      const top = e.clientY < r.top + r.height / 2;
+      url.setAttribute("lumen-dragging", "true");
+      sidebar.setAttribute("lumen-snap", top ? "top" : "bottom");
+    });
+    window.addEventListener("mouseup", e => {
+      if (!drag) {
+        return;
+      }
+      drag = false;
+      url.removeAttribute("lumen-dragging");
+      sidebar.removeAttribute("lumen-snap");
+      const r = sidebar.getBoundingClientRect();
+      const top = e.clientY < r.top + r.height / 2;
+      Services.prefs.setStringPref(
+        "lumen.urlbar.sidebarSnap",
+        top ? "top" : "bottom"
+      );
+      CustomizableUI.addWidgetToArea(
+        "urlbar-container",
+        CustomizableUI.AREA_VERTICAL_TABSTRIP,
+        top ? 0 : null
+      );
+    });
+  },
+
+  // Leiste in der unteren Fensterhaelfte (unten): Vorschlaege oeffnen nach oben.
+  lumenInitUrlbarUp() {
+    const toolbox = document.getElementById("navigator-toolbox");
+    // in dieser Version ist gURLBar selbst das Element <moz-urlbar id="urlbar"> (kein .textbox mehr)
+    const bar = gURLBar?.textbox || document.getElementById("urlbar");
+    if (!toolbox || !bar) {
+      return;
+    }
+    const root = document.documentElement;
+    const shift = () => {
+      const input = bar.querySelector(".urlbar-input-container");
+      if (root.hasAttribute("lumen-urlbar-up") && bar.hasAttribute("breakout-extend") && input) {
+        const d = bar.offsetHeight - input.offsetHeight;
+        bar.style.transform = d > 0 ? `translateY(${-d}px)` : "";
+      } else if (bar.style.transform) {
+        bar.style.transform = "";
+      }
+    };
+    this.lumenUpdateUrlbarUp = () => {
+      const r = bar.closest("#urlbar-container")?.getBoundingClientRect();
+      const up =
+        !!r &&
+        r.height > 0 &&
+        Services.prefs.getStringPref("lumen.urlbar.position", "top") != "sidebar" &&
+        r.top + r.height / 2 > window.innerHeight / 2;
+      root.toggleAttribute("lumen-urlbar-up", up);
+      shift();
+    };
+    new ResizeObserver(shift).observe(bar);
+    const openChanged = () => {
+      root.toggleAttribute("lumen-urlbar-open", bar.hasAttribute("open"));
+      shift();
+    };
+    openChanged();
+    new MutationObserver(openChanged).observe(bar, {
+      attributes: true,
+      attributeFilter: ["breakout-extend", "open"],
+    });
+    bar.addEventListener("focus", this.lumenUpdateUrlbarUp, true);
+    let upFrame = 0;
+    window.addEventListener("resize", () => {
+      if (!upFrame) {
+        upFrame = requestAnimationFrame(() => {
+          upFrame = 0;
+          this.lumenUpdateUrlbarUp();
+        });
+      }
+    });
+    this.lumenUpdateUrlbarUp();
+    setTimeout(this.lumenUpdateUrlbarUp, 500);
+  },
+
+  async lumenApplyAdblock() {
+    // Oeffentliche Ausgabe: mitgeliefertes uBlock Origin, Lunera schaltet keine Werbeblocker um.
+    if (!Services.prefs.getBoolPref("lunera.private.edition", false)) {
+      await this.lumenUboPrivateWindows();
+      return;
+    }
+    // Private Ausgabe: genau ein Werbeblocker laeuft, Lunera Schutz (lumen.adblock.engine "lumen")
+    // oder ein selbst installierter Werbeblocker ("ext:<id>"). Erst ausschalten, dann einschalten,
+    // damit nie beide gleichzeitig blockieren.
+    await this.lumenUboHandover();
+    const on = Services.prefs.getBoolPref("lumen.adblock.enabled", true);
+    const pref = Services.prefs.getStringPref("lumen.adblock.engine", "lumen");
+    const engine = pref.startsWith("ext:") ? pref : "lumen";
+    this.lumenWatchAdblock();
+    const key = on + "|" + engine;
+    if (this._lumenAdblockKey === key) {
+      return;
+    }
+    this._lumenAdblockKey = key;
+    try {
+      await this.lumenSwitchAdblock(on, engine);
+    } catch (e) {
+      this._lumenAdblockKey = null;
+      throw e;
+    }
+  },
+
+  // Profil lief vorher mit der oeffentlichen Ausgabe: das dort mitgelieferte uBlock Origin ist im Profil
+  // eingeschaltet, hier kaeme Lunera Schutz dazu und beide wuerden blockieren. Einmalig bleibt der
+  // Werbeblocker gewaehlt, der schon lief; umstellen kann man in den Einstellungen.
+  async lumenUboHandover() {
+    const DONE = "lunera.adblock.uboHandover";
+    if (Services.prefs.getBoolPref(DONE, false)) {
+      return;
+    }
+    Services.prefs.setBoolPref(DONE, true);
+    if (Services.prefs.prefHasUserValue("lumen.adblock.engine")) {
+      return;
+    }
+    const id = "uBlock0@raymondhill.net";
+    const { AddonManager } = ChromeUtils.importESModule(
+      "resource://gre/modules/AddonManager.sys.mjs"
+    );
+    const ubo = await AddonManager.getAddonByID(id);
+    if (ubo && ubo.isActive) {
+      Services.prefs.setStringPref("lumen.adblock.engine", "ext:" + id);
+    }
+  },
+
+  // Mitgeliefertes uBlock Origin einmalig auch in privaten Fenstern erlauben (danach entscheidet der Nutzer).
+  async lumenUboPrivateWindows() {
+    const done = "lunera.adblock.uboPrivateWindows";
+    if (Services.prefs.getBoolPref(done, false)) {
+      return;
+    }
+    const { AddonManager } = ChromeUtils.importESModule(
+      "resource://gre/modules/AddonManager.sys.mjs"
+    );
+    const addon = await AddonManager.getAddonByID("uBlock0@raymondhill.net");
+    if (!addon || Services.prefs.getBoolPref(done, false)) {
+      return;
+    }
+    Services.prefs.setBoolPref(done, true);
+    try {
+      const { ExtensionPermissions } = ChromeUtils.importESModule(
+        "resource://gre/modules/ExtensionPermissions.sys.mjs"
+      );
+      await ExtensionPermissions.add(addon.id, {
+        permissions: ["internal:privateBrowsingAllowed"],
+        origins: [],
+      });
+      if (addon.isActive) {
+        await addon.reload();
+      }
+    } catch (e) {
+      Services.prefs.clearUserPref(done);
+      throw e;
+    }
+  },
+
+  // Gewaehlter Werbeblocker wird entfernt oder ausgeschaltet: Lunera Schutz uebernimmt sofort.
+  lumenWatchAdblock() {
+    if (this._lumenAdblockWatch) {
+      return;
+    }
+    const { AddonManager } = ChromeUtils.importESModule(
+      "resource://gre/modules/AddonManager.sys.mjs"
+    );
+    const gone = addon => {
+      const pref = Services.prefs.getStringPref("lumen.adblock.engine", "lumen");
+      const chosen = pref.startsWith("ext:") ? pref.slice(4) : null;
+      if (
+        chosen &&
+        addon.id === chosen &&
+        Services.prefs.getBoolPref("lumen.adblock.enabled", true)
+      ) {
+        Services.prefs.setStringPref("lumen.adblock.engine", "lumen");
+      }
+    };
+    this._lumenAdblockWatch = { onUninstalled: gone, onDisabled: gone };
+    AddonManager.addAddonListener(this._lumenAdblockWatch);
+    window.addEventListener(
+      "unload",
+      () => AddonManager.removeAddonListener(this._lumenAdblockWatch),
+      { once: true }
+    );
+  },
+
+  async lumenSwitchAdblock(on, engine) {
+    const { AddonManager } = ChromeUtils.importESModule(
+      "resource://gre/modules/AddonManager.sys.mjs"
+    );
+    const addons = {
+      lumen: await AddonManager.getAddonByID("lumen-shield@lumen.browser"),
+    };
+    if (engine.startsWith("ext:")) {
+      const own = await AddonManager.getAddonByID(engine.slice(4));
+      if (!own) {
+        // gewaehlter Werbeblocker nicht mehr da: zurueck zu Lunera Schutz
+        Services.prefs.setStringPref("lumen.adblock.engine", "lumen");
+        engine = "lumen";
+      } else {
+        addons[engine] = own;
+      }
+    }
+    for (const [name, addon] of Object.entries(addons)) {
+      if (name.startsWith("ext:")) {
+        continue; // selbst installierte Erweiterung: Lunera schaltet sie nie aus
+      }
+      if (addon && !addon.userDisabled && !(on && name === engine)) {
+        // eingebaute Erweiterungen gelten als System Add-ons und brauchen allowSystemAddons
+        await addon.disable({ allowSystemAddons: true });
+      }
+    }
+    const wanted = on ? addons[engine] : null;
+    if (wanted && wanted.userDisabled) {
+      await wanted.enable(
+        engine.startsWith("ext:") ? undefined : { allowSystemAddons: true }
+      );
+    }
+    // Lunera Schutz schuetzt auch private Fenster
+    if (wanted && engine === "lumen") {
+      const { ExtensionPermissions } = ChromeUtils.importESModule(
+        "resource://gre/modules/ExtensionPermissions.sys.mjs"
+      );
+      const perms = await ExtensionPermissions.get(wanted.id);
+      if (!perms.permissions.includes("internal:privateBrowsingAllowed")) {
+        await ExtensionPermissions.add(wanted.id, {
+          permissions: ["internal:privateBrowsingAllowed"],
+          origins: [],
+        });
+      }
+    }
+  },
+
+  lumenInitCtrlDrag() {
+    const threshold = 4;
+    let start = null;
+    let last = null;
+    let dragging = false;
+    let suppressClick = false;
+    window.addEventListener(
+      "mousedown",
+      e => {
+        suppressClick = false;
+        if (
+          e.button !== 0 ||
+          !ChromeUtils.importESModule("chrome://browser/content/LuneraKeys.sys.mjs").LuneraKeys.dragKey(e) ||
+          !Services.prefs.getBoolPref("lumen.window.ctrlDrag", true) ||
+          e.target.closest(
+            "input, textarea, #urlbar, .urlbar-input-container, browser"
+          )
+        ) {
+          return;
+        }
+        start = { x: e.screenX, y: e.screenY };
+        last = start;
+        dragging = false;
+      },
+      true
+    );
+    window.addEventListener(
+      "mousemove",
+      e => {
+        if (!start) {
+          return;
+        }
+        if (!(e.buttons & 1)) {
+          start = null;
+          dragging = false;
+          return;
+        }
+        if (
+          !dragging &&
+          Math.abs(e.screenX - start.x) < threshold &&
+          Math.abs(e.screenY - start.y) < threshold
+        ) {
+          return;
+        }
+        dragging = true;
+        e.preventDefault();
+        if (window.windowState == window.STATE_NORMAL) {
+          window.moveBy(e.screenX - last.x, e.screenY - last.y);
+        }
+        last = { x: e.screenX, y: e.screenY };
+      },
+      true
+    );
+    window.addEventListener(
+      "mouseup",
+      () => {
+        if (dragging) {
+          suppressClick = true;
+        }
+        start = null;
+        dragging = false;
+      },
+      true
+    );
+    window.addEventListener(
+      "click",
+      e => {
+        if (suppressClick) {
+          suppressClick = false;
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true
+    );
+  },
+
+  // Lunera: "Tabs schlafen legen" (lunera.tabsleep.*) laeuft einmal fuer alle Fenster in LuneraPerf.sys.mjs.
+  lumenInitTabSleep() {
+    ChromeUtils.idleDispatch(() => {
+      try {
+        const { LuneraPerf } = ChromeUtils.importESModule(
+          "chrome://browser/content/LuneraPerf.sys.mjs"
+        );
+        LuneraPerf.init();
+        window.addEventListener("activate", () => LuneraPerf.windowActive(true));
+        window.addEventListener("deactivate", () => LuneraPerf.windowActive(false));
+        window.addEventListener("sizemodechange", () => LuneraPerf.windowActive(LuneraPerf.inUse()));
+        LuneraPerf.windowActive(LuneraPerf.inUse());
+      } catch (e) {
+        console.error(e);
+      }
+    });
+  },
+
+  lumenPrefObserver(name, fn) {
+    const obs = { observe: fn };
+    Services.prefs.addObserver(name, obs);
+    window.addEventListener(
+      "unload",
+      () => Services.prefs.removeObserver(name, obs),
+      { once: true }
+    );
+  },
+
+  lumenResetUrlbarPosition() {
+    Services.prefs.setStringPref("lumen.urlbar.sidebarSnap", "top");
+    const placement = CustomizableUI.getPlacementOfWidget("urlbar-container");
+    if (placement?.area == CustomizableUI.AREA_VERTICAL_TABSTRIP) {
+      CustomizableUI.addWidgetToArea(
+        "urlbar-container",
+        CustomizableUI.AREA_VERTICAL_TABSTRIP,
+        0
+      );
+    }
+  },
+
+  // Knoepfe "Neuer Tab" (oben, senkrechte Tableiste, Symbolleiste) folgen ebenfalls lumen.ui.lang.
+  lumenInitNewTabLang() {
+    const buttons = ["tabs-newtab-button", "vertical-tabs-newtab-button", "new-tab-button"]
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+    const isDe = () => lumenUiGerman();
+    const fix = () => {
+      const [want, other] = isDe()
+        ? ["Neuer Tab", "New tab"]
+        : ["New tab", "Neuer Tab"];
+      for (const b of buttons) {
+        if (b.getAttribute("label") == other) {
+          b.setAttribute("label", want);
+        }
+      }
+    };
+    for (const b of buttons) {
+      new MutationObserver(fix).observe(b, {
+        attributes: true,
+        attributeFilter: ["label"],
+      });
+    }
+    this.lumenPrefObserver("lumen.ui.lang", fix);
+    fix();
+
+    // Ein offener leerer Tab heisst "Startseite", damit er nicht wie der Knopf "Neuer Tab" aussieht.
+    const BLANK = [
+      "Neuer Tab", "New tab", "New Tab", "Nieuw tabblad", "Nouvel onglet", "Nueva pestaña",
+      "新しいタブ", "Nowa karta", "新标签页", "Nová karta", "Nový panel",
+    ];
+    const START = {
+      de: "Startseite",
+      en: "Start page",
+      nl: "Startpagina",
+      fr: "Page d’accueil",
+      es: "Página de inicio",
+      ja: "スタートページ",
+      pl: "Strona startowa",
+      zh: "起始页",
+      cs: "Úvodní stránka",
+    };
+    const { LuneraStrings } = ChromeUtils.importESModule(
+      "chrome://browser/content/LuneraStrings.sys.mjs"
+    );
+    const tabName = () => START[LuneraStrings.lang];
+    const fixTab = tab => {
+      const name = tabName();
+      const label = tab?.getAttribute("label");
+      if (label != name && (BLANK.includes(label) || Object.values(START).includes(label))) {
+        tab.setAttribute("label", name);
+      }
+    };
+    gBrowser.tabContainer.addEventListener("TabAttrModified", e => fixTab(e.target));
+    gBrowser.tabContainer.addEventListener("TabOpen", e => fixTab(e.target));
+    gBrowser.tabs.forEach(fixTab);
+    this.lumenPrefObserver("lumen.ui.lang", () => {
+      for (const tab of gBrowser.tabs) {
+        fixTab(tab);
+        const url = tab.hasAttribute("pending")
+          ? tab._lumenRestoreURL
+          : tab.linkedBrowser.currentURI?.spec;
+        const title = gBrowser.LumenPages.tabTitle(url);
+        if (title) {
+          gBrowser.setInitialTabTitle(tab, title, { isContentTitle: true });
+        }
+      }
+    });
+  },
+
+  // Platzhalter der Adressleiste in der Sprache der Oberflaeche (lumen.ui.lang). In der Seitenleiste
+  // steht nur das Suchwort, sonst die laengste Fassung, die hineinpasst.
+  lumenInitUrlbarLang() {
+    const input = gURLBar?.inputField;
+    if (!input) {
+      return;
+    }
+    // mit Suchmaschine, ohne, knapp, kurz, nur Adresse, Websuche, Suchbegriffe
+    const TEXTS = {
+      de: ["Mit $1 suchen oder Adresse eingeben", "Suchen oder Adresse eingeben", "Suche oder Adresse", "Suchen", "Adresse eingeben", "Im Web suchen", "Suchbegriffe eingeben"],
+      en: ["Search with $1 or enter address", "Search or enter address", "Search or address", "Search", "Enter address", "Search the web", "Enter search terms"],
+      nl: ["Zoeken met $1 of adres invoeren", "Zoek of voer adres in", "Zoek of adres", "Zoeken", "Voer adres in", "Zoeken op het web", "Voer zoektermen in"],
+      fr: ["Rechercher avec $1 ou saisir une adresse", "Rechercher ou saisir une adresse", "Recherche ou adresse", "Rechercher", "Saisir une adresse", "Rechercher sur le Web", "Saisir les termes à rechercher"],
+      es: ["Busca con $1 o escribe una dirección", "Buscar o escribir dirección", "Buscar o dirección", "Buscar", "Escribir dirección", "Buscar en la web", "Escribir términos de búsqueda"],
+      ja: ["$1 で検索またはアドレスを入力", "検索またはアドレスを入力", "検索またはアドレス", "検索", "アドレスを入力", "ウェブを検索", "検索語句を入力"],
+      pl: ["Szukaj w $1 lub wpisz adres", "Szukaj lub wpisz adres", "Szukaj lub adres", "Szukaj", "Wpisz adres", "Szukaj w internecie", "Wpisz szukane słowa"],
+      zh: ["使用 $1 搜索或输入网址", "搜索或输入网址", "搜索或网址", "搜索", "输入网址", "在网上搜索", "输入搜索词"],
+      cs: ["Hledej přes $1 nebo zadej adresu", "Hledej nebo zadej adresu", "Hledání nebo adresa", "Hledat", "Zadej adresu", "Hledat na webu", "Zadej hledané výrazy"],
+    };
+    const { LuneraStrings } = ChromeUtils.importESModule(
+      "chrome://browser/content/LuneraStrings.sys.mjs"
+    );
+    const texts = () => TEXTS[LuneraStrings.lang] || TEXTS.en;
+    const ctx = document
+      .createElementNS("http://www.w3.org/1999/xhtml", "canvas")
+      .getContext("2d");
+    const fix = () => {
+      const { id, args } = document.l10n.getAttributes(input);
+      const [named, plain, mid, short, address, web, terms] = texts();
+      let options;
+      if (id == "urlbar-placeholder-with-name") {
+        options = [named.replace("$1", () => args?.name || ""), plain, mid, short];
+      } else if (id == "urlbar-placeholder") {
+        options = [plain, mid, short];
+      } else if (id == "urlbar-placeholder-keyword-disabled") {
+        options = [address];
+      } else if (id == "urlbar-placeholder-search-mode-web-2") {
+        options = [web];
+      } else if (id?.startsWith("urlbar-placeholder-search-mode-other-")) {
+        options = [terms];
+      } else {
+        return;
+      }
+      if (options.length > 1 && input.closest("sidebar-main, #sidebar-container")) {
+        options = [short];
+      }
+      const width = input.clientWidth;
+      if (width && options.length > 1) {
+        const style = getComputedStyle(input);
+        ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        const room = width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        while (options.length > 1 && ctx.measureText(options[0]).width > room) {
+          options.shift();
+        }
+      }
+      if (input.getAttribute("placeholder") != options[0]) {
+        input.setAttribute("placeholder", options[0]);
+      }
+    };
+    new MutationObserver(fix).observe(input, {
+      attributes: true,
+      attributeFilter: ["placeholder", "data-l10n-id", "data-l10n-args"],
+    });
+    new ResizeObserver(() => requestAnimationFrame(fix)).observe(input);
+    this.lumenPrefObserver("lumen.ui.lang", () => {
+      if (gBrowser.userTypedValue === null && !gURLBar.focused) {
+        gURLBar.setURI({ dueToTabSwitch: true });
+      }
+      fix();
+    });
+    fix();
+  },
+
+  // Trackerschutz nach der Lunera Einstellung (lumen.privacy.tracking, Standard streng). Gecko setzt beim ersten
+  // Start eigene Werte fuer seine Schutzstufe; Lunera bleibt massgeblich, wie in Chromium Lunera.
+  lumenApplyTracking() {
+    const P = Services.prefs;
+    const v = P.getStringPref("lumen.privacy.tracking", "strict");
+    const on = v === "strict" || v === "balanced";
+    if (P.getBoolPref("privacy.trackingprotection.enabled", false) !== on) {
+      P.setBoolPref("privacy.trackingprotection.enabled", on);
+    }
+    if (P.getBoolPref("privacy.trackingprotection.pbmode.enabled", true) !== (v !== "none")) {
+      P.setBoolPref("privacy.trackingprotection.pbmode.enabled", v !== "none");
+    }
+    if (P.getBoolPref("privacy.trackingprotection.socialtracking.enabled", false) !== (v === "strict")) {
+      P.setBoolPref("privacy.trackingprotection.socialtracking.enabled", v === "strict");
+    }
+  },
+
+  // Einfuehrung beim ersten Start: Einstellungsseite mit #welcome in einem Tab (nur im ersten normalen Fenster, nur einmal)
+  lumenInitWelcome() {
+    if (Services.prefs.getBoolPref("lumen.onboarded", false) || PrivateBrowsingUtils.isWindowPrivate(window)) {
+      return;
+    }
+    if ([...Services.wm.getEnumerator("navigator:browser")].length > 1) {
+      return;
+    }
+    // bestehendes Profil (schon etwas eingestellt): nach einem Update keine Einfuehrung mehr
+    const used = Services.prefs.getChildList("lumen.").some(p => Services.prefs.prefHasUserValue(p));
+    Services.prefs.setBoolPref("lumen.onboarded", true);
+    if (used) {
+      return;
+    }
+    setTimeout(() => {
+      if (window.closed) {
+        return;
+      }
+      gBrowser.selectedTab = gBrowser.addTrustedTab("chrome://browser/content/lumen/altui/settings.html#welcome");
+    }, 1200);
+  },
+
+  // Die schwebende Adressleiste gibt es nicht mehr: alte Profile fallen auf "oben" zurueck.
+  lumenDropFloating() {
+    const P = Services.prefs;
+    if (P.getStringPref("lumen.urlbar.position", "top").startsWith("floating")) {
+      P.setStringPref("lumen.urlbar.position", "top");
+    }
+    for (const pref of ["lumen.urlbar.floatX", "lumen.urlbar.floatY", "lumen.urlbar.floatSnap"]) {
+      P.clearUserPref(pref);
+    }
+  },
+
   onLoad() {
+    this.lumenDropFloating();
+    this.lumenApplyToolbarPrefs();
+    this.lumenApplyUrlbarArea();
+    this.lumenApplyAdblock().catch(console.error);
+    this.lumenInitUrlbarLang();
+    this.lumenInitNewTabLang();
+    this.lumenInitUrlbarUp();
+    this.lumenInitSidebarUrlbarDrag();
+    this.lumenInitCtrlDrag();
+    this.lumenInitTabSleep();
+    this.lumenApplyTracking();
+    setTimeout(() => this.lumenApplyTracking(), 3000);
+    // neuer Tab: kurz markieren, lumen.css blendet ihn damit weich ein
+    gBrowser.tabContainer.addEventListener("TabOpen", e => {
+      const tab = e.target;
+      tab.setAttribute("lumen-new", "");
+      setTimeout(() => tab.removeAttribute("lumen-new"), 300);
+      // vorgeladene Startseite: das Seitensymbol wurde gemeldet, bevor es den Tab gab
+      setTimeout(() => {
+        if (
+          tab.isConnected &&
+          !tab.getAttribute("image") &&
+          tab.linkedBrowser?.currentURI?.spec == BROWSER_NEW_TAB_URL
+        ) {
+          gBrowser.setIcon(
+            tab,
+            window.gLumenDesign?.TAB_ICON ||
+              "chrome://browser/skin/lumen/icons/home.svg"
+          );
+        }
+      }, 0);
+    });
+    this.lumenInitWelcome();
+    gLumenWorkspaces.init();
+    gLumenAppMenu.init();
+    try {
+      gLumenAccountUI.init();
+    } catch (e) {
+      console.error("Lunera Konto", e);
+    }
+    ChromeUtils.importESModule("chrome://browser/content/LumenFilters.sys.mjs")
+      .LumenFilters.init()
+      .catch(console.error);
+    ChromeUtils.importESModule(
+      "chrome://browser/content/LumenAccounts.sys.mjs"
+    ).LumenAccounts.init();
+    if (
+      Services.prefs.getBoolPref("lunera.private.edition", false) ||
+      Services.prefs.prefHasUserValue("lunera.private.vpn.savedProxy")
+    ) {
+      ChromeUtils.importESModule(
+        "chrome://browser/content/LuneraVpn.sys.mjs"
+      ).LuneraVpn.init();
+    }
+    this.lumenPrefObserver("sidebar.verticalTabs", () => {
+      this.lumenApplyToolbarPrefs();
+      this.lumenApplyUrlbarArea();
+    });
+    let lumenPrefsPending = false;
+    this.lumenPrefObserver("lumen.", (subject, topic, name) => {
+      if (lumenPrefsPending) {
+        return;
+      }
+      lumenPrefsPending = true;
+      Promise.resolve().then(() => {
+        lumenPrefsPending = false;
+        this.lumenApplyToolbarPrefs();
+        this.lumenApplyUrlbarArea();
+        setTimeout(() => this.lumenUpdateUrlbarUp?.(), 60);
+        this.lumenApplyAdblock().catch(console.error);
+      });
+    });
     gBrowser.addEventListener("DOMUpdateBlockedPopups", e =>
       PopupAndRedirectBlockerObserver.handleEvent(e)
     );
@@ -443,6 +1192,7 @@ var gBrowserInit = {
 
     if (!PrivateBrowsingUtils.enabled) {
       document.getElementById("Tools:PrivateBrowsing").hidden = true;
+      document.getElementById("menu_newPrivateWindow").hidden = true;
       // Setting disabled doesn't disable the shortcut, so we just remove
       // the keybinding.
       document.getElementById("key_privatebrowsing").remove();
@@ -630,7 +1380,10 @@ var gBrowserInit = {
       gDataNotificationInfoBar.init();
     }
 
-    if (!AppConstants.MOZILLA_OFFICIAL) {
+    if (
+      !AppConstants.MOZILLA_OFFICIAL &&
+      AppConstants.platform != "macosx"
+    ) {
       DevelopmentHelpers.init();
     }
 
@@ -648,6 +1401,22 @@ var gBrowserInit = {
     window.addEventListener("mousemove", MousePosTracker);
     window.addEventListener("mouseout", MousePosTracker);
     window.addEventListener("dragover", MousePosTracker);
+
+    // aHTMLTooltip is used for both the browser UI and in-process <browser>s.
+    // Set an attribute for in-process pages such as about:preferences, so we
+    // can adjust the tooltip style (e.g. follow content's preferred color
+    // scheme) for that case. We only do this for tabbrowser <browser>s, since
+    // other in-process <browser>s (e.g. the sidebar) follow the chrome's style.
+    let htmlTooltip = document.getElementById("aHTMLTooltip");
+    htmlTooltip.addEventListener("popupshowing", () => {
+      let browser =
+        htmlTooltip.triggerNode?.documentGlobal.browsingContext.top
+          .embedderElement;
+      htmlTooltip.toggleAttribute(
+        "contenttooltip",
+        browser?.getTabBrowser() == gBrowser
+      );
+    });
 
     gNavToolbox.addEventListener("customizationstarting", CustomizationHandler);
     gNavToolbox.addEventListener("aftercustomization", CustomizationHandler);
@@ -1292,6 +2061,132 @@ var gBrowserInit = {
     BrowserUtils.callModulesFromCategory(
       { categoryName: "browser-window-final-unload", jsGlobal: globalThis },
       window
+    );
+  },
+};
+
+// Lunera: the old workspaces are now Spaces (gLumenSpaces in lumen-workspaces-ui.js).
+// This thin wrapper keeps older callers working.
+var gLumenWorkspaces = {
+  init() {
+    gLumenSpaces.init();
+  },
+  list() {
+    return gLumenSpaces.list();
+  },
+  current() {
+    return gLumenSpaces.current();
+  },
+  tabWorkspace(tab) {
+    return gLumenSpaces.tabSpace(tab);
+  },
+  switchTo(id) {
+    gLumenSpaces.switchTo(id);
+  },
+  moveTab(tab, id) {
+    gLumenSpaces.moveTabs([tab], id);
+  },
+  remove(id) {
+    gLumenSpaces.remove(id);
+  },
+  apply() {
+    gLumenSpaces.apply();
+  },
+};
+
+// Lunera main menu: commands of the entries that Firefox does not handle.
+var gLumenAppMenu = {
+  THEMES: ["system", "light", "dark"],
+
+  currentTheme() {
+    if (!Services.prefs.prefHasUserValue("ui.systemUsesDarkTheme")) {
+      return "system";
+    }
+    if (Services.prefs.getIntPref("ui.systemUsesDarkTheme") === 1) {
+      return "dark";
+    }
+    return "light";
+  },
+
+  setTheme(theme) {
+    if (theme === "system") {
+      Services.prefs.clearUserPref("ui.systemUsesDarkTheme");
+    } else {
+      Services.prefs.setIntPref(
+        "ui.systemUsesDarkTheme",
+        theme === "dark" ? 1 : 0
+      );
+    }
+    Services.prefs.setStringPref("lumen.design.tone", "");
+    this.showTheme();
+  },
+
+  showTheme() {
+    const current = this.currentTheme();
+    for (const theme of this.THEMES) {
+      const button = document.getElementById("lumen-appMenu-theme-" + theme);
+      if (button) {
+        button.toggleAttribute("checked", theme === current);
+        button.setAttribute("aria-pressed", theme === current);
+      }
+    }
+    const reset = document.getElementById("appMenu-zoomReset-button2");
+    if (reset) {
+      document.l10n.formatMessages(["lumen-appmenu-zoom-reset"]).then(([message]) => {
+        const text = message?.attributes?.find(a => a.name == "tooltiptext")?.value;
+        if (text) {
+          reset.setAttribute("tooltiptext", text);
+        }
+      });
+    }
+  },
+
+  SETTINGS_URL: "chrome://browser/content/lumen/altui/settings.html",
+
+  openSettings() {
+    switchToTabHavingURI(this.SETTINGS_URL, true, {
+      ignoreFragment: "whenComparingAndReplace",
+      triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+    });
+  },
+
+  onCommand(event) {
+    const target = event.target;
+    switch (target.id) {
+      case "lumen-appMenu-tools-button":
+        PanelUI.showSubView("lumen-appMenu-toolsView", target);
+        break;
+      case "lumen-appMenu-devtools-button":
+        PanelUI.hide();
+        document
+          .getElementById("key_toggleToolbox")
+          ?.dispatchEvent(new Event("command"));
+        break;
+      case "lumen-appMenu-permissions":
+        PanelUI.hide();
+        BrowserCommands.pageInfo(null, "permTab");
+        break;
+      default:
+        if (target.classList?.contains("lumen-theme-button")) {
+          this.setTheme(target.dataset.theme);
+        }
+    }
+  },
+
+  init() {
+    // Grau gibt es nicht mehr, wer es eingestellt hatte, bekommt Hell
+    if (Services.prefs.getStringPref("lumen.design.tone", "") === "gray") {
+      Services.prefs.setStringPref("lumen.design.tone", "");
+    }
+    window.addEventListener("command", event => this.onCommand(event), true);
+    window.addEventListener(
+      "ViewShowing",
+      event => {
+        if (event.target.id === "appMenu-mainView") {
+          this.showTheme();
+        }
+      },
+      true
     );
   },
 };

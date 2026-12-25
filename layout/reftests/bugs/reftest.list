@@ -1010,7 +1010,7 @@ fuzzy(0-1,0-160000) == 424766-1.html 424766-1-ref.html
 == 425972-2.html 425972-2-ref.html
 != 425972-1.html 425972-2.html
 == 426629-1.html 426629-1-ref.html
-asserts(2-2) != 427017-1.xhtml about:blank # crash test (needs reftest-paged). existing assertions are bug 457400.
+!= 427017-1.xhtml about:blank # crash test
 == 427129-scrollframe.html 427129-ref.html
 == 427129-table.html 427129-ref.html
 == 427129-image.html 427129-ref.html
@@ -2089,7 +2089,7 @@ skip-if(Android) == 1727172-1.xhtml 1727172-1-ref.html
 == 1726663-1.html 1726663-1-ref.html
 == 1727016-1.html 1727016-1-ref.html
 != 1730314-1.html 1730314-1-ref.html
-fuzzy(0-4,0-19) fuzzy-if(Android,0-17,0-2600) fuzzy-if(winWidget,0-154,0-350) fuzzy-if(cocoaWidget,0-30,0-650) == 1738700-1.html 1738700-1-ref.html
+fuzzy(0-4,0-19) fuzzy-if(Android,0-17,0-2600) fuzzy-if(winWidget,0-154,0-350) fuzzy-if(cocoaWidget,0-23,0-230) == 1738700-1.html 1738700-1-ref.html
 
 # Have to skip android because it doesn't set up example.org as a local host,
 # so the test crashes there.

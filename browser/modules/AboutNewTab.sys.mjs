@@ -19,6 +19,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
 });
 
 const ABOUT_URL = "about:newtab";
+const LUMEN_NEWTAB_URL = "chrome://browser/content/lumen/altui/newtab.html";
 const PREF_ACTIVITY_STREAM_DEBUG = "browser.newtabpage.activity-stream.debug";
 // AboutHomeStartupCache needs us in "quit-application", so stay alive longer.
 // TODO: We could better have a shared async shutdown blocker?
@@ -44,8 +45,10 @@ export const AboutNewTab = {
 
   _cachedTopSites: null,
 
-  _newTabURL: ABOUT_URL,
-  _newTabURLOverridden: false,
+  // Lunera: die eigene Startseite gilt schon vor init(), sonst zeigt das erste Fenster
+  // (auch ein Privatfenster beim Start) kurz die eingebaute Seite.
+  _newTabURL: Services.prefs.getBoolPref("lumen.newtab.useAltPage", true) ? LUMEN_NEWTAB_URL : ABOUT_URL,
+  _newTabURLOverridden: Services.prefs.getBoolPref("lumen.newtab.useAltPage", true),
 
   /**
    * init - Initializes an instance of Activity Stream if one doesn't exist already.
@@ -57,6 +60,24 @@ export const AboutNewTab = {
     let { promise, resolve } = Promise.withResolvers();
     this.activityStreamPromise = promise;
     this._activityStreamResolver = resolve;
+
+    if (Services.prefs.getBoolPref("lumen.newtab.useAltPage", true)) {
+      this._newTabURL = LUMEN_NEWTAB_URL;
+      this._newTabURLOverridden = true;
+      // Lunera: "Neuer Tab zeigt" Suchmaschine statt Lunera Startseite.
+      this.lumenApplyNewTabMode();
+      Services.prefs.addObserver("lumen.newtab.mode", () =>
+        this.lumenApplyNewTabMode()
+      );
+      Services.obs.addObserver(
+        (subject, topic, data) => {
+          if (data == "engine-default") {
+            this.lumenApplyNewTabMode();
+          }
+        },
+        "browser-search-engine-modified"
+      );
+    }
 
     Services.obs.addObserver(this, TOPIC_APP_QUIT);
     if (!AppConstants.RELEASE_OR_BETA) {
@@ -138,6 +159,26 @@ export const AboutNewTab = {
 
     this._newTabURL = ABOUT_URL;
     return true;
+  },
+
+  async lumenApplyNewTabMode() {
+    let url = LUMEN_NEWTAB_URL;
+    if (Services.prefs.getStringPref("lumen.newtab.mode", "lumen") == "engine") {
+      try {
+        const { SearchService } = ChromeUtils.importESModule(
+          "moz-src:///toolkit/components/search/SearchService.sys.mjs"
+        );
+        await SearchService.init();
+        url = SearchService.defaultEngine?.searchForm || LUMEN_NEWTAB_URL;
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    if (this._newTabURL != url) {
+      this._newTabURL = url;
+      this._newTabURLOverridden = true;
+      this.notifyChange();
+    }
   },
 
   get newTabURL() {

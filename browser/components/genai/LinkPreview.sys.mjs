@@ -600,8 +600,30 @@ export const LinkPreview = {
       this.recentTyping = Date.now();
     }
 
-    // Keyboard combos requires shift and neither ctrl nor meta.
     this.keyboardComboActive = false;
+    if (event.key == "Alt") {
+      if (event.type == "keydown") {
+        this._altArmed =
+          !event.repeat && !event.shiftKey && !event.ctrlKey && !event.metaKey;
+      } else if (
+        this._altArmed &&
+        Services.prefs.getBoolPref("lumen.linkpreview.enabled", true)
+      ) {
+        this._altArmed = false;
+        this.keyboardComboActive = "alt";
+        this._maybeLinkPreview(win);
+        this.keyboardComboActive = false;
+        return;
+      }
+      this._altArmed &&= event.type == "keydown";
+      if (!event.shiftKey) {
+        return;
+      }
+    } else {
+      this._altArmed = false;
+    }
+
+    // Keyboard combos requires shift and neither ctrl nor meta.
     if (!event.shiftKey || event.ctrlKey || event.metaKey) {
       return;
     }
@@ -799,6 +821,7 @@ export const LinkPreview = {
    * @param {MouseEvent} event - The mouse related events to be processed.
    */
   _onPressEvent(event) {
+    this._altArmed = false;
     if (!lazy.longPress) {
       return;
     }
@@ -1164,7 +1187,8 @@ export const LinkPreview = {
     if (
       url &&
       this.keyboardComboActive &&
-      Date.now() - this.overLinkTime <= lazy.ignoreMs &&
+      (this.keyboardComboActive == "alt" ||
+        Date.now() - this.overLinkTime <= lazy.ignoreMs) &&
       Date.now() - this.recentTyping >= lazy.recentTypingMs
     ) {
       this.renderLinkPreviewPanel(win, url, this.keyboardComboActive);

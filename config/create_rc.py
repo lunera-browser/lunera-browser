@@ -251,7 +251,7 @@ def generate_module_rc():
         split_and_normalize_version(milestone, 3)
         + [last_winversion_segment(buildid, app_version_display)]
     )
-    display_name = buildconfig.substs.get("MOZ_APP_DISPLAYNAME", "Mozilla")
+    display_name = buildconfig.substs.get("MOZ_APP_DISPLAYNAME", "Lunera Browser")
 
     milestone_string = milestone
 
@@ -299,13 +299,13 @@ def generate_module_rc():
         ),
         fileflags=" | ".join(flags),
         comment=overrides.get("WIN32_MODULE_COMMENT", ""),
-        copyright=overrides.get("WIN32_MODULE_COPYRIGHT", "License: MPL 2"),
-        company=overrides.get("WIN32_MODULE_COMPANYNAME", "Mozilla Foundation"),
+        copyright=overrides.get("WIN32_MODULE_COPYRIGHT", "Gecko and contributors; available under the MPL 2 license."),
+        company=overrides.get("WIN32_MODULE_COMPANYNAME", "Lunera"),
         description=overrides.get("WIN32_MODULE_DESCRIPTION", ""),
         mfversion=overrides.get("WIN32_MODULE_FILEVERSION_STRING", milestone_string),
         mpversion=overrides.get("WIN32_MODULE_PRODUCTVERSION_STRING", milestone_string),
         module=overrides.get("WIN32_MODULE_NAME", ""),
-        trademarks=overrides.get("WIN32_MODULE_TRADEMARKS", "Mozilla"),
+        trademarks=overrides.get("WIN32_MODULE_TRADEMARKS", "Built on Gecko."),
         binary=overrides.get("WIN32_MODULE_ORIGINAL_FILENAME", binary),
         productname=overrides.get("WIN32_MODULE_PRODUCTNAME", display_name),
         buildid=buildid,

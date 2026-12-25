@@ -473,7 +473,12 @@
             let translationPromise = new Promise(resolve => {
               item.toggleAttribute("tabdrop-samewindow", true);
               item.style.transform = `translate(${newTranslateX}px, ${newTranslateY}px)`;
+              let cleaned = false;
               let postTransitionCleanup = () => {
+                if (cleaned) {
+                  return;
+                }
+                cleaned = true;
                 item.removeAttribute("tabdrop-samewindow");
                 resolve();
               };
@@ -492,6 +497,13 @@
                   postTransitionCleanup();
                 };
                 item.addEventListener("transitionend", onTransitionEnd);
+                // Lunera: startet keine Transition (gleiche Lage, Transition
+                // gerade aus, Fenster gedrosselt), bliebe der Tab sonst
+                // verschoben ueber dem naechsten stehen.
+                setTimeout(() => {
+                  item.removeEventListener("transitionend", onTransitionEnd);
+                  postTransitionCleanup();
+                }, 400);
               }
             });
             translationPromises.push(translationPromise);
@@ -660,6 +672,17 @@
             if (!answer) {
               return;
             }
+          }
+
+          // This load could replace the current session history entry in the
+          // target tab, which may not have had user interaction before. We
+          // consider the drag onto the tab as being user interaction so this
+          // entry is still accessible via the back-button.
+          let activeEntry =
+            targetTab?.linkedBrowser?.browsingContext
+              ?.activeSessionHistoryEntry;
+          if (activeEntry) {
+            activeEntry.hasUserInteraction = true;
           }
 
           let nextItem = this._tabbrowserTabs.dragAndDropElements[newIndex];
@@ -1588,6 +1611,10 @@
           };
 
           movingElement.addEventListener("transitionend", onTransitionEnd);
+          setTimeout(() => {
+            movingElement.removeEventListener("transitionend", onTransitionEnd);
+            postTransitionCleanup();
+          }, 400);
         }
 
         let tabRect = selectedElement.getBoundingClientRect();

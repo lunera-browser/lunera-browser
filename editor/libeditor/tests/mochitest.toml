@@ -36,6 +36,8 @@ skip-if = [
 
 ["test_backspace_vs.html"]
 
+["test_blur_in_compositionend.html"]
+
 ["test_bug46555.html"]
 
 ["test_bug200416.html"]
@@ -478,6 +480,8 @@ skip-if = [
 
 ["test_dragdrop.html"]
 
+["test_dragdrop_img_with_data_url.html"]
+
 ["test_dragend_target.html"]
 
 ["test_editing_UI_in_plaintext-only.html"]
@@ -503,6 +507,8 @@ skip-if = [
 
 ["test_inline_style_cache.html"]
 
+["test_insertHTML_caret_position_after_replaced_element.html"]
+
 ["test_insertHTML_starting_with_multiple_comment_nodes.html"]
 
 ["test_insertParagraph_in_h2_and_li.html"]
@@ -518,6 +524,11 @@ skip-if = [
 ["test_label_contenteditable.html"]
 
 ["test_mailcite_backspace_at_end_of_inline_reply.html"]
+skip-if = [
+  "xorigin", # Testing internal API for comm-central
+]
+
+["test_mailcite_insert_text_after_split.html"]
 skip-if = [
   "xorigin", # Testing internal API for comm-central
 ]
@@ -695,6 +706,9 @@ skip-if = [
 ]
 
 ["test_state_change_on_reframe.html"]
+
+["test_svg_designMode_blur.html"]
+support-files = ["file_svg_designMode_blur.svg"]
 
 ["test_tb_htmlmail_reply_below_quote.html"]
 

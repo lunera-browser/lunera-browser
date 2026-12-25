@@ -18,6 +18,7 @@ import { UrlbarShared } from "chrome://browser/content/urlbar/UrlbarShared.mjs";
 /**
  * @import { UrlbarSearchOneOffs } from "moz-src:///browser/components/urlbar/UrlbarSearchOneOffs.sys.mjs"
  * @import { SearchEngine } from "moz-src:///toolkit/components/search/SearchEngine.sys.mjs"
+ * @import { SuggestBackendMerino } from "moz-src:///browser/components/urlbar/private/SuggestBackendMerino.sys.mjs"
  */
 
 /**
@@ -47,6 +48,8 @@ const lazy = XPCOMUtils.declareLazy({
   AIWindow:
     "moz-src:///browser/components/aiwindow/ui/modules/AIWindow.sys.mjs",
   ASRouter: "resource:///modules/asrouter/ASRouter.sys.mjs",
+  AppProvidedConfigEngine:
+    "moz-src:///toolkit/components/search/ConfigSearchEngine.sys.mjs",
   BrowserSearchTelemetry:
     "moz-src:///browser/components/search/BrowserSearchTelemetry.sys.mjs",
   BrowserUIUtils: "resource:///modules/BrowserUIUtils.sys.mjs",
@@ -61,6 +64,7 @@ const lazy = XPCOMUtils.declareLazy({
   ObjectUtils: "resource://gre/modules/ObjectUtils.sys.mjs",
   PartnerLinkAttribution: "resource:///modules/PartnerLinkAttribution.sys.mjs",
   PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
+  QuickSuggest: "moz-src:///browser/components/urlbar/QuickSuggest.sys.mjs",
   ReaderMode: "moz-src:///toolkit/components/reader/ReaderMode.sys.mjs",
   SearchService: "moz-src:///toolkit/components/search/SearchService.sys.mjs",
   SharingUtils: "resource:///modules/SharingUtils.sys.mjs",
@@ -71,10 +75,14 @@ const lazy = XPCOMUtils.declareLazy({
   UrlbarPrefs: "moz-src:///browser/components/urlbar/UrlbarPrefs.sys.mjs",
   UrlbarQueryContext:
     "moz-src:///browser/components/urlbar/UrlbarUtils.sys.mjs",
+  LumenPages:
+    "moz-src:///browser/components/urlbar/UrlbarProviderLumenPages.sys.mjs",
   UrlbarProviderGlobalActions:
     "moz-src:///browser/components/urlbar/UrlbarProviderGlobalActions.sys.mjs",
   UrlbarProviderOpenTabs:
     "moz-src:///browser/components/urlbar/UrlbarProviderOpenTabs.sys.mjs",
+  UrlbarTokenizer:
+    "moz-src:///browser/components/urlbar/UrlbarTokenizer.sys.mjs",
   UrlbarSearchUtils:
     "moz-src:///browser/components/urlbar/UrlbarSearchUtils.sys.mjs",
   UrlbarUtils: "moz-src:///browser/components/urlbar/UrlbarUtils.sys.mjs",
@@ -117,11 +125,9 @@ export class UrlbarInput extends HTMLElement {
 
         <html:moz-button class="searchmode-switcher chromeclass-toolbar-additional"
                          iconsrc="chrome://global/skin/icons/search-glass.svg"
-                         title="More options"
-                         aria-label="More options"
                          data-l10n-id="urlbar-searchmode-default2"
                          tabindex="-1"
-                         role="combobox">
+                         role="presentation">
           <!-- This span has no purpose other than making the moz-button think
                it contains text even when searchmode-switcher-title is hidden. -->
           <html:span class="urlbar-visually-hidden" aria-hidden="true">a</html:span>
@@ -137,7 +143,8 @@ export class UrlbarInput extends HTMLElement {
           </html:span>
         </html:moz-button>
         <!-- In XUL windows, this will be wrapped in a panel with class="searchmode-switcher-panel". -->
-        <html:panel-list class="searchmode-switcher-panel-list">
+        <html:panel-list class="searchmode-switcher-panel-list"
+                         click-on-mouseup="">
           <html:div class="searchmode-switcher-panel-description" role="heading" />
 ${
   Services.prefs.getBoolPref("browser.nova.enabled", false)
@@ -1178,6 +1185,17 @@ ${
     // so we always generate a new heuristic to load.
     let isComposing = this.editor.composing;
 
+    if (
+      this.#isAddressbar &&
+      !isComposing &&
+      !oneOffParams?.engine &&
+      !this.searchMode &&
+      (!result || result.heuristic) &&
+      this.#openLumenPage(this.#lumenShortcut)
+    ) {
+      return;
+    }
+
     // Use the selected element if we have one; this is usually the case
     // when the view is open.
     let selectedPrivateResult =
@@ -1505,6 +1523,13 @@ ${
 
     if (element?.dataset.command) {
       this.#pickMenuResult(result, event, element, browser);
+      return;
+    }
+
+    if (
+      result.providerName == "UrlbarProviderLumenPages" &&
+      this.#openLumenPage(result.payload.url)
+    ) {
       return;
     }
 
@@ -1847,6 +1872,41 @@ ${
           );
         } else {
           this._recordSearch(engine, event, actionDetails);
+        }
+
+        if (
+          this.#isAddressbar &&
+          !actionDetails.isFormHistory &&
+          !result.payload.inPrivateWindow &&
+          !this.isPrivate &&
+          engine instanceof lazy.AppProvidedConfigEngine &&
+          engine.id == lazy.SearchService.defaultEngine.id
+        ) {
+          let merinoBackend = /** @type {?SuggestBackendMerino} */ (
+            lazy.QuickSuggest.getFeature("SuggestBackendMerino")
+          );
+          if (merinoBackend?.isEnabled) {
+            let selection = (
+              result.payload.suggestion || result.payload.query
+            )?.trim();
+            // Don't record an empty selection, or one that looks like an origin
+            // (e.g. "facebook.com"), which `allowRemoteResults` would otherwise
+            // allow.
+            if (
+              selection &&
+              lazy.UrlUtils.looksLikeOrigin(selection) ==
+                lazy.UrlUtils.LOOKS_LIKE_ORIGIN.NONE
+            ) {
+              // Build a context around the selection so all of
+              // `allowRemoteResults`'s checks apply to it rather than to the
+              // originally typed string.
+              let context = this.#makeQueryContext({ searchString: selection });
+              context.tokens = lazy.UrlbarTokenizer.tokenize(context);
+              merinoBackend
+                .query(selection, { queryContext: context })
+                .catch(console.error);
+            }
+          }
         }
 
         if (!result.payload.inPrivateWindow) {
@@ -3426,14 +3486,26 @@ ${
     if (originalUrl) {
       val = originalUrl.displaySpec;
     }
+    let lumenPage =
+      allowTrim && this.#isAddressbar
+        ? lazy.LumenPages.pageForURL(untrimmedValue ?? val)
+        : null;
+    if (lumenPage) {
+      val = lazy.LumenPages.label(lumenPage);
+      untrimmedValue = "@" + lumenPage.name;
+    }
+    this._lumenPageLabel = lumenPage ? val : null;
     this._untrimmedValue = untrimmedValue ?? val;
     this._protocolIsTrimmed = false;
-    if (allowTrim) {
+    this._lumenShortened = false;
+    if (allowTrim && !lumenPage) {
       let oldVal = val;
       val = this._trimValue(val);
       this._protocolIsTrimmed =
         oldVal.startsWith(lazy.BrowserUIUtils.trimURLProtocol) &&
         !val.startsWith(lazy.BrowserUIUtils.trimURLProtocol);
+      // Lunera: Kurzanzeige ohne gekuerztes https, beim Fokus selbst aufloesen
+      this._lumenShortened = !this._protocolIsTrimmed && val != oldVal;
     }
 
     this.valueIsTyped = valueIsTyped;
@@ -3522,6 +3594,14 @@ ${
       // input by passing an empty string as urlOverride.
       let url = URL.parse(urlOverride);
       return url ? losslessDecodeURI(url.URI) : "";
+    }
+
+    if (result.providerName == "UrlbarProviderLumenPages") {
+      return result.payload.url;
+    }
+    let lumenName = lazy.LumenPages.displayName(result.payload.url);
+    if (lumenName) {
+      return lumenName;
     }
 
     let parsedUrl = URL.parse(result.payload.url);
@@ -3782,6 +3862,11 @@ ${
   _getSelectedValueForClipboard() {
     let selectedVal = this.#selectedText;
 
+    const lumenShortcut = this.#isAddressbar && this.#lumenShortcut;
+    if (lumenShortcut) {
+      return selectedVal == this.value ? lumenShortcut : selectedVal;
+    }
+
     // Handle multiple-range selection as a string for simplicity.
     if (this.editor.selection.rangeCount > 1) {
       return selectedVal;
@@ -3983,6 +4068,52 @@ ${
     });
   }
 
+  // The @-name behind the current input: typed, or of the page whose label is shown.
+  get #lumenShortcut() {
+    const labelShown =
+      this._lumenPageLabel !== null &&
+      this.value == this._lumenPageLabel &&
+      this._untrimmedValue?.startsWith("@");
+    const name = labelShown ? this._untrimmedValue : this.value;
+    return lazy.LumenPages.lookup(name) ? name : null;
+  }
+
+  #openLumenPage(name) {
+    const page = lazy.LumenPages.lookup(name);
+    if (!page) {
+      return false;
+    }
+    this.view.close();
+    this.handleRevert();
+    const opened = lazy.LumenPages.open(this.window, page);
+    this.window.gBrowser.selectedBrowser.focus();
+    return opened;
+  }
+
+  #lumenPageName(val) {
+    const german =
+      this.window.lumenUiGerman?.() ??
+      Services.prefs.getStringPref("lumen.ui.lang", "de") == "de";
+    const pick = (de, en) => (german ? de : en);
+    if (val.startsWith("about:neterror") || val.startsWith("about:certerror")) {
+      let code = "";
+      try {
+        code = new URL(val).searchParams.get("e") ?? "";
+      } catch (ex) {}
+      if (val.startsWith("about:certerror") || code.startsWith("nssBadCert") || code.includes("Cert")) {
+        return pick("Zertifikatsfehler", "Certificate error");
+      }
+      if (code.startsWith("dnsNotFound")) {
+        return pick("Seite nicht gefunden", "Page not found");
+      }
+      if (code === "netOffline") {
+        return pick("Offline", "Offline");
+      }
+      return pick("Verbindungsfehler", "Connection error");
+    }
+    return null;
+  }
+
   /**
    * Shortens the given value, usually by removing http:// and trailing slashes.
    *
@@ -3994,6 +4125,31 @@ ${
   _trimValue(val) {
     if (!this.#isAddressbar) {
       return val;
+    }
+    const extensionName = lazy.LumenPages.extensionName(val);
+    if (extensionName) {
+      return extensionName;
+    }
+    if (!this.focused) {
+      const pageName =
+        this.#lumenPageName(val) ??
+        this.#lumenPageName(
+          this.window.gBrowser?.selectedBrowser?.documentURI?.spec ?? ""
+        );
+      if (pageName) {
+        return pageName;
+      }
+    }
+    if (
+      !this.focused &&
+      Services.prefs.getBoolPref("lumen.urlbar.compact", true)
+    ) {
+      try {
+        const uri = Services.io.newURI(val);
+        if (uri.schemeIs("https") || uri.schemeIs("http")) {
+          return uri.displayHostPort.replace(/^www\./, "");
+        }
+      } catch (ex) {}
     }
     let trimmedValue = lazy.UrlbarPrefs.get("trimURLs")
       ? lazy.BrowserUIUtils.trimURL(val)
@@ -4663,6 +4819,14 @@ ${
       .createBundle("chrome://browser/locale/browser.properties")
       .GetStringFromName("pasteAndGo.label");
     pasteAndGo.setAttribute("label", label);
+    contextMenu.addEventListener("popupshowing", () => {
+      pasteAndGo.setAttribute(
+        "label",
+        Services.strings
+          .createBundle("chrome://browser/locale/browser.properties")
+          .GetStringFromName("pasteAndGo.label")
+      );
+    });
     pasteAndGo.setAttribute("anonid", "paste-and-go");
     pasteAndGo.addEventListener("command", () => {
       this._suppressStartQuery = true;
@@ -5345,6 +5509,13 @@ ${
       this.toggleAttribute("focused", true);
     }
 
+    if (
+      this._lumenShortened &&
+      !lazy.LumenPages.extensionName(this._untrimmedValue)
+    ) {
+      this._setValue(this._untrimmedValue, { valueIsTyped: this.valueIsTyped });
+    }
+
     // If the value was trimmed, check whether we should untrim it.
     // This is necessary when a protocol was typed, but the whole url has
     // invalid parts, like the origin, then editing and confirming the trimmed
@@ -5662,7 +5833,11 @@ ${
 
     lazy.ClipboardHelper.copyStringToClipboard(
       val,
-      Services.clipboard.kSelectionClipboard
+      Services.clipboard.kSelectionClipboard,
+      null,
+      this.isPrivate
+        ? Ci.nsIClipboardHelper.Sensitive
+        : Ci.nsIClipboardHelper.NotSensitive
     );
   }
 
@@ -6031,7 +6206,10 @@ ${
 
     event.dataTransfer.setData("text/x-moz-url", `${href}\n${title}`);
     event.dataTransfer.setData("text/plain", href);
-    event.dataTransfer.setData("text/html", `<a href="${href}">${title}</a>`);
+    event.dataTransfer.setData(
+      "text/html",
+      `<a href="${UrlbarShared.escapeHtmlEntities(href)}">${UrlbarShared.escapeHtmlEntities(title)}</a>`
+    );
     event.dataTransfer.effectAllowed = "copyLink";
     event.stopPropagation();
   }
@@ -6412,7 +6590,13 @@ class CopyCutController {
       urlbar.inputField.dispatchEvent(event);
     }
 
-    lazy.ClipboardHelper.copyString(val);
+    lazy.ClipboardHelper.copyString(
+      val,
+      null,
+      urlbar.isPrivate
+        ? Ci.nsIClipboardHelper.Sensitive
+        : Ci.nsIClipboardHelper.NotSensitive
+    );
   }
 
   /**

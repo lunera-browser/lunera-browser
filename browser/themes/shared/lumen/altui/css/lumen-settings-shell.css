@@ -1,0 +1,586 @@
+/* Lunera: nur die Einstellungsseite, ohne Fensterleiste, Tabs und Seitenleiste der bisherigen Oberflaeche. */
+html.lumen-settings-only #sidebar,
+html.lumen-settings-only #tabstrip,
+html.lumen-settings-only #toolbar,
+html.lumen-settings-only #titlebar,
+html.lumen-settings-only #bookmarkbar,
+html.lumen-settings-only #login,
+html.lumen-settings-only #winbar {
+  display: none !important;
+}
+
+/* Gruppen in der Navigation */
+.lumen-nav-group {
+  margin: 14px 12px 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.set-nav-item + .lumen-nav-group,
+.lumen-nav-group:first-of-type {
+  margin-top: 14px;
+}
+
+/* Untertitel unter den Bereichsueberschriften */
+.set-sec-h:has(+ .lumen-sec-sub) {
+  margin-bottom: 2px;
+}
+
+.lumen-sec-sub {
+  margin: 0 0 12px 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* Designkarten Pur als Mini-Fenster: Seitenleiste mit aktivem Tab, Adressleiste, Seite */
+.tint-card .tc-prev {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  grid-template-rows: 12px 1fr;
+  height: 56px;
+}
+
+.tint-card .tc-prev i:nth-child(1) {
+  grid-area: 1 / 1 / 3 / 3;
+}
+
+.tint-card .tc-prev i:nth-child(2) {
+  grid-area: 2 / 2 / 3 / 3;
+  margin: 0 4px 4px 0;
+  border-radius: 4px;
+}
+
+.tint-card .tc-prev i:nth-child(3) {
+  grid-area: 1 / 2 / 2 / 3;
+  margin: 3px 14px 3px 10px;
+  border-radius: 99px;
+}
+
+.tint-card .tc-prev::before,
+.tint-card .tc-prev::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  width: calc(30% - 10px);
+  height: 4px;
+  border-radius: 2px;
+}
+
+.tint-card .tc-prev::before {
+  top: 16px;
+  background: var(--tc-acc, var(--text-2));
+}
+
+.tint-card .tc-prev::after {
+  top: 24px;
+  background: currentColor;
+  opacity: 0.18;
+}
+
+/* Farbwaehler der Einstellungen */
+.lumen-cp {
+  position: fixed;
+  z-index: 1000;
+  width: 264px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--glass-strong);
+  box-shadow: inset 0 0 0 1px var(--glass-edge), 0 18px 40px -16px var(--shadow);
+  color: var(--text);
+}
+.lumen-cp.inline {
+  position: static;
+  width: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.custom-box { display: grid; gap: 14px; margin-top: 14px; }
+.custom-box .cc-field.active { box-shadow: inset 0 0 0 2px var(--accent); }
+.lumen-cp-field {
+  position: relative;
+  height: 140px;
+  border-radius: 12px;
+  cursor: crosshair;
+  touch-action: none;
+  background:
+    linear-gradient(to bottom, transparent, hsl(0 0% calc(var(--cp-v, 1) * 100%))),
+    linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
+}
+.lumen-cp-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: calc(1 - var(--cp-v, 1));
+  pointer-events: none;
+}
+.lumen-cp-knob {
+  position: absolute;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(0, 0, 0, .5);
+  pointer-events: none;
+}
+.lumen-cp-row, .lumen-cp-foot, .lumen-cp-own { display: flex; align-items: center; gap: 10px; }
+.lumen-cp-label { font-size: 12px; color: var(--text-2); white-space: nowrap; }
+.lumen-cp-light {
+  flex: 1;
+  height: 8px;
+  margin: 0;
+  border-radius: 4px;
+  appearance: none;
+  background: linear-gradient(to right, #000, var(--cp-full, #fff));
+}
+.lumen-cp-light::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+}
+.lumen-cp-light::-moz-range-track { background: transparent; }
+.lumen-cp-prev { width: 40px; height: 34px; flex: none; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--glass-edge); }
+.lumen-cp-hex { flex: 1; min-width: 0; font-family: ui-monospace, Consolas, monospace; text-transform: lowercase; }
+.lumen-cp-slots { display: flex; gap: 6px; flex: 1; }
+.lumen-cp-slot {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
+}
+.lumen-cp-slot.empty { background: transparent; box-shadow: inset 0 0 0 1.5px var(--glass-edge); outline: 1px dashed var(--text-3); outline-offset: -5px; }
+.lumen-cp-slot:hover { transform: translateY(-1px); }
+
+/* Werbeblocker: Auswahl mit echtem Logo der Erweiterung */
+.eng-opt { display: inline-flex; align-items: center; gap: 7px; }
+.eng-ic { width: 16px; height: 16px; display: grid; place-items: center; flex: none; color: var(--text-2); }
+.eng-ic img, .eng-ic svg { width: 16px; height: 16px; object-fit: contain; border-radius: 4px; }
+/* Erweiterungen: groesseres Logo; "In der Leiste" gibt es im Gecko Build nicht (Anheften im Erweiterungsmenue) */
+.ext-row .ext-ic { width: 24px; height: 24px; }
+.ext-row .ext-ic img { width: 24px; height: 24px; border-radius: 5px; }
+.ext-row > label.row.small { display: none; }
+
+/* Gleiche Farben wie das Browserfenster (lumen-settings-shell.js setzt --lp-*). Navigation auf dem Grund,
+   Inhalt auf der Flaeche, Gruppen eine Stufe heller. Keine Verlaeufe, kein Glas. */
+html.lumen-chrome-colors,
+html.lumen-chrome-colors body,
+html.lumen-chrome-colors body.flat {
+  --text: var(--lp-text) !important;
+  --text-2: var(--lp-text-2) !important;
+  --text-3: var(--lp-text-3) !important;
+  --accent: var(--lp-accent) !important;
+  --teal: var(--lp-accent) !important;
+  --link: var(--lp-link) !important;
+  --sel: var(--lp-accent) !important;
+  --glass: var(--lp-surface-strong) !important;
+  --glass-strong: var(--lp-surface-strong) !important;
+  --glass-hover: var(--lp-hover) !important;
+  --glass-hl: transparent !important;
+  --glass-edge: var(--lp-edge) !important;
+  --glass-border: var(--lp-edge) !important;
+  --lp-field-in: color-mix(in srgb, var(--lp-text) 9%, var(--lp-surface-strong));
+  --field: var(--lp-field-in) !important;
+  --field-focus: var(--lp-field-focus) !important;
+  --field-solid: var(--lp-field-in) !important;
+  --input-solid: var(--lp-field-in) !important;
+  --bg-1: var(--lp-bg) !important;
+  --bg-2: var(--lp-surface) !important;
+  --bg-3: var(--lp-field) !important;
+  --glow-1: transparent !important;
+  --glow-2: transparent !important;
+  --glow-3: transparent !important;
+  --glow-4: transparent !important;
+  background: var(--lp-bg) !important;
+  color: var(--lp-text);
+}
+
+html.lumen-chrome-colors {
+  scrollbar-color: color-mix(in srgb, var(--lp-text) 28%, transparent) transparent;
+
+  .backdrop,
+  .sky,
+  .stars {
+    display: none !important;
+  }
+
+  .set-nav {
+    background: var(--lp-bg);
+    border-right: 1px solid var(--lp-edge);
+  }
+
+  .set-main {
+    background: var(--lp-surface);
+  }
+
+  .set-card {
+    padding-inline: 4px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .set-nav-item {
+    border-radius: 10px;
+
+    &:hover {
+      background: var(--lp-hover);
+    }
+
+    &.active,
+    &[aria-current] {
+      background: var(--lp-surface-strong);
+      color: var(--lp-text);
+      box-shadow: none;
+      outline: none;
+    }
+  }
+
+  .set-search,
+  .input,
+  select.input {
+    border-radius: 10px;
+    background: var(--lp-field-in);
+    box-shadow: none;
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--lp-accent);
+    }
+  }
+
+  .btn {
+    --bg: var(--lp-field-in);
+    border-radius: 10px;
+    box-shadow: none;
+
+    &:hover {
+      --bg: var(--lp-hover);
+    }
+  }
+
+  .srow {
+    border-top-color: var(--lp-edge);
+  }
+
+  .segmented {
+    border-radius: 10px;
+    background: var(--lp-field-in);
+    box-shadow: none;
+
+    > button {
+      border-radius: 8px;
+    }
+
+    > .thumb {
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--lp-text) 20%, var(--lp-surface-strong));
+      box-shadow: none;
+    }
+  }
+}
+
+/* Aussehen: Karten mit Vorschau, Auswahl nur als Ring in der Akzentfarbe. */
+.design-box.ap {
+  display: block;
+  padding: 6px 0 14px;
+  margin: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ap-h {
+  margin: 16px 0 10px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text);
+
+  &:first-child {
+    margin-top: 10px;
+  }
+}
+
+.ap-sub {
+  margin: -6px 0 10px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.ap-cards {
+  display: grid;
+  gap: 10px;
+
+  &.ap-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  &.ap-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.ap-card,
+.tint-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  &:hover {
+    background: var(--glass-hover);
+  }
+
+  &.active,
+  &.active:hover {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  > b {
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.tint-card .tc-prev,
+.ap-win,
+.ap-bgp {
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
+}
+
+.tint-grid {
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+  margin-top: 0;
+}
+
+/* Erscheinungsbild als Mini-Fenster */
+.ap-win {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  grid-template-rows: 14px 1fr;
+  gap: 4px;
+  height: 64px;
+  padding: 6px;
+  overflow: hidden;
+  --w-bg: #12171c;
+  --w-strong: #20262d;
+  --w-field: #232a31;
+  background: var(--w-bg);
+
+  > .ap-side { grid-area: 1 / 1 / 3 / 2; border-radius: 4px; background: linear-gradient(var(--w-strong) 0 10px, transparent 10px); }
+  > .ap-field { grid-area: 1 / 2 / 2 / 3; border-radius: 4px; background: var(--w-field); }
+  > .ap-page { grid-area: 2 / 2 / 3 / 3; border-radius: 4px; background: var(--w-strong); }
+
+  &.ap-win-light {
+    --w-bg: #e3e8ec;
+    --w-strong: #fbfcfc;
+    --w-field: #d9dfe4;
+  }
+
+  &.ap-win-system {
+    --w-bg: #e3e8ec;
+    --w-strong: #fbfcfc;
+    --w-field: #d9dfe4;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%);
+      background:
+        linear-gradient(#232a31, #232a31) 72% 6px / 24% 14px no-repeat,
+        linear-gradient(#20262d, #20262d) right 6px bottom 6px / 62% calc(100% - 30px) no-repeat,
+        #12171c;
+    }
+  }
+}
+
+/* Hintergrund */
+.ap-bgp {
+  position: relative;
+  height: 64px;
+  overflow: hidden;
+  background: var(--lp-bg, var(--bg-1));
+
+  > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: light-dark(#3f4a52, #b9c3ca);
+    stroke-width: 17;
+    stroke-linecap: round;
+    stroke-opacity: 0.5;
+  }
+
+  &.ap-bgp-sterne > svg {
+    fill: light-dark(#3f4a52, #f0f4ff);
+    stroke: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-card,
+  .tint-card {
+    transition: none;
+  }
+}
+
+/* Import aus anderem Browser: Namen und Logos bleiben, einheitlich gefasst.
+   Jedes Logo sitzt gleich gross auf derselben ruhigen Kachel, Zeilen wie Listenzeilen. */
+html.lumen-chrome-colors {
+  .panel {
+    border-radius: 14px;
+    background: var(--lp-surface) !important;
+    box-shadow: 0 18px 48px -16px var(--lumen-shadow, rgba(0, 0, 0, 0.45)), 0 0 0 1px var(--lp-edge);
+    backdrop-filter: none !important;
+  }
+
+  .panel.import {
+    width: min(520px, 92vw);
+  }
+
+  .imp-h {
+    margin: 16px 0 8px;
+    font-size: 14px;
+    font-weight: 650;
+
+    svg {
+      color: var(--lp-text-2);
+    }
+  }
+
+  .import-list {
+    gap: 2px;
+  }
+
+  .import-opt {
+    height: 44px;
+    gap: 12px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--lp-text);
+    font-size: 14px;
+
+    &:hover {
+      background: var(--lp-hover);
+    }
+
+    &.done {
+      box-shadow: inset 0 0 0 2px var(--lp-accent);
+    }
+
+    > b {
+      overflow: hidden;
+      font-weight: 500;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    > svg {
+      color: var(--lp-text-3);
+    }
+  }
+
+  .import-ic,
+  .import-ic.has-img {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--lp-field-in);
+
+    img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+      color: var(--lp-text-2);
+    }
+  }
+
+  .import-what {
+    gap: 6px;
+  }
+
+  .import-chk {
+    border-radius: 10px;
+    background: var(--lp-field-in);
+    font-size: 14px;
+
+    svg {
+      opacity: 1;
+      color: var(--lp-text-2);
+    }
+
+    input {
+      accent-color: var(--lp-accent);
+    }
+  }
+}
+
+/* markierter Text: Akzentflaeche braucht die Hintergrundfarbe als Schrift, sonst unter 4,5:1 */
+html.lumen-chrome-colors ::selection {
+  background: var(--lp-accent);
+  color: var(--lp-bg);
+}
+
+/* Eine Schriftleiter fuer alle eigenen Seiten: 12 Meta, 14 Text, 18 Bereich, 22 Ansicht */
+html.lumen-chrome-colors {
+  .set-nav-head h1 { font-size: 22px; letter-spacing: 0; }
+  .set-nav-item, .set-search, .hk-name { font-size: 14px; }
+  .set-nav-item { border-radius: 10px; min-height: 34px; padding-block: 0; }
+  .set-nav-item svg { width: 16px; height: 16px; }
+  .set-sec-h > span, .panel-head h2 { font-size: 18px; }
+  .btn-sm { font-size: 14px; }
+  .hint, .txt > span { font-size: 12px; }
+  .ext-ic img { border-radius: 8px; }
+}
+
+/* Die Systemschrift auf dem Mac laeuft breiter */
+@media (-moz-platform: macos) and (min-width: 861px) {
+  .settings-page {
+    grid-template-columns: 288px minmax(0, 1fr);
+  }
+}

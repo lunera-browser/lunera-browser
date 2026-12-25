@@ -814,6 +814,26 @@
         !Services.prefs.getBoolPref("browser.privatebrowsing.autostart")
           ? "tabbrowser-empty-private-tab-title"
           : "tabbrowser-empty-tab-title";
+      // Lunera: Starttab ohne Titel folgt der gewählten Oberflächensprache
+      if (l10nId == "tabbrowser-empty-tab-title") {
+        const names = {
+          de: "Neuer Tab",
+          en: "New tab",
+          nl: "Nieuw tabblad",
+          fr: "Nouvel onglet",
+          es: "Nueva pestaña",
+          ja: "新しいタブ",
+          pl: "Nowa karta",
+          zh: "新标签页",
+          cs: "Nová karta",
+        };
+        const { lang } = ChromeUtils.importESModule(
+          "chrome://browser/content/LuneraStrings.sys.mjs"
+        ).LuneraStrings;
+        if (names[lang]) {
+          return names[lang];
+        }
+      }
       return gBrowser.tabLocalization.formatValueSync(l10nId);
     }
 

@@ -22,6 +22,7 @@ namespace mozilla::dom {
 class HTMLCanvasElement;
 class OffscreenCanvas;
 class ThreadSafeWorkerRef;
+class WorkerPrivate;
 
 struct OffscreenCanvasDisplayData final {
   mozilla::gfx::IntSize mSize = {0, 0};
@@ -42,6 +43,7 @@ class OffscreenCanvasDisplayHelper final {
 
   RefPtr<layers::ImageContainer> GetImageContainer() const;
 
+  bool MayUpdateContext(WorkerPrivate* aWorker, ErrorResult& aRv);
   void UpdateContext(OffscreenCanvas* aOffscreenCanvas,
                      RefPtr<ThreadSafeWorkerRef>&& aWorkerRef,
                      CanvasContextType aType,
@@ -82,6 +84,7 @@ class OffscreenCanvasDisplayHelper final {
  private:
   ~OffscreenCanvasDisplayHelper();
   void MaybeQueueInvalidateElement() MOZ_REQUIRES(mMutex);
+  already_AddRefed<OffscreenCanvas> GetCanvasForWorker(WorkerPrivate* aWorker);
   void InvalidateElement();
 
   already_AddRefed<gfx::SourceSurface> TransformSurface(
@@ -106,6 +109,8 @@ class OffscreenCanvasDisplayHelper final {
   bool mPendingInvalidate MOZ_GUARDED_BY(mMutex) = false;
   bool mIsWriteOnly MOZ_GUARDED_BY(mMutex) = false;
   RefPtr<nsIPrincipal> mExpandedReader MOZ_GUARDED_BY(mMutex);
+  bool mCreatedOnMainThread MOZ_GUARDED_BY(mMutex) = false;
+  bool mCreatedOnWorker MOZ_GUARDED_BY(mMutex) = false;
 };
 
 }  // namespace mozilla::dom

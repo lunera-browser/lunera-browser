@@ -43,4 +43,6 @@ const DEFAULT_SITES_MAP = new Map([
 ]);
 
 // Immutable for export.
-export const DEFAULT_SITES = Object.freeze(DEFAULT_SITES_MAP);
+// Lunera: keine vorgegebenen Top Sites (Wikipedia, YouTube, Reddit, Add-ons) in Adressleiste und Neuer Tab.
+void DEFAULT_SITES_MAP;
+export const DEFAULT_SITES = Object.freeze(new Map([["", ""]]));

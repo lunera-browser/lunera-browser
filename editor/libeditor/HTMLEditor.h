@@ -875,8 +875,8 @@ class HTMLEditor final : public EditorBase,
    */
   [[nodiscard]] MOZ_CAN_RUN_SCRIPT Result<InsertTextResult, nsresult>
   ReplaceTextWithTransaction(dom::Text& aTextNode, uint32_t aOffset,
-                             uint32_t aLength,
-                             const nsAString& aStringToInsert);
+                             uint32_t aLength, const nsAString& aStringToInsert,
+                             InsertTextFor aPurpose);
 
   struct NormalizedStringToInsertText;
 
@@ -888,7 +888,8 @@ class HTMLEditor final : public EditorBase,
    */
   [[nodiscard]] MOZ_CAN_RUN_SCRIPT Result<InsertTextResult, nsresult>
   InsertOrReplaceTextWithTransaction(const EditorDOMPoint& aPointToInsert,
-                                     const NormalizedStringToInsertText& aData);
+                                     const NormalizedStringToInsertText& aData,
+                                     InsertTextFor aPurpose);
 
   struct ReplaceWhiteSpacesData;
 
@@ -897,7 +898,8 @@ class HTMLEditor final : public EditorBase,
    */
   [[nodiscard]] MOZ_CAN_RUN_SCRIPT Result<InsertTextResult, nsresult>
   ReplaceTextWithTransaction(dom::Text& aTextNode,
-                             const ReplaceWhiteSpacesData& aData);
+                             const ReplaceWhiteSpacesData& aData,
+                             InsertTextFor aPurpose);
 
   /**
    * Insert aStringToInsert to aPointToInsert.  If the point is not editable,
@@ -906,7 +908,8 @@ class HTMLEditor final : public EditorBase,
   [[nodiscard]] MOZ_CAN_RUN_SCRIPT Result<InsertTextResult, nsresult>
   InsertTextWithTransaction(const nsAString& aStringToInsert,
                             const EditorDOMPoint& aPointToInsert,
-                            InsertTextTo aInsertTextTo) final;
+                            InsertTextTo aInsertTextTo,
+                            InsertTextFor aPurpose) final;
 
   /**
    * CopyLastEditableChildStyles() clones inline container elements into
@@ -3240,8 +3243,10 @@ class HTMLEditor final : public EditorBase,
   };
 
   /**
-   * GetTableCellElementAt() returns a <td> or <th> element of aTableElement
-   * if there is a cell at the indexes.
+   * Return a <td> or <th> element of aTableElement if there is a cell at the
+   * indexes.
+   *
+   * Be aware, this may return a generated table cell like tr::before.
    *
    * @param aTableElement       Must be a <table> element.
    * @param aCellIndexes        Indexes of cell which you want.
@@ -3252,11 +3257,26 @@ class HTMLEditor final : public EditorBase,
    *                            Returns nullptr without error if the indexes
    *                            are out of bounds.
    */
-  [[nodiscard]] inline Element* GetTableCellElementAt(
+  [[nodiscard]] inline Element* GetMaybeGeneratedTableCellElementAt(
       Element& aTableElement, const CellIndexes& aCellIndexes) const;
-  [[nodiscard]] Element* GetTableCellElementAt(Element& aTableElement,
-                                               int32_t aRowIndex,
-                                               int32_t aColumnIndex) const;
+
+  /**
+   * Return a <td> or <th> element of aTableElement if there is a cell at the
+   * indexes.
+   *
+   * Be aware, this may return a generated table cell like tr::before.
+   *
+   * @param aTableElement       Must be a <table> element.
+   * @param aCellIndexes        Indexes of cell which you want.
+   *                            If rowspan and/or colspan is specified 2 or
+   *                            larger, any indexes are allowed to retrieve
+   *                            the cell in the area.
+   * @return                    The cell element if there is in the <table>.
+   *                            Returns nullptr without error if the indexes
+   *                            are out of bounds.
+   */
+  [[nodiscard]] Element* GetMaybeGeneratedTableCellElementAt(
+      Element& aTableElement, int32_t aRowIndex, int32_t aColumnIndex) const;
 
   /**
    * GetSelectedOrParentTableElement() returns <td>, <th>, <tr> or <table>

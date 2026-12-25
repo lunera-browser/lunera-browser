@@ -633,7 +633,7 @@ nsBrowserContentHandler.prototype = {
         openBrowserWindow(
           cmdLine,
           lazy.gSystemPrincipal,
-          "about:privatebrowsing",
+          ChromeUtils.importESModule("resource:///modules/AboutNewTab.sys.mjs").AboutNewTab.newTabURL,
           null,
           lazy.PrivateBrowsingUtils.enabled
         );

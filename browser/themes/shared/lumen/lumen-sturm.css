@@ -1,0 +1,43 @@
+@media not (forced-colors) {
+  @media -moz-pref("lumen.design.tint", "sturm") {
+    :root:not([lwtheme]) { --lumen-th: 210; --lumen-ts: 20; --lumen-tsl: 16; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "sturm") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#e1e6ea, #12171c);
+      --lumen-surface: light-dark(#eef1f3, #181d23);
+      --lumen-surface-strong: light-dark(#f9fafb, #20262d);
+      --lumen-field: light-dark(#d4dae0, #282f37);
+      --lumen-field-focus: light-dark(#f9fafb, #2e363e);
+      --lumen-edge: light-dark(rgba(20, 35, 50, 0.14), #353d45);
+      --lumen-hover: light-dark(rgba(20, 35, 50, 0.07), #2e363e);
+      --lumen-text: light-dark(#121a22, #e6eaed);
+      --lumen-text-2: light-dark(#36424d, #b9c3ca);
+      --lumen-text-3: light-dark(#4c5965, #97a3ad);
+      --lumen-accent: light-dark(#2f5980, #8fb3d9);
+      --lumen-link: light-dark(#2f5980, #a9c4e2);
+      --lumen-focus: light-dark(#3f4a52, #e6eaed);
+      --lumen-tab-selected: light-dark(#f9fafb, #20262d);
+    }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "farben") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(color-mix(in srgb, var(--lumen-custom-bg1, #1a2452) 14%, #f4f6f8), var(--lumen-custom-bg1, #1a2452));
+      --lumen-surface: light-dark(color-mix(in srgb, var(--lumen-custom-bg2, #3a2a6a) 6%, #ffffff), color-mix(in srgb, var(--lumen-custom-bg1, #1a2452) 80%, var(--lumen-custom-bg2, #3a2a6a)));
+      --lumen-surface-strong: light-dark(#ffffff, color-mix(in srgb, var(--lumen-custom-bg2, #3a2a6a) 92%, #ffffff));
+      --lumen-field: light-dark(color-mix(in srgb, var(--lumen-custom-bg1, #1a2452) 22%, #f4f6f8), color-mix(in srgb, var(--lumen-custom-bg2, #3a2a6a) 90%, #ffffff));
+      --lumen-accent: light-dark(color-mix(in srgb, var(--lumen-custom-acc1, #8b7cf6) 70%, #000000), var(--lumen-custom-acc1, #8b7cf6));
+      --lumen-link: var(--lumen-accent);
+      --lumen-focus: light-dark(color-mix(in srgb, var(--lumen-custom-acc2, #3fc4d6) 60%, #000000), var(--lumen-custom-acc2, #3fc4d6));
+    }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and (not -moz-pref("lumen.design.backdrop", "sterne")) {
+    :root:not([lwtheme]),
+    :root[sidebar-expand-on-hover]:not([lwtheme]) #sidebar-container[sidebar-launcher-expanded]:not([sidebar-ongoing-animations]) {
+      background-image: none !important;
+    }
+  }
+}

@@ -194,6 +194,7 @@ const BOOTSTRAP_REASONS = {
 // to return only supported add-ons. Without these, it is possible for
 // AddonManager.getAddonsByTypes to return addons from other providers, or even
 // add-on types that are no longer supported by XPIProvider.
+// Keep in sync with SIGNED_TYPES in XPIDatabase.sys.mjs.
 const ALL_XPI_TYPES = new Set(["dictionary", "extension", "locale", "theme"]);
 
 /**
@@ -1069,7 +1070,15 @@ var SystemBuiltInLocation =
         return addons;
       }
 
+      // Lunera Schutz gibt es nur in der privaten Ausgabe
+      const privateEdition = Services.prefs.getBoolPref(
+        "lunera.private.edition",
+        false
+      );
       for (let { addon_id, addon_version, res_url } of manifest.builtins) {
+        if (addon_id == "lumen-shield@lumen.browser" && !privateEdition) {
+          continue;
+        }
         addons.set(addon_id, { builtin: { addon_version, res_url } });
       }
 

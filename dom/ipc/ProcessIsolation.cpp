@@ -185,7 +185,8 @@ enum class IsolationBehavior {
   PrivilegedMozilla,
   // Load this URI explicitly in the parent process.
   Parent,
-  // Load this URI wherever the browsing context is currently loaded. This is
+  // Load this URI wherever the browsing context is currently loaded, so long as
+  // the load was triggered by that remote type or the parent process. This is
   // generally used for error pages.
   Anywhere,
   // May only be returned for subframes. Inherits the remote type of the parent
@@ -255,9 +256,14 @@ static const char* WorkerKindName(WorkerKind aWorkerKind) {
  * When handling a navigation, this method will be called twice: first with the
  * channel's creation URI, and then it will be called with a result principal's
  * URI.
+ *
+ * `aIsWorker` selects process isolation for a remote worker rather than for a
+ * document; see the file:// URI allowlist handling below for why the two
+ * differ.
  */
 static IsolationBehavior IsolationBehaviorForURI(nsIURI* aURI, bool aIsSubframe,
-                                                 bool aForChannelCreationURI) {
+                                                 bool aForChannelCreationURI,
+                                                 bool aIsWorker) {
   MOZ_ASSERT(NS_IsMainThread());
 
   nsAutoCString scheme;
@@ -337,7 +343,8 @@ static IsolationBehavior IsolationBehaviorForURI(nsIURI* aURI, bool aIsSubframe,
   nsCOMPtr<nsIURI> inner;
   if (nsCOMPtr<nsINestedURI> nested = do_QueryInterface(aURI);
       nested && NS_SUCCEEDED(nested->GetInnerURI(getter_AddRefs(inner)))) {
-    return IsolationBehaviorForURI(inner, aIsSubframe, aForChannelCreationURI);
+    return IsolationBehaviorForURI(inner, aIsSubframe, aForChannelCreationURI,
+                                   aIsWorker);
   }
 
   // If we're doing the initial check based on the channel creation URI, stop
@@ -389,12 +396,22 @@ static IsolationBehavior IsolationBehaviorForURI(nsIURI* aURI, bool aIsSubframe,
     }
   }
 
-  nsCOMPtr<nsIScriptSecurityManager> secMan =
-      nsContentUtils::GetSecurityManager();
-  bool inFileURIAllowList = false;
-  if (NS_SUCCEEDED(secMan->InFileURIAllowlist(aURI, &inFileURIAllowList)) &&
-      inFileURIAllowList) {
-    return IsolationBehavior::File;
+  // If the domain is allowlisted to allow it to use file:// URIs, then we have
+  // to run it in a file content process, in case it uses file:// sub-resources.
+  //
+  // This only applies to documents. A worker has no sub-resources of its own to
+  // render, and forcing it into the file process would additionally mean
+  // rejecting it outright whenever the requesting process isn't the file
+  // process (see ValidateBehaviorForWorker). Workers were likewise excluded
+  // from this rule back when it lived in E10SUtils; see bug 2064648.
+  if (!aIsWorker) {
+    nsCOMPtr<nsIScriptSecurityManager> secMan =
+        nsContentUtils::GetSecurityManager();
+    bool inFileURIAllowList = false;
+    if (NS_SUCCEEDED(secMan->InFileURIAllowlist(aURI, &inFileURIAllowList)) &&
+        inFileURIAllowList) {
+      return IsolationBehavior::File;
+    }
   }
 
   return IsolationBehavior::WebContent;
@@ -417,7 +434,7 @@ static nsAutoCString OriginSuffixForRemoteType(OriginAttributes aAttrs,
                                                bool aDisableJit) {
   nsAutoCString originSuffix;
   aAttrs.StripAttributes(OriginAttributes::STRIP_FIRST_PARTY_DOMAIN |
-                         OriginAttributes::STRIP_PARITION_KEY);
+                         OriginAttributes::STRIP_PARTITION_KEY);
   aAttrs.CreateSuffix(originSuffix);
 
   if (aDisableJit) {
@@ -429,33 +446,6 @@ static nsAutoCString OriginSuffixForRemoteType(OriginAttributes aAttrs,
   }
 
   return originSuffix;
-}
-
-/**
- * Given an about:reader URI, extract the "url" query parameter, and use it to
- * construct a principal which should be used for process selection.
- */
-static already_AddRefed<nsIURI> GetAboutReaderURL(nsIURI* aURI) {
-#ifdef DEBUG
-  MOZ_ASSERT(aURI->SchemeIs("about"));
-  nsAutoCString path;
-  MOZ_ALWAYS_SUCCEEDS(NS_GetAboutModuleName(aURI, path));
-  MOZ_ASSERT(path == "reader"_ns);
-#endif
-
-  nsAutoCString query;
-  MOZ_ALWAYS_SUCCEEDS(aURI->GetQuery(query));
-
-  // Extract the "url" parameter from the `about:reader`'s query parameters,
-  // and recover a content principal from it.
-  nsAutoCString readerSpec;
-  if (URLParams::Extract(query, "url"_ns, readerSpec)) {
-    nsCOMPtr<nsIURI> readerUri;
-    if (NS_SUCCEEDED(NS_NewURI(getter_AddRefs(readerUri), readerSpec))) {
-      return readerUri.forget();
-    }
-  }
-  return nullptr;
 }
 
 static already_AddRefed<BasePrincipal> GetAboutReaderURLPrincipal(
@@ -614,6 +604,34 @@ nsCString SharedWebRemoteType(const OriginAttributes& aAttrs,
   return WEB_REMOTE_TYPE "="_ns + suffix;
 }
 
+already_AddRefed<nsIURI> GetAboutReaderURL(nsIURI* aURI) {
+  if (!aURI->SchemeIs("about")) {
+    return nullptr;
+  }
+  nsAutoCString path;
+  if (NS_FAILED(NS_GetAboutModuleName(aURI, path)) || path != "reader"_ns) {
+    return nullptr;
+  }
+
+  nsAutoCString query;
+  MOZ_ALWAYS_SUCCEEDS(aURI->GetQuery(query));
+
+  // Extract the "url" parameter from the `about:reader`'s query parameters,
+  // and recover a content principal from it.
+  nsAutoCString readerSpec;
+  if (URLParams::Extract(query, "url"_ns, readerSpec)) {
+    nsCOMPtr<nsIURI> readerUri;
+    if (NS_SUCCEEDED(NS_NewURI(getter_AddRefs(readerUri), readerSpec)) &&
+        // about:reader only loads http(s) and file documents; see
+        // AboutReader.sys.mjs.
+        (readerUri->SchemeIs("http") || readerUri->SchemeIs("https") ||
+         readerUri->SchemeIs("file"))) {
+      return readerUri.forget();
+    }
+  }
+  return nullptr;
+}
+
 Result<NavigationIsolationOptions, nsresult> IsolationOptionsForNavigation(
     CanonicalBrowsingContext* aTopBC, WindowGlobalParent* aParentWindow,
     nsIURI* aChannelCreationURI, nsIChannel* aChannel,
@@ -653,6 +671,17 @@ Result<NavigationIsolationOptions, nsresult> IsolationOptionsForNavigation(
     isNullPrincipalPrecursor = true;
   }
 
+  nsCOMPtr<nsILoadInfo> loadInfo = aChannel->LoadInfo();
+
+  // Get the remote type which is responsible for triggering this navigation.
+  nsCString triggeringRemoteType;
+  rv = loadInfo->GetTriggeringRemoteType(triggeringRemoteType);
+  if (NS_FAILED(rv)) {
+    MOZ_LOG(gProcessIsolationLog, LogLevel::Error,
+            ("failed to get channel triggering remote type"));
+    return Err(rv);
+  }
+
   NavigationIsolationOptions options;
   options.mReplaceBrowsingContext = aHasCOOPMismatch;
   options.mShouldCrossOriginIsolate =
@@ -670,6 +699,12 @@ Result<NavigationIsolationOptions, nsresult> IsolationOptionsForNavigation(
       return Err(NS_ERROR_DOM_SECURITY_ERR);
     }
 
+    if (NS_WARN_IF(triggeringRemoteType != NOT_REMOTE_TYPE)) {
+      MOZ_LOG(gProcessIsolationLog, LogLevel::Error,
+              ("invalid remote type override from non-parent process"));
+      return Err(NS_ERROR_DOM_SECURITY_ERR);
+    }
+
     MOZ_LOG(gProcessIsolationLog, LogLevel::Verbose,
             ("using remote type override (%s) for load",
              aRemoteTypeOverride->get()));
@@ -680,7 +715,8 @@ Result<NavigationIsolationOptions, nsresult> IsolationOptionsForNavigation(
   // First, check for any special cases which should be handled using the
   // channel creation URI, and handle them.
   auto behavior = IsolationBehaviorForURI(aChannelCreationURI, aParentWindow,
-                                          /* aForChannelCreationURI */ true);
+                                          /* aForChannelCreationURI */ true,
+                                          /* aIsWorker */ false);
   MOZ_LOG(gProcessIsolationLog, LogLevel::Verbose,
           ("Channel Creation Isolation Behavior: %s",
            IsolationBehaviorName(behavior)));
@@ -708,7 +744,6 @@ Result<NavigationIsolationOptions, nsresult> IsolationOptionsForNavigation(
   // behaviour for loads which meet the requirements.
   if (StaticPrefs::browser_tabs_remote_systemTriggeredAboutBlankAnywhere() &&
       NS_IsAboutBlank(aChannelCreationURI)) {
-    nsCOMPtr<nsILoadInfo> loadInfo = aChannel->LoadInfo();
     if (loadInfo->TriggeringPrincipal()->IsSystemPrincipal() &&
         resultOrPrecursor->GetIsNullPrincipal()) {
       MOZ_LOG(gProcessIsolationLog, LogLevel::Warning,
@@ -764,7 +799,7 @@ Result<NavigationIsolationOptions, nsresult> IsolationOptionsForNavigation(
       // and it's safe for it to end in the parent process, we should finish the
       // load there.
       bool isUIResource = false;
-      if (aCurrentRemoteType.IsEmpty() &&
+      if (aCurrentRemoteType.IsEmpty() && triggeringRemoteType.IsEmpty() &&
           (aChannelCreationURI->SchemeIs("about") ||
            (NS_SUCCEEDED(NS_URIChainHasFlags(
                 aChannelCreationURI, nsIProtocolHandler::URI_IS_UI_RESOURCE,
@@ -780,8 +815,22 @@ Result<NavigationIsolationOptions, nsresult> IsolationOptionsForNavigation(
       }
     } else if (nsCOMPtr<nsIURI> principalURI = resultOrPrecursor->GetURI()) {
       behavior = IsolationBehaviorForURI(principalURI, aParentWindow,
-                                         /* aForChannelCreationURI */ false);
+                                         /* aForChannelCreationURI */ false,
+                                         /* aIsWorker */ false);
     }
+  }
+
+  // Redirect `Anywhere` loads into a shared web remote type if not triggered by
+  // `aCurrentRemoteType` or the parent process.
+  if (behavior == IsolationBehavior::Anywhere &&
+      triggeringRemoteType != NOT_REMOTE_TYPE &&
+      triggeringRemoteType != aCurrentRemoteType) {
+    MOZ_LOG(gProcessIsolationLog, LogLevel::Warning,
+            ("Unexpected Anywhere page load triggered by %s onto %s, forcing "
+             "web remote type",
+             triggeringRemoteType.get(),
+             PromiseFlatCString(aCurrentRemoteType).get()));
+    behavior = IsolationBehavior::ForceWebRemoteType;
   }
 
   // If we're currently loaded in the extension process, and are going to switch
@@ -978,6 +1027,48 @@ Result<NavigationIsolationOptions, nsresult> IsolationOptionsForNavigation(
   return options;
 }
 
+static bool ValidateBehaviorForWorker(IsolationBehavior aBehavior,
+                                      const nsACString& aCurrentRemoteType) {
+  if (aCurrentRemoteType == NOT_REMOTE_TYPE) {
+    return true;
+  }
+
+  switch (aBehavior) {
+    case IsolationBehavior::Parent:
+      // Can't load in a parent process from any other process.
+      return false;
+
+    case IsolationBehavior::AboutReader:
+    case IsolationBehavior::Inherit:
+      // Not relevant for Workers.
+      return false;
+
+    case IsolationBehavior::WebContent:
+    case IsolationBehavior::ForceWebRemoteType:
+    case IsolationBehavior::Anywhere:
+      return true;
+
+    case IsolationBehavior::Extension:
+      // Extension iframes could be loaded in any process.
+      return true;
+
+    case IsolationBehavior::PrivilegedAbout:
+      return aCurrentRemoteType == PRIVILEGEDABOUT_REMOTE_TYPE;
+
+    case IsolationBehavior::File:
+      return !StaticPrefs::browser_tabs_remote_separateFileUriProcess() ||
+             aCurrentRemoteType == FILE_REMOTE_TYPE;
+
+    case IsolationBehavior::PrivilegedMozilla:
+      return aCurrentRemoteType == PRIVILEGEDMOZILLA_REMOTE_TYPE;
+
+    case IsolationBehavior::Error:
+      break;
+  }
+
+  return false;
+}
+
 Result<WorkerIsolationOptions, nsresult> IsolationOptionsForWorker(
     nsIPrincipal* aPrincipal, WorkerKind aWorkerKind,
     const nsACString& aCurrentRemoteType, bool aUseRemoteSubframes) {
@@ -1042,7 +1133,8 @@ Result<WorkerIsolationOptions, nsresult> IsolationOptionsForWorker(
   if (resultOrPrecursor->GetIsContentPrincipal()) {
     nsCOMPtr<nsIURI> uri = resultOrPrecursor->GetURI();
     behavior = IsolationBehaviorForURI(uri, /* aIsSubframe */ false,
-                                       /* aForChannelCreationURI */ false);
+                                       /* aForChannelCreationURI */ false,
+                                       /* aIsWorker */ true);
   } else if (resultOrPrecursor->IsSystemPrincipal()) {
     MOZ_ASSERT(aWorkerKind == WorkerKindShared);
 
@@ -1081,6 +1173,15 @@ Result<WorkerIsolationOptions, nsresult> IsolationOptionsForWorker(
             ("Ensuring sandboxed null-principal shared worker doesn't load in "
              "the parent process"));
     behavior = IsolationBehavior::ForceWebRemoteType;
+  }
+
+  if (!ValidateBehaviorForWorker(behavior, aCurrentRemoteType)) {
+    MOZ_LOG(
+        gProcessIsolationLog, LogLevel::Warning,
+        ("Rejecting invalid worker isolation behavior %s for remote type %s",
+         IsolationBehaviorName(behavior),
+         PromiseFlatCString(aCurrentRemoteType).get()));
+    return Err(NS_ERROR_FAILURE);
   }
 
   if (behavior != IsolationBehavior::WebContent) {
@@ -1230,7 +1331,8 @@ Result<nsCString, nsresult> PredictRemoteTypeForURI(
            aUseRemoteSubframes));
 
   IsolationBehavior behavior = IsolationBehaviorForURI(
-      aURI, /* aIsSubframe */ false, /* aForChannelCreationURI */ true);
+      aURI, /* aIsSubframe */ false, /* aForChannelCreationURI */ true,
+      /* aIsWorker */ false);
   MOZ_LOG(gProcessIsolationLog, LogLevel::Verbose,
           ("Base Isolation Behavior: %s", IsolationBehaviorName(behavior)));
 
@@ -1241,7 +1343,8 @@ Result<nsCString, nsresult> PredictRemoteTypeForURI(
   if (nsCOMPtr<nsIURI> webAppHandlerURI = MaybeResolveWebAppHandler(uri)) {
     uri = webAppHandlerURI;
     behavior = IsolationBehaviorForURI(uri, /* aIsSubframe */ false,
-                                       /* aForChannelCreationURI */ true);
+                                       /* aForChannelCreationURI */ true,
+                                       /* aIsWorker */ false);
     MOZ_LOG(gProcessIsolationLog, LogLevel::Verbose,
             ("Resolved WebAppHandler uri:%s isolationBehavior:%s",
              uri->GetSpecOrDefault().get(), IsolationBehaviorName(behavior)));
@@ -1279,7 +1382,8 @@ Result<nsCString, nsresult> PredictRemoteTypeForURI(
       behavior = IsolationBehavior::ForceWebRemoteType;
     } else if (nsCOMPtr<nsIURI> principalURI = principal->GetURI()) {
       behavior = IsolationBehaviorForURI(principalURI, /* aIsSubframe */ false,
-                                         /* aForChannelCreationURI */ false);
+                                         /* aForChannelCreationURI */ false,
+                                         /* aIsWorker */ false);
     }
   }
 
@@ -1416,7 +1520,32 @@ bool IsIsolateHighValueSiteEnabled() {
 
 bool ValidatePrincipalCouldPotentiallyBeLoadedBy(
     nsIPrincipal* aPrincipal, const nsACString& aRemoteType,
-    const EnumSet<ValidatePrincipalOptions>& aOptions) {
+    const EnumSet<ValidatePrincipalOptions>& aOptions,
+    LoadedOriginSet* aLoadedOriginSet) {
+#ifdef DEBUG
+  if (!aLoadedOriginSet) {
+    MOZ_ASSERT(
+        aOptions.contains(ValidatePrincipalOptions::AllowNotLoadedOrigin),
+        "`AllowNotLoadedOrigin` is required if calling "
+        "ValidatePrincipalCouldPotentiallyBeLoadedBy directly");
+    MOZ_ASSERT(
+        !aOptions.contains(ValidatePrincipalOptions::AllowSystemIfLoaded),
+        "`AllowSystemIfLoaded` is invalid if calling "
+        "ValidatePrincipalCouldPotentiallyBeLoadedBy directly");
+  }
+#endif
+
+  // FIXME(bug 2064204): Currently we only match site, and ignore OAs.
+  // In the future, we hope to tighten these checks.
+  auto isPrincipalLoaded = [&](nsIPrincipal* prin) {
+    auto threshold = aOptions.contains(
+                         ValidatePrincipalOptions::Internal_ValidatingPrecursor)
+                         ? LoadedOriginSet::Level::PrecursorOnly
+                         : LoadedOriginSet::Level::SiteOnly;
+    return !StaticPrefs::dom_ipc_validatePrincipal_validateSiteLoaded() ||
+           aLoadedOriginSet->Has(prin, threshold, OriginAttributes::STRIP_ALL);
+  };
+
   // Don't bother validating principals from the parent process.
   if (aRemoteType == NOT_REMOTE_TYPE) {
     return true;
@@ -1427,15 +1556,25 @@ bool ValidatePrincipalCouldPotentiallyBeLoadedBy(
     return aOptions.contains(ValidatePrincipalOptions::AllowNullPtr);
   }
 
-  // We currently do not track relationships between specific null principals
-  // and content processes, so we can not validate much here.
+  // We currently do not reliably track relationships between specific null
+  // principals and content processes, so we can not validate much here unless
+  // it has a precursor content principal.
   if (aPrincipal->GetIsNullPrincipal()) {
+    if (nsCOMPtr<nsIPrincipal> precursor =
+            aPrincipal->GetPrecursorPrincipal()) {
+      return ValidatePrincipalCouldPotentiallyBeLoadedBy(
+          precursor, aRemoteType,
+          aOptions + ValidatePrincipalOptions::Internal_ValidatingPrecursor,
+          aLoadedOriginSet);
+    }
     return true;
   }
 
-  // If we have a system principal, only allow it if AllowSystem is passed.
+  // If we have a system principal, only allow it when explicitly requested.
   if (aPrincipal->IsSystemPrincipal()) {
-    return aOptions.contains(ValidatePrincipalOptions::AllowSystem);
+    return aOptions.contains(ValidatePrincipalOptions::AlwaysAllowSystem) ||
+           (aOptions.contains(ValidatePrincipalOptions::AllowSystemIfLoaded) &&
+            isPrincipalLoaded(aPrincipal));
   }
 
   // Performing checks against the remote type requires the IOService and
@@ -1457,8 +1596,8 @@ bool ValidatePrincipalCouldPotentiallyBeLoadedBy(
         do_QueryInterface(aPrincipal);
     const auto& allowList = expandedPrincipal->AllowList();
     for (const auto& innerPrincipal : allowList) {
-      if (!ValidatePrincipalCouldPotentiallyBeLoadedBy(innerPrincipal,
-                                                       aRemoteType, aOptions)) {
+      if (!ValidatePrincipalCouldPotentiallyBeLoadedBy(
+              innerPrincipal, aRemoteType, aOptions, aLoadedOriginSet)) {
         return false;
       }
     }
@@ -1476,9 +1615,41 @@ bool ValidatePrincipalCouldPotentiallyBeLoadedBy(
   nsAutoCString originScheme;
   MOZ_ALWAYS_SUCCEEDS(net_ExtractURLScheme(originNoSuffix, originScheme));
 
-  // We can load a `resource://` URI in any process. This usually comes up due
-  // to pdf.js and the JSON viewer. See bug 1686200.
+  // We never load a chrome:// principal within a content process.
+  if (originScheme == "chrome"_ns) {
+    return false;
+  }
+
+  // We can load a `resource://` URI in any process without the parent process
+  // being involved. This usually comes up due to pdf.js and the JSON viewer.
+  // See bug 1686200.
   if (originScheme == "resource"_ns) {
+    return true;
+  }
+
+  // Web content can contain extension content frames and contain extension
+  // content scripts, so any content process may send us an extension's
+  // principal.
+  // NOTE: We don't check AddonPolicy here, as that can disappear if the add-on
+  // is disabled or uninstalled. As this is a lax check, looking at the scheme
+  // should be sufficient.
+  if (originScheme == "moz-extension"_ns) {
+    return true;
+  }
+
+  // All other content principal schemes are always loaded via. the parent
+  // process, so we can early-return if `isPrincipalLoaded` returns false.
+  if (!aOptions.contains(ValidatePrincipalOptions::AllowNotLoadedOrigin) &&
+      !isPrincipalLoaded(aPrincipal)) {
+    return false;
+  }
+
+  // With this test-only pref set a data: URL will always load in 'web',
+  // ignoring the precursor, so skip precursor validation in that case.
+  if (aOptions.contains(
+          ValidatePrincipalOptions::Internal_ValidatingPrecursor) &&
+      StaticPrefs::browser_tabs_remote_dataUriInDefaultWebProcess() &&
+      RemoteTypePrefix(aRemoteType) == WEB_REMOTE_TYPE) {
     return true;
   }
 
@@ -1509,15 +1680,25 @@ bool ValidatePrincipalCouldPotentiallyBeLoadedBy(
     // NOTE: The logic for about URIs is somewhat complex, so we lean on
     // IsolationBehaviorForURI to ensure it matches.
     switch (IsolationBehaviorForURI(aboutURI, /* aIsSubframe */ false,
-                                    /* aForChannelCreationURI */ true)) {
+                                    /* aForChannelCreationURI */ true,
+                                    /* aIsWorker */ false)) {
       case IsolationBehavior::Parent:
-        return false;
+        // An about: URI with parent process isolation could legitimately be the
+        // precursor for a content process null principal, as we try to load
+        // null principals in the content process when possible.
+        return aOptions.contains(
+            ValidatePrincipalOptions::Internal_ValidatingPrecursor);
       case IsolationBehavior::Anywhere:
         return true;
       case IsolationBehavior::AboutReader:
         // Allow about:reader to load anywhere, as it is process-allocated based
         // on the content it displays, and which content is being displayed is
         // unfortunately not part of the principal.
+        //
+        // NOTE: This means this check cannot constrain where an about:reader
+        // document ends up. The "url" parameter is restricted in
+        // GetAboutReaderURL and validated against the requesting process in
+        // ContentTriggeredURILoadIsAllowed.
         return true;
       case IsolationBehavior::Extension:
         return aRemoteType == EXTENSION_REMOTE_TYPE;
@@ -1536,15 +1717,6 @@ bool ValidatePrincipalCouldPotentiallyBeLoadedBy(
     }
   }
 
-  // Web content can contain extension content frames, so any content process
-  // may send us an extension's principal.
-  // NOTE: We don't check AddonPolicy here, as that can disappear if the add-on
-  // is disabled or uninstalled. As this is a lax check, looking at the scheme
-  // should be sufficient.
-  if (originScheme == "moz-extension"_ns) {
-    return true;
-  }
-
   // If the remote type doesn't have an origin suffix, we can do no further
   // principal validation with it.
   int32_t equalIdx = aRemoteType.FindChar('=');
@@ -1556,10 +1728,21 @@ bool ValidatePrincipalCouldPotentiallyBeLoadedBy(
   nsDependentCSubstring typePrefix(aRemoteType, 0, equalIdx);
   nsDependentCSubstring typeOrigin(aRemoteType, equalIdx + 1);
 
-  // Only validate webIsolated and webServiceWorker remote types for now. This
-  // should be expanded in the future.
+  // Only validate webIsolated, webCOOP+COEP and webServiceWorker remote types
+  // for now. This should be expanded in the future.
   if (typePrefix != FISSION_WEB_REMOTE_TYPE &&
+      typePrefix != WITH_COOP_COEP_REMOTE_TYPE &&
       typePrefix != SERVICEWORKER_REMOTE_TYPE) {
+    return true;
+  }
+
+  // COOP+COEP processes might have cross-site iframes without remote subframes.
+  //
+  // HACK: Unfortunately, we can't easily check useRemoteSubframes here, but we
+  // shouldn't be loading any webCOOP+COEP windows without useRemoteSubframes if
+  // Fission is enabled.
+  if (typePrefix == WITH_COOP_COEP_REMOTE_TYPE &&
+      !mozilla::FissionAutostart()) {
     return true;
   }
 
@@ -1580,6 +1763,7 @@ bool ValidatePrincipalCouldPotentiallyBeLoadedBy(
     MOZ_ASSERT_UNREACHABLE("Failed when not late in shutdown?");
     return false;
   }
+  // FIXME(bug 2064204): We should validate OAs when possible.
   return siteOriginNoSuffix == typeOriginNoSuffix;
 }
 

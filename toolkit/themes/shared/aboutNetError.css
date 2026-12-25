@@ -205,6 +205,16 @@ button:disabled {
     > .container {
       width: 100%;
     }
+
+    /* Without the illustration, shrink the text to its widest line and center
+       it, so short messages do not sit left of center in the full-width card. */
+    @media not -moz-pref("browser.netError.illustration.enabled") {
+      justify-content: center;
+
+      > .container {
+        width: fit-content;
+      }
+    }
   }
 
   .img-container > img {
@@ -266,4 +276,118 @@ button:disabled {
   body.certerror .title:dir(rtl) {
     background-position-x: right;
   }
+}
+
+/* Lunera: error pages in the Lunera look (offline page B style). Colors and fonts are set on the body so
+   the card, which links this stylesheet inside its own shadow root, inherits them. */
+body {
+  --lne-font: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --lne-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --lne-bg: #171E27;
+  --lne-surface: #1E2733;
+  --lne-edge: #34414F;
+  --lne-text: #E8ECF0;
+  --lne-text-2: #BCC6D0;
+  --lne-accent: #8FB4DE;
+  --lne-warn: #f0c75c;
+  font-family: var(--lne-font);
+  color: var(--lne-text);
+  background: var(--lne-bg);
+  --text-color: var(--lne-text);
+  --text-color-deemphasized: var(--lne-text-2);
+  --link-color: var(--lne-accent);
+  --border-color: var(--lne-edge);
+  --background-color-box: var(--lne-surface);
+  --color-accent-primary: var(--lne-text);
+  --color-accent-primary-hover: color-mix(in srgb, var(--lne-text) 88%, var(--lne-bg));
+  --color-accent-primary-active: color-mix(in srgb, var(--lne-text) 76%, var(--lne-bg));
+  --button-background-color-primary: var(--lne-text);
+  --button-background-color-primary-hover: color-mix(in srgb, var(--lne-text) 88%, var(--lne-bg));
+  --button-background-color-primary-active: color-mix(in srgb, var(--lne-text) 76%, var(--lne-bg));
+  --button-text-color-primary: var(--lne-bg);
+  --button-text-color-primary-hover: var(--lne-bg);
+  --button-text-color-primary-active: var(--lne-bg);
+  --focus-outline-color: var(--lne-accent);
+}
+
+@media (prefers-color-scheme: light) {
+  body {
+    --lne-bg: #E4E9EE;
+    --lne-surface: #F3F5F8;
+    --lne-edge: #C2CCD6;
+    --lne-text: #12202F;
+    --lne-text-2: #33465A;
+    --lne-accent: #1F4E8C;
+  }
+}
+
+h1,
+.title-text {
+  font-family: var(--lne-font-display);
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+@media -moz-pref("security.certerrors.felt-privacy-v1") {
+  net-error-card {
+    margin-top: 0;
+    padding-block-end: 0;
+  }
+
+  .felt-privacy-body {
+    justify-content: center;
+  }
+
+  .felt-privacy-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+
+    > .container {
+      max-width: 520px;
+    }
+  }
+
+  .img-container > img {
+    width: 136px;
+    margin: 0;
+
+    &.no-connection {
+      width: 136px;
+    }
+  }
+
+  h1 {
+    margin-block: 18px 12px;
+    font-size: 32px;
+  }
+
+  p {
+    color: var(--lne-text-2);
+  }
+
+  /* Lists and the "what can you do" block stay left-aligned inside the centered card. */
+  ul,
+  ol {
+    display: inline-block;
+    margin-block: 14px 22px;
+    text-align: start;
+    color: var(--lne-text-2);
+  }
+
+  moz-button-group {
+    justify-content: center;
+  }
+}
+
+/* Lumen: keine Links "Mehr erfahren" zur Mozilla Hilfe. */
+#learnMoreContainer,
+#trrLearnMoreContainer,
+#error-learn-more-link,
+p:has(> #error-learn-more-link),
+a[is="moz-support-link"],
+a[href*="mozilla.org"],
+a[href*="mozilla.com"] {
+  display: none !important;
 }

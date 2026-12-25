@@ -1772,6 +1772,19 @@ export class UrlbarView {
     item._elements.set("url", url);
   }
 
+  #onlyDismiss(result) {
+    let commands = this.#getResultMenuCommands(result);
+    return (
+      !result.showFeedbackMenu &&
+      !!commands?.some(c => c.name == RESULT_MENU_COMMANDS.DISMISS) &&
+      commands.every(
+        c =>
+          c.name == RESULT_MENU_COMMANDS.DISMISS ||
+          c.name == RESULT_MENU_COMMANDS.HELP
+      )
+    );
+  }
+
   #needsNewButtons(item, oldResult, newResult) {
     if (!oldResult) {
       return true;
@@ -1779,7 +1792,8 @@ export class UrlbarView {
 
     if (
       !!this.#getResultMenuCommands(newResult) !=
-      item._buttons.has("result-menu")
+        (item._buttons.has("result-menu") || item._buttons.has("dismiss")) ||
+      this.#onlyDismiss(newResult) != item._buttons.has("dismiss")
     ) {
       return true;
     }
@@ -1842,7 +1856,20 @@ export class UrlbarView {
       item._buttons.get("tip").textContent = result.payload.buttonText;
     }
 
-    if (this.#getResultMenuCommands(result)) {
+    let menuCommands = this.#getResultMenuCommands(result);
+    if (this.#onlyDismiss(result)) {
+      this.#addRowButton(item, {
+        name: "dismiss",
+        command: RESULT_MENU_COMMANDS.DISMISS,
+        classList: ["urlbarView-button-lunera-dismiss"],
+        l10n: { id: "lumen-urlbar-dismiss" },
+        attributes: lazy.UrlbarPrefs.get("resultMenu.keyboardAccessible")
+          ? null
+          : {
+              "keyboard-inaccessible": true,
+            },
+      });
+    } else if (menuCommands) {
       this.#addRowButton(item, {
         name: "result-menu",
         classList: ["urlbarView-button-menu"],
@@ -2341,6 +2368,7 @@ export class UrlbarView {
           result.heuristic &&
           result.payload.url &&
           result.providerName != "UrlbarProviderHistoryUrlHeuristic" &&
+          result.providerName != "UrlbarProviderLumenPages" &&
           !result.autofill?.noVisitAction
         ) {
           isVisitAction = true;

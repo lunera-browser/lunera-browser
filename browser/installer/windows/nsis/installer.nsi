@@ -56,6 +56,7 @@ Var RegHive
 
 ; Telemetry ping fields
 Var SetAsDefault
+Var LaunchArgs
 Var HadOldInstall
 Var InstallExisted
 Var DefaultInstDir
@@ -76,8 +77,6 @@ Var PostSigningData
 ; Attempt to elevate Standard Users in addition to users that
 ; are a member of the Administrators group.
 !define NONADMIN_ELEVATE
-
-!define AbortSurveyURL "http://www.kampyle.com/feedback_form/ff-feedback-form.php?site_code=8166124&form_id=12116&url="
 
 ; Other included files may depend upon these includes!
 ; The following includes are provided by NSIS.
@@ -318,6 +317,13 @@ Section "-InstallStartCleanup"
   ${RemoveDeprecatedFiles}
   ${RemovePrecompleteEntries} "false"
 
+  ; Zusatzdateien der privaten Ausgabe stehen nicht in precomplete. Ohne dieses Entfernen bliebe eine
+  ; oeffentliche Installation im selben Ordner "privat"; das private Paket bringt die Dateien wieder mit.
+  Delete "$INSTDIR\defaults\pref\lunera-privat.js"
+  ${If} ${FileExists} "$INSTDIR\vpn"
+    RmDir /r "$INSTDIR\vpn"
+  ${EndIf}
+
   ${If} ${FileExists} "$INSTDIR\defaults\pref\channel-prefs.js"
     Delete "$INSTDIR\defaults\pref\channel-prefs.js"
   ${EndIf}
@@ -471,11 +477,11 @@ Section "-Application" APP_IDX
   ; In Win8, the delegate execute handler picks up the value in FirefoxURL- and
   ; FirefoxHTML- to launch the desktop browser when it needs to.
   ${AddDisabledDDEHandlerValues} "FirefoxHTML-$AppUserModelID" "$2" "$8,${IDI_DOCUMENT_ZERO_BASED}" \
-                                 "${AppRegName} HTML Document" ""
+                                 "${BrandShortName} HTML Document" ""
   ${AddDisabledDDEHandlerValues} "FirefoxPDF-$AppUserModelID" "$2" "$8,${IDI_DOCUMENT_PDF_ZERO_BASED}" \
-                                 "${AppRegName} PDF Document" ""
+                                 "${BrandShortName} PDF Document" ""
   ${AddDisabledDDEHandlerValues} "FirefoxURL-$AppUserModelID" "$2" "$8,${IDI_DOCUMENT_ZERO_BASED}" \
-                                 "${AppRegName} URL" "true"
+                                 "${BrandShortName} URL" "true"
 
   ; The keys below can be set in HKCU if needed.
   ${If} $RegHive == "HKLM"
@@ -634,8 +640,14 @@ Section "-Application" APP_IDX
   ; Do this for both shell contexts in case the user has shortcuts in multiple
   ; locations, then restore the previous context at the end.
   SetShellVarContext all
+  ${DeleteOldBrandShortcuts}
+  ${RenameVaultShortcut} "$DESKTOP" "Lunera Lock"
+  ${RenameVaultShortcut} "$DESKTOP" "Lumen Lock"
   ${TouchStartMenuShortcut}
   SetShellVarContext current
+  ${DeleteOldBrandShortcuts}
+  ${RenameVaultShortcut} "$DESKTOP" "Lunera Lock"
+  ${RenameVaultShortcut} "$DESKTOP" "Lumen Lock"
   ${TouchStartMenuShortcut}
   ${If} $RegHive == "HKLM"
     SetShellVarContext all
@@ -853,67 +865,10 @@ SectionEnd
 # Install Abort Survey Functions
 
 Function CustomAbort
-  ${If} "${AB_CD}" == "en-US"
-  ${AndIf} "$PageName" != ""
-  ${AndIf} ${FileExists} "$EXEDIR\core\distribution\distribution.ini"
-    ReadINIStr $0 "$EXEDIR\core\distribution\distribution.ini" "Global" "about"
-    ClearErrors
-    ${WordFind} "$0" "Funnelcake" "E#" $1
-    ${Unless} ${Errors}
-      ; Yes = fill out the survey and exit, No = don't fill out survey and exit,
-      ; Cancel = don't exit.
-      MessageBox MB_YESNO|MB_ICONEXCLAMATION \
-                 "Would you like to tell us why you are canceling this installation?" \
-                 IDYes +1 IDNO CustomAbort_finish
-      ${If} "$PageName" == "Welcome"
-          GetFunctionAddress $0 AbortSurveyWelcome
-      ${ElseIf} "$PageName" == "Options"
-          GetFunctionAddress $0 AbortSurveyOptions
-      ${ElseIf} "$PageName" == "Directory"
-          GetFunctionAddress $0 AbortSurveyDirectory
-      ${ElseIf} "$PageName" == "Shortcuts"
-          GetFunctionAddress $0 AbortSurveyShortcuts
-      ${ElseIf} "$PageName" == "Summary"
-          GetFunctionAddress $0 AbortSurveySummary
-      ${EndIf}
-      ClearErrors
-      ${GetParameters} $1
-      ${GetOptions} "$1" "/UAC:" $2
-      ${If} ${Errors}
-        Call $0
-      ${Else}
-        UAC::ExecCodeSegment $0
-      ${EndIf}
-
-      CustomAbort_finish:
-      Return
-    ${EndUnless}
-  ${EndIf}
-
   MessageBox MB_YESNO|MB_ICONEXCLAMATION "$(MOZ_MUI_TEXT_ABORTWARNING)" \
              IDYES +1 IDNO +2
   Return
   Abort
-FunctionEnd
-
-Function AbortSurveyWelcome
-  ExecShell "open" "${AbortSurveyURL}step1"
-FunctionEnd
-
-Function AbortSurveyOptions
-  ExecShell "open" "${AbortSurveyURL}step2"
-FunctionEnd
-
-Function AbortSurveyDirectory
-  ExecShell "open" "${AbortSurveyURL}step3"
-FunctionEnd
-
-Function AbortSurveyShortcuts
-  ExecShell "open" "${AbortSurveyURL}step4"
-FunctionEnd
-
-Function AbortSurveySummary
-  ExecShell "open" "${AbortSurveyURL}step5"
 FunctionEnd
 
 ################################################################################
@@ -983,7 +938,7 @@ Function LaunchApp
   ${GetOptions} "$0" "/UAC:" $1
   ${If} ${Errors}
     ClearErrors
-    ${ExecAndWaitForInputIdle} "$\"$INSTDIR\${FileMainEXE}$\" -first-startup"
+    ${ExecAndWaitForInputIdle} "$\"$INSTDIR\${FileMainEXE}$\" -first-startup$LaunchArgs"
     ${If} ${Errors}
       StrCpy $LaunchedNewApp false
     ${Else}
@@ -1000,7 +955,7 @@ Function LaunchAppFromElevatedProcess
   ; otherwise the 7-Zip temp directory will be in use and won't be deleted.
   SetOutPath "$INSTDIR"
   ClearErrors
-  ${ExecAndWaitForInputIdle} "$\"$INSTDIR\${FileMainEXE}$\" -first-startup"
+  ${ExecAndWaitForInputIdle} "$\"$INSTDIR\${FileMainEXE}$\" -first-startup$LaunchArgs"
   ${If} ${Errors}
     StrCpy $LaunchedNewApp false
   ${Else}
@@ -1014,6 +969,8 @@ FunctionEnd
 ; since we'd be double-counting the number of installations. The stub installer
 ; is repsonsible for sending the ping in that case.
 Function SendPingIfApplicable
+  ; Lunera: keine Meldung an fremde Server
+  Return
   ClearErrors
   ${GetParameters} $0
   ${GetOptions} $0 "/LaunchedFromStub" $0
@@ -1157,12 +1114,9 @@ Function preWelcome
     CopyFiles /SILENT "$EXEDIR\core\distribution\modern-wizard.bmp" "$PLUGINSDIR\modern-wizard.bmp"
   ${EndIf}
 
-  ; We don't want the header bitmap showing on the welcome page.
-  GetDlgItem $0 $HWNDPARENT 1046
-  ShowWindow $0 ${SW_HIDE}
-
   System::Call "kernel32::GetTickCount()l .s"
   Pop $IntroPhaseStart
+  Abort
 FunctionEnd
 
 Function showWelcome
@@ -1203,8 +1157,25 @@ Function preOptions
     CopyFiles /SILENT "$EXEDIR\core\distribution\modern-header.bmp" "$PLUGINSDIR\modern-header.bmp"
   ${EndIf}
   ${ChangeMUIHeaderImage} "$PLUGINSDIR\modern-header.bmp"
-  !insertmacro MUI_HEADER_TEXT "$(OPTIONS_PAGE_TITLE)" "$(OPTIONS_PAGE_SUBTITLE)"
-  !insertmacro MUI_INSTALLOPTIONS_DISPLAY "options.ini"
+
+  ${If} $InstallType != ${INSTALLTYPE_BASIC}
+    StrCpy $InstallType ${INSTALLTYPE_BASIC}
+    ${LeaveOptionsCommon}
+  ${EndIf}
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" State "$INSTDIR"
+  ${If} $HadOldInstall == true
+    !insertmacro MUI_HEADER_TEXT "$(OPTIONS_PAGE_TITLE_UPDATE)" "$(OPTIONS_PAGE_SUBTITLE)"
+    WriteINIStr "$PLUGINSDIR\options.ini" "Settings" NextButtonText "$(UPGRADE_BUTTON)"
+  ${Else}
+    !insertmacro MUI_HEADER_TEXT "$(OPTIONS_PAGE_TITLE)" "$(OPTIONS_PAGE_SUBTITLE)"
+    WriteINIStr "$PLUGINSDIR\options.ini" "Settings" NextButtonText "$(INSTALL_BUTTON)"
+  ${EndIf}
+  !insertmacro MUI_INSTALLOPTIONS_INITDIALOG "options.ini"
+  GetDlgItem $0 $HWNDPARENT 3
+  ShowWindow $0 ${SW_HIDE}
+  GetDlgItem $0 $HWNDPARENT 1
+  System::Call "user32::SetFocus(i r0)"
+  !insertmacro MUI_INSTALLOPTIONS_SHOW
 FunctionEnd
 
 Function leaveOptions
@@ -1214,24 +1185,31 @@ Function leaveOptions
     Abort
   ${EndIf}
   ${MUI_INSTALLOPTIONS_READ} $R0 "options.ini" "Field 2" "State"
-  StrCmp $R0 "1" +1 +2
-  StrCpy $InstallType ${INSTALLTYPE_BASIC}
-  ${MUI_INSTALLOPTIONS_READ} $R0 "options.ini" "Field 3" "State"
-  StrCmp $R0 "1" +1 +2
-  StrCpy $InstallType ${INSTALLTYPE_CUSTOM}
-
-  ${LeaveOptionsCommon}
-
-  ${If} $InstallType == ${INSTALLTYPE_BASIC}
-    Call CheckExistingInstall
+  ${If} $R0 == ""
+    MessageBox MB_OK|MB_ICONEXCLAMATION "$(WARN_WRITE_ACCESS)"
+    Abort
   ${EndIf}
+  StrCpy $INSTDIR $R0
+
+  ${MUI_INSTALLOPTIONS_READ} $AddDesktopSC "options.ini" "Field 3" "State"
+  ${MUI_INSTALLOPTIONS_READ} $AddStartMenuSC "options.ini" "Field 4" "State"
+  ${MUI_INSTALLOPTIONS_READ} $R0 "options.ini" "Field 5" "State"
+  ${If} $R0 == "1"
+    StrCpy $SetAsDefault true
+  ${Else}
+    StrCpy $SetAsDefault false
+  ${EndIf}
+  ${If} ${IsPinningSupportedByWindowsVersionWithoutSystemPopup}
+    ${MUI_INSTALLOPTIONS_READ} $AddTaskbarSC "options.ini" "Field 6" "State"
+  ${EndIf}
+
+  ${LeaveDirectoryCommon} "$(WARN_DISK_SPACE)" "$(WARN_WRITE_ACCESS)"
+  Call CheckExistingInstall
+  Call leaveSummary
 FunctionEnd
 
 Function preDirectory
-  StrCpy $PageName "Directory"
-  ${PreDirectoryCommon}
-
-  StrCpy $DefaultInstDir $INSTDIR
+  Abort
 FunctionEnd
 
 Function leaveDirectory
@@ -1427,6 +1405,7 @@ FunctionEnd
 !endif
 
 Function preSummary
+  Abort
   StrCpy $PageName "Summary"
   ; Setup the summary.ini file for the Custom Summary Page
   WriteINIStr "$PLUGINSDIR\summary.ini" "Settings" NumFields "3"
@@ -1515,9 +1494,18 @@ Function preFinish
   ; We don't want the header bitmap showing on the finish page.
   GetDlgItem $0 $HWNDPARENT 1046
   ShowWindow $0 ${SW_HIDE}
+
+  ${IfNot} ${RebootFlag}
+    WriteINIStr "$PLUGINSDIR\ioSpecial.ini" "Field 3" Bottom "44"
+    WriteINIStr "$PLUGINSDIR\ioSpecial.ini" "Field 4" Top "48"
+    WriteINIStr "$PLUGINSDIR\ioSpecial.ini" "Field 4" Bottom "58"
+  ${EndIf}
 FunctionEnd
 
 Function showFinish
+  GetDlgItem $0 $HWNDPARENT 3
+  ShowWindow $0 ${SW_HIDE}
+
   ReadINIStr $0 "$PLUGINSDIR\ioSpecial.ini" "Field 2" "HWND"
   SetCtlColors $0 SYSCLR:WINDOWTEXT SYSCLR:WINDOW
 
@@ -1538,6 +1526,14 @@ FunctionEnd
 Function postFinish
   System::Call "kernel32::GetTickCount()l .s"
   Pop $FinishPhaseEnd
+
+  ${If} $SetAsDefault == true
+    StrCpy $LaunchArgs " -setDefaultBrowser"
+    ReadINIStr $0 "$PLUGINSDIR\ioSpecial.ini" "Field 4" "State"
+    ${If} $0 != "1"
+      Call LaunchApp
+    ${EndIf}
+  ${EndIf}
 FunctionEnd
 
 ################################################################################
@@ -1550,6 +1546,7 @@ Function .onInit
 
   ; Initialize the variables used for telemetry
   StrCpy $SetAsDefault true
+  StrCpy $LaunchArgs ""
   StrCpy $HadOldInstall false
   StrCpy $InstallExisted ""
   StrCpy $DefaultInstDir $INSTDIR
@@ -1622,45 +1619,61 @@ Function .onInit
   !insertmacro InitInstallOptionsFile "extensions.ini"
   !insertmacro InitInstallOptionsFile "summary.ini"
 
-  WriteINIStr "$PLUGINSDIR\options.ini" "Settings" NumFields "5"
+  ${If} ${IsPinningSupportedByWindowsVersionWithoutSystemPopup}
+    WriteINIStr "$PLUGINSDIR\options.ini" "Settings" NumFields "6"
+  ${Else}
+    WriteINIStr "$PLUGINSDIR\options.ini" "Settings" NumFields "5"
+  ${EndIf}
 
   WriteINIStr "$PLUGINSDIR\options.ini" "Field 1" Type   "label"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 1" Text   "$(OPTIONS_SUMMARY)"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 1" Text   "$(OPTIONS_LOCATION_LABEL)"
   WriteINIStr "$PLUGINSDIR\options.ini" "Field 1" Left   "0"
   WriteINIStr "$PLUGINSDIR\options.ini" "Field 1" Right  "-1"
   WriteINIStr "$PLUGINSDIR\options.ini" "Field 1" Top    "0"
   WriteINIStr "$PLUGINSDIR\options.ini" "Field 1" Bottom "10"
 
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" Type   "RadioButton"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" Text   "$(OPTION_STANDARD_RADIO)"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" Type   "DirRequest"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" Text   "$(OPTIONS_LOCATION_LABEL)"
   WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" Left   "0"
   WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" Right  "-1"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" Top    "25"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" Bottom "35"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" State  "1"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" Flags  "GROUP"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" Top    "12"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" Bottom "25"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 2" State  "$INSTDIR"
 
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" Type   "RadioButton"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" Text   "$(OPTION_CUSTOM_RADIO)"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" Type   "checkbox"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" Text   "$(ICONS_DESKTOP)"
   WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" Left   "0"
   WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" Right  "-1"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" Top    "55"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" Bottom "65"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" State  "0"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" Top    "42"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" Bottom "52"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" State  "1"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 3" Flags  "GROUP"
 
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 4" Type   "label"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 4" Text   "$(OPTION_STANDARD_DESC)"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 4" Left   "15"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 4" Type   "checkbox"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 4" Text   "$(ICONS_STARTMENU)"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 4" Left   "0"
   WriteINIStr "$PLUGINSDIR\options.ini" "Field 4" Right  "-1"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 4" Top    "37"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 4" Bottom "57"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 4" Top    "58"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 4" Bottom "68"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 4" State  "1"
 
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 5" Type   "label"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 5" Text   "$(OPTION_CUSTOM_DESC)"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 5" Left   "15"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 5" Type   "checkbox"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 5" Text   "$(OPTION_DEFAULT_BROWSER)"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 5" Left   "0"
   WriteINIStr "$PLUGINSDIR\options.ini" "Field 5" Right  "-1"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 5" Top    "67"
-  WriteINIStr "$PLUGINSDIR\options.ini" "Field 5" Bottom "87"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 5" Top    "74"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 5" Bottom "84"
+  WriteINIStr "$PLUGINSDIR\options.ini" "Field 5" State  "1"
+
+  ${If} ${IsPinningSupportedByWindowsVersionWithoutSystemPopup}
+    WriteINIStr "$PLUGINSDIR\options.ini" "Field 6" Type   "checkbox"
+    WriteINIStr "$PLUGINSDIR\options.ini" "Field 6" Text   "$(ICONS_TASKBAR)"
+    WriteINIStr "$PLUGINSDIR\options.ini" "Field 6" Left   "0"
+    WriteINIStr "$PLUGINSDIR\options.ini" "Field 6" Right  "-1"
+    WriteINIStr "$PLUGINSDIR\options.ini" "Field 6" Top    "90"
+    WriteINIStr "$PLUGINSDIR\options.ini" "Field 6" Bottom "100"
+    WriteINIStr "$PLUGINSDIR\options.ini" "Field 6" State  "0"
+  ${EndIf}
 
   ${If} ${IsPinningSupportedByWindowsVersionWithoutSystemPopup}
     WriteINIStr "$PLUGINSDIR\shortcuts.ini" "Settings" NumFields "4"
