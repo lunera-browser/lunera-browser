@@ -357,8 +357,10 @@ struct AddressInput: UIViewRepresentable {
       guard window != nil, !started else { return }
       started = true
       DispatchQueue.main.async { [weak self] in
-        self?.becomeFirstResponder()
-        self?.selectAll(nil)
+        guard let self else { return }
+        self.becomeFirstResponder()
+        // Markieren wartet auf die Tastatur und haelt solange alles an.
+        if self.hasText { self.selectAll(nil) }
       }
     }
   }
