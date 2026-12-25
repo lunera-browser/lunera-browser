@@ -64,6 +64,7 @@ final class Browser: ObservableObject {
     }
     watcher.browser = self
     _ = Keys.shared
+    _ = Shots.shared
     Marks.add("Start")
     ensureTab()
     tidy()

@@ -122,6 +122,7 @@ final class Crown {
     looking = Task { [weak self] in
       for wait in [0.2, 0.7, 1.6, 3.5, 9, 25] {
         try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
+        await Shots.shared.ready()
         guard !Task.isCancelled, let self, self.round == mine else { return }
         self.sample()
         self.sampleFoot()
@@ -148,6 +149,7 @@ final class Crown {
       // Gezeichnet wird erst kurz nach der Meldung.
       for wait in [0.05, 0.1, 0.25, 0.6] {
         try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
+        await Shots.shared.ready()
         guard !Task.isCancelled, let self else { return }
         self.sample()
         self.sampleFoot()
@@ -206,6 +208,7 @@ final class Crown {
     guard now, waiting == nil else { return }
     waiting = Task { [weak self] in
       try? await Task.sleep(nanoseconds: 150_000_000)
+      await Shots.shared.ready()
       guard !Task.isCancelled, let self else { return }
       self.waiting = nil
       self.sampleFoot()
@@ -221,23 +224,25 @@ final class Crown {
     c.rect = CGRect(x: 0, y: y - 3, width: w.bounds.width, height: 1)
     c.afterScreenUpdates = false
     let mine = round, turn = order
-    w.takeSnapshot(with: c) { [weak self] image, _ in
-      MainActor.assumeIsolated {
-        guard let self, self.round == mine, self.order == turn, self.end != nil, let image = image?.cgImage else { return }
-        let seen: UIColor? = Crown.color(Crown.pixels(image))
-        let color = Crown.ground(seen, said: self.said, under: self.web?.underPageBackgroundColor)
-        self.trusted = self.said != nil && Crown.near(self.said, seen)
-        self.borrowed = false
-        guard color != self.foot.backgroundColor else { return }
-        #if DEBUG
-        if ProcessInfo.processInfo.environment["LUNERA_TAKT"] != nil {
-          var white: CGFloat = 0
-          color?.getWhite(&white, alpha: nil)
-          Marks.add("Rand aus \(seen == nil ? "leerem Bild" : "Bild"), Helligkeit \(Int(white * 100))")
+    Shots.shared.time {
+      w.takeSnapshot(with: c) { [weak self] image, _ in
+        MainActor.assumeIsolated {
+          guard let self, self.round == mine, self.order == turn, self.end != nil, let image = image?.cgImage else { return }
+          let seen: UIColor? = Crown.color(Crown.pixels(image))
+          let color = Crown.ground(seen, said: self.said, under: self.web?.underPageBackgroundColor)
+          self.trusted = self.said != nil && Crown.near(self.said, seen)
+          self.borrowed = false
+          guard color != self.foot.backgroundColor else { return }
+          #if DEBUG
+          if ProcessInfo.processInfo.environment["LUNERA_TAKT"] != nil {
+            var white: CGFloat = 0
+            color?.getWhite(&white, alpha: nil)
+            Marks.add("Rand aus \(seen == nil ? "leerem Bild" : "Bild"), Helligkeit \(Int(white * 100))")
+          }
+          #endif
+          self.foot.backgroundColor = color
+          self.painted()
         }
-        #endif
-        self.foot.backgroundColor = color
-        self.painted()
       }
     }
   }
@@ -254,13 +259,15 @@ final class Crown {
     c.rect = CGRect(x: 0, y: y, width: w.bounds.width, height: 1)
     c.afterScreenUpdates = false
     let mine = round
-    w.takeSnapshot(with: c) { [weak self] image, _ in
-      MainActor.assumeIsolated {
-        guard let self, self.round == mine, self.top != nil, let image = image?.cgImage else { return }
-        let color: UIColor? = Crown.color(Crown.pixels(image))
-        guard color != self.sheet.backgroundColor else { return }
-        self.sheet.backgroundColor = color
-        self.painted()
+    Shots.shared.time {
+      w.takeSnapshot(with: c) { [weak self] image, _ in
+        MainActor.assumeIsolated {
+          guard let self, self.round == mine, self.top != nil, let image = image?.cgImage else { return }
+          let color: UIColor? = Crown.color(Crown.pixels(image))
+          guard color != self.sheet.backgroundColor else { return }
+          self.sheet.backgroundColor = color
+          self.painted()
+        }
       }
     }
   }

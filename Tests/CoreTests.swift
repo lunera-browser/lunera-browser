@@ -53,6 +53,14 @@ final class CoreTests: XCTestCase {
     for bad in ["rgba(0, 0, 0, 0)", "", "rgb(1, 2)", "rgb(1, 2, 999)", "color(srgb 0 0 0)"] { XCTAssertNil(Crown.parse(bad)) }
   }
 
+  // Nach einem langsamen Bild bleibt der Hauptfaden laenger frei, hoechstens 5 s.
+  func testShotsPause() {
+    XCTAssertEqual(Shots.pause(after: 0.005), 0.02, accuracy: 0.001)
+    XCTAssertEqual(Shots.pause(after: 0.5), 2, accuracy: 0.001)
+    XCTAssertEqual(Shots.pause(after: 39), 5)
+    XCTAssertEqual(Shots.pause(after: -1), 0)
+  }
+
   // Ein leeres Bild macht den Rand einer dunklen Seite nicht weiss.
   func testCrownGround() {
     let white = Crown.parse("rgb(255, 255, 255)"), dark = Crown.parse("rgb(17, 17, 17)")

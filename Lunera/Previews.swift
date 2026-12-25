@@ -84,19 +84,21 @@ final class Previews: ObservableObject {
     // Ohne den leeren Streifen, den die Seite fuer das schwebende Feld frei haelt.
     if w.scrollView.contentInset.top > 0 { c.rect = w.bounds.inset(by: UIEdgeInsets(top: max(0, w.scrollView.contentInset.top), left: 0, bottom: 0, right: 0)) }
     let ground = (w.backgroundColor ?? .white).resolvedColor(with: w.traitCollection)
-    w.takeSnapshot(with: c) { [weak self, weak tab, weak w] image, _ in
-      MainActor.assumeIsolated {
-        guard let self, let tab, let w, let image, tab.view === w, tab.url == page,
-              tab.browser.settings.tabLook == .images else { return }
-        let format = UIGraphicsImageRendererFormat.preferred()
-        format.opaque = true
-        let area = CGRect(origin: .zero, size: image.size)
-        let solid = UIGraphicsImageRenderer(size: image.size, format: format).image { x in
-          ground.setFill()
-          x.fill(area)
-          image.draw(in: area)
+    Shots.shared.time {
+      w.takeSnapshot(with: c) { [weak self, weak tab, weak w] image, _ in
+        MainActor.assumeIsolated {
+          guard let self, let tab, let w, let image, tab.view === w, tab.url == page,
+                tab.browser.settings.tabLook == .images else { return }
+          let format = UIGraphicsImageRendererFormat.preferred()
+          format.opaque = true
+          let area = CGRect(origin: .zero, size: image.size)
+          let solid = UIGraphicsImageRenderer(size: image.size, format: format).image { x in
+            ground.setFill()
+            x.fill(area)
+            image.draw(in: area)
+          }
+          self.put(solid, for: tab.id, secret: tab.isPrivate)
         }
-        self.put(solid, for: tab.id, secret: tab.isPrivate)
       }
     }
   }
