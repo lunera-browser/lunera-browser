@@ -78,17 +78,24 @@ enum Demo {
   // einen Dienst von iOS. Was davon stimmt, zeigt nur die Aufzeichnung von tools/stapel.sh.
   // "Seite": Der Prozess der Seite antwortet nicht. Dazu steht jeder Wechsel von Feld, Hoehe und Tastatur im Protokoll.
   private static func pulse(_ browser: Browser) {
+    let main = pthread_self()
+    _ = hangFrames
+    signal(SIGUSR2) { _ in hangCount = backtrace(hangFrames, 96) }
     Thread.detachNewThread {
       func now() -> Double { ProcessInfo.processInfo.systemUptime }
       while true {
         let done = DispatchSemaphore(value: 0), from = now()
-        var late = 0.0, told = false
+        var late = 0.0, told = false, looks = [2.0, 5, 10, 20, 40, 80]
         DispatchQueue.main.async { done.signal() }
         while true {
           let a = now()
           if done.wait(timeout: .now() + 0.25) == .success { break }
           late += max(0, now() - a - 0.25)
-          // Bittet tools/stapel.sh, den stehenden Hauptfaden aufzuzeichnen.
+          if let next = looks.first, now() - from > next {
+            looks.removeFirst()
+            Marks.add("Stapel nach \(Int(next)) s, \(Demo.load()): " + Demo.stack(of: main))
+          }
+          // Bittet tools/stapel.sh um eine Aufzeichnung von aussen.
           if !told, now() - from > 2 {
             told = true
             let pid = ProcessInfo.processInfo.processIdentifier
@@ -97,7 +104,7 @@ enum Demo {
           }
         }
         let held = now() - from
-        if held > 1 { Marks.add(String(format: "Hauptfaden %.1f s belegt, davon Rechner %.1f s", held, late)) }
+        if held > 1 { Marks.add(String(format: "Hauptfaden %.1f s belegt, davon Rechner %.1f s, ", held, late) + Demo.load()) }
         let a = now()
         Thread.sleep(forTimeInterval: 0.25)
         let over = now() - a - 0.25
@@ -109,7 +116,20 @@ enum Demo {
       (UIResponder.keyboardWillHideNotification, "geht"), (UIResponder.keyboardDidHideNotification, "weg"),
     ]
     for (name, word) in names {
-      NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { _ in Marks.add("Tastatur " + word) }
+      NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { _ in
+        // Wer schliesst sie?
+        let who = word == "geht" ? ": " + Demo.brief(Thread.callStackSymbols) : ""
+        Marks.add("Tastatur " + word + who)
+      }
+    }
+    let states: [(Notification.Name, String)] = [
+      (UIApplication.willResignActiveNotification, "App inaktiv"), (UIApplication.didBecomeActiveNotification, "App aktiv"),
+      (UIWindow.didResignKeyNotification, "Fenster verliert Eingabe"), (UIWindow.didBecomeKeyNotification, "Fenster hat Eingabe"),
+    ]
+    for (name, word) in states {
+      NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { note in
+        Marks.add(word + " " + (note.object.map { String(describing: type(of: $0)) } ?? ""))
+      }
     }
     Task { @MainActor in
       var last = ""
@@ -128,6 +148,31 @@ enum Demo {
         last = state
       }
     }
+  }
+
+  nonisolated private static func load() -> String {
+    var l = [0.0, 0, 0]
+    getloadavg(&l, 3)
+    return "Last \(Int(l[0]))"
+  }
+
+  // Je Zeile nur Bibliothek und Funktion, die innerste zuerst.
+  nonisolated private static func brief(_ lines: [String]) -> String {
+    lines.prefix(60).map { (line: String) -> String in
+      let p = line.split(separator: " ", omittingEmptySubsequences: true).map(String.init)
+      return p.count > 3 ? p[1] + " " + String(p[3...].joined(separator: " ").prefix(90)) : line
+    }.joined(separator: " < ")
+  }
+
+  // Unterbricht den Hauptfaden kurz und liest, wo er steht. "sample" von aussen kommt auf den langsamen Rechnern zu spaet.
+  nonisolated private static func stack(of main: pthread_t) -> String {
+    hangCount = 0
+    pthread_kill(main, SIGUSR2)
+    for _ in 0..<40 where hangCount == 0 { usleep(25_000) }
+    let n = hangCount
+    guard n > 0, let names = backtrace_symbols(hangFrames, n) else { return "keine Antwort" }
+    defer { free(names) }
+    return brief((0..<Int(n)).compactMap { names[$0].map { String(cString: $0) } })
   }
 
   // Zum Vergleich im Test: ohne Bewegung an die Stelle springen.
@@ -247,4 +292,7 @@ enum Demo {
     store.flush()
   }
 }
+
+private let hangFrames = UnsafeMutablePointer<UnsafeMutableRawPointer?>.allocate(capacity: 96)
+private var hangCount: Int32 = 0
 #endif
