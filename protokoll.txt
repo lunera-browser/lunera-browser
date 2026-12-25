@@ -1,0 +1,93 @@
+DMG geprueft: 9dd916e1069cf990fc25be07dd368bd99167b10fcdbe122725d664e779e3be5a, erwartet: 9dd916e1069cf990fc25be07dd368bd99167b10fcdbe122725d664e779e3be5a
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-25 03:04:08.010 system_profiler[4499:18934] Device PreExisted [00000001000002ed] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 03:04:17 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 03:04:17 Datei ==
+-rw-r--r--  1 runner  staff  150677021 Dec 25 03:03 /Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg
+9dd916e1069cf990fc25be07dd368bd99167b10fcdbe122725d664e779e3be5a  /Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg
+verified   CRC32 $61C0728A
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27816909398270184
+Format: ULMO
+
+== 03:04:28 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 03:04:42 update95 mit 0.9.5 ==
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.VT82J8X54K/0.9.2.dmg: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.VT82J8X54K/0.9.4.dmg: OK
+
+== 03:06:08 von-094
+ok   Update: alte Version               0.9.4 (0 s)
+ok   Update: Daten anlegen              Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (74 s)
+ok   Update: altes Lunera beenden       Code 0 (0 s)
+ok   Update: erster Start, Version      0.9.5 (0 s)
+NEIN Update: erster Start, Daten        Lesezeichen Update-Probe, Kachel da True, Konto da False, nach Passwort gesperrt None, Eintraege 1 (beim Start gesperrt: None) (0 s)
+ok   Update: erster Start, Farbton      vorher ['kobalt', 'kurven'], nachher ['kobalt', 'kurven'] (0 s)
+NEIN Update: erster Start, Vault offen  Fehler: WebDriver:ExecuteAsyncScript: Timed out after 150000 ms (150 s)
+NEIN Update: Eintrag lesbar             [] (24 s)
+NEIN Update: Ausfuellen                 Fehler: Nicht gefunden: .panel .item (28 s)
+NEIN Update: erster Start, Beenden      Fehler: Command '['/Users/runner/work/lunera-browser/lunera-browser/app-neu/Lunera.app/Contents/MacOS/lumen', '-profile', '/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.VT82J8X54K/work-von-094/p/profil', '-no-remote', '-new-instance', '-marionette', '-remote-allow-system-access']' timed out after 40 seconds (40 s)
+/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/update95.sh: line 7:  6914 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$@"
+ERGEBNIS von-094: nicht bestanden (142), 404 s
+
+== 03:12:52 von-092
+ok   Update: alte Version               0.9.2 (0 s)
+NEIN Update: Daten anlegen              Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort: [True, False, True]; Anmeldeseite: Nicht gefunden: .panel .item; Fenster aktiv: False; Feld: username; Vault: lunera-vault-ui () (66 s)
+ok   Update: altes Lunera beenden       Code 0 (0 s)
+ok   Update: erster Start, Version      0.9.5 (0 s)
+NEIN Update: erster Start, Daten        Lesezeichen Update-Probe, Kachel da True, Konto da False, nach Passwort gesperrt None, Eintraege 1 (beim Start gesperrt: None) (0 s)
+ok   Update: erster Start, Farbton      vorher ['sturm', 'kurven'], nachher ['sturm', 'kurven'] (0 s)
+NEIN Update: erster Start, Vault offen  Fehler: WebDriver:ExecuteAsyncScript: Timed out after 150000 ms (150 s)
+NEIN Update: Eintrag lesbar             [] (23 s)
+NEIN Update: Ausfuellen                 Fehler: Nicht gefunden: .panel .item (29 s)
+NEIN Update: erster Start, Beenden      Fehler: Command '['/Users/runner/work/lunera-browser/lunera-browser/app-neu/Lunera.app/Contents/MacOS/lumen', '-profile', '/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.VT82J8X54K/work-von-092/p/profil', '-no-remote', '-new-instance', '-marionette', '-remote-allow-system-access']' timed out after 40 seconds (40 s)
+/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/update95.sh: line 7: 16940 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$@"
+ERGEBNIS von-092: nicht bestanden (142), 404 s
+
+== 03:19:36 ueber-094
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/mac_update.py", line 114, in <module>
+    c.m.run('Cc["@mozilla.org/security/x509certdb;1"].getService(Ci.nsIX509CertDB).addCertFromBase64(args[0], "C,,"); return 1;', c.site.ca)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 119, in run
+    v = self.cmd("WebDriver:ExecuteAsyncScript", {"script": script, "args": list(args)})
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 108, in cmd
+    r = self._read()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 94, in _read
+    c = self.s.recv(1)
+TimeoutError: timed out
+ERGEBNIS ueber-094: nicht bestanden (1), 409 s
+
+== 03:26:25 neu
+Traceback (most recent call last):
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/schluessel.py", line 47, in <module>
+    c.m.run('Cc["@mozilla.org/security/x509certdb;1"].getService(Ci.nsIX509CertDB).addCertFromBase64(args[0], "C,,"); return 1;', c.site.ca)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 119, in run
+    v = self.cmd("WebDriver:ExecuteAsyncScript", {"script": script, "args": list(args)})
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 108, in cmd
+    r = self._read()
+  File "/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/screenshots.py", line 94, in _read
+    c = self.s.recv(1)
+TimeoutError: timed out
+ERGEBNIS neu: nicht bestanden (1), 405 s
+Ende: 1
