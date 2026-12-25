@@ -1,0 +1,9 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   40G  105G  28% /
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1511        6720          49        8146       14471
+Swap:           3071           0        3071
+4
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   50G   95G  35% /
+1.1G	/home/runner/sccache-data

@@ -1,0 +1,133 @@
+ERROR: Cannot install pyyaml==6.0.3 because these package versions have conflicting dependencies.
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+
+ERROR: Cannot install pyyaml==6.0.3 because these package versions have conflicting dependencies.
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+
+Setting up artifact clang.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/6e2b3828bca9ca04-public%2Fbuild%2Fclang.tar.zst
+Downloading... 0.0 %
+Downloading... 7.2 %
+Downloading... 10.8 %
+Downloading... 18.1 %
+Downloading... 21.7 %
+Downloading... 25.3 %
+Downloading... 32.5 %
+Downloading... 36.1 %
+Downloading... 43.4 %
+Downloading... 47.0 %
+Downloading... 50.6 %
+Downloading... 57.8 %
+Downloading... 61.4 %
+Downloading... 65.0 %
+Downloading... 72.3 %
+Downloading... 75.9 %
+Downloading... 83.1 %
+Downloading... 86.7 %
+Downloading... 90.3 %
+Downloading... 97.6 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/clang.tar.zst"
+Setting up artifact sccache.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/fc7fa8a90d25febc-public%2Fbuild%2Fsccache.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/sccache.tar.zst"
+Setting up artifact sysroot-x86_64-linux-gnu.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/9a37521971ded87c-public%2Fbuild%2Fsysroot-x86_64-linux-gnu.tar.zst
+Downloading... 0.0 %
+Downloading... 31.1 %
+Downloading... 62.1 %
+Downloading... 93.2 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/sysroot-x86_64-linux-gnu.tar.zst"
+Setting up artifact pkgconf.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/3e5f5df6021250ed-public%2Fbuild%2Fpkgconf.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/pkgconf.tar.zst"
+Setting up artifact cbindgen.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/6f471e152be72603-public%2Fbuild%2Fcbindgen.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/cbindgen.tar.zst"
+Setting up artifact node.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/fbc42e6f72f06260-public%2Fbuild%2Fnode.tar.zst
+Downloading... 0.0 %
+Downloading... 36.9 %
+Downloading... 73.8 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/node.tar.zst"
+Setting up artifact nasm.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/f72152df26d7676a-public%2Fbuild%2Fnasm.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/nasm.tar.zst"
+Setting up artifact sysroot-wasm32-wasi.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/06b2a0b21167c36b-public%2Fbuild%2Fsysroot-wasm32-wasi.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/sysroot-wasm32-wasi.tar.zst"
+Setting up artifact dump_syms.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/ac33abc28c32b5f7-public%2Fbuild%2Fdump_syms.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/dump_syms.tar.zst"
+Setting up artifact onnxruntime-x86_64-linux-gnu.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/5044029eb3ec2b4d-public%2Fbuild%2Fonnxruntime-x86_64-linux-gnu.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/onnxruntime-x86_64-linux-gnu.tar.zst"
+Setting up artifact fix-stacks.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/1dee41822acff565-public%2Fbuild%2Ffix-stacks.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/fix-stacks.tar.zst"
+Setting up artifact minidump-stackwalk.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/99d6bd2e0a7d91bb-public%2Fbuild%2Fminidump-stackwalk.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/minidump-stackwalk.tar.zst"
+Setting up artifact samply.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/fb0d81e32535cf53-public%2Fbuild%2Fsamply.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/samply.tar.zst"
+Setting up artifact profiler-node-tools.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/25d1d816585460e9-public%2Fbuild%2Fprofiler-node-tools.tar.zst
+Downloading... 0.0 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/profiler-node-tools.tar.zst"
+Setting up artifact clang-tidy.tar.zst
+Downloading artifact to local cache: /home/runner/mozbuild/toolchains/9cdf1a4583335fe7-public%2Fbuild%2Fclang-tidy.tar.zst
+Downloading... 0.0 %
+Downloading... 26.0 %
+Downloading... 52.1 %
+Downloading... 78.1 %
+Downloading... 100.0 %
+untarring "/home/runner/mozbuild/clang-tools/clang-tidy.tar.zst"
+Creating local state directory: /home/runner/mozbuild/srcdirs/lunera-browser-b735acdadc90
+Creating the 'mach' site at /home/runner/mozbuild/srcdirs/lunera-browser-b735acdadc90/_virtualenvs/mach
+
+The conflict is caused by:
+    The user requested pyyaml==6.0.3
+    The user requested (constraint) pyyaml==6.0.5
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+
+Could not install pyyaml, so faster native loading is disabled. Continuing.
+Creating the 'common' site at /home/runner/mozbuild/srcdirs/lunera-browser-b735acdadc90/_virtualenvs/common
+
+The conflict is caused by:
+    The user requested pyyaml==6.0.3
+    The user requested (constraint) pyyaml==6.0.5
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+
+Could not install pyyaml, so faster native loading is disabled. Continuing.

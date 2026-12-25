@@ -1,0 +1,351 @@
+ 0:00.34 Parallelism determined by memory: using 4 jobs for 4 cores based on 15.6 GiB RAM and estimated job size of 1.0 GiB
+ 0:00.34 /usr/bin/gmake -C . -j4 -s -w package
+ 0:00.42 gmake: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac'
+ 0:00.42 gmake[1]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/installer'
+ 0:00.43 gmake[2]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/installer'
+ 0:00.44 gmake[3]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/installer'
+ 0:00.44 BUILDSTATUS@browser/installer START_file_generate multilocale.txt
+ 0:00.44 BUILDSTATUS@browser/installer START_locale_manifest --output locale-manifest.in --base-path @RESPATH@ --locales  en-US --locale-entries @RESPATH@/browser/chrome/ @RESPATH@/chrome/
+ 0:00.44 BUILDSTATUS@browser/installer START_make_sourcestamp_file --output ../../dist//lumen-153.8.0.en-US.mac.txt --buildid-header ../../buildid.h
+ 0:00.49 BUILDSTATUS@browser/installer END_locale_manifest --output locale-manifest.in --base-path @RESPATH@ --locales  en-US --locale-entries @RESPATH@/browser/chrome/ @RESPATH@/chrome/
+ 0:00.56 BUILDSTATUS@browser/installer END_make_sourcestamp_file --output ../../dist//lumen-153.8.0.en-US.mac.txt --buildid-header ../../buildid.h
+ 0:00.57 BUILDSTATUS@browser/installer END_file_generate multilocale.txt
+ 0:04.64 Generating XPT artifacts archive (lumen-153.8.0.en-US.mac.xpt_artifacts.zip)
+ 0:04.65 BUILDSTATUS@browser/installer START_zip lumen-153.8.0.en-US.mac.xpt_artifacts.zip
+ 0:04.78 BUILDSTATUS@browser/installer END_zip lumen-153.8.0.en-US.mac.xpt_artifacts.zip
+ 0:04.79 Generating update-related macOS framework artifacts archive (lumen-153.8.0.en-US.mac.update_framework_artifacts.zip)
+ 0:04.79 BUILDSTATUS@browser/installer START_zip lumen-153.8.0.en-US.mac.update_framework_artifacts.zip
+ 0:04.86 BUILDSTATUS@browser/installer END_zip lumen-153.8.0.en-US.mac.update_framework_artifacts.zip
+ 0:04.86 Compressing...
+ 0:04.86 BUILDSTATUS@browser/installer START_package DMG
+ 0:07.29 Setting up artifact dmg.tar.zst
+ 0:07.30 Downloading artifact to local cache: /home/runner/mozbuild/toolchains/f22825bdca3d37d8-public%2Fbuild%2Fdmg.tar.zst
+ 0:07.35 Downloading... 0.0 %
+ 0:07.38 Downloading... 100.0 %
+ 0:07.38 untarring "/home/runner/mozbuild/dmg.tar.zst"
+ 0:08.05 Setting up artifact hfsplus.tar.zst
+ 0:08.05 Downloading artifact to local cache: /home/runner/mozbuild/toolchains/e862398010298068-public%2Fbuild%2Fhfsplus.tar.zst
+ 0:08.11 Downloading... 0.0 %
+ 0:08.16 Downloading... 100.0 %
+ 0:08.16 untarring "/home/runner/mozbuild/hfsplus.tar.zst"
+ 0:08.52 342+0 records in
+ 0:08.52 342+0 records out
+ 0:08.52 358612992 bytes (359 MB, 342 MiB) copied, 0.0634384 s, 5.7 GB/s
+ 0:08.54 Initialized /tmp/tmptcf5qk2q/staged.hfs as a 342 MB HFS Plus volume
+ 0:08.54 400
+ 0:08.54 folder: /.background
+ 0:08.54 Setting permissions to 040755 for /.background/
+ 0:08.54 file: /.background/background.png
+ 0:08.54 Setting permissions to 100644 for /.background/background.png
+ 0:08.54 folder: /Lunera Browser.app
+ 0:08.54 Setting permissions to 040755 for /Lunera Browser.app/
+ 0:08.54 folder: /Lunera Browser.app/Contents
+ 0:08.54 Setting permissions to 040755 for /Lunera Browser.app/Contents/
+ 0:08.54 folder: /Lunera Browser.app/Contents/Resources
+ 0:08.54 Setting permissions to 040755 for /Lunera Browser.app/Contents/Resources/
+ 0:08.54 file: /Lunera Browser.app/Contents/Resources/platform.ini
+ 0:08.54 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/platform.ini
+ 0:08.54 file: /Lunera Browser.app/Contents/Resources/dependentlibs.list
+ 0:08.54 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/dependentlibs.list
+ 0:08.54 folder: /Lunera Browser.app/Contents/Resources/distribution
+ 0:08.54 Setting permissions to 040755 for /Lunera Browser.app/Contents/Resources/distribution/
+ 0:08.54 folder: /Lunera Browser.app/Contents/Resources/distribution/extensions
+ 0:08.54 Setting permissions to 040755 for /Lunera Browser.app/Contents/Resources/distribution/extensions/
+ 0:08.54 file: /Lunera Browser.app/Contents/Resources/distribution/extensions/uBlock0@raymondhill.net.xpi
+ 0:08.55 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/distribution/extensions/uBlock0@raymondhill.net.xpi
+ 0:08.55 file: /Lunera Browser.app/Contents/Resources/distribution/LICENSE-uBlock-Origin.txt
+ 0:08.55 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/distribution/LICENSE-uBlock-Origin.txt
+ 0:08.55 folder: /Lunera Browser.app/Contents/Resources/browser
+ 0:08.55 Setting permissions to 040755 for /Lunera Browser.app/Contents/Resources/browser/
+ 0:08.55 file: /Lunera Browser.app/Contents/Resources/browser/omni.ja
+ 0:08.63 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/browser/omni.ja
+ 0:08.63 file: /Lunera Browser.app/Contents/Resources/removed-files
+ 0:08.64 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/removed-files
+ 0:08.64 folder: /Lunera Browser.app/Contents/Resources/en.lproj
+ 0:08.64 Setting permissions to 040755 for /Lunera Browser.app/Contents/Resources/en.lproj/
+ 0:08.64 file: /Lunera Browser.app/Contents/Resources/en.lproj/InfoPlist.strings
+ 0:08.64 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/en.lproj/InfoPlist.strings
+ 0:08.64 file: /Lunera Browser.app/Contents/Resources/omni.ja
+ 0:08.71 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/omni.ja
+ 0:08.71 folder: /Lunera Browser.app/Contents/Resources/gmp-clearkey
+ 0:08.71 Setting permissions to 040755 for /Lunera Browser.app/Contents/Resources/gmp-clearkey/
+ 0:08.71 folder: /Lunera Browser.app/Contents/Resources/gmp-clearkey/0.1
+ 0:08.71 Setting permissions to 040755 for /Lunera Browser.app/Contents/Resources/gmp-clearkey/0.1/
+ 0:08.71 file: /Lunera Browser.app/Contents/Resources/gmp-clearkey/0.1/libclearkey.dylib
+ 0:08.72 Setting permissions to 100755 for /Lunera Browser.app/Contents/Resources/gmp-clearkey/0.1/libclearkey.dylib
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/gmp-clearkey/0.1/manifest.json
+ 0:08.72 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/gmp-clearkey/0.1/manifest.json
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/document.icns
+ 0:08.72 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/document.icns
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/application.ini
+ 0:08.72 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/application.ini
+ 0:08.72 folder: /Lunera Browser.app/Contents/Resources/res
+ 0:08.72 Setting permissions to 040755 for /Lunera Browser.app/Contents/Resources/res/
+ 0:08.72 folder: /Lunera Browser.app/Contents/Resources/res/MainMenu.nib
+ 0:08.72 Setting permissions to 040755 for /Lunera Browser.app/Contents/Resources/res/MainMenu.nib/
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/res/MainMenu.nib/info.nib
+ 0:08.72 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/MainMenu.nib/info.nib
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/res/MainMenu.nib/keyedobjects.nib
+ 0:08.72 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/MainMenu.nib/keyedobjects.nib
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/res/MainMenu.nib/classes.nib
+ 0:08.72 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/MainMenu.nib/classes.nib
+ 0:08.72 folder: /Lunera Browser.app/Contents/Resources/res/cursors
+ 0:08.72 Setting permissions to 040755 for /Lunera Browser.app/Contents/Resources/res/cursors/
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/res/cursors/cell@2x.png
+ 0:08.72 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/cell@2x.png
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeNESW@2x.png
+ 0:08.72 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeNESW@2x.png
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeNE@2x.png
+ 0:08.72 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeNE@2x.png
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/res/cursors/zoomOut@2x.png
+ 0:08.72 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/zoomOut@2x.png
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/res/cursors/zoomOut.png
+ 0:08.72 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/zoomOut.png
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/res/cursors/zoomIn.png
+ 0:08.72 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/zoomIn.png
+ 0:08.72 file: /Lunera Browser.app/Contents/Resources/res/cursors/arrowN.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/arrowN.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeSE@2x.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeSE@2x.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeNESW.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeNESW.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeNS.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeNS.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeSW@2x.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeSW@2x.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeSE.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeSE.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeSW.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeSW.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/arrowS@2x.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/arrowS@2x.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/move@2x.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/move@2x.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeNWSE@2x.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeNWSE@2x.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/arrowS.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/arrowS.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeNS@2x.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeNS@2x.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeNE.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeNE.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/move.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/move.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/help@2x.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/help@2x.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/arrowN@2x.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/arrowN@2x.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeNWSE.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeNWSE.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/cell.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/cell.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/zoomIn@2x.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/zoomIn@2x.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeNW.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeNW.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/sizeNW@2x.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/sizeNW@2x.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/res/cursors/help.png
+ 0:08.73 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/res/cursors/help.png
+ 0:08.73 file: /Lunera Browser.app/Contents/Resources/firefox.icns
+ 0:08.74 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/firefox.icns
+ 0:08.74 file: /Lunera Browser.app/Contents/Resources/precomplete
+ 0:08.74 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/precomplete
+ 0:08.74 file: /Lunera Browser.app/Contents/Resources/Assets.car
+ 0:08.74 Setting permissions to 100644 for /Lunera Browser.app/Contents/Resources/Assets.car
+ 0:08.74 folder: /Lunera Browser.app/Contents/Frameworks
+ 0:08.74 Setting permissions to 040755 for /Lunera Browser.app/Contents/Frameworks/
+ 0:08.74 folder: /Lunera Browser.app/Contents/Frameworks/ChannelPrefs.framework
+ 0:08.74 Setting permissions to 040755 for /Lunera Browser.app/Contents/Frameworks/ChannelPrefs.framework/
+ 0:08.74 folder: /Lunera Browser.app/Contents/Frameworks/ChannelPrefs.framework/Resources
+ 0:08.74 Setting permissions to 040755 for /Lunera Browser.app/Contents/Frameworks/ChannelPrefs.framework/Resources/
+ 0:08.74 file: /Lunera Browser.app/Contents/Frameworks/ChannelPrefs.framework/Resources/Info.plist
+ 0:08.74 Setting permissions to 100644 for /Lunera Browser.app/Contents/Frameworks/ChannelPrefs.framework/Resources/Info.plist
+ 0:08.74 file: /Lunera Browser.app/Contents/Frameworks/ChannelPrefs.framework/ChannelPrefs
+ 0:08.74 Setting permissions to 100755 for /Lunera Browser.app/Contents/Frameworks/ChannelPrefs.framework/ChannelPrefs
+ 0:08.74 file: /Lunera Browser.app/Contents/PkgInfo
+ 0:08.74 Setting permissions to 100644 for /Lunera Browser.app/Contents/PkgInfo
+ 0:08.74 file: /Lunera Browser.app/Contents/Info.plist
+ 0:08.74 Setting permissions to 100644 for /Lunera Browser.app/Contents/Info.plist
+ 0:08.74 folder: /Lunera Browser.app/Contents/MacOS
+ 0:08.74 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/
+ 0:08.74 file: /Lunera Browser.app/Contents/MacOS/pingsender
+ 0:08.74 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/pingsender
+ 0:08.74 folder: /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app
+ 0:08.74 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/
+ 0:08.74 folder: /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents
+ 0:08.74 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/
+ 0:08.74 folder: /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/Resources
+ 0:08.74 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/Resources/
+ 0:08.74 folder: /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/Resources/English.lproj
+ 0:08.74 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/Resources/English.lproj/
+ 0:08.74 file: /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/Resources/English.lproj/InfoPlist.strings
+ 0:08.75 Setting permissions to 100644 for /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/Resources/English.lproj/InfoPlist.strings
+ 0:08.75 file: /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/PkgInfo
+ 0:08.75 Setting permissions to 100644 for /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/PkgInfo
+ 0:08.75 file: /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/Info.plist
+ 0:08.75 Setting permissions to 100644 for /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/Info.plist
+ 0:08.75 folder: /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/MacOS
+ 0:08.75 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/MacOS/
+ 0:08.75 file: /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/MacOS/Lunera Browser Media Plugin Helper
+ 0:08.75 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/media-plugin-helper.app/Contents/MacOS/Lunera Browser Media Plugin Helper
+ 0:08.75 file: /Lunera Browser.app/Contents/MacOS/liblgpllibs.dylib
+ 0:08.75 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/liblgpllibs.dylib
+ 0:08.75 file: /Lunera Browser.app/Contents/MacOS/libsoftokn3.dylib
+ 0:08.75 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/libsoftokn3.dylib
+ 0:08.75 file: /Lunera Browser.app/Contents/MacOS/libgkcodecs.dylib
+ 0:08.76 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/libgkcodecs.dylib
+ 0:08.76 file: /Lunera Browser.app/Contents/MacOS/nmhproxy
+ 0:08.77 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/nmhproxy
+ 0:08.77 folder: /Lunera Browser.app/Contents/MacOS/gpu-helper.app
+ 0:08.77 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/gpu-helper.app/
+ 0:08.77 folder: /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents
+ 0:08.77 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/
+ 0:08.77 folder: /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/Resources
+ 0:08.77 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/Resources/
+ 0:08.77 folder: /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/Resources/English.lproj
+ 0:08.77 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/Resources/English.lproj/
+ 0:08.77 file: /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/Resources/English.lproj/InfoPlist.strings
+ 0:08.77 Setting permissions to 100644 for /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/Resources/English.lproj/InfoPlist.strings
+ 0:08.77 file: /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/PkgInfo
+ 0:08.77 Setting permissions to 100644 for /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/PkgInfo
+ 0:08.77 file: /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/Info.plist
+ 0:08.77 Setting permissions to 100644 for /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/Info.plist
+ 0:08.77 folder: /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/MacOS
+ 0:08.77 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/MacOS/
+ 0:08.77 file: /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/MacOS/Lunera Browser GPU Helper
+ 0:08.77 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/gpu-helper.app/Contents/MacOS/Lunera Browser GPU Helper
+ 0:08.77 file: /Lunera Browser.app/Contents/MacOS/libmozavutil.dylib
+ 0:08.77 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/libmozavutil.dylib
+ 0:08.77 file: /Lunera Browser.app/Contents/MacOS/lumen
+ 0:08.77 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/lumen
+ 0:08.77 folder: /Lunera Browser.app/Contents/MacOS/plugin-container.app
+ 0:08.78 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/plugin-container.app/
+ 0:08.78 folder: /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents
+ 0:08.78 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/
+ 0:08.78 folder: /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/Resources
+ 0:08.78 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/Resources/
+ 0:08.78 folder: /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/Resources/English.lproj
+ 0:08.78 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/Resources/English.lproj/
+ 0:08.78 file: /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/Resources/English.lproj/InfoPlist.strings
+ 0:08.78 Setting permissions to 100644 for /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/Resources/English.lproj/InfoPlist.strings
+ 0:08.78 file: /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/PkgInfo
+ 0:08.78 Setting permissions to 100644 for /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/PkgInfo
+ 0:08.78 file: /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/Info.plist
+ 0:08.78 Setting permissions to 100644 for /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/Info.plist
+ 0:08.78 folder: /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/MacOS
+ 0:08.78 Setting permissions to 040755 for /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/MacOS/
+ 0:08.78 file: /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/MacOS/plugin-container
+ 0:08.78 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/plugin-container.app/Contents/MacOS/plugin-container
+ 0:08.78 file: /Lunera Browser.app/Contents/MacOS/libfreebl3.dylib
+ 0:08.78 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/libfreebl3.dylib
+ 0:08.78 file: /Lunera Browser.app/Contents/MacOS/libonnxruntime.dylib
+ 0:08.79 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/libonnxruntime.dylib
+ 0:08.79 file: /Lunera Browser.app/Contents/MacOS/libmozglue.dylib
+ 0:08.80 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/libmozglue.dylib
+ 0:08.80 file: /Lunera Browser.app/Contents/MacOS/libnss3.dylib
+ 0:08.80 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/libnss3.dylib
+ 0:08.80 file: /Lunera Browser.app/Contents/MacOS/libmozavcodec.dylib
+ 0:08.81 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/libmozavcodec.dylib
+ 0:08.81 file: /Lunera Browser.app/Contents/MacOS/XUL
+ 0:09.03 Setting permissions to 100755 for /Lunera Browser.app/Contents/MacOS/XUL
+ 0:09.03 file: /.VolumeIcon.icns
+ 0:09.03 Setting permissions to 100644 for /.VolumeIcon.icns
+ 0:09.03 file: /.DS_Store
+ 0:09.03 Setting permissions to 100644 for /.DS_Store
+ 0:14.96 BUILDSTATUS@browser/installer END_package DMG
+ 0:14.96 gmake[3]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/installer'
+ 0:14.96 gmake[3]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 0:14.96 Making langpack
+ 0:14.97 gmake[4]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 0:14.97 gmake[5]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/themes/shared/app-marketplace-icons'
+ 0:14.97 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/themes/shared/app-marketplace-icons'
+ 0:14.98 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/themes/shared/app-marketplace-icons'
+ 0:14.98 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/themes/shared/app-marketplace-icons'
+ 0:14.98 BUILDSTATUS@browser/themes/shared/app-marketplace-icons START_jar_maker browser/themes/shared/app-marketplace-icons/jar.mn
+ 0:15.09 BUILDSTATUS@browser/themes/shared/app-marketplace-icons END_jar_maker browser/themes/shared/app-marketplace-icons/jar.mn
+ 0:15.09 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/themes/shared/app-marketplace-icons'
+ 0:15.09 gmake[5]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/themes/shared/app-marketplace-icons'
+ 0:15.10 gmake[5]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/toolkit/locales'
+ 0:15.10 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/netwerk/locales'
+ 0:15.10 BUILDSTATUS@netwerk/locales START_jar_maker netwerk/locales/jar.mn
+ 0:15.21 BUILDSTATUS@netwerk/locales END_jar_maker netwerk/locales/jar.mn
+ 0:15.21 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/netwerk/locales'
+ 0:15.21 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/dom/locales'
+ 0:15.21 BUILDSTATUS@dom/locales START_jar_maker dom/locales/jar.mn
+ 0:15.31 BUILDSTATUS@dom/locales END_jar_maker dom/locales/jar.mn
+ 0:15.32 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/dom/locales'
+ 0:15.32 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/security/manager/locales'
+ 0:15.32 BUILDSTATUS@security/manager/locales START_jar_maker security/manager/locales/jar.mn
+ 0:15.43 BUILDSTATUS@security/manager/locales END_jar_maker security/manager/locales/jar.mn
+ 0:15.43 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/security/manager/locales'
+ 0:15.43 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/shared/locales'
+ 0:15.43 BUILDSTATUS@devtools/shared/locales START_jar_maker devtools/shared/locales/jar.mn
+ 0:15.54 BUILDSTATUS@devtools/shared/locales END_jar_maker devtools/shared/locales/jar.mn
+ 0:15.54 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/shared/locales'
+ 0:15.54 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/toolkit/locales'
+ 0:15.54 toolkit/locales/default.locale.stub
+ 0:15.54 BUILDSTATUS@toolkit/locales START_file_generate default.locale
+ 0:15.63 BUILDSTATUS@toolkit/locales END_file_generate default.locale
+ 0:15.64 BUILDSTATUS@toolkit/locales START_jar_maker toolkit/locales/jar.mn
+ 0:15.75 BUILDSTATUS@toolkit/locales END_jar_maker toolkit/locales/jar.mn
+ 0:15.75 BUILDSTATUS@toolkit/locales START_Install ../../dist/xpi-stage/locale-en-US/default.locale
+ 0:15.76 BUILDSTATUS@toolkit/locales END_Install ../../dist/xpi-stage/locale-en-US/default.locale
+ 0:15.76 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/toolkit/locales'
+ 0:15.76 gmake[5]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/toolkit/locales'
+ 0:15.76 gmake[5]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 0:15.76 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 0:15.76 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 0:15.77 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 0:15.77 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 0:15.77 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 0:15.77 BUILDSTATUS@extensions/spellcheck/locales START_Install ../../../dist/xpi-stage/locale-en-US/dictionaries/en-US.aff
+ 0:15.77 BUILDSTATUS@extensions/spellcheck/locales START_Install ../../../dist/xpi-stage/locale-en-US/dictionaries/en-US.dic
+ 0:15.78 BUILDSTATUS@extensions/spellcheck/locales END_Install ../../../dist/xpi-stage/locale-en-US/dictionaries/en-US.aff
+ 0:15.78 BUILDSTATUS@extensions/spellcheck/locales END_Install ../../../dist/xpi-stage/locale-en-US/dictionaries/en-US.dic
+ 0:15.78 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 0:15.78 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 0:15.78 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 0:15.79 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 0:15.79 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 0:15.79 gmake[5]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/extensions/spellcheck/locales'
+ 0:15.79 gmake[5]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/client/locales'
+ 0:15.80 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/client/locales'
+ 0:15.80 BUILDSTATUS@devtools/client/locales START_jar_maker devtools/client/locales/jar.mn
+ 0:15.91 BUILDSTATUS@devtools/client/locales END_jar_maker devtools/client/locales/jar.mn
+ 0:15.91 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/client/locales'
+ 0:15.92 gmake[5]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/client/locales'
+ 0:15.92 gmake[5]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/startup/locales'
+ 0:15.93 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/startup/locales'
+ 0:15.93 BUILDSTATUS@devtools/startup/locales START_jar_maker devtools/startup/locales/jar.mn
+ 0:16.03 BUILDSTATUS@devtools/startup/locales END_jar_maker devtools/startup/locales/jar.mn
+ 0:16.03 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/startup/locales'
+ 0:16.04 gmake[5]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/devtools/startup/locales'
+ 0:16.04 gmake[5]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 0:16.04 BUILDSTATUS@browser/locales START_jar_maker browser/locales/jar.mn
+ 0:16.15 BUILDSTATUS@browser/locales END_jar_maker browser/locales/jar.mn
+ 0:16.15 gmake[5]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 0:16.15 gmake[5]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 0:16.15 BUILDSTATUS@browser/locales START_file_generate multilocale.txt
+ 0:16.25 BUILDSTATUS@browser/locales END_file_generate multilocale.txt
+ 0:16.25 gmake[5]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 0:16.25 gmake[5]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/branding/lumen/locales'
+ 0:16.26 gmake[6]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/branding/lumen/locales'
+ 0:16.26 BUILDSTATUS@browser/branding/lumen/locales START_jar_maker browser/branding/lumen/locales/jar.mn
+ 0:16.36 BUILDSTATUS@browser/branding/lumen/locales END_jar_maker browser/branding/lumen/locales/jar.mn
+ 0:16.36 gmake[6]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/branding/lumen/locales'
+ 0:16.37 gmake[5]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/branding/lumen/locales'
+ 0:16.37 gmake[4]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 0:16.37 gmake[4]: Entering directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 0:16.37 BUILDSTATUS@browser/locales START_langpack_manifest en-US
+ 0:16.51 /home/runner/work/lunera-browser/lunera-browser/python/mozbuild/mozbuild/action/langpack_manifest.py:45: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+ 0:16.51   return datetime.datetime.utcfromtimestamp(
+ 0:16.54 BUILDSTATUS@browser/locales END_langpack_manifest en-US
+ 0:16.54 BUILDSTATUS@browser/locales START_zip lumen-153.8.0.en-US.langpack.xpi
+ 0:16.66 BUILDSTATUS@browser/locales END_zip lumen-153.8.0.en-US.langpack.xpi
+ 0:16.66 gmake[4]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 0:16.66 gmake[3]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/locales'
+ 0:16.66 gmake[2]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/installer'
+ 0:16.67 gmake[1]: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac/browser/installer'
+ 0:16.67 gmake: Leaving directory '/home/runner/work/lunera-browser/lunera-browser/obj-mac'
+ 0:16.77 Created package: /home/runner/work/lunera-browser/lunera-browser/obj-mac/dist/lumen-153.8.0.en-US.mac.dmg
