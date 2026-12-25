@@ -1,0 +1,136 @@
+DMG geprueft: 3c8e5613623e5ae17b76df586a641e373863caa062e64f492d63086891a3c0b3, erwartet: 3c8e5613623e5ae17b76df586a641e373863caa062e64f492d63086891a3c0b3
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+2026-12-25 07:35:28.926 system_profiler[1509:9033] Device PreExisted [00000001000002ed] Apple Paravirtual device
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          UI Looks like: 1920 x 1080 @ 30.00Hz
+          Main Display: Yes
+
+== 07:35:38 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 07:35:38 Datei ==
+-rw-r--r--  1 runner  staff  150678465 Dec 25 07:35 /Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg
+3c8e5613623e5ae17b76df586a641e373863caa062e64f492d63086891a3c0b3  /Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg
+verified   CRC32 $425ABFB6
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27816982637667675
+Format: ULMO
+
+== 07:35:51 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 07:35:58 update95 mit 0.9.5 ==
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.Rm8u7bfzfF/0.9.2.dmg: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.Rm8u7bfzfF/0.9.4.dmg: OK
+
+== 07:36:57 von-094
+PHASE 07:36:58 alt 0.9.4, Abfragefenster offen: 0
+RUECKFRAGE 07:36:58 offen 0, neu 0, waehrend: alt 0.9.4
+ok   Update: alte Version               0.9.4 (0 s)
+ok   Update: Daten anlegen              Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 110]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (44 s)
+STUFE Stufe vor dem Beenden 1, key-store.dat da
+ok   Update: altes Lunera beenden       Code 0 nach 0.2 s, Stufe vor dem Beenden 1, key-store.dat da (0 s)
+PHASE 07:37:57 neu erster Start, Abfragefenster offen: 0
+ok   Update: erster Start, Version      0.9.5 (0 s)
+ok   Update: fragt nach dem Master-Passwort Unlock vault Signed in as demo konto. Enter your master password to open the vault. Unlock (7 s)
+ok   Update: erster Start, Daten        Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: True) (0 s)
+ok   Update: erster Start, Farbton      vorher ['kobalt', 'kurven'], nachher ['kobalt', 'kurven'] (0 s)
+ok   Update: erster Start, Seite laden  geladen True nach 1459 ms, Abfragefenster offen: 0 (1 s)
+ok   Update: erster Start, Vault offen  beim Start gesperrt True; Dateien ['key-store.dat', 'key-store.names'], eigener Name True, Namen 1, Eintrag lesbar True (0 s)
+ok   Update: Eintrag lesbar             ['S Stadtbibliothek ausweis-2041'] (5 s)
+FENSTER vor dem Ausfuellen: aktiv [True, True], Versuche 1
+ok   Update: Ausfuellen                 alter Eintrag fuellt die Anmeldeseite aus (10 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Update: erster Start, Beenden      Code 0 nach 0.2 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:38:34 neu zweiter Start, Abfragefenster offen: 0
+ok   Update: zweiter Start, Version     0.9.5 (0 s)
+ok   Update: zweiter Start, Daten       Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+ok   Update: zweiter Start, Farbton     vorher ['kobalt', 'kurven'], nachher ['kobalt', 'kurven'] (0 s)
+ok   Update: zweiter Start, Seite laden geladen True nach 925 ms, Abfragefenster offen: 0 (0 s)
+ok   Update: zweiter Start, Vault offen beim Start gesperrt False; Dateien ['key-store.dat', 'key-store.names'], eigener Name True, Namen 1, Eintrag lesbar True (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Update: zweiter Start, Beenden     Code 0 nach 0.7 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:38:48 neu dritter Start, Abfragefenster offen: 0
+ok   Update: dritter Start, Version     0.9.5 (0 s)
+ok   Update: dritter Start, Daten       Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+ok   Update: dritter Start, Farbton     vorher ['kobalt', 'kurven'], nachher ['kobalt', 'kurven'] (0 s)
+ok   Update: dritter Start, Seite laden geladen True nach 1390 ms, Abfragefenster offen: 0 (1 s)
+ok   Update: dritter Start, Vault offen beim Start gesperrt False; Dateien ['key-store.dat', 'key-store.names'], eigener Name True, Namen 1, Eintrag lesbar True (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Update: dritter Start, Beenden     Code 0 nach 0.6 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:38:59 neu Beenden 1, Abfragefenster offen: 0
+ok   Beenden 1: Seite laden             geladen True nach 1603 ms, Abfragefenster offen: 0 (1 s)
+ok   Beenden 1: Daten                   Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Beenden 1: Beenden                 Code 0 nach 0.7 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:39:12 neu Beenden 2, Abfragefenster offen: 0
+ok   Beenden 2: Seite laden             geladen True nach 1196 ms, Abfragefenster offen: 0 (1 s)
+ok   Beenden 2: Daten                   Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Beenden 2: Beenden                 Code 0 nach 0.7 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:39:24 neu Beenden 3, Abfragefenster offen: 0
+ok   Beenden 3: Seite laden             geladen True nach 1113 ms, Abfragefenster offen: 0 (1 s)
+ok   Beenden 3: Daten                   Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Beenden 3: Beenden                 Code 0 nach 0.6 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:39:35 neu Beenden 4, Abfragefenster offen: 0
+ok   Beenden 4: Seite laden             geladen True nach 693 ms, Abfragefenster offen: 0 (0 s)
+ok   Beenden 4: Daten                   Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Beenden 4: Beenden                 Code 0 nach 0.4 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:39:46 neu Beenden 5, Abfragefenster offen: 0
+ok   Beenden 5: Seite laden             geladen True nach 676 ms, Abfragefenster offen: 0 (0 s)
+ok   Beenden 5: Daten                   Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Beenden 5: Beenden                 Code 0 nach 0.7 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:39:56 neu Beenden 6, Abfragefenster offen: 0
+ok   Beenden 6: Seite laden             geladen True nach 2008 ms, Abfragefenster offen: 0 (2 s)
+ok   Beenden 6: Daten                   Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Beenden 6: Beenden                 Code 0 nach 1.3 s, Stufe vor dem Beenden 3, key-store.dat da (2 s)
+PHASE 07:40:09 neu Beenden 7, Abfragefenster offen: 0
+ok   Beenden 7: Seite laden             geladen True nach 2269 ms, Abfragefenster offen: 0 (2 s)
+ok   Beenden 7: Daten                   Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Beenden 7: Beenden                 Code 0 nach 0.8 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:40:22 neu Beenden 8, Abfragefenster offen: 0
+ok   Beenden 8: Seite laden             geladen True nach 1350 ms, Abfragefenster offen: 0 (1 s)
+ok   Beenden 8: Daten                   Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Beenden 8: Beenden                 Code 0 nach 0.5 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:40:34 neu Beenden 9, Abfragefenster offen: 0
+ok   Beenden 9: Seite laden             geladen True nach 1675 ms, Abfragefenster offen: 0 (1 s)
+ok   Beenden 9: Daten                   Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Beenden 9: Beenden                 Code 0 nach 0.5 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:40:44 neu Beenden 10, Abfragefenster offen: 0
+ok   Beenden 10: Seite laden            geladen True nach 1044 ms, Abfragefenster offen: 0 (1 s)
+ok   Beenden 10: Daten                  Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Beenden 10: Beenden                Code 0 nach 0.5 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:40:54 neu Beenden 11, Abfragefenster offen: 0
+ok   Beenden 11: Seite laden            geladen True nach 870 ms, Abfragefenster offen: 0 (0 s)
+ok   Beenden 11: Daten                  Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Beenden 11: Beenden                Code 0 nach 0.5 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 07:41:04 neu Beenden 12, Abfragefenster offen: 0
+ok   Beenden 12: Seite laden            geladen True nach 825 ms, Abfragefenster offen: 0 (0 s)
+ok   Beenden 12: Daten                  Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Beenden 12: Beenden                Code 0 nach 0.7 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+ok   Update: 0.9.5 oeffnet keine Abfrage von macOS 0.9.5 oeffnete 0 Abfragefenster; vorher durch alte Fassungen: 0; noch offen: 0; Beobachter lief: True (2 s)
+Update: 61 von 61 bestanden 
+/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/update95.sh: line 18:  2944 Terminated: 15          ( k=0; while [ $k -lt 16 ]; do
+    sleep 40; k=$((k + 1)); lim 15 /usr/sbin/screencapture -x "$W/schirm-$n-$k.png";
+done )
+ERGEBNIS von-094: bestanden, 262 s
+Ende: 0
