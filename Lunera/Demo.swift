@@ -74,19 +74,27 @@ enum Demo {
     }
   }
 
-  // Trennt, wer nach dem Antippen haengt. "Rechner": Auch ein leerer Faden wacht zu spaet auf. "Hauptfaden": Nur die App ist belegt.
+  // Trennt, wer nach dem Antippen haengt. "Rechner": Auch ein leerer Faden wacht zu spaet auf. "Hauptfaden": Er rechnet oder wartet, etwa auf
+  // einen Dienst von iOS. Was davon stimmt, zeigt nur die Aufzeichnung von tools/stapel.sh.
   // "Seite": Der Prozess der Seite antwortet nicht. Dazu steht jeder Wechsel von Feld, Hoehe und Tastatur im Protokoll.
   private static func pulse(_ browser: Browser) {
     Thread.detachNewThread {
       func now() -> Double { ProcessInfo.processInfo.systemUptime }
       while true {
         let done = DispatchSemaphore(value: 0), from = now()
-        var late = 0.0
+        var late = 0.0, told = false
         DispatchQueue.main.async { done.signal() }
         while true {
           let a = now()
           if done.wait(timeout: .now() + 0.25) == .success { break }
           late += max(0, now() - a - 0.25)
+          // Bittet tools/stapel.sh, den stehenden Hauptfaden aufzuzeichnen.
+          if !told, now() - from > 2 {
+            told = true
+            let pid = ProcessInfo.processInfo.processIdentifier
+            try? Data().write(to: URL(fileURLWithPath: "/tmp/lunera-haengt-\(pid)"))
+            Marks.add("Hauptfaden steht, Aufzeichnung bestellt")
+          }
         }
         let held = now() - from
         if held > 1 { Marks.add(String(format: "Hauptfaden %.1f s belegt, davon Rechner %.1f s", held, late)) }
