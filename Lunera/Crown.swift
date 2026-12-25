@@ -33,6 +33,8 @@ final class Crown {
   // Zuletzt gemeldete Farbe, und ob ein Bild sie bestaetigt hat. Nur dann gilt die naechste Meldung sofort.
   private var said: UIColor?
   private var trusted = false
+  // Von dieser Website gibt es schon ein Bild. Muss das erste noch warten, gilt bis dahin die gemeldete Farbe, sonst bliebe die alte stehen.
+  private var measured = false
   // Zaehlt sofort gesetzte Farben. Ein vorher bestelltes Bild darf sie nicht zuruecksetzen.
   private var order = 0
   // Die Farbe stammt noch von der Website davor.
@@ -109,6 +111,7 @@ final class Crown {
     }
     said = nil
     trusted = false
+    measured = false
     host = url?.host
     look()
   }
@@ -139,7 +142,7 @@ final class Crown {
       reach()
     }
     said = css.flatMap(Crown.parse)
-    if trusted, let color = said, end != nil, !Crown.near(color, foot.backgroundColor) {
+    if trusted || (!measured && Shots.shared.waits), let color = said, end != nil, !Crown.near(color, foot.backgroundColor) {
       order += 1
       foot.backgroundColor = color
       painted()
@@ -232,6 +235,7 @@ final class Crown {
           let color = Crown.ground(seen, said: self.said, under: self.web?.underPageBackgroundColor)
           self.trusted = self.said != nil && Crown.near(self.said, seen)
           self.borrowed = false
+          self.measured = true
           guard color != self.foot.backgroundColor else { return }
           #if DEBUG
           if ProcessInfo.processInfo.environment["LUNERA_TAKT"] != nil {

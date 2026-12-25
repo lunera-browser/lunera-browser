@@ -24,6 +24,8 @@ final class Shots {
 
   nonisolated static func pause(after took: Double) -> Double { min(5, max(0, took) * 4) }
 
+  var waits: Bool { max(moving, free) > Shots.now }
+
   func ready() async {
     while !Task.isCancelled {
       let left = max(moving, free) - Shots.now
