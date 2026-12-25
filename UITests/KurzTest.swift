@@ -222,6 +222,9 @@ final class KurzTest: XCTestCase {
         // Der Titel der ersten Seite sagt, ob sie das Fenster fuellen konnte.
         if app.buttons["tabs"].exists { app.buttons["tabs"].tap() }
         shot("adresse-tabs-" + knob.lowercased().replacingOccurrences(of: " ", with: "-"))
+        // Bleibt das Fenster leer, muss wenigstens feststehen, dass die Seite es gefuellt hat.
+        let done = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Gefuellt'")).firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 10), "\(knob) leer und nicht gefuellt")
       }
       app.terminate()
     }
