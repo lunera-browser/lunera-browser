@@ -109,6 +109,12 @@ final class AppTests: XCTestCase {
 
   private func menu(_ item: String) {
     need(app.buttons["menue"]).tap()
+    // Auf dem iPad tragen die unsichtbaren Tastenkuerzel dieselben Namen, sie haben keine Groesse.
+    let all = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", item)), end = Date().addingTimeInterval(15)
+    repeat {
+      if let e = all.allElementsBoundByIndex.first(where: { $0.exists && $0.frame.width > 1 }) { return e.tap() }
+      Thread.sleep(forTimeInterval: 0.3)
+    } while Date() < end
     need(button(item)).tap()
   }
 

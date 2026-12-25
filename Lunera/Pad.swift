@@ -528,12 +528,13 @@ private struct PageHead: View {
         } else {
           HStack(spacing: 0) {
             Color.clear.frame(width: 44, height: 44).overlay { if ends { tabs.transition(.identity) } }
-              .accessibilityHidden(open).allowsHitTesting(!open)
+              // Ein "nicht ausgeblendet" gilt hier auch dann, wenn die ganze Seite ausgeblendet ist.
+              .accessibilityHidden(shown || searching).allowsHitTesting(!open)
             arrows
             address(wide < 340 ? 0 : 44).frame(width: max(0, wide - 88))
             Color.clear.frame(width: 88, height: 44).overlay { if ends { tools.transition(.identity) } }
               .environment(\.padMenu, open ? padMenu?.quiet : padMenu)
-              .accessibilityHidden(open).allowsHitTesting(!open)
+              .accessibilityHidden(shown || searching).allowsHitTesting(!open)
           }
           .mask(alignment: .topLeading) { reach(rest.panel, bar) }
           .offset(x: left - 44, y: 3)
