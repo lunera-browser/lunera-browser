@@ -175,7 +175,10 @@ final class Tab: NSObject, ObservableObject, Identifiable {
       DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { self?.level() }
     })
     let shut = NotificationCenter.default.publisher(for: UIResponder.keyboardDidHideNotification).receive(on: DispatchQueue.main)
-    watchers.append(shut.sink { [weak self] _ in DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { self?.level() } })
+    watchers.append(shut.sink { [weak self] _ in
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { self?.level() }
+      self?.crown?.touched()
+    })
     return w
   }
 

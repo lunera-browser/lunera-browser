@@ -839,7 +839,8 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
     const raise = () => { lifts.forEach(clearTimeout); lifts = [350, 900, 1500, 2300, 3200, 4100].map(t => setTimeout(lift, t)); };
     document.addEventListener('focusin', () => { turn++; chosen = Date.now(); tall = innerHeight; start = begin(); raise(); }, true);
     document.addEventListener('input', raise, true);
-    if (window.visualViewport) visualViewport.addEventListener('resize', raise);
+    // Geht die Tastatur zu, meldet WebKit das oft nur hier. Ohne neue Pruefung bliebe der Rand, wie er mit Tastatur war.
+    if (window.visualViewport) visualViewport.addEventListener('resize', () => { raise(); ride(); });
     addEventListener('pageshow', e => { if (e.persisted) { key = ''; said = null; zone = 0; ride(); } });
     document.addEventListener('visibilitychange', ride);
     ride();
