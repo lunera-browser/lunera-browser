@@ -1371,6 +1371,12 @@ final class AppTests: XCTestCase {
     chat("dark", pad: true)
   }
 
+  // Auf langsamen Macs kennt eine Seite den Abstand zur Leiste erst nach Sekunden.
+  private func above(_ e: XCUIElement) {
+    let begin = Date()
+    while need(e).frame.maxY > need(app.buttons["adressfeld"]).frame.minY - 5, Date().timeIntervalSince(begin) < 12 { Thread.sleep(forTimeInterval: 0.5) }
+  }
+
   // Festes Eingabefeld unten: ganz ueber der Leiste, bedienbar, ohne Kante darunter. Tastatur auf und zu, hoch und quer.
   private func eingabe(_ look: String, pad: Bool, path: String = "/eingabe", full: Bool = false) {
     let tag = "\(pad ? "pad-" : "")\(path.dropFirst())-\(look)"
@@ -1383,6 +1389,7 @@ final class AppTests: XCTestCase {
     let input = app.webViews.textFields.firstMatch
     var typed = ""
     func smooth(_ what: String) {
+      if path.hasPrefix("/cover") { above(input) }
       let points = rim()
       var c = colours(points)
       let begin = Date()
@@ -1486,6 +1493,7 @@ final class AppTests: XCTestCase {
       type(base + path)
       need(text("Eingabeprobe"), 60)
       Thread.sleep(forTimeInterval: 4)
+      above(app.webViews.textFields.firstMatch)
       let input = need(app.webViews.textFields.firstMatch).frame, bar = need(app.buttons["adressfeld"]).frame
       print("Ladezeit: \(path), Feld \(input), Leiste \(bar)")
       shot("\(UIDevice.current.userInterfaceIdiom == .pad ? "pad-" : "")\(path.dropFirst())")

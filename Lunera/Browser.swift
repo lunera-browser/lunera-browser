@@ -760,7 +760,8 @@ final class PageWatcher: NSObject, WKScriptMessageHandler {
       if (!bad) bad = now;
       // Vorher ist kein Urteil moeglich. Kommt der Abstand gar nicht an, gilt es trotzdem.
       if (!there) {
-        there = reached();
+        // Verkleinert gezeigte Seiten haben immer eine andere Hoehe, dort lohnt kein Warten.
+        there = (window.visualViewport && visualViewport.scale < 0.99) || reached();
         if (!there && now - told < 8000) { until = Math.max(until, now + 300); return; }
         there = true;
         bad = now;

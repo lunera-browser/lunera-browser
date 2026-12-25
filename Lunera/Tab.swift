@@ -81,7 +81,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
   // Einmal je Feld zurueckgenommen, weil die Seite sich nach dem Schieben selbst umgestellt hat.
   private var undone: (turn: Int, at: Date)?
   // Haengt das Feld am Fenster, geht die Seite nach der Tastatur dorthin zurueck, wo sie vor dem Schieben stand.
-  private var parked: (from: CGFloat, to: CGFloat)?
+  private var parked: (from: CGFloat, to: CGFloat, size: CGFloat)?
   // Zusaetzlicher Platz unter der Seite und der Rand, der damit gesetzt wurde.
   private var extra: CGFloat = 0
   private var padded: CGFloat?
@@ -242,9 +242,12 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     }
     lifted = Lifted(turn: turn, at: Date(), top: top, from: now, to: to)
     if pinned {
-      var from: CGFloat = now
-      if let p = parked, abs(now - p.to) < 2 { from = p.from }
-      parked = (from: from, to: to)
+      var from: CGFloat = now, size: CGFloat = scroll.contentSize.height
+      if let p = parked, abs(now - p.to) < 2 {
+        from = p.from
+        size = p.size
+      }
+      parked = (from: from, to: to, size: size)
     } else {
       parked = nil
     }
@@ -263,7 +266,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
 
   // Nur wenn die Seite noch dort steht, wohin sie geschoben wurde, oder WebKit sie seitdem ans Ende gerueckt hat.
   private func origin() -> CGFloat? {
-    guard let p = parked, let scroll = view?.scrollView, !scroll.isZooming else { return nil }
+    // Ist die Seite gewachsen, steht unten Neues, etwa die eben gesendete Nachricht.
+    guard let p = parked, let scroll = view?.scrollView, !scroll.isZooming, scroll.contentSize.height <= p.size + 1 else { return nil }
     let now: CGFloat = scroll.contentOffset.y
     let end: CGFloat = scroll.contentSize.height + scroll.adjustedContentInset.bottom - scroll.bounds.height
     return abs(now - p.to) < 2 || (now < p.to && abs(now - end) < 2) ? p.from : nil
