@@ -53,6 +53,18 @@ final class CoreTests: XCTestCase {
     for bad in ["rgba(0, 0, 0, 0)", "", "rgb(1, 2)", "rgb(1, 2, 999)", "color(srgb 0 0 0)"] { XCTAssertNil(Crown.parse(bad)) }
   }
 
+  // Ein Bild von vor dem Farbwechsel setzt den Rand nicht zurueck, ein spaeteres schon.
+  func testCrownStale() {
+    let white = Crown.parse("rgb(255, 255, 255)"), dark = Crown.parse("rgb(17, 17, 17)"), sand = Crown.parse("rgb(242, 223, 184)")
+    XCTAssertTrue(Crown.stale(white, former: white, said: dark, after: 0.05))
+    XCTAssertTrue(Crown.stale(white, former: white, said: dark, after: 0.4))
+    XCTAssertFalse(Crown.stale(white, former: white, said: dark, after: 1), "Falsche Meldung bleibt stehen")
+    XCTAssertFalse(Crown.stale(dark, former: white, said: dark, after: 0.05))
+    XCTAssertFalse(Crown.stale(sand, former: white, said: dark, after: 0.05), "Dritte Farbe kommt aus der Seite")
+    XCTAssertFalse(Crown.stale(white, former: nil, said: dark, after: 0.05))
+    XCTAssertFalse(Crown.stale(nil, former: white, said: dark, after: 0.05))
+  }
+
   func testEngines() {
     defer { Address.engine = .duckduckgo }
     for e in Engine.allCases {

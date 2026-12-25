@@ -35,6 +35,8 @@ final class Crown {
   private var trusted = false
   // Zaehlt sofort gesetzte Farben. Ein vorher bestelltes Bild darf sie nicht zuruecksetzen.
   private var order = 0
+  // Farbe vor der letzten sofort gesetzten, und wann das war.
+  private var former: (color: UIColor?, at: Date)?
   // Die Farbe stammt noch von der Website davor.
   private var borrowed = false
   // Der Grund unter der Seite hat eine andere Farbe bekommen.
@@ -109,6 +111,7 @@ final class Crown {
     }
     said = nil
     trusted = false
+    former = nil
     host = url?.host
     look()
   }
@@ -140,6 +143,7 @@ final class Crown {
     said = css.flatMap(Crown.parse)
     if trusted, let color = said, end != nil, !Crown.near(color, foot.backgroundColor) {
       order += 1
+      former = (foot.backgroundColor, Date())
       foot.backgroundColor = color
       painted()
     }
@@ -153,6 +157,12 @@ final class Crown {
         self.sampleFoot()
       }
     }
+  }
+
+  // Nach einer Meldung kann ein Bild noch die Seite davor zeigen. Es darf die neue Farbe nicht zuruecksetzen.
+  // Erst das letzte Bild nach einer Sekunde entscheidet, falls die Meldung falsch war.
+  nonisolated static func stale(_ seen: UIColor?, former: UIColor?, said: UIColor?, after: TimeInterval) -> Bool {
+    after < 0.8 && near(seen, former) && !near(seen, said)
   }
 
   nonisolated static func near(_ a: UIColor?, _ b: UIColor?) -> Bool {
@@ -217,11 +227,17 @@ final class Crown {
     let c = WKSnapshotConfiguration()
     c.rect = CGRect(x: 0, y: y - 3, width: w.bounds.width, height: 1)
     c.afterScreenUpdates = false
-    let mine = round, turn = order
+    let mine = round, turn = order, now = Date()
     w.takeSnapshot(with: c) { [weak self] image, _ in
       MainActor.assumeIsolated {
         guard let self, self.round == mine, self.order == turn, self.end != nil, let image = image?.cgImage else { return }
         let color: UIColor? = Crown.color(Crown.pixels(image)) ?? self.web?.underPageBackgroundColor
+        if let f = self.former, Crown.stale(color, former: f.color, said: self.said, after: now.timeIntervalSince(f.at)) {
+          #if DEBUG
+          Demo.note("Rand, altes Bild verworfen nach \(Int(now.timeIntervalSince(f.at) * 1000)) ms")
+          #endif
+          return
+        }
         self.trusted = self.said != nil && Crown.near(self.said, color)
         self.borrowed = false
         guard color != self.foot.backgroundColor else { return }

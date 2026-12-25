@@ -1334,7 +1334,8 @@ final class AppTests: XCTestCase {
   // Seiten, die genau in den freien Platz passen: Neben und hinter der Leiste geht ihre Farbe weiter, auch waehrend sie sich aendert.
   private func chat(_ look: String, pad: Bool) {
     for path in ["/chat", "/chat-vh"] {
-      start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner", "LUNERA_LOOK": look])
+      let way = "/tmp/lunera-rand-\(UUID().uuidString).txt"
+      start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner", "LUNERA_LOOK": look, "LUNERA_LIFT": way])
       type(base + path)
       let points = rim()
       let bar = need(app.buttons["adressfeld"]).frame.minY - 18
@@ -1355,6 +1356,9 @@ final class AppTests: XCTestCase {
       }
       print("Ladezeit: Chat \(path) \(look), \(seen) Bilder, Farben \(tints.sorted()), verschieden \(off.count)")
       for o in off { print("Ladezeit: " + o) }
+      let old = ((try? String(contentsOfFile: way, encoding: .utf8)) ?? "").split(separator: "\n").filter { $0.hasPrefix("Rand") }
+      print("Ladezeit: Rand, \(old.count) alte Bilder verworfen")
+      for l in old.prefix(12) { print("Ladezeit: " + l) }
       shot("\(pad ? "pad-" : "")\(path.dropFirst())-\(look)")
       // vh meint in WebKit die ganze Flaeche samt Leiste, wie in jedem Browser mit schwebender Leiste.
       if path == "/chat" { XCTAssertLessThanOrEqual(need(text("Fuss des Chats")).frame.maxY, bar, "Fuss der Seite liegt hinter der Leiste, \(path)") }
