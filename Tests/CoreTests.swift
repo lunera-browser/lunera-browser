@@ -1,3 +1,4 @@
+import struct SwiftUI.Binding
 import WebKit
 import XCTest
 @testable import Lunera
@@ -1272,6 +1273,27 @@ final class CoreTests: XCTestCase {
         }
       }
     }
+  }
+
+  // Tippen, bevor die alte Adresse markiert ist, ersetzt sie trotzdem ganz. Danach und mitten im Text nicht mehr.
+  func testAddressReplaced() {
+    var seen = ""
+    let input = AddressInput(text: Binding(get: { seen }, set: { seen = $0 }), prompt: "", palette: .privat, cancel: {}, submit: {})
+    let c = AddressInput.Coordinator(input), f = AddressInput.Field()
+    f.addTarget(c, action: #selector(AddressInput.Coordinator.changed(_:)), for: .editingChanged)
+    for (range, typed, asked, left) in [
+      (NSRange(location: 9, length: 0), "w", false, "w"), (NSRange(location: 8, length: 1), "", false, ""),
+      (NSRange(location: 3, length: 0), "w", true, "lunera.lu"),
+    ] {
+      f.text = "lunera.lu"
+      seen = "lunera.lu"
+      f.fresh = true
+      XCTAssertEqual(c.textField(f, shouldChangeCharactersIn: range, replacementString: typed), asked)
+      XCTAssertEqual(f.text, left)
+      XCTAssertEqual(seen, left)
+      XCTAssertFalse(f.fresh)
+    }
+    XCTAssertTrue(c.textField(f, shouldChangeCharactersIn: NSRange(location: 9, length: 0), replacementString: "w"))
   }
 
   func testDownloadNames() throws {

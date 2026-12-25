@@ -330,7 +330,9 @@ struct AddressInput: UIViewRepresentable {
 
   final class Field: UITextField {
     var cancel: () -> Void = {}
-    private var started = false
+    private var started = false, expected = false
+    // Die alte Adresse steht noch da und wird markiert, sobald die Tastatur steht. Frueher wuerde es solange alles anhalten.
+    var fresh = false
 
     // Das Feld bekommt Esc zuerst und gibt es sonst nicht weiter. Bei einer Eingabe mit Umschrift bricht Esc nur diese ab.
     override var keyCommands: [UIKeyCommand]? {
@@ -358,11 +360,32 @@ struct AddressInput: UIViewRepresentable {
       started = true
       DispatchQueue.main.async { [weak self] in
         guard let self else { return }
+        self.fresh = self.hasText
+        if self.fresh {
+          let center = NotificationCenter.default
+          center.addObserver(self, selector: #selector(self.coming), name: UIResponder.keyboardWillShowNotification, object: nil)
+          center.addObserver(self, selector: #selector(self.mark), name: UIResponder.keyboardDidShowNotification, object: nil)
+          // Mit echter Tastatur oder wenn sie schon steht, kommt keine Meldung.
+          DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
+            if let self, !self.expected { self.mark() }
+          }
+        }
         self.becomeFirstResponder()
-        // Markieren wartet auf die Tastatur und haelt solange alles an.
-        if self.hasText { self.selectAll(nil) }
       }
     }
+
+    @objc private func coming() { expected = true }
+
+    @objc private func mark() {
+      guard fresh else { return }
+      fresh = false
+      guard isFirstResponder, markedTextRange == nil, let at = selectedTextRange, at.isEmpty,
+        compare(at.end, to: endOfDocument) == .orderedSame else { return }
+      selectAll(nil)
+    }
+
+    // Wer schon tippt, bevor markiert ist, ersetzt trotzdem die ganze Adresse.
+    static func replaces(_ range: NSRange, in text: String) -> Bool { NSMaxRange(range) == (text as NSString).length }
   }
 
   @MainActor
@@ -370,6 +393,14 @@ struct AddressInput: UIViewRepresentable {
     var parent: AddressInput
     init(_ p: AddressInput) { parent = p }
     @objc func changed(_ f: UITextField) { parent.text = f.text ?? "" }
+    func textField(_ f: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+      guard let field = f as? Field, field.fresh else { return true }
+      field.fresh = false
+      guard Field.replaces(range, in: f.text ?? "") else { return true }
+      f.text = string
+      f.sendActions(for: .editingChanged)
+      return false
+    }
     func textFieldShouldReturn(_ f: UITextField) -> Bool {
       parent.text = f.text ?? ""
       parent.submit()
