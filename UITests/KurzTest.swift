@@ -246,6 +246,24 @@ final class KurzTest: XCTestCase {
     e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
   }
 
+  // Hochkant gibt es den Knopf zweimal: in der Liste und verdeckt darunter in der Leiste oben. Ein Finger auf den
+  // verdeckten trifft den Verlauf in der Liste.
+  private func inList(_ id: String, _ seconds: TimeInterval = 20) throws -> XCUIElement {
+    let end = Date().addingTimeInterval(seconds)
+    repeat {
+      let all = app.buttons.matching(identifier: id).allElementsBoundByIndex.filter { $0.exists }
+      if let e = all.first(where: { $0.frame.midX < 100 && $0.isHittable }) {
+        mark("\(id): " + all.map { "\($0.frame)" }.joined(separator: " "))
+        return e
+      }
+      Thread.sleep(forTimeInterval: 0.5)
+    } while Date() < end
+    for e in app.buttons.matching(identifier: id).allElementsBoundByIndex where e.exists { mark("\(id) nur bei \(e.frame)") }
+    shot("fehler-liste-" + id)
+    XCTFail("\(id) fehlt in der Liste")
+    throw Missing()
+  }
+
   // Pflicht: Auswahl in den Einstellungen, hell und dunkel. Ob die Farben stimmen, misst testAuswahl in AppTests.
   func testSechsAuswahl() throws {
     let pad = UIDevice.current.userInterfaceIdiom == .pad
@@ -254,10 +272,14 @@ final class KurzTest: XCTestCase {
     for (look, tag) in [("light", "hell"), ("dark", "dunkel")] {
       start(["LUNERA_LOOK": look, "LUNERA_TINT": "kobalt", "LUNERA_BAR": "curve", "LUNERA_PAD": "side", "LUNERA_COUNT": "3"])
       try need(app.buttons["tabs"]).tap()
+      // Hochkant liegt die Liste auf dem iPad ueber der Seite, der Knopf darin schiebt sie wieder weg.
+      let shut = try pad ? inList("seitenleiste") : need(app.buttons["schliessen"].firstMatch)
       shot("auswahl-tabs-" + tag)
-      // Hochkant liegt die Liste auf dem iPad ueber der Seite, derselbe Knopf schiebt sie wieder weg.
-      finger(try need(app.buttons[pad ? "seitenleiste" : "schliessen"].firstMatch))
-      if pad { try need(app.buttons["tabs"]) }
+      finger(shut)
+      if pad {
+        try need(app.buttons["tabs"])
+        shot("auswahl-zu-" + tag)
+      }
       finger(try need(app.buttons["menue"].firstMatch))
       if !button("Einstellungen").waitForExistence(timeout: 12) {
         let knob = app.buttons["menue"].firstMatch
