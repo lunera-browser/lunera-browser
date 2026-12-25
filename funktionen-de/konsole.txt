@@ -1,0 +1,2 @@
+2 x WebExtension context not found! @ ExtensionParent.sys.mjs:1439
+1 x sendRemoveListener on closed conduit lock@lumen.browser.412316860756 @ ConduitsChild.sys.mjs:122
