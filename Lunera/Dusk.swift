@@ -166,6 +166,7 @@ final class Dusk: ObservableObject {
     let wait = max(0.05, min(pause, pause - Date().timeIntervalSince(last)))
     waiting = Task { [weak self] in
       try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
+      await Shots.shared.ready()
       guard !Task.isCancelled, let self else { return }
       self.last = Date()
       self.waiting = nil
@@ -212,7 +213,7 @@ final class Dusk: ObservableObject {
     c.snapshotWidth = NSNumber(value: Double(min(r.width, 120)))
     c.afterScreenUpdates = false
     return await withCheckedContinuation { (done: CheckedContinuation<CGImage?, Never>) in
-      w.takeSnapshot(with: c) { image, _ in done.resume(returning: image?.cgImage) }
+      Shots.shared.time { w.takeSnapshot(with: c) { image, _ in done.resume(returning: image?.cgImage) } }
     }
   }
 
