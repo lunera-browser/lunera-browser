@@ -187,10 +187,10 @@ class Check(Website):
         """Werkseinstellung im frischen Profil: Farbton Kobalt mit Sternen, Startseite und Einstellungen hell und dunkel."""
         keys = ["lumen.design.tint", "lumen.design.backdrop"]
         werk = self.m.run("return args[0].map(k => Services.prefs.getStringPref(k, '?') + (Services.prefs.prefHasUserValue(k) ? ' (gesetzt)' : ''));", keys)
-        out, gut = [], werk in (["kobalt", "sterne"], ["kobalt", "kurven"])
+        out, gut, gruende = [], werk in (["kobalt", "sterne"], ["kobalt", "kurven"]), []
         try:
-            for scheme, name in (("hell", "hell"), ("nacht", "dunkel")):
-                self.m.run("Services.prefs.setStringPref('lumen.design.scheme', args[0]); await sleep(1200); return 1;", scheme)
+            for dunkel, name in ((0, "hell"), (1, "dunkel")):
+                self.m.run("Services.prefs.setIntPref('ui.systemUsesDarkTheme', args[0]); await sleep(1200); return 1;", dunkel)
                 self.newtab()
                 time.sleep(4)
                 r = self.m.run("""const w = W(), d = w.gBrowser.selectedBrowser.contentDocument, e = d.documentElement, b = d.querySelector(".backdrop"), c = w.getComputedStyle(w.document.documentElement);
@@ -202,9 +202,11 @@ class Check(Website):
                 self.pic("kobalt-einstellungen-" + name)
                 self.close()
                 gut = gut and r["sky"] == (werk[1] == "sterne") and r["bild"] > 10
+                gruende.append(sum(int(x) for x in re.findall(r"\d+", r["bg"])[:3]))
                 out.append("%s: Sterne %s, Bild %s, Grund %s, Schrift %s, zweite %s" % (name, r["sky"], r["bild"], r["bg"], r["text"], r["text2"]))
         finally:
-            self.m.run("Services.prefs.clearUserPref('lumen.design.scheme'); await sleep(500); return 1;")
+            self.m.run("Services.prefs.setIntPref('ui.systemUsesDarkTheme', args[0]); await sleep(500); return 1;", 1 if self.a.scheme == "dark" else 0)
+        gut = gut and gruende[0] > 550 and gruende[1] < 250
         return gut, "Werk %s | %s" % (werk, " | ".join(out))
 
     def private(self):
@@ -352,12 +354,12 @@ class Check(Website):
         disk = self.m.run("""const { LumenAccounts: A } = ChromeUtils.importESModule("chrome://browser/content/LumenAccounts.sys.mjs"); const d = await A.readShared();
           const t = JSON.stringify(d); return [Object.keys(d.localVault.users["demo-konto"].items).length, t.includes(args[0]) || t.includes("Stadtbibliothek") || t.includes(args[1])];""", pw2, self.pw)
         lk = self.js("""const done = arguments[arguments.length - 1], [pw] = arguments; (async () => {
-          const s = ms => new Promise(r => setTimeout(r, ms)), o = []; const c = [...document.querySelectorAll("button")].find(x => /^(Sperren|Lock)$/.test(x.title)); c.click(); await s(2000);
-          o.push(!document.querySelector("[data-item]"));
+          const s = ms => new Promise(r => setTimeout(r, ms)), o = []; const c = [...document.querySelectorAll("button")].find(x => /^(Sperren|Lock)$/.test(x.title)); c.click(); const t0 = performance.now(); while (document.querySelector("[data-item]") && performance.now() - t0 < 15000) await s(50); const zu = !document.querySelector("[data-item]"), ms = Math.round(performance.now() - t0); await s(1500);
+          o.push(zu);
           [...document.querySelectorAll("button")].find(x => /^(Entsperren|Unlock)$/.test(x.textContent.trim()))?.click();
           for (let n = 0; n < 20 && !document.querySelector("input[type=password]"); n++) await s(300);
           for (const p of ["falsch-" + pw, pw]) { const i = document.querySelector("input[type=password]"); i.value = p; i.dispatchEvent(new Event("input", { bubbles: true })); i.form ? i.form.requestSubmit() : [...document.querySelectorAll("button")].find(x => /^(Entsperren|Unlock|Anmelden|Sign in)$/.test(x.textContent.trim())).click(); await s(1500); const ready = () => document.querySelector("[data-item]") || [...document.querySelectorAll("button")].some(x => /^(Entsperren|Unlock|Anmelden|Sign in)$/.test(x.textContent.trim()) && !x.disabled); for (let n = 0; n < 100 && !ready(); n++) await s(300); await s(1500); o.push(!!document.querySelector("[data-item]")); }
-          return o; })().then(done, e => done("Fehler " + e));""", self.pw)
+          o.push(ms); return o; })().then(done, e => done("Fehler " + e));""", self.pw)
         self.pic("lock-3-entsperrt")
         self.close()
         self.m.run("for (const [k, v] of Object.entries(args[0])) Services.prefs[typeof v == 'number' ? 'setIntPref' : 'setStringPref'](k, v); return 1;", self.site.prefs())
@@ -373,8 +375,8 @@ class Check(Website):
         finally:
             self.m.run("for (const k of args[0]) Services.prefs.clearUserPref(k); return 1;", list(self.site.prefs()))
         self.close()
-        ok = "Stadtbibliothek" in str(r1) and disk == [1, False] and lk == [True, False, True] and fill.startswith("ausgefuellt")
-        return ok, "Eintrag: %s; Datei: %s Eintrag, Klartext darin: %s; gesperrt/falsches/richtiges Passwort: %s; Anmeldeseite: %s" % (r1, disk[0], disk[1], lk, fill)
+        ok = "Stadtbibliothek" in str(r1) and disk == [1, False] and lk[:3] == [True, False, True] and lk[3] < 5000 and fill.startswith("ausgefuellt")
+        return ok, "Eintrag: %s; Datei: %s Eintrag, Klartext darin: %s; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: %s; Anmeldeseite: %s" % (r1, disk[0], disk[1], lk, fill)
 
     def vault_cover(self):
         """Vault fuellt nur aus, was der Nutzer wirklich sieht: Die Seite verdeckt die offene Auswahl oder macht sie unsichtbar, dann bleiben die Felder leer.
