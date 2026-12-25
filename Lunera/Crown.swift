@@ -37,7 +37,7 @@ final class Crown {
   private var measured = false
   // Zaehlt sofort gesetzte Farben. Ein vorher bestelltes Bild darf sie nicht zuruecksetzen.
   private var order = 0
-  // Farbe vor der letzten sofort gesetzten, und wann das war.
+  // Farbe am Rand vor der letzten Meldung, und wann die kam.
   private var former: (color: UIColor?, at: Date)?
   // Die Farbe stammt noch von der Website davor.
   private var borrowed = false
@@ -145,9 +145,10 @@ final class Crown {
       reach()
     }
     said = css.flatMap(Crown.parse)
+    // Auch ohne bestaetigte Farbe zeigt das erste Bild nach einer Meldung oft noch die Seite davor.
+    if let color = said, end != nil, !Crown.near(color, foot.backgroundColor) { former = (foot.backgroundColor, Date()) }
     if trusted || (!measured && Shots.shared.waits), let color = said, end != nil, !Crown.near(color, foot.backgroundColor) {
       order += 1
-      former = (foot.backgroundColor, Date())
       foot.backgroundColor = color
       painted()
     }
