@@ -52,6 +52,7 @@ enum Demo {
       seed(store, count, spaces: Int(env["LUNERA_SPACES"] ?? "0") ?? 0, links: Int(env["LUNERA_LINKS"] ?? "8") ?? 8)
     }
     if let l = env["LUNERA_DANGER"] { app.browser.safety.seed(l.split(separator: ",").map(String.init)) }
+    if env["LUNERA_TAKT"] != nil { pulse(app.browser) }
     if let v = env["LUNERA_NEWS"] {
       News.stay = 90
       app.browser.news.take(v)
@@ -69,6 +70,54 @@ enum Demo {
           return w.addGestureRecognizer(spy)
         }
         try? await Task.sleep(nanoseconds: 250_000_000)
+      }
+    }
+  }
+
+  // Trennt, wer nach dem Antippen haengt. "Rechner": Auch ein leerer Faden wacht zu spaet auf. "Hauptfaden": Nur die App ist belegt.
+  // "Seite": Der Prozess der Seite antwortet nicht. Dazu steht jeder Wechsel von Feld, Hoehe und Tastatur im Protokoll.
+  private static func pulse(_ browser: Browser) {
+    Thread.detachNewThread {
+      func now() -> Double { ProcessInfo.processInfo.systemUptime }
+      while true {
+        let done = DispatchSemaphore(value: 0), from = now()
+        var late = 0.0
+        DispatchQueue.main.async { done.signal() }
+        while true {
+          let a = now()
+          if done.wait(timeout: .now() + 0.25) == .success { break }
+          late += max(0, now() - a - 0.25)
+        }
+        let held = now() - from
+        if held > 1 { Marks.add(String(format: "Hauptfaden %.1f s belegt, davon Rechner %.1f s", held, late)) }
+        let a = now()
+        Thread.sleep(forTimeInterval: 0.25)
+        let over = now() - a - 0.25
+        if over > 0.7 { Marks.add(String(format: "Rechner %.1f s", over)) }
+      }
+    }
+    let names: [(Notification.Name, String)] = [
+      (UIResponder.keyboardWillShowNotification, "kommt"), (UIResponder.keyboardDidShowNotification, "da"),
+      (UIResponder.keyboardWillHideNotification, "geht"), (UIResponder.keyboardDidHideNotification, "weg"),
+    ]
+    for (name, word) in names {
+      NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { _ in Marks.add("Tastatur " + word) }
+    }
+    Task { @MainActor in
+      var last = ""
+      while true {
+        try? await Task.sleep(nanoseconds: 700_000_000)
+        guard let w = browser.current?.view else { continue }
+        let begin = Date()
+        let state: String = await withCheckedContinuation { go in
+          w.evaluateJavaScript("[document.activeElement && document.activeElement.tagName, innerHeight, Math.round(visualViewport.height), Math.round(scrollY), document.documentElement.scrollHeight].join(' ')") { r, _ in
+            go.resume(returning: r as? String ?? "keine Antwort")
+          }
+        }
+        let took = Date().timeIntervalSince(begin)
+        if took > 1 { Marks.add(String(format: "Seite %.1f s ohne Antwort", took)) }
+        if state != last { Marks.add("Seite " + state + (w.isFirstResponder ? "" : ", Ansicht ohne Fokus")) }
+        last = state
       }
     }
   }

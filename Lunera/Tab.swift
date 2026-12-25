@@ -333,7 +333,12 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     if host == covered { (view as? PageView)?.cover = false }
   }
 
-  func repainted(_ foot: String?, bare: Bool) { crown?.follow(foot, bare: bare) }
+  func repainted(_ foot: String?, bare: Bool) {
+    #if DEBUG
+    if ProcessInfo.processInfo.environment["LUNERA_TAKT"] != nil { Marks.add("Rand gemeldet \(foot ?? ""), leer \(bare)") }
+    #endif
+    crown?.follow(foot, bare: bare)
+  }
 
   // Schlafen legen, ausser es laeuft Ton, eine Aufnahme oder es steht Text in einem Feld.
   func rest() {

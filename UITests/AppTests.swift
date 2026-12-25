@@ -20,6 +20,12 @@ final class AppTests: XCTestCase {
     app.launchEnvironment = ["LUNERA_DEMO": "1", "LUNERA_LANG": "de", "LUNERA_LOOK": "light"].merging(env) { $1 }
     times = "/tmp/lunera-zeiten-\(UUID().uuidString).txt"
     app.launchEnvironment["LUNERA_ZEITEN"] = times
+    if env["LUNERA_TAKT"] != nil {
+      let path = times
+      addTeardownBlock {
+        for l in ((try? String(contentsOfFile: path, encoding: .utf8)) ?? "keine Zeitmarken").split(separator: "\n") { print("Ladezeit: Takt \(l)") }
+      }
+    }
     if let size { app.launchArguments = ["-UIPreferredContentSizeCategoryName", size] }
     app.launch()
     mark("App gestartet")
@@ -1383,7 +1389,7 @@ final class AppTests: XCTestCase {
     let ways: [(String, UIDeviceOrientation)] = [("hoch", .portrait), ("quer", .landscapeLeft)]
     addTeardownBlock { await MainActor.run { XCUIDevice.shared.orientation = .portrait } }
     let way = "/tmp/lunera-lift-\(UUID().uuidString).txt"
-    start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner", "LUNERA_LOOK": look, "LUNERA_LIFT": way])
+    start(["LUNERA_COUNT": "2", "LUNERA_PAD": "corner", "LUNERA_LOOK": look, "LUNERA_LIFT": way, "LUNERA_TAKT": "1"])
     type(base + path)
     need(text("Eingabeprobe"), 60)
     let input = app.webViews.textFields.firstMatch
@@ -1569,7 +1575,7 @@ final class AppTests: XCTestCase {
   func testDuck() {
     let pad = UIDevice.current.userInterfaceIdiom == .pad
     if pad { XCUIDevice.shared.orientation = .landscapeLeft }
-    start(["LUNERA_LOOK": "dark", "LUNERA_PAD": "corner"])
+    start(["LUNERA_LOOK": "dark", "LUNERA_PAD": "corner", "LUNERA_TAKT": "1"])
     type("https://duck.ai")
     let points = rim()
     var off = 0

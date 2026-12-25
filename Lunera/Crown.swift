@@ -225,6 +225,13 @@ final class Crown {
         self.trusted = self.said != nil && Crown.near(self.said, color)
         self.borrowed = false
         guard color != self.foot.backgroundColor else { return }
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["LUNERA_TAKT"] != nil {
+          var white: CGFloat = 0
+          color?.getWhite(&white, alpha: nil)
+          Marks.add("Rand aus \(Crown.color(Crown.pixels(image)) == nil ? "leerem Bild" : "Bild"), Helligkeit \(Int(white * 100))")
+        }
+        #endif
         self.foot.backgroundColor = color
         self.painted()
       }
