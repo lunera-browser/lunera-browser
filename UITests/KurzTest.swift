@@ -240,6 +240,12 @@ final class KurzTest: XCTestCase {
     shot("adresse-druckfenster")
   }
 
+  // Wie ein echter Finger: auf die Mitte des Knopfs, gleich was iOS fuer die Bedienungshilfen darueber meldet.
+  private func finger(_ e: XCUIElement) {
+    mark("Finger auf \(e.identifier)")
+    e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+  }
+
   // Pflicht: Auswahl in den Einstellungen, hell und dunkel. Ob die Farben stimmen, misst testAuswahl in AppTests.
   func testSechsAuswahl() throws {
     let pad = UIDevice.current.userInterfaceIdiom == .pad
@@ -250,12 +256,12 @@ final class KurzTest: XCTestCase {
       try need(app.buttons["tabs"]).tap()
       shot("auswahl-tabs-" + tag)
       // Hochkant liegt die Liste auf dem iPad ueber der Seite, derselbe Knopf schiebt sie wieder weg.
-      try need(app.buttons[pad ? "seitenleiste" : "schliessen"].firstMatch).tap()
+      finger(try need(app.buttons[pad ? "seitenleiste" : "schliessen"].firstMatch))
       if pad { try need(app.buttons["tabs"]) }
-      try need(app.buttons["menue"].firstMatch).tap()
+      finger(try need(app.buttons["menue"].firstMatch))
       if !button("Einstellungen").waitForExistence(timeout: 12) {
         let knob = app.buttons["menue"].firstMatch
-        for line in notes().suffix(4) { mark("Menue fehlt, \(line)") }
+        for line in notes().suffix(8) { mark("Menue fehlt, \(line)") }
         mark("Menue fehlt, Knopf \(knob.frame), bedienbar \(knob.isHittable)")
         shot("fehler-menue-" + tag)
         knob.tap()
@@ -263,6 +269,7 @@ final class KurzTest: XCTestCase {
         mark("Menue nach dem zweiten Antippen \(late ? "offen" : "zu"), \(notes().last ?? "")")
         missed.append(tag)
       }
+      for line in notes() where line.hasPrefix("Finger") || line.hasPrefix("Menue") { mark("Auswahl, \(line)") }
       try need(button("Einstellungen")).tap()
       try need(app.buttons["Automatisch"].firstMatch)
       shot("auswahl-oben-" + tag)

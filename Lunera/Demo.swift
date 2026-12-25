@@ -1,7 +1,19 @@
 #if DEBUG
 import Foundation
 import UIKit
+import UIKit.UIGestureRecognizerSubclass
 import WebKit
+
+// Schreibt fuer den Test mit, wo eine Beruehrung landet, und haelt sie nicht auf.
+final class Spy: UIGestureRecognizer {
+  override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+    if let t = touches.first {
+      let at = t.location(in: nil)
+      Demo.note("Finger \(Int(at.x)) \(Int(at.y)) auf \(t.view.map { String(describing: type(of: $0)).prefix(60) } ?? "nichts")")
+    }
+    state = .failed
+  }
+}
 
 @MainActor
 enum Demo {
@@ -31,6 +43,7 @@ enum Demo {
       if let l = env["LUNERA_COLORS"] { defaults.set(l.split(separator: ",").compactMap { Int($0, radix: 16) }, forKey: "ownColors") }
     }
     if let path = env["LUNERA_TRACE"] { trace(path) }
+    if env["LUNERA_LIFT"] != nil { watch() }
     if let n = env["LUNERA_UNDO"].flatMap(Double.init) { Browser.undoTime = n }
     let count = Int(env["LUNERA_COUNT"] ?? "0") ?? 0
     let app = AppState(defaults: defaults, directory: dir, caches: dir.appendingPathComponent("symbole"), dataStore: .nonPersistent()) { _, store in
@@ -44,6 +57,20 @@ enum Demo {
       app.browser.news.take(v)
     }
     return app
+  }
+
+  private static func watch() {
+    Task { @MainActor in
+      for _ in 0..<40 {
+        if let w = Browser.window {
+          let spy = Spy(target: nil, action: nil)
+          spy.cancelsTouchesInView = false
+          spy.delaysTouchesEnded = false
+          return w.addGestureRecognizer(spy)
+        }
+        try? await Task.sleep(nanoseconds: 250_000_000)
+      }
+    }
   }
 
   // Zum Vergleich im Test: ohne Bewegung an die Stelle springen.
