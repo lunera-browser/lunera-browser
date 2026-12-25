@@ -1,0 +1,238 @@
+{
+ "hell-rechtsklick-seite": [
+  {
+   "id": 152,
+   "layer": 101,
+   "x": 576,
+   "y": 266,
+   "w": 142,
+   "h": 259
+  }
+ ],
+ "hell-rechtsklick-tab": [
+  {
+   "id": 158,
+   "layer": 101,
+   "x": 192,
+   "y": 166,
+   "w": 237,
+   "h": 342
+  }
+ ],
+ "hell-menueleiste": [
+  {
+   "id": 164,
+   "layer": 101,
+   "x": 393,
+   "y": 31,
+   "w": 235,
+   "h": 141
+  }
+ ],
+ "hell-appmenue": [
+  {
+   "id": 170,
+   "layer": 0,
+   "x": 932,
+   "y": 64,
+   "w": 340,
+   "h": 528
+  }
+ ],
+ "hell-probe-appmenue-glas": [
+  {
+   "id": 175,
+   "layer": 0,
+   "x": 932,
+   "y": 64,
+   "w": 340,
+   "h": 528
+  }
+ ],
+ "hell-vergleich-apple": [
+  {
+   "x": 675,
+   "y": 230,
+   "w": 300,
+   "h": 300
+  }
+ ],
+ "hell-sichern": [],
+ "dunkel-rechtsklick-seite": [
+  {
+   "id": 208,
+   "layer": 101,
+   "x": 576,
+   "y": 266,
+   "w": 142,
+   "h": 259
+  }
+ ],
+ "dunkel-rechtsklick-tab": [
+  {
+   "id": 214,
+   "layer": 101,
+   "x": 192,
+   "y": 166,
+   "w": 237,
+   "h": 342
+  }
+ ],
+ "dunkel-menueleiste": [
+  {
+   "id": 220,
+   "layer": 101,
+   "x": 393,
+   "y": 31,
+   "w": 235,
+   "h": 141
+  }
+ ],
+ "dunkel-appmenue": [
+  {
+   "id": 226,
+   "layer": 0,
+   "x": 932,
+   "y": 64,
+   "w": 340,
+   "h": 528
+  }
+ ],
+ "dunkel-probe-appmenue-glas": [
+  {
+   "id": 231,
+   "layer": 0,
+   "x": 932,
+   "y": 64,
+   "w": 340,
+   "h": 528
+  }
+ ],
+ "dunkel-vergleich-apple": [
+  {
+   "x": 675,
+   "y": 230,
+   "w": 300,
+   "h": 300
+  }
+ ],
+ "dunkel-sichern": [],
+ "hell-reduziert-rechtsklick-seite": [
+  {
+   "id": 268,
+   "layer": 101,
+   "x": 576,
+   "y": 267,
+   "w": 142,
+   "h": 259
+  }
+ ],
+ "hell-reduziert-rechtsklick-tab": [
+  {
+   "id": 274,
+   "layer": 101,
+   "x": 192,
+   "y": 167,
+   "w": 237,
+   "h": 342
+  }
+ ],
+ "hell-reduziert-menueleiste": [
+  {
+   "id": 280,
+   "layer": 101,
+   "x": 393,
+   "y": 31,
+   "w": 235,
+   "h": 141
+  }
+ ],
+ "hell-reduziert-appmenue": [
+  {
+   "id": 286,
+   "layer": 0,
+   "x": 932,
+   "y": 65,
+   "w": 340,
+   "h": 528
+  }
+ ],
+ "hell-reduziert-probe-appmenue-glas": [
+  {
+   "id": 291,
+   "layer": 0,
+   "x": 932,
+   "y": 65,
+   "w": 340,
+   "h": 528
+  }
+ ],
+ "hell-reduziert-vergleich-apple": [
+  {
+   "x": 675,
+   "y": 231,
+   "w": 300,
+   "h": 300
+  }
+ ],
+ "hell-reduziert-sichern": [],
+ "dunkel-reduziert-rechtsklick-seite": [
+  {
+   "id": 316,
+   "layer": 101,
+   "x": 576,
+   "y": 267,
+   "w": 142,
+   "h": 259
+  }
+ ],
+ "dunkel-reduziert-rechtsklick-tab": [
+  {
+   "id": 322,
+   "layer": 101,
+   "x": 192,
+   "y": 167,
+   "w": 237,
+   "h": 342
+  }
+ ],
+ "dunkel-reduziert-menueleiste": [
+  {
+   "id": 328,
+   "layer": 101,
+   "x": 393,
+   "y": 31,
+   "w": 235,
+   "h": 141
+  }
+ ],
+ "dunkel-reduziert-appmenue": [
+  {
+   "id": 334,
+   "layer": 0,
+   "x": 932,
+   "y": 65,
+   "w": 340,
+   "h": 528
+  }
+ ],
+ "dunkel-reduziert-probe-appmenue-glas": [
+  {
+   "id": 339,
+   "layer": 0,
+   "x": 932,
+   "y": 65,
+   "w": 340,
+   "h": 528
+  }
+ ],
+ "dunkel-reduziert-vergleich-apple": [
+  {
+   "x": 675,
+   "y": 231,
+   "w": 300,
+   "h": 300
+  }
+ ],
+ "dunkel-reduziert-sichern": []
+}

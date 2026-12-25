@@ -1,0 +1,109 @@
+DMG geprueft: 9dd916e1069cf990fc25be07dd368bd99167b10fcdbe122725d664e779e3be5a, erwartet: 9dd916e1069cf990fc25be07dd368bd99167b10fcdbe122725d664e779e3be5a
+
+== 04:02:47 Kurzer Startauftrag ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+9dd916e1069cf990fc25be07dd368bd99167b10fcdbe122725d664e779e3be5a  /Users/runner/Downloads/Lunera-0.9.5-macos-universal.dmg
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-25 04:03:29.914 system_profiler[2404:13275] Device PreExisted [00000001000002ed] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+x86_64 arm64
+x86_64 arm64
+ok     /Applications/Lunera.app/Contents/Resources/browser/omni.ja 8 Sprachen, 32 Dateien je Sprache []
+/Applications/Lunera.app: valid on disk
+/Applications/Lunera.app: satisfies its Designated Requirement
+codesign: 0
+codesign x86_64: 0
+codesign arm64: 0
+open: 0
+Prozess: 3078
+Code Type:       X86-64
+sauber beendet
+open: 0
+Prozess: 3962
+Code Type:       X86-64
+sauber beendet
+OK     helfer gebaut 
+OK     glasvergleich gebaut 
+System: 26.7.3 x86_64 | Grafik: ['Chipset Model: Apple Paravirtualized Graphics Device', 'Metal Support: Metal 2']
+Transparenz reduzieren am Anfang: true
+
+Transparenz reduzieren jetzt: false
+OK     hell-rechtsklick-seite: Fenster da [{'id': 152, 'layer': 101, 'x': 576, 'y': 266, 'w': 142, 'h': 259}]
+OK     hell-rechtsklick-tab: Fenster da [{'id': 158, 'layer': 101, 'x': 192, 'y': 166, 'w': 237, 'h': 342}]
+OK     hell-menueleiste: Fenster da [{'id': 164, 'layer': 101, 'x': 393, 'y': 31, 'w': 235, 'h': 141}]
+OK     hell-appmenue offen open
+       {'material': 'auto', 'flaeche': 'color(srgb 0.945098 0.968628 1 / 0.6)', 'ecke': '12px', 'text': 'rgb(0, 0, 0)', 'innen': [], 'tastenkuerzel': 'rgb(11, 31, 85)'}
+OK     hell-appmenue: Fenster da [{'id': 170, 'layer': 0, 'x': 932, 'y': 64, 'w': 340, 'h': 528}]
+OK     Probe an 
+       {'material': 'auto', 'flaeche': 'color(srgb 0.945098 0.968628 1 / 0.6)', 'ecke': '12px', 'text': 'rgb(0, 0, 0)', 'innen': [], 'tastenkuerzel': 'rgb(11, 31, 85)'}
+OK     hell-Probe: keine zweite Flaeche im Menue []
+OK     hell-probe-appmenue-glas: Fenster da [{'id': 175, 'layer': 0, 'x': 932, 'y': 64, 'w': 340, 'h': 528}]
+OK     Probe aus 
+OK     hell-vergleich-apple: Fenster da [{'x': 675, 'y': 230, 'w': 300, 'h': 300}]
+       Vergleich: Glas
+       Dock: 63:139: execution error: System Events got an error: Can’t get list 1 of process "Dock". Invalid index. (-1719)
+FEHLER hell-sichern: Fenster da []
+       Stapel: {'ISIconManager': 5, 'NSSavePanel': 5, 'NSOpenPanel': 0, 'nsFilePicker': 0, 'mach_msg': 17}
+OK     dunkel-rechtsklick-seite: Fenster da [{'id': 208, 'layer': 101, 'x': 576, 'y': 266, 'w': 142, 'h': 259}]
+OK     dunkel-rechtsklick-tab: Fenster da [{'id': 214, 'layer': 101, 'x': 192, 'y': 166, 'w': 237, 'h': 342}]
+OK     dunkel-menueleiste: Fenster da [{'id': 220, 'layer': 101, 'x': 393, 'y': 31, 'w': 235, 'h': 141}]
+OK     dunkel-appmenue offen open
+       {'material': 'auto', 'flaeche': 'color(srgb 0.054902 0.137255 0.333333 / 0.6)', 'ecke': '12px', 'text': 'rgb(251, 251, 254)', 'innen': [], 'tastenkuerzel': 'rgb(242, 247, 255)'}
+OK     dunkel-appmenue: Fenster da [{'id': 226, 'layer': 0, 'x': 932, 'y': 64, 'w': 340, 'h': 528}]
+OK     Probe an 
+       {'material': 'auto', 'flaeche': 'color(srgb 0.054902 0.137255 0.333333 / 0.6)', 'ecke': '12px', 'text': 'rgb(251, 251, 254)', 'innen': [], 'tastenkuerzel': 'rgb(242, 247, 255)'}
+OK     dunkel-Probe: keine zweite Flaeche im Menue []
+OK     dunkel-probe-appmenue-glas: Fenster da [{'id': 231, 'layer': 0, 'x': 932, 'y': 64, 'w': 340, 'h': 528}]
+OK     Probe aus 
+OK     dunkel-vergleich-apple: Fenster da [{'x': 675, 'y': 230, 'w': 300, 'h': 300}]
+       Vergleich: Glas
+       Dock: 63:139: execution error: System Events got an error: Can’t get list 1 of process "Dock". Invalid index. (-1719)
+FEHLER dunkel-sichern: Fenster da []
+       Stapel: {'ISIconManager': 5, 'NSSavePanel': 5, 'NSOpenPanel': 0, 'nsFilePicker': 0, 'mach_msg': 17}
+
+Transparenz reduzieren jetzt: true
+OK     hell-reduziert-rechtsklick-seite: Fenster da [{'id': 268, 'layer': 101, 'x': 576, 'y': 267, 'w': 142, 'h': 259}]
+OK     hell-reduziert-rechtsklick-tab: Fenster da [{'id': 274, 'layer': 101, 'x': 192, 'y': 167, 'w': 237, 'h': 342}]
+OK     hell-reduziert-menueleiste: Fenster da [{'id': 280, 'layer': 101, 'x': 393, 'y': 31, 'w': 235, 'h': 141}]
+OK     hell-reduziert-appmenue offen open
+       {'material': 'none', 'flaeche': 'rgb(241, 247, 255)', 'ecke': '14px', 'text': 'rgb(0, 0, 0)', 'innen': [], 'tastenkuerzel': 'rgb(65, 86, 138)'}
+OK     hell-reduziert-appmenue: Fenster da [{'id': 286, 'layer': 0, 'x': 932, 'y': 65, 'w': 340, 'h': 528}]
+OK     Probe an 
+       {'material': 'none', 'flaeche': 'rgb(241, 247, 255)', 'ecke': '14px', 'text': 'rgb(0, 0, 0)', 'innen': [], 'tastenkuerzel': 'rgb(65, 86, 138)'}
+OK     hell-reduziert-Probe: keine zweite Flaeche im Menue []
+OK     hell-reduziert-probe-appmenue-glas: Fenster da [{'id': 291, 'layer': 0, 'x': 932, 'y': 65, 'w': 340, 'h': 528}]
+OK     Probe aus 
+OK     hell-reduziert-vergleich-apple: Fenster da [{'x': 675, 'y': 231, 'w': 300, 'h': 300}]
+       Vergleich: Glas
+FEHLER hell-reduziert-sichern: Fenster da []
+       Stapel: {'ISIconManager': 5, 'NSSavePanel': 5, 'NSOpenPanel': 0, 'nsFilePicker': 0, 'mach_msg': 17}
+OK     dunkel-reduziert-rechtsklick-seite: Fenster da [{'id': 316, 'layer': 101, 'x': 576, 'y': 267, 'w': 142, 'h': 259}]
+OK     dunkel-reduziert-rechtsklick-tab: Fenster da [{'id': 322, 'layer': 101, 'x': 192, 'y': 167, 'w': 237, 'h': 342}]
+OK     dunkel-reduziert-menueleiste: Fenster da [{'id': 328, 'layer': 101, 'x': 393, 'y': 31, 'w': 235, 'h': 141}]
+OK     dunkel-reduziert-appmenue offen open
+       {'material': 'none', 'flaeche': 'rgb(14, 35, 85)', 'ecke': '14px', 'text': 'rgb(251, 251, 254)', 'innen': [], 'tastenkuerzel': 'rgb(157, 179, 221)'}
+OK     dunkel-reduziert-appmenue: Fenster da [{'id': 334, 'layer': 0, 'x': 932, 'y': 65, 'w': 340, 'h': 528}]
+OK     Probe an 
+       {'material': 'none', 'flaeche': 'rgb(14, 35, 85)', 'ecke': '14px', 'text': 'rgb(251, 251, 254)', 'innen': [], 'tastenkuerzel': 'rgb(157, 179, 221)'}
+OK     dunkel-reduziert-Probe: keine zweite Flaeche im Menue []
+OK     dunkel-reduziert-probe-appmenue-glas: Fenster da [{'id': 339, 'layer': 0, 'x': 932, 'y': 65, 'w': 340, 'h': 528}]
+OK     Probe aus 
+OK     dunkel-reduziert-vergleich-apple: Fenster da [{'x': 675, 'y': 231, 'w': 300, 'h': 300}]
+       Vergleich: Glas
+FEHLER dunkel-reduziert-sichern: Fenster da []
+       Stapel: {'ISIconManager': 5, 'NSSavePanel': 5, 'NSOpenPanel': 0, 'nsFilePicker': 0, 'mach_msg': 17}
+Fehler: 4 ['hell-sichern: Fenster da', 'dunkel-sichern: Fenster da', 'hell-reduziert-sichern: Fenster da', 'dunkel-reduziert-sichern: Fenster da']
+Ende: 0
+Fehlerzeilen: 4
