@@ -53,6 +53,15 @@ final class CoreTests: XCTestCase {
     for bad in ["rgba(0, 0, 0, 0)", "", "rgb(1, 2)", "rgb(1, 2, 999)", "color(srgb 0 0 0)"] { XCTAssertNil(Crown.parse(bad)) }
   }
 
+  // Ein leeres Bild macht den Rand einer dunklen Seite nicht weiss.
+  func testCrownGround() {
+    let white = Crown.parse("rgb(255, 255, 255)"), dark = Crown.parse("rgb(17, 17, 17)")
+    XCTAssertTrue(Crown.near(Crown.ground(nil, said: dark, under: white), dark))
+    XCTAssertTrue(Crown.near(Crown.ground(white, said: dark, under: dark), white), "Das Bild geht vor")
+    XCTAssertTrue(Crown.near(Crown.ground(nil, said: nil, under: white), white))
+    XCTAssertNil(Crown.ground(nil, said: nil, under: nil))
+  }
+
   func testEngines() {
     defer { Address.engine = .duckduckgo }
     for e in Engine.allCases {

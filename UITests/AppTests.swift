@@ -1435,6 +1435,8 @@ final class AppTests: XCTestCase {
       // Absenden schliesst die Tastatur. Erst danach ist der Knopf oben sicher zu sehen.
       input.typeText("\n")
       _ = app.keyboards.firstMatch.waitForNonExistence(timeout: 5)
+      // Schon vor dem Farbwechsel, der den Rand neu setzt.
+      smooth(name + ", Tastatur zu")
       need(app.webViews.buttons["Farbe wechseln"]).tap()
       smooth(name + ", Tastatur zu, Farbe gewechselt")
       shot(tag + "-" + name + "-danach")

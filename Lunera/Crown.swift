@@ -155,6 +155,9 @@ final class Crown {
     }
   }
 
+  // Haengt eine Seite, kommt ein leeres Bild. Dann gilt, was sie zuletzt gemeldet hat, und erst danach ihr Grund, der oft weiss ist.
+  nonisolated static func ground(_ seen: UIColor?, said: UIColor?, under: UIColor?) -> UIColor? { seen ?? said ?? under }
+
   nonisolated static func near(_ a: UIColor?, _ b: UIColor?) -> Bool {
     func parts(_ c: UIColor?) -> [CGFloat]? {
       var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
@@ -221,15 +224,16 @@ final class Crown {
     w.takeSnapshot(with: c) { [weak self] image, _ in
       MainActor.assumeIsolated {
         guard let self, self.round == mine, self.order == turn, self.end != nil, let image = image?.cgImage else { return }
-        let color: UIColor? = Crown.color(Crown.pixels(image)) ?? self.web?.underPageBackgroundColor
-        self.trusted = self.said != nil && Crown.near(self.said, color)
+        let seen: UIColor? = Crown.color(Crown.pixels(image))
+        let color = Crown.ground(seen, said: self.said, under: self.web?.underPageBackgroundColor)
+        self.trusted = self.said != nil && Crown.near(self.said, seen)
         self.borrowed = false
         guard color != self.foot.backgroundColor else { return }
         #if DEBUG
         if ProcessInfo.processInfo.environment["LUNERA_TAKT"] != nil {
           var white: CGFloat = 0
           color?.getWhite(&white, alpha: nil)
-          Marks.add("Rand aus \(Crown.color(Crown.pixels(image)) == nil ? "leerem Bild" : "Bild"), Helligkeit \(Int(white * 100))")
+          Marks.add("Rand aus \(seen == nil ? "leerem Bild" : "Bild"), Helligkeit \(Int(white * 100))")
         }
         #endif
         self.foot.backgroundColor = color
