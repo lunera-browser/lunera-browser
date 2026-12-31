@@ -1,0 +1,52 @@
+DMG geprueft: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb, erwartet: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb
+Modus 800x600 Punkte, 800x600 Pixel
+Modus 960x540 Punkte, 960x540 Pixel
+Modus 1024x576 Punkte, 1024x576 Pixel
+Modus 1024x768 Punkte, 1024x768 Pixel
+Modus 1280x720 Punkte, 1280x720 Pixel
+Modus 1280x960 Punkte, 1280x960 Pixel
+Modus 1344x756 Punkte, 1344x756 Pixel
+Modus 1344x1008 Punkte, 1344x1008 Pixel
+Modus 1600x900 Punkte, 1600x900 Pixel
+Modus 1600x1200 Punkte, 1600x1200 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 640x480 Punkte, 640x480 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 2
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+
+== 22:51:14 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+arm64
+Apple M1 (Virtual)
+
+== 22:51:14 Datei ==
+-rw-r--r--  1 runner  staff  151698266 Dec 31 22:50 /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb  /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+verified   CRC32 $8E6BE170
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27942147544138346
+Format: ULMO
+
+== 22:51:27 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 22:51:46 Funktionen en ==
+      Wache 1: Last 27.701171875
+ok   Download-Feld                      {'fertig': True, 'fehler': '', 'feld': True, 'nochOffen': True, 'laengstesBild': 23, 'symbole': ['chrome://global/skin/icons/lunera-file.svg']} | {'fertig': True, 'fehler': '', 'feld': True, 'nochOffen': True, 'laengstesBild': 33, 'symbole': ['chrome://global/skin/icons/lunera-file.svg']} | {'fertig': True, 'fehler': '', 'feld': True, 'nochOffen': True, 'laengstesBild': 30, 'symbole': ['chrome://global/skin/icons/lunera-file.svg']} (30 s)
+ok   Download-Finder                    Meldungen an den Finder: ['START ? ?', 'START ? ?', 'START ? ?']; Dock-Modul geladen: False (0 s)
+ok   Download-Dialog                    Dialog: ['chrome://global/skin/icons/lunera-file.svg', -1] (5 s)
+ok   Verlauf, Lesezeichen, Downloads    History 4, Bookmarks 3, Downloads 4 (18 s)
+ok   Gegenprobe Dateisymbol             Rechner NICHT betroffen: Systemsymbol kam, der Durchlauf belegt die Behebung nicht (5 s)
+Punkte: 5, nicht bestanden: neu keine, alt keine
+Ende: 0
+Retired
+Gesamt: 0
+.github/lunera/verify.sh: line 154:  1261 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
