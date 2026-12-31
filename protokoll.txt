@@ -1,0 +1,28 @@
+DMG geprueft: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb, erwartet: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-31 23:34:44.270 system_profiler[11672:34193] Device PreExisted [00000001000002e0] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+OK     F37: Space mit genau einem Tab {'alt': 'smyc7cunw', 'neu': 'smyc7cvmc', 'jetzt': 'smyc7cvmc', 'sichtbar': 1, 'alle': 2}
+OK     F37: Fenster bleibt nach Cmd+W offen {'fenster': 1, 'tabs': 2, 'sichtbar': 1}
+OK     F71: Cmd+Alt+R startet nicht neu 
+GEGENPROBE Minimieren mit TextEdit: geht weg True nach 0.6 s, wieder da True nach 0.1 s
+OK     F50: Fenster ist minimiert true
+OK     F50: Rueckfrage holt das Fenster zurueck, kein zweites Fenster false
+OK     F49: Fernsteuerung haelt die Rueckfrage nicht mehr zurueck [1, 0]
+OK     F49: Download laeuft 1
+OK     F49: Fenster ist minimiert true
+OK     F49: Frage im Browserfenster, Fenster wieder da ('menu item Quit Lunera of menu Lunera of menu bar item Lunera of menu bar 1 of application process lumen', 'false')
+OK     F49: Abbrechen laesst Lunera offen 
+Fehler: 0 []
+Ende: 0
+.github/lunera/verify.sh: line 66: 11073 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
