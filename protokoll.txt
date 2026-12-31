@@ -1,0 +1,54 @@
+DMG geprueft: 0e44642bd6b6e0101880061e07ab5ccc2aca445e1c752023fde9a60cd231a1d9, erwartet: 0e44642bd6b6e0101880061e07ab5ccc2aca445e1c752023fde9a60cd231a1d9
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-31 20:10:09.223 system_profiler[1890:11397] Device PreExisted [00000001000002ec] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 20:10:22 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 20:10:22 Datei ==
+-rw-r--r--  1 runner  staff  150699381 Dec 31 20:09 /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+0e44642bd6b6e0101880061e07ab5ccc2aca445e1c752023fde9a60cd231a1d9  /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+verified   CRC32 $27053CD8
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27816041320845325
+Format: ULMO
+
+== 20:10:35 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 20:10:52 update95 mit 0.9.6 ==
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.jMxzC1qKm7/0.9.2.dmg: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.jMxzC1qKm7/0.9.4.dmg: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.jMxzC1qKm7/0.9.5.dmg: OK
+
+== 20:12:58 sofort
+MESSUNG Runde 1, Konto anlegen und sofort sperren: [Anlegen, bis gesperrt, lock() fertig, gesperrt] [3666, 26, 25, true]
+MESSUNG Runde 2, Konto, Eintrag, erstes Sperren per Klick: Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 524]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.8 s
+MESSUNG Runde 2, zweites Sperren per Klick: [86, true]
+MESSUNG Runde 3, Konto anlegen und sofort sperren: [Anlegen, bis gesperrt, lock() fertig, gesperrt] [1817, 39, 24, true]
+MESSUNG Runde 4, Konto, Eintrag, erstes Sperren per Klick: Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 66]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s
+MESSUNG Runde 4, zweites Sperren per Klick: [123, true]
+MESSUNG Runde 5, Konto anlegen und sofort sperren: [Anlegen, bis gesperrt, lock() fertig, gesperrt] [2188, 194, 174, true]
+MESSUNG Runde 6, Konto, Eintrag, erstes Sperren per Klick: Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 94]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.8 s
+MESSUNG Runde 6, zweites Sperren per Klick: [230, true]
+ERGEBNIS sofort sperren: [26, 39, 194] ms, Mitte 39, laengste 194
+ERGEBNIS sofort: bestanden, 355 s
+Ende: 0
+.github/lunera/verify.sh: line 117:  1469 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
