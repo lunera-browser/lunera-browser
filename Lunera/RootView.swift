@@ -73,6 +73,9 @@ struct RootView: View {
   }
 
   private func lift(_ on: Bool) {
+    #if DEBUG
+    Demo.note("Suche \(on ? "auf" : "zu")")
+    #endif
     if on {
       open = false
       // Noch auf dem Rueckweg: Ein neues Feld nimmt die Eingabe von vorn an.

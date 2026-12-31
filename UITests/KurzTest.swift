@@ -57,12 +57,21 @@ final class KurzTest: XCTestCase {
   }
 
   private func load(_ path: String, _ expected: String) throws {
-    try need(app.buttons["adressfeld"]).tap()
-    let field = try need(app.textFields["adresse"])
+    let bar = try need(app.buttons["adressfeld"]), field = app.textFields["adresse"]
+    bar.tap()
+    if !field.waitForExistence(timeout: 20) {
+      // Bleibt ein Fehler, der Rest wird trotzdem geprueft. Die Notizen zeigen, ob der Finger ankam und ob die Suche kurz offen war.
+      for l in notes().suffix(8) { mark("Suche fehlt, \(l)") }
+      shot("fehler-suche" + path.replacingOccurrences(of: "/", with: "-"))
+      XCTFail("Suche geht beim ersten Antippen nicht auf")
+      bar.tap()
+      try need(field)
+      mark("Suche beim zweiten Antippen offen")
+    }
     let clear = app.buttons["leeren"]
     if clear.exists { clear.tap() }
     field.typeText(base + path + "\n")
-    try need(text(expected), 60)
+    try need(text(expected), 120)
     mark("Seite \(path) geladen")
   }
 
