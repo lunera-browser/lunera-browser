@@ -791,7 +791,7 @@ final class CoreTests: XCTestCase {
       }
       XCTAssertGreaterThanOrEqual(p.raisedPair.dark.contrast(p.fieldPair.dark), 1.45, "Auswahl \(t)")
     }
-    let s = Palette.of(.kobalt).seamPair.light, want = RGBA(hex: 0x98B5E8)
+    let s = Palette.of(.kobalt).seamPair.light, want = RGBA(hex: 0x87A0D4)
     for (a, b) in [(s.r, want.r), (s.g, want.g), (s.b, want.b)] { XCTAssertEqual(a, b, accuracy: 0.003) }
     for size in [CGSize(width: 393, height: 852), CGSize(width: 1180, height: 820)] {
       let way = Ground.line(size)

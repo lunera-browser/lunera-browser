@@ -569,7 +569,7 @@ final class AppTests: XCTestCase {
       // Links neben der Schrift, innerhalb der Rundung.
       func side(_ e: XCUIElement) -> CGPoint { CGPoint(x: e.frame.minX + 9, y: e.frame.midY) }
       func judge(_ what: String, _ a: CGPoint, _ b: CGPoint, light bright: Bool) {
-        let night: [CGFloat] = tint == "grau" ? [0.122, 0.122, 0.122] : [0.031, 0.09, 0.235]
+        let night: [CGFloat] = tint == "grau" ? [0.122, 0.122, 0.122] : [0.059, 0.102, 0.184]
         let ink: [CGFloat] = bright ? [1, 1, 1] : night
         let c = colours([a, b])
         print("Ladezeit: Auswahl \(what)\(tag), gewaehlt \(c[0]), sonst \(c[1]), Schrift \(contrast(c[0], ink)), Abstand \(contrast(c[0], c[1]))")
