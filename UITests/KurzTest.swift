@@ -36,6 +36,8 @@ final class KurzTest: XCTestCase {
   @discardableResult
   private func need(_ e: XCUIElement, _ seconds: TimeInterval = 20, line: UInt = #line) throws -> XCUIElement {
     if e.waitForExistence(timeout: seconds) { return e }
+    // Zeigt, ob der Finger in der App ankam.
+    for l in notes().suffix(8) { mark("Zeile \(line), \(l)") }
     shot("fehler-zeile-\(line)")
     XCTFail("fehlt: \(e)", line: line)
     throw Missing()
@@ -360,7 +362,9 @@ final class KurzTest: XCTestCase {
     try load("/artikel", "grünes Licht")
     try openMenu()
     try need(button("Seite teilen")).tap()
-    Thread.sleep(forTimeInterval: 6)
+    // Den Inhalt des Blatts laedt iOS nach.
+    _ = app.descendants(matching: .any).matching(NSPredicate(format: "label IN {'Kopieren', 'Copy'}")).firstMatch.waitForExistence(timeout: 60)
+    Thread.sleep(forTimeInterval: 3)
     shot("merken-teilen")
   }
 
