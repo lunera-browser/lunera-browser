@@ -1,0 +1,90 @@
+DMG geprueft: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb, erwartet: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-31 21:39:36.037 system_profiler[50141:123212] Device PreExisted [00000001000002ef] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 21:39:43 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 21:39:43 Datei ==
+-rw-r--r--  1 runner  staff  151698266 Dec 31 21:38 /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb  /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+verified   CRC32 $8E6BE170
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27942147544138346
+Format: ULMO
+
+== 21:39:54 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+alt095.dmg: OK
+
+== 21:40:34 Erster Download, zuerst alt ==
+
+== 21:40:34 Durchgang 1: alt, Ziel eigener, Last 3
+      Wache 1: Last 5.10107421875
+Zugriffsabfrage im Systemprotokoll: 0 Zeilen
+NEIN Durchgang 1 alt/eigener: {'zeit': {'angelegt': 3.6, 'geaendert': 23.4, 'fertig': 23.6}, 'luecken': [[0, 1.8], [3.5, 19.9]], 'bild': 70, 'ziel': '/Users/runner/work/lunera-browser/lunera-browser/work-laden/1/downloads-en/pg11-images-3.epub', 'symbol': 'moz-icon:///Users/runner/work/lunera-browser/lunera-browser/work-laden/1/downloads-en/pg11-images-3.epub?size=32&state=normal'}
+
+== 21:41:38 Durchgang 2: neu, Ziel eigener, Last 14
+Zugriffsabfrage im Systemprotokoll: 0 Zeilen
+ok   Durchgang 2 neu/eigener: {'zeit': {'angelegt': 3, 'geaendert': 3, 'fertig': 3.2, 'feld': 3.7}, 'luecken': [], 'bild': 76, 'ziel': '/Users/runner/work/lunera-browser/lunera-browser/work-laden/2/downloads-en/pg11-images-3.epub', 'symbol': 'chrome://global/skin/icons/lunera-file.svg'}
+
+== 21:42:18 Durchgang 3: alt, Ziel Downloads, Last 11
+      Wache 1: Last 7.150390625
+      Wache 2: Last 6.236328125
+      Wache 3: Last 5.29150390625
+      Wache 4: Last 4.5498046875
+      Wache 5: Last 3.76904296875
+      Wache 6: Last 3.2548828125
+      Wache 7: Last 2.8896484375
+      Wache 8: Last 2.505859375
+      Wache 9: Last 2.251953125
+      Wache 10: Last 2.09912109375
+      Wache 11: Last 2.02099609375
+      Wache 12: Last 2.01416015625
+Zugriffsabfrage im Systemprotokoll: 0 Zeilen
+NEIN Durchgang 3 alt/Downloads: timed out, bleibt haengen
+
+== 21:48:33 Durchgang 4: neu, Ziel Downloads, Last 2
+Zugriffsabfrage im Systemprotokoll: 0 Zeilen
+ok   Durchgang 4 neu/Downloads: {'zeit': {'angelegt': 0.1, 'geaendert': 0.1, 'fertig': 0.2, 'feld': 0.4}, 'luecken': [], 'bild': 20, 'ziel': '/Users/runner/Downloads/pg11-images-3(1).epub', 'symbol': 'chrome://global/skin/icons/lunera-file.svg'}
+
+== 21:48:55 Durchgang 5: alt, Ziel eigener, Last 3
+      Wache 1: Last 3.3505859375
+      Wache 2: Last 2.8916015625
+      Wache 3: Last 2.79150390625
+      Wache 4: Last 2.35595703125
+      Wache 5: Last 2.20849609375
+      Wache 6: Last 2.0009765625
+      Wache 7: Last 1.77880859375
+      Wache 8: Last 2.0439453125
+      Wache 9: Last 1.89208984375
+      Wache 10: Last 1.71826171875
+      Wache 11: Last 1.6083984375
+      Wache 12: Last 1.41748046875
+Zugriffsabfrage im Systemprotokoll: 0 Zeilen
+NEIN Durchgang 5 alt/eigener: timed out, bleibt haengen
+
+== 21:55:09 Durchgang 6: neu, Ziel eigener, Last 2
+Zugriffsabfrage im Systemprotokoll: 0 Zeilen
+ok   Durchgang 6 neu/eigener: {'zeit': {'angelegt': 0.2, 'geaendert': 0.2, 'fertig': 0.2, 'feld': 0.4}, 'luecken': [], 'bild': 21, 'ziel': '/Users/runner/work/lunera-browser/lunera-browser/work-laden/6/downloads-en/pg11-images-3.epub', 'symbol': 'chrome://global/skin/icons/lunera-file.svg'}
+alt: 0 von 3 ohne Haenger
+neu: 3 von 3 ohne Haenger
+Ende: 0
+.github/lunera/verify.sh: line 141: 49222 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
