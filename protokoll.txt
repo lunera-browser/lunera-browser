@@ -1,0 +1,47 @@
+DMG geprueft: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb, erwartet: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb
+
+== 23:02:14 Rechner (Sekunde 0)
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 23:02:14 DMG laden (Sekunde 0)
+DMG geprueft: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb, erwartet: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb
+hdiutil: verify: checksum of "/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.0U88HxW6d9/neu.dmg" is VALID
+codesign x86_64: 0
+codesign arm64: 0
+Version 0.9.6
+>>> ok DMG: Pruefsumme, hdiutil verify, Kopie nach Programme, Signatur beider Teile, Version 0.9.6
+
+== 23:02:42 start (Sekunde 28)
+Start 1: Prozess da, Fenster 1 nach 6 s
+Code Type:       X86-64
+beendet nach 1 s
+Start 2: Prozess da, Fenster 1 nach 3 s
+Code Type:       X86-64
+beendet nach 1 s
+>>> ok start: zwei Starts mit Fenster als X86-64, sauber beendet
+
+== 23:03:49 laden, hoechstens 685 s (Sekunde 95)
+      Wache 1: Last 7.31494140625
+ok   Download-Feld                      {'fertig': True, 'fehler': '', 'feld': True, 'nochOffen': True, 'laengstesBild': 118, 'symbole': ['chrome://global/skin/icons/lunera-file.svg']} | {'fertig': True, 'fehler': '', 'feld': True, 'nochOffen': True, 'laengstesBild': 155, 'symbole': ['chrome://global/skin/icons/lunera-file.svg']} | {'fertig': True, 'fehler': '', 'feld': True, 'nochOffen': True, 'laengstesBild': 40, 'symbole': ['chrome://global/skin/icons/lunera-file.svg']} (28 s)
+ok   Download-Finder                    Meldungen an den Finder: ['START ? ?', 'START ? ?', 'START ? ?']; Dock-Modul geladen: False (0 s)
+ok   Download-Dialog                    Dialog: ['chrome://global/skin/icons/lunera-file.svg', -1] (5 s)
+ok   Verlauf, Lesezeichen, Downloads    History 4, Bookmarks 3, Downloads 4 (16 s)
+ok   Gegenprobe Dateisymbol             Rechner betroffen: das Systemsymbol haelt Lunera an, die Pruefungen davor liefen trotzdem durch (120 s)
+Punkte: 5, nicht bestanden: neu keine, alt keine
+Ende: 0
+>>> ok laden: 4 von 4; ok   Gegenprobe Dateisymbol             Rechner betroffen: das Systemsymbol haelt Lunera an, die Pruefungen davor liefen trotzdem durch (120 s)
+
+== 23:08:11 Ergebnis (Sekunde 357)
+ok DMG: Pruefsumme, hdiutil verify, Kopie nach Programme, Signatur beider Teile, Version 0.9.6
+ok start: zwei Starts mit Fenster als X86-64, sauber beendet
+ok laden: 4 von 4; ok   Gegenprobe Dateisymbol             Rechner betroffen: das Systemsymbol haelt Lunera an, die Pruefungen davor liefen trotzdem durch (120 s)
+Dauer: 357 s
+/Users/runner/work/lunera-browser/lunera-browser/.github/lunera/arm96.sh: line 9:  9686 Terminated: 15          /usr/bin/caffeinate -dimsu -t 900
+Ende: 0
+.github/lunera/verify.sh: line 22:  9656 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
