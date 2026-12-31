@@ -1,0 +1,30 @@
+2026-12-31 20:20:11.058 Lunera Browser GPU Helper[30959:82306] Failure on line 688 in function id scheduleApplicationNotification(LSNotificationCode, NSWorkspaceNotificationCenter *): noErr == _LSModifyNotification(notificationID, 1, &code, 0, NULL, NULL, NULL)
+2026-12-31 20:20:11.535 Lunera Browser GPU Helper[30959:82321] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-12-31 20:20:11.535 Lunera Browser GPU Helper[30959:82306] Error received in message reply handler: Connection invalid
+Crash Annotation GraphicsCriticalError: |[G0][GFX1-]: Failed GL context creation for WebRender: 0 (t=12.6957) [GFX1-]: Failed GL context creation for WebRender: 0
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true (t=18.724) [GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: Failed to connect WebRenderBridgeChild. isParent=true (t=18.724) |[1][GFX1-]: Fallback WR to SW-WR (t=18.7253) [GFX1-]: Fallback WR to SW-WR
+console.error: "Lunera-Einstellung lesen" "mica" [Exception... "Component returned failure code: 0x8000ffff (NS_ERROR_UNEXPECTED) [nsIPrefBranch.getBoolPref]"  nsresult: "0x8000ffff (NS_ERROR_UNEXPECTED)"  location: "JS frame :: chrome://browser/content/lumen/altui/js/lumen-settings-bridge.js :: read :: line 7"  data: no]
+console.warn: RSLoader: Recipe new-tab-train-hop-16212026111830642-to-release-160 not returned from collection nimbus-secure-experiments because it does not contain at least one required feature ID.
+console.warn: RSLoader: Recipe new-tab-train-hop-163020261126170749-to-release-161 not returned from collection nimbus-secure-experiments because it does not contain at least one required feature ID.
+console.warn: RSLoader: Recipe new-tab-train-hop-164020261204220424-to-release-162 not returned from collection nimbus-secure-experiments because it does not contain at least one required feature ID.
+console.warn: services.settings: main/ai-window-prompts sync already running
+console.warn: RSLoader: Recipe new-tab-train-hop-16212026111830642-to-release-160 not returned from collection nimbus-secure-experiments because it does not contain at least one required feature ID.
+console.warn: RSLoader: Recipe new-tab-train-hop-163020261126170749-to-release-161 not returned from collection nimbus-secure-experiments because it does not contain at least one required feature ID.
+console.warn: RSLoader: Recipe new-tab-train-hop-164020261204220424-to-release-162 not returned from collection nimbus-secure-experiments because it does not contain at least one required feature ID.
+console.warn: services.settings: main/search-telemetry-v2 sync already running
+console.warn: services.settings: main/search-config-v2 sync already running
+console.warn: services.settings: main/search-config-icons sync already running
+console.warn: services.settings: main/search-config-overrides-v2 sync already running
+console.warn: services.settings: main/fxmonitor-breaches sync already running
+console.warn: services.settings: blocklists/gfx sync already running
+console.warn: services.settings: main/urlbar-persisted-search-terms sync already running
+console.warn: services.settings: main/newtab-frecency-boosted-sponsors sync already running
+console.warn: services.settings: main/webcompat-interventions sync already running
+console.warn: services.settings: main/url-parser-default-unknown-schemes-interventions sync already running
+console.warn: services.settings: main/query-stripping sync already running
+console.warn: services.settings: main/hijack-blocklists sync already running
+console.warn: services.settings: main/anti-tracking-url-decoration sync already running
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
