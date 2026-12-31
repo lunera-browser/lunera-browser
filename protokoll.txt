@@ -1,0 +1,64 @@
+DMG geprueft: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb, erwartet: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb
+
+== 23:27:22 Kurzer Startauftrag ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+arm64
+Apple M1 (Virtual)
+5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb  /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+Modus 800x600 Punkte, 800x600 Pixel
+Modus 960x540 Punkte, 960x540 Pixel
+Modus 1024x576 Punkte, 1024x576 Pixel
+Modus 1024x768 Punkte, 1024x768 Pixel
+Modus 1280x720 Punkte, 1280x720 Pixel
+Modus 1280x960 Punkte, 1280x960 Pixel
+Modus 1344x756 Punkte, 1344x756 Pixel
+Modus 1344x1008 Punkte, 1344x1008 Pixel
+Modus 1600x900 Punkte, 1600x900 Pixel
+Modus 1600x1200 Punkte, 1600x1200 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 640x480 Punkte, 640x480 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 2
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+x86_64 arm64
+x86_64 arm64
+ok     /Applications/Lunera.app/Contents/Resources/browser/omni.ja 8 Sprachen, 32 Dateien je Sprache []
+/Applications/Lunera.app: valid on disk
+/Applications/Lunera.app: satisfies its Designated Requirement
+codesign: 0
+codesign x86_64: 0
+codesign arm64: 0
+open: 0
+Prozess: 2447
+Code Type:       ARM64
+sauber beendet
+open: 0
+Prozess: 3203
+Code Type:       ARM64
+sauber beendet
+
+== 23:29:50 Funktionen kurz de ==
+ok   Echte Websites                     Polarlicht – Wikipedia | Lissabon – Reiseführer auf Wikivoyage | Kochbuch – Wikibooks, Sammlung freier Lehr-, Sach- und Fachbücher | OpenStreetMap | Free eBooks | Project Gutenberg (11 s)
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 71]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (41 s)
+ok   Neustart mit demselben Profil      beim Schliessen sperren False: beendet nach 0.6 s, Code 0, Lesezeichen da True, Konto da True, gesperrt False, Eintraege 1; beim Schliessen sperren True: beendet nach 0.5 s, Code 0, Lesezeichen da True, Konto da True, gesperrt True, Eintraege 1 (19 s)
+ok   Menuesprache                       {'start': (['Datei', 'Bearbeiten', 'Ansicht', 'Verlauf', 'Lesezeichen', 'Extras', 'Fenster', 'Hilfe'], [['Datei', 'Bearbeiten', 'Ansicht', 'Verlauf', 'Lesezeichen', 'Profile', 'Extras', 'Fenster', 'Hilfe'], ['Datei', 'Bearbeiten', 'Ansicht', 'Verlauf', 'Lesezeichen', 'Profile', 'Extras', 'Fenster', 'Hilfe'], ['0-toolkit', '5-browser', 'lunera-l10n-de'], False]), 'fr': (['Fichier', 'Édition', 'Affichage', 'Historique', 'Marque-pages', 'Outils', 'Fenêtre', 'Aide'], [['Fichier', 'Édition', 'Affichage', 'Historique', 'Marque-pages', 'Profils', 'Outils', 'Fenêtre', 'Aide'], ['Fichier', 'Édition', 'Affichage', 'Historique', 'Marque-pages', 'Profils', 'Outils', 'Fenêtre', 'Aide']]), 'zurueck': (['Datei', 'Bearbeiten', 'Ansicht', 'Verlauf', 'Lesezeichen', 'Extras', 'Fenster', 'Hilfe'], [['Datei', 'Bearbeiten', 'Ansicht', 'Verlauf', 'Lesezeichen', 'Profile', 'Extras', 'Fenster', 'Hilfe'], ['Datei', 'Bearbeiten', 'Ansicht', 'Verlauf', 'Lesezeichen', 'Profile', 'Extras', 'Fenster', 'Hilfe']])} | Datei-Menue: Neuer Tab, Neuer Container-Tab, Neues Fenster, Neues privates Fenster, Datei öffnen…, Tab schließen, missing value, Seite speichern unter…, Teilen, missing value, Drucken…, missing value, Aus anderem Browser importieren…, missing value, Offline arbeiten | App-Menue: Über Lunera, missing value, Einstellungen…, missing value, Dienste, missing value, Lunera ausblenden, Andere ausblenden, Alle einblenden, missing value, Lunera beenden (9 s)
+ok   Fehlerkonsole                      0 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+Punkte: 5, nicht bestanden: neu keine, alt keine
+Ende: 0
+
+== 23:31:33 Funktionen kurz en ==
+ok   Echte Websites                     Aurora - Wikipedia | Lisbon – Travel guide at Wikivoyage | Cookbook:Bread - Wikibooks, open books for an open world | OpenStreetMap | Free eBooks | Project Gutenberg (7 s)
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 90]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (41 s)
+ok   Neustart mit demselben Profil      beim Schliessen sperren False: beendet nach 0.6 s, Code 0, Lesezeichen da True, Konto da True, gesperrt False, Eintraege 1; beim Schliessen sperren True: beendet nach 0.3 s, Code 0, Lesezeichen da True, Konto da True, gesperrt True, Eintraege 1 (17 s)
+ok   Menuesprache                       {'start': (['File', 'Edit', 'View', 'History', 'Bookmarks', 'Tools', 'Window', 'Help'], [['File', 'Edit', 'View', 'History', 'Bookmarks', 'Profiles', 'Tools', 'Window', 'Help'], ['File', 'Edit', 'View', 'History', 'Bookmarks', 'Profiles', 'Tools', 'Window', 'Help'], ['0-toolkit', '5-browser'], False]), 'fr': (['Fichier', 'Édition', 'Affichage', 'Historique', 'Marque-pages', 'Outils', 'Fenêtre', 'Aide'], [['Fichier', 'Édition', 'Affichage', 'Historique', 'Marque-pages', 'Profils', 'Outils', 'Fenêtre', 'Aide'], ['Fichier', 'Édition', 'Affichage', 'Historique', 'Marque-pages', 'Profils', 'Outils', 'Fenêtre', 'Aide']]), 'zurueck': (['File', 'Edit', 'View', 'History', 'Bookmarks', 'Tools', 'Window', 'Help'], [['File', 'Edit', 'View', 'History', 'Bookmarks', 'Profiles', 'Tools', 'Window', 'Help'], ['File', 'Edit', 'View', 'History', 'Bookmarks', 'Profiles', 'Tools', 'Window', 'Help']])} | Datei-Menue: New Tab, New Container Tab, New Window, New Private Window, Open File…, Close Tab, missing value, Save Page As…, Share, missing value, Print…, missing value, Import From Another Browser…, missing value, Work Offline | App-Menue: About Lunera, missing value, Settings…, missing value, Services, missing value, Hide Lunera, Hide Others, Show All, missing value, Quit Lunera (9 s)
+ok   Fehlerkonsole                      0 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+Punkte: 5, nicht bestanden: neu keine, alt keine
+Ende: 0
+keine Absturzberichte
+Gesamt: 0
+.github/lunera/verify.sh: line 62:  1325 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
