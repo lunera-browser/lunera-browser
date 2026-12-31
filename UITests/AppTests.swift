@@ -586,7 +586,10 @@ final class AppTests: XCTestCase {
         shot("auswahl-umgeschaltet" + tag)
         judge("umgeschaltet", side(other), side(rest), light: false)
         part.tap()
-        Thread.sleep(forTimeInterval: 1.5)
+        Thread.sleep(forTimeInterval: 3)
+        let dark = clock()
+        print("Ladezeit: Uhrzeit\(tag), dunkelster Punkt \(dark)")
+        XCTAssertLessThan(dark, 0.2, "Uhrzeit bleibt nach dem Umstellen weiss\(tag)")
       }
       let a = reach(app.buttons[on]), b = need(app.buttons[off])
       Thread.sleep(forTimeInterval: 1)
@@ -1304,6 +1307,21 @@ final class AppTests: XCTestCase {
     }
     print("Ladezeit: Farbe \(c) nach \(Int(Date().timeIntervalSince(begun))) s")
     return c
+  }
+
+  // Dunkelster Punkt dort, wo oben links die Uhrzeit steht, von 0 bis 1.
+  private func clock() -> CGFloat {
+    let image = XCUIScreen.main.screenshot().image, wide = 120, high = 44
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    let part = UIGraphicsImageRenderer(size: CGSize(width: wide, height: high), format: format).image { _ in image.draw(at: .zero) }
+    var data = [UInt8](repeating: 255, count: wide * high)
+    data.withUnsafeMutableBytes { raw in
+      let x = CGContext(data: raw.baseAddress, width: wide, height: high, bitsPerComponent: 8, bytesPerRow: wide, space: CGColorSpaceCreateDeviceGray(),
+                        bitmapInfo: CGImageAlphaInfo.none.rawValue)
+      if let c = part.cgImage { x?.draw(c, in: CGRect(x: 0, y: 0, width: wide, height: high)) }
+    }
+    return CGFloat(data.min() ?? 255) / 255
   }
 
   // Farben mehrerer Punkte aus demselben Bild, Werte von 0 bis 1.

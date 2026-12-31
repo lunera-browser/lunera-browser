@@ -177,6 +177,7 @@ struct RootView: View {
       }
     }
     .overlay(alignment: .bottom) { if !searching, !showTabs, !(open && layout == .corner) { notice } }
+    .modifier(ClockLight(on: panel != nil))
     .modifier(PrivateCover())
     .animation(.easeOut(duration: 0.15), value: searching)
     .background {
@@ -1042,5 +1043,28 @@ struct SearchScreen: View {
     }
     // Ueber der Tastatur wuerde das Schieben der Liste sie sonst zuklappen.
     .scrollDismissesKeyboard(inline ? .never : .interactively)
+  }
+}
+
+// iOS faerbt die Uhrzeit nach dem Grund darunter. Hinter einem offenen Blatt ist er beim Wechsel auf Hell zu dunkel,
+// die Uhrzeit bliebe weiss. Kurz aufgehellt wird sie schwarz und bleibt es danach.
+private struct ClockLight: ViewModifier {
+  @Environment(\.colorScheme) private var scheme
+  let on: Bool
+  @State private var lit = false
+  @State private var turn = 0
+
+  func body(content: Content) -> some View {
+    content
+      .overlay { Color.white.opacity(lit ? 0.45 : 0).ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true) }
+      .onChange(of: scheme) { now in
+        let mine = turn + 1, bright = on && now == .light
+        turn = mine
+        lit = bright
+        guard bright else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+          if turn == mine { withAnimation(.easeOut(duration: 0.5)) { lit = false } }
+        }
+      }
   }
 }
