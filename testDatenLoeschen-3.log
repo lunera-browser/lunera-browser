@@ -1,0 +1,240 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Lunera.xcodeproj -scheme Lunera -destination id=DC60065F-7009-4CF1-99CB-F28FF8505755 -derivedDataPath dd -parallel-testing-enabled NO "-only-testing:LuneraUITests/AppTests/testDatenLoeschen" CODE_SIGNING_ALLOWED=NO test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+2026-12-31 23:10:32.862272+0000 LuneraUITests-Runner[61842:160793] [Default] Running tests...
+2026-12-31 23:10:33.046774+0000 LuneraUITests-Runner[61842:161041] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 23:10:36.243.
+Test Suite 'LuneraUITests.xctest' started at 2026-12-31 23:10:36.245.
+Test Suite 'AppTests' started at 2026-12-31 23:10:36.247.
+Test Case '-[LuneraUITests.AppTests testDatenLoeschen]' started.
+    t =     0.00s Start Test at 2026-12-31 23:10:36.257
+    t =     0.06s Set Up
+    t =     0.11s Open lu.lunera.browser
+    t =     0.12s     Launch lu.lunera.browser
+2026-12-31 23:10:36.513 xcodebuild[61797:160417] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 23:10:36.513 xcodebuild[61797:160417] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 23:10:36.533640+0000 LuneraUITests-Runner[61842:161037] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =     5.35s         Setting up automation session
+    t =    10.06s         Wait for lu.lunera.browser to idle
+Ladezeit: 14 s App gestartet
+    t =    14.20s Waiting 15.0s for StaticText (First Match) to exist
+    t =    15.25s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    15.25s         Checking existence of `StaticText (First Match)`
+    t =    15.49s Find the Window (First Match)
+Ladezeit: 16 s neue-fassung
+    t =    17.24s Added attachment named 'neue-fassung'
+    t =    17.31s Waiting 15.0s for "menue" Button to exist
+    t =    18.33s     Checking `Expect predicate `existsNoRetry == 1` for object "menue" Button`
+    t =    18.33s         Checking existence of `"menue" Button`
+    t =    18.44s Tap "menue" Button
+    t =    18.44s     Wait for lu.lunera.browser to idle
+    t =    18.45s     Find the "menue" Button
+    t =    18.57s     Check for interrupting elements affecting "menue" Button
+    t =    18.70s     Synthesize event
+    t =    19.03s     Wait for lu.lunera.browser to idle
+    t =    19.48s Get all elements bound by index for: Elements matching predicate 'label CONTAINS "Einstellungen"'
+    t =    20.42s Checking existence of `Button (Element at index 0)`
+    t =    21.58s Find the Button (Element at index 0)
+    t =    22.67s Tap "m-einstellungen" Button
+    t =    22.67s     Wait for lu.lunera.browser to idle
+    t =    22.70s     Find the "m-einstellungen" Button
+    t =    22.92s     Check for interrupting elements affecting "m-einstellungen" Button
+    t =    23.07s     Synthesize event
+    t =    23.45s     Wait for lu.lunera.browser to idle
+    t =    25.71s Waiting 5.0s for "daten-loeschen" Button to exist
+    t =    26.80s     Checking `Expect predicate `existsNoRetry == 1` for object "daten-loeschen" Button`
+    t =    26.80s         Checking existence of `"daten-loeschen" Button`
+    t =    27.25s Waiting 15.0s for "daten-loeschen" Button to exist
+    t =    28.27s     Checking `Expect predicate `existsNoRetry == 1` for object "daten-loeschen" Button`
+    t =    28.28s         Checking existence of `"daten-loeschen" Button`
+    t =    28.51s Find the "daten-loeschen" Button
+    t =    28.76s Swipe up Target Application 'lu.lunera.browser'
+    t =    28.76s     Wait for lu.lunera.browser to idle
+    t =    28.77s     Find the Target Application 'lu.lunera.browser'
+    t =    28.99s     Check for interrupting elements affecting "Lunera" Application
+    t =    29.23s     Synthesize event
+    t =    29.75s     Wait for lu.lunera.browser to idle
+    t =    32.21s Find the "daten-loeschen" Button
+    t =    32.58s Swipe up Target Application 'lu.lunera.browser'
+    t =    32.58s     Wait for lu.lunera.browser to idle
+    t =    32.60s     Find the Target Application 'lu.lunera.browser'
+    t =    32.88s     Check for interrupting elements affecting "Lunera" Application
+    t =    33.16s     Synthesize event
+    t =    33.93s     Wait for lu.lunera.browser to idle
+    t =    35.98s Find the "daten-loeschen" Button
+    t =    36.34s Swipe up Target Application 'lu.lunera.browser'
+    t =    36.34s     Wait for lu.lunera.browser to idle
+    t =    36.35s     Find the Target Application 'lu.lunera.browser'
+    t =    36.55s     Check for interrupting elements affecting "Lunera" Application
+    t =    36.80s     Synthesize event
+    t =    37.31s     Wait for lu.lunera.browser to idle
+    t =    38.38s Find the "daten-loeschen" Button
+    t =    38.87s Find the "daten-loeschen" Button
+    t =    39.11s Find the "daten-loeschen" Button
+    t =    39.56s Find the "daten-loeschen" Button
+    t =    39.88s Find the "daten-loeschen" Button
+    t =    40.22s Tap "daten-loeschen" Button
+    t =    40.22s     Wait for lu.lunera.browser to idle
+    t =    40.23s     Find the "daten-loeschen" Button
+    t =    40.50s     Check for interrupting elements affecting "daten-loeschen" Button
+    t =    40.75s     Synthesize event
+    t =    41.10s     Wait for lu.lunera.browser to idle
+    t =    42.41s Waiting 15.0s for "daten-los" Button to exist
+    t =    43.44s     Checking `Expect predicate `existsNoRetry == 1` for object "daten-los" Button`
+    t =    43.44s         Checking existence of `"daten-los" Button`
+    t =    43.68s Find the Window (First Match)
+Ladezeit: 44 s daten-loeschen
+    t =    44.89s Added attachment named 'daten-loeschen'
+    t =    44.90s Tap "daten-los" Button
+    t =    44.90s     Wait for lu.lunera.browser to idle
+    t =    44.91s     Find the "daten-los" Button
+    t =    45.08s     Check for interrupting elements affecting "daten-los" Button
+    t =    45.20s     Synthesize event
+    t =    45.63s     Wait for lu.lunera.browser to idle
+    t =    46.70s Waiting 120.0s for StaticText (First Match) to exist
+    t =    47.73s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    47.73s         Checking existence of `StaticText (First Match)`
+    t =    48.24s         Capturing element debug description
+    t =    48.74s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    48.74s         Checking existence of `StaticText (First Match)`
+    t =    49.01s         Capturing element debug description
+    t =    49.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    49.71s         Checking existence of `StaticText (First Match)`
+    t =    50.13s         Capturing element debug description
+    t =    50.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    50.71s         Checking existence of `StaticText (First Match)`
+    t =    50.99s         Capturing element debug description
+    t =    51.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    51.71s         Checking existence of `StaticText (First Match)`
+    t =    51.99s         Capturing element debug description
+    t =    52.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    52.71s         Checking existence of `StaticText (First Match)`
+    t =    52.99s         Capturing element debug description
+    t =    53.77s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    53.77s         Checking existence of `StaticText (First Match)`
+    t =    54.08s         Capturing element debug description
+    t =    54.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    54.71s         Checking existence of `StaticText (First Match)`
+    t =    55.02s         Capturing element debug description
+    t =    55.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    55.71s         Checking existence of `StaticText (First Match)`
+    t =    56.00s         Capturing element debug description
+    t =    56.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    56.71s         Checking existence of `StaticText (First Match)`
+    t =    57.18s         Capturing element debug description
+    t =    57.79s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    57.79s         Checking existence of `StaticText (First Match)`
+    t =    58.25s         Capturing element debug description
+    t =    58.76s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    58.76s         Checking existence of `StaticText (First Match)`
+    t =    59.20s         Capturing element debug description
+    t =    59.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    59.71s         Checking existence of `StaticText (First Match)`
+    t =    60.23s         Capturing element debug description
+    t =    60.74s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    60.74s         Checking existence of `StaticText (First Match)`
+    t =    61.28s         Capturing element debug description
+    t =    61.77s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    61.77s         Checking existence of `StaticText (First Match)`
+    t =    62.24s         Capturing element debug description
+    t =    62.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    62.71s         Checking existence of `StaticText (First Match)`
+    t =    63.28s         Capturing element debug description
+    t =    63.77s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    63.77s         Checking existence of `StaticText (First Match)`
+    t =    64.13s         Capturing element debug description
+    t =    64.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    64.71s         Checking existence of `StaticText (First Match)`
+    t =    65.17s         Capturing element debug description
+    t =    65.78s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    65.78s         Checking existence of `StaticText (First Match)`
+    t =    66.13s         Capturing element debug description
+    t =    66.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    66.71s         Checking existence of `StaticText (First Match)`
+    t =    67.03s         Capturing element debug description
+    t =    67.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    67.71s         Checking existence of `StaticText (First Match)`
+    t =    68.02s         Capturing element debug description
+    t =    68.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    68.71s         Checking existence of `StaticText (First Match)`
+    t =    69.06s         Capturing element debug description
+    t =    69.76s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    69.76s         Checking existence of `StaticText (First Match)`
+    t =    70.11s         Capturing element debug description
+    t =    70.73s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    70.73s         Checking existence of `StaticText (First Match)`
+    t =    71.04s         Capturing element debug description
+    t =    71.76s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    71.76s         Checking existence of `StaticText (First Match)`
+    t =    72.11s         Capturing element debug description
+    t =    72.71s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    72.71s         Checking existence of `StaticText (First Match)`
+    t =    73.01s         Capturing element debug description
+    t =    73.73s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    73.73s         Checking existence of `StaticText (First Match)`
+Ladezeit: Loeschen fertig nach 28 s
+    t =    75.11s Swipe up Target Application 'lu.lunera.browser'
+    t =    75.11s     Wait for lu.lunera.browser to idle
+    t =    75.16s     Find the Target Application 'lu.lunera.browser'
+    t =    75.62s     Check for interrupting elements affecting "Lunera" Application
+    t =    76.08s     Synthesize event
+    t =    76.57s     Wait for lu.lunera.browser to idle
+    t =    77.35s Find the Window (First Match)
+Ladezeit: 78 s einstellungen-ueber
+    t =    78.80s Added attachment named 'einstellungen-ueber'
+    t =    78.80s Waiting 15.0s for "schliessen" Button to exist
+    t =    79.82s     Checking `Expect predicate `existsNoRetry == 1` for object "schliessen" Button`
+    t =    79.82s         Checking existence of `"schliessen" Button`
+    t =    80.04s Tap "schliessen" Button
+    t =    80.04s     Wait for lu.lunera.browser to idle
+    t =    80.05s     Find the "schliessen" Button
+    t =    80.35s     Check for interrupting elements affecting "schliessen" Button
+    t =    80.65s     Synthesize event
+    t =    81.10s     Wait for lu.lunera.browser to idle
+    t =    82.02s Waiting 5.0s for "schliessen" Button to not exist
+    t =    83.05s     Checking `Expect predicate `existsNoRetry == 0` for object "schliessen" Button`
+    t =    83.11s         Checking existence of `"schliessen" Button`
+    t =    87.31s     Checking existence of `"schliessen" Button`
+    t =   101.79s Waiting 15.0s for "menue" Button to exist
+    t =   102.82s     Checking `Expect predicate `existsNoRetry == 1` for object "menue" Button`
+    t =   102.82s         Checking existence of `"menue" Button`
+    t =   102.95s Tap "menue" Button
+    t =   102.95s     Wait for lu.lunera.browser to idle
+    t =   102.96s     Find the "menue" Button
+    t =   103.07s     Check for interrupting elements affecting "menue" Button
+    t =   103.14s     Synthesize event
+    t =   103.46s     Wait for lu.lunera.browser to idle
+    t =   104.05s Get all elements bound by index for: Elements matching predicate 'label CONTAINS "Verlauf"'
+    t =   104.44s Checking existence of `Button (Element at index 0)`
+    t =   104.85s Find the Button (Element at index 0)
+    t =   104.99s Tap "m-verlauf" Button
+    t =   104.99s     Wait for lu.lunera.browser to idle
+    t =   105.01s     Find the "m-verlauf" Button
+    t =   105.11s     Check for interrupting elements affecting "m-verlauf" Button
+    t =   105.21s     Synthesize event
+    t =   105.58s     Wait for lu.lunera.browser to idle
+    t =   106.57s Waiting 15.0s for StaticText (First Match) to exist
+    t =   107.65s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   107.65s         Checking existence of `StaticText (First Match)`
+    t =   108.12s Tear Down
+Test Case '-[LuneraUITests.AppTests testDatenLoeschen]' passed (109.238 seconds).
+Test Suite 'AppTests' passed at 2026-12-31 23:12:25.495.
+	 Executed 1 test, with 0 failures (0 unexpected) in 109.238 (109.249) seconds
+Test Suite 'LuneraUITests.xctest' passed at 2026-12-31 23:12:25.497.
+	 Executed 1 test, with 0 failures (0 unexpected) in 109.238 (109.252) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 23:12:25.498.
+	 Executed 1 test, with 0 failures (0 unexpected) in 109.238 (109.255) seconds
+2026-12-31 23:12:27.207 xcodebuild[61797:160417] [MT] IDETestOperationsObserverDebug: 119.376 elapsed -- Testing started completed.
+2026-12-31 23:12:27.207 xcodebuild[61797:160417] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 23:12:27.207 xcodebuild[61797:160417] [MT] IDETestOperationsObserverDebug: 119.376 sec, +119.376 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/ios/dd/Logs/Test/Test-Lunera-2026.12.31_23-10-26-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

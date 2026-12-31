@@ -1,0 +1,32 @@
+0 s: ios-quelle: bd363ac1e744cb105080e0155a02415febc7e168 Test zum Loeschen der Browserdaten wartet laenger und schreibt die Dauer mit, x86_64, macOS 26.7.3
+4 s: Simulator: com.apple.CoreSimulator.SimRuntime.iOS-26-5
+90 s: Gebaut
+419 s: iphone bereit
+419 s: Last 636.00, warte auf unter 15
+1103 s: Last 13.96, Tests beginnen
+1104 s: testDatenLoeschen Durchgang 1 beginnt
+1104 s: testDatenLoeschen Durchgang 1: Last vorher 13.96
+Ladezeit: 49 s App gestartet
+Ladezeit: 53 s neue-fassung
+Ladezeit: 85 s daten-loeschen
+Ladezeit: Loeschen fertig nach 8 s
+Ladezeit: 99 s einstellungen-ueber
+1289 s: testDatenLoeschen Durchgang 1: bestanden
+1296 s: testDatenLoeschen Durchgang 2 beginnt
+1296 s: testDatenLoeschen Durchgang 2: Last vorher 152.65
+Ladezeit: 17 s App gestartet
+Ladezeit: 19 s neue-fassung
+Ladezeit: 49 s daten-loeschen
+Ladezeit: Loeschen fertig nach 9 s
+Ladezeit: 64 s einstellungen-ueber
+1400 s: testDatenLoeschen Durchgang 2: bestanden
+1406 s: testDatenLoeschen Durchgang 3 beginnt
+1406 s: testDatenLoeschen Durchgang 3: Last vorher 184.72
+Ladezeit: 14 s App gestartet
+Ladezeit: 16 s neue-fassung
+Ladezeit: 44 s daten-loeschen
+Ladezeit: Loeschen fertig nach 28 s
+Ladezeit: 78 s einstellungen-ueber
+1532 s: testDatenLoeschen Durchgang 3: bestanden
+1541 s: iphone: installierte App hat Version 0.9.6
+1564 s: Bilder: 9, Ergebnis 0
