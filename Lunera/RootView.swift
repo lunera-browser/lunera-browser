@@ -770,6 +770,7 @@ struct StartScreen: View {
     }
     .buttonStyle(Press(quiet: glassy))
     .accessibilityLabel(name)
+    .accessibilityIdentifier("verknuepfung")
     .contextMenu {
       Button(s.t("Bearbeiten …", "Edit …")) { draft = Draft(mark: b) }
       Button(s.t("Entfernen", "Remove"), role: .destructive) { store.removeShortcut(b.id) }

@@ -307,4 +307,64 @@ final class KurzTest: XCTestCase {
     }
     XCTAssertTrue(missed.isEmpty, "Menue ging nicht beim ersten Antippen auf: \(missed)")
   }
+
+  // Unsichtbare Tastenkuerzel auf dem iPad haben keine Groesse.
+  private func visible(_ part: String) -> [XCUIElement] {
+    app.buttons.matching(NSPredicate(format: "label CONTAINS %@", part)).allElementsBoundByIndex.filter { $0.exists && $0.frame.width > 1 }
+  }
+
+  private func openMenu() throws {
+    finger(try need(app.buttons["menue"].firstMatch))
+    try need(app.buttons["m-lesezeichen"])
+  }
+
+  // Im Menue merkt nur ein Eintrag die Seite. Auf die Startseite kommt sie in der Liste der Lesezeichen.
+  private func remember(_ look: String, _ tag: String, count: Int, path: String, sign: String, title: String) throws {
+    let add = "Zur Startseite hinzufügen", drop = "Von der Startseite entfernen"
+    start(["LUNERA_LOOK": look, "LUNERA_COUNT": "\(count)"])
+    try load(path, sign)
+    try openMenu()
+    shot("merken-menue-" + tag)
+    XCTAssertEqual(visible("hinzufügen").map(\.label), ["Lesezeichen hinzufügen"])
+    try need(button("Lesezeichen hinzufügen")).tap()
+    XCTAssertTrue(app.buttons["m-lesezeichen"].waitForNonExistence(timeout: 8), "Menue bleibt offen")
+    try openMenu()
+    shot("merken-schon-" + tag)
+    XCTAssertEqual(visible("hinzufügen").map(\.label), [])
+    XCTAssertEqual(visible("Lesezeichen entfernen").count, 1)
+    try need(app.buttons["m-lesezeichen"]).tap()
+    let row = try need(app.buttons.matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS 'localhost:8080'", title)).firstMatch)
+    shot("merken-liste-" + tag)
+    for (now, then) in [(add, drop), (drop, add), (add, drop)] {
+      row.press(forDuration: 1.2)
+      let item = try need(app.buttons[now])
+      XCTAssertFalse(app.buttons[then].exists)
+      if now == add { shot("merken-halten-" + tag) }
+      item.tap()
+      XCTAssertTrue(item.waitForNonExistence(timeout: 8), "Auswahl bleibt offen")
+    }
+    try need(app.buttons["schliessen"].firstMatch).tap()
+    try need(app.buttons["tabs"]).tap()
+    try need(app.buttons["neuer-tab"]).tap()
+    try need(app.buttons["neue-verknuepfung"])
+    let tiles = app.buttons.matching(identifier: "verknuepfung")
+    let same = tiles.matching(NSPredicate(format: "label CONTAINS %@", title))
+    try need(same.firstMatch)
+    shot("merken-start-" + tag)
+    XCTAssertEqual(same.count, 1, "Kachel fehlt oder ist doppelt")
+    XCTAssertEqual(tiles.count, min(count, 8) + 1)
+  }
+
+  func testSiebenMerkenLeer() throws {
+    try remember("light", "hell", count: 0, path: "/artikel", sign: "grünes Licht", title: "Polarlicht über Tromsø")
+    try load("/artikel", "grünes Licht")
+    try openMenu()
+    try need(button("Seite teilen")).tap()
+    Thread.sleep(forTimeInterval: 6)
+    shot("merken-teilen")
+  }
+
+  func testAchtMerkenVoll() throws {
+    try remember("dark", "dunkel", count: 500, path: "/lang", sign: "sehr langen Titel", title: "Wie zusammengesetzte Hauptwörter entstehen")
+  }
 }

@@ -122,6 +122,10 @@ struct LibraryScreen: View {
             row(b.url, b.title, Address.display(b.url)) { store.removeBookmark(b.id) }
               .contextMenu {
                 Button(s.t("Bearbeiten …", "Edit …")) { editing = b }
+                let tile = store.shortcut(for: b.url)
+                Button(tile == nil ? s.t("Zur Startseite hinzufügen", "Add to start page") : s.t("Von der Startseite entfernen", "Remove from start page")) {
+                  if let tile { store.removeShortcut(tile.id) } else { store.saveShortcut(Bookmark(url: b.url, title: b.title)) }
+                }
                 Button(s.t("Löschen", "Delete"), role: .destructive) { store.removeBookmark(b.id) }
               }
           }
