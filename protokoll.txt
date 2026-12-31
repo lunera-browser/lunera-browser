@@ -1,0 +1,87 @@
+DMG geprueft: 735ee87b2e3eae07f5fe5307a25e15d3306b7c5c35d354fc9d0ee3dbd6b9934d, erwartet: 735ee87b2e3eae07f5fe5307a25e15d3306b7c5c35d354fc9d0ee3dbd6b9934d
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-31 16:30:03.151 system_profiler[1651:8292] Device PreExisted [00000001000002e7] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 16:30:18 System ==
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 16:30:18 Datei ==
+-rw-r--r--  1 runner  staff  150700125 Dec 31 16:29 /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+735ee87b2e3eae07f5fe5307a25e15d3306b7c5c35d354fc9d0ee3dbd6b9934d  /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+verified   CRC32 $309CC847
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.2781623038034991
+Format: ULMO
+
+== 16:30:35 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 16:30:58 update95 mit 0.9.6 ==
+/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.hbkFzhYAlc/0.9.2.dmg: OK
+/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.hbkFzhYAlc/0.9.4.dmg: OK
+/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.hbkFzhYAlc/0.9.5.dmg: OK
+
+== 16:34:12 von-094
+PHASE 16:34:13 alt 0.9.4, Abfragefenster offen: 0
+RUECKFRAGE 16:34:13 offen 0, neu 0, waehrend: alt 0.9.4
+ok   Update: alte Version               0.9.4 (0 s)
+NEIN Update: Daten anlegen              Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 157]; Anmeldeseite: Nicht gefunden: .panel .item; Fenster aktiv: True; Feld: username; Vault: lunera-vault-ui () (88 s)
+STUFE Stufe vor dem Beenden 1, key-store.dat da
+ok   Update: altes Lunera beenden       Code 0 nach 0.3 s, Stufe vor dem Beenden 1, key-store.dat da (0 s)
+PHASE 16:36:02 neu erster Start, Abfragefenster offen: 0
+ok   Update: erster Start, Version      0.9.6 (0 s)
+ok   Update: fragt nach dem Master-Passwort Unlock vault Signed in as demo konto. Enter your master password to open the vault. Unlock (17 s)
+ok   Update: erster Start, Daten        Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: True) (1 s)
+ok   Update: erster Start, Farbton      vorher ['kobalt', 'kurven'], nachher ['kobalt', 'kurven'] (0 s)
+ok   Update: erster Start, Seite laden  geladen True nach 1437 ms, Abfragefenster offen: 0 (1 s)
+ok   Update: erster Start, Vault offen  beim Start gesperrt True; Dateien ['key-store.dat', 'key-store.names'], eigener Name True, Namen 1, Eintrag lesbar True (0 s)
+ok   Update: Eintrag lesbar             ['S Stadtbibliothek ausweis-2041'] (5 s)
+FENSTER vor dem Ausfuellen: aktiv [True, True], Versuche 1
+ok   Update: Ausfuellen                 alter Eintrag fuellt die Anmeldeseite aus (10 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Update: erster Start, Beenden      Code 0 nach 0.3 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 16:36:55 neu zweiter Start, Abfragefenster offen: 0
+ok   Update: zweiter Start, Version     0.9.6 (0 s)
+ok   Update: zweiter Start, Daten       Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+ok   Update: zweiter Start, Farbton     vorher ['kobalt', 'kurven'], nachher ['kobalt', 'kurven'] (0 s)
+ok   Update: zweiter Start, Seite laden geladen True nach 2756 ms, Abfragefenster offen: 0 (2 s)
+ok   Update: zweiter Start, Vault offen beim Start gesperrt False; Dateien ['key-store.dat', 'key-store.names'], eigener Name True, Namen 1, Eintrag lesbar True (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Update: zweiter Start, Beenden     Code 0 nach 0.4 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 16:37:08 neu dritter Start, Abfragefenster offen: 0
+ok   Update: dritter Start, Version     0.9.6 (0 s)
+ok   Update: dritter Start, Daten       Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+ok   Update: dritter Start, Farbton     vorher ['kobalt', 'kurven'], nachher ['kobalt', 'kurven'] (0 s)
+ok   Update: dritter Start, Seite laden geladen True nach 1057 ms, Abfragefenster offen: 0 (1 s)
+ok   Update: dritter Start, Vault offen beim Start gesperrt False; Dateien ['key-store.dat', 'key-store.names'], eigener Name True, Namen 1, Eintrag lesbar True (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Update: dritter Start, Beenden     Code 0 nach 0.5 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+ok   Update: neue Fassung oeffnet keine Abfrage von macOS neue Fassung oeffnete 0 Abfragefenster; vorher durch alte Fassungen: 0; noch offen: 0; Beobachter lief: True (2 s)
+PHASE 16:37:23 absichtlicher Zugriff auf den fremden Eintrag, Abfragefenster offen: 0
+RUECKFRAGE 16:37:36 offen 1, neu 1, waehrend: absichtlicher Zugriff auf den fremden Eintrag
+STUFE Stufe vor dem Beenden 3, key-store.dat fehlt
+ok   Update: Beenden waehrend der Zugriff haengt Zugriff offen, Stufe 3, Code 0 nach 1.2 s, Stufe vor dem Beenden 3, key-store.dat fehlt nach 1.4 s (5 s)
+ok   Update: danach alles da            Lesezeichen Kurz-vorher, Einstellung da; Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: True) (1 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Update: danach Beenden             Code 0 nach 2.7 s, Stufe vor dem Beenden 3, key-store.dat da (2 s)
+Update: 27 von 28 bestanden ['Update: Daten anlegen']
+ERGEBNIS von-094: nicht bestanden (1), 229 s
+Ende: 1
+.github/lunera/verify.sh: line 116:  1303 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
