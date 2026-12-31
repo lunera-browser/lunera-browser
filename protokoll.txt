@@ -1,0 +1,126 @@
+DMG geprueft: 0e44642bd6b6e0101880061e07ab5ccc2aca445e1c752023fde9a60cd231a1d9, erwartet: 0e44642bd6b6e0101880061e07ab5ccc2aca445e1c752023fde9a60cd231a1d9
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-31 19:36:01.488 system_profiler[2307:12489] Device PreExisted [00000001000002eb] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 19:36:16 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 19:36:16 Datei ==
+-rw-r--r--  1 runner  staff  150699381 Dec 31 19:35 /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+0e44642bd6b6e0101880061e07ab5ccc2aca445e1c752023fde9a60cd231a1d9  /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+verified   CRC32 $27053CD8
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27816041320845325
+Format: ULMO
+
+== 19:36:30 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+alt095.dmg: OK
+
+== 19:37:26 Erster Download, zuerst neu ==
+
+== 19:37:26 Durchgang 1: neu, Ziel eigener, Last 14
+      Wache 1: Last 20.5234375
+Zugriffsabfrage im Systemprotokoll: 0 Zeilen
+NEIN Durchgang 1 neu/eigener: {'zeit': {'angelegt': 0.8, 'geaendert': 53.3, 'feld': 58.1, 'fertig': 58.5}, 'luecken': [[0.8, 56.6]], 'bild': 169, 'ziel': '/Users/runner/work/lunera-browser/lunera-browser/work-laden/1/downloads-en/pg11-images-3.epub', 'symbol': 'chrome://global/skin/icons/lunera-file.svg'}
+
+== 19:39:28 Durchgang 2: alt, Ziel eigener, Last 19
+      Wache 1: Last 12.52587890625
+      Wache 2: Last 12.7392578125
+      Wache 3: Last 13.15869140625
+      Wache 4: Last 13.20263671875
+      Wache 5: Last 12.849609375
+      Wache 6: Last 11.705078125
+      Wache 7: Last 9.99462890625
+      Wache 8: Last 10.4697265625
+      Wache 9: Last 10.62646484375
+      Wache 10: Last 10.8515625
+      Wache 11: Last 9.935546875
+      Wache 12: Last 8.15771484375
+Zugriffsabfrage im Systemprotokoll: 0 Zeilen
+NEIN Durchgang 2 alt/eigener: timed out, danach wieder erreichbar nach 298 s
+
+== 19:44:37 Durchgang 3: neu, Ziel Downloads, Last 9
+      Wache 1: Last 7.18115234375
+      Wache 2: Last 6.63916015625
+      Wache 3: Last 6.2265625
+      Wache 4: Last 4.96337890625
+      Wache 5: Last 4.2509765625
+      Wache 6: Last 3.90478515625
+      Wache 7: Last 3.68115234375
+      Wache 8: Last 3.04345703125
+      Wache 9: Last 2.74072265625
+      Wache 10: Last 3.02880859375
+      Wache 11: Last 3.20556640625
+      Wache 12: Last 3.4130859375
+Zugriffsabfrage im Systemprotokoll: 0 Zeilen
+NEIN Durchgang 3 neu/Downloads: timed out, bleibt haengen
+
+== 19:51:05 Durchgang 4: alt, Ziel Downloads, Last 2
+      Wache 1: Last 3.03271484375
+      Wache 2: Last 2.52978515625
+      Wache 3: Last 2.37939453125
+      Wache 4: Last 2.06689453125
+      Wache 5: Last 1.99072265625
+      Wache 6: Last 1.9306640625
+      Wache 7: Last 1.72802734375
+      Wache 8: Last 1.7939453125
+      Wache 9: Last 3.7236328125
+      Wache 10: Last 3.09765625
+      Wache 11: Last 2.7119140625
+      Wache 12: Last 2.7138671875
+Zugriffsabfrage im Systemprotokoll: 0 Zeilen
+NEIN Durchgang 4 alt/Downloads: WebDriver:ExecuteAsyncScript: Timed out after 230000 ms, danach wieder erreichbar nach 248 s
+
+== 19:55:19 Durchgang 5: neu, Ziel eigener, Last 8
+      Wache 1: Last 6.0771484375
+      Wache 2: Last 5.1376953125
+      Wache 3: Last 4.728515625
+      Wache 4: Last 4.19140625
+      Wache 5: Last 3.47705078125
+      Wache 6: Last 3.29638671875
+      Wache 7: Last 3.05126953125
+      Wache 8: Last 2.8818359375
+      Wache 9: Last 2.54443359375
+      Wache 10: Last 2.34765625
+      Wache 11: Last 2.32177734375
+      Wache 12: Last 2.46533203125
+Zugriffsabfrage im Systemprotokoll: 0 Zeilen
+NEIN Durchgang 5 neu/eigener: timed out, bleibt haengen
+
+== 20:01:39 Durchgang 6: alt, Ziel eigener, Last 2
+      Wache 1: Last 2.3310546875
+      Wache 2: Last 2.5029296875
+      Wache 3: Last 2.625
+      Wache 4: Last 2.458984375
+      Wache 5: Last 2.6787109375
+      Wache 6: Last 3.3515625
+      Wache 7: Last 3.84033203125
+      Wache 8: Last 4.033203125
+      Wache 9: Last 4.1181640625
+      Wache 10: Last 4.15478515625
+      Wache 11: Last 3.990234375
+      Wache 12: Last 3.84326171875
+Zugriffsabfrage im Systemprotokoll: 0 Zeilen
+NEIN Durchgang 6 alt/eigener: timed out, bleibt haengen
+neu: 0 von 3 ohne Haenger
+alt: 0 von 3 ohne Haenger
+Ende: 1
+.github/lunera/verify.sh: line 126:  1697 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
