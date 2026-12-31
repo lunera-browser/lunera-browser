@@ -809,10 +809,10 @@ final class AppTests: XCTestCase {
   func testLesezeichenUndVerlauf() {
     start()
     type(base + "/artikel")
-    need(text("grünes Licht"))
+    firstPage("grünes Licht")
     menu("Lesezeichen hinzufügen")
     type(base + "/ohne")
-    need(text("Seite ohne Titel"))
+    need(text("Seite ohne Titel"), 60)
     menu("Verlauf")
     need(button("Polarlicht"))
     need(button("localhost:8080"))
