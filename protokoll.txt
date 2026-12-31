@@ -1,0 +1,53 @@
+DMG geprueft: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb, erwartet: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-31 22:03:19.826 system_profiler[15154:44980] Device PreExisted [00000001000002f5] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 22:03:33 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 22:03:33 Datei ==
+-rw-r--r--  1 runner  staff  151698266 Dec 31 22:02 /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb  /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+verified   CRC32 $8E6BE170
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27942147544138346
+Format: ULMO
+
+== 22:03:44 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 22:03:57 Start nach der Installation ==
+codesign: 0
+open: 0
+ok   Start 1: Fenster nach 7 s
+Window Server | Menubar | ["Width": 1920.0, "Height": 30.0, "X": 1680.0, "Y": 0.0]
+Window Server | Menubar | ["Width": 1680.0, "Height": 30.0, "X": 0.0, "Y": 0.0]
+Dock | Dock | ["Width": 1920.0, "Height": 1080.0, "X": 0.0, "Y": 0.0]
+Lunera | Settings | ["Width": 720.0, "Height": 640.0, "X": 480.0, "Y": 176.0]
+beendet nach 1 s
+open: 0
+ok   Start 2: Fenster nach 6 s
+Window Server | Menubar | ["Width": 1920.0, "X": 1680.0, "Y": 0.0, "Height": 30.0]
+Window Server | Menubar | ["Width": 1680.0, "X": 0.0, "Y": 0.0, "Height": 30.0]
+Dock | Dock | ["Width": 1920.0, "X": 0.0, "Y": 0.0, "Height": 1080.0]
+Lunera | Start page | ["Width": 1280.0, "X": 4.0, "Y": 31.0, "Height": 836.0]
+beendet nach 1 s
+Ende: 0
+.github/lunera/verify.sh: line 132: 14495 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
