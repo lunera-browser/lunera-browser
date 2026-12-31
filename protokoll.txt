@@ -1,0 +1,507 @@
+DMG geprueft: 0e44642bd6b6e0101880061e07ab5ccc2aca445e1c752023fde9a60cd231a1d9, erwartet: 0e44642bd6b6e0101880061e07ab5ccc2aca445e1c752023fde9a60cd231a1d9
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-31 19:14:49.648 system_profiler[3600:16164] Device PreExisted [00000001000002ee] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 19:15:03 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 19:15:03 Datei ==
+-rw-r--r--  1 runner  staff  150699381 Dec 31 19:13 /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+0e44642bd6b6e0101880061e07ab5ccc2aca445e1c752023fde9a60cd231a1d9  /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+verified   CRC32 $27053CD8
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27816041320845325
+Format: ULMO
+
+== 19:15:22 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 19:15:45 update95 mit 0.9.6 ==
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.kOcCmEboKA/0.9.2.dmg: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.kOcCmEboKA/0.9.4.dmg: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.kOcCmEboKA/0.9.5.dmg: OK
+
+== 19:18:46 ueber-094
+PHASE 19:18:47 alt 0.9.2, Abfragefenster offen: 0
+RUECKFRAGE 19:18:47 offen 0, neu 0, waehrend: alt 0.9.2
+ok   Update: alte Version               0.9.2 (0 s)
+HINWEIS Ausfuellen: erster Klick zu frueh, zweiter Klick
+NEIN Update: Daten anlegen              Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 469]; Anmeldeseite: Nicht gefunden: .panel .item; Fenster aktiv: True; Feld: username; Vault: lunera-vault-ui () (87 s)
+STUFE Stufe vor dem Beenden 1, key-store.dat da
+ok   Update: altes Lunera beenden       Code 0 nach 2.6 s, Stufe vor dem Beenden 1, key-store.dat da (3 s)
+PHASE 19:20:42 alt Zwischenfassung, Abfragefenster offen: 0
+STAND Zwischenfassung, Daten: (False, 'Lesezeichen Update-Probe, Kachel da True, Konto da False, nach Passwort gesperrt None, Eintraege 1 (beim Start gesperrt: None)')
+STUFE Stufe vor dem Beenden 1, key-store.dat da
+STAPEL 1877 Thread_38608 DispatchQueue_1: com.apple.main-thread (serial)
+STAPEL 1877 Thread_38608 DispatchQueue_1: com.apple.main-thread (serial)
+STAPEL 1877 start (in dyld) + 3240 [0x7ff8071171d8]
+STAPEL 1877 ??? (in lumen) load address 0x1099e4000 + 0xbe8 [0x1099e4be8]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0x50f263f [0x12e6f763f]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0x50f2253 [0x12e6f7253]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0x50f2561 [0x12e6f7561]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0x50e9827 [0x12e6ee827]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xd1928e [0x12a31e28e]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xcf591c [0x12a2fa91c]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xcf9794 [0x12a2fe794]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xcf3165 [0x12a2f8165]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xcdc03c [0x12a2e103c]
+STAPEL 1877 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x109b65559]
+STAPEL 1877 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 1877 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 1877 Thread_38762: BgIOThreadPool #2
+STAPEL 1877 Thread_38762: BgIOThreadPool #2
+STAPEL 1877 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 1877 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 1877 ??? (in libnss3.dylib) load address 0x11239f000 + 0x188ff9 [0x112527ff9]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xcf0b74 [0x12a2f5b74]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xd52c26 [0x12a357c26]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xdaf2e0 [0x12a3b42e0]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xcf6f0d [0x12a2fbf0d]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xcf32f4 [0x12a2f82f4]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xcf83aa [0x12a2fd3aa]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xce85cc [0x12a2ed5cc]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0x4d62599 [0x12e367599]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0x4d5caa3 [0x12e361aa3]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0x4d5654e [0x12e35b54e]
+STAPEL 1877 SecItemCopyMatching (in Security) + 345 [0x7ff80ab3b243]
+STAPEL 1877 SecItemCopyMatching_osx(__CFDictionary const*, void const**) (in Security) + 2448 [0x7ff80ab381f4]
+STAPEL 1877 AddItemResults(__SecKeychainItem*, __SecIdentity*, SecItemParams*, __CFAllocator const*, __CFArray**, void const**) (in Security) + 605 [0x7ff80ab39e1b]
+STAPEL 1877 SecKeychainItemCopyContent (in Security) + 282 [0x7ff80ab5b2e1]
+STAPEL 1877 Security::KeychainCore::ItemImpl::getContent(SecItemClass*, SecKeychainAttributeList*, unsigned int*, void**) (in Security) + 1141 [0x7ff80ab169b7]
+STAPEL 1877 Security::KeychainCore::ItemImpl::getContent(Security::CssmClient::DbAttributes*, Security::CssmDataContainer*) (in Security) + 589 [0x7ff80ab12a57]
+STAPEL 1877 Security::CssmClient::SSDbUniqueRecordImpl::get(Security::CssmClient::DbAttributes*, Security::CssmDataContainer*, cssm_access_credentials const*) (in Security) + 32
+STAPEL 1877 Security::CssmClient::SSGroupImpl::decodeDataBlob(cssm_data const&, cssm_access_credentials const*, Security::Allocator&, cssm_data&) (in Security) + 615 [0x7ff80aa6
+STAPEL 1877 CSSM_DecryptDataFinal (in Security) + 144 [0x7ff80aaf1d24]
+STAPEL 1877 cssm_DecryptDataFinal(long, unsigned long long, cssm_data*) (in Security) + 126 [0x7ff80aa69e56]
+STAPEL 1877 Security::CSPFullPluginSession::CSPContext::final(Security::CssmData&, Security::Allocator&) (in Security) + 33 [0x7ff80a8bcf27]
+STAPEL 1877 SSCryptContext::outputSize(bool, unsigned long) (in Security) + 361 [0x7ff80aa43d35]
+STAPEL 1877 Security::SecurityServer::ClientSession::decrypt(Security::Context const&, unsigned int, Security::CssmData const&, Security::CssmData&, Security::Allocator&) (in Se
+STAPEL 1877 mach_msg (in libsystem_kernel.dylib) + 19 [0x7ff8074b8e56]
+STAPEL 1877 mach_msg_overwrite (in libsystem_kernel.dylib) + 586 [0x7ff8074bfb66]
+STAPEL 1877 mach_msg2_internal (in libsystem_kernel.dylib) + 83 [0x7ff8074c6f57]
+STAPEL 1877 mach_msg2_trap (in libsystem_kernel.dylib) + 10 [0x7ff8074b8b4e]
+STAPEL 1877 Thread_38850: osclientcerts
+STAPEL 1877 Thread_38850: osclientcerts
+STAPEL 1877 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 1877 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 1877 ??? (in libnss3.dylib) load address 0x11239f000 + 0x188ff9 [0x112527ff9]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xcf0b74 [0x12a2f5b74]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xd52c26 [0x12a357c26]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xdaf320 [0x12a3b4320]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xcf6f0d [0x12a2fbf0d]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xcf3194 [0x12a2f8194]
+STAPEL 1877 ??? (in XUL) load address 0x129605000 + 0xce9349 [0x12a2ee349]
+STAPEL 1877 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x109b65559]
+STAPEL 1877 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 1877 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAND Zwischenfassung, Beenden: haengt, Command '['/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/
+Schluesselbund vorher: antwortet (Code 44, 0.2 s)
+SEITE 01 0.9.5 vorher: geladen True nach 4302 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 3
+GEGENPROBE 01 0.9.5 vorher: beendet nach 1.1 s, Code 0; Schluesselbund antwortet (Code 44, 0.1 s)
+SEITE 02 0.9.4 vorher: geladen False nach 15232 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 1
+GEGENPROBE 02 0.9.4 vorher: beendet nach 4.3 s, Code 0; Schluesselbund antwortet (Code 44, 0.2 s)
+FREMD 03 fremder Zugriff ohne Rueckfragen: Rueckfragen aus, Zugriff Ablehnung NS_ERROR_FAILURE nach 32 ms
+GEGENPROBE 03 fremder Zugriff ohne Rueckfragen: beendet nach 1.0 s, Code 0; Schluesselbund antwortet (Code 44, 0.1 s)
+SEITE 04 0.9.5 nach Zugriff ohne Rueckfragen: geladen True nach 11832 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 3
+GEGENPROBE 04 0.9.5 nach Zugriff ohne Rueckfragen: beendet nach 0.6 s, Code 0; Schluesselbund antwortet (Code 44, 0.1 s)
+FREMD 05 fremder Zugriff mit Rueckfragen: Rueckfragen an, Zugriff offen
+GEGENPROBE 05 fremder Zugriff mit Rueckfragen: beendet nach 0.6 s, Code 0; Schluesselbund antwortet nicht in 10 s
+SEITE 06 0.9.5 nach Zugriff mit Rueckfragen: geladen True nach 1176 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 3
+GEGENPROBE 06 0.9.5 nach Zugriff mit Rueckfragen: beendet nach 0.8 s, Code 0; Schluesselbund antwortet nicht in 10 s
+FREMD 07 fremder Zugriff mit Rueckfragen: Rueckfragen an, Zugriff offen
+GEGENPROBE 07 fremder Zugriff mit Rueckfragen: beendet nach 1.1 s, Code 0; Schluesselbund antwortet nicht in 10 s
+SEITE 08 0.9.5 nach Zugriff mit Rueckfragen: geladen True nach 1591 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 3
+GEGENPROBE 08 0.9.5 nach Zugriff mit Rueckfragen: beendet nach 0.6 s, Code 0; Schluesselbund antwortet nicht in 10 s
+FREMD 09 fremder Zugriff mit Rueckfragen: Rueckfragen an, Zugriff offen
+GEGENPROBE 09 fremder Zugriff mit Rueckfragen: beendet nach 0.3 s, Code 0; Schluesselbund antwortet nicht in 10 s
+SEITE 10 0.9.5 nach Zugriff mit Rueckfragen: geladen True nach 840 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 3
+GEGENPROBE 10 0.9.5 nach Zugriff mit Rueckfragen: beendet nach 0.6 s, Code 0; Schluesselbund antwortet nicht in 10 s
+FREMD 11 fremder Zugriff mit Rueckfragen: Rueckfragen an, Zugriff offen
+GEGENPROBE 11 fremder Zugriff mit Rueckfragen: beendet nach 0.3 s, Code 0; Schluesselbund antwortet nicht in 10 s
+SEITE 12 0.9.5 nach Zugriff mit Rueckfragen: geladen True nach 1360 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 3
+GEGENPROBE 12 0.9.5 nach Zugriff mit Rueckfragen: beendet nach 0.6 s, Code 0; Schluesselbund antwortet nicht in 10 s
+BLOCKIERT False
+SEITE 13 a 0.9.5 ohne Konto: geladen True nach 1610 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 3
+GEGENPROBE 13 a 0.9.5 ohne Konto: beendet nach 0.6 s, Code 0; Schluesselbund antwortet nicht in 10 s
+SEITE 14 b 0.9.4 ohne Konto: geladen False nach 15020 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 1
+FAEDEN 14 b 0.9.4 ohne Konto: DispatchQueue_1: com.apple.main-thread  (serial) | AsyncSignalControlThread | ohne Namen | com.apple.NSEventThread | glean.dispatcher | IPC I/O Parent | Socket Thread | IPDL Background | BackgroundThreadPool #1 | HTML5 Parser | StyleThread#1 | StyleThread#2 | JS Watchdog | Timer | Cache2 I/O | Cookie | TaskController #0 | TaskController #1 | TaskController #2 | TaskController #3 | BackgroundThreadPool #2 | QuotaManager IO | IPC Launch | Worker Launcher | VsyncIOThread | Compositor | ImageIO | Permission | DNS Resolver #1 | SSL Cert #1 | GMPThread | ImageBridgeChld | ProcessHangMon | AudioIPC Server RPC | AudioIPC Server Callback | AudioIPC DeviceCollection RPC | RemoteLzyStream | StreamTrans #50 | sqldb:a9d8337c.sqlite #1 | DOM Worker | JS Wasm MachExceptionHandler | sqldb:places.sqlite #2 | sqldb:content-prefs.sqlite #3 | sqldb:places.sqlite #4 | sqldb:protections.sqlite #5 | SSL Cert #2 | URL Classifier | DOM Worker | SSL Cert #3 | sqldb:places.sqlite #6 | glean.mps | DNS Resolver #2 | SSL Cert #4 | SSL Cert #5 | BgIOThreadPool #5 | Shutdown Hang Terminator | IndexedDB IO #17 | StreamTrans #72 | StreamTrans #77 | StreamTrans #79
+FADEN-DA 14 b 0.9.4 ohne Konto: Socket Thread True, SSL Cert True
+URSACHE 14 b 0.9.4 ohne Konto: Faden BackgroundThreadPool #2: Eintrag lesen False, Suche True, wartet auf macOS True, wartet auf Sperre False
+STAPEL 14 b 0.9.4 ohne Konto 1185 Thread_77018 DispatchQueue_1: com.apple.main-thread (serial)
+STAPEL 14 b 0.9.4 ohne Konto 1185 start (in dyld) + 3240 [0x7ff8071171d8]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in lumen) load address 0x1059f2000 + 0xbe8 [0x1059f2be8]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x50f263f [0x12cadf63f]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x50f2253 [0x12cadf253]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x50f2561 [0x12cadf561]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x50e978a [0x12cad678a]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x50fb32d [0x12cae832d]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xc25f26 [0x128612f26]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xc82034 [0x12866f034]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x5dac7d [0x127fc7c7d]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x5da8f3 [0x127fc78f3]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x5d8aa2 [0x127fc5aa2]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x623d7b [0x128010d7b]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x623e79 [0x128010e79]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf2a8d [0x1286dfa8d]
+STAPEL 14 b 0.9.4 ohne Konto 1184 ??? (in XUL) load address 0x1279ed000 + 0xcf3165 [0x1286e0165]
+STAPEL 14 b 0.9.4 ohne Konto 1184 ??? (in XUL) load address 0x1279ed000 + 0xcdc03c [0x1286c903c]
+STAPEL 14 b 0.9.4 ohne Konto 1184 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x105b73559]
+STAPEL 14 b 0.9.4 ohne Konto 1184 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 14 b 0.9.4 ohne Konto 1184 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0xcf3261 [0x1286e0261]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0xce2be5 [0x1286cfbe5]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0xcdbd9a [0x1286c8d9a]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0xcdbb5a [0x1286c8b5a]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0xcddb59 [0x1286cab59]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0xce30c3 [0x1286d00c3]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0xceb30a [0x1286d830a]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0xceba92 [0x1286d8a92]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x1942325 [0x12932f325]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x1942573 [0x12932f573]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x1923d19 [0x129310d19]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x193c3f0 [0x1293293f0]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x192ea10 [0x12931ba10]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x191cd54 [0x129309d54]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x191cfa4 [0x129309fa4]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x1909224 [0x1292f6224]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x1909381 [0x1292f6381]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x19094c8 [0x1292f64c8]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x47da7f1 [0x12c1c77f1]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x47dd1fa [0x12c1ca1fa]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x4784c91 [0x12c171c91]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x4ecce31 [0x12c8b9e31]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x638c16b [0x12dd7916b]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x691841b [0x12e30541b]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x688e554 [0x12e27b554]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x6884fdd [0x12e271fdd]
+STAPEL 14 b 0.9.4 ohne Konto 1 ??? (in XUL) load address 0x1279ed000 + 0x688733c [0x12e27433c]
+STAPEL 14 b 0.9.4 ohne Konto 1 _dispatch_semaphore_signal_slow (in libdispatch.dylib) + 39 [0x7ff807344e1d]
+STAPEL 14 b 0.9.4 ohne Konto 1 _dispatch_sema4_signal (in libdispatch.dylib) + 21 [0x7ff8073449a3]
+STAPEL 14 b 0.9.4 ohne Konto 1 semaphore_signal_trap (in libsystem_kernel.dylib) + 10 [0x7ff8074b8aa6]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Thread_77267: Socket Thread
+STAPEL 14 b 0.9.4 ohne Konto 1185 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in libnss3.dylib) load address 0x10e39f000 + 0x188ff9 [0x10e527ff9]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf0b74 [0x1286ddb74]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xd52c26 [0x12873fc26]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xdaf2e0 [0x12879c2e0]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf6f0d [0x1286e3f0d]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf32f4 [0x1286e02f4]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x6263ad [0x1280133ad]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x624fdb [0x128011fdb]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d6ca96 [0x12c759a96]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf9794 [0x1286e6794]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf3194 [0x1286e0194]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xce9349 [0x1286d6349]
+STAPEL 14 b 0.9.4 ohne Konto 1185 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x105b73559]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 14 b 0.9.4 ohne Konto 1185 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Thread_77444: BackgroundThreadPool #2
+STAPEL 14 b 0.9.4 ohne Konto 1185 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in libnss3.dylib) load address 0x10e39f000 + 0x188ff9 [0x10e527ff9]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf0b74 [0x1286ddb74]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xd52c26 [0x12873fc26]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xdaf2e0 [0x12879c2e0]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf6f0d [0x1286e3f0d]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf32f4 [0x1286e02f4]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf83aa [0x1286e53aa]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xce85cc [0x1286d55cc]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4da082b [0x12c78d82b]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d9f671 [0x12c78c671]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d53daa [0x12c740daa]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d534f1 [0x12c7404f1]
+STAPEL 14 b 0.9.4 ohne Konto 1185 SecItemCopyMatching (in Security) + 345 [0x7ff80ab3b243]
+STAPEL 14 b 0.9.4 ohne Konto 1185 SecItemCopyMatching_osx(__CFDictionary const*, void const**) (in Security) + 327 [0x7ff80ab379ab]
+STAPEL 14 b 0.9.4 ohne Konto 1185 SecKeychainSearchCopyNext (in Security) + 161 [0x7ff80a8b5e10]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Security::KeychainCore::KCCursorImpl::next(Security::KeychainCore::Item&) (in Security) + 1224 [0x7ff80a8b6540]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Security::CssmClient::DbImpl::dbBlobVersion() (in Security) + 213 [0x7ff80aa610b5]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Security::CssmClient::DbImpl::handle() (in Security) + 57 [0x7ff80aa4018d]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Security::CssmClient::DbImpl::activate() (in Security) + 78 [0x7ff80a8aa9d8]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Security::CssmClient::DbImpl::open() (in Security) + 362 [0x7ff80a8aabaa]
+STAPEL 14 b 0.9.4 ohne Konto 1185 CSSM_DL_Authenticate (in Security) + 162 [0x7ff80a8b475b]
+STAPEL 14 b 0.9.4 ohne Konto 1185 cssm_Authenticate(cssm_dl_db_handle, unsigned int, cssm_access_credentials const*) (in Security) + 135 [0x7ff80a8b48aa]
+STAPEL 14 b 0.9.4 ohne Konto 1185 SSDLSession::Authenticate(long, unsigned int, Security::AccessCredentials const&) (in Security) + 101 [0x7ff80a8b49cb]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Security::SecurityServer::ClientSession::authenticateDb(unsigned int, unsigned int, Security::AccessCredentials const*) (in Security) + 169 [0x7ff80a8b4beb]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ucsp_client_authenticateDb (in Security) + 249 [0x7ff80a8b56a9]
+STAPEL 14 b 0.9.4 ohne Konto 1185 mach_msg (in libsystem_kernel.dylib) + 19 [0x7ff8074b8e56]
+STAPEL 14 b 0.9.4 ohne Konto 1185 mach_msg_overwrite (in libsystem_kernel.dylib) + 586 [0x7ff8074bfb66]
+STAPEL 14 b 0.9.4 ohne Konto 1185 mach_msg2_internal (in libsystem_kernel.dylib) + 83 [0x7ff8074c6f57]
+STAPEL 14 b 0.9.4 ohne Konto 1185 mach_msg2_trap (in libsystem_kernel.dylib) + 10 [0x7ff8074b8b4e]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Thread_77574: SSL Cert #1
+STAPEL 14 b 0.9.4 ohne Konto 1185 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in libnss3.dylib) load address 0x10e39f000 + 0x188ff9 [0x10e527ff9]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf0b74 [0x1286ddb74]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xd52c26 [0x12873fc26]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xdaf2e0 [0x12879c2e0]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf6f0d [0x1286e3f0d]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf32f4 [0x1286e02f4]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf83aa [0x1286e53aa]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d6e6df [0x12c75b6df]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d9947e [0x12c78647e]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d9fb71 [0x12c78cb71]
+STAPEL 14 b 0.9.4 ohne Konto 1185 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x105b73559]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 14 b 0.9.4 ohne Konto 1185 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Thread_77778: SSL Cert #2
+STAPEL 14 b 0.9.4 ohne Konto 1185 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in libnss3.dylib) load address 0x10e39f000 + 0x188ff9 [0x10e527ff9]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf0b74 [0x1286ddb74]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xd52c26 [0x12873fc26]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xdaf2e0 [0x12879c2e0]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf6f0d [0x1286e3f0d]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf32f4 [0x1286e02f4]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf83aa [0x1286e53aa]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d6e6df [0x12c75b6df]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d9947e [0x12c78647e]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d9fb71 [0x12c78cb71]
+STAPEL 14 b 0.9.4 ohne Konto 1185 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x105b73559]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 14 b 0.9.4 ohne Konto 1185 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Thread_77805: SSL Cert #3
+STAPEL 14 b 0.9.4 ohne Konto 1185 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in libnss3.dylib) load address 0x10e39f000 + 0x188ff9 [0x10e527ff9]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf0b74 [0x1286ddb74]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xd52c26 [0x12873fc26]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xdaf2e0 [0x12879c2e0]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf6f0d [0x1286e3f0d]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf32f4 [0x1286e02f4]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf83aa [0x1286e53aa]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d6e6df [0x12c75b6df]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d9947e [0x12c78647e]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d9fb71 [0x12c78cb71]
+STAPEL 14 b 0.9.4 ohne Konto 1185 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x105b73559]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 14 b 0.9.4 ohne Konto 1185 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Thread_78494: SSL Cert #4
+STAPEL 14 b 0.9.4 ohne Konto 1185 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in libnss3.dylib) load address 0x10e39f000 + 0x188ff9 [0x10e527ff9]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf0b74 [0x1286ddb74]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xd52c26 [0x12873fc26]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xdaf2e0 [0x12879c2e0]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf6f0d [0x1286e3f0d]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf32f4 [0x1286e02f4]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf83aa [0x1286e53aa]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d6e6df [0x12c75b6df]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d9947e [0x12c78647e]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d9fb71 [0x12c78cb71]
+STAPEL 14 b 0.9.4 ohne Konto 1185 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x105b73559]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 14 b 0.9.4 ohne Konto 1185 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 14 b 0.9.4 ohne Konto 1185 Thread_78735: SSL Cert #5
+STAPEL 14 b 0.9.4 ohne Konto 1185 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in libnss3.dylib) load address 0x10e39f000 + 0x188ff9 [0x10e527ff9]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf0b74 [0x1286ddb74]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xd52c26 [0x12873fc26]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xdaf2e0 [0x12879c2e0]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf6f0d [0x1286e3f0d]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf32f4 [0x1286e02f4]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0xcf83aa [0x1286e53aa]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d6e6df [0x12c75b6df]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d9947e [0x12c78647e]
+STAPEL 14 b 0.9.4 ohne Konto 1185 ??? (in XUL) load address 0x1279ed000 + 0x4d9fb71 [0x12c78cb71]
+STAPEL 14 b 0.9.4 ohne Konto 1185 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x105b73559]
+STAPEL 14 b 0.9.4 ohne Konto 1185 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 14 b 0.9.4 ohne Konto 1185 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+GEGENPROBE 14 b 0.9.4 ohne Konto: HAENGT, nach 25 s noch da; Schluesselbund antwortet nicht in 10 s
+SEITE 15 c 0.9.5 ohne Konto, enterprise_roots aus: geladen True nach 1864 ms, certstorage offen Fehler TypeError, enterprise_roots False, Stufe 3
+GEGENPROBE 15 c 0.9.5 ohne Konto, enterprise_roots aus: beendet nach 0.8 s, Code 0; Schluesselbund antwortet nicht in 10 s
+SEITE 16 a 0.9.5 ohne Konto: geladen True nach 884 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 3
+GEGENPROBE 16 a 0.9.5 ohne Konto: beendet nach 0.4 s, Code 0; Schluesselbund antwortet nicht in 10 s
+SEITE 17 b 0.9.4 ohne Konto: geladen False nach 15225 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 1
+FAEDEN 17 b 0.9.4 ohne Konto: DispatchQueue_1: com.apple.main-thread  (serial) | AsyncSignalControlThread | com.apple.NSEventThread | glean.dispatcher | IPC I/O Parent | Socket Thread | IPDL Background | BackgroundThreadPool #1 | HTML5 Parser | StyleThread#1 | StyleThread#2 | JS Watchdog | Timer | Cache2 I/O | Cookie | TaskController #0 | TaskController #1 | TaskController #2 | TaskController #3 | BackgroundThreadPool #2 | QuotaManager IO | IPC Launch | Worker Launcher | VsyncIOThread | Compositor | ImageIO | Permission | DNS Resolver #1 | SSL Cert #1 | GMPThread | ImageBridgeChld | ProcessHangMon | AudioIPC Server RPC | AudioIPC Server Callback | AudioIPC DeviceCollection RPC | RemoteLzyStream | StreamTrans #38 | sqldb:525a7d6c.sqlite #1 | DOM Worker | JS Wasm MachExceptionHandler | sqldb:places.sqlite #2 | sqldb:content-prefs.sqlite #3 | sqldb:places.sqlite #4 | sqldb:protections.sqlite #5 | DOM Worker | sqldb:places.sqlite #6 | SSL Cert #2 | URL Classifier | SSL Cert #3 | glean.mps | DNS Resolver #2 | SSL Cert #4 | SSL Cert #5 | ohne Namen | BgIOThreadPool #3 | Shutdown Hang Terminator | IndexedDB IO #22 | StreamTrans #57 | StreamTrans #63 | StreamTrans #65
+FADEN-DA 17 b 0.9.4 ohne Konto: Socket Thread True, SSL Cert True
+URSACHE 17 b 0.9.4 ohne Konto: Faden BackgroundThreadPool #1: Eintrag lesen False, Suche True, wartet auf macOS True, wartet auf Sperre False
+STAPEL 17 b 0.9.4 ohne Konto 1529 Thread_86805 DispatchQueue_1: com.apple.main-thread (serial)
+STAPEL 17 b 0.9.4 ohne Konto 1529 start (in dyld) + 3240 [0x7ff8071171d8]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in lumen) load address 0x10943b000 + 0xbe8 [0x10943bbe8]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x50f263f [0x12fc7463f]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x50f2253 [0x12fc74253]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x50f2561 [0x12fc74561]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x50e978a [0x12fc6b78a]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x50fb32d [0x12fc7d32d]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xc25f26 [0x12b7a7f26]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xc82034 [0x12b804034]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x5dac7d [0x12b15cc7d]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x5da8f3 [0x12b15c8f3]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x5d8aa2 [0x12b15aaa2]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x623d7b [0x12b1a5d7b]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x623e79 [0x12b1a5e79]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf2a8d [0x12b874a8d]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf3165 [0x12b875165]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcdc03c [0x12b85e03c]
+STAPEL 17 b 0.9.4 ohne Konto 1529 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x1095bc559]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 17 b 0.9.4 ohne Konto 1529 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Thread_86840: Socket Thread
+STAPEL 17 b 0.9.4 ohne Konto 1529 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in libnss3.dylib) load address 0x111d9f000 + 0x188ff9 [0x111f27ff9]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf0b74 [0x12b872b74]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xd52c26 [0x12b8d4c26]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xdaf2e0 [0x12b9312e0]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf6f0d [0x12b878f0d]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf32f4 [0x12b8752f4]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x6263ad [0x12b1a83ad]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x624fdb [0x12b1a6fdb]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d6ca96 [0x12f8eea96]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf9794 [0x12b87b794]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf3194 [0x12b875194]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xce9349 [0x12b86b349]
+STAPEL 17 b 0.9.4 ohne Konto 1529 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x1095bc559]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 17 b 0.9.4 ohne Konto 1529 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Thread_86842: BackgroundThreadPool #1
+STAPEL 17 b 0.9.4 ohne Konto 1529 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in libnss3.dylib) load address 0x111d9f000 + 0x188ff9 [0x111f27ff9]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf0b74 [0x12b872b74]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xd52c26 [0x12b8d4c26]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xdaf2e0 [0x12b9312e0]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf6f0d [0x12b878f0d]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf32f4 [0x12b8752f4]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf83aa [0x12b87a3aa]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xce85cc [0x12b86a5cc]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4da082b [0x12f92282b]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d9f671 [0x12f921671]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d53daa [0x12f8d5daa]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d534f1 [0x12f8d54f1]
+STAPEL 17 b 0.9.4 ohne Konto 1529 SecItemCopyMatching (in Security) + 345 [0x7ff80ab3b243]
+STAPEL 17 b 0.9.4 ohne Konto 1529 SecItemCopyMatching_osx(__CFDictionary const*, void const**) (in Security) + 327 [0x7ff80ab379ab]
+STAPEL 17 b 0.9.4 ohne Konto 1529 SecKeychainSearchCopyNext (in Security) + 161 [0x7ff80a8b5e10]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Security::KeychainCore::KCCursorImpl::next(Security::KeychainCore::Item&) (in Security) + 1224 [0x7ff80a8b6540]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Security::CssmClient::DbImpl::dbBlobVersion() (in Security) + 213 [0x7ff80aa610b5]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Security::CssmClient::DbImpl::handle() (in Security) + 57 [0x7ff80aa4018d]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Security::CssmClient::DbImpl::activate() (in Security) + 78 [0x7ff80a8aa9d8]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Security::CssmClient::DbImpl::open() (in Security) + 362 [0x7ff80a8aabaa]
+STAPEL 17 b 0.9.4 ohne Konto 1529 CSSM_DL_Authenticate (in Security) + 162 [0x7ff80a8b475b]
+STAPEL 17 b 0.9.4 ohne Konto 1529 cssm_Authenticate(cssm_dl_db_handle, unsigned int, cssm_access_credentials const*) (in Security) + 135 [0x7ff80a8b48aa]
+STAPEL 17 b 0.9.4 ohne Konto 1529 SSDLSession::Authenticate(long, unsigned int, Security::AccessCredentials const&) (in Security) + 101 [0x7ff80a8b49cb]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Security::SecurityServer::ClientSession::authenticateDb(unsigned int, unsigned int, Security::AccessCredentials const*) (in Security) + 169 [0x7ff80a8b4beb]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ucsp_client_authenticateDb (in Security) + 249 [0x7ff80a8b56a9]
+STAPEL 17 b 0.9.4 ohne Konto 1529 mach_msg (in libsystem_kernel.dylib) + 19 [0x7ff8074b8e56]
+STAPEL 17 b 0.9.4 ohne Konto 1529 mach_msg_overwrite (in libsystem_kernel.dylib) + 586 [0x7ff8074bfb66]
+STAPEL 17 b 0.9.4 ohne Konto 1529 mach_msg2_internal (in libsystem_kernel.dylib) + 83 [0x7ff8074c6f57]
+STAPEL 17 b 0.9.4 ohne Konto 1529 mach_msg2_trap (in libsystem_kernel.dylib) + 10 [0x7ff8074b8b4e]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Thread_86999: SSL Cert #1
+STAPEL 17 b 0.9.4 ohne Konto 1529 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in libnss3.dylib) load address 0x111d9f000 + 0x188ff9 [0x111f27ff9]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf0b74 [0x12b872b74]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xd52c26 [0x12b8d4c26]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xdaf2e0 [0x12b9312e0]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf6f0d [0x12b878f0d]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf32f4 [0x12b8752f4]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf83aa [0x12b87a3aa]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d6e6df [0x12f8f06df]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d9947e [0x12f91b47e]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d9fb71 [0x12f921b71]
+STAPEL 17 b 0.9.4 ohne Konto 1529 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x1095bc559]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 17 b 0.9.4 ohne Konto 1529 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Thread_87145: SSL Cert #2
+STAPEL 17 b 0.9.4 ohne Konto 1529 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in libnss3.dylib) load address 0x111d9f000 + 0x188ff9 [0x111f27ff9]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf0b74 [0x12b872b74]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xd52c26 [0x12b8d4c26]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xdaf2e0 [0x12b9312e0]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf6f0d [0x12b878f0d]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf32f4 [0x12b8752f4]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf83aa [0x12b87a3aa]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d6e6df [0x12f8f06df]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d9947e [0x12f91b47e]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d9fb71 [0x12f921b71]
+STAPEL 17 b 0.9.4 ohne Konto 1529 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x1095bc559]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 17 b 0.9.4 ohne Konto 1529 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Thread_87181: SSL Cert #3
+STAPEL 17 b 0.9.4 ohne Konto 1529 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in libnss3.dylib) load address 0x111d9f000 + 0x188ff9 [0x111f27ff9]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf0b74 [0x12b872b74]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xd52c26 [0x12b8d4c26]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xdaf2e0 [0x12b9312e0]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf6f0d [0x12b878f0d]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf32f4 [0x12b8752f4]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf83aa [0x12b87a3aa]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d6e6df [0x12f8f06df]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d9947e [0x12f91b47e]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d9fb71 [0x12f921b71]
+STAPEL 17 b 0.9.4 ohne Konto 1529 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x1095bc559]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 17 b 0.9.4 ohne Konto 1529 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Thread_87777: SSL Cert #4
+STAPEL 17 b 0.9.4 ohne Konto 1529 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in libnss3.dylib) load address 0x111d9f000 + 0x188ff9 [0x111f27ff9]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf0b74 [0x12b872b74]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xd52c26 [0x12b8d4c26]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xdaf2e0 [0x12b9312e0]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf6f0d [0x12b878f0d]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf32f4 [0x12b8752f4]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf83aa [0x12b87a3aa]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d6e6df [0x12f8f06df]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d9947e [0x12f91b47e]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d9fb71 [0x12f921b71]
+STAPEL 17 b 0.9.4 ohne Konto 1529 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x1095bc559]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 17 b 0.9.4 ohne Konto 1529 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+STAPEL 17 b 0.9.4 ohne Konto 1529 Thread_87868: SSL Cert #5
+STAPEL 17 b 0.9.4 ohne Konto 1529 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff8074f882f]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff8074fcd49]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in libnss3.dylib) load address 0x111d9f000 + 0x188ff9 [0x111f27ff9]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf0b74 [0x12b872b74]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xd52c26 [0x12b8d4c26]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xdaf2e0 [0x12b9312e0]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf6f0d [0x12b878f0d]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf32f4 [0x12b8752f4]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0xcf83aa [0x12b87a3aa]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d6e6df [0x12f8f06df]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d9947e [0x12f91b47e]
+STAPEL 17 b 0.9.4 ohne Konto 1529 ??? (in XUL) load address 0x12ab82000 + 0x4d9fb71 [0x12f921b71]
+STAPEL 17 b 0.9.4 ohne Konto 1529 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x1095bc559]
+STAPEL 17 b 0.9.4 ohne Konto 1529 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff8074fd1f7]
+STAPEL 17 b 0.9.4 ohne Konto 1529 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff8074bb712]
+RUECKFRAGE 19:32:49 offen 1, neu 1, waehrend: alt Zwischenfassung
+GEGENPROBE 17 b 0.9.4 ohne Konto: HAENGT, nach 25 s noch da; Schluesselbund antwortet (Code 44, 6.5 s)
+SEITE 18 c 0.9.5 ohne Konto, enterprise_roots aus: geladen True nach 1269 ms, certstorage offen Fehler TypeError, enterprise_roots False, Stufe 3
+GEGENPROBE 18 c 0.9.5 ohne Konto, enterprise_roots aus: beendet nach 0.7 s, Code 0; Schluesselbund antwortet (Code 44, 0.1 s)
+SEITE 19 a 0.9.5 ohne Konto: geladen True nach 1575 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 3
+GEGENPROBE 19 a 0.9.5 ohne Konto: beendet nach 0.8 s, Code 0; Schluesselbund antwortet (Code 44, 0.1 s)
+SEITE 20 b 0.9.4 ohne Konto: geladen True nach 4628 ms, certstorage offen Fehler TypeError, enterprise_roots True, Stufe 1
+GEGENPROBE 20 b 0.9.4 ohne Konto: beendet nach 0.7 s, Code 0; Schluesselbund antwortet (Code 44, 0.2 s)
+SEITE 21 c 0.9.5 ohne Konto, enterprise_roots aus: geladen True nach 1416 ms, certstorage offen Fehler TypeError, enterprise_roots False, Stufe 3
+GEGENPROBE 21 c 0.9.5 ohne Konto, enterprise_roots aus: beendet nach 0.8 s, Code 0; Schluesselbund antwortet (Code 44, 0.1 s)
+ERGEBNIS 0.9.5 vorher: beendet
+ERGEBNIS 0.9.4 vorher: beendet
+ERGEBNIS 0.9.5 nach Zugriff ohne Rueckfragen: beendet
+ERGEBNIS 0.9.5 nach Zugriff mit Rueckfragen: beendet, beendet, beendet, beendet
+ERGEBNIS a 0.9.5 ohne Konto: beendet, beendet, beendet
+ERGEBNIS b 0.9.4 ohne Konto: haengt, haengt, beendet
+ERGEBNIS c 0.9.5 ohne Konto, enterprise_roots aus: beendet, beendet, beendet
+ERGEBNIS ueber-094: nicht bestanden (1), 933 s
+Ende: 1
+.github/lunera/verify.sh: line 117:  2584 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
