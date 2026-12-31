@@ -1,0 +1,154 @@
+DMG geprueft: 0e44642bd6b6e0101880061e07ab5ccc2aca445e1c752023fde9a60cd231a1d9, erwartet: 0e44642bd6b6e0101880061e07ab5ccc2aca445e1c752023fde9a60cd231a1d9
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-31 19:20:53.206 system_profiler[4656:18959] Device PreExisted [00000001000002d9] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 19:21:01 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+
+== 19:21:01 Datei ==
+-rw-r--r--  1 runner  staff  150699381 Dec 31 19:20 /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+0e44642bd6b6e0101880061e07ab5ccc2aca445e1c752023fde9a60cd231a1d9  /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+verified   CRC32 $27053CD8
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27816041320845325
+Format: ULMO
+
+== 19:21:14 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 19:21:25 update95 mit 0.9.6 ==
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.mIoMTorse3/0.9.2.dmg: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.mIoMTorse3/0.9.4.dmg: OK
+/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.mIoMTorse3/0.9.5.dmg: OK
+
+== 19:23:24 ueber-094
+PHASE 19:23:26 alt 0.9.2, Abfragefenster offen: 0
+RUECKFRAGE 19:23:26 offen 0, neu 0, waehrend: alt 0.9.2
+ok   Update: alte Version               0.9.2 (0 s)
+ok   Update: Daten anlegen              Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 809]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (116 s)
+STUFE Stufe vor dem Beenden 1, key-store.dat da
+ok   Update: altes Lunera beenden       Code 0 nach 1.5 s, Stufe vor dem Beenden 1, key-store.dat da (2 s)
+PHASE 19:25:54 alt Zwischenfassung, Abfragefenster offen: 0
+STAND Zwischenfassung, Daten: (False, 'Lesezeichen Update-Probe, Kachel da True, Konto da False, nach Passwort gesperrt None, Eintraege 1 (beim Start gesperrt: None)')
+STUFE Stufe vor dem Beenden 1, key-store.dat da
+STAPEL 1341 Thread_36962 DispatchQueue_1: com.apple.main-thread (serial)
+STAPEL 1341 Thread_36962 DispatchQueue_1: com.apple.main-thread (serial)
+STAPEL 1341 start (in dyld) + 3240 [0x7ff8188d31d8]
+STAPEL 1341 ??? (in lumen) load address 0x10a97e000 + 0xbe8 [0x10a97ebe8]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0x50f263f [0x1330f263f]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0x50f2253 [0x1330f2253]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0x50f2561 [0x1330f2561]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0x50e9827 [0x1330e9827]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xd1928e [0x12ed1928e]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xcf591c [0x12ecf591c]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xcf9794 [0x12ecf9794]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xcf3165 [0x12ecf3165]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xcdc03c [0x12ecdc03c]
+STAPEL 1341 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x10aaff559]
+STAPEL 1341 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff818cb91f7]
+STAPEL 1341 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff818c77712]
+STAPEL 1341 Thread_37719: osclientcerts
+STAPEL 1341 Thread_37719: osclientcerts
+STAPEL 1341 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff818cb482f]
+STAPEL 1341 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff818cb8d49]
+STAPEL 1341 ??? (in libnss3.dylib) load address 0x11339f000 + 0x188ff9 [0x113527ff9]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xcf0b74 [0x12ecf0b74]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xd52c26 [0x12ed52c26]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xdaf320 [0x12edaf320]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xcf6f0d [0x12ecf6f0d]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xcf3194 [0x12ecf3194]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xce9349 [0x12ece9349]
+STAPEL 1341 mozilla::detail::ConditionVariableImpl::wait(mozilla::detail::MutexImpl&) (in libmozglue.dylib) + 9 [0x10aaff559]
+STAPEL 1341 _pthread_cond_wait (in libsystem_pthread.dylib) + 994 [0x7ff818cb91f7]
+STAPEL 1341 __psynch_cvwait (in libsystem_kernel.dylib) + 10 [0x7ff818c77712]
+STAPEL 1341 Thread_37861: BgIOThreadPool #4
+STAPEL 1341 Thread_37861: BgIOThreadPool #4
+STAPEL 1341 thread_start (in libsystem_pthread.dylib) + 15 [0x7ff818cb482f]
+STAPEL 1341 _pthread_start (in libsystem_pthread.dylib) + 115 [0x7ff818cb8d49]
+STAPEL 1341 ??? (in libnss3.dylib) load address 0x11339f000 + 0x188ff9 [0x113527ff9]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xcf0b74 [0x12ecf0b74]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xd52c26 [0x12ed52c26]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xdaf2e0 [0x12edaf2e0]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xcf6f0d [0x12ecf6f0d]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xcf32f4 [0x12ecf32f4]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xcf83aa [0x12ecf83aa]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0xce85cc [0x12ece85cc]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0x4d62599 [0x132d62599]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0x4d5caa3 [0x132d5caa3]
+STAPEL 1341 ??? (in XUL) load address 0x12e000000 + 0x4d5654e [0x132d5654e]
+STAPEL 1341 SecItemCopyMatching (in Security) + 345 [0x7ff81c2f7243]
+STAPEL 1341 SecItemCopyMatching_osx(__CFDictionary const*, void const**) (in Security) + 2448 [0x7ff81c2f41f4]
+STAPEL 1341 AddItemResults(__SecKeychainItem*, __SecIdentity*, SecItemParams*, __CFAllocator const*, __CFArray**, void const**) (in Security) + 605 [0x7ff81c2f5e1b]
+STAPEL 1341 SecKeychainItemCopyContent (in Security) + 282 [0x7ff81c3172e1]
+STAPEL 1341 Security::KeychainCore::ItemImpl::getContent(SecItemClass*, SecKeychainAttributeList*, unsigned int*, void**) (in Security) + 1141 [0x7ff81c2d29b7]
+STAPEL 1341 Security::KeychainCore::ItemImpl::getContent(Security::CssmClient::DbAttributes*, Security::CssmDataContainer*) (in Security) + 589 [0x7ff81c2cea57]
+STAPEL 1341 Security::CssmClient::SSDbUniqueRecordImpl::get(Security::CssmClient::DbAttributes*, Security::CssmDataContainer*, cssm_access_credentials const*) (in Security) + 32
+STAPEL 1341 Security::CssmClient::SSGroupImpl::decodeDataBlob(cssm_data const&, cssm_access_credentials const*, Security::Allocator&, cssm_data&) (in Security) + 615 [0x7ff81c22
+STAPEL 1341 CSSM_DecryptDataFinal (in Security) + 144 [0x7ff81c2add24]
+STAPEL 1341 cssm_DecryptDataFinal(long, unsigned long long, cssm_data*) (in Security) + 126 [0x7ff81c225e56]
+STAPEL 1341 Security::CSPFullPluginSession::CSPContext::final(Security::CssmData&, Security::Allocator&) (in Security) + 33 [0x7ff81c078f27]
+STAPEL 1341 SSCryptContext::outputSize(bool, unsigned long) (in Security) + 361 [0x7ff81c1ffd35]
+STAPEL 1341 Security::SecurityServer::ClientSession::decrypt(Security::Context const&, unsigned int, Security::CssmData const&, Security::CssmData&, Security::Allocator&) (in Se
+STAPEL 1341 mach_msg (in libsystem_kernel.dylib) + 19 [0x7ff818c74e56]
+STAPEL 1341 mach_msg_overwrite (in libsystem_kernel.dylib) + 586 [0x7ff818c7bb66]
+STAPEL 1341 mach_msg2_internal (in libsystem_kernel.dylib) + 83 [0x7ff818c82f57]
+STAPEL 1341 mach_msg2_trap (in libsystem_kernel.dylib) + 10 [0x7ff818c74b4e]
+STAND Zwischenfassung, Beenden: haengt, Command '['/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/
+PHASE 19:27:11 neu erster Start, Abfragefenster offen: 0
+ok   Update: erster Start, Version      0.9.6 (0 s)
+ok   Update: fragt nach dem Master-Passwort Unlock vault Signed in as demo konto. Enter your master password to open the vault. Unlock (5 s)
+ok   Update: erster Start, Daten        Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: True) (1 s)
+ok   Update: erster Start, Farbton      vorher ['sturm', 'kurven'], nachher ['sturm', 'kurven'] (0 s)
+ok   Update: erster Start, Seite laden  geladen True nach 2627 ms, Abfragefenster offen: 0 (3 s)
+ok   Update: erster Start, Vault offen  beim Start gesperrt True; Dateien ['key-store.dat', 'key-store.names'], eigener Name True, Namen 1, Eintrag lesbar True (0 s)
+ok   Update: Eintrag lesbar             ['S Stadtbibliothek ausweis-2041'] (6 s)
+FENSTER vor dem Ausfuellen: aktiv [False, False], Versuche 10
+FENSTER nach vorn geholt: aktiv [True, True], open Code 0, Prozesse 1
+ok   Update: Ausfuellen                 alter Eintrag fuellt die Anmeldeseite aus (43 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Update: erster Start, Beenden      Code 0 nach 0.4 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 19:28:26 neu zweiter Start, Abfragefenster offen: 0
+ok   Update: zweiter Start, Version     0.9.6 (0 s)
+ok   Update: zweiter Start, Daten       Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+ok   Update: zweiter Start, Farbton     vorher ['sturm', 'kurven'], nachher ['sturm', 'kurven'] (0 s)
+ok   Update: zweiter Start, Seite laden geladen True nach 1970 ms, Abfragefenster offen: 0 (2 s)
+ok   Update: zweiter Start, Vault offen beim Start gesperrt False; Dateien ['key-store.dat', 'key-store.names'], eigener Name True, Namen 1, Eintrag lesbar True (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Update: zweiter Start, Beenden     Code 0 nach 0.7 s, Stufe vor dem Beenden 3, key-store.dat da (0 s)
+PHASE 19:28:40 neu dritter Start, Abfragefenster offen: 0
+ok   Update: dritter Start, Version     0.9.6 (0 s)
+ok   Update: dritter Start, Daten       Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: False) (0 s)
+ok   Update: dritter Start, Farbton     vorher ['sturm', 'kurven'], nachher ['sturm', 'kurven'] (0 s)
+ok   Update: dritter Start, Seite laden geladen True nach 3032 ms, Abfragefenster offen: 0 (3 s)
+ok   Update: dritter Start, Vault offen beim Start gesperrt False; Dateien ['key-store.dat', 'key-store.names'], eigener Name True, Namen 1, Eintrag lesbar True (0 s)
+STUFE Stufe vor dem Beenden 3, key-store.dat da
+ok   Update: dritter Start, Beenden     Code 0 nach 1.1 s, Stufe vor dem Beenden 3, key-store.dat da (1 s)
+ok   Update: neue Fassung oeffnet keine Abfrage von macOS neue Fassung oeffnete 0 Abfragefenster; vorher durch alte Fassungen: 0; noch offen: 0; Beobachter lief: True (2 s)
+PHASE 19:28:57 absichtlicher Zugriff auf den fremden Eintrag, Abfragefenster offen: 0
+STUFE Stufe vor dem Beenden 3, key-store.dat fehlt
+ok   Update: Beenden waehrend der Zugriff haengt Zugriff offen, Stufe 3, Code 0 nach 1.4 s, Stufe vor dem Beenden 3, key-store.dat fehlt nach 1.5 s (4 s)
+ok   Update: danach alles da            Lesezeichen Kurz-vorher, Einstellung da; Lesezeichen Update-Probe, Kachel da True, Konto da True, nach Passwort gesperrt False, Eintraege 1 (beim Start gesperrt: True) (7 s)
+KONSOLE danach Start: Lunera Konto: Eintrag im Schluesselbund entfernen Schluesselbund antwortet nicht
+STUFE Stufe vor dem Beenden 3, key-store.dat fehlt
+ok   Update: danach Beenden             Code 0 nach 0.2 s, Stufe vor dem Beenden 3, key-store.dat fehlt (0 s)
+Update: 28 von 28 bestanden 
+ERGEBNIS ueber-094: bestanden, 372 s
+Ende: 0
+.github/lunera/verify.sh: line 117:  4105 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
