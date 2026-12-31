@@ -1,0 +1,102 @@
+DMG geprueft: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb, erwartet: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-31 23:22:01.637 system_profiler[18700:49657] Device PreExisted [00000001000002f6] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+/Volumes/Lunera/Lunera.app
+codesign in der DMG: 0
+
+== 23:22:29 Umzug nach Programme ==
+button Move to Applications of window 1 of application process lumen
+1 s:  KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+3 s:  KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+5 s:  KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+8 s: 35520 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+10 s: 400932 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+12 s: 467724 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+15 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+17 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+19 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+22 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+24 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+26 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+28 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+30 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+33 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+35 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+38 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+40 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+42 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+45 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+47 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+49 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+52 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+54 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+56 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+58 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+60 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+63 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+65 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+67 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+69 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+71 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+74 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+76 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+78 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+80 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+82 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+84 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+86 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+89 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+91 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+93 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+95 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+97 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+99 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+102 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+104 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+106 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+108 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+110 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+112 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+115 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+117 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+119 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+121 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+123 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+125 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+127 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+130 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+132 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+134 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+136 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+138 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+140 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+142 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+145 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+147 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+149 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+151 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+153 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+155 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+157 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+159 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+162 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+164 s: 528816 KB, laeuft aus: /Volumes/Lunera/Lunera.app 
+NEIN kein Neustart aus Programme
+--validated:/Applications/Lunera.app/Contents/MacOS/libnss3.dylib
+--prepared:/Applications/Lunera.app/Contents/Frameworks/ChannelPrefs.framework
+--validated:/Applications/Lunera.app/Contents/Frameworks/ChannelPrefs.framework
+/Applications/Lunera.app: valid on disk
+/Applications/Lunera.app: satisfies its Designated Requirement
+ok   Signatur nach dem Umzug
+ok   Inhalt gleich
+com.apple.quarantine: 0081;00000000;Lunera;
+Ende: 1
