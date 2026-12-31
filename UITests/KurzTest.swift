@@ -367,4 +367,15 @@ final class KurzTest: XCTestCase {
   func testAchtMerkenVoll() throws {
     try remember("dark", "dunkel", count: 500, path: "/lang", sign: "sehr langen Titel", title: "Wie zusammengesetzte Hauptwörter entstehen")
   }
+
+  // Nur Bilder: Startseite in jeder Farbe.
+  func testNeunFarben() throws {
+    let all = ["kobalt", "ozean", "wald", "salbei", "sand", "terrakotta", "rubin", "pflaume", "violett", "nacht", "sturm", "grau"]
+    for (look, tint) in all.map({ ("light", $0) }) + [("dark", "kobalt")] {
+      start(["LUNERA_LOOK": look, "LUNERA_TINT": tint, "LUNERA_COUNT": "8"])
+      try need(app.buttons["neue-verknuepfung"])
+      shot("farbe-\(tint)-\(look == "dark" ? "dunkel" : "hell")")
+      app.terminate()
+    }
+  }
 }
