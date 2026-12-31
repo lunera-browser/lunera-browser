@@ -1,0 +1,64 @@
+DMG geprueft: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb, erwartet: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb
+Modus 800x600 Punkte, 800x600 Pixel
+Modus 960x540 Punkte, 960x540 Pixel
+Modus 1024x576 Punkte, 1024x576 Pixel
+Modus 1024x768 Punkte, 1024x768 Pixel
+Modus 1280x720 Punkte, 1280x720 Pixel
+Modus 1280x960 Punkte, 1280x960 Pixel
+Modus 1344x756 Punkte, 1344x756 Pixel
+Modus 1344x1008 Punkte, 1344x1008 Pixel
+Modus 1600x900 Punkte, 1600x900 Pixel
+Modus 1600x1200 Punkte, 1600x1200 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 640x480 Punkte, 640x480 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 2
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+
+== 23:27:41 System ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+arm64
+Apple M1 (Virtual)
+
+== 23:27:41 Datei ==
+-rw-r--r--  1 runner  staff  151698266 Dec 31 23:27 /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb  /Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg
+verified   CRC32 $8E6BE170
+hdiutil: verify: checksum of "/Users/runner/Downloads/Lunera-0.9.6-macos-universal.dmg" is VALID
+	Compressed Ratio: 0.27942147544138346
+Format: ULMO
+
+== 23:27:51 Gatekeeper-Zustand des Rechners ==
+assessments enabled
+assessments enabled
+developer id enabled
+
+== 23:28:10 Funktionen en ==
+ok   Echte Websites                     Aurora - Wikipedia | Lisbon – Travel guide at Wikivoyage | Cookbook:Bread - Wikibooks, open books for an open world | OpenStreetMap | Free eBooks | Project Gutenberg (39 s)
+ok   Einstellungen                      13 Bereiche: Sign in, Appearance, Layout, Start page, Search, Security and privacy, Ads and trackers, Tabs, Controls, Extensions, Data, Advanced, About (22 s)
+ok   uBlock                             uBlock 1.78.2 an: {'cdn.taboola.com': 'blockiert', 'upload.wikimedia.org': 'geladen'}; aus: {'cdn.taboola.com': 'geladen', 'upload.wikimedia.org': 'geladen'} (13 s)
+ok   Lunera Lock                        Eintrag: S Stadtbibliothek ausweis-2041; Datei: 1 Eintrag, Klartext darin: False; gesperrt/falsches/richtiges Passwort, Millisekunden bis gesperrt: [True, False, True, 129]; Anmeldeseite: ausgefuellt, Vorschlag nach 1.7 s (41 s)
+       frei: ausgefuellt
+       popover: leer
+       schatten: leer
+       durchsichtig: ausgefuellt, Auswahl blieb sichtbar
+       klein: ausgefuellt, Auswahl blieb sichtbar
+       backdrop: leer
+       wurzel: leer, Browser fragt nach
+       Rahmen gleich: ausgefuellt
+       Rahmen fremd: leer
+ok   Vault verdeckt                     frei: ausgefuellt; popover: leer; schatten: leer; durchsichtig: ausgefuellt, Auswahl blieb sichtbar; klein: ausgefuellt, Auswahl blieb sichtbar; backdrop: leer; wurzel: leer, Browser fragt nach; Rahmen gleich: ausgefuellt; Rahmen fremd: leer (108 s)
+ok   Neustart mit demselben Profil      beim Schliessen sperren False: beendet nach 0.6 s, Code 0, Lesezeichen da True, Konto da True, gesperrt False, Eintraege 1; beim Schliessen sperren True: beendet nach 0.3 s, Code 0, Lesezeichen da True, Konto da True, gesperrt True, Eintraege 1 (17 s)
+ok   Lock aendern und loeschen          geaendert: ['S Stadtarchiv ausweis-2041'] (1 Eintrag); geloescht: [] (1 Eintraege); Schluessel, Passwort oder Klartext in Dateien: nirgends; Rechte: 700, active-session.dat 600, lumen-data.json 600, lumen-data.json.bak 600, key-store.names 600, key-store.dat 600, lumen-data.json 600, lumen-data.json 600 (17 s)
+ok   Lock Absturz beim Schreiben        je Absturz (Eintraege lesbar, danach gespeichert, Reste vorher, Reste nachher, Sekunden): [(9, True, 0, 0, 0.1), (10, True, 1, 0, 2.1), (10, True, 3, 0, 0.3)] (37 s)
+ok   Fehlerkonsole                      0 verschiedene Fehler, davon in Lunera-Dateien: keine (0 s)
+Punkte: 9, nicht bestanden: neu keine, alt keine
+Ende: 0
+Retired
+Gesamt: 0
+.github/lunera/verify.sh: line 156:  1262 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
