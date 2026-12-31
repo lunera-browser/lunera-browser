@@ -1,0 +1,1133 @@
+DMG geprueft: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb, erwartet: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2026-12-31 22:13:22.852 system_profiler[7044:26186] Device PreExisted [00000001000002ed] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+
+== 22:13:24 DMG-Fenster hell ==
+240, 450, 900, 870, Lunera
+
+== 22:13:42 DMG-Fenster dunkel ==
+240, 450, 900, 870, Lunera
+
+== 22:14:01 Start aus der DMG ==
+FEHLER: kein Hinweis mit Knopf Not Now nach 75 s
+
+Prozess 8188
+2026-12-31 22:14:15.455 A  lumen[8188:73de] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-31 22:14:15.455 A  lumen[8188:73de] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-31 22:14:15.463 Df lumen[8188:73de] [com.apple.BoardServices:XPCErrors] [C:1] Alloc <private>
+2026-12-31 22:14:15.463 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10fc43700] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-31 22:14:15.469 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10fc42580] activating connection: mach=true listener=false peer=false name=com.apple.appkit.restoration_storage
+2026-12-31 22:14:15.474 A  lumen[8188:73de] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-31 22:14:15.474 A  lumen[8188:73de] (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-31 22:14:15.628 Df lumen[8188:743d] [com.apple.xpc:connection] [0x10cb5c8a0] activating connection: mach=true listener=false peer=false name=com.apple.dock.fullscreen
+2026-12-31 22:14:15.630 Df lumen[8188:73de] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-31 22:14:15.630 Df lumen[8188:73de] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-31 22:14:15.631 Df lumen[8188:73de] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-31 22:14:15.631 Df lumen[8188:73de] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-31 22:14:15.634 A  lumen[8188:73de] (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-31 22:14:15.636 Df lumen[8188:73de] (libMobileGestalt.dylib) couldn't load support library
+2026-12-31 22:14:15.636 Df lumen[8188:73de] (libMobileGestalt.dylib) called dummy function!
+2026-12-31 22:14:15.636 Df lumen[8188:73de] (libMobileGestalt.dylib) Could not retrieve region info
+2026-12-31 22:14:15.637 Df lumen[8188:73de] (libMobileGestalt.dylib) called dummy function!
+2026-12-31 22:14:15.637 Df lumen[8188:73de] (libMobileGestalt.dylib) Could not retrieve region info
+2026-12-31 22:14:15.637 Df lumen[8188:73de] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.gms.availability.notification
+2026-12-31 22:14:15.637 Df lumen[8188:73de] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.os-eligibility-domain.change.greymatter
+2026-12-31 22:14:15.637 Df lumen[8188:73de] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.language.changed
+2026-12-31 22:14:15.637 Df lumen[8188:73de] [com.apple.WritingTools:Default] isAvailable value changed: isMDMAllowed = true, gmAvailable (current) = false
+2026-12-31 22:14:15.680 A  lumen[8188:73de] (SharedFileList) #SFLAPI LSSharedFileListCreate
+2026-12-31 22:14:15.680 Df lumen[8188:743f] [com.apple.xpc:connection] [0x10fbf8bc0] activating connection: mach=true listener=false peer=false name=com.apple.coreservices.sharedfilelistd.xpc
+2026-12-31 22:14:15.686 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10fc58bc0] activating connection: mach=true listener=false peer=false name=com.apple.coreservices.appleevents
+2026-12-31 22:14:15.687 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10cbacf80] Connection returned listener port: 0x4803
+2026-12-31 22:14:15.688 Df lumen[8188:73de] [com.apple.processmanager:front-35286506] SignalReady: pid=8188 asn=0x0-0x64064
+2026-12-31 22:14:15.689 Df lumen[8188:73de] [com.apple.processmanager:front-35286506] SIGNAL: pid=8188 asn=0x0x-0x64064
+2026-12-31 22:14:15.692 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10fc58560] activating connection: mach=false listener=false peer=false name=com.apple.ViewBridgeAuxiliary
+2026-12-31 22:14:15.707 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10fc44740] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-31 22:14:15.707 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10fc44c40] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-12-31 22:14:15.707 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10fc44c40] Connection returned listener port: 0x12603
+2026-12-31 22:14:15.708 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10fc58560] invalidated after the last release of the connection object
+2026-12-31 22:14:16.554 Df lumen[8188:73de] [com.apple.AppKit:AutomaticTermination] void _NSDisableAutomaticTerminationAndLog(NSString *) Restoring windows
+2026-12-31 22:14:16.554 Df lumen[8188:73de] [com.apple.AppKit:StateRestoration] -[NSApplication _reopenWindowsAsNecessaryIncludingRestorableState:withFullFidelity:completionHandler:] shouldRestoreState=1 hasPersistentStateToRestore=0 shouldStillRestoreStateAfterPrompting=0
+2026-12-31 22:14:16.554 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10fc578a0] activating connection: mach=true listener=false peer=false name=com.apple.window_proxies
+2026-12-31 22:14:16.554 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10fc578a0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 22:14:16.556 Df lumen[8188:73de] [com.apple.AppKit:AutomaticTermination] void _NSEnableAutomaticTerminationAndLog(NSString *) Restoring windows
+2026-12-31 22:14:16.570 Df lumen[8188:743d] [com.apple.corespotlight:index] (<private>) deleteSearchableItemsWithDomainIdentifiers, protectionClass:(null), domainIdentifiers number:1
+2026-12-31 22:14:16.571 A  lumen[8188:743d] (CoreSpotlight) delete-domains
+2026-12-31 22:14:16.571 Df lumen[8188:743d] [com.apple.corespotlight:index] CSInlineDonation:<private>: Skipping donation (feature flag disabled)
+2026-12-31 22:14:16.571 Df lumen[8188:743d] (CoreSpotlight) sConnectionName: com.apple.spotlight.IndexAgent
+2026-12-31 22:14:16.571 Df lumen[8188:743d] (CoreSpotlight) Start service name com.apple.spotlight.IndexAgent
+2026-12-31 22:14:16.571 Df lumen[8188:743d] [com.apple.xpc:connection] [0x10cb5d340] activating connection: mach=true listener=false peer=false name=com.apple.spotlight.IndexAgent
+2026-12-31 22:14:16.765 Df lumen[8188:75c7] [com.apple.network:path] nw_path_libinfo_path_check [F8F70683-2131-4A33-8DAE-C90659DA85B7 Hostname#bc2d1871:0 tcp, legacy-socket, attribution: developer]
+	libinfo check path: <private>
+2026-12-31 22:14:16.876 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10fc37ce0] activating connection: mach=false listener=false peer=false name=com.apple.hiservices-xpcservice
+2026-12-31 22:14:17.133 A  lumen[8188:73de] (TCC) TCCAccessRequest() IPC
+2026-12-31 22:14:17.133 Df lumen[8188:73de] [com.apple.xpc:connection] [0x114203ae0] activating connection: mach=true listener=false peer=false name=com.apple.tccd.system
+2026-12-31 22:14:17.153 Df lumen[8188:73de] [com.apple.xpc:connection] [0x114203ae0] invalidated after the last release of the connection object
+2026-12-31 22:14:17.170 Df lumen[8188:73de] [com.apple.AppKit:AutomaticTermination] void _NSDisableAutomaticTerminationAndLog(NSString *) NSAccessibility Request Received
+2026-12-31 22:14:17.233 A  lumen[8188:743f] (CoreSpotlight) end-index-batch
+2026-12-31 22:14:17.233 Df lumen[8188:743f] [com.apple.corespotlight:index] *warn* MailCS ======%%% _setMailMessageAttributes skip:1
+2026-12-31 22:14:17.233 A  lumen[8188:743f] (CoreSpotlight) index-items
+2026-12-31 22:14:17.234 Df lumen[8188:743f] [com.apple.corespotlight:index] CSInlineDonation:<private>: Skipping donation (feature flag disabled)
+2026-12-31 22:14:17.297 Df lumen[8188:75c7] [com.apple.network:path] nw_path_libinfo_path_check [B44E3654-22C5-4DB7-8AF6-143BBDF18C69 Hostname#bd96ce5b:0 tcp, legacy-socket, attribution: developer]
+	libinfo check path: <private>
+2026-12-31 22:14:18.011 Df lumen[8188:73de] [com.apple.xpc:connection] [0x10fc0dff0] activating connection: mach=true listener=false peer=false name=com.apple.iconservices
+2026-12-31 22:14:26.421 Df lumen[8188:743d] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+2026-12-31 22:15:25.924 Df lumen[8188:7447] [com.apple.xpc:connection] [0x10cb5cac0] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+120 /System/Library/CoreServices/iconservicesd
+407 /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent
+533 /System/Library/PrivateFrameworks/TextInputUIMacHelper.framework/Versions/A/XPCServices/CursorUIViewService.xpc/Contents/MacOS/CursorUIViewService
+910 /System/Library/CoreServices/iconservicesagent runAsRoot
+
+== 22:15:54 Nicht jetzt ==
+102:136: execution error: System Events got an error: Can’t get window 1 of process 1 whose name = "Lunera" or name = "lumen". Invalid index. (-1719)
+ls: /Applications/Lunera.app: No such file or directory
+8188 /Volumes/Lunera/Lunera.app/Contents/MacOS/lumen
+
+== 22:17:03 In Programme bewegen ==
+button Move to Applications of window 1 of application process lumen
+/Applications/Lunera.app
+11987 /Volumes/Lunera/Lunera.app/Contents/MacOS/lumen
+/Applications/Lunera.app: a sealed resource is missing or invalid
+codesign: 1
+com.apple.quarantine
+
+== 22:20:01 Vorhandene App bleibt ==
+FEHLER: kein Hinweis mit Knopf Continue Here nach 75 s
+
+Prozess 16523
+2026-12-31 22:20:03.161 Df lumen[16523:c3a4] (libMobileGestalt.dylib) called dummy function!
+2026-12-31 22:20:03.161 Df lumen[16523:c3a4] (libMobileGestalt.dylib) Could not retrieve region info
+2026-12-31 22:20:03.162 Df lumen[16523:c3a4] (libMobileGestalt.dylib) called dummy function!
+2026-12-31 22:20:03.162 Df lumen[16523:c3a4] (libMobileGestalt.dylib) Could not retrieve region info
+2026-12-31 22:20:03.162 Df lumen[16523:c3a4] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.gms.availability.notification
+2026-12-31 22:20:03.162 Df lumen[16523:c3a4] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.os-eligibility-domain.change.greymatter
+2026-12-31 22:20:03.162 Df lumen[16523:c3a4] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.language.changed
+2026-12-31 22:20:03.162 Df lumen[16523:c3a4] [com.apple.WritingTools:Default] isAvailable value changed: isMDMAllowed = true, gmAvailable (current) = false
+2026-12-31 22:20:03.262 A  lumen[16523:c3a4] (SharedFileList) #SFLAPI LSSharedFileListCreate
+2026-12-31 22:20:03.263 Df lumen[16523:c3df] [com.apple.xpc:connection] [0x1127fcd00] activating connection: mach=true listener=false peer=false name=com.apple.coreservices.sharedfilelistd.xpc
+2026-12-31 22:20:03.272 Df lumen[16523:c3a4] [com.apple.xpc:connection] [0x133855350] activating connection: mach=true listener=false peer=false name=com.apple.coreservices.appleevents
+2026-12-31 22:20:03.273 Df lumen[16523:c3a4] [com.apple.xpc:connection] [0x1005abb80] Connection returned listener port: 0x4503
+2026-12-31 22:20:03.274 Df lumen[16523:c3a4] [com.apple.processmanager:front-35286506] SignalReady: pid=16523 asn=0x0-0x86086
+2026-12-31 22:20:03.275 Df lumen[16523:c3a4] [com.apple.processmanager:front-35286506] SIGNAL: pid=16523 asn=0x0x-0x86086
+2026-12-31 22:20:03.280 Df lumen[16523:c3a4] [com.apple.xpc:connection] [0x1338558a0] activating connection: mach=false listener=false peer=false name=com.apple.ViewBridgeAuxiliary
+2026-12-31 22:20:03.301 Df lumen[16523:c3a4] [com.apple.xpc:connection] [0x112b43fc0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-31 22:20:03.301 Df lumen[16523:c3a4] [com.apple.xpc:connection] [0x112b44240] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-12-31 22:20:03.301 Df lumen[16523:c3a4] [com.apple.xpc:connection] [0x112b44240] Connection returned listener port: 0x14903
+2026-12-31 22:20:03.302 Df lumen[16523:c3a4] [com.apple.xpc:connection] [0x1338558a0] invalidated after the last release of the connection object
+2026-12-31 22:20:03.729 Df lumen[16523:c3a4] [com.apple.AppKit:AutomaticTermination] void _NSDisableAutomaticTerminationAndLog(NSString *) Restoring windows
+2026-12-31 22:20:03.729 Df lumen[16523:c3a4] [com.apple.AppKit:StateRestoration] -[NSApplication _reopenWindowsAsNecessaryIncludingRestorableState:withFullFidelity:completionHandler:] shouldRestoreState=1 hasPersistentStateToRestore=0 shouldStillRestoreStateAfterPrompting=0
+2026-12-31 22:20:03.729 Df lumen[16523:c3a4] [com.apple.xpc:connection] [0x133856780] activating connection: mach=true listener=false peer=false name=com.apple.window_proxies
+2026-12-31 22:20:03.729 Df lumen[16523:c3a4] [com.apple.xpc:connection] [0x133856780] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 22:20:03.731 Df lumen[16523:c3a4] [com.apple.AppKit:AutomaticTermination] void _NSEnableAutomaticTerminationAndLog(NSString *) Restoring windows
+2026-12-31 22:20:03.743 Df lumen[16523:c3df] [com.apple.corespotlight:index] (<private>) deleteSearchableItemsWithDomainIdentifiers, protectionClass:(null), domainIdentifiers number:1
+2026-12-31 22:20:03.743 A  lumen[16523:c3df] (CoreSpotlight) delete-domains
+2026-12-31 22:20:03.743 Df lumen[16523:c3ee] [com.apple.corespotlight:index] CSInlineDonation:<private>: Skipping donation (feature flag disabled)
+2026-12-31 22:20:03.743 Df lumen[16523:c3ee] (CoreSpotlight) sConnectionName: com.apple.spotlight.IndexAgent
+2026-12-31 22:20:03.743 Df lumen[16523:c3ee] (CoreSpotlight) Start service name com.apple.spotlight.IndexAgent
+2026-12-31 22:20:03.743 Df lumen[16523:c3ee] [com.apple.xpc:connection] [0x10055c240] activating connection: mach=true listener=false peer=false name=com.apple.spotlight.IndexAgent
+2026-12-31 22:20:04.029 Df lumen[16523:c3a4] [com.apple.xpc:connection] [0x131334ad0] activating connection: mach=false listener=false peer=false name=com.apple.hiservices-xpcservice
+2026-12-31 22:20:04.123 A  lumen[16523:c4fc] (Security) SecItemCopyMatching
+2026-12-31 22:20:04.123 A  lumen[16523:c4fc] (Security) SecItemCopyMatching_ios
+2026-12-31 22:20:04.123 Df lumen[16523:c4fc] [com.apple.securityd:secitemratelimit] Not internal release, disabling SIRL
+2026-12-31 22:20:04.123 Df lumen[16523:c4fc] [com.apple.securityd:thread-local-client-debug] SecSecurityClientGet new thread!
+2026-12-31 22:20:04.123 Df lumen[16523:c4fc] [com.apple.securityd:keychain] Enabling System Keychain Always due to platform
+2026-12-31 22:20:04.123 Df lumen[16523:c4fc] [com.apple.xpc:connection] [0x10055d340] activating connection: mach=true listener=false peer=false name=com.apple.securityd.xpc
+2026-12-31 22:20:04.124 A  lumen[16523:c4fc] (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-31 22:20:04.126 Df lumen[16523:c4fc] [com.apple.securityd:MDSStaticDatabase] [updateDataBases]: Databases already exist; Nothing to Update
+2026-12-31 22:20:04.146 A  lumen[16523:c4fc] (Security) SecTrustSettingsXPCRead
+2026-12-31 22:20:04.146 Df lumen[16523:c4fc] [com.apple.xpc:connection] [0x10055cbd0] activating connection: mach=true listener=false peer=false name=com.apple.trustd.agent
+2026-12-31 22:20:04.147 A  lumen[16523:c4fc] (Security) SecTrustSettingsXPCRead
+2026-12-31 22:20:04.151 A  lumen[16523:c4fc] (Security) SecTrustSettingsXPCRead
+2026-12-31 22:20:04.152 A  lumen[16523:c4fc] (Security) SecTrustSettingsXPCRead
+2026-12-31 22:20:04.155 A  lumen[16523:c4fc] (Security) SecTrustSettingsXPCRead
+2026-12-31 22:20:04.156 A  lumen[16523:c4fc] (Security) SecTrustSettingsXPCRead
+2026-12-31 22:20:04.159 A  lumen[16523:c4fc] (Security) SecTrustSettingsXPCRead
+2026-12-31 22:20:04.160 A  lumen[16523:c4fc] (Security) SecTrustSettingsXPCRead
+2026-12-31 22:20:04.162 A  lumen[16523:c4fc] (Security) SecTrustSettingsXPCRead
+2026-12-31 22:20:04.163 A  lumen[16523:c4fc] (Security) SecTrustSettingsXPCRead
+2026-12-31 22:20:04.301 A  lumen[16523:c3ee] (CoreSpotlight) end-index-batch
+2026-12-31 22:20:04.302 Df lumen[16523:c3ee] [com.apple.corespotlight:index] *warn* MailCS ======%%% _setMailMessageAttributes skip:1
+2026-12-31 22:20:04.303 A  lumen[16523:c3ee] (CoreSpotlight) index-items
+2026-12-31 22:20:04.303 Df lumen[16523:c3ee] [com.apple.corespotlight:index] CSInlineDonation:<private>: Skipping donation (feature flag disabled)
+2026-12-31 22:20:04.306 A  lumen[16523:c3a4] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-31 22:20:04.307 A  lumen[16523:c3a4] (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-31 22:20:04.322 Df lumen[16523:c503] [com.apple.network:path] nw_path_libinfo_path_check [69E69472-40F1-4668-9236-E37E1F313348 Hostname#40953278:0 tcp, legacy-socket, attribution: developer]
+	libinfo check path: <private>
+2026-12-31 22:20:04.345 Df lumen[16523:c3a4] [com.apple.xpc:connection] [0x1313932d0] activating connection: mach=true listener=false peer=false name=com.apple.iconservices
+2026-12-31 22:20:13.642 Df lumen[16523:c3f9] [com.apple.launchservices:default] LSExceptions shared instance invalidated for timeout.
+120 /System/Library/CoreServices/iconservicesd
+407 /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent
+533 /System/Library/PrivateFrameworks/TextInputUIMacHelper.framework/Versions/A/XPCServices/CursorUIViewService.xpc/Contents/MacOS/CursorUIViewService
+910 /System/Library/CoreServices/iconservicesagent runAsRoot
+102:142: execution error: System Events got an error: Can’t get window 1 of process 1 whose name = "Lunera" or name = "lumen". Invalid index. (-1719)
+OK: nicht ueberschrieben
+
+== 22:22:28 Download-Schutz bleibt ==
+102:147: execution error: System Events got an error: Can’t get window 1 of process 1 whose name = "Lunera" or name = "lumen". Invalid index. (-1719)
+OK: Merkmal noch da (0083;6b36d5a4;Safari;3200CFE5-FCCC-4A65-B86A-3A314D74F155)
+"disk2" ejected.
+
+== 22:26:18 Einfuehrung ==
+OK     eigenes kleines Fenster {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 480, 'y': 176, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+   einfuehrung-1-hell-de
+OK     drei Knoepfe Schritt 1 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 1 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 1 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 1 []
+   einfuehrung-2-hell-de
+OK     drei Knoepfe Schritt 2 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 2 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 2 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 2 []
+OK     zwoelf Farben und die eigene {'x': 841, 'y': 633, 'karten': 13, 'aktiv': False, 'vorher': 0}
+       Klick: 0
+OK     eigene Farbe gewaehlt {'x': 841, 'y': 633, 'karten': 13, 'aktiv': True, 'vorher': 12}
+FEHLER Farbwaehler von macOS offen ('Einstellungen', 'Einstellungen')
+   einfuehrung-3-hell-de
+OK     drei Knoepfe Schritt 3 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 3 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 3 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 3 []
+   einfuehrung-3-tabs-oben-hell-de
+OK     drei Knoepfe Schritt 3 mit Tabs oben {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 3 mit Tabs oben [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 3 mit Tabs oben [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 3 mit Tabs oben []
+   einfuehrung-4-hell-de
+OK     drei Knoepfe Schritt 4 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 4 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 4 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 4 []
+   einfuehrung-5-hell-de
+OK     drei Knoepfe Schritt 5 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 5 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 5 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 5 []
+   einfuehrung-5-import-hell-de
+   einfuehrung-6-hell-de
+OK     drei Knoepfe Schritt 6 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 6 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 6 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 6 []
+   einfuehrung-7-hell-de
+OK     drei Knoepfe Schritt 7 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 7 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 7 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 7 []
+GEGENPROBE Minimieren mit TextEdit: geht auf diesem Rechner nicht TextEdit nicht pruefbar
+HINWEIS Minimieren und Vollbild hier nicht pruefbar, siehe Gegenprobe
+OK     danach Startseite, bildschirmfuellend {'art': 1, 'klein': False, 'b': 1680, 'h': 929, 'x': 0, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+   einfuehrung-danach-hell-de
+   einstellungen-tasten-hell-de
+   einstellungen-ende-hell-de
+OK     Lunera laeuft nach dem Schliessen weiter 
+OK     neues Fenster nach dem Schliessen ['53455eae-b082-47d2-a40d-5be54efb4cde']
+OK     normales Fenster statt Einfuehrung {'art': 3, 'klein': False, 'b': 1280, 'h': 836, 'x': 4, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+   einfuehrung-nach-schliessen-hell-de
+Fehler: 1
+Ende: 0
+OK     eigenes kleines Fenster {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 480, 'y': 176, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+   einfuehrung-1-dunkel-de
+OK     drei Knoepfe Schritt 1 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 1 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 1 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 1 []
+   einfuehrung-2-dunkel-de
+OK     drei Knoepfe Schritt 2 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 2 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 2 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 2 []
+OK     zwoelf Farben und die eigene {'x': 841, 'y': 633, 'karten': 13, 'aktiv': False, 'vorher': 0}
+       Klick: 0
+OK     eigene Farbe gewaehlt {'x': 841, 'y': 633, 'karten': 13, 'aktiv': True, 'vorher': 12}
+FEHLER Farbwaehler von macOS offen ('Einstellungen', 'Einstellungen')
+   einfuehrung-3-dunkel-de
+OK     drei Knoepfe Schritt 3 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 3 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 3 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 3 []
+   einfuehrung-3-tabs-oben-dunkel-de
+OK     drei Knoepfe Schritt 3 mit Tabs oben {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 3 mit Tabs oben [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 3 mit Tabs oben [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 3 mit Tabs oben []
+   einfuehrung-4-dunkel-de
+OK     drei Knoepfe Schritt 4 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 4 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 4 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 4 []
+   einfuehrung-5-dunkel-de
+OK     drei Knoepfe Schritt 5 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 5 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 5 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 5 []
+   einfuehrung-5-import-dunkel-de
+   einfuehrung-6-dunkel-de
+OK     drei Knoepfe Schritt 6 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 6 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 6 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 6 []
+   einfuehrung-7-dunkel-de
+OK     drei Knoepfe Schritt 7 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 7 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 7 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 7 []
+HINWEIS Minimieren und Vollbild hier nicht pruefbar, siehe Gegenprobe
+OK     danach Startseite, bildschirmfuellend {'art': 1, 'klein': False, 'b': 1680, 'h': 929, 'x': 0, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+   einfuehrung-danach-dunkel-de
+   einstellungen-tasten-dunkel-de
+   einstellungen-ende-dunkel-de
+Fehler: 1
+Ende: 0
+OK     eigenes kleines Fenster {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 480, 'y': 176, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+   einfuehrung-1-hell-en
+OK     drei Knoepfe Schritt 1 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 1 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 1 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 1 []
+   einfuehrung-2-hell-en
+OK     drei Knoepfe Schritt 2 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 2 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 2 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 2 []
+OK     zwoelf Farben und die eigene {'x': 841, 'y': 633, 'karten': 13, 'aktiv': False, 'vorher': 0}
+       Klick: 0
+OK     eigene Farbe gewaehlt {'x': 841, 'y': 633, 'karten': 13, 'aktiv': True, 'vorher': 12}
+FEHLER Farbwaehler von macOS offen ('Settings', 'Settings')
+   einfuehrung-3-hell-en
+OK     drei Knoepfe Schritt 3 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 3 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 3 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 3 []
+   einfuehrung-3-tabs-oben-hell-en
+OK     drei Knoepfe Schritt 3 mit Tabs oben {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 3 mit Tabs oben [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 3 mit Tabs oben [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 3 mit Tabs oben []
+   einfuehrung-4-hell-en
+OK     drei Knoepfe Schritt 4 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 4 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 4 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 4 []
+   einfuehrung-5-hell-en
+OK     drei Knoepfe Schritt 5 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 5 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 5 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 5 []
+   einfuehrung-5-import-hell-en
+   einfuehrung-6-hell-en
+OK     drei Knoepfe Schritt 6 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 6 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 6 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 6 []
+   einfuehrung-7-hell-en
+OK     drei Knoepfe Schritt 7 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 7 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 7 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 7 []
+HINWEIS Minimieren und Vollbild hier nicht pruefbar, siehe Gegenprobe
+OK     danach Startseite, bildschirmfuellend {'art': 1, 'klein': False, 'b': 1680, 'h': 929, 'x': 0, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+   einfuehrung-danach-hell-en
+   einstellungen-tasten-hell-en
+   einstellungen-ende-hell-en
+OK     Lunera laeuft nach dem Schliessen weiter 
+OK     neues Fenster nach dem Schliessen ['5ebd90f3-73c3-446e-8b33-fe0bae960e3a']
+OK     normales Fenster statt Einfuehrung {'art': 3, 'klein': False, 'b': 1280, 'h': 836, 'x': 4, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+   einfuehrung-nach-schliessen-hell-en
+Fehler: 1
+Ende: 0
+OK     eigenes kleines Fenster {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 480, 'y': 176, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+   einfuehrung-1-dunkel-en
+OK     drei Knoepfe Schritt 1 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 1 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 1 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 1 []
+   einfuehrung-2-dunkel-en
+OK     drei Knoepfe Schritt 2 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 2 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 2 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 2 []
+OK     zwoelf Farben und die eigene {'x': 841, 'y': 633, 'karten': 13, 'aktiv': False, 'vorher': 0}
+       Klick: 0
+OK     eigene Farbe gewaehlt {'x': 841, 'y': 633, 'karten': 13, 'aktiv': True, 'vorher': 12}
+FEHLER Farbwaehler von macOS offen ('Settings', 'Settings')
+   einfuehrung-3-dunkel-en
+OK     drei Knoepfe Schritt 3 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 3 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 3 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 3 []
+   einfuehrung-3-tabs-oben-dunkel-en
+OK     drei Knoepfe Schritt 3 mit Tabs oben {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 3 mit Tabs oben [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 3 mit Tabs oben [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 3 mit Tabs oben []
+   einfuehrung-4-dunkel-en
+OK     drei Knoepfe Schritt 4 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 4 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 4 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 4 []
+   einfuehrung-5-dunkel-en
+OK     drei Knoepfe Schritt 5 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 5 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 5 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 5 []
+   einfuehrung-5-import-dunkel-en
+   einfuehrung-6-dunkel-en
+OK     drei Knoepfe Schritt 6 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 6 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 6 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 6 []
+   einfuehrung-7-dunkel-en
+OK     drei Knoepfe Schritt 7 {'AXCloseButton': [491, 186, 16, 16, 'true'], 'AXFullScreenButton': [537, 186, 16, 16, 'true'], 'AXMinimizeButton': [514, 186, 16, 16, 'true']}
+OK     oben links Schritt 7 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     selbe Stelle Schritt 7 [[11, 10, 16, 16], [34, 10, 16, 16], [57, 10, 16, 16]]
+OK     nichts verdeckt Schritt 7 []
+HINWEIS Minimieren und Vollbild hier nicht pruefbar, siehe Gegenprobe
+OK     danach Startseite, bildschirmfuellend {'art': 1, 'klein': False, 'b': 1680, 'h': 929, 'x': 0, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+   einfuehrung-danach-dunkel-en
+   einstellungen-tasten-dunkel-en
+   einstellungen-ende-dunkel-en
+Fehler: 1
+Ende: 0
+OK     eigenes kleines Fenster {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 480, 'y': 176, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+OK     danach Startseite, bildschirmfuellend {'art': 1, 'klein': False, 'b': 1680, 'h': 929, 'x': 0, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+Fehler: 0
+nl: 0
+OK     eigenes kleines Fenster {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 480, 'y': 176, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+OK     danach Startseite, bildschirmfuellend {'art': 1, 'klein': False, 'b': 1680, 'h': 929, 'x': 0, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+Fehler: 0
+fr: 0
+OK     eigenes kleines Fenster {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 480, 'y': 176, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+OK     danach Startseite, bildschirmfuellend {'art': 1, 'klein': False, 'b': 1680, 'h': 929, 'x': 0, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+Fehler: 0
+es: 0
+OK     eigenes kleines Fenster {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 480, 'y': 176, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+OK     danach Startseite, bildschirmfuellend {'art': 1, 'klein': False, 'b': 1680, 'h': 929, 'x': 0, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+Fehler: 0
+ja: 0
+OK     eigenes kleines Fenster {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 480, 'y': 176, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+OK     danach Startseite, bildschirmfuellend {'art': 1, 'klein': False, 'b': 1680, 'h': 929, 'x': 0, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+Fehler: 0
+pl: 0
+OK     eigenes kleines Fenster {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 480, 'y': 176, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+OK     danach Startseite, bildschirmfuellend {'art': 1, 'klein': False, 'b': 1680, 'h': 929, 'x': 0, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+Fehler: 0
+zh: 0
+OK     eigenes kleines Fenster {'art': 3, 'klein': True, 'b': 720, 'h': 640, 'x': 480, 'y': 176, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/settings.html#welcome', 'tabs': 1, 'punkt': 0}
+OK     danach Startseite, bildschirmfuellend {'art': 1, 'klein': False, 'b': 1680, 'h': 929, 'x': 0, 'y': 31, 'frei': [1680, 929], 'url': 'chrome://browser/content/lumen/altui/newtab.html', 'tabs': 1, 'punkt': -1}
+Fehler: 0
+cs: 0
+
+== 22:36:31 Start, Menuesprache, verborgene Leiste ==
+Version 0.9.6
+OK     erster-de: laeuft und zeigt ein Fenster Fenster nach 11.5 s, Code None
+OK     erster-de: Menueleiste am Ende richtig [(5.5, 'Apple, Lunera, Datei, Bearbeiten, Ansicht, Verlauf, Lesezeichen, Extras, Fenster, Hilfe')]
+OK     erster-de: nie in der falschen Sprache []
+       Menue 3: Neuer Tab, Neuer Container-Tab, Neues Fenster, Neues privates Fenster, Adresse öffnen…, Datei öffnen…, Tab schließen, missing value, Seite speichern unter…, missing value, Drucken…, missing value, Aus anderem Browser importieren…, missing value, Offline arbeiten
+OK     erster-en: laeuft und zeigt ein Fenster Fenster nach 8.0 s, Code None
+OK     erster-en: Menueleiste am Ende richtig [(5.6, 'Apple, Lunera, File, Edit, View, History, Bookmarks, Tools, Window, Help')]
+OK     erster-en: nie in der falschen Sprache []
+       Menue 3: New Tab, New Container Tab, New Window, New Private Window, Open Location…, Open File…, Close Tab, missing value, Save Page As…, missing value, Print…, missing value, Import From Another Browser…, missing value, Work Offline
+OK     gewaehlt-de: laeuft und zeigt ein Fenster Fenster nach 10.1 s, Code None
+OK     gewaehlt-de: Menueleiste am Ende richtig [(9.0, 'Apple, Lunera, Datei, Bearbeiten, Ansicht, Verlauf, Lesezeichen, Extras, Fenster, Hilfe')]
+OK     gewaehlt-de: nie in der falschen Sprache []
+       Menue 3: Neuer Tab, Neuer Container-Tab, Neues Fenster, Neues privates Fenster, Adresse öffnen…, Datei öffnen…, Tab schließen, missing value, Seite speichern unter…, missing value, Drucken…, missing value, Aus anderem Browser importieren…, missing value, Offline arbeiten
+OK     gewaehlt-en: laeuft und zeigt ein Fenster Fenster nach 9.6 s, Code None
+OK     gewaehlt-en: Menueleiste am Ende richtig [(8.2, 'Apple, Lunera, File, Edit, View, History, Bookmarks, Tools, Window, Help')]
+OK     gewaehlt-en: nie in der falschen Sprache []
+       Menue 3: New Tab, New Container Tab, New Window, New Private Window, Open Location…, Open File…, Close Tab, missing value, Save Page As…, missing value, Print…, missing value, Import From Another Browser…, missing value, Work Offline
+OK     sichtbar: Ansicht eingestellt [272, True]
+OK     sichtbar: Lesezeichen-Fenster offen und im Fenster {'x': 35, 'y': 70, 'b': 323, 'h': 277, 'in': True, 'bei': 'mainPopupSet'}
+OK     sichtbar: Lesezeichen gespeichert ['Testseite', 'toolbar_____']
+OK     sichtbar: Berechtigungs-Frage offen und im Fenster {'x': 59, 'y': 70, 'b': 405, 'h': 131, 'in': True, 'bei': 'mainPopupSet'}
+OK     sichtbar: Berechtigungs-Fenster offen und im Fenster {'x': 59, 'y': 70, 'b': 403, 'h': 94, 'in': True, 'bei': 'mainPopupSet'}
+       sichtbar: Download ausgelassen, der Symboldienst dieses Rechners antwortet nicht
+OK     verborgen: Ansicht eingestellt [0, False]
+OK     verborgen: Lesezeichen-Fenster offen und im Fenster {'x': 949, 'y': 34, 'b': 323, 'h': 277, 'in': True, 'bei': 'mainPopupSet'}
+OK     verborgen: Lesezeichen gespeichert ['Testseite', 'toolbar_____']
+OK     verborgen: Berechtigungs-Frage offen und im Fenster {'x': 0, 'y': 0, 'b': 405, 'h': 131, 'in': True, 'bei': 'mainPopupSet'}
+OK     verborgen: Berechtigungs-Fenster offen und im Fenster {'x': 870, 'y': 34, 'b': 403, 'h': 119, 'in': True, 'bei': 'mainPopupSet'}
+       verborgen: Download ausgelassen, der Symboldienst dieses Rechners antwortet nicht
+OK     oben: Ansicht eingestellt [0, True]
+OK     oben: Lesezeichen-Fenster offen und im Fenster {'x': 635, 'y': 66, 'b': 323, 'h': 277, 'in': True, 'bei': 'mainPopupSet'}
+OK     oben: Lesezeichen gespeichert ['Testseite', 'toolbar_____']
+OK     oben: Berechtigungs-Frage offen und im Fenster {'x': 370, 'y': 66, 'b': 405, 'h': 131, 'in': True, 'bei': 'mainPopupSet'}
+OK     oben: Berechtigungs-Fenster offen und im Fenster {'x': 370, 'y': 66, 'b': 403, 'h': 119, 'in': True, 'bei': 'mainPopupSet'}
+       oben: Download ausgelassen, der Symboldienst dieses Rechners antwortet nicht
+OK     oben-verborgen: Ansicht eingestellt [0, False]
+OK     oben-verborgen: Lesezeichen-Fenster offen und im Fenster {'x': 635, 'y': 66, 'b': 323, 'h': 277, 'in': True, 'bei': 'mainPopupSet'}
+OK     oben-verborgen: Lesezeichen gespeichert ['Testseite', 'toolbar_____']
+OK     oben-verborgen: Berechtigungs-Frage offen und im Fenster {'x': 370, 'y': 66, 'b': 405, 'h': 131, 'in': True, 'bei': 'mainPopupSet'}
+OK     oben-verborgen: Berechtigungs-Fenster offen und im Fenster {'x': 370, 'y': 66, 'b': 403, 'h': 119, 'in': True, 'bei': 'mainPopupSet'}
+       oben-verborgen: Download ausgelassen, der Symboldienst dieses Rechners antwortet nicht
+Fehler: 0 []
+Ende: 0
+
+== 22:40:41 Alltagstest auf dem Mac ==
+OK     F37: Space mit genau einem Tab {'alt': 'smyc5er07', 'neu': 'smyc5erzo', 'jetzt': 'smyc5erzo', 'sichtbar': 1, 'alle': 2}
+OK     F37: Fenster bleibt nach Cmd+W offen {'fenster': 1, 'tabs': 2, 'sichtbar': 1}
+OK     F71: Cmd+Alt+R startet nicht neu 
+HINWEIS F50 hier nicht pruefbar, siehe Gegenprobe
+HINWEIS F49 hier nicht pruefbar, siehe Gegenprobe
+Fehler: 0 []
+Ende: 0
+
+== 22:41:48 Import, Standardbrowser, Tasten ==
+[{'id': 'safari', 'name': 'Safari', 'icon': True}, {'id': 'chrome', 'name': 'Google Chrome', 'icon': True}, {'id': 'html', 'name': 'Bookmarks file (HTML)', 'icon': False}, {'id': 'other|chromium-edge', 'name': 'Microsoft Edge', 'icon': True}, {'id': 'other|mozilla-firefox', 'name': 'Firefox', 'icon': True}, {'id': 'other|opera', 'name': 'Opera', 'icon': True}, {'id': 'other|opera-gx', 'name': 'Opera GX', 'icon': True}, {'id': 'other|opera-air', 'name': 'Opera Air', 'icon': False}, {'id': 'other|brave', 'name': 'Brave', 'icon': True}, {'id': 'other|vivaldi', 'name': 'Vivaldi', 'icon': True}, {'id': 'other|arc', 'name': 'Arc', 'icon': False}, {'id': 'other|dia', 'name': 'Dia', 'icon': False}, {'id': 'other|duckduckgo', 'name': 'DuckDuckGo', 'icon': False}, {'id': 'other|zen', 'name': 'Zen Browser', 'icon': False}, {'id': 'other|comet', 'name': 'Comet', 'icon': False}, {'id': 'other|helium', 'name': 'Helium', 'icon': False}, {'id': 'other|phi', 'name': 'Phi', 'icon': False}, {'id': 'other|chromium', 'name': 'Chromium', 'icon': True}, {'id': 'other|librewolf', 'name': 'LibreWolf', 'icon': False}, {'id': 'other|waterfox', 'name': 'Waterfox', 'icon': False}, {'id': 'other|floorp', 'name': 'Floorp', 'icon': False}, {'id': 'other|yandex', 'name': 'Yandex Browser', 'icon': False}, {'id': 'other|whale', 'name': 'Naver Whale', 'icon': False}, {'id': 'other|coccoc', 'name': 'Cốc Cốc', 'icon': False}, {'id': 'other|avast-secure', 'name': 'Avast Secure Browser', 'icon': False}, {'id': 'other|avg-secure', 'name': 'AVG Secure Browser', 'icon': False}, {'id': 'other|ccleaner', 'name': 'CCleaner Browser', 'icon': False}, {'id': 'other|cent', 'name': 'Cent Browser', 'icon': False}, {'id': 'other|slimjet', 'name': 'Slimjet', 'icon': False}, {'id': 'other|iridium', 'name': 'Iridium', 'icon': False}, {'id': 'other|thorium', 'name': 'Thorium', 'icon': False}, {'id': 'other|supermium', 'name': 'Supermium', 'icon': False}]
+OK     Quelle chrome {'id': 'chrome', 'name': 'Google Chrome', 'icon': True}
+Zugriff ohne Nachfrage: True
+OK     Import chrome {'counts': {'bookmarks': 1, 'history': 0, 'searches': 0, 'shortcuts': 0}}
+OK     Quelle safari {'id': 'safari', 'name': 'Safari', 'icon': True}
+Zugriff ohne Nachfrage: True
+OK     Import safari {'counts': {'bookmarks': 1, 'history': 0, 'searches': 0, 'shortcuts': 0}}
+Use “lu.lunera.browser”, Keep “Safari”
+NICHT GEPRUEFT Standardbrowser: Rueckfrage von macOS bleibt unbeantwortet
+FEHLER Cmd T 
+OK     Cmd W 
+FEHLER Cmd L 
+FEHLER Cmd B 
+FEHLER Cmd Shift K oeffnet das Suchfeld 
+OK     Cmd Shift K schliesst es 
+FEHLER Cmd Shift P 
+OK     Cmd Shift W 
+FEHLER Cmd Q beendet 
+Fehler: 6
+Ende: 0
+
+== 22:42:59 Kuerzel, Tastatur us ==
+Belegung: true
+mehrfach belegt: []
+OK     kein Kuerzel auf einer Systemtaste []
+OK     eigene Kuerzel sonst frei {'spotlight': 'Ctrl+Shift+K', 'space': 'Control+Ctrl+{n}', 'spacePrev': 'Control+Ctrl+Left', 'spaceNext': 'Control+Ctrl+Right'}
+OK     Seite Ctrl+Alt+I key_toggleToolbox ['key_toggleToolbox', 'I']
+OK     Seite F12 key_toggleToolboxF12 ['key_toggleToolboxF12']
+OK     Seite Ctrl+Alt+Shift+I key_browserToolbox ['key_browserToolbox', 'I']
+OK     Seite Ctrl+Shift+J key_browserConsole ['key_browserConsole', 'J']
+OK     Seite Ctrl+Alt+M key_responsiveDesignMode ['key_responsiveDesignMode', 'M']
+OK     Seite Ctrl+Alt+C key_inspector ['key_inspector', 'C']
+OK     Seite Ctrl+Alt+K key_webconsole ['key_webconsole', 'K']
+OK     Seite Ctrl+Alt+Z key_jsdebugger ['key_jsdebugger', 'Z']
+OK     Seite Ctrl+Alt+E key_netmonitor ['key_netmonitor', 'E']
+OK     Seite Shift+F7 key_styleeditor ['key_styleeditor']
+OK     Seite Shift+F5 key_performance ['key_performance']
+OK     Seite Shift+F9 key_storage ['key_storage']
+OK     Seite Ctrl+Alt+W key_dom ['key_dom', 'W']
+OK     Seite Shift+F12 key_accessibility ['key_accessibility']
+OK     Seite Ctrl+Shift+C key_inspectorMac ['key_inspectorMac', 'C']
+OK     Seite Ctrl+N key_newNavigator ['cmd_newNavigator', 'key_newNavigator']
+OK     Seite Ctrl+T key_newNavigatorTab ['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']
+OK     Seite Ctrl+L focusURLBar ['Browser:OpenLocation', 'focusURLBar']
+OK     Seite Ctrl+K key_search ['Tools:Search', 'key_search']
+OK     Seite Ctrl+Alt+F key_search2 ['Tools:Search', 'key_search2']
+OK     Seite Ctrl+J key_openDownloads ['Tools:Downloads', 'key_openDownloads']
+OK     Seite Ctrl+Comma key_lumenSettings ['Lumen:Settings', 'key_lumenSettings']
+OK     Seite Alt+Shift+C key_lumenCopyAddress ['Lumen:CopyAddress', 'key_lumenCopyAddress']
+OK     Seite Ctrl+Shift+A key_openAddons ['Tools:Addons', 'key_openAddons']
+OK     Seite Ctrl+O openFileKb ['Browser:OpenFile', 'openFileKb']
+OK     Seite Ctrl+S key_savePage ['Browser:SavePage', 'key_savePage']
+OK     Seite Ctrl+P printKb ['cmd_print', 'printKb']
+OK     Seite Ctrl+W key_close ['cmd_close', 'key_close']
+OK     Seite Ctrl+Shift+W key_closeWindow ['cmd_closeWindow', 'key_closeWindow']
+OK     Seite Control+M key_toggleMute ['cmd_toggleMute', 'key_toggleMute']
+nicht gedrueckt: Delete key_delete
+Befehl hier gesperrt: Seite Ctrl+Left goBackKb
+Befehl hier gesperrt: Seite Ctrl+Right goForwardKb
+Befehl hier gesperrt: Seite Ctrl+[ goBackKb2
+Befehl hier gesperrt: Seite Ctrl+] goForwardKb2
+OK     Seite Alt+Home goHome ['goHome']
+OK     Seite F5 key_reload2 ['Browser:Reload', 'key_reload2']
+OK     Seite Ctrl+Y showAllHistoryKb ['Browser:ShowAllHistory', 'showAllHistoryKb']
+OK     Seite Ctrl+Control+F key_enterFullScreen ['View:FullScreen', 'key_enterFullScreen']
+OK     Seite Ctrl+Shift+F key_enterFullScreen_old ['View:FullScreen', 'key_enterFullScreen_old']
+nicht gedrueckt: F11 key_enterFullScreen_compat
+OK     Seite Ctrl+Alt+Shift+] key_togglePictureInPicture ['View:PictureInPicture']
+OK     Seite Ctrl+R key_reload ['Browser:Reload', 'key_reload']
+OK     Seite Ctrl+Shift+R key_reload_skip_cache ['Browser:ReloadSkipCache', 'key_reload_skip_cache']
+OK     Seite Shift+Escape key_aboutProcesses ['View:AboutProcesses', 'key_aboutProcesses']
+OK     Seite Ctrl+U key_viewSource ['View:PageSource', 'key_viewSource']
+OK     Seite Ctrl+Alt+U key_viewSourceSafari ['View:PageSource', 'key_viewSourceSafari']
+OK     Seite Ctrl+I key_viewInfo ['View:PageInfo', 'key_viewInfo']
+OK     Seite Ctrl+F key_find ['cmd_find', 'key_find']
+OK     Seite Ctrl+G key_findAgain ['cmd_findAgain', 'key_findAgain']
+OK     Seite Ctrl+Shift+G key_findPrevious ['cmd_findPrevious', 'key_findPrevious']
+OK     Seite Ctrl+E key_findSelection ['cmd_findSelection', 'key_findSelection']
+OK     Seite F3 key_findAgain2 ['cmd_findAgain', 'key_findAgain2']
+OK     Seite Shift+F3 key_findPrevious2 ['cmd_findPrevious', 'key_findPrevious2']
+OK     Seite Ctrl+D addBookmarkAsKb ['Browser:AddBookmarkAs', 'addBookmarkAsKb']
+OK     Seite Ctrl+Shift+D bookmarkAllTabsKb ['bookmarkAllTabsKb', 'D']
+OK     Seite Ctrl+Shift+O manBookmarkKb ['Browser:ShowAllBookmarks', 'manBookmarkKb']
+OK     Seite Ctrl+B viewBookmarksSidebarKb ['viewBookmarksSidebarKb', 'B']
+OK     Seite Ctrl+Shift+B viewBookmarksToolbarKb ['viewBookmarksToolbarKb', 'B']
+Befehl hier gesperrt: Seite Escape key_stop
+Befehl hier gesperrt: Seite Ctrl+Period key_stop_mac
+OK     Seite Control+X viewGenaiChatSidebarKb ['viewGenaiChatSidebarKb', 'X']
+OK     Seite Control+U viewOpenTabsSidebarKb ['viewOpenTabsSidebarKb', 'U']
+OK     Seite Control+Z toggleSidebarKb ['toggleSidebarKb', 'Z']
+OK     Seite Ctrl+Shift+H key_gotoHistory ['key_gotoHistory', 'H']
+OK     Seite Ctrl+Minus key_fullZoomReduce ['cmd_fullZoomReduce', 'key_fullZoomReduce']
+OK     Seite Ctrl+Plus key_fullZoomEnlarge ['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']
+Befehl hier gesperrt: Seite Ctrl+0 key_fullZoomReset
+FEHLER Seite Control+Shift+Tab key_showAllTabs []
+Befehl hier gesperrt: Seite Ctrl+Shift+X key_switchTextDirection
+OK     Seite Ctrl+Shift+P key_privatebrowsing ['Tools:PrivateBrowsing', 'key_privatebrowsing']
+OK     Seite Ctrl+Shift+S key_screenshot ['Browser:Screenshot', 'key_screenshot']
+nicht gedrueckt: Ctrl+Shift+Delete key_sanitize
+OK     Seite Ctrl+Shift+Backspace key_sanitize_mac ['Tools:Sanitize', 'key_sanitize_mac']
+OK     Seite Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession ['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']
+OK     Seite Ctrl+Shift+N key_undoCloseWindow ['History:UndoCloseWindow', 'key_undoCloseWindow']
+OK     Seite Ctrl+1 key_selectTab1 ['key_selectTab1', '1']
+OK     Seite Ctrl+2 key_selectTab2 ['key_selectTab2', '2']
+OK     Seite Ctrl+3 key_selectTab3 ['key_selectTab3', '3']
+OK     Seite Ctrl+4 key_selectTab4 ['key_selectTab4', '4']
+OK     Seite Ctrl+5 key_selectTab5 ['key_selectTab5', '5']
+OK     Seite Ctrl+6 key_selectTab6 ['key_selectTab6', '6']
+OK     Seite Ctrl+7 key_selectTab7 ['key_selectTab7', '7']
+OK     Seite Ctrl+8 key_selectTab8 ['key_selectTab8', '8']
+OK     Seite Ctrl+9 key_selectLastTab ['key_selectLastTab', '9']
+Befehl hier gesperrt: Seite Control+Shift+3 key_wrCaptureCmd
+Befehl hier gesperrt: Seite Control+Shift+6 key_wrToggleCaptureSequenceCmd
+OK     Textfeld Ctrl+Alt+I key_toggleToolbox ['key_toggleToolbox', 'I']
+OK     Textfeld F12 key_toggleToolboxF12 ['key_toggleToolboxF12']
+OK     Textfeld Ctrl+Alt+Shift+I key_browserToolbox ['key_browserToolbox', 'I']
+OK     Textfeld Ctrl+Shift+J key_browserConsole ['key_browserConsole', 'J']
+OK     Textfeld Ctrl+Alt+M key_responsiveDesignMode ['key_responsiveDesignMode', 'M']
+OK     Textfeld Ctrl+Alt+C key_inspector ['key_inspector', 'C']
+OK     Textfeld Ctrl+Alt+K key_webconsole ['key_webconsole', 'K']
+OK     Textfeld Ctrl+Alt+Z key_jsdebugger ['key_jsdebugger', 'Z']
+OK     Textfeld Ctrl+Alt+E key_netmonitor ['key_netmonitor', 'E']
+OK     Textfeld Shift+F7 key_styleeditor ['key_styleeditor']
+OK     Textfeld Shift+F5 key_performance ['key_performance']
+OK     Textfeld Shift+F9 key_storage ['key_storage']
+OK     Textfeld Ctrl+Alt+W key_dom ['key_dom', 'W']
+OK     Textfeld Shift+F12 key_accessibility ['key_accessibility']
+OK     Textfeld Ctrl+Shift+C key_inspectorMac ['key_inspectorMac', 'C']
+OK     Textfeld Ctrl+N key_newNavigator ['cmd_newNavigator', 'key_newNavigator']
+OK     Textfeld Ctrl+T key_newNavigatorTab ['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']
+OK     Textfeld Ctrl+L focusURLBar ['Browser:OpenLocation', 'focusURLBar']
+OK     Textfeld Ctrl+K key_search ['Tools:Search', 'key_search']
+OK     Textfeld Ctrl+Alt+F key_search2 ['Tools:Search', 'key_search2']
+OK     Textfeld Ctrl+J key_openDownloads ['Tools:Downloads', 'key_openDownloads']
+OK     Textfeld Ctrl+Comma key_lumenSettings ['Lumen:Settings', 'key_lumenSettings']
+OK     Textfeld Alt+Shift+C key_lumenCopyAddress ['Lumen:CopyAddress', 'key_lumenCopyAddress']
+OK     Textfeld Ctrl+Shift+A key_openAddons ['Tools:Addons', 'key_openAddons']
+OK     Textfeld Ctrl+O openFileKb ['Browser:OpenFile', 'openFileKb']
+OK     Textfeld Ctrl+S key_savePage ['Browser:SavePage', 'key_savePage']
+OK     Textfeld Ctrl+P printKb ['cmd_print', 'printKb']
+OK     Textfeld Ctrl+W key_close ['cmd_close', 'key_close']
+OK     Textfeld Ctrl+Shift+W key_closeWindow ['cmd_closeWindow', 'key_closeWindow']
+OK     Textfeld Control+M key_toggleMute ['cmd_toggleMute', 'key_toggleMute']
+nicht gedrueckt: Delete key_delete
+Befehl hier gesperrt: Textfeld Ctrl+[ goBackKb2
+Befehl hier gesperrt: Textfeld Ctrl+] goForwardKb2
+OK     Textfeld F5 key_reload2 ['Browser:Reload', 'key_reload2']
+OK     Textfeld Ctrl+Y showAllHistoryKb ['Browser:ShowAllHistory', 'showAllHistoryKb']
+OK     Textfeld Ctrl+Control+F key_enterFullScreen ['View:FullScreen', 'key_enterFullScreen']
+OK     Textfeld Ctrl+Shift+F key_enterFullScreen_old ['View:FullScreen', 'key_enterFullScreen_old']
+nicht gedrueckt: F11 key_enterFullScreen_compat
+OK     Textfeld Ctrl+Alt+Shift+] key_togglePictureInPicture ['View:PictureInPicture']
+OK     Textfeld Ctrl+R key_reload ['Browser:Reload', 'key_reload']
+OK     Textfeld Ctrl+Shift+R key_reload_skip_cache ['Browser:ReloadSkipCache', 'key_reload_skip_cache']
+OK     Textfeld Ctrl+U key_viewSource ['View:PageSource', 'key_viewSource']
+OK     Textfeld Ctrl+Alt+U key_viewSourceSafari ['View:PageSource', 'key_viewSourceSafari']
+OK     Textfeld Ctrl+I key_viewInfo ['View:PageInfo', 'key_viewInfo']
+OK     Textfeld Ctrl+F key_find ['cmd_find', 'key_find']
+OK     Textfeld Ctrl+G key_findAgain ['cmd_findAgain', 'key_findAgain']
+OK     Textfeld Ctrl+Shift+G key_findPrevious ['cmd_findPrevious', 'key_findPrevious']
+OK     Textfeld Ctrl+E key_findSelection ['cmd_findSelection', 'key_findSelection']
+OK     Textfeld F3 key_findAgain2 ['cmd_findAgain', 'key_findAgain2']
+OK     Textfeld Shift+F3 key_findPrevious2 ['cmd_findPrevious', 'key_findPrevious2']
+OK     Textfeld Ctrl+D addBookmarkAsKb ['Browser:AddBookmarkAs', 'addBookmarkAsKb']
+OK     Textfeld Ctrl+Shift+D bookmarkAllTabsKb ['bookmarkAllTabsKb', 'D']
+OK     Textfeld Ctrl+Shift+O manBookmarkKb ['Browser:ShowAllBookmarks', 'manBookmarkKb']
+OK     Textfeld Ctrl+B viewBookmarksSidebarKb ['viewBookmarksSidebarKb', 'B']
+OK     Textfeld Ctrl+Shift+B viewBookmarksToolbarKb ['viewBookmarksToolbarKb', 'B']
+Befehl hier gesperrt: Textfeld Ctrl+Period key_stop_mac
+OK     Textfeld Control+X viewGenaiChatSidebarKb ['viewGenaiChatSidebarKb', 'X']
+OK     Textfeld Control+U viewOpenTabsSidebarKb ['viewOpenTabsSidebarKb', 'U']
+OK     Textfeld Control+Z toggleSidebarKb ['toggleSidebarKb', 'Z']
+OK     Textfeld Ctrl+Shift+H key_gotoHistory ['key_gotoHistory', 'H']
+OK     Textfeld Ctrl+Minus key_fullZoomReduce ['cmd_fullZoomReduce', 'key_fullZoomReduce']
+OK     Textfeld Ctrl+Plus key_fullZoomEnlarge ['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']
+Befehl hier gesperrt: Textfeld Ctrl+0 key_fullZoomReset
+FEHLER Textfeld Control+Shift+Tab key_showAllTabs []
+Befehl hier gesperrt: Textfeld Ctrl+Shift+X key_switchTextDirection
+OK     Textfeld Ctrl+Shift+P key_privatebrowsing ['Tools:PrivateBrowsing', 'key_privatebrowsing']
+OK     Textfeld Ctrl+Shift+S key_screenshot ['Browser:Screenshot', 'key_screenshot']
+nicht gedrueckt: Ctrl+Shift+Delete key_sanitize
+OK     Textfeld Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession ['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']
+OK     Textfeld Ctrl+Shift+N key_undoCloseWindow ['History:UndoCloseWindow', 'key_undoCloseWindow']
+OK     Textfeld Ctrl+1 key_selectTab1 ['key_selectTab1', '1']
+OK     Textfeld Ctrl+2 key_selectTab2 ['key_selectTab2', '2']
+OK     Textfeld Ctrl+3 key_selectTab3 ['key_selectTab3', '3']
+OK     Textfeld Ctrl+4 key_selectTab4 ['key_selectTab4', '4']
+OK     Textfeld Ctrl+5 key_selectTab5 ['key_selectTab5', '5']
+OK     Textfeld Ctrl+6 key_selectTab6 ['key_selectTab6', '6']
+OK     Textfeld Ctrl+7 key_selectTab7 ['key_selectTab7', '7']
+OK     Textfeld Ctrl+8 key_selectTab8 ['key_selectTab8', '8']
+OK     Textfeld Ctrl+9 key_selectLastTab ['key_selectLastTab', '9']
+Befehl hier gesperrt: Textfeld Control+Shift+3 key_wrCaptureCmd
+Befehl hier gesperrt: Textfeld Control+Shift+6 key_wrToggleCaptureSequenceCmd
+OK     Textfeld unveraendert abc
+OK     Adressleiste Ctrl+Alt+I key_toggleToolbox ['key_toggleToolbox', 'I']
+OK     Adressleiste F12 key_toggleToolboxF12 ['key_toggleToolboxF12']
+OK     Adressleiste Ctrl+Alt+Shift+I key_browserToolbox ['key_browserToolbox', 'I']
+OK     Adressleiste Ctrl+Shift+J key_browserConsole ['key_browserConsole', 'J']
+OK     Adressleiste Ctrl+Alt+M key_responsiveDesignMode ['key_responsiveDesignMode', 'M']
+OK     Adressleiste Ctrl+Alt+C key_inspector ['key_inspector', 'C']
+OK     Adressleiste Ctrl+Alt+K key_webconsole ['key_webconsole', 'K']
+OK     Adressleiste Ctrl+Alt+Z key_jsdebugger ['key_jsdebugger', 'Z']
+OK     Adressleiste Ctrl+Alt+E key_netmonitor ['key_netmonitor', 'E']
+OK     Adressleiste Shift+F7 key_styleeditor ['key_styleeditor']
+OK     Adressleiste Shift+F5 key_performance ['key_performance']
+OK     Adressleiste Shift+F9 key_storage ['key_storage']
+OK     Adressleiste Ctrl+Alt+W key_dom ['key_dom', 'W']
+OK     Adressleiste Shift+F12 key_accessibility ['key_accessibility']
+OK     Adressleiste Ctrl+Shift+C key_inspectorMac ['key_inspectorMac', 'C']
+OK     Adressleiste Ctrl+N key_newNavigator ['cmd_newNavigator', 'key_newNavigator']
+OK     Adressleiste Ctrl+T key_newNavigatorTab ['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']
+OK     Adressleiste Ctrl+L focusURLBar ['Browser:OpenLocation', 'focusURLBar']
+OK     Adressleiste Ctrl+K key_search ['Tools:Search', 'key_search']
+OK     Adressleiste Ctrl+Alt+F key_search2 ['Tools:Search', 'key_search2']
+OK     Adressleiste Ctrl+J key_openDownloads ['Tools:Downloads', 'key_openDownloads']
+OK     Adressleiste Ctrl+Comma key_lumenSettings ['Lumen:Settings', 'key_lumenSettings']
+FEHLER Adressleiste Alt+Shift+C key_lumenCopyAddress []
+OK     Adressleiste Ctrl+Shift+A key_openAddons ['Tools:Addons', 'key_openAddons']
+OK     Adressleiste Ctrl+O openFileKb ['Browser:OpenFile', 'openFileKb']
+OK     Adressleiste Ctrl+S key_savePage ['Browser:SavePage', 'key_savePage']
+OK     Adressleiste Ctrl+P printKb ['cmd_print', 'printKb']
+OK     Adressleiste Ctrl+W key_close ['cmd_close', 'key_close']
+OK     Adressleiste Ctrl+Shift+W key_closeWindow ['cmd_closeWindow', 'key_closeWindow']
+OK     Adressleiste Control+M key_toggleMute ['cmd_toggleMute', 'key_toggleMute']
+nicht gedrueckt: Delete key_delete
+Befehl hier gesperrt: Adressleiste Ctrl+[ goBackKb2
+Befehl hier gesperrt: Adressleiste Ctrl+] goForwardKb2
+OK     Adressleiste F5 key_reload2 ['Browser:Reload', 'key_reload2']
+OK     Adressleiste Ctrl+Y showAllHistoryKb ['Browser:ShowAllHistory', 'showAllHistoryKb']
+OK     Adressleiste Ctrl+Control+F key_enterFullScreen ['View:FullScreen', 'key_enterFullScreen']
+OK     Adressleiste Ctrl+Shift+F key_enterFullScreen_old ['View:FullScreen', 'key_enterFullScreen_old']
+nicht gedrueckt: F11 key_enterFullScreen_compat
+OK     Adressleiste Ctrl+Alt+Shift+] key_togglePictureInPicture ['View:PictureInPicture']
+OK     Adressleiste Ctrl+R key_reload ['Browser:Reload', 'key_reload']
+OK     Adressleiste Ctrl+Shift+R key_reload_skip_cache ['Browser:ReloadSkipCache', 'key_reload_skip_cache']
+OK     Adressleiste Ctrl+U key_viewSource ['View:PageSource', 'key_viewSource']
+OK     Adressleiste Ctrl+Alt+U key_viewSourceSafari ['View:PageSource', 'key_viewSourceSafari']
+OK     Adressleiste Ctrl+I key_viewInfo ['View:PageInfo', 'key_viewInfo']
+OK     Adressleiste Ctrl+F key_find ['cmd_find', 'key_find']
+OK     Adressleiste Ctrl+G key_findAgain ['cmd_findAgain', 'key_findAgain']
+OK     Adressleiste Ctrl+Shift+G key_findPrevious ['cmd_findPrevious', 'key_findPrevious']
+OK     Adressleiste Ctrl+E key_findSelection ['cmd_findSelection', 'key_findSelection']
+OK     Adressleiste F3 key_findAgain2 ['cmd_findAgain', 'key_findAgain2']
+OK     Adressleiste Shift+F3 key_findPrevious2 ['cmd_findPrevious', 'key_findPrevious2']
+OK     Adressleiste Ctrl+D addBookmarkAsKb ['Browser:AddBookmarkAs', 'addBookmarkAsKb']
+OK     Adressleiste Ctrl+Shift+D bookmarkAllTabsKb ['bookmarkAllTabsKb', 'D']
+OK     Adressleiste Ctrl+Shift+O manBookmarkKb ['Browser:ShowAllBookmarks', 'manBookmarkKb']
+OK     Adressleiste Ctrl+B viewBookmarksSidebarKb ['viewBookmarksSidebarKb', 'B']
+OK     Adressleiste Ctrl+Shift+B viewBookmarksToolbarKb ['viewBookmarksToolbarKb', 'B']
+Befehl hier gesperrt: Adressleiste Ctrl+Period key_stop_mac
+OK     Adressleiste Control+X viewGenaiChatSidebarKb ['viewGenaiChatSidebarKb', 'X']
+OK     Adressleiste Control+U viewOpenTabsSidebarKb ['viewOpenTabsSidebarKb', 'U']
+OK     Adressleiste Control+Z toggleSidebarKb ['toggleSidebarKb', 'Z']
+OK     Adressleiste Ctrl+Shift+H key_gotoHistory ['key_gotoHistory', 'H']
+OK     Adressleiste Ctrl+Minus key_fullZoomReduce ['cmd_fullZoomReduce', 'key_fullZoomReduce']
+OK     Adressleiste Ctrl+Plus key_fullZoomEnlarge ['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']
+Befehl hier gesperrt: Adressleiste Ctrl+0 key_fullZoomReset
+FEHLER Adressleiste Control+Shift+Tab key_showAllTabs []
+Befehl hier gesperrt: Adressleiste Ctrl+Shift+X key_switchTextDirection
+OK     Adressleiste Ctrl+Shift+P key_privatebrowsing ['Tools:PrivateBrowsing', 'key_privatebrowsing']
+OK     Adressleiste Ctrl+Shift+S key_screenshot ['Browser:Screenshot', 'key_screenshot']
+nicht gedrueckt: Ctrl+Shift+Delete key_sanitize
+OK     Adressleiste Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession ['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']
+OK     Adressleiste Ctrl+Shift+N key_undoCloseWindow ['History:UndoCloseWindow', 'key_undoCloseWindow']
+OK     Adressleiste Ctrl+1 key_selectTab1 ['key_selectTab1', '1']
+OK     Adressleiste Ctrl+2 key_selectTab2 ['key_selectTab2', '2']
+OK     Adressleiste Ctrl+3 key_selectTab3 ['key_selectTab3', '3']
+OK     Adressleiste Ctrl+4 key_selectTab4 ['key_selectTab4', '4']
+OK     Adressleiste Ctrl+5 key_selectTab5 ['key_selectTab5', '5']
+OK     Adressleiste Ctrl+6 key_selectTab6 ['key_selectTab6', '6']
+OK     Adressleiste Ctrl+7 key_selectTab7 ['key_selectTab7', '7']
+OK     Adressleiste Ctrl+8 key_selectTab8 ['key_selectTab8', '8']
+OK     Adressleiste Ctrl+9 key_selectLastTab ['key_selectLastTab', '9']
+Befehl hier gesperrt: Adressleiste Control+Shift+3 key_wrCaptureCmd
+Befehl hier gesperrt: Adressleiste Control+Shift+6 key_wrToggleCaptureSequenceCmd
+auf dieser Tastatur nicht erreichbar: []
+FEHLER Gegenprobe: x kommt im Textfeld an ['abc', 't', False, '']
+FEHLER ⌥ schreibt Zeichen ['abc', ['abc', 't', False, '']]
+OK     Seite: Suchfeld auf 
+OK     Seite: Suchfeld zu 
+OK     Seite: Control Q bleibt frei 
+OK     Textfeld: Suchfeld auf 
+OK     Textfeld: Suchfeld zu 
+OK     Textfeld: Control Q bleibt frei 
+OK     Adressleiste: Suchfeld auf 
+OK     Adressleiste: Suchfeld zu 
+OK     Adressleiste: Control Q bleibt frei 
+OK     Seite: Vault oeffnet [3, 'http://127.0.0.1:49546/', ['customizationui-widget-panel']]
+OK     Textfeld: Vault oeffnet [3, 'http://127.0.0.1:49546/', ['customizationui-widget-panel']]
+OK     Adressleiste: Vault oeffnet [3, 'http://127.0.0.1:49546/', ['customizationui-widget-panel']]
+OK     Seite: Space Control+Ctrl+1 ['1']
+OK     Seite: Space Control+Ctrl+3 ['3']
+OK     Seite: Space Control+Ctrl+Left ['schritt-1']
+OK     Seite: Space Control+Ctrl+Right ['schritt1']
+OK     Seite: Space Control+Alt+1 []
+OK     Textfeld: Space Control+Ctrl+1 ['1']
+OK     Textfeld: Space Control+Ctrl+3 ['3']
+OK     Textfeld: Space Control+Ctrl+Left ['schritt-1']
+OK     Textfeld: Space Control+Ctrl+Right ['schritt1']
+OK     Textfeld: Space Control+Alt+1 []
+FEHLER Space-Tasten schreiben nichts ['abc1']
+OK     Adressleiste: Space Control+Ctrl+1 ['1']
+OK     Adressleiste: Space Control+Ctrl+3 ['3']
+OK     Adressleiste: Space Control+Ctrl+Left ['schritt-1']
+OK     Adressleiste: Space Control+Ctrl+Right ['schritt1']
+OK     Adressleiste: Space Control+Alt+1 []
+OK     Tab Control+Tab 2
+OK     Tab Control+Shift+Tab 1
+OK     Tab Ctrl+Alt+Right 2
+OK     Tab Ctrl+Alt+Left 1
+OK     Tab verschieben 2
+OK     Befehlstaste zieht das Fenster ([60, 40], [140, 80])
+OK     Control-Klick oeffnet das Kontextmenue 
+OK     Vollbild an 
+FEHLER Vollbild aus 
+FEHLER Befehl M legt ab 
+FEHLER Befehl H blendet aus true
+FEHLER Befehl Komma oeffnet die Einstellungen 
+FEHLER Befehl Q beendet 
+2026-12-31 22:47:59.759 helfer[64016:180065] TSMSendMessageToUIServer: CFMessagePortSendRequest FAILED(-1) to send to port com.apple.tsm.uiserver
+true
+Fehler: 12 ['Seite Control+Shift+Tab key_showAllTabs', 'Textfeld Control+Shift+Tab key_showAllTabs', 'Adressleiste Alt+Shift+C key_lumenCopyAddress', 'Adressleiste Control+Shift+Tab key_showAllTabs', 'Gegenprobe: x kommt im Textfeld an', '⌥ schreibt Zeichen', 'Space-Tasten schreiben nichts', 'Vollbild aus', 'Befehl M legt ab', 'Befehl H blendet aus', 'Befehl Komma oeffnet die Einstellungen', 'Befehl Q beendet']
+Ende: 0
+
+== 22:48:01 Kuerzel, Tastatur de ==
+Belegung: true
+mehrfach belegt: []
+OK     kein Kuerzel auf einer Systemtaste []
+OK     eigene Kuerzel sonst frei {'spotlight': 'Ctrl+Shift+K', 'space': 'Control+Ctrl+{n}', 'spacePrev': 'Control+Ctrl+Left', 'spaceNext': 'Control+Ctrl+Right'}
+OK     Seite Ctrl+Alt+I key_toggleToolbox ['key_toggleToolbox', 'I']
+OK     Seite F12 key_toggleToolboxF12 ['key_toggleToolboxF12']
+OK     Seite Ctrl+Alt+Shift+I key_browserToolbox ['key_browserToolbox', 'I']
+OK     Seite Ctrl+Shift+J key_browserConsole ['key_browserConsole', 'J']
+OK     Seite Ctrl+Alt+M key_responsiveDesignMode ['key_responsiveDesignMode', 'M']
+OK     Seite Ctrl+Alt+C key_inspector ['key_inspector', 'C']
+OK     Seite Ctrl+Alt+K key_webconsole ['key_webconsole', 'K']
+OK     Seite Ctrl+Alt+Z key_jsdebugger ['key_jsdebugger', 'Z']
+OK     Seite Ctrl+Alt+E key_netmonitor ['key_netmonitor', 'E']
+OK     Seite Shift+F7 key_styleeditor ['key_styleeditor']
+OK     Seite Shift+F5 key_performance ['key_performance']
+OK     Seite Shift+F9 key_storage ['key_storage']
+OK     Seite Ctrl+Alt+W key_dom ['key_dom', 'W']
+OK     Seite Shift+F12 key_accessibility ['key_accessibility']
+OK     Seite Ctrl+Shift+C key_inspectorMac ['key_inspectorMac', 'C']
+OK     Seite Ctrl+N key_newNavigator ['cmd_newNavigator', 'key_newNavigator']
+OK     Seite Ctrl+T key_newNavigatorTab ['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']
+OK     Seite Ctrl+L focusURLBar ['Browser:OpenLocation', 'focusURLBar']
+OK     Seite Ctrl+K key_search ['Tools:Search', 'key_search']
+OK     Seite Ctrl+Alt+F key_search2 ['Tools:Search', 'key_search2']
+OK     Seite Ctrl+J key_openDownloads ['Tools:Downloads', 'key_openDownloads']
+OK     Seite Ctrl+Comma key_lumenSettings ['Lumen:Settings', 'key_lumenSettings']
+OK     Seite Alt+Shift+C key_lumenCopyAddress ['Lumen:CopyAddress', 'key_lumenCopyAddress']
+OK     Seite Ctrl+Shift+A key_openAddons ['Tools:Addons', 'key_openAddons']
+OK     Seite Ctrl+O openFileKb ['Browser:OpenFile', 'openFileKb']
+OK     Seite Ctrl+S key_savePage ['Browser:SavePage', 'key_savePage']
+OK     Seite Ctrl+P printKb ['cmd_print', 'printKb']
+OK     Seite Ctrl+W key_close ['cmd_close', 'key_close']
+OK     Seite Ctrl+Shift+W key_closeWindow ['cmd_closeWindow', 'key_closeWindow']
+OK     Seite Control+M key_toggleMute ['cmd_toggleMute', 'key_toggleMute']
+nicht gedrueckt: Delete key_delete
+Befehl hier gesperrt: Seite Ctrl+Left goBackKb
+Befehl hier gesperrt: Seite Ctrl+Right goForwardKb
+OK     Seite Alt+Home goHome ['goHome']
+OK     Seite F5 key_reload2 ['Browser:Reload', 'key_reload2']
+OK     Seite Ctrl+Y showAllHistoryKb ['Browser:ShowAllHistory', 'showAllHistoryKb']
+OK     Seite Ctrl+Control+F key_enterFullScreen ['View:FullScreen', 'key_enterFullScreen']
+OK     Seite Ctrl+Shift+F key_enterFullScreen_old ['View:FullScreen', 'key_enterFullScreen_old']
+nicht gedrueckt: F11 key_enterFullScreen_compat
+OK     Seite Ctrl+R key_reload ['Browser:Reload', 'key_reload']
+OK     Seite Ctrl+Shift+R key_reload_skip_cache ['Browser:ReloadSkipCache', 'key_reload_skip_cache']
+OK     Seite Shift+Escape key_aboutProcesses ['View:AboutProcesses', 'key_aboutProcesses']
+OK     Seite Ctrl+U key_viewSource ['View:PageSource', 'key_viewSource']
+OK     Seite Ctrl+Alt+U key_viewSourceSafari ['View:PageSource', 'key_viewSourceSafari']
+OK     Seite Ctrl+I key_viewInfo ['View:PageInfo', 'key_viewInfo']
+OK     Seite Ctrl+F key_find ['cmd_find', 'key_find']
+OK     Seite Ctrl+G key_findAgain ['cmd_findAgain', 'key_findAgain']
+OK     Seite Ctrl+Shift+G key_findPrevious ['cmd_findPrevious', 'key_findPrevious']
+OK     Seite Ctrl+E key_findSelection ['cmd_findSelection', 'key_findSelection']
+OK     Seite F3 key_findAgain2 ['cmd_findAgain', 'key_findAgain2']
+OK     Seite Shift+F3 key_findPrevious2 ['cmd_findPrevious', 'key_findPrevious2']
+OK     Seite Ctrl+D addBookmarkAsKb ['Browser:AddBookmarkAs', 'addBookmarkAsKb']
+OK     Seite Ctrl+Shift+D bookmarkAllTabsKb ['bookmarkAllTabsKb', 'D']
+OK     Seite Ctrl+Shift+O manBookmarkKb ['Browser:ShowAllBookmarks', 'manBookmarkKb']
+OK     Seite Ctrl+B viewBookmarksSidebarKb ['viewBookmarksSidebarKb', 'B']
+OK     Seite Ctrl+Shift+B viewBookmarksToolbarKb ['viewBookmarksToolbarKb', 'B']
+Befehl hier gesperrt: Seite Escape key_stop
+Befehl hier gesperrt: Seite Ctrl+Period key_stop_mac
+OK     Seite Control+X viewGenaiChatSidebarKb ['viewGenaiChatSidebarKb', 'X']
+OK     Seite Control+U viewOpenTabsSidebarKb ['viewOpenTabsSidebarKb', 'U']
+OK     Seite Control+Z toggleSidebarKb ['toggleSidebarKb', 'Z']
+OK     Seite Ctrl+Shift+H key_gotoHistory ['key_gotoHistory', 'H']
+OK     Seite Ctrl+Minus key_fullZoomReduce ['cmd_fullZoomReduce', 'key_fullZoomReduce']
+OK     Seite Ctrl+Plus key_fullZoomEnlarge ['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']
+Befehl hier gesperrt: Seite Ctrl+0 key_fullZoomReset
+FEHLER Seite Control+Shift+Tab key_showAllTabs []
+Befehl hier gesperrt: Seite Ctrl+Shift+X key_switchTextDirection
+OK     Seite Ctrl+Shift+P key_privatebrowsing ['Tools:PrivateBrowsing', 'key_privatebrowsing']
+OK     Seite Ctrl+Shift+S key_screenshot ['Browser:Screenshot', 'key_screenshot']
+nicht gedrueckt: Ctrl+Shift+Delete key_sanitize
+OK     Seite Ctrl+Shift+Backspace key_sanitize_mac ['Tools:Sanitize', 'key_sanitize_mac']
+OK     Seite Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession ['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']
+OK     Seite Ctrl+Shift+N key_undoCloseWindow ['History:UndoCloseWindow', 'key_undoCloseWindow']
+OK     Seite Ctrl+1 key_selectTab1 ['key_selectTab1', '1']
+OK     Seite Ctrl+2 key_selectTab2 ['key_selectTab2', '2']
+OK     Seite Ctrl+3 key_selectTab3 ['key_selectTab3', '3']
+OK     Seite Ctrl+4 key_selectTab4 ['key_selectTab4', '4']
+OK     Seite Ctrl+5 key_selectTab5 ['key_selectTab5', '5']
+OK     Seite Ctrl+6 key_selectTab6 ['key_selectTab6', '6']
+OK     Seite Ctrl+7 key_selectTab7 ['key_selectTab7', '7']
+OK     Seite Ctrl+8 key_selectTab8 ['key_selectTab8', '8']
+OK     Seite Ctrl+9 key_selectLastTab ['key_selectLastTab', '9']
+Befehl hier gesperrt: Seite Control+Shift+3 key_wrCaptureCmd
+Befehl hier gesperrt: Seite Control+Shift+6 key_wrToggleCaptureSequenceCmd
+OK     Textfeld Ctrl+Alt+I key_toggleToolbox ['key_toggleToolbox', 'I']
+OK     Textfeld F12 key_toggleToolboxF12 ['key_toggleToolboxF12']
+OK     Textfeld Ctrl+Alt+Shift+I key_browserToolbox ['key_browserToolbox', 'I']
+OK     Textfeld Ctrl+Shift+J key_browserConsole ['key_browserConsole', 'J']
+OK     Textfeld Ctrl+Alt+M key_responsiveDesignMode ['key_responsiveDesignMode', 'M']
+OK     Textfeld Ctrl+Alt+C key_inspector ['key_inspector', 'C']
+OK     Textfeld Ctrl+Alt+K key_webconsole ['key_webconsole', 'K']
+OK     Textfeld Ctrl+Alt+Z key_jsdebugger ['key_jsdebugger', 'Z']
+OK     Textfeld Ctrl+Alt+E key_netmonitor ['key_netmonitor', 'E']
+OK     Textfeld Shift+F7 key_styleeditor ['key_styleeditor']
+OK     Textfeld Shift+F5 key_performance ['key_performance']
+OK     Textfeld Shift+F9 key_storage ['key_storage']
+OK     Textfeld Ctrl+Alt+W key_dom ['key_dom', 'W']
+OK     Textfeld Shift+F12 key_accessibility ['key_accessibility']
+OK     Textfeld Ctrl+Shift+C key_inspectorMac ['key_inspectorMac', 'C']
+OK     Textfeld Ctrl+N key_newNavigator ['cmd_newNavigator', 'key_newNavigator']
+OK     Textfeld Ctrl+T key_newNavigatorTab ['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']
+OK     Textfeld Ctrl+L focusURLBar ['Browser:OpenLocation', 'focusURLBar']
+OK     Textfeld Ctrl+K key_search ['Tools:Search', 'key_search']
+OK     Textfeld Ctrl+Alt+F key_search2 ['Tools:Search', 'key_search2']
+OK     Textfeld Ctrl+J key_openDownloads ['Tools:Downloads', 'key_openDownloads']
+OK     Textfeld Ctrl+Comma key_lumenSettings ['Lumen:Settings', 'key_lumenSettings']
+OK     Textfeld Alt+Shift+C key_lumenCopyAddress ['Lumen:CopyAddress', 'key_lumenCopyAddress']
+OK     Textfeld Ctrl+Shift+A key_openAddons ['Tools:Addons', 'key_openAddons']
+OK     Textfeld Ctrl+O openFileKb ['Browser:OpenFile', 'openFileKb']
+OK     Textfeld Ctrl+S key_savePage ['Browser:SavePage', 'key_savePage']
+OK     Textfeld Ctrl+P printKb ['cmd_print', 'printKb']
+OK     Textfeld Ctrl+W key_close ['cmd_close', 'key_close']
+OK     Textfeld Ctrl+Shift+W key_closeWindow ['cmd_closeWindow', 'key_closeWindow']
+OK     Textfeld Control+M key_toggleMute ['cmd_toggleMute', 'key_toggleMute']
+nicht gedrueckt: Delete key_delete
+OK     Textfeld F5 key_reload2 ['Browser:Reload', 'key_reload2']
+OK     Textfeld Ctrl+Y showAllHistoryKb ['Browser:ShowAllHistory', 'showAllHistoryKb']
+OK     Textfeld Ctrl+Control+F key_enterFullScreen ['View:FullScreen', 'key_enterFullScreen']
+OK     Textfeld Ctrl+Shift+F key_enterFullScreen_old ['View:FullScreen', 'key_enterFullScreen_old']
+nicht gedrueckt: F11 key_enterFullScreen_compat
+OK     Textfeld Ctrl+R key_reload ['Browser:Reload', 'key_reload']
+OK     Textfeld Ctrl+Shift+R key_reload_skip_cache ['Browser:ReloadSkipCache', 'key_reload_skip_cache']
+OK     Textfeld Ctrl+U key_viewSource ['View:PageSource', 'key_viewSource']
+OK     Textfeld Ctrl+Alt+U key_viewSourceSafari ['View:PageSource', 'key_viewSourceSafari']
+OK     Textfeld Ctrl+I key_viewInfo ['View:PageInfo', 'key_viewInfo']
+OK     Textfeld Ctrl+F key_find ['cmd_find', 'key_find']
+OK     Textfeld Ctrl+G key_findAgain ['cmd_findAgain', 'key_findAgain']
+OK     Textfeld Ctrl+Shift+G key_findPrevious ['cmd_findPrevious', 'key_findPrevious']
+OK     Textfeld Ctrl+E key_findSelection ['cmd_findSelection', 'key_findSelection']
+OK     Textfeld F3 key_findAgain2 ['cmd_findAgain', 'key_findAgain2']
+OK     Textfeld Shift+F3 key_findPrevious2 ['cmd_findPrevious', 'key_findPrevious2']
+OK     Textfeld Ctrl+D addBookmarkAsKb ['Browser:AddBookmarkAs', 'addBookmarkAsKb']
+OK     Textfeld Ctrl+Shift+D bookmarkAllTabsKb ['bookmarkAllTabsKb', 'D']
+OK     Textfeld Ctrl+Shift+O manBookmarkKb ['Browser:ShowAllBookmarks', 'manBookmarkKb']
+OK     Textfeld Ctrl+B viewBookmarksSidebarKb ['viewBookmarksSidebarKb', 'B']
+OK     Textfeld Ctrl+Shift+B viewBookmarksToolbarKb ['viewBookmarksToolbarKb', 'B']
+Befehl hier gesperrt: Textfeld Ctrl+Period key_stop_mac
+OK     Textfeld Control+X viewGenaiChatSidebarKb ['viewGenaiChatSidebarKb', 'X']
+OK     Textfeld Control+U viewOpenTabsSidebarKb ['viewOpenTabsSidebarKb', 'U']
+OK     Textfeld Control+Z toggleSidebarKb ['toggleSidebarKb', 'Z']
+OK     Textfeld Ctrl+Shift+H key_gotoHistory ['key_gotoHistory', 'H']
+OK     Textfeld Ctrl+Minus key_fullZoomReduce ['cmd_fullZoomReduce', 'key_fullZoomReduce']
+OK     Textfeld Ctrl+Plus key_fullZoomEnlarge ['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']
+Befehl hier gesperrt: Textfeld Ctrl+0 key_fullZoomReset
+FEHLER Textfeld Control+Shift+Tab key_showAllTabs []
+Befehl hier gesperrt: Textfeld Ctrl+Shift+X key_switchTextDirection
+OK     Textfeld Ctrl+Shift+P key_privatebrowsing ['Tools:PrivateBrowsing', 'key_privatebrowsing']
+OK     Textfeld Ctrl+Shift+S key_screenshot ['Browser:Screenshot', 'key_screenshot']
+nicht gedrueckt: Ctrl+Shift+Delete key_sanitize
+OK     Textfeld Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession ['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']
+OK     Textfeld Ctrl+Shift+N key_undoCloseWindow ['History:UndoCloseWindow', 'key_undoCloseWindow']
+OK     Textfeld Ctrl+1 key_selectTab1 ['key_selectTab1', '1']
+OK     Textfeld Ctrl+2 key_selectTab2 ['key_selectTab2', '2']
+OK     Textfeld Ctrl+3 key_selectTab3 ['key_selectTab3', '3']
+OK     Textfeld Ctrl+4 key_selectTab4 ['key_selectTab4', '4']
+OK     Textfeld Ctrl+5 key_selectTab5 ['key_selectTab5', '5']
+OK     Textfeld Ctrl+6 key_selectTab6 ['key_selectTab6', '6']
+OK     Textfeld Ctrl+7 key_selectTab7 ['key_selectTab7', '7']
+OK     Textfeld Ctrl+8 key_selectTab8 ['key_selectTab8', '8']
+OK     Textfeld Ctrl+9 key_selectLastTab ['key_selectLastTab', '9']
+Befehl hier gesperrt: Textfeld Control+Shift+3 key_wrCaptureCmd
+Befehl hier gesperrt: Textfeld Control+Shift+6 key_wrToggleCaptureSequenceCmd
+OK     Textfeld unveraendert abc
+OK     Adressleiste Ctrl+Alt+I key_toggleToolbox ['key_toggleToolbox', 'I']
+OK     Adressleiste F12 key_toggleToolboxF12 ['key_toggleToolboxF12']
+OK     Adressleiste Ctrl+Alt+Shift+I key_browserToolbox ['key_browserToolbox', 'I']
+OK     Adressleiste Ctrl+Shift+J key_browserConsole ['key_browserConsole', 'J']
+OK     Adressleiste Ctrl+Alt+M key_responsiveDesignMode ['key_responsiveDesignMode', 'M']
+OK     Adressleiste Ctrl+Alt+C key_inspector ['key_inspector', 'C']
+OK     Adressleiste Ctrl+Alt+K key_webconsole ['key_webconsole', 'K']
+OK     Adressleiste Ctrl+Alt+Z key_jsdebugger ['key_jsdebugger', 'Z']
+OK     Adressleiste Ctrl+Alt+E key_netmonitor ['key_netmonitor', 'E']
+OK     Adressleiste Shift+F7 key_styleeditor ['key_styleeditor']
+OK     Adressleiste Shift+F5 key_performance ['key_performance']
+OK     Adressleiste Shift+F9 key_storage ['key_storage']
+OK     Adressleiste Ctrl+Alt+W key_dom ['key_dom', 'W']
+OK     Adressleiste Shift+F12 key_accessibility ['key_accessibility']
+OK     Adressleiste Ctrl+Shift+C key_inspectorMac ['key_inspectorMac', 'C']
+OK     Adressleiste Ctrl+N key_newNavigator ['cmd_newNavigator', 'key_newNavigator']
+OK     Adressleiste Ctrl+T key_newNavigatorTab ['cmd_newNavigatorTabNoEvent', 'key_newNavigatorTab']
+OK     Adressleiste Ctrl+L focusURLBar ['Browser:OpenLocation', 'focusURLBar']
+OK     Adressleiste Ctrl+K key_search ['Tools:Search', 'key_search']
+OK     Adressleiste Ctrl+Alt+F key_search2 ['Tools:Search', 'key_search2']
+OK     Adressleiste Ctrl+J key_openDownloads ['Tools:Downloads', 'key_openDownloads']
+OK     Adressleiste Ctrl+Comma key_lumenSettings ['Lumen:Settings', 'key_lumenSettings']
+FEHLER Adressleiste Alt+Shift+C key_lumenCopyAddress []
+OK     Adressleiste Ctrl+Shift+A key_openAddons ['Tools:Addons', 'key_openAddons']
+OK     Adressleiste Ctrl+O openFileKb ['Browser:OpenFile', 'openFileKb']
+OK     Adressleiste Ctrl+S key_savePage ['Browser:SavePage', 'key_savePage']
+OK     Adressleiste Ctrl+P printKb ['cmd_print', 'printKb']
+OK     Adressleiste Ctrl+W key_close ['cmd_close', 'key_close']
+OK     Adressleiste Ctrl+Shift+W key_closeWindow ['cmd_closeWindow', 'key_closeWindow']
+OK     Adressleiste Control+M key_toggleMute ['cmd_toggleMute', 'key_toggleMute']
+nicht gedrueckt: Delete key_delete
+OK     Adressleiste F5 key_reload2 ['Browser:Reload', 'key_reload2']
+OK     Adressleiste Ctrl+Y showAllHistoryKb ['Browser:ShowAllHistory', 'showAllHistoryKb']
+OK     Adressleiste Ctrl+Control+F key_enterFullScreen ['View:FullScreen', 'key_enterFullScreen']
+OK     Adressleiste Ctrl+Shift+F key_enterFullScreen_old ['View:FullScreen', 'key_enterFullScreen_old']
+nicht gedrueckt: F11 key_enterFullScreen_compat
+OK     Adressleiste Ctrl+R key_reload ['Browser:Reload', 'key_reload']
+OK     Adressleiste Ctrl+Shift+R key_reload_skip_cache ['Browser:ReloadSkipCache', 'key_reload_skip_cache']
+OK     Adressleiste Ctrl+U key_viewSource ['View:PageSource', 'key_viewSource']
+OK     Adressleiste Ctrl+Alt+U key_viewSourceSafari ['View:PageSource', 'key_viewSourceSafari']
+OK     Adressleiste Ctrl+I key_viewInfo ['View:PageInfo', 'key_viewInfo']
+OK     Adressleiste Ctrl+F key_find ['cmd_find', 'key_find']
+OK     Adressleiste Ctrl+G key_findAgain ['cmd_findAgain', 'key_findAgain']
+OK     Adressleiste Ctrl+Shift+G key_findPrevious ['cmd_findPrevious', 'key_findPrevious']
+OK     Adressleiste Ctrl+E key_findSelection ['cmd_findSelection', 'key_findSelection']
+OK     Adressleiste F3 key_findAgain2 ['cmd_findAgain', 'key_findAgain2']
+OK     Adressleiste Shift+F3 key_findPrevious2 ['cmd_findPrevious', 'key_findPrevious2']
+OK     Adressleiste Ctrl+D addBookmarkAsKb ['Browser:AddBookmarkAs', 'addBookmarkAsKb']
+OK     Adressleiste Ctrl+Shift+D bookmarkAllTabsKb ['bookmarkAllTabsKb', 'D']
+OK     Adressleiste Ctrl+Shift+O manBookmarkKb ['Browser:ShowAllBookmarks', 'manBookmarkKb']
+OK     Adressleiste Ctrl+B viewBookmarksSidebarKb ['viewBookmarksSidebarKb', 'B']
+OK     Adressleiste Ctrl+Shift+B viewBookmarksToolbarKb ['viewBookmarksToolbarKb', 'B']
+Befehl hier gesperrt: Adressleiste Ctrl+Period key_stop_mac
+OK     Adressleiste Control+X viewGenaiChatSidebarKb ['viewGenaiChatSidebarKb', 'X']
+OK     Adressleiste Control+U viewOpenTabsSidebarKb ['viewOpenTabsSidebarKb', 'U']
+OK     Adressleiste Control+Z toggleSidebarKb ['toggleSidebarKb', 'Z']
+OK     Adressleiste Ctrl+Shift+H key_gotoHistory ['key_gotoHistory', 'H']
+OK     Adressleiste Ctrl+Minus key_fullZoomReduce ['cmd_fullZoomReduce', 'key_fullZoomReduce']
+OK     Adressleiste Ctrl+Plus key_fullZoomEnlarge ['cmd_fullZoomEnlarge', 'key_fullZoomEnlarge']
+Befehl hier gesperrt: Adressleiste Ctrl+0 key_fullZoomReset
+FEHLER Adressleiste Control+Shift+Tab key_showAllTabs []
+Befehl hier gesperrt: Adressleiste Ctrl+Shift+X key_switchTextDirection
+OK     Adressleiste Ctrl+Shift+P key_privatebrowsing ['Tools:PrivateBrowsing', 'key_privatebrowsing']
+OK     Adressleiste Ctrl+Shift+S key_screenshot ['Browser:Screenshot', 'key_screenshot']
+nicht gedrueckt: Ctrl+Shift+Delete key_sanitize
+OK     Adressleiste Ctrl+Shift+T key_restoreLastClosedTabOrWindowOrSession ['History:RestoreLastClosedTabOrWindowOrSession', 'key_restoreLastClosedTabOrWindowOrSession']
+OK     Adressleiste Ctrl+Shift+N key_undoCloseWindow ['History:UndoCloseWindow', 'key_undoCloseWindow']
+OK     Adressleiste Ctrl+1 key_selectTab1 ['key_selectTab1', '1']
+OK     Adressleiste Ctrl+2 key_selectTab2 ['key_selectTab2', '2']
+OK     Adressleiste Ctrl+3 key_selectTab3 ['key_selectTab3', '3']
+OK     Adressleiste Ctrl+4 key_selectTab4 ['key_selectTab4', '4']
+OK     Adressleiste Ctrl+5 key_selectTab5 ['key_selectTab5', '5']
+OK     Adressleiste Ctrl+6 key_selectTab6 ['key_selectTab6', '6']
+OK     Adressleiste Ctrl+7 key_selectTab7 ['key_selectTab7', '7']
+OK     Adressleiste Ctrl+8 key_selectTab8 ['key_selectTab8', '8']
+OK     Adressleiste Ctrl+9 key_selectLastTab ['key_selectLastTab', '9']
+Befehl hier gesperrt: Adressleiste Control+Shift+3 key_wrCaptureCmd
+Befehl hier gesperrt: Adressleiste Control+Shift+6 key_wrToggleCaptureSequenceCmd
+auf dieser Tastatur nicht erreichbar: ['Ctrl+Alt+Shift+]', 'Ctrl+[', 'Ctrl+]']
+FEHLER Gegenprobe: x kommt im Textfeld an ['abc', 't', False, '']
+FEHLER ⌥ schreibt Zeichen ['abc', ['abc', 't', False, '']]
+OK     Seite: Suchfeld auf 
+OK     Seite: Suchfeld zu 
+OK     Seite: Control Q bleibt frei 
+OK     Textfeld: Suchfeld auf 
+OK     Textfeld: Suchfeld zu 
+OK     Textfeld: Control Q bleibt frei 
+OK     Adressleiste: Suchfeld auf 
+OK     Adressleiste: Suchfeld zu 
+OK     Adressleiste: Control Q bleibt frei 
+OK     Seite: Vault oeffnet [3, 'http://127.0.0.1:49590/', ['customizationui-widget-panel']]
+OK     Textfeld: Vault oeffnet [3, 'http://127.0.0.1:49590/', ['customizationui-widget-panel']]
+OK     Adressleiste: Vault oeffnet [3, 'http://127.0.0.1:49590/', ['customizationui-widget-panel']]
+OK     Seite: Space Control+Ctrl+1 ['1']
+OK     Seite: Space Control+Ctrl+3 ['3']
+OK     Seite: Space Control+Ctrl+Left ['schritt-1']
+OK     Seite: Space Control+Ctrl+Right ['schritt1']
+OK     Seite: Space Control+Alt+1 []
+OK     Textfeld: Space Control+Ctrl+1 ['1']
+OK     Textfeld: Space Control+Ctrl+3 ['3']
+OK     Textfeld: Space Control+Ctrl+Left ['schritt-1']
+OK     Textfeld: Space Control+Ctrl+Right ['schritt1']
+OK     Textfeld: Space Control+Alt+1 []
+FEHLER Space-Tasten schreiben nichts ['abc¡']
+OK     Adressleiste: Space Control+Ctrl+1 ['1']
+OK     Adressleiste: Space Control+Ctrl+3 ['3']
+OK     Adressleiste: Space Control+Ctrl+Left ['schritt-1']
+OK     Adressleiste: Space Control+Ctrl+Right ['schritt1']
+OK     Adressleiste: Space Control+Alt+1 []
+OK     Tab Control+Tab 2
+OK     Tab Control+Shift+Tab 1
+OK     Tab Ctrl+Alt+Right 2
+OK     Tab Ctrl+Alt+Left 1
+OK     Tab verschieben 2
+OK     Befehlstaste zieht das Fenster ([60, 40], [140, 80])
+OK     Control-Klick oeffnet das Kontextmenue 
+OK     Vollbild an 
+FEHLER Vollbild aus 
+FEHLER Befehl M legt ab 
+FEHLER Befehl H blendet aus true
+FEHLER Befehl Komma oeffnet die Einstellungen 
+FEHLER Befehl Q beendet 
+2026-12-31 22:52:49.084 helfer[72285:204730] TSMSendMessageToUIServer: CFMessagePortSendRequest FAILED(-1) to send to port com.apple.tsm.uiserver
+true
+Fehler: 12 ['Seite Control+Shift+Tab key_showAllTabs', 'Textfeld Control+Shift+Tab key_showAllTabs', 'Adressleiste Alt+Shift+C key_lumenCopyAddress', 'Adressleiste Control+Shift+Tab key_showAllTabs', 'Gegenprobe: x kommt im Textfeld an', '⌥ schreibt Zeichen', 'Space-Tasten schreiben nichts', 'Vollbild aus', 'Befehl M legt ab', 'Befehl H blendet aus', 'Befehl Komma oeffnet die Einstellungen', 'Befehl Q beendet']
+Ende: 0
+
+== 22:52:51 Licht, Himmel, Erweiterungen, Tresor ==
+OK     Lesezeichen vorher nicht da https://www.nutrition.gov/recipes/quick-and-easy-pizza
+OK     Befehl D oeffnet das Fenster ['editBookmarkPanel']
+OK     Fenster nach der Eingabetaste zu 
+OK     Befehl D: Lesezeichen gespeichert ['Quick and Easy Pizza | Nutrition.gov', 'toolbar_____']
+OK     Knoepfe rechts in einer Reihe, nichts ueberlappt [('#ublock0_raymondhill_net-browser-action', [1172, 78, 1094, 1130]), ('#unified-extensions-button', [1244, 78, 1166, 1202]), ('#lock_lumen_browser-browser-action', [1208, 78, 1130, 1166]), ('#lumen-account-button', [1280, 78, 1202, 1238]), ('#PanelUI-menu-button', [1319, 78, 1238, 1280])]
+OK     angeheftete Erweiterung laesst sich anklicken ['customizationui-widget-panel']
+FEHLER Himmel aktiv 
+OK     Ebene dunkel-60 {'offen': True, 'deckt': True, 'vollbild': False}
+OK     Ebene nacht {'offen': True, 'deckt': True, 'vollbild': False}
+OK     Ebene nacht-60 {'offen': True, 'deckt': True, 'vollbild': False}
+OK     Ebene im Vollbild {'offen': True, 'deckt': True, 'vollbild': True}
+FEHLER Ebene nach dem Vollbild {'offen': True, 'deckt': True, 'vollbild': True}
+OK     Ebene wieder weg 
+OK     Befehl W: Ausgangslage {'space': 'smyc5vgzu', 'sichtbar': 1, 'fremd': ['chrome://browser/content/lumen/altui/newtab.html', 'https://www.openstreetmap.org/#map=13/49.61110/6.12994'], 'seite': 'https://www.yr.no/en'}
+FEHLER Befehl W auf dem letzten Tab (Seite): Fenster bleibt offen {'space': 'smyc5vgzu', 'sichtbar': 1, 'fremd': ['chrome://browser/content/lumen/altui/newtab.html', 'https://www.openstreetmap.org/#map=13/49.61110/6.12994'], 'seite': 'https://www.yr.no/en'}
+OK     Befehl W auf dem letzten Tab (Startseite): Fenster bleibt offen {'space': 'smyc5vgzu', 'sichtbar': 1, 'fremd': ['chrome://browser/content/lumen/altui/newtab.html', 'https://www.openstreetmap.org/#map=13/49.61110/6.12994'], 'seite': 'https://www.yr.no/en'}
+OK     Zurueck im ersten Space {'space': 'smyc5vfzk', 'sichtbar': 2, 'fremd': ['chrome://browser/content/lumen/altui/newtab.html', 'https://www.openstreetmap.org/#map=13/49.61110/6.12994'], 'seite': 'https://www.openstreetmap.org/#map=13/49.61110/6.12994'}
+OK     Tresor angelegt und offen {'signedIn': True, 'scope': 'local', 'username': 'demo-konto', 'role': 'admin', 'twoFactor': False, 'locked': False}
+OK     Tresor nach Neustart offen {'signedIn': True, 'scope': 'local', 'username': 'demo-konto', 'role': 'admin', 'twoFactor': False, 'locked': False}
+/Applications/Lunera.app: replacing existing signature
+Fenster des Schluesselbunds: 
+Stand danach: {'signedIn': True, 'scope': 'local', 'username': 'demo-konto', 'role': 'admin', 'twoFactor': False, 'locked': True}
+Fehler: 3 ['Himmel aktiv', 'Ebene nach dem Vollbild', 'Befehl W auf dem letzten Tab (Seite): Fenster bleibt offen']
+Ende: 0
+keine Absturzberichte
+Fehlerzeilen: 40
+.github/lunera/verify.sh: line 64:  6668 Terminated: 15          ( while sleep 300; do
+    date > "$V/zwischenstand.txt"; GH_TOKEN=$ABLAGE perl -e 'alarm shift; exec @ARGV' 120 bash "$HERE/publish.sh" "$ZWEIG" "$V";
+done ) > /dev/null 2>&1 < /dev/null
