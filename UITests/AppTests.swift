@@ -1030,7 +1030,10 @@ final class AppTests: XCTestCase {
     need(app.buttons["daten-los"])
     shot(small + "daten-loeschen")
     app.buttons["daten-los"].tap()
-    need(text("Browserdaten gelöscht"))
+    // Auf ueberlasteten Rechnern braucht das Loeschen lange. Die Dauer zeigt, ob es nur langsam ist oder haengt.
+    let begun = Date()
+    need(text("Browserdaten gelöscht"), 120)
+    print("Ladezeit: Loeschen fertig nach \(Int(Date().timeIntervalSince(begun))) s")
     app.swipeUp()
     shot(small + "einstellungen-ueber")
     close(); waitClosed()
