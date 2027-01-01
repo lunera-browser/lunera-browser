@@ -1,0 +1,68 @@
+DMG geprueft: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb, erwartet: 5b832ed3c355e7080c6c059a7f4baeb64f970123ea092a26258e01649eea93cb
+App: obj-mac/dist/Lunera.app
+CFBundleName: Lunera
+CFBundleDisplayName: Lunera
+CFBundleIdentifier: lu.lunera.browser
+CFBundleIconFile: firefox.icns
+CFBundleIconName: AppIcon
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Modus 1920x1080 Punkte, 1920x1080 Pixel
+Kein passender HiDPI-Modus: Fensterbilder in 1x, scharfe Fassungen in render-2x
+virtuell: 1, Kennung 4128833
+Hauptbildschirm: 0
+Modus 1680x1050 Punkte, 3360x2100 Pixel, Haupt 1
+2027-01-01 14:37:07.392 system_profiler[4078:17777] Device PreExisted [00000001000002f4] Apple Paravirtual device
+          Resolution: 3360 x 2100
+          UI Looks like: 1680 x 1050 @ 60.00Hz
+          Main Display: Yes
+14:37:08 Bildschirm bereit
+14:37:08 Gruppe blocker, hoechstens 400 s
+Farbton: kobalt (Werkseinstellung)
+14:37:32 Szene 7
+      smithsonian: Zahl [['ublock0_raymondhill_net-browser-action', '15'], ['ublock0_raymondhill_net-BAP', '15']]
+      werbeblocker-leiste fertig, {'x': 0, 'y': 0, 'w': 1440, 'h': 36}
+      werbeblocker-symbol fertig, {'x': 1206, 'y': 0, 'w': 234, 'h': 36}
+   Szene 7: 42 s
+Zip 0.2 MB
+ausschnitte.json
+protokoll.txt
+werbeblocker-leiste-dunkel-en-4x.png
+werbeblocker-leiste-hell-en-4x.png
+werbeblocker-symbol-dunkel-en-8x.png
+werbeblocker-symbol-hell-en-8x.png
+Abgelegt nach blocker96
+14:38:17 Gruppe vault, hoechstens 400 s
+Farbton: kobalt (Werkseinstellung)
+14:38:31 Szene vault
+      Tabs: ['The Best Lake Como Hotels – Where To Sta', 'Goodreads | Meet your next favorite book']
+   vault-hell-en
+   vault-dunkel-en
+      vault fertig, {'x': 248, 'y': 0, 'w': 1192, 'h': 640}
+      vault-schluessel fertig, {'x': 1178, 'y': 0, 'w': 260, 'h': 36}
+   Szene vault: 69 s
+Zip 2.5 MB
+ausschnitte.json
+protokoll.txt
+vault-ausschnitt-dunkel-en-4x.png
+vault-ausschnitt-hell-en-4x.png
+vault-dunkel-en.png
+vault-hell-en.png
+vault-schluessel-dunkel-en-8x.png
+vault-schluessel-hell-en-8x.png
+werbeblocker-leiste-dunkel-en-4x.png
+werbeblocker-leiste-hell-en-4x.png
+werbeblocker-symbol-dunkel-en-8x.png
+werbeblocker-symbol-hell-en-8x.png
+Abgelegt nach vault96
+Szenen: 10 Bilder
+shots/szenen/vault-ausschnitt-dunkel-en-4x.png 4768 2560 
+shots/szenen/vault-ausschnitt-hell-en-4x.png 4768 2560 
+shots/szenen/vault-dunkel-en.png 2880 1800 
+shots/szenen/vault-hell-en.png 2880 1800 
+shots/szenen/vault-schluessel-dunkel-en-8x.png 2080 288 
+shots/szenen/vault-schluessel-hell-en-8x.png 2080 288 
+shots/szenen/werbeblocker-leiste-dunkel-en-4x.png 5760 144 
+shots/szenen/werbeblocker-leiste-hell-en-4x.png 5760 144 
+shots/szenen/werbeblocker-symbol-dunkel-en-8x.png 1872 288 
+shots/szenen/werbeblocker-symbol-hell-en-8x.png 1872 288 
