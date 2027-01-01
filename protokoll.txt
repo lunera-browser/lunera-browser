@@ -1,0 +1,14 @@
+Farbton: kobalt (Werkseinstellung)
+14:37:32 Szene 7
+      smithsonian: Zahl [['ublock0_raymondhill_net-browser-action', '15'], ['ublock0_raymondhill_net-BAP', '15']]
+      werbeblocker-leiste fertig, {'x': 0, 'y': 0, 'w': 1440, 'h': 36}
+      werbeblocker-symbol fertig, {'x': 1206, 'y': 0, 'w': 234, 'h': 36}
+   Szene 7: 42 s
+Farbton: kobalt (Werkseinstellung)
+14:38:31 Szene vault
+      Tabs: ['The Best Lake Como Hotels – Where To Sta', 'Goodreads | Meet your next favorite book']
+   vault-hell-en
+   vault-dunkel-en
+      vault fertig, {'x': 248, 'y': 0, 'w': 1192, 'h': 640}
+      vault-schluessel fertig, {'x': 1178, 'y': 0, 'w': 260, 'h': 36}
+   Szene vault: 69 s
