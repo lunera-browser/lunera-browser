@@ -203,16 +203,19 @@ export class SidebarState {
    * Update the starting properties according to external factors such as
    * window type and user preferences.
    */
-  initializeState(showLauncher = this.defaultLauncherVisible) {
+  initializeState(showLauncher = this.defaultLauncherVisible, last = {}) {
     const isPopup = !this.#controllerGlobal.toolbar.visible;
     if (isPopup) {
       // Don't show launcher if we're in a popup window.
       this.launcherVisible = false;
     } else {
       if (lazy.verticalTabsEnabled) {
-        this.#props.launcherExpanded = true;
+        this.#props.launcherExpanded = last.launcherExpanded ?? true;
+        if (last.expandedLauncherWidth) {
+          this.expandedLauncherWidth = last.expandedLauncherWidth;
+        }
       }
-      this.launcherVisible = showLauncher;
+      this.launcherVisible = showLauncher && (last.launcherVisible ?? true);
     }
 
     // Explicitly trigger effects to ensure that the UI is kept up to date.

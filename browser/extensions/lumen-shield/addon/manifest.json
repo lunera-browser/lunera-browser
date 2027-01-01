@@ -1,0 +1,63 @@
+{
+  "manifest_version": 2,
+  "name": "Lunera Shield",
+  "description": "Lunera’s own ad blocker: blocks ads, trackers and YouTube ads.",
+  "version": "1.0.0",
+  "author": "Lunera",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "lumen-shield@lumen.browser",
+      "strict_min_version": "140.0"
+    }
+  },
+  "incognito": "spanning",
+  "icons": {
+    "16": "icons/shield-dark.svg",
+    "32": "icons/shield-dark.svg",
+    "48": "icons/shield-dark.svg",
+    "96": "icons/shield-dark.svg"
+  },
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "<all_urls>",
+    "tabs",
+    "storage",
+    "webNavigation",
+    "downloads",
+    "scripting"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_title": "Lunera Shield",
+    "default_popup": "popup/popup.html",
+    "default_area": "navbar",
+    "default_icon": {
+      "16": "icons/shield-dark.svg",
+      "32": "icons/shield-dark.svg"
+    },
+    "theme_icons": [
+      { "light": "icons/shield-light.svg", "dark": "icons/shield-dark.svg", "size": 16 },
+      { "light": "icons/shield-light.svg", "dark": "icons/shield-dark.svg", "size": 32 }
+    ]
+  },
+  "web_accessible_resources": [
+    "surrogates/gtm.js",
+    "surrogates/ga.js",
+    "surrogates/adsbygoogle.js",
+    "surrogates/gpt.js"
+  ],
+  "experiment_apis": {
+    "lumenShieldHost": {
+      "schema": "experiments/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "script": "experiments/parent.js",
+        "paths": [["lumenShieldHost"]]
+      }
+    }
+  }
+}

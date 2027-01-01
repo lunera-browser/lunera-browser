@@ -807,6 +807,10 @@ export const URILoadingHelper = {
       params.triggeringPrincipal =
         Services.scriptSecurityManager.getSystemPrincipal();
     }
+    if (where?.startsWith("tab") && /^https?:/i.test(url)) {
+      params.userContextId ??=
+        window.gLumenSpaces?.profileContext?.() || undefined;
+    }
 
     params.forceForeground ??= true;
     this.openLinkIn(window, url, where, params);
@@ -981,6 +985,9 @@ export const URILoadingHelper = {
       let browsers = aWindow.gBrowser.browsers;
       for (let i = 0; i < browsers.length; i++) {
         let browser = browsers[i];
+        if (aWindow.gBrowser.tabs[i]?.closing) {
+          continue;
+        }
         let browserCompare = cleanURL(
           browser.currentURI.displaySpec,
           ignoreQueryString || replaceQueryString,

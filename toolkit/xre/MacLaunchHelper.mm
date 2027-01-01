@@ -35,7 +35,7 @@ static void RegisterAppWithLaunchServices(NSString* aBundlePath) {
  * Helper to launch macOS tasks via NSTask and wait for the launched task to
  * terminate.
  */
-static void LaunchTask(NSString* aPath, NSArray* aArguments) {
+void LaunchTask(NSString* aPath, NSArray* aArguments) {
   MacAutoreleasePool pool;
 
   @try {
@@ -61,7 +61,8 @@ static void StripQuarantineBit(NSString* aBundlePath) {
 
 namespace mozilla::MacLaunchHelper {
 
-void LaunchMacAppWithBundle(NSString* aBundlePath, NSArray* aArguments) {
+void LaunchMacAppWithBundle(NSString* aBundlePath, NSArray* aArguments,
+                            bool aStripQuarantine) {
   MacAutoreleasePool pool;
 
   @try {
@@ -74,7 +75,9 @@ void LaunchMacAppWithBundle(NSString* aBundlePath, NSArray* aArguments) {
       return;
     }
 
-    StripQuarantineBit(launchPath);
+    if (aStripQuarantine) {
+      StripQuarantineBit(launchPath);
+    }
     RegisterAppWithLaunchServices(launchPath);
 
     // We use NSWorkspace to register the application into the
@@ -146,16 +149,18 @@ void LaunchMacApp(int aArgc, char** aArgv) {
   LaunchMacAppWithBundle(launchPath, arguments);
 }
 
-bool InstallPrivilegedHelper() {
-  AuthorizationRef authRef = NULL;
+bool InstallPrivilegedHelperWithId(const char* helperId, os_log_t logger) {
+  AuthorizationRef authRef = nullptr;
   OSStatus status = AuthorizationCreate(
       NULL, kAuthorizationEmptyEnvironment,
       kAuthorizationFlagDefaults | kAuthorizationFlagInteractionAllowed,
       &authRef);
   if (status != errAuthorizationSuccess) {
     // AuthorizationCreate really shouldn't fail.
-    NSLog(@"AuthorizationCreate failed! NSOSStatusErrorDomain / %d",
-          (int)status);
+    os_log_error(
+        logger,
+        "AuthorizationCreate failed! NSOSStatusErrorDomain / %{public}d",
+        (int)status);
     return NO;
   }
 
@@ -170,25 +175,34 @@ bool InstallPrivilegedHelper() {
   status = AuthorizationCopyRights(authRef, &authRights,
                                    kAuthorizationEmptyEnvironment, flags, NULL);
   if (status != errAuthorizationSuccess) {
-    NSLog(@"AuthorizationCopyRights failed! NSOSStatusErrorDomain / %d",
-          (int)status);
+    os_log_error(
+        logger,
+        "AuthorizationCopyRights failed! NSOSStatusErrorDomain / %{public}d",
+        (int)status);
   } else {
     CFErrorRef cfError;
+    NSString* helperIdString = [NSString stringWithUTF8String:helperId];
     // This does all the work of verifying the helper tool against the
     // application and vice-versa. Once verification has passed, the embedded
     // launchd.plist is extracted and placed in /Library/LaunchDaemons and
     // then loaded. The executable is placed in
     // /Library/PrivilegedHelperTools.
     result = (BOOL)SMJobBless(kSMDomainSystemLaunchd,
-                              (CFStringRef) @"org.mozilla.updater", authRef,
-                              &cfError);
+                              (CFStringRef)helperIdString, authRef, &cfError);
     if (!result) {
-      NSLog(@"Unable to install helper!");
+      os_log_error(logger, "Unable to install helper: %ld",
+                   CFErrorGetCode(cfError));
       CFRelease(cfError);
     }
   }
 
+  AuthorizationFree(authRef, kAuthorizationFlagDefaults);
+
   return result;
+}
+
+bool InstallElevatedUpdater() {
+  return InstallPrivilegedHelperWithId("org.mozilla.updater");
 }
 
 void AbortElevatedUpdate() {
@@ -223,7 +237,7 @@ void AbortElevatedUpdate() {
 
 bool LaunchElevatedUpdate(int aArgc, char** aArgv, pid_t* aPid) {
   LaunchChildMac(aArgc, aArgv, aPid);
-  bool didSucceed = InstallPrivilegedHelper();
+  bool didSucceed = InstallElevatedUpdater();
   if (!didSucceed) {
     AbortElevatedUpdate();
   }

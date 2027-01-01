@@ -421,7 +421,10 @@ export class AppUpdater {
   // may not be, and we don't have a good way to tell the difference from here,
   // so we err to the side of less confusion for unmanaged users.
   get #updateDisabledByPackage() {
-    return Services.sysinfo.getProperty("isPackagedApp");
+    return (
+      Services.sysinfo.getProperty("isPackagedApp") ||
+      !Services.appinfo.updateURL
+    );
   }
 
   /**

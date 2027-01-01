@@ -270,6 +270,12 @@ export class NetErrorParent extends EscapablePageParent {
         );
         break;
       }
+      case "Lunera:OpenVpnSettings": {
+        this.browsingContext.top.embedderElement?.documentGlobal?.gLumenAppMenu?.openSettings(
+          "#vpn"
+        );
+        break;
+      }
       case "OpenTRRPreferences": {
         let browser = this.browsingContext.top.embedderElement;
         if (!browser) {

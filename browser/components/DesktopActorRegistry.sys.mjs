@@ -413,6 +413,36 @@ let JSWINDOWACTORS = {
     remoteTypes: ["privilegedabout"],
   },
 
+  LuneraBlockerName: {
+    parent: {
+      esModuleURI: "chrome://browser/content/LuneraBlockerNameParent.sys.mjs",
+    },
+    child: {
+      esModuleURI: "chrome://browser/content/LuneraBlockerNameChild.sys.mjs",
+      events: {
+        DOMContentLoaded: {},
+      },
+    },
+    matches: ["moz-extension://*/popup-fenix.html*"],
+  },
+
+  LumenCtrlDrag: {
+    parent: {
+      esModuleURI: "chrome://browser/content/LumenCtrlDragParent.sys.mjs",
+    },
+    child: {
+      esModuleURI: "chrome://browser/content/LumenCtrlDragChild.sys.mjs",
+      events: {
+        mousedown: { capture: true },
+        mouseup: { capture: true },
+        click: { capture: true },
+      },
+    },
+    allFrames: true,
+    // Nur Tabs des Browserfensters, nicht Seitenleisten, Erweiterungs-Popups oder andere eingebettete Browser
+    messageManagerGroups: ["browsers"],
+  },
+
   ContextMenu: {
     parent: {
       esModuleURI: "resource:///actors/ContextMenuParent.sys.mjs",
@@ -586,6 +616,34 @@ let JSWINDOWACTORS = {
       "about:aichatcontent",
     ],
     remoteTypes: ["parent", "privilegedabout"],
+  },
+
+  LumenGestures: {
+    parent: {
+      esModuleURI: "resource:///actors/ClickHandlerParent.sys.mjs",
+    },
+    child: {
+      esModuleURI: "resource:///actors/ClickHandlerChild.sys.mjs",
+      events: {
+        mousedown: { capture: true },
+        mouseup: { capture: true },
+        contextmenu: { capture: true },
+      },
+    },
+    messageManagerGroups: ["browsers"],
+    allFrames: true,
+  },
+
+  LuneraPreload: {
+    child: {
+      esModuleURI: "chrome://browser/content/LuneraPreloadChild.sys.mjs",
+      events: {
+        mouseover: {},
+      },
+    },
+    enablePreference: "lunera.preload.hover",
+    messageManagerGroups: ["browsers"],
+    allFrames: true,
   },
 
   LinkHandler: {
@@ -799,6 +857,7 @@ let JSWINDOWACTORS = {
       },
     },
     matches: ["about:studies*"],
+    remoteTypes: ["privilegedabout"],
   },
 
   SpeechDispatcher: {

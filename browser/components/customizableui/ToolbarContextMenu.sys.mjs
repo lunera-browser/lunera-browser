@@ -505,7 +505,11 @@ export var ToolbarContextMenu = {
         if (widgetId) {
           let area = lazy.CustomizableUI.getPlacementOfWidget(widgetId).area;
           let inToolbar = area != lazy.CustomizableUI.AREA_ADDONS;
-          pinToToolbar.toggleAttribute("checked", inToolbar);
+          pinToToolbar.toggleAttribute("pinned", inToolbar);
+          pinToToolbar.setAttribute(
+            "label",
+            popup.documentGlobal.gLumenExtensions.t(inToolbar ? "unpin" : "pin")
+          );
         }
       }
 

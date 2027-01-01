@@ -226,6 +226,12 @@
   }
 }
 
+@media (max-device-height: 600px) {
+  webrtc-preview {
+    display: none;
+  }
+}
+
 #webRTC-previewWarning {
   margin-block-start: var(--space-large);
 }

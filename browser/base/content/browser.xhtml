@@ -22,7 +22,7 @@
         data-l10n-sync="true">
 <head>
   <!-- CSP might be disabled by C++ code. -->
-  <meta http-equiv="Content-Security-Policy" content="script-src chrome: moz-src: resource:;" />
+  <meta http-equiv="Content-Security-Policy" content="script-src chrome: moz-src: resource:; frame-src chrome:; object-src 'none';" />
 
   <!-- The "global.css" stylesheet is imported first to allow other stylesheets to
       override rules using selectors with the same specificity. This applies to
@@ -53,6 +53,14 @@
     rel="stylesheet"
     href="chrome://global/content/resistfingerprinting/letterboxing.css"
   />
+  <link rel="stylesheet" href="chrome://browser/skin/lumen.css" />
+  <link rel="stylesheet" href="chrome://browser/skin/lumen-layout.css" />
+  <link rel="stylesheet" href="chrome://browser/skin/lumen-kurve.css" />
+  <link rel="stylesheet" href="chrome://browser/skin/lumen-sturm.css" />
+  <link rel="stylesheet" href="chrome://browser/skin/lumen-account.css" />
+  <link rel="stylesheet" href="chrome://browser/skin/lumen-ruhe.css" />
+  <link rel="stylesheet" href="chrome://browser/skin/lumen-spaces.css" />
+  <link rel="stylesheet" href="chrome://browser/skin/lumen-guss.css" />
 
   <link rel="localization" href="branding/brand.ftl"/>
   <link rel="localization" href="browser/allTabsMenu.ftl"/>
@@ -87,6 +95,7 @@
   <link rel="localization" href="toolkit/global/textActions.ftl"/>
   <link rel="localization" href="toolkit/printing/printUI.ftl"/>
   <link rel="localization" href="browser/sidebar.ftl"/>
+  <link rel="localization" href="browser/lumen.ftl"/>
   <link rel="localization" href="browser/syncedTabs.ftl"/>
   <link rel="localization" href="browser/profiles.ftl"/>
   <!-- Untranslated FTL files -->

@@ -451,6 +451,9 @@ var BrowserPageActions = {
       ),
       document.getElementById(this.mainButtonNode.id),
       document.getElementById("identity-icon"),
+      document.getElementById("trust-icon-container"),
+      document.getElementById("PanelUI-menu-button"),
+      document.getElementById("tabbrowser-tabpanels"),
     ];
     for (let node of potentialAnchorNodes) {
       if (node && !node.hidden) {

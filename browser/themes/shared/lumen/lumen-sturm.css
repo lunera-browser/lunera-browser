@@ -1,0 +1,347 @@
+@media not (forced-colors) {
+  @media -moz-pref("lumen.design.tint", "kobalt") {
+    :root:not([lwtheme]) { --lumen-th: 219; --lumen-ts: 52; --lumen-tsl: 80; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "kobalt") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#cddbf4, #0f1a2f);
+      --lumen-surface: light-dark(#e3ebfa, #162541);
+      --lumen-surface-strong: light-dark(#f4f7fe, #1c2d4d);
+      --lumen-field: light-dark(#bacbeb, #213355);
+      --lumen-field-focus: light-dark(#f4f7fe, #283c61);
+      --lumen-edge: light-dark(#a0b4da, #31466d);
+      --lumen-hover: light-dark(rgba(23, 70, 184, 0.08), #23365a);
+      --lumen-text: light-dark(#0a1a38, #f3f6fb);
+      --lumen-text-2: light-dark(#243d6b, #c4d1e9);
+      --lumen-text-3: light-dark(#375286, #97abd0);
+      --lumen-accent: light-dark(#1746b8, #7db4fa);
+      --lumen-link: light-dark(#1746b8, #a3ccff);
+      --lumen-focus: light-dark(#1746b8, #7db4fa);
+      --lumen-tab-selected: light-dark(#f4f7fe, #1c2d4d);
+      --lumen-tab-active: #23365a;
+      --lumen-verlauf: linear-gradient(165deg, transparent 8%, light-dark(#bccdee, #15223a));
+    }
+  }
+
+  /* Linie zwischen Tab-Leiste und Seite: bleibt auch auf dem Verlauf sichtbar */
+  @media -moz-pref("lumen.design.style", "flat") {
+    :root:root:not([lwtheme], [inDOMFullscreen], [lumen-welcome]):not([privatebrowsingmode="temporary"]) #browser #tabbrowser-tabbox .browserContainer {
+      outline-color: color-mix(in srgb, var(--lumen-edge) 82%, var(--lumen-accent));
+    }
+  }
+
+  /* Farbtoene: erzeugt von build/farben.py */
+  @media -moz-pref("lumen.design.tint", "ozean") {
+    :root:not([lwtheme]) { --lumen-th: 188; --lumen-ts: 78; --lumen-tsl: 70; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "ozean") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#cfedf2, #073036);
+      --lumen-surface: light-dark(#e5f6f8, #0a3e46);
+      --lumen-surface-strong: light-dark(#f4fcfd, #0d444d);
+      --lumen-field: light-dark(#bde2e8, #114b54);
+      --lumen-field-focus: light-dark(#f4fcfd, #165660);
+      --lumen-edge: light-dark(#a3cfd6, #23707b);
+      --lumen-hover: light-dark(rgba(23, 102, 115, 0.08), #125059);
+      --lumen-text: light-dark(#0a3238, #f3fbfc);
+      --lumen-text-2: light-dark(#1c4d54, #cfe9ed);
+      --lumen-text-3: light-dark(#2c646d, #9eccd4);
+      --lumen-accent: light-dark(#176673, #71e2f4);
+      --lumen-link: light-dark(#176673, #97eaf7);
+      --lumen-focus: light-dark(#176673, #71e2f4);
+      --lumen-tab-selected: light-dark(#f4fcfd, #0d444d);
+      --lumen-tab-active: #125059;
+      --lumen-verlauf: linear-gradient(165deg, transparent 8%, light-dark(#bfe5eb, #0b3c44));
+    }
+  }
+
+  @media -moz-pref("lumen.design.tint", "wald") {
+    :root:not([lwtheme]) { --lumen-th: 154; --lumen-ts: 62; --lumen-tsl: 58; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "wald") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#d2efe2, #0c3221);
+      --lumen-surface: light-dark(#e6f7f0, #11402b);
+      --lumen-surface-strong: light-dark(#f5fcf9, #144630);
+      --lumen-field: light-dark(#c1e4d5, #184d36);
+      --lumen-field-focus: light-dark(#f5fcf9, #1e593f);
+      --lumen-edge: light-dark(#a8d2c0, #2c7254);
+      --lumen-hover: light-dark(rgba(31, 107, 74, 0.08), #19523a);
+      --lumen-text: light-dark(#0e3424, #f3fcf8);
+      --lumen-text-2: light-dark(#1b5039, #cfede0);
+      --lumen-text-3: light-dark(#2b694e, #97d0b8);
+      --lumen-accent: light-dark(#1f6b4a, #77eeba);
+      --lumen-link: light-dark(#1f6b4a, #9bf2cd);
+      --lumen-focus: light-dark(#1f6b4a, #77eeba);
+      --lumen-tab-selected: light-dark(#f5fcf9, #144630);
+      --lumen-tab-active: #19523a;
+      --lumen-verlauf: linear-gradient(165deg, transparent 8%, light-dark(#c3e7d7, #113e2b));
+    }
+  }
+
+  @media -moz-pref("lumen.design.tint", "salbei") {
+    :root:not([lwtheme]) { --lumen-th: 88; --lumen-ts: 46; --lumen-tsl: 52; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "salbei") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#e1edd4, #202d11);
+      --lumen-surface: light-dark(#eff6e7, #293a17);
+      --lumen-surface-strong: light-dark(#f9fcf5, #2e401a);
+      --lumen-field: light-dark(#d3e2c3, #34461f);
+      --lumen-field-focus: light-dark(#f9fcf5, #3d5125);
+      --lumen-edge: light-dark(#bed0aa, #516935);
+      --lumen-hover: light-dark(rgba(71, 103, 35, 0.08), #374b21);
+      --lumen-text: light-dark(#223210, #f8fbf4);
+      --lumen-text-2: light-dark(#37501b, #d7e9c4);
+      --lumen-text-3: light-dark(#4b672a, #b4d095);
+      --lumen-accent: light-dark(#476723, #b5de87);
+      --lumen-link: light-dark(#476723, #c9e7a7);
+      --lumen-focus: light-dark(#476723, #b5de87);
+      --lumen-tab-selected: light-dark(#f9fcf5, #2e401a);
+      --lumen-tab-active: #374b21;
+      --lumen-verlauf: linear-gradient(165deg, transparent 8%, light-dark(#d6e5c5, #293817));
+    }
+  }
+
+  @media -moz-pref("lumen.design.tint", "sand") {
+    :root:not([lwtheme]) { --lumen-th: 42; --lumen-ts: 66; --lumen-tsl: 84; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "sand") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#f5e9cc, #33270a);
+      --lumen-surface: light-dark(#faf3e3, #42320f);
+      --lumen-surface-strong: light-dark(#fefbf3, #483812);
+      --lumen-field: light-dark(#ecddb9, #4f3e16);
+      --lumen-field-focus: light-dark(#fefbf3, #5a481c);
+      --lumen-edge: light-dark(#dbc99e, #755e29);
+      --lumen-hover: light-dark(rgba(120, 90, 17, 0.08), #544218);
+      --lumen-text: light-dark(#382a0a, #fcf9f3);
+      --lumen-text-2: light-dark(#58461d, #e9dec4);
+      --lumen-text-3: light-dark(#705c2e, #d0be95);
+      --lumen-accent: light-dark(#785a11, #f2cc73);
+      --lumen-link: light-dark(#785a11, #f5d999);
+      --lumen-focus: light-dark(#785a11, #f2cc73);
+      --lumen-tab-selected: light-dark(#fefbf3, #483812);
+      --lumen-tab-active: #544218;
+      --lumen-verlauf: linear-gradient(165deg, transparent 8%, light-dark(#efe0ba, #403110));
+    }
+  }
+
+  @media -moz-pref("lumen.design.tint", "terrakotta") {
+    :root:not([lwtheme]) { --lumen-th: 18; --lumen-ts: 66; --lumen-tsl: 86; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "terrakotta") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#f5d8cb, #33170a);
+      --lumen-surface: light-dark(#fbeae2, #472010);
+      --lumen-surface-strong: light-dark(#fef6f3, #532815);
+      --lumen-field: light-dark(#ecc8b8, #5c2d1a);
+      --lumen-field-focus: light-dark(#fef6f3, #693620);
+      --lumen-edge: light-dark(#dcb09d, #754029);
+      --lumen-hover: light-dark(rgba(145, 58, 21, 0.08), #62301b);
+      --lumen-text: light-dark(#38180a, #fcf6f3);
+      --lumen-text-2: light-dark(#633521, #e9cfc4);
+      --lumen-text-3: light-dark(#7d4933, #d3ad9c);
+      --lumen-accent: light-dark(#913a15, #f29e7a);
+      --lumen-link: light-dark(#913a15, #f5b499);
+      --lumen-focus: light-dark(#913a15, #f29e7a);
+      --lumen-tab-selected: light-dark(#fef6f3, #532815);
+      --lumen-tab-active: #62301b;
+      --lumen-verlauf: linear-gradient(165deg, transparent 8%, light-dark(#f0caba, #401e10));
+    }
+  }
+
+  @media -moz-pref("lumen.design.tint", "rubin") {
+    :root:not([lwtheme]) { --lumen-th: 350; --lumen-ts: 62; --lumen-tsl: 84; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "rubin") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#f5ccd3, #320c12);
+      --lumen-surface: light-dark(#fae3e7, #45121a);
+      --lumen-surface-strong: light-dark(#fef3f5, #511721);
+      --lumen-field: light-dark(#ecb9c1, #5a1c26);
+      --lumen-field-focus: light-dark(#fef3f5, #67232e);
+      --lumen-edge: light-dark(#db9ea8, #722c38);
+      --lumen-hover: light-dark(rgba(156, 22, 45, 0.08), #5f1e29);
+      --lumen-text: light-dark(#380a12, #fcf3f4);
+      --lumen-text-2: light-dark(#67222e, #e9c4ca);
+      --lumen-text-3: light-dark(#843643, #d199a2);
+      --lumen-accent: light-dark(#9c162d, #f08799);
+      --lumen-link: light-dark(#9c162d, #f29baa);
+      --lumen-focus: light-dark(#9c162d, #f08799);
+      --lumen-tab-selected: light-dark(#fef3f5, #511721);
+      --lumen-tab-active: #5f1e29;
+      --lumen-verlauf: linear-gradient(165deg, transparent 8%, light-dark(#efbac3, #3e1118));
+    }
+  }
+
+  @media -moz-pref("lumen.design.tint", "pflaume") {
+    :root:not([lwtheme]) { --lumen-th: 316; --lumen-ts: 52; --lumen-tsl: 72; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "pflaume") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#f2cfe9, #2f0f26);
+      --lumen-surface: light-dark(#f9e4f3, #411635);
+      --lumen-surface-strong: light-dark(#fdf4fb, #4d1c40);
+      --lumen-field: light-dark(#e8bddd, #552147);
+      --lumen-field-focus: light-dark(#fdf4fb, #612852);
+      --lumen-edge: light-dark(#d7a2c9, #6d315d);
+      --lumen-hover: light-dark(rgba(148, 28, 116, 0.08), #5a234b);
+      --lumen-text: light-dark(#380a2c, #fbf3f9);
+      --lumen-text-2: light-dark(#672255, #e9c4df);
+      --lumen-text-3: light-dark(#82356e, #d29bc3);
+      --lumen-accent: light-dark(#941c74, #e68bce);
+      --lumen-link: light-dark(#941c74, #eba2d8);
+      --lumen-focus: light-dark(#941c74, #e68bce);
+      --lumen-tab-selected: light-dark(#fdf4fb, #4d1c40);
+      --lumen-tab-active: #5a234b;
+      --lumen-verlauf: linear-gradient(165deg, transparent 8%, light-dark(#ecbee0, #3a1530));
+    }
+  }
+
+  @media -moz-pref("lumen.design.tint", "violett") {
+    :root:not([lwtheme]) { --lumen-th: 268; --lumen-ts: 58; --lumen-tsl: 84; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "violett") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#dfccf5, #1d0d30);
+      --lumen-surface: light-dark(#eee3fa, #2a1343);
+      --lumen-surface-strong: light-dark(#f8f3fe, #321950);
+      --lumen-field: light-dark(#d1b9ec, #391e58);
+      --lumen-field-focus: light-dark(#f8f3fe, #432565);
+      --lumen-edge: light-dark(#bb9edb, #4d2e70);
+      --lumen-hover: light-dark(rgba(92, 24, 170, 0.08), #3c205d);
+      --lumen-text: light-dark(#200a38, #f7f3fc);
+      --lumen-text-2: light-dark(#4a2673, #d5c4e9);
+      --lumen-text-3: light-dark(#623a8f, #b195d0);
+      --lumen-accent: light-dark(#5c18aa, #b88aec);
+      --lumen-link: light-dark(#5c18aa, #c49ef0);
+      --lumen-focus: light-dark(#5c18aa, #b88aec);
+      --lumen-tab-selected: light-dark(#f8f3fe, #321950);
+      --lumen-tab-active: #3c205d;
+      --lumen-verlauf: linear-gradient(165deg, transparent 8%, light-dark(#d3baef, #26123d));
+    }
+  }
+
+  @media -moz-pref("lumen.design.tint", "nacht") {
+    :root:not([lwtheme]) { --lumen-th: 242; --lumen-ts: 46; --lumen-tsl: 78; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "nacht") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#cfcdf3, #11112d);
+      --lumen-surface: light-dark(#e4e3f9, #1a183e);
+      --lumen-surface-strong: light-dark(#f4f4fe, #201f4a);
+      --lumen-field: light-dark(#bcbbea, #252452);
+      --lumen-field-focus: light-dark(#f4f4fe, #2d2c5e);
+      --lumen-edge: light-dark(#a2a0d9, #373569);
+      --lumen-hover: light-dark(rgba(30, 25, 169, 0.08), #282657);
+      --lumen-text: light-dark(#0b0a38, #f4f4fb);
+      --lumen-text-2: light-dark(#292673, #c5c4e9);
+      --lumen-text-3: light-dark(#413e98, #9997d0);
+      --lumen-accent: light-dark(#1e19a9, #9593e2);
+      --lumen-link: light-dark(#1e19a9, #a9a7e7);
+      --lumen-focus: light-dark(#1e19a9, #9593e2);
+      --lumen-tab-selected: light-dark(#f4f4fe, #201f4a);
+      --lumen-tab-active: #282657;
+      --lumen-verlauf: linear-gradient(165deg, transparent 8%, light-dark(#bebcee, #181738));
+    }
+  }
+
+  @media -moz-pref("lumen.design.tint", "sturm") {
+    :root:not([lwtheme]) { --lumen-th: 208; --lumen-ts: 20; --lumen-tsl: 30; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "sturm") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#d9e1e8, #181f25);
+      --lumen-surface: light-dark(#eaeff3, #232c34);
+      --lumen-surface-strong: light-dark(#f7f9fb, #2b353e);
+      --lumen-field: light-dark(#c9d3db, #313b45);
+      --lumen-field-focus: light-dark(#f7f9fb, #3a4650);
+      --lumen-edge: light-dark(#b2bdc8, #44505a);
+      --lumen-hover: light-dark(rgba(63, 90, 113, 0.08), #343f49);
+      --lumen-text: light-dark(#17222b, #f6f7f9);
+      --lumen-text-2: light-dark(#2e4456, #ced7de);
+      --lumen-text-3: light-dark(#3e5a72, #a8b7c5);
+      --lumen-accent: light-dark(#3f5a71, #a3b6c8);
+      --lumen-link: light-dark(#3f5a71, #b9c8d5);
+      --lumen-focus: light-dark(#3f5a71, #a3b6c8);
+      --lumen-tab-selected: light-dark(#f7f9fb, #2b353e);
+      --lumen-tab-active: #343f49;
+      --lumen-verlauf: linear-gradient(165deg, transparent 8%, light-dark(#cbd6de, #20282f));
+    }
+  }
+
+  @media -moz-pref("lumen.design.tint", "grau") {
+    :root:not([lwtheme]) { --lumen-th: 0; --lumen-ts: 0; --lumen-tsl: 0; }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "grau") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(#e0e0e0, #1f1f1f);
+      --lumen-surface: light-dark(#eeeeee, #2b2b2b);
+      --lumen-surface-strong: light-dark(#f9f9f9, #343434);
+      --lumen-field: light-dark(#d2d2d2, #3b3b3b);
+      --lumen-field-focus: light-dark(#f9f9f9, #454545);
+      --lumen-edge: light-dark(#bdbdbd, #4f4f4f);
+      --lumen-hover: light-dark(rgba(88, 88, 88, 0.08), #3e3e3e);
+      --lumen-text: light-dark(#212121, #f7f7f7);
+      --lumen-text-2: light-dark(#424242, #d6d6d6);
+      --lumen-text-3: light-dark(#585858, #b6b6b6);
+      --lumen-accent: light-dark(#585858, #b4b4b4);
+      --lumen-link: light-dark(#585858, #c7c7c7);
+      --lumen-focus: light-dark(#585858, #b4b4b4);
+      --lumen-tab-selected: light-dark(#f9f9f9, #343434);
+      --lumen-tab-active: #3e3e3e;
+      --lumen-verlauf: linear-gradient(165deg, transparent 8%, light-dark(#d5d5d5, #282828));
+    }
+  }
+  /* Ende Farbtoene */
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "farben") {
+    :root:not([lwtheme]):not([privatebrowsingmode="temporary"]) {
+      --lumen-bg: light-dark(color-mix(in srgb, var(--lumen-custom-l1, var(--lumen-custom-bg1, #1a2452)) 14%, #f4f6f8), var(--lumen-custom-bg1, #1a2452));
+      --lumen-surface: light-dark(color-mix(in srgb, var(--lumen-custom-l2, var(--lumen-custom-bg2, #3a2a6a)) 6%, #ffffff), color-mix(in srgb, var(--lumen-custom-bg1, #1a2452) 80%, var(--lumen-custom-bg2, #3a2a6a)));
+      --lumen-surface-strong: light-dark(#ffffff, color-mix(in srgb, var(--lumen-custom-bg2, #3a2a6a) 92%, #ffffff));
+      --lumen-field: light-dark(color-mix(in srgb, var(--lumen-custom-l1, var(--lumen-custom-bg1, #1a2452)) 22%, #f4f6f8), color-mix(in srgb, var(--lumen-custom-bg2, #3a2a6a) 90%, #ffffff));
+      --lumen-accent: light-dark(var(--lumen-custom-accl, color-mix(in srgb, var(--lumen-custom-acc1, #8b7cf6) 70%, #000000)), var(--lumen-custom-acc1, #8b7cf6));
+      --lumen-link: var(--lumen-accent);
+      --lumen-focus: var(--lumen-accent);
+      --lumen-text-2: light-dark(var(--lumen-custom-t2l, #36424d), var(--lumen-custom-t2d, #b9c3ca));
+      --lumen-text-3: light-dark(var(--lumen-custom-t3l, #4c5965), var(--lumen-custom-t3d, #97a3ad));
+    }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.tint", "farben") {
+    :root[lumen-verlauf]:not([lwtheme]):not([privatebrowsingmode="temporary"]),
+    :root[lumen-verlauf][sidebar-expand-on-hover]:not([lwtheme]):not([privatebrowsingmode="temporary"]) #sidebar-container[sidebar-launcher-expanded]:not([sidebar-ongoing-animations]) {
+      background-image: var(--lumen-custom-image) !important;
+      background-size: var(--lumen-custom-size) !important;
+    }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and (not -moz-pref("lumen.design.backdrop", "sterne")) {
+    :root:not([lwtheme]),
+    :root[sidebar-expand-on-hover]:not([lwtheme]) #sidebar-container[sidebar-launcher-expanded]:not([sidebar-ongoing-animations]) {
+      background-image: none !important;
+    }
+  }
+
+  @media -moz-pref("lumen.design.style", "flat") and -moz-pref("lumen.design.backdrop", "kurven") {
+    :root:not([lwtheme]),
+    :root[sidebar-expand-on-hover]:not([lwtheme]) #sidebar-container[sidebar-launcher-expanded]:not([sidebar-ongoing-animations]) {
+      background-image: var(--lumen-verlauf, none) !important;
+      background-size: 100% 100% !important;
+    }
+  }
+}

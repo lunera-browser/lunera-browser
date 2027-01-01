@@ -33,6 +33,24 @@
         <html:script type="module" src="chrome://browser/content/controlcenter/components/breach-alert-panel.mjs"></html:script>
         <html:breach-alert-panel id="trustpanel-breach-alert-section">
         </html:breach-alert-panel>
+        <html:div id="lumen-siteinfo">
+          <html:div class="lumen-siteinfo-row">
+            <html:span class="lumen-siteinfo-key" data-l10n-id="lumen-siteinfo-key-connection"></html:span>
+            <html:span class="lumen-siteinfo-value" id="lumen-siteinfo-connection"></html:span>
+          </html:div>
+          <html:div class="lumen-siteinfo-row">
+            <html:span class="lumen-siteinfo-key" data-l10n-id="lumen-siteinfo-key-cert"></html:span>
+            <html:span class="lumen-siteinfo-value" id="lumen-siteinfo-cert"></html:span>
+          </html:div>
+          <html:button type="button" class="lumen-siteinfo-row lumen-siteinfo-link" id="lumen-siteinfo-trackers-row">
+            <html:span class="lumen-siteinfo-key" data-l10n-id="lumen-siteinfo-key-trackers"></html:span>
+            <html:span class="lumen-siteinfo-value" id="lumen-siteinfo-trackers"></html:span>
+          </html:button>
+          <html:div class="lumen-siteinfo-row">
+            <html:span class="lumen-siteinfo-key" data-l10n-id="lumen-siteinfo-key-rules"></html:span>
+            <html:span class="lumen-siteinfo-value" id="lumen-siteinfo-rules"></html:span>
+          </html:div>
+        </html:div>
         <vbox id="trustpanel-graphic-section">
           <hbox class="trustpanel-card-main">
             <image id="trustpanel-graphic-image-legacy"></image>

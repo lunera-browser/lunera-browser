@@ -487,10 +487,6 @@ export const NET_ERRORS = [
     errorCode: "malformedURI",
     category: "net",
     bodyTitleL10nId: "malformedURI-title",
-    introContent: {
-      dataL10nId: "fp-neterror-offline-intro",
-      dataL10nArgs: { hostname: null },
-    },
     descriptionParts: [],
     buttons: {
       showTryAgain: false,

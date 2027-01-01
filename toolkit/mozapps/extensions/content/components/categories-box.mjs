@@ -262,14 +262,6 @@ class CategoriesBox extends MozLitElement {
         >
           <span data-l10n-id="addons-settings-button"></span>
         </moz-page-nav-button>
-        <moz-page-nav-button
-          slot="secondary-nav"
-          support-page="addons-help"
-          iconsrc="chrome://global/skin/icons/help.svg"
-          data-l10n-id="sidebar-help-button-title"
-        >
-          <span data-l10n-id="help-button"></span>
-        </moz-page-nav-button>
       </moz-page-nav>
     `;
   }

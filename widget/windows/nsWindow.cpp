@@ -1523,7 +1523,9 @@ DWORD nsWindow::WindowExStyle() {
  **************************************************************/
 
 bool nsWindow::ShouldAssociateWithWinAppSDK() const {
-  return IsTopLevelWidget();
+  // Every collapsed titlebar leaks about 0.2 MB in the SDK, and only mica needs
+  // it. UpdateMicaBackdrop() catches up if mica is turned on later.
+  return IsTopLevelWidget() && (mTitlebarCollapsed || WinUtils::MicaEnabled());
 }
 
 bool nsWindow::AssociateWithNativeWindow() {
@@ -1653,6 +1655,7 @@ nsWindow* nsWindow::GetParentWindowBase(bool aIncludeOwner) {
  **************************************************************/
 
 void nsWindow::Show(bool aState) {
+  const bool tookOverSkeletonUI = aState && mIsShowingPreXULSkeletonUI;
   if (aState && mIsShowingPreXULSkeletonUI) {
     // The first time we decide to actually show the window is when we decide
     // that we've taken over the window from the skeleton UI, and we should
@@ -1850,7 +1853,7 @@ void nsWindow::Show(bool aState) {
     }
   }
 
-  if (!wasVisible && aState) {
+  if (aState && (!wasVisible || tookOverSkeletonUI)) {
     Invalidate();
     if (syncInvalidate && !mInDtor && !mOnDestroyCalled) {
       ::UpdateWindow(mWnd);
@@ -2668,6 +2671,12 @@ void nsWindow::UpdateMicaBackdrop(bool aForce) {
     return;
   }
 
+  if (micaEnabled && mCustomNonClient && !mTitlebarCollapsed &&
+      ShouldAssociateWithWinAppSDK()) {
+    WindowsUIUtils::SetIsTitlebarCollapsed(mWnd, true);
+    mTitlebarCollapsed = true;
+  }
+
   const bool useBackdrop = mMicaBackdrop && micaEnabled;
 
   const DWM_SYSTEMBACKDROP_TYPE backdrop = [&] {
@@ -2847,6 +2856,7 @@ void nsWindow::SetCustomTitlebar(bool aCustomTitlebar) {
   }
   if (ShouldAssociateWithWinAppSDK()) {
     WindowsUIUtils::SetIsTitlebarCollapsed(mWnd, mCustomNonClient);
+    mTitlebarCollapsed = mCustomNonClient;
   }
 }
 

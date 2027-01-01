@@ -113,6 +113,8 @@
 @BINPATH@/@DLL_PREFIX@Microsoft.UI.Input@DLL_SUFFIX@
 @BINPATH@/@DLL_PREFIX@Microsoft.UI.Windowing.Core@DLL_SUFFIX@
 @BINPATH@/@DLL_PREFIX@Microsoft.UI.Windowing@DLL_SUFFIX@
+@BINPATH@/@DLL_PREFIX@Microsoft.WindowsAppRuntime@DLL_SUFFIX@
+@BINPATH@/@DLL_PREFIX@Microsoft.WindowsAppRuntime.Insights.Resource@DLL_SUFFIX@
 #endif
 #ifdef MOZ_GTK
 ; This is a standalone binary launched by Firefox on Linux to verify
@@ -149,7 +151,8 @@
 @BINPATH@/libGLESv2.dll
 #endif
 
-#ifdef ONNX_RUNTIME
+; Lunera: nur fuer die abgeschalteten KI-Funktionen; ohne die Datei nimmt Gecko die WASM-Fassung
+#if defined(ONNX_RUNTIME) && !defined(XP_WIN)
 @BINPATH@/@DLL_PREFIX@onnxruntime@DLL_SUFFIX@
 #endif
 
@@ -185,7 +188,7 @@
 @BINPATH@/@DLL_PREFIX@gkcodecs@DLL_SUFFIX@
 @BINPATH@/@DLL_PREFIX@mozavutil@DLL_SUFFIX@
 @BINPATH@/@DLL_PREFIX@mozavcodec@DLL_SUFFIX@
-@BINPATH@/@DLL_PREFIX@mozinference@DLL_SUFFIX@
+; Lunera: keine KI Laufzeit im Paket (mozinference nur fuer lokale KI Modelle, in Lunera aus)
 
 ; [Components]
 #ifdef ACCESSIBILITY
@@ -447,10 +450,6 @@ bin/libfreebl_64int_3.so
 #include @PKG_LOCALE_MANIFEST@
 #endif
 
-#if defined(XP_WIN) && defined(MOZ_DEFAULT_BROWSER_AGENT)
-@BINPATH@/default-browser-agent@BIN_SUFFIX@
-#endif
-
 #ifdef MOZ_ARTIFACT_BUILDS
 ; Test workers unpack artifact build packages and need `jogfile.json`
 @RESPATH@/jogfile.json
@@ -462,4 +461,8 @@ bin/libfreebl_64int_3.so
 
 #if defined(BUILT_BY_MOZILLA)
 @RESPATH@/distribution/*
+#else
+; Mitgeliefertes uBlock Origin samt Lizenz
+@RESPATH@/distribution/LICENSE-uBlock-Origin.txt
+@RESPATH@/distribution/extensions/*
 #endif

@@ -253,7 +253,12 @@ class SharingUtilsCls {
         // Fake it so we can ask the sharing service for services:
         urlToShare = "https://mozilla.org/";
       }
-      services = lazy.MacSharingService.getSharingProviders(urlToShare);
+      // macOS also "opens" menubar menus in the background to index them. Asking
+      // for sharing services then can block the main thread for good.
+      let barMenu = node.closest("menubar > menu");
+      if (!barMenu || barMenu.hasAttribute("open")) {
+        services = lazy.MacSharingService.getSharingProviders(urlToShare);
+      }
     }
 
     // Copy Link(s) - all platforms. Apple seems reluctant to provide copy

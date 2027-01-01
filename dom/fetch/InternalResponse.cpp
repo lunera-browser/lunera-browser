@@ -23,7 +23,7 @@ namespace {
 
 // Const variable for generate padding size
 // XXX This will be tweaked to something more meaningful in Bug 1383656.
-const uint32_t kMaxRandomNumber = 102400;
+const uint32_t kMaxRandomNumber = 1048576;
 
 }  // namespace
 
@@ -145,32 +145,6 @@ void InternalResponse::ToChildToParentInternalResponse(
     ChildToParentInternalResponse* aIPCResponse) {
   *aIPCResponse = ChildToParentInternalResponse(GetMetadata(), Nothing(),
                                                 UNKNOWN_BODY_SIZE, Nothing());
-}
-
-void InternalResponse::SerializeChildToParentInternalResponseBody(
-    ChildToParentInternalResponse* aIPCResponse) {
-  nsCOMPtr<nsIInputStream> body;
-  int64_t bodySize;
-  GetUnfilteredBody(getter_AddRefs(body), &bodySize);
-
-  if (body) {
-    aIPCResponse->body().emplace(ChildToParentStream());
-    aIPCResponse->bodySize() = bodySize;
-
-    DebugOnly<bool> ok = mozilla::ipc::SerializeIPCStream(
-        body.forget(), aIPCResponse->body()->stream(), /* aAllowLazy */ false);
-    MOZ_ASSERT(ok);
-  }
-
-  nsCOMPtr<nsIInputStream> alternativeBody = TakeAlternativeBody();
-  if (alternativeBody) {
-    aIPCResponse->alternativeBody().emplace(ChildToParentStream());
-
-    DebugOnly<bool> ok = mozilla::ipc::SerializeIPCStream(
-        alternativeBody.forget(), aIPCResponse->alternativeBody()->stream(),
-        /* aAllowLazy */ false);
-    MOZ_ASSERT(ok);
-  }
 }
 
 ParentToParentInternalResponse

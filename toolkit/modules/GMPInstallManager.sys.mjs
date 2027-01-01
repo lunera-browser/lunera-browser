@@ -18,6 +18,8 @@ import { ProductAddonChecker } from "resource://gre/modules/addons/ProductAddonC
 
 const lazy = {};
 
+let gLastCheck = Promise.resolve();
+
 ChromeUtils.defineESModuleGetters(lazy, {
   FileUtils: "resource://gre/modules/FileUtils.sys.mjs",
   ServiceRequest: "resource://gre/modules/ServiceRequest.sys.mjs",
@@ -561,7 +563,13 @@ GMPInstallManager.prototype = {
    * @return a promise which will be resolved if all addons could be installed
    *         successfully, rejected otherwise.
    */
-  async simpleCheckAndInstall() {
+  simpleCheckAndInstall() {
+    // Ein Durchlauf nach dem anderen, sonst schreiben zwei dieselben Dateien
+    const run = () => this._simpleCheckAndInstall();
+    gLastCheck = gLastCheck.then(run, run);
+    return gLastCheck;
+  },
+  async _simpleCheckAndInstall() {
     let log = getScopedLogger("GMPInstallManager.simpleCheckAndInstall");
 
     if (this._versionchangeOccurred()) {

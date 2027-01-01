@@ -141,11 +141,52 @@ static const uint32_t crc32Table[256] = {
 // NOTE: See source URL at top of this file for multitable implementation which
 //       offers a performance boost at the cost of ~8KB of static tables.
 
+#if defined(__x86_64__) || defined(_M_X64)
+#include <cpuid.h>
+#include <nmmintrin.h>
+#include <string.h>
+
+static int
+HasSse42(void)
+{
+	static int cached = -1;
+	int has = __atomic_load_n(&cached, __ATOMIC_RELAXED);
+	unsigned int a, b, c, d;
+
+	if (has < 0) {
+		has = __get_cpuid(1, &a, &b, &c, &d) && (c & bit_SSE4_2);
+		__atomic_store_n(&cached, has, __ATOMIC_RELAXED);
+	}
+	return has;
+}
+
+__attribute__((target("sse4.2"))) static uint32_t
+ComputeCrc32cSse42(uint32_t crc, const uint8_t *p, size_t size)
+{
+	uint64_t wide = crc;
+	uint64_t word;
+
+	for (; size >= 8; p += 8, size -= 8) {
+		memcpy(&word, p, 8);
+		wide = _mm_crc32_u64(wide, word);
+	}
+	crc = (uint32_t)wide;
+	while (size--)
+		crc = _mm_crc32_u8(crc, *p++);
+
+	return crc;
+}
+#endif
+
 uint32_t
 ComputeCrc32c(uint32_t crc, const void *buf, size_t size)
 {
 	const uint8_t *p = buf;
 
+#if defined(__x86_64__) || defined(_M_X64)
+	if (HasSse42())
+		return ComputeCrc32cSse42(crc, p, size);
+#endif
 
 	while (size--)
 		crc = crc32Table[(crc ^ *p++) & 0xff] ^ (crc >> 8);

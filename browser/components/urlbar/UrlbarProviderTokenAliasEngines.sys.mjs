@@ -14,6 +14,8 @@ import {
 const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
+  LumenPages:
+    "moz-src:///browser/components/urlbar/UrlbarProviderLumenPages.sys.mjs",
   UrlbarPrefs: "moz-src:///browser/components/urlbar/UrlbarPrefs.sys.mjs",
   UrlbarResult: "chrome://browser/content/urlbar/UrlbarResult.mjs",
   UrlbarSearchUtils:
@@ -83,6 +85,10 @@ export class UrlbarProviderTokenAliasEngines extends UrlbarProvider {
 
     if (queryContext.trimmedSearchString == "@") {
       return true;
+    }
+
+    if (lazy.LumenPages.matches(queryContext.trimmedSearchString).length) {
+      return false;
     }
 
     // If the user is typing a potential engine name, autofill it.

@@ -4,9 +4,16 @@
 
 import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
 
-var gStringBundle = Services.strings.createBundle(
-  "chrome://browser/locale/sitePermissions.properties"
-);
+var gStringBundle = {
+  GetStringFromName: name =>
+    Services.strings
+      .createBundle("chrome://browser/locale/sitePermissions.properties")
+      .GetStringFromName(name),
+  formatStringFromName: (name, args) =>
+    Services.strings
+      .createBundle("chrome://browser/locale/sitePermissions.properties")
+      .formatStringFromName(name, args),
+};
 
 // Observer for browser-scoped permission changes. Dispatches
 // PermissionStateChange events on the associated browser element so that

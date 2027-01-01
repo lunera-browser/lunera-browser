@@ -436,7 +436,7 @@ const PanelUI = {
         setTimeout(() => BrowserCommands.fullScreen(), 0);
         break;
       case "appMenu-settings-button":
-        openPreferences();
+        gLumenAppMenu.openSettings();
         break;
       case "appMenu-more-button2":
         this.showMoreToolsPanel(target);

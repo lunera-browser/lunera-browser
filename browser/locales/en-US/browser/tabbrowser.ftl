@@ -2,7 +2,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-tabbrowser-empty-tab-title = New Tab
+tabbrowser-empty-tab-title = New tab
 tabbrowser-empty-private-tab-title = New Private Tab
 
 tabbrowser-menuitem-close-tab =
@@ -232,11 +232,11 @@ tabbrowser-manager-current-window-tab-group =
 ##                          used when the group's name is empty.
 
 # Title placed over a list of all of the user's tab groups
-tab-groups-list-title = Tab groups
+tab-groups-list-title = Tab folders
 
-tab-group-name-default = Unnamed Group
-tab-group-editor-title-create = Create tab group
-tab-group-editor-title-edit = Manage tab group
+tab-group-name-default = Unnamed folder
+tab-group-editor-title-create = Create tab folder
+tab-group-editor-title-edit = Manage tab folder
 tab-group-editor-name-label = Name
 tab-group-editor-name-field =
   .placeholder = Example: Shopping
@@ -245,7 +245,7 @@ tab-group-editor-cancel =
   .accesskey = C
 
 tab-group-editor-color-selector =
-  .aria-label = Tab group color
+  .aria-label = Tab folder color
 tab-group-editor-color-selector2-blue = Blue
   .title = Blue
 tab-group-editor-color-selector2-purple = Purple
@@ -273,11 +273,11 @@ tab-group-menu-closed-tab-group =
 ##  $tabGroupName (String): The name of the tab group. Defaults to the value
 ##                          of tab-group-name-default.
 
-tab-group-description = { $tabGroupName } — Tab Group
+tab-group-description = { $tabGroupName } — Tab Folder
 tab-group-label-tooltip-collapsed = { $tabGroupName } — Collapsed
 tab-group-label-tooltip-expanded = { $tabGroupName } — Expanded
 tab-group-preview-name =
-  .aria-label = Tabs in a collapsed group
+  .aria-label = Tabs in a collapsed folder
 
 ## When collapsed, the tab group label's aria-description will indicate
 ## whether the hover menu is open or closed.
@@ -288,7 +288,7 @@ tab-group-preview-closed-description = Tabs list closed
 ##
 
 tab-context-unnamed-group =
-    .label = Unnamed group
+    .label = Unnamed folder
 
 ## Variables:
 ##  $tabCount (Number): the number of tabs that are affected by the action.
@@ -307,31 +307,31 @@ tab-group-overflow-count-tooltip =
 tab-context-move-tab-to-new-group =
     .label =
         { $tabCount ->
-            [1] Add Tab to New Group
-           *[other] Add Tabs to New Group
+            [1] Add Tab to New Folder
+           *[other] Add Tabs to New Folder
         }
-    .accesskey = G
+    .accesskey = F
 tab-context-move-tab-to-group =
     .label =
         { $tabCount ->
-            [1] Add Tab to Group
-           *[other] Add Tabs to Group
+            [1] Add Tab to Folder
+           *[other] Add Tabs to Folder
         }
-    .accesskey = G
+    .accesskey = F
 tab-context-move-split-view-to-new-group =
     .label =
         { $splitViewCount ->
-            [1] Add Split View to New Group
-           *[other] Add Split Views to New Group
+            [1] Add Split View to New Folder
+           *[other] Add Split Views to New Folder
         }
-    .accesskey = G
+    .accesskey = F
 tab-context-move-split-view-to-group =
     .label =
         { $splitViewCount ->
-            [1] Add Split View to Group
-           *[other] Add Split Views to Group
+            [1] Add Split View to Folder
+           *[other] Add Split Views to Folder
         }
-    .accesskey = G
+    .accesskey = F
 
 ##
 
@@ -339,42 +339,42 @@ tab-splitview-splitter =
     .aria-label = Resize split view tabs
 
 tab-context-move-tab-to-group-saved-groups =
-    .label = Closed Groups
+    .label = Closed Folders
 tab-group-editor-action-new-tab =
-    .label = New tab in group
+    .label = New tab in folder
 tab-group-editor-action-new-window =
-    .label = Move group to new window
+    .label = Move folder to new window
 # Variables:
 #  $linkCount (Number): the number of shareable links in the group.
 tab-group-editor-action-copy-links =
     .label =
         { $linkCount ->
-            [1] Copy link in group
-           *[other] Copy { $linkCount } links in group
+            [1] Copy link in folder
+           *[other] Copy { $linkCount } links in folder
         }
 tab-group-editor-action-save =
-    .label = Save and close group
+    .label = Save and close folder
 tab-group-editor-action-ungroup =
-    .label = Ungroup tabs
+    .label = Dissolve folder
 tab-group-editor-action-delete =
-    .label = Delete group
+    .label = Delete folder
 tab-group-editor-done =
     .label = Done
     .accessKey = D
 # Share is a verb here. Meaning to "Share" the "tab group"
 tab-group-editor-action-share-tab-group =
-    .label = Share tab group
+    .label = Share tab folder
 
 tab-context-reopen-tab-group =
-    .label = Reopen tab group
+    .label = Reopen tab folder
 
 # Variables:
 #  $groupCount (Number): the number of tab groups that are affected by the action.
 tab-context-ungroup-tab =
     .label =
         { $groupCount ->
-            [1] Remove from Group
-           *[other] Remove from Groups
+            [1] Remove from Folder
+           *[other] Remove from Folders
         }
     .accesskey = R
 
@@ -383,11 +383,11 @@ tab-context-ungroup-tab =
 ## recommends that the user create a tab group.
 
 # Text for a button that, when clicked, creates a new tab group
-tab-groups-list-create-group-button = New Group
+tab-groups-list-create-group-button = New Folder
 
 tab-groups-list-empty-header = Tidy up your tabs
-tab-groups-list-empty-description = Drag one tab onto another or right-click a tab to start organizing. We’ll save your groups here so they’re easy to find later.
-tab-groups-list-empty-button = Create a tab group
+tab-groups-list-empty-description = Drag one tab onto another or right-click a tab to start organizing. We’ll save your folders here so they’re easy to find later.
+tab-groups-list-empty-button = Create a tab folder
 
 ## Open/saved tab group context menu
 
@@ -398,29 +398,29 @@ tab-groups-list-empty-button = Create a tab group
 # For a tab group open in any window, clicking this will create a new
 # window and move this tab group to that new window.
 tab-group-context-move-to-new-window =
-    .label = Move Group to New Window
+    .label = Move Folder to New Window
 
 # For a tab group open in a different window from the one that the
 # user is using to access the tab group menu, move that tab group into the
 # user's current window.
 tab-group-context-move-to-this-window =
-    .label = Move Group to This Window
+    .label = Move Folder to This Window
 
 # For a tab group that is open in any window, close the tab group and
 # do not save it. For a tab group that is closed but saved by the user, clicking
 # this will forget the saved tab group.
 tab-group-context-delete =
-    .label = Delete Group
+    .label = Delete Folder
 
 # For a saved tab group that is not open in any window, open the tab group
 # in the user's current window.
 tab-group-context-open-saved-group-in-this-window =
-    .label = Open Group in This Window
+    .label = Open Folder in This Window
 
 # For a saved tab group that is not open in any window, create a new window and
 # open the tab group in that window.
 tab-group-context-open-saved-group-in-new-window =
-    .label = Open Group in New Window
+    .label = Open Folder in New Window
 
 ## Tab Notes
 

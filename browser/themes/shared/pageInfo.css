@@ -255,3 +255,117 @@ treechildren::-moz-tree-cell-text(broken) {
 #securityPanel table {
   margin-bottom: 1em;
 }
+
+@media not (forced-colors) {
+  :root {
+    accent-color: var(--lumen-primary);
+    background-color: var(--lumen-bg);
+    color: var(--lumen-text);
+  }
+
+  #topBar {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--lumen-edge);
+    background-color: var(--lumen-bg);
+    color: var(--lumen-text);
+  }
+
+  @media not (-moz-platform: macos) {
+    #viewGroup {
+      padding: 0;
+      gap: 4px;
+
+      > radio {
+        min-width: 0;
+        padding: 6px 14px;
+        border-radius: 10px;
+        color: var(--lumen-text-2);
+
+        &:hover {
+          background-color: var(--lumen-hover);
+          color: var(--lumen-text);
+        }
+
+        &[selected] {
+          background-color: var(--lumen-field);
+          color: var(--lumen-text);
+        }
+      }
+
+      .radio-icon {
+        display: none;
+      }
+    }
+  }
+
+  #mainDeck {
+    padding: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #mainDeck .help-button {
+    display: none;
+  }
+
+  #mainDeck button:not(.tree-columnpicker-button) {
+    appearance: none;
+    min-height: 32px;
+    padding: 4px 14px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--lumen-field);
+    color: var(--lumen-text);
+
+    &:not([disabled]):hover {
+      background-color: color-mix(in srgb, var(--lumen-text) 12%, var(--lumen-field));
+    }
+  }
+
+  tree,
+  #permList,
+  #imagecontainerbox {
+    margin-inline: 0;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--lumen-surface);
+    color: var(--lumen-text);
+    appearance: none;
+  }
+
+  tree {
+    overflow: clip;
+  }
+
+  treecol {
+    border: none;
+    background-color: transparent;
+    color: var(--lumen-text-2);
+  }
+
+  treechildren::-moz-tree-row {
+    background-color: transparent;
+  }
+
+  treechildren::-moz-tree-row(selected),
+  treechildren::-moz-tree-row(selected, focus) {
+    background-color: var(--lumen-field);
+  }
+
+  treechildren::-moz-tree-row(current, focus) {
+    outline-color: var(--lumen-focus);
+  }
+
+  treechildren::-moz-tree-cell-text(selected),
+  treechildren::-moz-tree-cell-text(selected, focus) {
+    color: var(--lumen-text);
+  }
+
+  .permission {
+    border-bottom: 1px solid var(--lumen-edge);
+
+    &:hover {
+      background-color: var(--lumen-hover);
+      color: var(--lumen-text);
+    }
+  }
+}

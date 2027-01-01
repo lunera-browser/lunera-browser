@@ -15,3 +15,171 @@ button {
 .opendir {
   margin-inline-start: 3px;
 }
+
+/* Lunera: profile page in the look of the Lunera settings. The restart buttons and folder details are left out. */
+body {
+  --lp-bg: #171E27;
+  --lp-surface: #1E2733;
+  --lp-field: #243040;
+  --lp-edge: #34414F;
+  --lp-text: #E8ECF0;
+  --lp-text-2: #BCC6D0;
+  --lp-accent: #8FB4DE;
+  --lp-on-accent: #171E27;
+  --focus-outline-color: var(--lp-accent);
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 48px 24px;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--lp-text);
+  background: none;
+}
+
+html {
+  background: #171E27;
+}
+
+@media (prefers-color-scheme: light) {
+  html {
+    background: #E4E9EE;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  body {
+    --lp-bg: #E4E9EE;
+    --lp-surface: #F3F5F8;
+    --lp-field: #D8DFE6;
+    --lp-edge: #C2CCD6;
+    --lp-text: #12202F;
+    --lp-text-2: #33465A;
+    --lp-accent: #1F4E8C;
+    --lp-on-accent: #fff;
+  }
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px;
+  border: 0;
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--lp-text);
+
+  &::before {
+    content: "";
+    width: 34px;
+    height: 34px;
+    background: url("chrome://browser/skin/lumen/lumen-mark.svg") center / contain no-repeat;
+  }
+}
+
+.header-flex {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.page-subtitle {
+  margin: 0;
+  color: var(--lp-text-2);
+  line-height: 1.5;
+}
+
+.action-box {
+  display: none;
+}
+
+#conflict {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #f0c75c 18%, var(--lp-surface));
+}
+
+#owned > div:first-child {
+  margin-bottom: 16px;
+}
+
+button {
+  min-height: 34px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--lp-edge);
+  border-radius: 10px;
+  background: var(--lp-field);
+  color: var(--lp-text);
+  font: inherit;
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--lp-text) 10%, var(--lp-field));
+  }
+}
+
+#create-button {
+  border-color: transparent;
+  background: var(--lp-accent);
+  color: var(--lp-on-accent);
+
+  &:hover {
+    background: color-mix(in srgb, var(--lp-accent) 88%, var(--lp-bg));
+  }
+}
+
+#profiles > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--lp-edge);
+  border-radius: 16px;
+  background: var(--lp-surface);
+
+  > h2 {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  > h3 {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--lp-text-2);
+  }
+
+  > table {
+    flex-basis: 100%;
+    margin: 0 0 6px;
+    border: 0;
+    border-spacing: 0;
+    color: var(--lp-text-2);
+  }
+
+  tr:not(:first-child) {
+    display: none;
+  }
+
+  tr,
+  th,
+  td {
+    padding: 0 12px 0 0;
+    border: 0;
+    background: none;
+    color: var(--lp-text-2);
+    font-weight: 400;
+    text-align: start;
+  }
+
+  > hr {
+    display: none;
+  }
+}

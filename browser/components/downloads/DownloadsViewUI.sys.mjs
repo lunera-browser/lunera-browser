@@ -7,6 +7,7 @@
  * provides prototypes for objects that handle input and display information.
  */
 
+import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
 import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
 
 const lazy = {};
@@ -489,6 +490,11 @@ DownloadsViewUI.DownloadElementShell.prototype = {
    * URI string for the file type icon displayed in the download element.
    */
   get image() {
+    // macOS liefert Dateisymbole blockierend, das kann das Fenster einfrieren.
+    if (AppConstants.platform == "macosx") {
+      return "chrome://global/skin/icons/lunera-file.svg";
+    }
+
     if (!this.download.target.path) {
       // Old history downloads may not have a target path.
       return "moz-icon://.unknown?size=32";

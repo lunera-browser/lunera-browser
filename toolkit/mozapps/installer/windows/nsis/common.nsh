@@ -173,7 +173,7 @@
 !macro MOZ_MUI_LANGUAGEFILE_LANGSTRING_PAGE PAGE NAME
 
   !ifdef MUI_${PAGE}PAGE
-    LangString "${NAME}" 0 "${${NAME}}"
+    LangString "${NAME}" ${LANG_${LANGUAGE}} "${${NAME}}"
     !undef "${NAME}"
   !else
     !undef "${NAME}"
@@ -184,7 +184,7 @@
 !macro MOZ_MUI_LANGUAGEFILE_MULTILANGSTRING_PAGE PAGE NAME
 
   !ifdef MUI_${PAGE}PAGE | MUI_UN${PAGE}PAGE
-    LangString "${NAME}" 0 "${${NAME}}"
+    LangString "${NAME}" ${LANG_${LANGUAGE}} "${${NAME}}"
     !undef "${NAME}"
   !else
     !undef "${NAME}"
@@ -195,7 +195,7 @@
 !macro MOZ_MUI_LANGUAGEFILE_LANGSTRING_DEFINE DEFINE NAME
 
   !ifdef "${DEFINE}"
-    LangString "${NAME}" 0 "${${NAME}}"
+    LangString "${NAME}" ${LANG_${LANGUAGE}} "${${NAME}}"
   !endif
   !undef "${NAME}"
 
@@ -205,7 +205,7 @@
 
   !ifdef MUI_UNINSTALLER
     !ifdef MUI_UN${PAGE}PAGE
-      LangString "${NAME}" 0 "${${NAME}}"
+      LangString "${NAME}" ${LANG_${LANGUAGE}} "${${NAME}}"
       !undef "${NAME}"
     !else
       !undef "${NAME}"
@@ -320,7 +320,7 @@
 
 ; Support for using the existing MUI_TEXT_ABORTWARNING string
 !ifdef MOZ_MUI_CUSTOM_ABORT
-    LangString MOZ_MUI_TEXT_ABORTWARNING 0 "${MUI_TEXT_ABORTWARNING}"
+    LangString MOZ_MUI_TEXT_ABORTWARNING ${LANG_${LANGUAGE}} "${MUI_TEXT_ABORTWARNING}"
 !endif
 
   !insertmacro MOZ_MUI_LANGUAGEFILE_LANGSTRING_DEFINE MUI_ABORTWARNING "MUI_TEXT_ABORTWARNING"

@@ -432,7 +432,7 @@ identity-connection-file = This page is stored on your computer.
 identity-connection-associated = This page is loaded from another page.
 identity-extension-page = This page is loaded from an extension.
 identity-active-blocked = { -brand-short-name } has blocked parts of this page that are not secure.
-identity-custom-root = Connection verified by a certificate issuer that is not recognized by Mozilla.
+identity-custom-root = Connection verified by a certificate issuer that is not recognized by Lunera.
 identity-passive-loaded = Parts of this page are not secure (such as images).
 identity-active-loaded = You have disabled protection on this page.
 identity-weak-encryption = This page uses weak encryption.
@@ -462,7 +462,7 @@ identity-ev-owner-label = Certificate issued to:
 identity-verifier-label = Verified by:
 # "qualified" here refers to the qualified website authentication certificate presented by the site.
 identity-etsi = Qualified as specified in Regulation (EU) 2024/1183.
-identity-description-custom-root2 = Mozilla does not recognize this certificate issuer. It may have been added from your operating system or by an administrator.
+identity-description-custom-root2 = Lunera does not recognize this certificate issuer. It may have been added from your operating system or by an administrator.
 identity-cert-exception-overridden = You have added a security exception for this site.
 identity-remove-cert-exception =
     .label = Remove Exception
@@ -642,7 +642,7 @@ urlbar-result-action-visit = Visit
 # $container (String): the name of the target container
 urlbar-result-action-switch-tab-with-container = Switch to Tab · <span>{ $container }</span>
 # Used when the target tab is in a tab group that doesn't have a label.
-urlbar-result-action-tab-group-unnamed = Unnamed group
+urlbar-result-action-tab-group-unnamed = Unnamed folder
 # Allows the user to visit a URL that was previously copied to the clipboard.
 urlbar-result-action-visit-from-clipboard = Visit from clipboard
 # Directs a user to press the Tab key to perform a search with the specified
@@ -874,10 +874,14 @@ urlbar-searchmode-no-keyword2 =
 
 urlbar-searchmode-dropmarker2 =
     .title = Pick a Search Engine
-urlbar-searchmode-bookmarks2 = Bookmarks
-urlbar-searchmode-tabs2 = Tabs
-urlbar-searchmode-history2 = History
-urlbar-searchmode-actions2 = Actions
+urlbar-searchmode-bookmarks3 = Bookmarks
+    .accesskey = B
+urlbar-searchmode-tabs3 = Tabs
+    .accesskey = T
+urlbar-searchmode-history3 = History
+    .accesskey = H
+urlbar-searchmode-actions3 = Actions
+    .accesskey = A
 urlbar-searchmode-exit-button2 =
     .title = Close
 urlbar-searchmode-default2 =
@@ -895,8 +899,10 @@ urlbar-searchmode-popup-one-off-header = This time search with:
 # Label shown on the top of Searchmode Switcher popup when the search engine won't automatically
 # reset after submitting.
 urlbar-searchmode-popup-header = Search with:
-urlbar-searchmode-popup-search-settings-panelitem = Search Settings
-urlbar-searchmode-popup-settings-panelitem = Settings
+urlbar-searchmode-popup-search-settings = Search Settings
+    .accesskey = S
+urlbar-searchmode-popup-settings = Settings
+    .accesskey = S
 
 # Label prompting user to search with a particular search engine.
 #  $engine (String): the name of a search engine that searches a specific site
@@ -1189,8 +1195,8 @@ toolbar-button-share-tab =
   .tooltiptext = Share this page
 
 toolbar-button-tab-groups =
-  .label = Tab groups
-  .tooltiptext = Show your tab groups
+  .label = Tab folders
+  .tooltiptext = Show your tab folders
 
 ## EME notification panel
 
@@ -1298,7 +1304,7 @@ tabs-toolbar =
     .aria-label = Browser tabs
 
 tabs-toolbar-new-tab =
-    .label = New Tab
+    .label = New tab
 
 tabs-toolbar-list-all-tabs =
     .label = List all tabs
@@ -1525,8 +1531,8 @@ onboarding-checklist-button-label = Finish setup
 # use a synonym for "safe" or "private" if "secure" is too long.
 urlbar-trust-icon-notsecure-label = Not Secure
 
-trustpanel-etp-label-enabled = Enhanced Tracking Protection is on
-trustpanel-etp-label-disabled = Enhanced Tracking Protection is off
+trustpanel-etp-label-enabled = Tracking protection is on
+trustpanel-etp-label-disabled = Tracking protection is off for this site
 
 # Variables
 #  $host (String): the hostname of the site that is being displayed.

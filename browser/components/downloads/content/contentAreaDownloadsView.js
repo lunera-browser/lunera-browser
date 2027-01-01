@@ -4,6 +4,10 @@
 
 /* import-globals-from allDownloadsView.js */
 
+if (/^about:downloads\b/i.test(document.documentURI)) {
+  window.location.replace("chrome://browser/content/lumen/altui/library.html#downloads");
+}
+
 const { PrivateBrowsingUtils } = ChromeUtils.importESModule(
   "resource://gre/modules/PrivateBrowsingUtils.sys.mjs"
 );

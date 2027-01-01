@@ -89,6 +89,9 @@ HELPER_DEPS = $(GLOBAL_DEPS) \
               $(addprefix $(srcdir)/,$(INSTALLER_FILES)) \
               $(addprefix $(topsrcdir)/$(MOZ_BRANDING_DIRECTORY)/,$(BRANDING_FILES)) \
               $(srcdir)/nsis/defines.nsi.in \
+              $(topsrcdir)/browser/app/profile/firefox.js \
+              $(wildcard $(srcdir)/locales/*.properties) \
+              $(wildcard $(topsrcdir)/browser/locales/en-US/installer/*.properties) \
               $(topsrcdir)/toolkit/mozapps/installer/windows/nsis/preprocess-locale.py \
               $(addprefix $(MOZILLA_DIR)/toolkit/mozapps/installer/windows/nsis/,$(TOOLKIT_NSIS_FILES)) \
               $(addprefix $(MOZILLA_DIR)/other-licenses/nsis/Plugins/,$(CUSTOM_NSIS_PLUGINS))
@@ -106,6 +109,9 @@ $(CONFIG_DIR)/helper.exe: $(HELPER_DEPS)
 	$(PYTHON3) $(topsrcdir)/toolkit/mozapps/installer/windows/nsis/preprocess-locale.py \
 	  --preprocess-locale $(topsrcdir) \
 	  $(PPL_LOCALE_ARGS) $(AB_CD) $(CONFIG_DIR)
+	$(PYTHON3) $(topsrcdir)/toolkit/mozapps/installer/windows/nsis/preprocess-locale.py \
+	  --lunera-locales $(topsrcdir)/browser/locales/en-US/installer \
+	  $(srcdir)/locales $(CONFIG_DIR)
 	$(INSTALL) $(addprefix $(MOZILLA_DIR)/toolkit/mozapps/installer/windows/nsis/,$(TOOLKIT_NSIS_FILES)) $(CONFIG_DIR)
 	$(INSTALL) $(addprefix $(MOZILLA_DIR)/other-licenses/nsis/Plugins/,$(CUSTOM_NSIS_PLUGINS)) $(CONFIG_DIR)
 	cd $(CONFIG_DIR) && $(MAKENSISU) $(MAKENSISU_FLAGS) uninstaller.nsi

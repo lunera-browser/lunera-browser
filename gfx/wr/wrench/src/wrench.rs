@@ -35,6 +35,8 @@ pub struct DisplayList {
     /// If set to true, the pipeline will be rendered off-screen. Only snapshotted
     /// stacking contexts will be kept.
     pub render_offscreen: bool,
+    /// The pipelines this display list may embed.
+    pub embed_policy: Option<EmbedPolicy>,
 }
 
 // TODO(gw): This descriptor matches what we currently support for fonts
@@ -446,6 +448,20 @@ impl Wrench {
         )
     }
 
+    #[cfg(all(unix, not(target_os = "android")))]
+    pub fn font_key_from_name(&mut self, font_name: &str) -> FontKey {
+        let property = system_fonts::FontPropertyBuilder::new()
+            .family(font_name)
+            .build();
+        let (font, index) = system_fonts::get(&property).unwrap();
+        self.font_key_from_bytes(font, index as u32)
+    }
+
+    #[cfg(target_os = "android")]
+    pub fn font_key_from_name(&mut self, _font_name: &str) -> FontKey {
+        unimplemented!()
+    }
+
     #[cfg(target_os = "windows")]
     pub fn font_key_from_properties(
         &mut self,
@@ -508,20 +524,6 @@ impl Wrench {
         unimplemented!()
     }
 
-    #[cfg(all(unix, not(target_os = "android")))]
-    pub fn font_key_from_name(&mut self, font_name: &str) -> FontKey {
-        let property = system_fonts::FontPropertyBuilder::new()
-            .family(font_name)
-            .build();
-        let (font, index) = system_fonts::get(&property).unwrap();
-        self.font_key_from_bytes(font, index as u32)
-    }
-
-    #[cfg(target_os = "android")]
-    pub fn font_key_from_name(&mut self, _font_name: &str) -> FontKey {
-        unimplemented!()
-    }
-
     pub fn font_key_from_bytes(&mut self, bytes: Vec<u8>, index: u32) -> FontKey {
         let key = self.api.generate_font_key();
         let mut txn = Transaction::new();
@@ -572,14 +574,23 @@ impl Wrench {
         frame_number: &mut u32,
         display_lists: Vec<DisplayList>,
         scroll_offsets: &HashMap<ExternalScrollId, Vec<SampledScrollOffset>>,
+        enforce_embed_policy: bool,
     ) {
         let mut txn = Transaction::new();
+        // The document outlives the yaml file, so this and the policies are
+        // set for every display list to not inherit a previous file's state.
+        txn.set_embed_policy_enforcement(enforce_embed_policy);
         let mut present = false;
         for display_list in display_lists {
             present |= display_list.present;
 
+            let embed_policy = display_list.embed_policy
+                .unwrap_or_else(|| EmbedPolicy::Restricted(Vec::new()));
+            txn.set_embed_policy(display_list.pipeline, embed_policy);
+
             txn.set_display_list(
                 Epoch(*frame_number),
+                self.api.get_namespace_id(),
                 (display_list.pipeline, display_list.payload),
             );
 

@@ -1,0 +1,164 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Kurve: look that goes with the curved L mark. Loaded after lumen.css and lumen-layout.css and only restyles. */
+
+:root:not([lwtheme]) {
+  --lumen-mark-color: light-dark(#3f4a52, #b9c3ca);
+  --lumen-logo: var(--lumen-mark-color);
+  --lumen-row-h: 36px;
+}
+
+@media -moz-pref("lumen.design.style", "flat") {
+  :root:not([lwtheme]) {
+    --lumen-text-3: light-dark(hsl(var(--lumen-th) 6% 35%), hsl(var(--lumen-th) 5% 63%));
+  }
+}
+
+:root[privatebrowsingmode="temporary"]:not([lwtheme]) {
+  --lumen-mark-color: light-dark(#4a3f5a, #c6bad6);
+}
+
+/* Vertical tabs: taller rows, the active row is one calm fill without shadow or outline. */
+#tabbrowser-tabs[orient="vertical"] {
+  .tabbrowser-tab {
+    padding-block: 1px;
+
+    > .tab-stack {
+      min-height: var(--lumen-row-h);
+    }
+
+    > .tab-stack > .tab-background {
+      border-radius: var(--lumen-radius);
+    }
+
+    .tab-label {
+      color: var(--lumen-text-2);
+    }
+
+    &:is([selected], :hover) .tab-label {
+      color: var(--lumen-text);
+    }
+  }
+}
+
+/* Only with Lunera's own colors: a foreign theme or Windows contrast mode keeps Mozilla's marking of the active tab. */
+@media not (forced-colors) {
+  :root:not([lwtheme]) #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] > .tab-stack > .tab-background {
+    background-color: var(--lumen-surface-strong) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+}
+
+#vertical-tabs-newtab-button {
+  min-height: var(--lumen-row-h);
+  border-radius: var(--lumen-radius);
+  color: var(--lumen-text-2);
+  font-size: 14px;
+
+  &:hover {
+    color: var(--lumen-text);
+    background-color: var(--lumen-hover);
+  }
+}
+
+/* Top tabs: rounded rows in the strip like in the column, no folder shape, no darker strip. */
+@media not -moz-pref("sidebar.verticalTabs") {
+  #TabsToolbar#TabsToolbar[id] {
+    background-color: var(--lumen-bg) !important;
+  }
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab {
+  > .tab-stack > .tab-background,
+  &:not([selected]) > .tab-stack > .tab-background,
+  &[selected] > .tab-stack > .tab-background {
+    margin-block: 6px !important;
+    min-height: 34px !important;
+    border-radius: var(--lumen-radius) !important;
+  }
+
+  &:not([selected], [multiselected]) > .tab-stack > .tab-background {
+    background-color: transparent;
+  }
+
+  &:not([selected], [multiselected]):hover > .tab-stack > .tab-background {
+    background-color: var(--lumen-hover);
+  }
+
+  &[selected] > .tab-stack > .tab-background {
+    background-color: var(--lumen-surface-strong) !important;
+  }
+
+  .tab-label,
+  .tab-icon-stack,
+  &[selected] .tab-label,
+  &[selected] .tab-icon-stack {
+    transform: none !important;
+    animation: none !important;
+    font-size: 14px !important;
+  }
+
+  &:not([selected]) .tab-label {
+    color: var(--lumen-text-2);
+  }
+}
+
+/* Address field: always reads as a field, text starts at the left, one radius. */
+#urlbar-container #urlbar > .urlbar-background {
+  border-radius: var(--lumen-radius) !important;
+}
+
+@media not (forced-colors) {
+  :root:not([lwtheme]) #urlbar:not([focused], [open]) > .urlbar-background {
+    background-color: var(--lumen-field) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([lwtheme]) #urlbar:not([focused], [open]) > .urlbar-background {
+    background-color: color-mix(in srgb, var(--lumen-text) 7%, var(--lumen-surface)) !important;
+  }
+}
+
+#vertical-tabs #urlbar-container {
+  --urlbar-min-height: var(--lumen-row-h);
+}
+
+#vertical-tabs #urlbar .urlbar-input {
+  text-align: start !important;
+}
+
+/* Menus and panels: 14px corners, rows on the 10px radius, one hairline between groups. */
+:root:not([lwtheme]) {
+  --panel-border-radius: 14px;
+  --arrowpanel-border-radius: 14px;
+}
+
+#appMenu-popup {
+  --panel-border-radius: 14px;
+}
+
+:is(panel, menupopup):not([type="arrow"]) {
+  --panel-border-radius: 14px;
+}
+
+menupopup {
+  --panel-padding: 6px;
+
+  > menuitem,
+  > menu {
+    min-height: 30px;
+    border-radius: var(--lumen-radius);
+  }
+}
+
+/* Brand corner and start page tabs use the curve in the mark color. */
+#lumen-brand::before {
+  background: var(--lumen-mark-color);
+}

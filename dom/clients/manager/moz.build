@@ -13,9 +13,11 @@ EXPORTS.mozilla.dom += [
     "ClientManagerService.h",
     "ClientOpenWindowUtils.h",
     "ClientOpPromise.h",
+    "ClientPrincipalUtils.h",
     "ClientSource.h",
     "ClientState.h",
     "ClientThing.h",
+    "ClientValidation.h",
 ]
 
 UNIFIED_SOURCES += [

@@ -170,7 +170,6 @@ var SidebarController = {
               ? "chrome://browser/content/sidebar/sidebar-bookmarks.html"
               : "chrome://browser/content/places/bookmarksSidebar.xhtml",
           menuId: "menu_bookmarksSidebar",
-          keyId: "viewBookmarksSidebarKb",
           menuL10nId: "menu-view-bookmarks",
           revampL10nId: "sidebar-menu-bookmarks-label",
           iconUrl: "chrome://browser/skin/bookmark-hollow.svg",
@@ -483,6 +482,7 @@ var SidebarController = {
       if (
         !Object.hasOwn(sidebar, "extensionId") &&
         commandID !== "viewCustomizeSidebar" &&
+        commandID !== "viewHistorySidebar" &&
         !currentMenuItems.has(sidebar.menuId)
       ) {
         // registerExtension() already creates menu items for extensions.
@@ -512,7 +512,10 @@ var SidebarController = {
       };
       window.addEventListener("keydown", this._sidebarMainKeydownHandler);
       this.revampComponentsLoaded = true;
-      this._state.initializeState(this._showLauncherAfterInit);
+      this._state.initializeState(
+        this._showLauncherAfterInit,
+        this._showLauncherAfterInit ? {} : this._lastUIState()
+      );
       // clear the flag after we've used it
       delete this._showLauncherAfterInit;
 
@@ -931,7 +934,10 @@ var SidebarController = {
       // Ensure CPM isn't shown.
       const cpmMenuItem = document.querySelector("#sidebar-switcher-megalist");
       this.lastOpenedId = this.DEFAULT_SIDEBAR_ID;
-      cpmMenuItem.hidden = true;
+      // The menu item can get removed or may not be created yet
+      if (cpmMenuItem) {
+        cpmMenuItem.hidden = true;
+      }
     }
     if (!this._sidebars.get(this.lastOpenedId)) {
       this.lastOpenedId = this.DEFAULT_SIDEBAR_ID;
@@ -971,6 +977,28 @@ var SidebarController = {
       ? null
       : sourceController._state?.getProperties();
     return sourceState;
+  },
+
+  // Lunera: Leiste gleich so zeigen, wie sie zuletzt war. Der genaue Stand
+  // kommt spaeter, ohne das klappt sie beim Start kurz auf und wieder zu.
+  _lastUIState() {
+    const opener = window.opener;
+    const last =
+      (opener && !opener.closed && opener.location.protocol == "chrome:"
+        ? this.getAdoptedStateFromWindow(opener)
+        : this.SidebarManager.getBackupState()) ?? {};
+    const visibility = this.sidebarRevampVisibility;
+    const overlay = visibility == "expand-on-hover";
+    document.documentElement.toggleAttribute(
+      "sidebar-expand-on-hover",
+      overlay
+    );
+    return {
+      expandedLauncherWidth: last.expandedLauncherWidth,
+      launcherExpanded: overlay ? false : last.launcherExpanded,
+      launcherVisible:
+        visibility == "hide-sidebar" ? last.launcherVisible : true,
+    };
   },
 
   windowPrivacyMatches(w1, w2) {
@@ -1168,7 +1196,10 @@ var SidebarController = {
     if (!this.sidebarRevampEnabled) {
       const cpmMenuItem = document.querySelector("#sidebar-switcher-megalist");
       this.lastOpenedId = this.DEFAULT_SIDEBAR_ID;
-      cpmMenuItem.hidden = true;
+      // The menu item can get removed or may not be created yet
+      if (cpmMenuItem) {
+        cpmMenuItem.hidden = true;
+      }
     }
 
     return this.show(commandID, triggerNode);
@@ -1219,6 +1250,7 @@ var SidebarController = {
       ];
     }
     let resetElements = () => {
+      window.gLuneraStartPage?.release();
       for (let el of animatingElements) {
         el.style.minWidth =
           el.style.maxWidth =
@@ -1402,6 +1434,14 @@ var SidebarController = {
           )
         );
       }
+    }
+    if (!expandOnHoverEnabled && !novaMode) {
+      // Lunera: Streifen und Suchfeld der Startseite stehen still bzw. gleiten, statt zu springen
+      const [, from] = fromRects[animatingElements.indexOf(tabbox)];
+      const [, to] = toRects[animatingElements.indexOf(tabbox)];
+      animations.push(
+        ...(window.gLuneraStartPage?.hold(from, to, sidebarOnLeft, options) ?? [])
+      );
     }
     this._ongoingAnimations = animations;
     this.sidebarContainer.toggleAttribute("sidebar-ongoing-animations", true);

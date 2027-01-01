@@ -1,0 +1,10 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+  - License, v. 2.0. If a copy of the MPL was not distributed with this
+  - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M37.5 9.53728C37.5 9.26197 37.7226 9.03846 37.9979 9.03729L163.745 8.50263L218.5 62.7471V247.317C218.5 247.593 218.276 247.817 218 247.817H38C37.7239 247.817 37.5 247.593 37.5 247.317V9.53728Z" fill="#FAFAFA" stroke="#80808E" stroke-width="3"/>
+  <path d="M163.5 8.5V62.5H218.5" stroke="#80808E" stroke-width="3" stroke-linejoin="round"/>
+  <path transform="translate(71 34) scale(1.05)" d="M30,15 V48 A34,34 0 0 0 64,82 H84" stroke="#3F4A52" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="62" y="164" width="132" height="56" rx="10" fill="#3F4A52"/>
+  <text x="128" y="205" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="38" font-weight="700" letter-spacing="2" fill="#FAFAFA">PDF</text>
+</svg>

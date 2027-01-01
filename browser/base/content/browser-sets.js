@@ -134,7 +134,7 @@ document.addEventListener(
             gLazyFindCommand("onFindSelectionCommand");
             break;
           case "cmd_translate":
-            FullPageTranslationsPanel.open(event);
+            gLuneraTranslate.open();
             break;
           case "cmd_openAboutTranslations":
             lazy.TranslationsParent.openAboutTranslationsPage({
@@ -241,6 +241,16 @@ document.addEventListener(
           case "Tools:Search":
             SearchUIUtils.webSearch(window);
             break;
+          case "Lumen:Settings":
+            gLumenAppMenu.openSettings();
+            break;
+          case "Lumen:CopyAddress": {
+            const { LumenPages } = ChromeUtils.importESModule(
+              "moz-src:///browser/components/urlbar/UrlbarProviderLumenPages.sys.mjs"
+            );
+            LumenPages.open(window, LumenPages.byName("copy"));
+            break;
+          }
           case "Tools:Downloads":
             BrowserCommands.downloadsUI();
             break;
@@ -315,7 +325,7 @@ document.addEventListener(
           PlacesCommandHook.bookmarkTabs();
           break;
         case "viewBookmarksSidebarKb":
-          SidebarController.toggle("viewBookmarksSidebar");
+          gLuneraSidebarCycle.step();
           break;
         case "viewOpenTabsSidebarKb":
           SidebarController.toggle("viewOpenTabsSidebar");
@@ -353,7 +363,7 @@ document.addEventListener(
           }
           break;
         case "key_gotoHistory":
-          SidebarController.toggle("viewHistorySidebar");
+          PlacesCommandHook.showPlacesOrganizer("History");
           break;
 
         case "key_selectTab1":

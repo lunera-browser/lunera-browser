@@ -4,6 +4,12 @@
 
 DIST_SUBDIR = ""
 
+# Mitgeliefertes uBlock Origin (unveraendert, signiert); make-privat.ps1 entfernt es aus der privaten Ausgabe.
+FINAL_TARGET_FILES.distribution += ["LICENSE-uBlock-Origin.txt"]
+FINAL_TARGET_FILES.distribution.extensions += [
+    "extensions/uBlock0@raymondhill.net.xpi",
+]
+
 if CONFIG["BUILT_BY_MOZILLA"]:
     FINAL_TARGET_FILES.distribution += [
         "distribution.ini",

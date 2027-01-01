@@ -198,6 +198,11 @@ class nsWindow final : public nsIWidget {
 
   void Show(bool aState) override;
   bool IsVisible() const override;
+  // Lunera: Solange das fruehe Fenster steht, malt das noch leere
+  // Browserfenster nicht darueber.
+  bool NeedsPaint() override {
+    return !mIsShowingPreXULSkeletonUI && nsIWidget::NeedsPaint();
+  }
   void ConstrainPosition(DesktopIntPoint&) override;
   void SetSizeConstraints(const SizeConstraints& aConstraints) override;
   struct DeviceSizeConstraints {
@@ -823,6 +828,8 @@ class nsWindow final : public nsIWidget {
 
   // Indicates the custom titlebar is enabled.
   bool mCustomNonClient = false;
+  // Whether the Windows App SDK currently hides the native titlebar buttons.
+  bool mTitlebarCollapsed = false;
   // Whether we want to draw to the titlebar once the chrome shows. (Always
   // Nothing if mHideChrome is false.)
   mozilla::Maybe<bool> mCustomTitlebarOnceChromeShows;

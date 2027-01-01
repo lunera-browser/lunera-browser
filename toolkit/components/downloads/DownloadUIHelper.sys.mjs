@@ -146,6 +146,7 @@ export var DownloadUIHelper = {
  *        attach prompts to the most recently active window.
  */
 var DownloadPrompter = function (aParent) {
+  this._parent = aParent;
   this._prompter = Services.ww.getNewPrompter(aParent);
 };
 
@@ -250,7 +251,8 @@ DownloadPrompter.prototype = {
       Ci.nsIPrompt.BUTTON_TITLE_IS_STRING * Ci.nsIPrompt.BUTTON_POS_0 +
       Ci.nsIPrompt.BUTTON_TITLE_IS_STRING * Ci.nsIPrompt.BUTTON_POS_1;
 
-    let rv = this._prompter.confirmEx(
+    let rv = Services.prompt.confirmEx(
+      this._parent,
       lazy.l10n.formatValueSync("download-ui-confirm-title"),
       lazy.l10n.formatValueSync(message, { downloadsCount: aDownloadsCount }),
       buttonFlags,

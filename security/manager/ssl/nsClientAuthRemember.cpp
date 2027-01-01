@@ -5,6 +5,7 @@
 
 #include "nsClientAuthRemember.h"
 
+#include "mozilla/Atomics.h"
 #include "mozilla/BasePrincipal.h"
 #include "mozilla/RefPtr.h"
 #include "nsCRT.h"
@@ -27,6 +28,7 @@
 #ifdef XP_MACOSX
 #  include <CoreFoundation/CoreFoundation.h>
 #  include <Security/Security.h>
+#  include "KeychainRead.h"
 #  include "KeychainSecret.h"  // for ScopedCFType
 #endif                         // XP_MACOSX
 
@@ -241,14 +243,32 @@ nsClientAuthRememberService::RememberDecision(
 }
 
 #ifdef XP_MACOSX
+// Set while macOS still owes an answer, so that a blocked keychain costs the
+// time limit once and not for every connection.
+static Atomic<bool> sReadingPreferredCertificate(false);
+
+class PreferredCertificate final {
+ public:
+  NS_INLINE_DECL_THREADSAFE_REFCOUNTING(PreferredCertificate)
+
+  void Read(const nsCString& aUrl);
+
+  nsresult mResult = NS_OK;
+  nsTArray<uint8_t> mDER;
+
+ private:
+  ~PreferredCertificate() { sReadingPreferredCertificate = false; }
+};
+
 // On macOS, users can add "identity preference" items in the keychain. These
 // can be added via the Keychain Access tool. These specify mappings from
 // URLs/wildcards like "*.mozilla.org" to specific client certificates. This
 // function retrieves the preferred client certificate for a hostname by
 // querying a system API that checks for these identity preferences.
 nsresult CheckForPreferredCertificate(const nsACString& aHostName,
-                                      nsACString& aCertDBKey) {
+                                      nsACString& aCertDBKey, bool& aAnswered) {
   aCertDBKey.Truncate();
+  aAnswered = true;
   // SecIdentityCopyPreferred seems to expect a proper URI which it can use
   // for prefix and wildcard matches.
   // We don't have the full URL but we can turn the hostname into a URI with
@@ -259,34 +279,52 @@ nsresult CheckForPreferredCertificate(const nsACString& aHostName,
   // the path or the full URL into this function we could also match identity
   // preferences like `https://foo.com/bar/` but for now we cannot.
   nsPrintfCString fakeUrl("//%s/", PromiseFlatCString(aHostName).get());
+  if (sReadingPreferredCertificate.exchange(true)) {
+    aAnswered = false;
+    return NS_OK;
+  }
+  RefPtr<PreferredCertificate> preferred = new PreferredCertificate();
+  if (!RunKeychainRead(
+          [preferred, url = nsCString(fakeUrl)]() { preferred->Read(url); })) {
+    aAnswered = false;
+    return NS_OK;
+  }
+  if (NS_FAILED(preferred->mResult) || preferred->mDER.IsEmpty()) {
+    return preferred->mResult;
+  }
+  nsCOMPtr<nsIX509Cert> cert(new nsNSSCertificate(std::move(preferred->mDER)));
+  return cert->GetDbKey(aCertDBKey);
+}
+
+void PreferredCertificate::Read(const nsCString& aUrl) {
   ScopedCFType<CFStringRef> host(::CFStringCreateWithCString(
-      kCFAllocatorDefault, fakeUrl.get(), kCFStringEncodingUTF8));
+      kCFAllocatorDefault, aUrl.get(), kCFStringEncodingUTF8));
   if (!host) {
-    return NS_ERROR_UNEXPECTED;
+    mResult = NS_ERROR_UNEXPECTED;
+    return;
   }
   ScopedCFType<SecIdentityRef> identity(
       ::SecIdentityCopyPreferred(host.get(), nullptr, nullptr));
   if (!identity) {
-    // No preferred identity for this hostname, leave aCertDBKey empty and
-    // return
-    return NS_OK;
+    // No preferred identity for this hostname, leave mDER empty and return.
+    return;
   }
   SecCertificateRef certRefRaw = nullptr;
   OSStatus copyResult =
       ::SecIdentityCopyCertificate(identity.get(), &certRefRaw);
   ScopedCFType<SecCertificateRef> certRef(certRefRaw);
   if (copyResult != errSecSuccess || certRef.get() == nullptr) {
-    return NS_ERROR_UNEXPECTED;
+    mResult = NS_ERROR_UNEXPECTED;
+    return;
   }
   ScopedCFType<CFDataRef> der(::SecCertificateCopyData(certRef.get()));
   if (!der) {
-    return NS_ERROR_UNEXPECTED;
+    mResult = NS_ERROR_UNEXPECTED;
+    return;
   }
 
-  nsTArray<uint8_t> derArray(::CFDataGetBytePtr(der.get()),
-                             ::CFDataGetLength(der.get()));
-  nsCOMPtr<nsIX509Cert> cert(new nsNSSCertificate(std::move(derArray)));
-  return cert->GetDbKey(aCertDBKey);
+  mDER.AppendElements(::CFDataGetBytePtr(der.get()),
+                      ::CFDataGetLength(der.get()));
 }
 #endif
 
@@ -382,9 +420,16 @@ nsClientAuthRememberService::HasRememberedDecision(
   }
 
 #ifdef XP_MACOSX
-  rv = CheckForPreferredCertificate(aHostName, aCertDBKey);
+  bool answered;
+  rv = CheckForPreferredCertificate(aHostName, aCertDBKey, answered);
   if (NS_FAILED(rv)) {
     return rv;
+  }
+  if (!answered) {
+    // The user may have chosen a certificate that is not known yet. Send none
+    // for now, rather than another one. This is not remembered.
+    *aRetVal = true;
+    return NS_OK;
   }
   if (!aCertDBKey.IsEmpty()) {
     *aRetVal = true;

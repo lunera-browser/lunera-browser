@@ -732,3 +732,9 @@ section:not(:empty) ~ #empty-addons-message {
     background-color: var(--color-accent-primary);
   }
 }
+
+/* Lumen: no links to the Mozilla support site. */
+a[is="moz-support-link"],
+[slot="support-link"] {
+  display: none !important;
+}

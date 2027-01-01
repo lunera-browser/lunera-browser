@@ -636,6 +636,9 @@ static void ReplayImageStatus(imgIRequest* aRequest,
     return;
   }
 
+  // Notifications can cancel the request being replayed.
+  nsCOMPtr<imgIRequest> kungFuDeathGrip(aRequest);
+
   uint32_t status = 0;
   nsresult rv = aRequest->GetImageStatus(&status);
   if (NS_FAILED(rv)) {
@@ -672,6 +675,10 @@ void nsImageLoadingContent::AddNativeObserver(
   if (NS_WARN_IF(!aObserver)) {
     return;
   }
+
+  RefPtr<nsImageLoadingContent> kungFuDeathGrip(this);
+  nsCOMPtr<imgINotificationObserver> observerGrip(aObserver);
+  nsAutoScriptBlocker scriptBlocker;
 
   if (!mObserverList.mObserver) {
     // Don't touch the linking of the list!
@@ -1952,8 +1959,8 @@ Element* nsImageLoadingContent::FindImageMap() {
 
   nsAutoString mapName(Substring(start, end));
 
-  uint32_t i, n = imageMapList->Length(true);
-  for (i = 0; i < n; ++i) {
+  const uint32_t n = imageMapList->Length();
+  for (uint32_t i = 0; i < n; ++i) {
     nsIContent* map = imageMapList->Item(i);
     if (map->AsElement()->AttrValueIs(kNameSpaceID_None, nsGkAtoms::id, mapName,
                                       eCaseMatters) ||

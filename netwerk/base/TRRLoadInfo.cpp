@@ -60,6 +60,13 @@ TRRLoadInfo::SetPrincipalToInherit(nsIPrincipal* aPrincipalToInherit) {
 }
 
 NS_IMETHODIMP
+TRRLoadInfo::SetTrustedPrincipalToInherit(nsIPrincipal* aPrincipalToInherit) {
+  return NS_ERROR_NOT_IMPLEMENTED;
+}
+
+bool TRRLoadInfo::IsPrincipalToInheritTrusted() { return false; }
+
+NS_IMETHODIMP
 TRRLoadInfo::GetUserNavigationInvolvement(uint8_t* aUserNavigationInvolvement) {
   return NS_ERROR_NOT_IMPLEMENTED;
 }
@@ -483,6 +490,9 @@ already_AddRefed<nsIPolicyContainer>
 TRRLoadInfo::GetPolicyContainerToInherit() {
   return nullptr;
 }
+
+void TRRLoadInfo::SetPolicyContainerToInherit(
+    nsIPolicyContainer* aPolicyContainerToInherit) {}
 
 Maybe<FeaturePolicyInfo> TRRLoadInfo::GetContainerFeaturePolicyInfo() {
   return Nothing();

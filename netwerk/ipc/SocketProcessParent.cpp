@@ -187,24 +187,13 @@ mozilla::ipc::IPCResult SocketProcessParent::RecvRecordDiscardedData(
   return IPC_OK();
 }
 
-PWebrtcTCPSocketParent* SocketProcessParent::AllocPWebrtcTCPSocketParent(
-    const Maybe<TabId>& aTabId) {
+already_AddRefed<PWebrtcTCPSocketParent>
+SocketProcessParent::AllocPWebrtcTCPSocketParent(const Maybe<TabId>& aTabId) {
 #ifdef MOZ_WEBRTC
-  WebrtcTCPSocketParent* parent = new WebrtcTCPSocketParent(aTabId);
-  parent->AddRef();
-  return parent;
+  return do_AddRef(new WebrtcTCPSocketParent(aTabId));
 #else
   return nullptr;
 #endif
-}
-
-bool SocketProcessParent::DeallocPWebrtcTCPSocketParent(
-    PWebrtcTCPSocketParent* aActor) {
-#ifdef MOZ_WEBRTC
-  WebrtcTCPSocketParent* parent = static_cast<WebrtcTCPSocketParent*>(aActor);
-  parent->Release();
-#endif
-  return true;
 }
 
 already_AddRefed<PDNSRequestParent> SocketProcessParent::AllocPDNSRequestParent(
@@ -273,15 +262,16 @@ SocketProcessParent::AllocPAltServiceParent() {
 
 already_AddRefed<PProxyConfigLookupParent>
 SocketProcessParent::AllocPProxyConfigLookupParent(
-    nsIURI* aURI, const uint32_t& aProxyResolveFlags) {
-  RefPtr<ProxyConfigLookupParent> actor =
-      new ProxyConfigLookupParent(aURI, aProxyResolveFlags);
+    nsIURI* aURI, const uint32_t& aProxyResolveFlags,
+    const bool& aIsTRRServiceChannel) {
+  RefPtr<ProxyConfigLookupParent> actor = new ProxyConfigLookupParent(
+      aURI, aProxyResolveFlags, aIsTRRServiceChannel);
   return actor.forget();
 }
 
 mozilla::ipc::IPCResult SocketProcessParent::RecvPProxyConfigLookupConstructor(
     PProxyConfigLookupParent* aActor, nsIURI* aURI,
-    const uint32_t& aProxyResolveFlags) {
+    const uint32_t& aProxyResolveFlags, const bool& aIsTRRServiceChannel) {
   static_cast<ProxyConfigLookupParent*>(aActor)->DoProxyLookup();
   return IPC_OK();
 }
@@ -372,10 +362,10 @@ mozilla::ipc::IPCResult SocketProcessParent::RecvSSLTokensCacheData(
 
 #if defined(XP_WIN)
 mozilla::ipc::IPCResult SocketProcessParent::RecvGetModulesTrust(
-    ModulePaths&& aModPaths, bool aRunAtNormalPriority,
+    ModuleIdentifiers&& aModIdents, bool aRunAtNormalPriority,
     GetModulesTrustResolver&& aResolver) {
   RefPtr<DllServices> dllSvc(DllServices::Get());
-  dllSvc->GetModulesTrust(std::move(aModPaths), aRunAtNormalPriority)
+  dllSvc->GetModulesTrust(std::move(aModIdents), aRunAtNormalPriority)
       ->Then(
           GetMainThreadSerialEventTarget(), __func__,
           [aResolver](ModulesMapResult&& aResult) {

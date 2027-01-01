@@ -1,0 +1,43 @@
+[
+  {
+    "namespace": "lumenShieldHost",
+    "description": "Lunera: Einstellungen des Werbeblockers aus den Prefs lumen.shield.* und Anfragen der Einstellungsseite.",
+    "functions": [
+      {
+        "name": "getPrefs",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "setPrefs",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "values", "type": "object", "additionalProperties": { "type": "any" } }
+        ]
+      },
+      {
+        "name": "openSettings",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      }
+    ],
+    "events": [
+      {
+        "name": "onPrefsChanged",
+        "type": "function",
+        "parameters": []
+      },
+      {
+        "name": "onRequest",
+        "type": "function",
+        "parameters": [
+          { "name": "kind", "type": "string" },
+          { "name": "data", "type": "any", "optional": true }
+        ]
+      }
+    ]
+  }
+]

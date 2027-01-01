@@ -387,7 +387,7 @@ export class BasePopup {
         blockParser: this.blockParser,
         fixedWidth: this.fixedWidth,
         maxWidth: 800,
-        maxHeight: 600,
+        maxHeight: Math.min(600, this.roomForPopup()),
         stylesheets: this.STYLESHEETS,
       });
     };
@@ -449,6 +449,15 @@ export class BasePopup {
 
     let event = new this.window.CustomEvent("WebExtPopupResized", { detail });
     this.browser.dispatchEvent(event);
+  }
+
+  roomForPopup() {
+    const { screen, mozInnerScreenY, document } = this.window;
+    const bar = document.getElementById("nav-bar")?.getBoundingClientRect();
+    const above = mozInnerScreenY + (bar?.top ?? 0) - screen.availTop;
+    const below =
+      screen.availTop + screen.availHeight - mozInnerScreenY - (bar?.bottom ?? 0);
+    return Math.floor(Math.max(above, below, 220) - 20);
   }
 
   setBackground(background) {

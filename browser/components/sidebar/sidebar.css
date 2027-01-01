@@ -189,3 +189,35 @@ moz-input-search {
     }
   }
 }
+
+@media not (forced-colors) {
+  :root {
+    --lunera-side-field: color-mix(in srgb, currentColor 7%, transparent);
+    --focus-outline-color: light-dark(#4a4f55, #b4b9be) !important;
+    --color-accent-primary: light-dark(#4a4f55, #b4b9be);
+    --input-text-background-color: var(--lunera-side-field);
+    --input-text-border-color: transparent;
+    --input-border-color: transparent;
+    --card-background-color: transparent;
+    --card-border-color: transparent;
+    --border-radius-small: 10px;
+    --border-radius-medium: 10px;
+  }
+
+  moz-card {
+    border: none;
+    --card-padding: 0;
+    --card-gap: 2px;
+    --card-heading-padding-inline: 4px;
+  }
+
+  fxview-empty-state::part(container) {
+    padding-block: 32px;
+    background-color: transparent;
+    border: none;
+  }
+
+  fxview-empty-state::part(image-container) {
+    display: none;
+  }
+}

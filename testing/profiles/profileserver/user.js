@@ -8,3 +8,5 @@
 user_pref("dom.timeout.enable_budget_timer_throttling", false);
 // Turn off update
 user_pref("app.update.disabledForTesting", true);
+// Lunera: keine Verknuepfung im Startmenue anlegen
+user_pref("browser.privacySegmentation.createdShortcut", true);

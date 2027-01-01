@@ -179,6 +179,16 @@ export var DownloadsCommon = {
         strings[stringName] = string.value;
       }
     }
+    try {
+      Object.assign(
+        strings,
+        ChromeUtils.importESModule(
+          "chrome://browser/content/LuneraStrings.sys.mjs"
+        ).LuneraStrings.downloadStates()
+      );
+    } catch (e) {
+      console.error(e);
+    }
     delete this.strings;
     return (this.strings = strings);
   },

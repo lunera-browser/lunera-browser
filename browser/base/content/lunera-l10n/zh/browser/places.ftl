@@ -1,0 +1,241 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+places-open =
+    .label = 打开
+    .accesskey = O
+places-open-in-tab =
+    .label = 在新标签页中打开
+    .accesskey = w
+places-open-in-container-tab =
+    .label = 在新身份标签页中打开
+    .accesskey = i
+places-open-all-bookmarks =
+    .label = 打开所有书签
+    .accesskey = O
+places-open-all-in-tabs =
+    .label = 在标签页中全部打开
+    .accesskey = O
+places-open-in-window =
+    .label = 在新窗口中打开
+    .accesskey = N
+places-open-in-private-window =
+    .label = 在新隐私窗口中打开
+    .accesskey = P
+places-empty-bookmarks-folder =
+    .label = （空）
+places-add-bookmark =
+    .label = 添加书签…
+    .accesskey = B
+places-add-folder-contextmenu =
+    .label = 添加文件夹…
+    .accesskey = F
+places-add-folder =
+    .label = 添加文件夹…
+    .accesskey = o
+places-add-separator =
+    .label = 添加分隔线
+    .accesskey = S
+places-view =
+    .label = 查看
+    .accesskey = w
+places-by-date =
+    .label = 按日期
+    .accesskey = D
+places-by-site =
+    .label = 按网站
+    .accesskey = S
+places-by-most-visited =
+    .label = 按访问次数
+    .accesskey = V
+places-by-last-visited =
+    .label = 按最后访问时间
+    .accesskey = L
+places-by-day-and-site =
+    .label = 按日期和网站
+    .accesskey = t
+places-history-search =
+    .placeholder = 搜索历史记录
+places-history =
+    .aria-label = 历史记录
+places-bookmarks-search =
+    .placeholder = 搜索书签
+places-forget-domain-data =
+    .label = 忘记此网站…
+    .accesskey = F
+places-sortby-name =
+    .label = 按名称排序
+    .accesskey = r
+places-edit-bookmark =
+    .label = 编辑书签…
+    .accesskey = E
+places-edit-generic =
+    .label = 编辑…
+    .accesskey = E
+places-edit-folder2 =
+    .label = 编辑文件夹…
+    .accesskey = E
+places-delete-folder =
+    .label =
+        { $count ->
+            [1] 删除文件夹
+           *[other] 删除文件夹
+        }
+    .accesskey = D
+places-delete-page =
+    .label =
+        { $count ->
+            [1] 删除页面
+           *[other] 删除页面
+        }
+    .accesskey = D
+managed-bookmarks =
+    .label = 受管理的书签
+managed-bookmarks-subfolder =
+    .label = 子文件夹
+other-bookmarks-folder =
+    .label = 其他书签
+places-show-in-folder =
+    .label = 在文件夹中显示
+    .accesskey = F
+places-delete-bookmark =
+    .label =
+        { $count ->
+            [1] 删除书签
+           *[other] 删除书签
+        }
+    .accesskey = D
+places-create-bookmark =
+    .label =
+        { $count ->
+            [1] 为页面添加书签…
+           *[other] 为页面添加书签…
+        }
+    .accesskey = B
+places-untag-bookmark =
+    .label = 移除标签
+    .accesskey = R
+places-manage-bookmarks =
+    .label = 管理书签
+    .accesskey = M
+places-library3 =
+    .title = 我的足迹
+places-organize-button =
+    .label = 管理
+    .tooltiptext = 整理您的书签
+    .accesskey = O
+places-file-close =
+    .label = 关闭
+    .accesskey = C
+places-view-button =
+    .label = 视图
+    .tooltiptext = 更改视图
+    .accesskey = V
+places-view-menu-columns =
+    .label = 显示列
+    .accesskey = C
+places-view-menu-sort =
+    .label = 排序
+    .accesskey = S
+places-view-sort-unsorted =
+    .label = 不排序
+    .accesskey = U
+places-view-sort-ascending =
+    .label = 按 A > Z 排序
+    .accesskey = A
+places-view-sort-descending =
+    .label = 按 Z > A 排序
+    .accesskey = Z
+places-maintenance-button =
+    .label = 导入和备份
+    .tooltiptext = 导入和备份您的书签
+    .accesskey = I
+places-cmd-backup =
+    .label = 备份…
+    .accesskey = B
+places-cmd-restore =
+    .label = 恢复
+    .accesskey = R
+places-cmd-restore-from-file =
+    .label = 选择文件…
+    .accesskey = C
+places-import-bookmarks-from-html =
+    .label = 从 HTML 文件导入书签…
+    .accesskey = I
+places-export-bookmarks-to-html =
+    .label = 将书签导出为 HTML 文件…
+    .accesskey = E
+places-import-other-browser =
+    .label = 从其他浏览器导入数据…
+    .accesskey = A
+places-view-sort-col-name =
+    .label = 名称
+places-view-sort-col-tags =
+    .label = 标签
+places-view-sort-col-url =
+    .label = 网址
+places-view-sort-col-most-recent-visit =
+    .label = 最近访问时间
+places-view-sort-col-visit-count =
+    .label = 访问次数
+places-view-sort-col-date-added =
+    .label = 添加时间
+places-view-sort-col-last-modified =
+    .label = 最后修改时间
+places-view-sortby-name =
+    .label = 按名称排序
+    .accesskey = N
+places-view-sortby-url =
+    .label = 按网址排序
+    .accesskey = L
+places-view-sortby-date =
+    .label = 按最近访问时间排序
+    .accesskey = V
+places-view-sortby-visit-count =
+    .label = 按访问次数排序
+    .accesskey = C
+places-view-sortby-date-added =
+    .label = 按添加时间排序
+    .accesskey = e
+places-view-sortby-last-modified =
+    .label = 按最后修改时间排序
+    .accesskey = M
+places-view-sortby-tags =
+    .label = 按标签排序
+    .accesskey = T
+places-back-button =
+    .tooltiptext = 后退
+places-forward-button =
+    .tooltiptext = 前进
+places-details-pane-select-an-item-description = 选择一个项目以查看和编辑其属性
+places-details-pane-no-items =
+    .value = 没有项目
+places-details-pane-items-count =
+    .value =
+        { $count ->
+           *[other] { $count } 个项目
+        }
+places-search-bookmarks =
+    .placeholder = 搜索书签
+places-search-history =
+    .placeholder = 搜索历史记录
+places-search-downloads =
+    .placeholder = 搜索下载
+places-locked-prompt = 由于 { -brand-short-name } 的某个文件正被其他应用程序使用，书签和历史记录系统将无法运行。某些安全软件可能导致此问题。
+places-share-folder2 =
+    .label = 分享文件夹
+    .badge = 新
+
+### en-US
+
+places-cmd-close =
+  .key = w
+
+places-cmd-find-key =
+  .key = f
+
+## Strings used as a placeholder in the Library search field. For example,
+## "Search History" stands for "Search through the browser's history".
+
+##

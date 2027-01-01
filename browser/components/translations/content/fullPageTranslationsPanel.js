@@ -504,6 +504,7 @@ var FullPageTranslationsPanel = new (class {
     } else {
       document.l10n.setAttributes(header, "translations-panel-header");
     }
+    window.gLuneraTranslate?.sizeNote(selectedFrom, selectedTo);
   }
 
   /**
@@ -1482,7 +1483,7 @@ var FullPageTranslationsPanel = new (class {
     this.#showError({
       message: "translations-panel-error-translating",
     });
-    const targetButton = button.hidden ? this.elements.appMenuButton : button;
+    const targetButton = button.checkVisibility() ? button : this.elements.appMenuButton;
 
     // Re-open the menu on an error.
     await this.#openPanelPopup(targetButton, {
@@ -1560,6 +1561,7 @@ var FullPageTranslationsPanel = new (class {
       }
       case "TranslationsParent:LanguageState": {
         const { actor, reason } = event.detail;
+        window.gLuneraTranslate?.loading(actor);
 
         const innerWindowId =
           gBrowser.selectedBrowser.browsingContext.top.embedderElement

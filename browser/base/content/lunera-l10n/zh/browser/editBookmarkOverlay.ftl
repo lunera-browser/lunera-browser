@@ -1,0 +1,41 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+bookmark-overlay-name-2 =
+    .value = 名称
+    .accesskey = N
+bookmark-overlay-location-2 =
+    .value = 位置
+    .accesskey = L
+bookmark-overlay-choose =
+    .label = 选择…
+bookmark-overlay-folders-expander2 =
+    .tooltiptext = 显示所有书签文件夹
+bookmark-overlay-folders-expander-hide =
+    .tooltiptext = 隐藏
+bookmark-overlay-folders-tree =
+    .aria-label = 文件夹
+bookmark-overlay-new-folder-button =
+    .label = 新建文件夹
+    .accesskey = o
+bookmark-overlay-tags-2 =
+    .value = 标签
+    .accesskey = T
+bookmark-overlay-tags-empty-description =
+    .placeholder = 用逗号分隔标签
+bookmark-overlay-tags-expander2 =
+    .tooltiptext = 显示所有标签
+bookmark-overlay-tags-expander-hide =
+    .tooltiptext = 隐藏
+bookmark-overlay-keyword-2 =
+    .value = 关键词
+    .accesskey = K
+bookmark-overlay-tags-caption-label = 使用标签整理书签，并可在地址栏中搜索
+bookmark-overlay-keyword-caption-label-2 = 使用单个关键词即可在地址栏中直接打开书签
+
+### en-US
+
+bookmark-overlay-url =
+  .value = URL
+  .accesskey = U

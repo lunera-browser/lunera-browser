@@ -8,10 +8,9 @@ ChromeUtils.defineESModuleGetters(lazy, {
     "moz-src:///browser/components/customizableui/CustomizableUI.sys.mjs",
 });
 
-ChromeUtils.defineLazyGetter(lazy, "gBundle", function () {
-  return Services.strings.createBundle(
-    "chrome://browser/locale/browser.properties"
-  );
+Object.defineProperty(lazy, "gBundle", {
+  get: () =>
+    Services.strings.createBundle("chrome://browser/locale/browser.properties"),
 });
 
 var DocumentWalker = class {
@@ -927,7 +926,8 @@ export var PanelMultiView = class extends AssociatedToNode {
       // The constrained width of subviews may also vary between panels.
       nextPanelView.minMaxWidth = prevPanelView.knownWidth;
       let lockPanelVertical =
-        this.openViews[0].node.getAttribute("lockpanelvertical") == "true";
+        this.openViews[0].node.getAttribute("lockpanelvertical") == "true" &&
+        !viewNode.hasAttribute("lumenfitheight");
       nextPanelView.minMaxHeight = lockPanelVertical
         ? prevPanelView.knownHeight
         : 0;
@@ -1158,7 +1158,11 @@ export var PanelMultiView = class extends AssociatedToNode {
     // Set the viewContainer dimensions to make sure only the current view is
     // visible.
     let olderView = reverse ? nextPanelView : prevPanelView;
-    this._viewContainer.style.minHeight = olderView.knownHeight + "px";
+    // Lunera: views marked lumenfitheight keep their own height.
+    let fitHeight = !reverse && viewNode.hasAttribute("lumenfitheight");
+    this._viewContainer.style.minHeight = fitHeight
+      ? "0"
+      : olderView.knownHeight + "px";
     this._viewContainer.style.height = prevPanelView.knownHeight + "px";
     this._viewContainer.style.width = prevPanelView.knownWidth + "px";
     // Lock the dimensions of the window that hosts the popup panel.
@@ -1197,7 +1201,9 @@ export var PanelMultiView = class extends AssociatedToNode {
         return;
       }
     } else {
-      this._offscreenViewStack.style.minHeight = olderView.knownHeight + "px";
+      if (!fitHeight) {
+        this._offscreenViewStack.style.minHeight = olderView.knownHeight + "px";
+      }
       this._offscreenViewStack.appendChild(viewNode);
       nextPanelView.visible = true;
 

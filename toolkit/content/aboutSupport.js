@@ -85,7 +85,9 @@ function toFluentID(str) {
 // and it's the function's job to update the page with it.
 var snapshotFormatters = {
   async application(data) {
-    $("application-box").textContent = data.name;
+    $("application-box").textContent = Services.strings
+      .createBundle("chrome://branding/locale/brand.properties")
+      .GetStringFromName("brandFullName");
     $("useragent-box").textContent = data.userAgent;
     $("os-box").textContent = data.osVersion;
     if (data.osTheme) {

@@ -222,6 +222,16 @@ nsHtml5TreeOperation::~nsHtml5TreeOperation() {
   mOperation.match(TreeOperationMatcher());
 }
 
+static void AbortNodeInsertion(nsINode* aNode) {
+  if (auto* formControl = nsGenericHTMLFormControlElement::FromNode(aNode)) {
+    // Clear form for this element, since it will not actually be
+    // inserted.
+    formControl->ClearForm(true, true);
+  } else if (auto* image = HTMLImageElement::FromNode(aNode)) {
+    image->ClearForm(true);
+  }
+}
+
 nsresult nsHtml5TreeOperation::AppendTextToTextNode(
     const char16_t* aBuffer, uint32_t aLength, Text* aTextNode,
     nsHtml5DocumentBuilder* aBuilder) {
@@ -284,6 +294,7 @@ nsresult nsHtml5TreeOperation::Append(nsIContent* aNode, nsIContent* aParent,
     Detach(aNode, aBuilder);
     if (MOZ_UNLIKELY(aNode->GetParentNode())) {
       // Can this happen? If it can, give up.
+      AbortNodeInsertion(aNode);
       return NS_OK;
     }
   }
@@ -293,6 +304,7 @@ nsresult nsHtml5TreeOperation::Append(nsIContent* aNode, nsIContent* aParent,
     // "If it is not possible to insert element at the adjusted insertion
     // location, abort these steps."
     // But see https://github.com/whatwg/html/issues/12494
+    AbortNodeInsertion(aNode);
     return NS_OK;
   }
 
@@ -325,6 +337,7 @@ nsresult nsHtml5TreeOperation::AppendToDocument(
     Detach(aNode, aBuilder);
     if (MOZ_UNLIKELY(aNode->GetParentNode())) {
       // Can this happen? If it can, give up.
+      AbortNodeInsertion(aNode);
       return NS_OK;
     }
   }
@@ -334,9 +347,11 @@ nsresult nsHtml5TreeOperation::AppendToDocument(
   doc->AppendChildTo(aNode, false, rv);
   if (rv.ErrorCodeIs(NS_ERROR_DOM_HIERARCHY_REQUEST_ERR)) {
     aNode->SetParserHasNotified();
+    AbortNodeInsertion(aNode);
     return NS_OK;
   }
   if (rv.Failed()) {
+    AbortNodeInsertion(aNode);
     return rv.StealNSResult();
   }
 
@@ -398,6 +413,7 @@ nsresult nsHtml5TreeOperation::AppendChildrenToNewParent(
     ErrorResult rv;
     aParent->AppendChildTo(child, false, rv);
     if (rv.Failed()) {
+      AbortNodeInsertion(aNode);
       return rv.StealNSResult();
     }
     didAppend = true;
@@ -420,6 +436,7 @@ nsresult nsHtml5TreeOperation::FosterParent(nsIContent* aNode,
     Detach(aNode, aBuilder);
     if (MOZ_UNLIKELY(aNode->GetParentNode())) {
       // Can this happen? If it can, give up.
+      AbortNodeInsertion(aNode);
       return NS_OK;
     }
   }
@@ -432,6 +449,7 @@ nsresult nsHtml5TreeOperation::FosterParent(nsIContent* aNode,
       // "If it is not possible to insert element at the adjusted insertion
       // location, abort these steps."
       // But see https://github.com/whatwg/html/issues/12494
+      AbortNodeInsertion(aNode);
       return NS_OK;
     }
 
@@ -440,6 +458,7 @@ nsresult nsHtml5TreeOperation::FosterParent(nsIContent* aNode,
     ErrorResult rv;
     foster->InsertChildBefore(aNode, aTable, false, rv);
     if (rv.Failed()) {
+      AbortNodeInsertion(aNode);
       return rv.StealNSResult();
     }
 
@@ -453,6 +472,7 @@ nsresult nsHtml5TreeOperation::FosterParent(nsIContent* aNode,
     // "If it is not possible to insert element at the adjusted insertion
     // location, abort these steps."
     // But see https://github.com/whatwg/html/issues/12494
+    AbortNodeInsertion(aNode);
     return NS_OK;
   }
 
@@ -493,7 +513,7 @@ nsresult nsHtml5TreeOperation::AddAttributes(nsIContent* aNode,
 }
 
 void nsHtml5TreeOperation::SetHTMLElementAttributes(
-    Element* aElement, nsHtml5HtmlAttributes* aAttributes) {
+    Element* aElement, nsHtml5HtmlAttributes* aAttributes, bool aNotify) {
   int32_t len = aAttributes->getLength();
   if (!len) {
     return;
@@ -505,7 +525,7 @@ void nsHtml5TreeOperation::SetHTMLElementAttributes(
   for (nsHtml5AttributeEntry& entry : *aAttributes) {
     nsHtml5String& val = entry.ValueRef();
     nsAtom* localName = entry.NameHTML();
-    if (localName == nsGkAtoms::_class) {
+    if (localName == nsGkAtoms::_class && !aNotify) {
       nsAtom* klass = val.MaybeAsAtom();
       if (klass) {
         aElement->SetClassAttrFromParser(klass);
@@ -517,14 +537,14 @@ void nsHtml5TreeOperation::SetHTMLElementAttributes(
     nsAtom* valAtom = val.MaybeAsAtom();
     if (valAtom) {
       aElement->SetAttr(kNameSpaceID_None, localName, nullptr, valAtom, nullptr,
-                        false);
+                        aNotify);
     } else {
       nsString value;  // Not Auto, because using it to hold nsStringBuffer*
       // Safety: OK to call, because val is a reference into the attribute
       // holder, so a call on `val` is a call on an owning instance of
       // `nsHtml5String`.
       val.MoveToString(value);
-      aElement->SetAttr(kNameSpaceID_None, localName, nullptr, value, false);
+      aElement->SetAttr(kNameSpaceID_None, localName, nullptr, value, aNotify);
     }
   }
 #ifdef DEBUG
@@ -578,7 +598,7 @@ nsIContent* nsHtml5TreeOperation::CreateHTMLElement(
   }
 
   const bool isCustomElement = aCreator == NS_NewCustomElement || isAtom;
-  CustomElementDefinition* customElementDefinition = nullptr;
+  RefPtr<CustomElementDefinition> customElementDefinition;
   if (isCustomElement && aFromParser != FROM_PARSER_FRAGMENT) {
     RefPtr<nsAtom> tagAtom = nodeInfo->NameAtom();
     RefPtr<nsAtom> typeAtom =
@@ -615,7 +635,8 @@ nsIContent* nsHtml5TreeOperation::CreateHTMLElement(
     if (aCreator) {
       SetHTMLElementAttributesFast(element, aAttributes);
     } else {
-      SetHTMLElementAttributes(element, aAttributes);
+      SetHTMLElementAttributes(element, aAttributes,
+                               customElementDefinition != nullptr);
     }
     return element;
   };

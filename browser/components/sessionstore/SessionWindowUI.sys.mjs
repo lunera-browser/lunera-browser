@@ -50,6 +50,26 @@ export var SessionWindowUI = {
     }
   },
 
+  // Zusammen geschlossene Tabs von vorn nach hinten zurueckholen, sonst fehlen die Plaetze davor noch
+  undoCloseTabs(sourceWindow, count, targetWindow = sourceWindow) {
+    const reopened = [];
+    for (let left = count; left > 0; left--) {
+      const list = lazy.SessionStore.getClosedTabDataForWindow(sourceWindow).slice(0, left);
+      if (!list.length) {
+        break;
+      }
+      const first = list.reduce((a, b) => (b.pos < a.pos ? b : a));
+      const tab = lazy.SessionStore.undoCloseTab(sourceWindow, list.indexOf(first), targetWindow);
+      if (tab) {
+        reopened.push(tab);
+      }
+    }
+    if (reopened.length > 1) {
+      targetWindow.gBrowser.selectedTab = reopened[0];
+    }
+    return reopened;
+  },
+
   /**
    * Re-open a closed tab into the current window.
    *
@@ -118,24 +138,20 @@ export var SessionWindowUI = {
       let lastClosedTabCount =
         lazy.SessionStore.getLastClosedTabCount(sourceWindow);
       // aIndex is undefined if the function is called without a specific tab to restore.
-      let tabsToRemove =
-        aIndex !== undefined ? [aIndex] : new Array(lastClosedTabCount).fill(0);
-      for (let index of tabsToRemove) {
-        if (
-          lazy.SessionStore.getClosedTabCountForWindow(sourceWindow) > index
-        ) {
-          tab = lazy.SessionStore.undoCloseTab(
-            sourceWindow,
-            index,
-            targetWindow
-          );
-          tabsRemoved = true;
-        }
+      if (aIndex === undefined) {
+        const reopened = this.undoCloseTabs(sourceWindow, lastClosedTabCount, targetWindow);
+        tab = reopened[0] ?? null;
+        tabsRemoved = !!reopened.length;
+      } else if (lazy.SessionStore.getClosedTabCountForWindow(sourceWindow) > aIndex) {
+        tab = lazy.SessionStore.undoCloseTab(sourceWindow, aIndex, targetWindow);
+        tabsRemoved = true;
       }
     }
 
     if (tabsRemoved && blankTabToRemove) {
-      targetWindow.gBrowser.removeTab(blankTabToRemove);
+      targetWindow.gBrowser.removeTab(blankTabToRemove, {
+        skipSessionStore: true,
+      });
     }
 
     return tab;

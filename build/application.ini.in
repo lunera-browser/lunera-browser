@@ -44,13 +44,16 @@ MaxVersion=@GRE_MILESTONE@
 EnableProfileMigrator=1
 #endif
 
-#if MOZ_CRASHREPORTER
+#if 0
+; Lunera sends no crash reports and asks no Mozilla update server.
+#endif
+#if 0
 [Crash Reporter]
 Enabled=1
 ServerURL=@MOZ_CRASHREPORTER_URL@/submit?id=@MOZ_APP_ID@&version=@MOZ_APP_VERSION@&buildid=@MOZ_BUILDID@
 #endif
 
-#if MOZ_UPDATER
+#ifdef LUMEN_UPDATE_HOST
 [AppUpdate]
-URL=https://@MOZ_APPUPDATE_HOST@/update/6/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%SYSTEM_CAPABILITIES%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/update.xml
+URL=https://@LUMEN_UPDATE_HOST@/lumen/update/%BUILD_TARGET%/update.xml
 #endif

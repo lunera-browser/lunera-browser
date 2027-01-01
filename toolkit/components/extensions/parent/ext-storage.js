@@ -79,6 +79,16 @@ async function recordSyncQuotaTelemetry(extension, context) {
 // WeakMap[extension -> Promise<SerializableMap?>]
 const managedStorage = new WeakMap();
 
+// Lunera: uBlock Origin speichert seine fertig eingelesenen Listen erst 53 s nach der letzten Aenderung.
+// Wird vorher geschlossen, wartet die erste Seite beim naechsten Start auf das Einlesen aller Listen.
+// Regionale Listen sind nicht mitgeliefert. Antwortet ihr Server beim ersten Start nicht, laedt so lange keine Seite,
+// ab Werk 30 s je Adresse. Nachgeladen wird danach im Hintergrund.
+const LUNERA_MANAGED_DEFAULTS = {
+  "uBlock0@raymondhill.net": {
+    advancedSettings: [["selfieDelayInSeconds", "5"], ["assetFetchTimeout", "5"]],
+  },
+};
+
 const lookupManagedStorage = async (extensionId, context) => {
   if (Services.policies) {
     let extensionPolicy = Services.policies.getExtensionPolicy(extensionId);
@@ -93,6 +103,11 @@ const lookupManagedStorage = async (extensionId, context) => {
   );
   if (info) {
     return ExtensionStorage._serializableMap(info.manifest.data);
+  }
+  if (Object.hasOwn(LUNERA_MANAGED_DEFAULTS, extensionId)) {
+    return ExtensionStorage._serializableMap(
+      LUNERA_MANAGED_DEFAULTS[extensionId]
+    );
   }
   return null;
 };

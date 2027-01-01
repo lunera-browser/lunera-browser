@@ -65,9 +65,9 @@ const DownloadsButton = {
    */
   _getAnchorInternal() {
     let indicator = DownloadsIndicatorView.indicator;
-    if (!indicator) {
+    if (!indicator?.isConnected) {
       // Exit now if the button is not in the document.
-      return null;
+      return window.gLuneraDownloadRow?.anchor() ?? null;
     }
 
     indicator.open = this._anchorRequested;
@@ -78,7 +78,7 @@ const DownloadsButton = {
       !isElementVisible(indicator.parentNode) &&
       widget.areaType == CustomizableUI.TYPE_TOOLBAR
     ) {
-      return null;
+      return window.gLuneraDownloadRow?.anchor() ?? null;
     }
 
     return DownloadsIndicatorView.indicatorAnchor;

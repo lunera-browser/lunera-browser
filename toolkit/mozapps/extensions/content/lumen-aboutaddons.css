@@ -1,0 +1,154 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Lunera: about:addons in the look of the Lunera settings page (sidebar, cards,
+ * switches, buttons). Colors come from the --lumen-* tokens of lumen-content.css. */
+
+:root {
+  --lumen-ao-accent: light-dark(hsl(var(--lumen-th) calc(min(var(--lumen-tsl) * 1.8, 46) * 1%) 34%), hsl(var(--lumen-th) calc(min(var(--lumen-ts) * 2.4, 46) * 1%) 72%));
+  --lumen-ao-card: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.045));
+  --lumen-ao-card-edge: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08));
+  --sidebar-width: 264px;
+  --categories-width: 220px;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  background-color: var(--lumen-bg);
+  color: var(--lumen-text);
+  accent-color: var(--lumen-ao-accent);
+}
+
+body {
+  background: transparent;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--lumen-ao-accent) 35%, transparent);
+  color: inherit;
+}
+
+/* Seitenleiste wie in den Einstellungen */
+#sidebar {
+  padding: 26px 16px 20px 22px;
+  border-inline-end: 1px solid var(--lumen-ao-card-edge);
+  box-sizing: border-box;
+}
+
+moz-page-nav {
+  --page-nav-margin-inline-start: 0;
+  --page-nav-border-color: transparent;
+  --page-nav-button-gap: 2px;
+}
+
+moz-page-nav-button {
+  --page-nav-button-border-radius: 12px;
+  --page-nav-button-padding: 9px 12px;
+  --page-nav-button-text-color: var(--lumen-text-2);
+  --page-nav-button-text-color-hover: var(--lumen-text);
+  --page-nav-button-text-color-active: var(--lumen-text);
+  --page-nav-button-background-color: transparent;
+  --page-nav-button-background-color-hover: var(--lumen-hover);
+  --page-nav-button-background-color-active: var(--lumen-hover);
+  --page-nav-button-background-color-selected: var(--lumen-hover);
+  --page-nav-button-border-color-hover: transparent;
+  --page-nav-button-border-color-active: transparent;
+  --page-nav-button-indicator-color: var(--lumen-ao-accent);
+  --page-nav-button-indicator-width: 3px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.category-badge {
+  background-color: var(--lumen-ao-accent);
+  color: var(--lumen-bg);
+}
+
+/* Kopfbereich: keine Suche auf addons.mozilla.org */
+.main-search {
+  display: none;
+}
+
+.sticky-container {
+  background: var(--lumen-bg);
+}
+
+.header-name {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+#main {
+  max-width: 860px;
+}
+
+/* Karten */
+.card,
+.addon.card {
+  border-radius: 18px;
+  background-color: var(--lumen-ao-card);
+  box-shadow: inset 0 0 0 1px var(--lumen-ao-card-edge);
+  border: 0;
+}
+
+.addon.card:hover,
+addon-card:not([expanded]) > .addon.card:hover {
+  box-shadow: inset 0 0 0 1px var(--lumen-ao-card-edge), 0 6px 16px -8px var(--lumen-shadow);
+}
+
+.list-section-heading,
+.addon-detail-row {
+  border-color: var(--lumen-ao-card-edge);
+}
+
+/* Schalter wie in den Einstellungen: Spur in Feldfarbe, an in Akzentfarbe, weisser Knopf */
+moz-toggle {
+  --toggle-width: 46px;
+  --toggle-height: 28px;
+  --toggle-dot-width: 22px;
+  --toggle-dot-height: 22px;
+  --toggle-dot-margin: 2px;
+  --toggle-dot-transform-x: 18px;
+  --toggle-border-radius: 99px;
+  --toggle-background-color: var(--lumen-field);
+  --toggle-background-color-hover: color-mix(in srgb, var(--lumen-field) 85%, var(--lumen-text));
+  --toggle-background-color-active: var(--lumen-field);
+  --toggle-border-color: var(--lumen-ao-card-edge);
+  --toggle-border-color-hover: var(--lumen-ao-card-edge);
+  --toggle-border-color-active: var(--lumen-ao-card-edge);
+  --toggle-dot-background-color: #ffffff;
+  --toggle-dot-background-color-hover: #ffffff;
+  --toggle-dot-background-color-active: #ffffff;
+  --toggle-dot-background-color-on-pressed: #ffffff;
+  --toggle-background-color-pressed: var(--lumen-ao-accent);
+  --toggle-background-color-pressed-hover: color-mix(in srgb, var(--lumen-ao-accent) 88%, var(--lumen-text));
+  --toggle-background-color-pressed-active: var(--lumen-ao-accent);
+}
+
+/* Knoepfe: rund wie in den Einstellungen */
+moz-button {
+  --button-border-radius: 999px;
+  --button-background-color: var(--lumen-field);
+  --button-background-color-hover: var(--lumen-hover);
+  --button-text-color: var(--lumen-text);
+}
+
+moz-button[type="primary"] {
+  --button-background-color-primary: var(--lumen-text);
+  --button-text-color-primary: var(--lumen-bg);
+}
+
+/* Auf addons.mozilla.org verweisende Teile */
+.addon-detail-row-rating,
+.addon-detail-row-reviews,
+.addon-detail-rating,
+recommended-extensions-section,
+recommended-themes-section,
+recommended-footer,
+recommended-themes-footer,
+taar-notice,
+.amo-link-container,
+.discopane-notice {
+  display: none !important;
+}

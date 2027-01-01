@@ -223,6 +223,7 @@
       return (
         this.isOpen &&
         !this.hidden &&
+        !this.hasAttribute("lumen-space-hidden") &&
         (!this.group || this.group.isTabVisibleInGroup(this))
       );
     }

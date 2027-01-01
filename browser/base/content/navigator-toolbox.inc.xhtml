@@ -138,6 +138,12 @@
     <toolbartabstop/>
 
     <hbox id="nav-bar-customization-target" flex="1">
+      <toolbaritem id="lumen-brand" class="chromeclass-toolbar-additional"
+                   removable="false" overflows="false" align="center">
+        <image id="lumen-brand-icon" src="chrome://browser/skin/lumen/lumen-mark.svg"/>
+        <label id="lumen-brand-name" value="lunera"/>
+        <label id="lumen-brand-badge" hidden="true"/>
+      </toolbaritem>
       <toolbarbutton id="back-button" class="toolbarbutton-1 chromeclass-toolbar-additional"
                      data-l10n-id="toolbar-button-back-2"
                      removable="false" overflows="false"
@@ -643,8 +649,7 @@
                  tooltip="bhTooltip" popupsinherittooltip="true">
         <menuitem id="BMB_viewBookmarksSidebar"
                   data-l10n-id="bookmarks-tools-sidebar-visibility"
-                  data-l10n-args='{ "isVisible": false }'
-                  key="viewBookmarksSidebarKb"/>
+                  data-l10n-args='{ "isVisible": false }'/>
         <menuitem id="BMB_searchBookmarks"
                   data-l10n-id="bookmarks-search"/>
         <!-- NB: temporary solution for bug 985024, this should go away soon. -->

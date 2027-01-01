@@ -25,6 +25,7 @@
     #infoTitle,
     #infoBody {
       font: menu;
+      font-family: "Segoe UI Variable", "Segoe UI", system-ui, Cantarell, sans-serif; /* lumen-font */
       line-height: 16px;
       margin-bottom: 6px;
     }

@@ -5,6 +5,7 @@
 /* eslint-disable import/no-unassigned-import */
 
 import { NetErrorCard } from "chrome://global/content/net-error-card.mjs";
+import { lumenShowOffline } from "chrome://global/content/lumenOfflinePage.mjs";
 import {
   gIsCertError,
   isCaptive,
@@ -28,7 +29,11 @@ import {
   getResolvedErrorConfig,
 } from "chrome://global/content/errors/error-lookup.mjs";
 
-const formatter = new Intl.DateTimeFormat();
+// Lumen: Datum deutsch (vorher US Format)
+const formatter = new Intl.DateTimeFormat(undefined, {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
 
 const HOST_NAME = getHostName();
 
@@ -1296,7 +1301,44 @@ async function ensureCertErrorCode() {
   }
 }
 
+// Lunera, private Ausgabe: Das VPN ist an, sein Tunnel antwortet nicht. Ohne VPN wird nichts geladen.
+function lumenShowVpn() {
+  if (
+    !["proxyConnectFailure", "proxyResolveFailure"].includes(gErrorCode) ||
+    !RPMGetBoolPref("lunera.private.edition", false) ||
+    !RPMGetBoolPref("lunera.private.vpn.enabled", false)
+  ) {
+    return false;
+  }
+  const el = (tag, l10n, cls = "") => {
+    const node = document.createElement(tag);
+    node.className = cls;
+    document.l10n.setAttributes(node, l10n);
+    return node;
+  };
+  const retry = el("button", "neterror-try-again-button-2");
+  retry.type = "button";
+  retry.addEventListener("click", () => retryThis(retry));
+  const settings = el("button", "lumen-vpn-down-settings", "lumen-offline-second");
+  settings.type = "button";
+  settings.addEventListener("click", () => RPMSendAsyncMessage("Lunera:OpenVpnSettings"));
+  const main = document.createElement("main");
+  main.className = "lumen-offline";
+  main.append(el("h1", "lumen-vpn-down-title"), el("p", "lumen-vpn-down-text"), retry, settings);
+  document.l10n.setAttributes(document.querySelector("title"), "lumen-vpn-down-title");
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = "chrome://global/skin/lumen-offline.css";
+  document.head.append(link);
+  document.body.className = "lumen-offline-body lumen-offline-v2";
+  document.body.replaceChildren(main);
+  return true;
+}
+
 async function main() {
+  if ((gOffline && lumenShowOffline()) || lumenShowVpn()) {
+    return;
+  }
   await ensureCertErrorCode();
   if (!NetErrorCard.isSupported()) {
     // Initialize the error registry for legacy path

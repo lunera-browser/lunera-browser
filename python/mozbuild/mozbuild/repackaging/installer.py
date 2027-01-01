@@ -11,6 +11,7 @@ import mozpack.path as mozpath
 
 from mozbuild.action.exe_7z_archive import archive_exe
 from mozbuild.dirutils import ensureParentDir
+from mozbuild.repackaging.lunera_sfx import stamped_sfx
 
 
 def repackage_installer(
@@ -48,7 +49,8 @@ def repackage_installer(
 
         sfx_package = mozpath.join(topsrcdir, sfx_stub)
 
-        archive_exe(package_name, tag, sfx_package, output, use_upx)
+        with stamped_sfx(topsrcdir, sfx_package) as stub:
+            archive_exe(package_name, tag, stub, output, use_upx)
 
     finally:
         os.chdir(old_cwd)

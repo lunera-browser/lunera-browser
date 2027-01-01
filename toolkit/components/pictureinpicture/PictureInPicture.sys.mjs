@@ -501,16 +501,14 @@ export var PictureInPicture = {
    * @param {Event} event
    */
   onCommand(event) {
-    if (!lazy.PIP_ENABLED) {
-      return;
-    }
-
     let win = event.target.documentGlobal;
+    let top = win.gBrowser.selectedBrowser.browsingContext;
     let bc = Services.focus.focusedContentBrowsingContext;
-    if (bc.top == win.gBrowser.selectedBrowser.browsingContext) {
-      let actor = bc.currentWindowGlobal.getActor("PictureInPictureLauncher");
-      actor.sendAsyncMessage("PictureInPicture:KeyToggle");
+    if (bc?.top != top) {
+      bc = top;
     }
+    let actor = bc?.currentWindowGlobal?.getActor("PictureInPictureLauncher");
+    actor?.sendAsyncMessage("PictureInPicture:KeyToggle");
   },
 
   async focusTabAndClosePip(window, pipActor) {

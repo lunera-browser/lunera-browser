@@ -28,7 +28,7 @@ appmenuitem-new-private-window =
 appmenuitem-history =
   .label = History
 appmenuitem-tab-groups =
-  .label = Tab groups
+  .label = Tab folders
 appmenuitem-downloads =
   .label = Downloads
 appmenuitem-passwords =
@@ -327,7 +327,7 @@ appmenu-services-header = My services
 # "Mozilla" is intentionally hardcoded to prevent forks from replacing it
 # with their own vendor name, since these tools are created and maintained by
 # Mozilla.
-appmenu-other-protection-header2 = Try other protection tools from Mozilla:
+appmenu-other-protection-header2 = Other protection tools:
 
 ## Profiles panel
 

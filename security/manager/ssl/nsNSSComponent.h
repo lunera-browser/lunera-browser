@@ -156,6 +156,10 @@ class nsNSSComponent final : public nsINSSComponent,
   nsString mMitmCanaryIssuer MOZ_GUARDED_BY(mMutex);
   bool mMitmDetecionEnabled MOZ_GUARDED_BY(mMutex);
   nsTArray<EnterpriseCert> mEnterpriseCerts MOZ_GUARDED_BY(mMutex);
+#ifdef XP_MACOSX
+  // Lets an outdated answer from the keychain be recognized and dropped.
+  uint32_t mEnterpriseCertsGeneration MOZ_GUARDED_BY(mMutex) = 0;
+#endif
 
   // The following members are accessed only on the main thread:
   static int mInstanceCount;

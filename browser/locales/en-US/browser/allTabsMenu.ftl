@@ -20,7 +20,7 @@ all-tabs-menu-synced-tabs =
 
 # "Recent" refers to tab groups being sorted in recently used order. We show up
 # to five of these in this section.
-all-tabs-menu-recent-tab-groups-header = Recent tab groups
+all-tabs-menu-recent-tab-groups-header = Recent tab folders
 
 # This opens the sub view listing _all_ open and saved tab groups.
 all-tabs-menu-tab-groups-show-all =
@@ -28,6 +28,6 @@ all-tabs-menu-tab-groups-show-all =
 
 # This is header for the sub view listing _all_ open and saved tab groups.
 all-tabs-menu-tab-groups-sub-view =
-  .title = Tab groups
+  .title = Tab folders
 
 all-tabs-menu-current-window-header = Current window

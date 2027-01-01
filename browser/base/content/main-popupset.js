@@ -312,7 +312,7 @@ document.addEventListener(
           SidebarController.toggleVerticalTabs();
           break;
         case "toolbar-context-customize-sidebar":
-          SidebarController.show("viewCustomizeSidebar");
+          gLumenAppMenu.openSettings("#aufbau");
           break;
         case "toolbar-context-full-screen-autohide":
           FullScreen.setAutohide();

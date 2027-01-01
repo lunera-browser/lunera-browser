@@ -158,3 +158,54 @@ export class ClickHandlerParent extends JSWindowActorParent {
     }
   }
 }
+
+// Lunera: Mausgesten, Browser-Teil (siehe LumenGesturesChild in ClickHandlerChild.sys.mjs).
+export class LumenGesturesParent extends JSWindowActorParent {
+  receiveMessage(message) {
+    if (message.name !== "Lumen:Gesture") {
+      return;
+    }
+    if (!Services.prefs.getBoolPref("lumen.gestures.enabled", true)) {
+      return;
+    }
+    const win = this.browsingContext.topChromeWindow;
+    const gBrowser = win?.gBrowser;
+    if (!gBrowser) {
+      return;
+    }
+    // Nach einer Geste kein Kontextmenue, auch nicht im neu gewaehlten Tab.
+    const menu = win.document.getElementById("contentAreaContextMenu");
+    if (menu) {
+      const until = Date.now() + 2000;
+      const block = e => {
+        if (e.target === menu && Date.now() < until) {
+          e.preventDefault();
+        }
+        menu.removeEventListener("popupshowing", block, true);
+      };
+      menu.addEventListener("popupshowing", block, true);
+      win.setTimeout(
+        () => menu.removeEventListener("popupshowing", block, true),
+        2000
+      );
+    }
+    switch (message.data.direction) {
+      case "left":
+        if (gBrowser.canGoBack) {
+          gBrowser.goBack();
+        }
+        break;
+      case "right":
+        if (gBrowser.canGoForward) {
+          gBrowser.goForward();
+        }
+        break;
+      case "up":
+        gBrowser.tabContainer.advanceSelectedTab(-1, true);
+        break;
+      case "down":
+        gBrowser.tabContainer.advanceSelectedTab(1, true);
+        break;
+    }
+  }
+}

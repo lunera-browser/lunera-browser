@@ -15,6 +15,10 @@ import "chrome://browser/content/firefoxview/syncedtabs.mjs";
 // eslint-disable-next-line import/no-unassigned-import
 import "chrome://global/content/elements/moz-page-nav.mjs";
 
+if (/^about:firefoxview\b/i.test(document.documentURI)) {
+  window.location.replace("chrome://browser/content/lumen/altui/library.html#history");
+}
+
 let pageList = [];
 let viewsDeck = null;
 let pageNav = null;

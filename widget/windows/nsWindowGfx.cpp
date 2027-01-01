@@ -151,7 +151,8 @@ bool nsWindow::OnPaint() {
   PAINTSTRUCT ps;
 
   // Avoid starting the GPU process for the initial navigator:blank window.
-  if (mIsEarlyBlankWindow) {
+  // Lunera: Und das fruehe Fenster nicht uebermalen, bevor es Inhalt gibt.
+  if (mIsEarlyBlankWindow || mIsShowingPreXULSkeletonUI) {
     // Call BeginPaint/EndPaint or Windows will keep sending us messages.
     ::BeginPaint(mWnd, &ps);
     ::EndPaint(mWnd, &ps);

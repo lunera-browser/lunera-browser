@@ -16,6 +16,7 @@ var {
 ChromeUtils.defineESModuleGetters(this, {
   ExtensionTelemetry: "resource://gre/modules/ExtensionTelemetry.sys.mjs",
   PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
+  setTimeout: "resource://gre/modules/Timer.sys.mjs",
 });
 
 ChromeUtils.defineLazyGetter(this, "serviceWorkerManager", () => {
@@ -667,6 +668,36 @@ class BackgroundBuilder {
     this.idleManager = new IdleManager(extension);
   }
 
+  // Lunera: Module mit await auf oberster Ebene (uBlock Origin) laufen auch nach DOMContentLoaded weiter.
+  // Ohne dieses Warten gaebe der Browser beim Start angehaltene Anfragen ungeprueft frei.
+  async waitForStartupBlockers(bgInstance) {
+    const { extension } = this;
+    if (!extension.persistentBackground) {
+      return;
+    }
+    const isPending = () => {
+      const { persistentListeners } = extension;
+      if (!persistentListeners?.has("webRequest")) {
+        return extension.hasPermission("webRequestBlocking");
+      }
+      return [...persistentListeners.get("webRequest").values()].some(event => {
+        const all = [...event.values()].flatMap(({ listeners }) => listeners);
+        return (
+          all.some(({ primed, added }) => primed && !added) &&
+          !(extension.updateReason && all.some(({ added }) => added))
+        );
+      });
+    };
+    const end = Date.now() + 2000;
+    while (
+      isPending() &&
+      Date.now() < end &&
+      this.backgroundContextOwner.bgInstance === bgInstance
+    ) {
+      await new Promise(resolve => setTimeout(resolve, 10));
+    }
+  }
+
   async build() {
     if (this.backgroundContextOwner.bgInstance) {
       return;
@@ -697,6 +728,7 @@ class BackgroundBuilder {
     }
 
     if (context) {
+      await this.waitForStartupBlockers(bgInstance);
       // Wait until all event listeners registered by the script so far
       // to be handled. We then set listenerPromises to null, which indicates
       // to addListener that the background script has finished loading.

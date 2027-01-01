@@ -6,7 +6,9 @@
 #include <ApplicationServices/ApplicationServices.h>
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreServices/CoreServices.h>
+#include <Foundation/Foundation.h>
 #include <IOKit/IOKitLib.h>
+#include <os/log.h>
 #include <string.h>
 #include <sys/mount.h>
 #include <sys/param.h>
@@ -22,13 +24,19 @@
 #include "nsCommandLine.h"
 #include "nsCommandLineServiceMac.h"
 #include "nsILocalFileMac.h"
-#include "nsIMacDockSupport.h"
 #include "nsObjCExceptions.h"
 #include "prenv.h"
 #include "nsString.h"
 #ifdef MOZ_UPDATER
 #  include "nsUpdateDriver.h"
 #endif
+
+#ifndef MOZ_RUNINIT
+#  define MOZ_RUNINIT __attribute__((annotate("moz_global_var")))
+#endif
+
+MOZ_RUNINIT static const os_log_t runFromDMGLogger =
+    os_log_create("org.mozilla.firefox", "runFromDMG");
 
 // For IOKit docs, see:
 // https://developer.apple.com/documentation/iokit
@@ -192,7 +200,9 @@ static bool AskUserIfWeShouldInstall() {
   //          |         |       |               | (User selects button)
   //          |         |       | <---------   done
   //          |         |       |
-  //          |         |       | -----> [NSApp stop:nil]
+  //          |         |       | -----> task
+  //          |         |       |         | ----> [NSApp stop:nil]
+  //          |         |       |         | <----
   //          |         |       | <-----
   //          |         | <-----
   //          | <-------
@@ -200,7 +210,14 @@ static bool AskUserIfWeShouldInstall() {
   __block NSInteger result = -1;
   dispatch_async(dispatch_get_main_queue(), ^{
     result = [alert runModal];
-    [NSApp stop:nil];
+
+    // dispatch this back onto the queue to give the run loop
+    // time to clean up after the alert has ended.
+    // If we don't do this, the alert window stays on screen
+    // until a runloop is running.
+    dispatch_async(dispatch_get_main_queue(), ^{
+      [NSApp stop:nil];
+    });
   });
 
   [NSApp run];
@@ -258,74 +275,22 @@ static void ShowInstallFailedDialog() {
   NS_OBJC_END_TRY_IGNORE_BLOCK;
 }
 
-#ifdef MOZ_UPDATER
-bool LaunchElevatedDmgInstall(NSString* aBundlePath, NSArray* aArguments) {
-  NSTask* task = [[NSTask alloc] init];
-  [task setExecutableURL:[NSURL fileURLWithPath:aBundlePath]];
-  if (aArguments) {
-    [task setArguments:aArguments];
-  }
-  [task launchAndReturnError:nil];
-
-  bool didSucceed = InstallPrivilegedHelper();
-  [task waitUntilExit];
-  [task release];
-  if (!didSucceed) {
-    AbortElevatedUpdate();
-  }
-
-  return didSucceed;
-}
-#endif
-
 // Note: both arguments are expected to contain the app name (to end with
 // '.app').
 static bool InstallFromPath(NSString* aBundlePath, NSString* aDestPath) {
-  bool installSuccessful = false;
-  NSFileManager* fileManager = [NSFileManager defaultManager];
-  if ([fileManager copyItemAtPath:aBundlePath toPath:aDestPath error:nil]) {
-    installSuccessful = true;
-  }
-
-#ifdef MOZ_UPDATER
-  // The installation may have been unsuccessful if the user did not have the
-  // rights to write to the Applications directory. Check for this situation and
-  // launch an elevated installation if necessary. Rather than creating a new,
-  // dedicated executable for this installation and incurring the
-  // added maintenance burden of yet another executable, we are using the
-  // updater binary. Since bug 394984 landed, the updater has the ability to
-  // install and launch itself as a Privileged Helper tool, which is what is
-  // necessary here.
-  NSString* destDir = [aDestPath stringByDeletingLastPathComponent];
-  if (!installSuccessful && ![fileManager isWritableFileAtPath:destDir]) {
-    NSString* updaterBinPath = [NSString pathWithComponents:@[
-      aBundlePath, @"Contents", @"MacOS",
-      [NSString stringWithUTF8String:UPDATER_APP], @"Contents", @"MacOS",
-      [NSString stringWithUTF8String:UPDATER_BIN]
-    ]];
-
-    NSArray* arguments = @[ @"-dmgInstall", aBundlePath, aDestPath ];
-    LaunchElevatedDmgInstall(updaterBinPath, arguments);
-    installSuccessful = [fileManager fileExistsAtPath:aDestPath];
-  }
-#endif
-
-  if (!installSuccessful) {
+  os_log_info(runFromDMGLogger,
+              "Installing from path: %{public}@ to %{public}@", aBundlePath,
+              aDestPath);
+  NSError* error = nil;
+  // copyItemAtPath fails if the destination exists, so nothing is overwritten.
+  if (![[NSFileManager defaultManager] copyItemAtPath:aBundlePath
+                                               toPath:aDestPath
+                                                error:&error]) {
+    os_log_error(runFromDMGLogger, "Install failed: %{public}@", error);
     return false;
   }
 
-  // Pin to dock:
-  nsresult rv;
-  nsCOMPtr<nsIMacDockSupport> dockSupport =
-      do_GetService("@mozilla.org/widget/macdocksupport;1", &rv);
-  if (NS_SUCCEEDED(rv) && dockSupport) {
-    bool isInDock;
-    nsAutoString appPath, appToReplacePath;
-    nsCocoaUtils::GetStringForNSString(aDestPath, appPath);
-    nsCocoaUtils::GetStringForNSString(aBundlePath, appToReplacePath);
-    dockSupport->EnsureAppIsPinnedToDock(appPath, appToReplacePath, &isInDock);
-  }
-
+  os_log_info(runFromDMGLogger, "Installed successful");
   return true;
 }
 
@@ -452,7 +417,7 @@ bool MaybeInstallAndRelaunch() {
     // a more sophisticated user intentionally running from .dmg.
     if ([fileManager fileExistsAtPath:destPath]) {
       if (AskUserIfWeShouldLaunchExistingInstall()) {
-        LaunchMacAppWithBundle(destPath);
+        LaunchMacAppWithBundle(destPath, nil, false);
         return true;
       }
       return false;
@@ -467,7 +432,7 @@ bool MaybeInstallAndRelaunch() {
       return false;
     }
 
-    LaunchMacAppWithBundle(destPath);
+    LaunchMacAppWithBundle(destPath, nil, false);
 
     return true;
   }

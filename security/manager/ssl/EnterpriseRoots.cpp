@@ -19,6 +19,7 @@
 #ifdef XP_MACOSX
 #  include <Security/Security.h>
 #  include "KeychainSecret.h"
+#  include "mozilla/AppShutdown.h"
 #endif
 
 #ifdef XP_WIN
@@ -398,8 +399,7 @@ CertificateTrustResult GetCertificateTrustResult(
   return certificateTrustResult;
 }
 
-OSStatus GatherEnterpriseCertsMacOS(nsTArray<EnterpriseCert>& certs,
-                                    UniqueSECMODModule& rootsModule) {
+OSStatus GatherEnterpriseCertsMacOS(nsTArray<EnterpriseCert>& certs) {
   // The following builds a search dictionary corresponding to:
   // { class: "certificate",
   //   match limit: "match all" }
@@ -426,7 +426,7 @@ OSStatus GatherEnterpriseCertsMacOS(nsTArray<EnterpriseCert>& certs,
   // returns a CFArrayRef.
   ScopedCFType<CFArrayRef> arr(reinterpret_cast<CFArrayRef>(items));
   CFIndex count = CFArrayGetCount(arr.get());
-  uint32_t numImported = 0;
+  nsTArray<EnterpriseCert> candidates;
   for (CFIndex i = 0; i < count; i++) {
     // Because we asked for certificates, each CFTypeRef in the array is really
     // a SecCertificateRef.
@@ -448,6 +448,17 @@ OSStatus GatherEnterpriseCertsMacOS(nsTArray<EnterpriseCert>& certs,
         certificateTrustResult == CertificateTrustResult::CanUseAsTrustAnchor;
     EnterpriseCert enterpriseCert(CFDataGetBytePtr(der.get()),
                                   CFDataGetLength(der.get()), isRoot);
+    candidates.AppendElement(std::move(enterpriseCert));
+  }
+  // The answers above can take any amount of time. NSS must not be used anymore
+  // if the browser has started to shut down in the meantime.
+  if (AppShutdown::IsInOrBeyond(ShutdownPhase::AppShutdownConfirmed)) {
+    return errSecUserCanceled;
+  }
+  UniqueSECMODModule rootsModule(SECMOD_FindModule(kRootModuleName.get()));
+  uint32_t numImported = 0;
+  for (auto& enterpriseCert : candidates) {
+    bool isRoot = enterpriseCert.GetIsRoot();
     if (enterpriseCert.GetIsRoot() ||
         !enterpriseCert.IsKnownRoot(rootsModule)) {
       certs.AppendElement(std::move(enterpriseCert));
@@ -501,12 +512,14 @@ nsresult GatherEnterpriseCerts(nsTArray<EnterpriseCert>& certs) {
   }
 
   certs.Clear();
+#ifndef XP_MACOSX
   UniqueSECMODModule rootsModule(SECMOD_FindModule(kRootModuleName.get()));
+#endif  // XP_MACOSX
 #ifdef XP_WIN
   GatherEnterpriseCertsWindows(certs, rootsModule);
 #endif  // XP_WIN
 #ifdef XP_MACOSX
-  OSStatus rv = GatherEnterpriseCertsMacOS(certs, rootsModule);
+  OSStatus rv = GatherEnterpriseCertsMacOS(certs);
   if (rv != errSecSuccess) {
     return NS_ERROR_FAILURE;
   }

@@ -7,8 +7,10 @@
 :root {
   height: 100%;
   --splitview-opentabs-card-width: 358px;
-  background: no-repeat light-dark(linear-gradient(#f0ebfd, #f7ebeb), linear-gradient(#332a50, #3f2a2f));
-  background-attachment: fixed;
+  --splitview-opentabs-background: light-dark(#e4e9ee, #171e27);
+  --background-color-box: light-dark(#f3f6f8, #1d2530);
+  --input-text-background-color: light-dark(#ffffff, #273140);
+  background: var(--splitview-opentabs-background);
 }
 
 body {

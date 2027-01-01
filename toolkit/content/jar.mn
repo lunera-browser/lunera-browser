@@ -15,6 +15,7 @@ toolkit.jar:
    content/global/aboutNetError.mjs
    content/global/aboutNetError.html
    content/global/aboutNetErrorHelpers.mjs
+   content/global/lumenOfflinePage.mjs
    content/global/net-error-card.mjs
    content/global/aboutNetworking.js
    content/global/aboutNetworking.html

@@ -31,6 +31,18 @@ const NEVER_REMEMBER_HISTORY_PREF = "browser.privatebrowsing.autostart";
 const SORT_OPTION_PREF = "sidebar.history.sortOption";
 const DAYS_EXPANDED_INITIALLY = 2;
 
+function dateHeading(l10nId, time) {
+  const { LuneraStrings } = ChromeUtils.importESModule(
+    "chrome://browser/content/LuneraStrings.sys.mjs"
+  );
+  return new Intl.DateTimeFormat(
+    LuneraStrings.dateLocale(),
+    l10nId.endsWith("prev-month")
+      ? { month: "long", year: "numeric" }
+      : { dateStyle: "full" }
+  ).format(new Date(time));
+}
+
 export class SidebarHistory extends SidebarPage {
   static queries = {
     cards: { all: "moz-card" },
@@ -387,7 +399,7 @@ export class SidebarHistory extends SidebarPage {
       ?expanded=${index < DAYS_EXPANDED_INITIALLY}
       data-l10n-id=${l10nId}
       data-l10n-args=${JSON.stringify({
-        date: isDateSite ? items[0][1][0].time : items[0].time,
+        date: dateHeading(l10nId, isDateSite ? items[0][1][0].time : items[0].time),
       })}
       @keydown=${this.keydownHandler}
       tabindex=${ifDefined(tabIndex)}

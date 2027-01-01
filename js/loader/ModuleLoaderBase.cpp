@@ -666,6 +666,9 @@ ModuleLoaderBase::SetModuleFetchFinishedAndGetWaitingRequests(
 
   ModuleMapKey moduleMapKey(aRequest->URI(), aRequest->mModuleType);
 
+  // The entry may be absent for an inline module, because we already finished
+  // fetching it, or because it was canceled and dropped by
+  // CancelFetchingModules. There is nothing to complete in those cases.
   auto entry = mFetchingModules.Lookup(moduleMapKey);
   if (!entry) {
     LOG(
@@ -1170,6 +1173,12 @@ void ModuleLoaderBase::AddToResolvedModuleSet(
 
   bool isPreloadModule = aFetchInfo && aFetchInfo->IsForModuleScript() &&
                          aFetchInfo->IsForModulePreload();
+
+  // aHostDefined is undefined only for dynamic imports. The preload flag is
+  // flipped to false once a preloaded request is reused, so by the time a
+  // dynamic import runs its fetch info no longer reports a preload. A module
+  // that still reports a preload here therefore cannot be a dynamic import.
+  MOZ_ASSERT_IF(isPreloadModule, !aHostDefined.isUndefined());
   if (isPreloadModule) {
     RefPtr<ModuleLoadRequest> root = GetPreloadRootModuleRequest(aHostDefined);
     AddToPreloadedResolvedSet(root, std::move(aRecord));
@@ -1362,7 +1371,9 @@ void ModuleLoaderBase::StartFetchingModuleDependencies(
 
     Rooted<JSObject*> loadPromise(cx);
     result = LoadRequestedModules(cx, module, hostDefinedVal, &loadPromise);
-    AddPromiseReactions(cx, loadPromise, resolveFuncObj, rejectFuncObj);
+    if (result) {
+      AddPromiseReactions(cx, loadPromise, resolveFuncObj, rejectFuncObj);
+    }
   } else {
     result = LoadRequestedModules(cx, module, hostDefinedVal,
                                   OnLoadRequestedModulesResolved,
@@ -1537,8 +1548,10 @@ void ModuleLoaderBase::CancelFetchingModules() {
     }
   }
 
-  // We don't clear mFetchingModules here, as the fetching requests might arrive
-  // after the global is still shutting down.
+  // Drop the canceled requests rather than leaving HasFetchingModules() true
+  // forever. A request's fetch may still complete (unsuccessfully) afterwards;
+  // OnFetchComplete tolerates the entry no longer being in mFetchingModules.
+  mFetchingModules.Clear();
 }
 
 void ModuleLoaderBase::Shutdown() {
@@ -1783,6 +1796,25 @@ void ModuleLoaderBase::CancelAndClearDynamicImports() {
   }
 }
 
+static void ReportImportMapParseErrorWhenSafe(
+    JSContext* aCx, nsIGlobalObject* aGlobal,
+    const JS::ExceptionStack& aExnStack) {
+  MOZ_ASSERT(NS_IsMainThread());
+  nsContentUtils::AddScriptRunner(NS_NewRunnableFunction(
+      "ReportImportMapParseErrorWhenSafe",
+      [global = nsCOMPtr<nsIGlobalObject>(aGlobal),
+       exception = JS::PersistentRooted<JS::Value>(aCx, aExnStack.exception()),
+       stack = JS::PersistentRooted<JSObject*>(aCx, aExnStack.stack())]() {
+        AutoJSAPI jsapi;
+        if (!jsapi.Init(global)) {
+          return;
+        }
+        JS::ExceptionStack exnStack(jsapi.cx(), exception, stack);
+        JS::SetPendingExceptionStack(jsapi.cx(), exnStack);
+        jsapi.ReportException();
+      }));
+}
+
 UniquePtr<ImportMap> ModuleLoaderBase::ParseImportMap(
     ScriptLoadRequest* aRequest) {
   AutoJSAPI jsapi;
@@ -1817,8 +1849,18 @@ UniquePtr<ImportMap> ModuleLoaderBase::ParseImportMap(
   // while registering an import map. Currently only inline import-maps are
   // supported, therefore parsing and registering import-maps will be executed
   // consecutively. To simplify the implementation, we didn't create the 'error
-  // to rethow' item and report the exception immediately(done in ~AutoJSAPI).
-  return ImportMap::ParseString(jsapi.cx(), text, aRequest->BaseURL(), warning);
+  // to rethow' item. Reporting the exception can run script, so it is reported
+  // once it is safe to run script.
+  UniquePtr<ImportMap> importMap =
+      ImportMap::ParseString(jsapi.cx(), text, aRequest->BaseURL(), warning);
+  if (!importMap) {
+    JS::ExceptionStack exnStack(jsapi.cx());
+    if (jsapi.HasException() && jsapi.StealExceptionAndStack(&exnStack)) {
+      ReportImportMapParseErrorWhenSafe(jsapi.cx(), GetGlobalObject(),
+                                        exnStack);
+    }
+  }
+  return importMap;
 }
 
 void ModuleLoaderBase::RegisterImportMap(UniquePtr<ImportMap> aImportMap,

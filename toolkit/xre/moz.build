@@ -274,6 +274,12 @@ if CONFIG["MOZ_WIDGET_TOOLKIT"] == "gtk":
     CXXFLAGS += CONFIG["MOZ_GTK3_CFLAGS"]
     CXXFLAGS += CONFIG["MOZ_PANGO_CFLAGS"]
 
+GeneratedFile(
+    "LuneraVersion.h",
+    script="generate_lunera_version.py",
+    inputs=["/browser/app/profile/firefox.js"],
+)
+
 DEFINES["TOPOBJDIR"] = TOPOBJDIR
 FINAL_TARGET_PP_FILES += ["platform.ini"]
 # `platform.ini` does `#include @TOPOBJDIR@/source-repo.h` and
@@ -282,3 +288,6 @@ FINAL_TARGET_PP_FILES += ["platform.ini"]
 PP_FILES_EXTRA_DEPS += ["!/buildid.h", "!/source-repo.h"]
 
 TEST_DIRS += ["test/gtest"]
+
+if CONFIG["DMG_INSTALL_HELPER_DEBUG"]:
+    DEFINES["DMG_INSTALL_HELPER_DEBUG"] = 1

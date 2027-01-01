@@ -363,6 +363,36 @@ SubDialog.prototype = {
     this.abort();
   },
 
+  _applyLuneraColors(doc) {
+    try {
+      const top = this._window.browsingContext?.topChromeWindow ?? this._window;
+      const root = top.document.documentElement;
+      if (!top.getComputedStyle(root).getPropertyValue("--lumen-bg")) {
+        return;
+      }
+      const names = [
+        "bg", "surface", "surface-strong", "field", "field-focus", "edge", "hover", "text",
+        "text-2", "text-3", "accent", "link", "primary", "on-primary", "focus",
+      ];
+      const box = top.document.createElement("div");
+      const probes = names.map(name => {
+        const probe = top.document.createElement("span");
+        probe.style.color = `var(--lumen-${name})`;
+        box.append(probe);
+        return probe;
+      });
+      root.append(box);
+      names.forEach((name, i) => {
+        doc.documentElement.style.setProperty(`--lumen-${name}`, top.getComputedStyle(probes[i]).color);
+      });
+      box.remove();
+      doc.documentElement.setAttribute("lumen-dialog", "true");
+      this.injectStylesheet("chrome://browser/skin/lumen-dialog.css");
+    } catch (e) {
+      console.error(e);
+    }
+  },
+
   _onContentLoaded(aEvent) {
     if (
       aEvent.target != this._frame ||
@@ -389,6 +419,7 @@ SubDialog.prototype = {
     }
     // Used by CSS to give the appropriate background colour in dark mode.
     contentDocument.documentElement.setAttribute("dialogroot", "true");
+    this._applyLuneraColors(contentDocument);
 
     this._frame.contentWindow.addEventListener("dialogclosing", this);
 

@@ -31,6 +31,13 @@ var gIdentityHandler = {
   _pageExtensionPolicy: null,
 
   /**
+   * Lunera Vault ships with the browser and is shown like the settings page.
+   */
+  get _isLockPage() {
+    return this._pageExtensionPolicy?.id == "lock@lumen.browser";
+  },
+
+  /**
    * Whether this._uri refers to an internally implemented browser page.
    *
    * Note that this is set for some "about:" pages, but general "chrome:" URIs
@@ -861,14 +868,15 @@ var gIdentityHandler = {
       this._identityBox.className = "chromeUI";
       let brandBundle = document.getElementById("bundle_brand");
       icon_label = brandBundle.getString("brandShorterName");
+    } else if (this._isLockPage) {
+      this._identityBox.className = "localResource";
     } else if (this._pageExtensionPolicy) {
       // This is a WebExtension page.
       this._identityBox.className = "extensionPage";
       let extensionName = this._pageExtensionPolicy.name;
-      icon_label = gNavigatorBundle.getFormattedString(
-        "identity.extension.label",
-        [extensionName]
-      );
+      icon_label = lumenFormattedString("identity.extension.label", [
+        extensionName,
+      ]);
     } else if (this._uriHasHost && this._isSecureConnection) {
       // This is a secure connection.
       this._identityBox.className = "verifiedDomain";
@@ -947,7 +955,7 @@ var gIdentityHandler = {
     // Push the appropriate strings out to the UI
     this._identityIcon.setAttribute("tooltiptext", tooltip);
 
-    if (this._pageExtensionPolicy) {
+    if (this._pageExtensionPolicy && !this._isLockPage) {
       let extensionName = this._pageExtensionPolicy.name;
       this._identityIcon.setAttribute(
         "tooltiptext",
@@ -974,7 +982,7 @@ var gIdentityHandler = {
 
     // If this condition is true, the URL bar will have an "invalid"
     // pageproxystate, so we should hide the permission icons.
-    if (this._hasInvalidPageProxyState()) {
+    if (this._hasInvalidPageProxyState() || this._isLockPage) {
       gPermissionPanel.hidePermissionIcons();
     } else {
       gPermissionPanel.refreshPermissionIcons();
@@ -994,6 +1002,8 @@ var gIdentityHandler = {
   getConnectionSecurityInformation() {
     if (this._isSecureInternalUI) {
       return "chrome";
+    } else if (this._isLockPage) {
+      return "file";
     } else if (this._pageExtensionPolicy) {
       return "extension";
     } else if (this._isURILoadedFromFile) {
@@ -1382,7 +1392,8 @@ var gIdentityHandler = {
 
     let value = gBrowser.currentURI.displaySpec;
     let urlString = value + "\n" + gBrowser.contentTitle;
-    let htmlString = '<a href="' + value + '">' + value + "</a>";
+    let escapedValue = BrowserUtils.escapeHtmlEntities(value);
+    let htmlString = `<a href="${escapedValue}">${escapedValue}</a>`;
 
     let scale = window.devicePixelRatio;
     let canvas = document.createElementNS(

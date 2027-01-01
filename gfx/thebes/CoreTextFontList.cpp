@@ -242,7 +242,7 @@ static CFStringRef CreateCFStringForString(const nsACString& aSrc) {
 
 nsresult CTFontEntry::ReadCMAP(FontInfoData* aFontInfoData) {
   // attempt this once, if errors occur leave a blank cmap
-  if (mCharacterMap || mShmemCharacterMap) {
+  if (HasCharacterMap()) {
     return NS_OK;
   }
 
@@ -349,15 +349,14 @@ nsresult CTFontEntry::ReadCMAP(FontInfoData* aFontInfoData) {
     } else {
       charmap = pfl->FindCharMap(charmap);
     }
-    mHasCmapTable = true;
   } else {
     // if error occurred, initialize to null cmap
     charmap = new gfxCharacterMap(0);
-    mHasCmapTable = false;
   }
   if (setCharMap) {
     // Temporarily retain charmap, until the shared version is
     // ready for use.
+    AutoWriteLock lock(mLock);
     if (mCharacterMap.compareExchange(nullptr, charmap.get())) {
       charmap.get()->AddRef();
     }
@@ -365,7 +364,7 @@ nsresult CTFontEntry::ReadCMAP(FontInfoData* aFontInfoData) {
 
   LOG_FONTLIST(("(fontlist-cmap) name: %s, size: %zu hash: %8.8x%s\n",
                 mName.get(), charmap->SizeOfIncludingThis(moz_malloc_size_of),
-                charmap->mHash, mCharacterMap == charmap ? " new" : ""));
+                charmap->mHash, GetCharacterMapRaw() == charmap ? " new" : ""));
   if (LOG_CMAPDATA_ENABLED()) {
     char prefix[256];
     SprintfLiteral(prefix, "(cmapdata) name: %.220s", mName.get());
@@ -376,12 +375,17 @@ nsresult CTFontEntry::ReadCMAP(FontInfoData* aFontInfoData) {
 }
 
 gfxFont* CTFontEntry::CreateFontInstance(const gfxFontStyle* aFontStyle) {
-  RefPtr<UnscaledFontMac> unscaledFont(mUnscaledFont);
+  RefPtr<UnscaledFontMac> unscaledFont;
+  {
+    AutoReadLock lock(mLock);
+    unscaledFont = RefPtr<UnscaledFontMac>(mUnscaledFont);
+  }
   if (!unscaledFont) {
     CGFontRef baseFont = GetFontRef();
     if (!baseFont) {
       return nullptr;
     }
+    AutoWriteLock lock(mLock);
     unscaledFont = new UnscaledFontMac(baseFont, mIsDataUserFont);
     mUnscaledFont = unscaledFont;
   }
@@ -1487,16 +1491,16 @@ already_AddRefed<gfxFontEntry> CoreTextFontList::LookupLocalFont(
                                     true);
 }
 
-static void ReleaseData(void* info, const void* data, size_t size) {
-  free((void*)data);
+static void ReleaseFontData(void* aInfo, const void* aData, size_t aSize) {
+  // Just release our reference to aInfo (the FontData instance),
+  // which is the owner of the data buffer.
+  static_cast<FontData*>(aInfo)->Release();
 }
-
-MOZ_DEFINE_MALLOC_SIZE_OF_ON_ALLOC(UserFontMallocSizeOfOnAlloc)
 
 already_AddRefed<gfxFontEntry> CoreTextFontList::MakePlatformFont(
     const nsACString& aFontName, WeightRange aWeightForEntry,
     StretchRange aStretchForEntry, SlantStyleRange aStyleForEntry,
-    const uint8_t* aFontData, uint32_t aLength) {
+    FontData* aFontData) {
   NS_ASSERTION(aFontData, "MakePlatformFont called with null data");
 
   // create the font entry
@@ -1510,8 +1514,13 @@ already_AddRefed<gfxFontEntry> CoreTextFontList::MakePlatformFont(
   CrashReporter::AutoRecordAnnotation autoFontName(
       CrashReporter::Annotation::FontName, aFontName);
 
+  // Increment the refcount of the FontData, and create a DataProvider that
+  // wraps the data buffer. The provider will Release the FontData reference
+  // when it is no longer needed.
+  aFontData->AddRef();
   AutoCFTypeRef<CGDataProviderRef> provider(::CGDataProviderCreateWithData(
-      nullptr, aFontData, aLength, &ReleaseData));
+      aFontData, aFontData->Data(), aFontData->Length(), &ReleaseFontData));
+
   AutoCFTypeRef<CGFontRef> fontRef(::CGFontCreateWithDataProvider(provider));
   if (!fontRef) {
     return nullptr;
@@ -1520,12 +1529,6 @@ already_AddRefed<gfxFontEntry> CoreTextFontList::MakePlatformFont(
   RefPtr newFontEntry = MakeRefPtr<CTFontEntry>(
       NS_ConvertUTF16toUTF8(uniqueName), fontRef, aWeightForEntry,
       aStretchForEntry, aStyleForEntry, true, false);
-
-  // Record size for memory reporting purposes.
-  // The *OnAlloc function will also tell DMD about this block, as the
-  // OS font code may hold on to it for an extended period.
-  newFontEntry->mComputedSizeOfUserFont =
-      UserFontMallocSizeOfOnAlloc(aFontData);
 
   return newFontEntry.forget();
 }

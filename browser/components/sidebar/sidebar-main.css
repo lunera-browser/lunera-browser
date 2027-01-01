@@ -34,6 +34,11 @@
       --tab-pinned-horizontal-count: 5;
       /* TODO: These --space-* tokens should use semantic names shared with tabs.css */
       width: calc(var(--tab-pinned-horizontal-count) * var(--tab-pinned-min-width-expanded) + 2 * var(--tab-pinned-container-margin-inline-expanded) + 1px);
+
+      /* Lunera: Auf macOS ist die Leiste ab Werk breiter, links oben stehen die Ampelknoepfe */
+      @media (-moz-platform: macos) {
+        width: 272px;
+      }
     }
 
     :host([customWidth]) & {
@@ -43,8 +48,12 @@
 }
 
 #sidebar-tools-and-extensions-splitter {
-  display: block;
+  /* Lunera: unten keine Werkzeugleiste, also auch kein Griff und keine Linie */
+  display: none !important;
+  /* Lunera: keine Trennlinie ueber dem Profil; der Griff zum Verschieben bleibt */
   border-top: var(--tabstrip-inner-border);
+  border-top-color: transparent;
+  background-color: transparent;
   margin-inline: var(--tab-inner-inline-margin);
   margin-block-end: var(--space-small);
   min-height: 2px;
@@ -184,4 +193,103 @@
 
 .bottom-actions {
   align-self: end;
+}
+
+.lumen-profile {
+  margin-block-start: auto;
+  padding: var(--space-small) var(--tab-inner-inline-margin, var(--space-small)) var(--space-medium);
+}
+
+.lumen-profile-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: none;
+  border-radius: var(--tab-border-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+
+  &:hover {
+    background-color: var(--tab-background-color-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-outline-inset);
+  }
+
+  /* Nur das Profilbild; Name und Ort stehen im Menue, das ein Klick oeffnet */
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  margin-block: 6px;
+  border-radius: 50%;
+}
+
+.lumen-profile-avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, currentColor 16%, transparent);
+  background-image: url("chrome://browser/skin/lumen/icons/user.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px;
+  -moz-context-properties: fill;
+  fill: currentColor;
+}
+
+.lumen-profile-avatar[lumen-signed-in] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-image: var(--lumen-logo, none);
+  background-size: cover;
+  background-color: var(--lumen-account-color, color-mix(in srgb, currentColor 16%, transparent));
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lumen-profile-avatar[lumen-signed-in][style*="--lumen-account-color"],
+.lumen-profile-avatar[lumen-photo] {
+  background-image: none;
+}
+
+/* Editionen: das Logo ist Metall (hell auf dunkel, bei Onyx hell fast schwarz), der Buchstabe nimmt die Gegenfarbe */
+
+.lumen-profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lumen-profile-text {
+  display: none;
+}
+
+.lumen-profile-name {
+  font-weight: 600;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lumen-profile-hint {
+  font-size: 12px;
+  opacity: 0.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:is(button, moz-button, a, input, [role="button"], .lumen-profile-button) {
+  -moz-window-dragging: no-drag;
 }

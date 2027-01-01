@@ -94,7 +94,7 @@ function init() {
     let relNotesURL = Services.urlFormatter.formatURLPref(
       "app.releaseNotesURL.aboutDialog"
     );
-    if (relNotesURL != "about:blank") {
+    if (relNotesURL && relNotesURL != "about:blank") {
       relNotesLink.href = relNotesURL;
       relNotesLink.hidden = false;
     }
@@ -113,10 +113,6 @@ function init() {
     ) {
       channelLabel.hidden = true;
     }
-  }
-
-  if (AppConstants.IS_ESR) {
-    document.getElementById("release").hidden = false;
   }
 
   document

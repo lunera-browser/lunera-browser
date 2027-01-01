@@ -211,6 +211,8 @@ static const wchar_t* sCssToDevPixelScalingRegSuffix = L"|CssToDevPixelScaling";
 static const wchar_t* sSearchbarRegSuffix = L"|SearchbarCSSSpan";
 static const wchar_t* sSpringsCSSRegSuffix = L"|SpringsCSSSpan";
 static const wchar_t* sThemeRegSuffix = L"|Theme";
+// Von LuneraStartWindow.sys.mjs geschrieben
+static const wchar_t* sLookRegSuffix = L"|Look";
 static const wchar_t* sFlagsRegSuffix = L"|Flags";
 static const wchar_t* sProgressSuffix = L"|Progress";
 
@@ -1131,6 +1133,196 @@ Result<Ok, PreXULSkeletonUIError> DrawSkeletonUI(
   return Ok();
 }
 
+// Lunera: Farben und Aufteilung des letzten Fensters. Masse in CSS-Pixeln
+// relativ zum Fensterinhalt, der Inhaltsbereich als Abstand zu allen Raendern.
+static constexpr int kLookSamples = 16;
+struct Look {
+  int dark;
+  int contentLeft, contentTop, contentRight, contentBottom;
+  int contentRadiusLeft, contentRadiusRight;
+  uint32_t contentColor;
+  int urlbarX, urlbarY, urlbarWidth, urlbarHeight, urlbarRadius;
+  uint32_t urlbarColor;
+  uint32_t column[kLookSamples];
+  uint32_t row[kLookSamples];
+  int width;
+};
+
+bool IsSystemDarkThemeEnabled();
+
+static bool IsHighContrastEnabled() {
+  wchar_t flags[16];
+  DWORD size = sizeof(flags);
+  return ::RegGetValueW(HKEY_CURRENT_USER,
+                        L"Control Panel\\Accessibility\\HighContrast",
+                        L"Flags", RRF_RT_REG_SZ, nullptr, flags,
+                        &size) == ERROR_SUCCESS &&
+         (wcstoul(flags, nullptr, 10) & 1);
+}
+
+static bool ReadLook(HKEY regKey, const std::wstring& valueName, Look* aLook) {
+  wchar_t text[768];
+  DWORD size = sizeof(text);
+  if (::RegGetValueW(regKey, nullptr, valueName.c_str(), RRF_RT_REG_SZ, nullptr,
+                     text, &size) != ERROR_SUCCESS) {
+    return false;
+  }
+  constexpr int kCount = 17 + 2 * kLookSamples;
+  uint32_t values[kCount];
+  const wchar_t* pos = text;
+  for (uint32_t& value : values) {
+    wchar_t* end = nullptr;
+    value = wcstoul(pos, &end, 16);
+    if (end == pos || value > 0xffffff) {
+      return false;
+    }
+    pos = end;
+  }
+  if (*pos || values[0] != 1) {
+    return false;
+  }
+  // Wurde Windows seitdem auf hell, dunkel oder Hochkontrast umgestellt,
+  // stimmen die Farben nicht mehr.
+  if (values[kCount - 1] != uint32_t((IsSystemDarkThemeEnabled() ? 1 : 0) |
+                                     (IsHighContrastEnabled() ? 2 : 0))) {
+    return false;
+  }
+  aLook->dark = values[1];
+  aLook->contentLeft = values[2];
+  aLook->contentTop = values[3];
+  aLook->contentRight = values[4];
+  aLook->contentBottom = values[5];
+  aLook->contentRadiusLeft = values[6];
+  aLook->contentRadiusRight = values[7];
+  aLook->contentColor = values[8];
+  aLook->urlbarX = values[9];
+  aLook->urlbarY = values[10];
+  aLook->urlbarWidth = values[11];
+  aLook->urlbarHeight = values[12];
+  aLook->urlbarRadius = values[13];
+  aLook->urlbarColor = values[14];
+  for (int i = 0; i < kLookSamples; i++) {
+    aLook->column[i] = values[15 + i];
+    aLook->row[i] = values[15 + kLookSamples + i];
+  }
+  aLook->width = values[kCount - 2];
+  for (int i : {2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, kCount - 2}) {
+    if (values[i] > kMaxWindowWidth) {
+      return false;
+    }
+  }
+  return true;
+}
+
+static NormalizedRGB SampleLook(const uint32_t* aSamples, int aPos, int aSize) {
+  double at = std::clamp(double(aPos) / std::max(aSize - 1, 1), 0.0, 1.0) *
+              (kLookSamples - 1);
+  int i = std::min(int(at), kLookSamples - 2);
+  return Lerp(UintToRGB(aSamples[i]), UintToRGB(aSamples[i + 1]), at - i);
+}
+
+static Result<Ok, PreXULSkeletonUIError> DrawLook(HWND hWnd,
+                                                  const Look& aLook) {
+  const int left = sHorizontalResizeMargin;
+  const int top = sMaximized ? sVerticalResizeMargin : 0;
+  const int width = sWindowWidth - 2 * left;
+  const int height = sWindowHeight - top - sVerticalResizeMargin;
+  if (width <= 0 || height <= 0) {
+    return Err(PreXULSkeletonUIError::BadWindowDimensions);
+  }
+  auto px = [](int aCSS) { return CSSToDevPixels(aCSS, sCSSToDevPixelScaling); };
+
+  sTotalChromeHeight = sWindowHeight;
+  sPixelBuffer =
+      (uint32_t*)calloc(size_t(sWindowWidth) * sWindowHeight, sizeof(uint32_t));
+  if (!sPixelBuffer) {
+    return Err(PreXULSkeletonUIError::OOM);
+  }
+  auto freeBuffer = MakeScopeExit([] {
+    free(sPixelBuffer);
+    sPixelBuffer = nullptr;
+  });
+
+  Vector<NormalizedRGB> across;
+  if (!across.reserve(sWindowWidth)) {
+    return Err(PreXULSkeletonUIError::OOM);
+  }
+  const NormalizedRGB corner = UintToRGB(aLook.row[0]);
+  for (int x = 0; x < sWindowWidth; x++) {
+    NormalizedRGB c = SampleLook(aLook.row, x - left, width);
+    across.infallibleAppend(
+        NormalizedRGB{c.r - corner.r, c.g - corner.g, c.b - corner.b});
+  }
+  auto channel = [](double aValue) { return std::clamp(aValue, 0.0, 1.0); };
+  for (int y = 0; y < sWindowHeight; y++) {
+    const NormalizedRGB c = SampleLook(aLook.column, y - top, height);
+    uint32_t* line = sPixelBuffer + size_t(y) * sWindowWidth;
+    for (int x = 0; x < sWindowWidth; x++) {
+      line[x] = RGBToUint(NormalizedRGB{channel(c.r + across[x].r),
+                                        channel(c.g + across[x].g),
+                                        channel(c.b + across[x].b)});
+    }
+  }
+
+  auto draw = [&](uint32_t aColor, int aX, int aY, int aWidth, int aHeight,
+                  int aRadius) {
+    ColorRect rect = {};
+    rect.color = aColor;
+    rect.x = std::clamp(aX, 0, sWindowWidth - 1);
+    rect.y = std::clamp(aY, 0, sWindowHeight - 1);
+    rect.width = std::clamp(aWidth, 0, sWindowWidth - rect.x);
+    rect.height = std::clamp(aHeight, 0, sWindowHeight - rect.y);
+    if (rect.width > 0 && rect.height > 0) {
+      rect.borderRadius =
+          std::min({aRadius, rect.width / 2, rect.height / 2});
+      RasterizeColorRect(rect);
+    }
+  };
+  const int contentX = left + px(aLook.contentLeft);
+  const int contentY = top + px(aLook.contentTop);
+  const int contentWidth =
+      width - px(aLook.contentLeft) - px(aLook.contentRight);
+  const int contentHeight =
+      height - px(aLook.contentTop) - px(aLook.contentBottom);
+  // Nur die oberen Ecken sind rund, und meist nur die an der Seitenleiste.
+  const int half = contentWidth / 2;
+  const int radiusLeft = px(aLook.contentRadiusLeft);
+  const int radiusRight = px(aLook.contentRadiusRight);
+  draw(aLook.contentColor, contentX, contentY, contentWidth - half,
+       contentHeight, radiusLeft);
+  draw(aLook.contentColor, contentX + contentWidth - half, contentY, half,
+       contentHeight, radiusRight);
+  draw(aLook.contentColor, contentX + radiusLeft, contentY,
+       contentWidth - radiusLeft - radiusRight, contentHeight, 0);
+  draw(aLook.contentColor, contentX, contentY + std::max(radiusLeft, radiusRight),
+       contentWidth, contentHeight - std::max(radiusLeft, radiusRight), 0);
+  // Bei anderer Fensterbreite sitzt das Suchfeld woanders, dann lieber keines.
+  if (abs(width - px(aLook.width)) <= px(4)) {
+    draw(aLook.urlbarColor, left + px(aLook.urlbarX), top + px(aLook.urlbarY),
+         px(aLook.urlbarWidth), px(aLook.urlbarHeight),
+         px(aLook.urlbarRadius));
+  }
+
+  HDC hdc = sGetWindowDC(hWnd);
+  if (!hdc) {
+    return Err(PreXULSkeletonUIError::FailedGettingDC);
+  }
+  auto cleanupDC = MakeScopeExit([=] { sReleaseDC(hWnd, hdc); });
+  BITMAPINFO bmi = {};
+  bmi.bmiHeader.biSize = sizeof(bmi.bmiHeader);
+  bmi.bmiHeader.biWidth = sWindowWidth;
+  bmi.bmiHeader.biHeight = -sWindowHeight;
+  bmi.bmiHeader.biPlanes = 1;
+  bmi.bmiHeader.biBitCount = 32;
+  bmi.bmiHeader.biCompression = BI_RGB;
+  if (!sStretchDIBits(hdc, 0, 0, sWindowWidth, sWindowHeight, 0, 0,
+                      sWindowWidth, sWindowHeight, sPixelBuffer, &bmi,
+                      DIB_RGB_COLORS, SRCCOPY)) {
+    return Err(PreXULSkeletonUIError::FailedBlitting);
+  }
+  return Ok();
+}
+
 DWORD WINAPI AnimateSkeletonUI(void* aUnused) {
   if (!sPixelBuffer || sAnimatedRects->empty()) {
     return 0;
@@ -1930,6 +2122,15 @@ static Result<Ok, PreXULSkeletonUIError> CreateAndStorePreXULSkeletonUIImpl(
     }
   }
   ThemeColors currentTheme = GetTheme(themeMode);
+  Look look = {};
+  const bool hasLook = ReadLook(
+      regKey, GetRegValueName(binPath.get(), sLookRegSuffix), &look);
+  // Ohne passende Werte lieber kein fruehes Fenster als eines, das springt.
+  if (!hasLook) {
+    return Err(PreXULSkeletonUIError::CorruptData);
+  }
+  themeMode = look.dark ? ThemeMode::Dark : ThemeMode::Light;
+  currentTheme.backgroundColor = look.contentColor;
 
   if (!VerifyWindowDimensions(windowWidth, windowHeight)) {
     return Err(PreXULSkeletonUIError::BadWindowDimensions);
@@ -2043,8 +2244,12 @@ static Result<Ok, PreXULSkeletonUIError> CreateAndStorePreXULSkeletonUIImpl(
   sSetWindowPos(sPreXULSkeletonUIWindow, 0, 0, 0, 0, 0,
                 SWP_FRAMECHANGED | SWP_NOACTIVATE | SWP_NOMOVE |
                     SWP_NOOWNERZORDER | SWP_NOSIZE | SWP_NOZORDER);
-  MOZ_TRY(DrawSkeletonUI(sPreXULSkeletonUIWindow, urlbar[0], searchbar[0],
-                         springs, currentTheme, flags));
+  if (hasLook) {
+    MOZ_TRY(DrawLook(sPreXULSkeletonUIWindow, look));
+  } else {
+    MOZ_TRY(DrawSkeletonUI(sPreXULSkeletonUIWindow, urlbar[0], searchbar[0],
+                           springs, currentTheme, flags));
+  }
   if (sAnimatedRects) {
     sPreXULSKeletonUIAnimationThread = ::CreateThread(
         nullptr, 256 * 1024, AnimateSkeletonUI, nullptr, 0, nullptr);

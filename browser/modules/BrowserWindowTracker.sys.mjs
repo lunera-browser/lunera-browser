@@ -357,9 +357,8 @@ export const BrowserWindowTracker = {
     if (isPrivate && lazy.PrivateBrowsingUtils.enabled) {
       windowFeatures += ",private";
       if (!args && !lazy.PrivateBrowsingUtils.permanentPrivateBrowsing) {
-        // Force the new window to load about:privatebrowsing instead of the
-        // default home page.
-        loadURIString = "about:privatebrowsing";
+        // Lunera: private windows start on the regular new tab page.
+        loadURIString = ChromeUtils.importESModule("resource:///modules/AboutNewTab.sys.mjs").AboutNewTab.newTabURL;
       }
     } else {
       windowFeatures += ",non-private";

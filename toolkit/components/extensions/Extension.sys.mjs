@@ -32,6 +32,7 @@ import { ExtensionUtils } from "resource://gre/modules/ExtensionUtils.sys.mjs";
 import { Log } from "resource://gre/modules/Log.sys.mjs";
 
 const lazy = XPCOMUtils.declareLazy({
+  LuneraStrings: "chrome://browser/content/LuneraStrings.sys.mjs",
   AddonManager: "resource://gre/modules/AddonManager.sys.mjs",
   AddonManagerPrivate: "resource://gre/modules/AddonManager.sys.mjs",
   AddonSettings: "resource://gre/modules/addons/AddonSettings.sys.mjs",
@@ -3714,7 +3715,7 @@ export class Extension extends ExtensionData {
   }
 
   get manifestCacheKey() {
-    return [this.id, this.version, Services.locale.appLocaleAsBCP47];
+    return [this.id, this.version, lazy.LuneraStrings.languageTag()];
   }
 
   saveStartupData() {
@@ -3991,7 +3992,10 @@ export class Extension extends ExtensionData {
       let locales = await this.promiseLocales();
 
       let matches = Services.locale.negotiateLanguages(
-        Services.locale.appLocalesAsBCP47,
+        [
+          lazy.LuneraStrings.languageTag(),
+          ...Services.locale.appLocalesAsBCP47,
+        ],
         Array.from(locales.keys()),
         this.defaultLocale
       );

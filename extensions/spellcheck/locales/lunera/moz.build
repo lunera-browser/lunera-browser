@@ -1,0 +1,47 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+FINAL_TARGET_FILES.dictionaries += [
+    "cs-CZ/cs-CZ.aff",
+    "cs-CZ/cs-CZ.dic",
+    "de-DE/de-DE.aff",
+    "de-DE/de-DE.dic",
+    "es-ES/es-ES.aff",
+    "es-ES/es-ES.dic",
+    "fr/fr.aff",
+    "fr/fr.dic",
+    "nl/nl.aff",
+    "nl/nl.dic",
+    "pl/pl.aff",
+    "pl/pl.dic",
+]
+
+FINAL_TARGET_FILES.dictionaries.licenses["cs-CZ"] += [
+    "cs-CZ/COPYING_GPLv2.txt",
+    "cs-CZ/README_cs.txt",
+    "cs-CZ/README_en.txt",
+]
+
+FINAL_TARGET_FILES.dictionaries.licenses["de-DE"] += [
+    "de-DE/COPYING_GPLv2.txt",
+    "de-DE/COPYING_GPLv3.txt",
+    "de-DE/de-DE_frami_README.txt",
+]
+
+FINAL_TARGET_FILES.dictionaries.licenses["es-ES"] += [
+    "es-ES/LICENSE.md",
+    "es-ES/README.txt",
+]
+
+FINAL_TARGET_FILES.dictionaries.licenses["fr"] += [
+    "fr/README_fr.txt",
+]
+
+FINAL_TARGET_FILES.dictionaries.licenses["nl"] += [
+    "nl/README.md",
+]
+
+FINAL_TARGET_FILES.dictionaries.licenses["pl"] += [
+    "pl/README",
+]

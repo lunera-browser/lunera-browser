@@ -696,7 +696,7 @@ var DownloadsPanel = {
       PanelMultiView.openPopup(
         this.panel,
         anchor,
-        "bottomright topright",
+        anchor.closest("#vertical-tabs") ? "topleft bottomleft" : "bottomright topright",
         0,
         0,
         false,

@@ -39,11 +39,4 @@ export const BuiltInThemeConfig = new Map([
       nonNative: true,
     },
   ],
-  [
-    "firefox-alpenglow@mozilla.org",
-    {
-      version: "1.5.3",
-      path: "resource://builtin-themes/alpenglow/",
-    },
-  ],
 ]);

@@ -10,6 +10,7 @@ toolkit.jar:
   content/mozapps/extensions/aboutaddons.mjs                    (content/aboutaddons.mjs)
   content/mozapps/extensions/aboutaddons-utils.mjs              (content/aboutaddons-utils.mjs)
   content/mozapps/extensions/aboutaddons.css                    (content/aboutaddons.css)
+  content/mozapps/extensions/lumen-aboutaddons.css              (content/lumen-aboutaddons.css)
   content/mozapps/extensions/abuse-reports.mjs                  (content/abuse-reports.mjs)
   content/mozapps/extensions/components                         (content/components/*.css)
   content/mozapps/extensions/components                         (content/components/*.mjs)

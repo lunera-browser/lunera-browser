@@ -74,6 +74,10 @@
 #include "sslerr.h"
 #include "sslproto.h"
 
+#ifdef XP_MACOSX
+#  include "KeychainRead.h"
+#endif
+
 #if defined(XP_LINUX) && !defined(ANDROID)
 #  include <linux/magic.h>
 #  include <sys/vfs.h>
@@ -296,8 +300,20 @@ void nsNSSComponent::UnloadEnterpriseRoots() {
   MOZ_LOG(gPIPNSSLog, LogLevel::Debug, ("UnloadEnterpriseRoots"));
   MutexAutoLock lock(mMutex);
   mEnterpriseCerts.Clear();
+#ifdef XP_MACOSX
+  ++mEnterpriseCertsGeneration;
+#endif
   setValidationOptions(lock);
   ClearSSLExternalAndInternalSessionCache();
+}
+
+static void NotifyEnterpriseCertsImported() {
+  nsCOMPtr<nsIObserverService> observerService =
+      mozilla::services::GetObserverService();
+  if (observerService) {
+    observerService->NotifyObservers(nullptr, "psm:enterprise-certs-imported",
+                                     nullptr);
+  }
 }
 
 class BackgroundImportEnterpriseCertsTask final : public CryptoTask {
@@ -313,12 +329,10 @@ class BackgroundImportEnterpriseCertsTask final : public CryptoTask {
   }
 
   virtual void CallCallback(nsresult rv) override {
-    nsCOMPtr<nsIObserverService> observerService =
-        mozilla::services::GetObserverService();
-    if (observerService) {
-      observerService->NotifyObservers(nullptr, "psm:enterprise-certs-imported",
-                                       nullptr);
-    }
+#ifndef XP_MACOSX
+    // On macOS, ImportEnterpriseRoots does this once the keychain has answered.
+    NotifyEnterpriseCertsImported();
+#endif
   }
 
   RefPtr<nsNSSComponent> mNSSComponent;
@@ -342,6 +356,49 @@ void nsNSSComponent::ImportEnterpriseRoots() {
     return;
   }
 
+#ifdef XP_MACOSX
+  // macOS may hold back its answer until the user has dealt with a keychain
+  // prompt. Until then its certificates are missing, so sites that need them
+  // fail verification. They are added as soon as the answer arrives.
+  uint32_t generation;
+  {
+    MutexAutoLock lock(mMutex);
+    generation = ++mEnterpriseCertsGeneration;
+  }
+  RefPtr<nsNSSComponent> self(this);
+  bool finished =
+      RunKeychainRead([self = std::move(self), generation]() mutable {
+        nsTArray<EnterpriseCert> enterpriseCerts;
+        nsresult rv = GatherEnterpriseCerts(enterpriseCerts);
+        if (NS_FAILED(rv)) {
+          MOZ_LOG(gPIPNSSLog, LogLevel::Debug,
+                  ("failed gathering enterprise roots"));
+        }
+        bool current;
+        {
+          MutexAutoLock lock(self->mMutex);
+          current = self->mEnterpriseCertsGeneration == generation;
+          if (current && NS_SUCCEEDED(rv)) {
+            self->mEnterpriseCerts = std::move(enterpriseCerts);
+          }
+        }
+        if (current && NS_SUCCEEDED(rv)) {
+          self->UpdateCertVerifierWithEnterpriseRoots();
+        }
+        // This may be the last reference, which has to go away on the main
+        // thread.
+        NS_DispatchToMainThread(NS_NewRunnableFunction(
+            "EnterpriseCertsImported", [self = std::move(self), current]() {
+              if (current) {
+                NotifyEnterpriseCertsImported();
+              }
+            }));
+      });
+  if (!finished) {
+    MOZ_LOG(gPIPNSSLog, LogLevel::Warning,
+            ("continuing without enterprise roots for now"));
+  }
+#else
   nsTArray<EnterpriseCert> enterpriseCerts;
   nsresult rv = GatherEnterpriseCerts(enterpriseCerts);
   if (NS_SUCCEEDED(rv)) {
@@ -350,6 +407,7 @@ void nsNSSComponent::ImportEnterpriseRoots() {
   } else {
     MOZ_LOG(gPIPNSSLog, LogLevel::Debug, ("failed gathering enterprise roots"));
   }
+#endif  // XP_MACOSX
 }
 
 nsresult nsNSSComponent::CommonGetEnterpriseCerts(
@@ -1996,6 +2054,11 @@ extern "C" {
 // meaning no other threads will also cause searches to happen.
 bool IsGeckoSearchingForClientAuthCertificates() {
   return sSearchingForClientAuthCertificates.exchange(false);
+}
+
+// Lets osclientcerts stop waiting for the OS when the browser is quitting.
+bool IsGeckoShuttingDown() {
+  return AppShutdown::IsInOrBeyond(ShutdownPhase::AppShutdownConfirmed);
 }
 }
 

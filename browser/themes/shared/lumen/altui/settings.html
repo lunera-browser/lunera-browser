@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: moz-icon:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Einstellungen</title>
+  <link rel="icon" href="chrome://browser/skin/lumen/icons/settings.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/app.css">
+  <link rel="stylesheet" href="css/browser.css">
+  <link rel="stylesheet" href="css/lumen-settings-shell.css">
+  <link rel="stylesheet" href="shared/pur-sky.css">
+  <link rel="stylesheet" href="css/sturm.css">
+</head>
+<body class="booting">
+  <script src="js/lumen-settings-pre.js"></script>
+  <script src="js/ui-boot.js"></script>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div id="resize-top" aria-hidden="true"></div>
+
+  <!-- Anmeldung mit dem Lunera-Vault-Konto -->
+  <div id="titlebar" class="drag" hidden></div>
+  <div id="login" hidden></div>
+
+  <!-- Browser -->
+  <div id="shell" hidden>
+    <aside id="sidebar">
+      <div class="side-head drag">
+        <div class="side-brand"><span id="side-logo"></span><span class="brand-name">lunera</span><span id="private-badge" class="badge" style="border-radius:10px" hidden>Privates Fenster</span></div>
+      </div>
+      <div id="pinned"></div>
+      <div id="tablist" role="tablist" aria-label="Tabs"></div>
+      <button id="newtab-btn" class="side-new" type="button"></button>
+      <div class="side-foot" id="side-foot"></div>
+    </aside>
+    <section id="main">
+      <div id="tabstrip" class="drag"><div id="strip-tabs" role="tablist" aria-label="Tabs"></div><div class="strip-rest"></div></div>
+      <header id="toolbar" class="drag"></header>
+      <div id="bookmarkbar"></div>
+      <div id="findbar" hidden></div>
+      <div id="content"><img id="shot" alt=""><canvas id="shot-blur" width="72" height="40"></canvas><div id="content-note"></div></div>
+    </section>
+  </div>
+
+  <div id="suggest" hidden></div>
+  <div id="layer" hidden></div>
+  <div id="toast" aria-live="polite"></div>
+  <script type="module" src="js/browser.js"></script>
+  <script type="module" src="js/lumen-settings-bridge.js"></script>
+  <script type="module" src="js/lumen-shield-bridge.js"></script>
+  <script type="module" src="js/lumen-vpn-bridge.js"></script>
+  <script type="module" src="js/lumen-account-bridge.js"></script>
+  <script type="module" src="js/lumen-host-bridge.js"></script>
+  <script type="module" src="js/lumen-settings-shell.js"></script>
+</body>
+</html>

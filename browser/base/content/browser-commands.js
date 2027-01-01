@@ -269,6 +269,11 @@ var BrowserCommands = {
             relatedToCurrent,
             resolveOnNewTabCreated: resolve,
           };
+          // Lunera: ein Space mit eigenem Profil oeffnet neue Tabs in seinem Container
+          const lumenContext = window.gLumenSpaces?.profileContext?.() || 0;
+          if (lumenContext) {
+            options.userContextId = lumenContext;
+          }
           if (!werePassedURL && searchClipboard) {
             let clipboard = readFromClipboard();
             clipboard =
@@ -569,11 +574,8 @@ var BrowserCommands = {
   },
 
   downloadsUI() {
-    if (PrivateBrowsingUtils.isWindowPrivate(window)) {
-      openTrustedLinkIn("about:downloads", "tab");
-    } else {
-      PlacesCommandHook.showPlacesOrganizer("Downloads");
-    }
+    PlacesCommandHook.showPlacesOrganizer("Downloads");
+    window.gLuneraDownloadRow?.clear();
   },
 
   forceEncodingDetection() {

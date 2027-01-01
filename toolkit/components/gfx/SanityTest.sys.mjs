@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const FRAME_SCRIPT_URL = "chrome://gfxsanity/content/gfxFrameScript.js";
+const FRAME_SCRIPT_URL = "resource://gfxsanity/gfxFrameScript.js";
 
 const TEST_DISABLED_PREF = "media.sanity-test.disabled";
 const PAGE_WIDTH = 160;
@@ -255,6 +255,17 @@ var listener = {
     this.win.document.documentElement.appendChild(browser);
     // Have to set the mm after we append the child
     this.mm = browser.messageManager;
+
+    if (!this.mm) {
+      // The content process did not start, so nothing was tested. Without the
+      // reset, quitting now would count as a crash of the test and turn off
+      // hardware video decoding. Try again on the next start.
+      Services.prefs.clearUserPref(VERSION_PREF);
+      Services.prefs.setBoolPref(RUNNING_PREF, false);
+      Services.prefs.savePrefFile(null);
+      this.endTest();
+      return;
+    }
 
     this.messages.forEach(msgName => {
       this.mm.addMessageListener(msgName, this);

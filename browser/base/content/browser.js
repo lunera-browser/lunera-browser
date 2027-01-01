@@ -1333,6 +1333,9 @@ function loadOneOrMoreURIs(
 
 function openLocation(event) {
   if (window.location.href == AppConstants.BROWSER_CHROME_URL) {
+    if (window.gLuneraCollapsedUrlbar?.collapsed) {
+      gLuneraSpotlight.show();
+    }
     let focusTarget = UrlbarUtils.getURLBarForFocus(window);
     focusTarget.select();
     focusTarget.view.autoOpen({ event });
@@ -2376,7 +2379,6 @@ var XULBrowserWindow = {
     }
 
     const shouldShowTranslationsMenuItems =
-      TranslationsParent.AIFeature.isEnabled &&
       TranslationsParent.getIsTranslationsEngineSupported();
 
     this._menuItemForTranslations.hidden = !shouldShowTranslationsMenuItems;
@@ -3268,6 +3270,37 @@ var gUIDensity = {
   },
 };
 
+function lumenUiText(pair) {
+  if (lumenUiGerman()) {
+    return pair[0];
+  }
+  return ChromeUtils.importESModule(
+    "chrome://browser/content/LuneraStrings.sys.mjs"
+  ).LuneraStrings.own(pair[1]);
+}
+
+// Lunera: Ist die Oberflaeche deutsch? "auto" (Automatisch) folgt der Sprache des Systems, wie auf der
+// Startseite und in den Einstellungen. Alle Stellen, die nur Deutsch oder Englisch kennen, fragen hier.
+function lumenUiGerman() {
+  return (
+    ChromeUtils.importESModule("chrome://browser/content/LuneraStrings.sys.mjs").LuneraStrings
+      .lang == "de"
+  );
+}
+
+// Lunera: browser.properties ist deutsch; bei englischer Oberflaeche (lumen.ui.lang) diese Texte ersetzen.
+function lumenFormattedString(id, args) {
+  const EN = {
+    "newTabButton.tooltip": "Open a new tab (%S)",
+    "identity.extension.label": "Extension (%S)",
+  };
+  if (id in EN && !lumenUiGerman()) {
+    let i = 0;
+    return EN[id].replace(/%S/g, () => args[i++] ?? "");
+  }
+  return gNavigatorBundle.getFormattedString(id, args);
+}
+
 const DynamicShortcutTooltip = {
   nodeToTooltipMap: {
     "bookmarks-menu-button": "bookmarksMenuButton.tooltip",
@@ -3312,7 +3345,9 @@ const DynamicShortcutTooltip = {
   },
 
   getText(nodeId) {
-    if (!this.cache.has(nodeId) && nodeId in this.nodeToTooltipMap) {
+    const key =
+      nodeId + "|" + Services.prefs.getStringPref("lumen.ui.lang", "de");
+    if (!this.cache.has(key) && nodeId in this.nodeToTooltipMap) {
       let strId = this.nodeToTooltipMap[nodeId];
       let args = [];
       let shouldCache = true;
@@ -3327,13 +3362,13 @@ const DynamicShortcutTooltip = {
           }
         }
       }
-      let string = gNavigatorBundle.getFormattedString(strId, args);
+      let string = lumenFormattedString(strId, args);
       if (shouldCache) {
-        this.cache.set(nodeId, string);
+        this.cache.set(key, string);
       }
       return string;
     }
-    return this.cache.get(nodeId);
+    return this.cache.get(key);
   },
 
   updateText(aTooltip) {
@@ -4570,6 +4605,10 @@ var gDialogBox = {
   },
 
   _open(uri, args) {
+    if (window.windowState == window.STATE_MINIMIZED) {
+      window.restore();
+    }
+
     // Get this offset before we touch style below, as touching style seems
     // to reset the cached layout bounds.
     let offset = window.windowUtils.getBoundsWithoutFlushing(
@@ -4849,38 +4888,8 @@ var FirefoxViewHandler = {
       this.button.removeAttribute("open");
     }
   },
-  openTab(section) {
-    if (!CustomizableUI.getPlacementOfWidget(this.BUTTON_ID)) {
-      CustomizableUI.addWidgetToArea(
-        this.BUTTON_ID,
-        CustomizableUI.AREA_TABSTRIP,
-        CustomizableUI.getPlacementOfWidget("tabbrowser-tabs").position
-      );
-    }
-    let viewURL = "about:firefoxview";
-    if (section) {
-      viewURL = `${viewURL}#${section}`;
-    }
-    // Need to account for navigation to Firefox View pages
-    if (
-      this.tab &&
-      this.tab.linkedBrowser.currentURI.spec.split("#")[0] != viewURL
-    ) {
-      gBrowser.removeTab(this.tab);
-      this.tab = null;
-    }
-    if (!this.tab) {
-      this.tab = gBrowser.addTrustedTab(viewURL);
-      this.tab.addEventListener("TabClose", this, { once: true });
-      gBrowser.tabContainer.addEventListener("TabSelect", this);
-      window.addEventListener("activate", this);
-      gBrowser.hideTab(this.tab);
-      this.button.setAttribute("aria-controls", this.tab.linkedPanel);
-    }
-    // we put this here to avoid a race condition that would occur
-    // if this was called in response to "TabSelect"
-    this._closeDeviceConnectedTab();
-    gBrowser.selectedTab = this.tab;
+  openTab() {
+    PlacesCommandHook.showPlacesOrganizer("History");
   },
   openToolbarMouseEvent(event, section) {
     if (event?.type == "mousedown" && event?.button != 0) {

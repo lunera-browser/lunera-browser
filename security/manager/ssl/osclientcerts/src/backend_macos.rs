@@ -22,6 +22,8 @@ use rsclientcerts_util::error::{Error, ErrorType};
 use std::collections::BTreeMap;
 use std::convert::TryInto;
 use std::os::raw::c_void;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::mpsc::{channel, Receiver, RecvTimeoutError};
 use std::time::{Duration, Instant};
 use xpcom::interfaces::nsIEventTarget;
 use xpcom::{RefPtr, XpCom};
@@ -439,6 +441,10 @@ impl ThreadSpecificHandles {
         data: &[u8],
         params: &Option<CK_RSA_PKCS_PSS_PARAMS>,
     ) -> Result<Vec<u8>, Error> {
+        // The thread is still busy with a search the OS has not answered.
+        if SCAN_RUNNING.load(Ordering::SeqCst) {
+            return Err(error_here!(ErrorType::ExternalError));
+        }
         let Some(identity) = self.identity.take() else {
             return Err(error_here!(ErrorType::LibraryFailure));
         };
@@ -446,7 +452,7 @@ impl ThreadSpecificHandles {
         let thread = self.thread.clone();
         let data = data.to_vec();
         let params = params.clone();
-        let task = moz_task::spawn_onto("sign", &thread, async move {
+        let signing = async move {
             let result = sign_internal(&identity, &mut maybe_key, key_type, &data, &params);
             if result.is_ok() {
                 return (result, identity, maybe_key);
@@ -489,11 +495,30 @@ impl ThreadSpecificHandles {
                 identity,
                 maybe_key,
             )
-        });
-        let (signature_result, identity, maybe_key) = futures_executor::block_on(task);
-        self.identity = Some(identity);
-        self.key = maybe_key;
-        signature_result
+        };
+        let (sender, receiver) = channel();
+        moz_task::spawn_onto("sign", &thread, async move {
+            let _ = sender.send(signing.await);
+        })
+        .detach();
+        // The user may take any amount of time to answer a prompt, but quitting must not wait.
+        loop {
+            match receiver.recv_timeout(SHUTDOWN_CHECK_INTERVAL) {
+                Ok((signature_result, identity, maybe_key)) => {
+                    self.identity = Some(identity);
+                    self.key = maybe_key;
+                    return signature_result;
+                }
+                Err(RecvTimeoutError::Disconnected) => {
+                    return Err(error_here!(ErrorType::LibraryFailure));
+                }
+                Err(RecvTimeoutError::Timeout) => {
+                    if unsafe { IsGeckoShuttingDown() } {
+                        return Err(error_here!(ErrorType::ExternalError));
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -549,7 +574,11 @@ impl Drop for ThreadSpecificHandles {
                 drop(key);
                 drop(identity);
             });
-            futures_executor::block_on(task)
+            if SCAN_RUNNING.load(Ordering::SeqCst) || unsafe { IsGeckoShuttingDown() } {
+                task.detach();
+            } else {
+                futures_executor::block_on(task)
+            }
         }
     }
 }
@@ -708,9 +737,52 @@ pub struct Backend {
     /// The last time a call to `find_objects` finished, to avoid searching for objects more than
     /// once every 3 seconds.
     last_scan_finished: Option<Instant>,
+    /// Set while the OS still owes the answer to a search that took longer than `SCAN_LIMIT`.
+    pending_scan: Option<Receiver<ScanResult>>,
+}
+
+type ScanResult = Result<(Vec<CryptokiCert>, Vec<Key>), Error>;
+
+/// Reading the keychain can block until the user has dealt with a prompt. The caller is the socket
+/// thread, so it only waits this long. Smart cards can take several seconds.
+const SCAN_LIMIT: Duration = Duration::from_secs(10);
+const SHUTDOWN_CHECK_INTERVAL: Duration = Duration::from_millis(100);
+
+/// Whether the background thread is busy with a search.
+static SCAN_RUNNING: AtomicBool = AtomicBool::new(false);
+
+extern "C" {
+    fn IsGeckoShuttingDown() -> bool;
 }
 
 impl Backend {
+    /// Returns nothing new if the OS does not answer in time. A later search picks up the answer.
+    fn wait_for_scan(&mut self, receiver: Receiver<ScanResult>, limit: Duration) -> ScanResult {
+        let start = Instant::now();
+        loop {
+            let remaining = limit.saturating_sub(start.elapsed());
+            match receiver.recv_timeout(remaining.min(SHUTDOWN_CHECK_INTERVAL)) {
+                Ok(result) => {
+                    // A late answer may be outdated, so it must not delay the next search.
+                    if !limit.is_zero() {
+                        self.last_scan_finished = Some(Instant::now());
+                    }
+                    return result;
+                }
+                Err(RecvTimeoutError::Disconnected) => {
+                    SCAN_RUNNING.store(false, Ordering::SeqCst);
+                    return Err(error_here!(ErrorType::LibraryFailure));
+                }
+                Err(RecvTimeoutError::Timeout) => {
+                    if start.elapsed() >= limit || unsafe { IsGeckoShuttingDown() } {
+                        self.pending_scan = Some(receiver);
+                        return Ok((Vec::new(), Vec::new()));
+                    }
+                }
+            }
+        }
+    }
+
     pub fn new() -> Result<Backend, Error> {
         let thread = moz_task::create_thread("osclientcerts").map_err(|nsresult| {
             error_here!(ErrorType::LibraryFailure, nsresult.error_name().to_string())
@@ -720,6 +792,7 @@ impl Backend {
                 .query_interface::<nsIEventTarget>()
                 .ok_or(error_here!(ErrorType::LibraryFailure))?,
             last_scan_finished: None,
+            pending_scan: None,
         })
     }
 }
@@ -734,6 +807,10 @@ impl ClientCertsBackend for Backend {
     type Key = Key;
 
     fn find_objects(&mut self) -> Result<(Vec<CryptokiCert>, Vec<Key>), Error> {
+        if let Some(receiver) = self.pending_scan.take() {
+            return self.wait_for_scan(receiver, Duration::ZERO);
+        }
+
         match self.last_scan_finished {
             Some(last_scan_finished) => {
                 if Instant::now().duration_since(last_scan_finished) < Duration::new(3, 0) {
@@ -744,12 +821,15 @@ impl ClientCertsBackend for Backend {
         }
 
         let thread = self.thread.clone();
-        let task = moz_task::spawn_onto("find_objects", &self.thread, async move {
-            find_objects(&thread)
-        });
-        let result = futures_executor::block_on(task);
-        self.last_scan_finished = Some(Instant::now());
-        result
+        let (sender, receiver) = channel();
+        SCAN_RUNNING.store(true, Ordering::SeqCst);
+        moz_task::spawn_onto("find_objects", &self.thread, async move {
+            let result = find_objects(&thread);
+            SCAN_RUNNING.store(false, Ordering::SeqCst);
+            let _ = sender.send(result);
+        })
+        .detach();
+        self.wait_for_scan(receiver, SCAN_LIMIT)
     }
 
     fn get_slot_info(&self) -> CK_SLOT_INFO {

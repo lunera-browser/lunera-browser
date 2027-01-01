@@ -273,6 +273,9 @@ class TrustPanel {
         .getElementById("trustpanel-blocker-see-all")
         .addEventListener("click", event => this.#openBlockerSubview(event));
       document
+        .getElementById("lumen-siteinfo-trackers-row")
+        .addEventListener("click", event => this.#openBlockerSubview(event));
+      document
         .getElementById("trustpanel-privacy-link")
         .addEventListener("click", () => {
           this.#hidePopup();
@@ -306,7 +309,7 @@ class TrustPanel {
     }
   }
 
-  async showPopup(opts = {}) {
+  async showPopup({ event, reason }) {
     this.#initializePopup();
 
     // Kick off background determination of QWAC status.
@@ -328,13 +331,16 @@ class TrustPanel {
 
     await this.#updatePopup();
 
-    this.#openingReason = opts.reason;
+    this.#openingReason = reason;
 
     PanelMultiView.openPopup(this.#popup, this.#anchor(), {
       position: "bottomleft topleft",
+      triggerEvent: event,
     });
 
-    const applicableBreaches = await this.#getApplicableBreaches(this.#host);
+    const applicableBreaches = await this.#getApplicableBreaches(
+      this.#asciiHost
+    );
     const hasMonitorAccountOrStoredPasswords =
       await this.#hasMonitorAccountOrStoredPasswords();
     Glean.trustpanel.opened.record({
@@ -390,7 +396,7 @@ class TrustPanel {
     const capturedUri = uri;
     const [applicableBreaches, hasMonitorAccountOrStoredPasswords] =
       await Promise.all([
-        this.#getApplicableBreaches(this.#host),
+        this.#getApplicableBreaches(this.#asciiHost),
         this.#hasMonitorAccountOrStoredPasswords(),
       ]);
 
@@ -479,7 +485,9 @@ class TrustPanel {
       "trustpanel-breach-alert-section"
     );
 
-    const applicableBreaches = await this.#getApplicableBreaches(this.#host);
+    const applicableBreaches = await this.#getApplicableBreaches(
+      this.#asciiHost
+    );
     const hasMonitorAccountOrStoredPasswords =
       await this.#hasMonitorAccountOrStoredPasswords();
     const breachedStatus = getBreachedStatus({
@@ -511,21 +519,20 @@ class TrustPanel {
       this.#trackingProtectionEnabled
         ? "trustpanel-etp-toggle-on"
         : "trustpanel-etp-toggle-off",
-      { host: this.#host }
+      { host: this.#displayHost }
     );
 
     let hostElement = document.getElementById("trustpanel-popup-host");
-    hostElement.setAttribute("value", this.#host);
-    hostElement.setAttribute("tooltiptext", this.#host);
+    hostElement.setAttribute("value", this.#displayHost);
+    hostElement.setAttribute("tooltiptext", this.#displayHost);
 
     document.l10n.setAttributes(
       document.getElementById("trustpanel-etp-label"),
       assets.label
     );
-    document.l10n.setAttributes(
-      document.getElementById("trustpanel-etp-description"),
-      assets.description
-    );
+    const etpDescription = document.getElementById("trustpanel-etp-description");
+    etpDescription.hidden = !this.#trackingProtectionEnabled;
+    document.l10n.setAttributes(etpDescription, assets.description);
     document.l10n.setAttributes(
       document.getElementById("trustpanel-header"),
       assets.header
@@ -598,6 +605,7 @@ class TrustPanel {
       document.getElementById("trustpanel-blocker-section-header"),
       { count }
     );
+    this.#updateLumenSiteInfo(count);
   }
 
   async #showSecurityPopup() {
@@ -629,7 +637,7 @@ class TrustPanel {
     document.l10n.setAttributes(
       document.getElementById("trustpanel-securityInformationView"),
       "trustpanel-site-information-header",
-      { host: this.#host }
+      { host: this.#displayHost }
     );
 
     let connection = this.#connectionState();
@@ -672,7 +680,7 @@ class TrustPanel {
     document.l10n.setAttributes(
       document.getElementById("trustpanel-blockerView"),
       "trustpanel-blocker-header",
-      { host: this.#host }
+      { host: this.#displayHost }
     );
     await this.#updateBlockerView();
     document
@@ -722,7 +730,7 @@ class TrustPanel {
     document.l10n.setAttributes(
       document.getElementById("trustpanel-clearcookiesView"),
       "trustpanel-clear-cookies-header",
-      { host: this.#host }
+      { host: this.#displayHost }
     );
     document
       .getElementById("trustpanel-popup-multiView")
@@ -802,6 +810,75 @@ class TrustPanel {
   async #hasMonitorAccountOrStoredPasswords() {
     return (
       (await this.#hasMonitorAccount()) || (await this.#hasStoredPasswords())
+    );
+  }
+
+  #updateLumenSiteInfo(trackerCount) {
+    const set = (id, l10nId, args) => {
+      const el = document.getElementById(id);
+      if (l10nId) {
+        document.l10n.setAttributes(el, l10nId, args);
+      } else {
+        el.removeAttribute("data-l10n-id");
+        el.textContent = args;
+      }
+    };
+    const internal =
+      !this.#uri ||
+      !(this.#uri.schemeIs("https") || this.#uri.schemeIs("http"));
+    if (internal) {
+      set("lumen-siteinfo-connection", "lumen-siteinfo-internal");
+    } else if (this.#isLocalHttp) {
+      set("lumen-siteinfo-connection", "lumen-siteinfo-local");
+    } else if (this.#uri.schemeIs("https") && this.#isSecurePage()) {
+      set("lumen-siteinfo-connection", "lumen-siteinfo-encrypted");
+    } else {
+      set("lumen-siteinfo-connection", "lumen-siteinfo-unencrypted");
+    }
+    const cert = !internal && this.#secInfo?.serverCert;
+    if (cert) {
+      const issuer = cert.issuerOrganization || cert.issuerCommonName || "";
+      let { lang } = ChromeUtils.importESModule(
+        "chrome://browser/content/LuneraStrings.sys.mjs"
+      ).LuneraStrings;
+      if (!Intl.DateTimeFormat.supportedLocalesOf([lang]).length) {
+        lang = "en-GB";
+      }
+      const date = new Date(cert.validity.notAfter / 1000).toLocaleDateString(
+        lang == "en" ? "en-GB" : lang
+      );
+      if (issuer) {
+        set("lumen-siteinfo-cert", "lumen-siteinfo-cert-issuer", { issuer, date });
+      } else {
+        set("lumen-siteinfo-cert", "lumen-siteinfo-cert-until", { date });
+      }
+    } else {
+      set("lumen-siteinfo-cert", "lumen-siteinfo-none");
+    }
+    if (this.#trackingProtectionEnabled) {
+      set("lumen-siteinfo-trackers", null, String(trackerCount));
+    } else {
+      set("lumen-siteinfo-trackers", "lumen-siteinfo-protection-off");
+    }
+    let rules = 0;
+    try {
+      const { LumenFilters } = ChromeUtils.importESModule(
+        "chrome://browser/content/LumenFilters.sys.mjs"
+      );
+      rules = LumenFilters.statsFor(gBrowser.selectedBrowser.browserId).count;
+    } catch (e) {
+      console.error(e);
+    }
+    document.getElementById("lumen-siteinfo-rules").parentElement.hidden = !rules;
+    if (rules) {
+      set("lumen-siteinfo-rules", "lumen-siteinfo-rules-count", { count: rules });
+    }
+  }
+
+  get #isLocalHttp() {
+    return (
+      !!this.#uri?.schemeIs("http") &&
+      /^(localhost|.+\.localhost|127(\.\d+){3}|::1)$/.test(this.#uri.host)
     );
   }
 
@@ -970,10 +1047,13 @@ class TrustPanel {
     );
   }
 
-  // Using a getter rather than a method reduces call-site noise (this.#host vs
-  // this.#host()) and avoids churn when the implementation changes. Semantically,
+  // Using a getter rather than a method reduces call-site noise (this.#displayHost vs
+  // this.#displayHost()) and avoids churn when the implementation changes. Semantically,
   // this behaves like a property derived from #uri, so a getter is the right fit.
-  get #host() {
+  get #displayHost() {
+    if (this.#pageExtensionPolicy?.id == "lock@lumen.browser") {
+      return this.#pageExtensionPolicy.name;
+    }
     if (!this.#uri) {
       return null;
     }
@@ -982,13 +1062,27 @@ class TrustPanel {
     });
   }
 
+  // #displayHost is a display string (IDN hosts are shown decoded, and it can carry a
+  // port), so it must not be compared against stored data. This is the host in
+  // its ASCII form, for matching against e.g. the breach list.
+  get #asciiHost() {
+    if (!this.#uri) {
+      return null;
+    }
+    try {
+      return this.#uri.asciiHost;
+    } catch (ex) {
+      return null;
+    }
+  }
+
+  get #isQWAC() {
+    return this.#isSecureConnection && !!this.#qwac;
+  }
+
   get #isEV() {
-    // If a <browser> is included within a chrome document, then this._state
-    // will refer to the security state for the <browser> and not the top level
-    // document. In this case, don't upgrade the security state in the UI
-    // with the EV state of the embedded <browser>.
     return (
-      !this.#isURILoadedFromFile &&
+      this.#isSecureConnection &&
       this.#state & Ci.nsIWebProgressListener.STATE_IDENTITY_EV_TOPLEVEL
     );
   }
@@ -1113,7 +1207,7 @@ class TrustPanel {
 
     // Fill in organization information if we have a valid EV certificate or
     // QWAC.
-    if (this.#isEV || this.#qwac) {
+    if (this.#isEV || this.#isQWAC) {
       let identityData = this.#getIdentityData(
         this.#qwac || this.#secInfo.serverCert
       );
@@ -1183,11 +1277,13 @@ class TrustPanel {
     let connection = "not-secure";
     if (this.#isInternalSecurePage) {
       connection = "chrome";
+    } else if (this.#pageExtensionPolicy?.id == "lock@lumen.browser") {
+      connection = "file";
     } else if (this.#pageExtensionPolicy) {
       connection = "extension";
     } else if (this.#isURILoadedFromFile) {
       connection = "file";
-    } else if (this.#qwac) {
+    } else if (this.#isQWAC) {
       connection = "secure-etsi";
     } else if (this.#isEV) {
       connection = "secure-ev";
@@ -1216,6 +1312,9 @@ class TrustPanel {
   #connectionLabel() {
     if (this.#isAboutNetErrorPage) {
       return "identity-connection-failure";
+    }
+    if (this.#isLocalHttp) {
+      return "lumen-siteinfo-connection-local";
     }
     if (this.#isSecurePage()) {
       return "trustpanel-connection-label-secure";

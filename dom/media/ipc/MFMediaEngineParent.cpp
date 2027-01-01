@@ -79,9 +79,27 @@ static void UnregisterMedieEngine(MFMediaEngineParent* aMediaEngine) {
 }
 
 /* static */
-MFMediaEngineParent* MFMediaEngineParent::GetMediaEngineById(uint64_t aId) {
+already_AddRefed<MFMediaEngineParent> MFMediaEngineParent::GetMediaEngineById(
+    uint64_t aId) {
   StaticMutexAutoLock lock(sMediaEnginesLock);
-  return sMediaEngines->Get(aId);
+  if (!sMediaEngines) {
+    return nullptr;
+  }
+  RefPtr<MFMediaEngineParent> engine = sMediaEngines->Get(aId);
+  return engine.forget();
+}
+
+/* static */
+bool MFMediaEngineParent::IsMediaEngineIdAllowed(
+    uint64_t aId, const RemoteMediaManagerParent* aManager) {
+  MOZ_ASSERT(aManager);
+  if (aId == 0 || aId > sMediaEngineIdx) {
+    return false;
+  }
+  StaticMutexAutoLock lock(sMediaEnginesLock);
+  MFMediaEngineParent* engine =
+      sMediaEngines ? sMediaEngines->Get(aId) : nullptr;
+  return !engine || engine->mManager.get() == aManager;
 }
 
 MFMediaEngineParent::MFMediaEngineParent(RemoteMediaManagerParent* aManager,
@@ -102,14 +120,23 @@ MFMediaEngineParent::MFMediaEngineParent(RemoteMediaManagerParent* aManager,
 
 MFMediaEngineParent::~MFMediaEngineParent() {
   LOG("Destoryed MFMediaEngineParent");
-  DestroyEngineIfExists();
   UnregisterMedieEngine(this);
+  DestroyEngineIfExists();
+}
+
+void MFMediaEngineParent::ActorDestroy(ActorDestroyReason aWhy) {
+  AssertOnManagerThread();
+  LOG("ActorDestroy");
+  UnregisterMedieEngine(this);
+  DestroyEngineIfExists();
 }
 
 void MFMediaEngineParent::DestroyEngineIfExists(
     const Maybe<MediaResult>& aError) {
   LOG("DestroyEngineIfExists, hasError={}", aError.isSome());
   ENGINE_MARKER("MFMediaEngineParent::DestroyEngineIfExists");
+  mMediaEngineEventListener.DisconnectIfExists();
+  mRequestSampleListener.DisconnectIfExists();
   mMediaEngineNotify = nullptr;
   mMediaEngineExtension = nullptr;
   if (mMediaSource) {
@@ -128,8 +155,6 @@ void MFMediaEngineParent::DestroyEngineIfExists(
     LOG_IF_FAILED(mMediaEngine->Shutdown());
     mMediaEngine = nullptr;
   }
-  mMediaEngineEventListener.DisconnectIfExists();
-  mRequestSampleListener.DisconnectIfExists();
   if (mDXGIDeviceManager) {
     mDXGIDeviceManager = nullptr;
     wmf::MFUnlockDXGIDeviceManager();
@@ -433,6 +458,10 @@ mozilla::ipc::IPCResult MFMediaEngineParent::RecvInitMediaEngine(
     aResolver(0);
     return IPC_OK();
   }
+  if (MOZ_UNLIKELY(mIsMediaEngineInitialized)) {
+    MOZ_ASSERT_UNREACHABLE("MFMediaEngine must not be initialized twice");
+    return IPC_FAIL(this, "MFMediaEngine must not be initialized twice");
+  }
   // Metadata preload is controlled by content process side before creating
   // media engine.
   if (aInfo.preload()) {
@@ -441,6 +470,7 @@ mozilla::ipc::IPCResult MFMediaEngineParent::RecvInitMediaEngine(
   }
   RETURN_PARAM_IF_FAILED(
       SetMediaInfo(aInfo.mediaInfo(), aInfo.encryptedCustomIdent()), IPC_OK());
+  mIsMediaEngineInitialized = true;
   aResolver(mMediaEngineId);
   return IPC_OK();
 }
@@ -500,7 +530,7 @@ HRESULT MFMediaEngineParent::SetMediaInfo(const MediaInfoIPDL& aInfo,
   }
 
   if (isEncrypted && mContentProtectionManager) {
-    auto* proxy = mContentProtectionManager->GetCDMProxy();
+    RefPtr<MFCDMProxy> proxy = mContentProtectionManager->GetCDMProxy();
     MOZ_ASSERT(proxy);
     mMediaSource->SetCDMProxy(proxy);
   }
@@ -635,8 +665,11 @@ mozilla::ipc::IPCResult MFMediaEngineParent::RecvSetCDMProxyId(
     LOG("WMFClearKey CDM detected, enabling frame server mode");
     mIsFrameServerMode = true;
   }
-  HRESULT rv =
-      MakeAndInitialize<MFContentProtectionManager>(&mContentProtectionManager);
+  if (mContentProtectionManager) {
+    mContentProtectionManager->Shutdown();
+  }
+  HRESULT rv = MakeAndInitialize<MFContentProtectionManager>(
+      &mContentProtectionManager, mManagerThread);
   CDM_SETUP_IPC_RETURN_IF_FAILED(rv,
                                  "Failed to create content protection manager");
 
@@ -665,8 +698,7 @@ mozilla::ipc::IPCResult MFMediaEngineParent::RecvSetCDMProxyId(
         if (self->CanSend() && self->mMediaEngine) {
           (void)self->SendNotifyWaitingForKey();
         }
-      },
-      mManagerThread);
+      });
 
   // TODO : is it possible to set CDM proxy before creating media source? If so,
   // handle that as well.

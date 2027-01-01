@@ -190,3 +190,106 @@ export class ClickHandlerChild extends JSWindowActorChild {
     }
   }
 }
+
+// Lunera: Mausgesten. Rechte Maustaste halten und ziehen: links zurueck, rechts vor,
+// hoch und runter wechseln den Tab. Schalter lumen.gestures.enabled.
+const LUMEN_GESTURE_STEP = 40;
+
+export class LumenGesturesChild extends JSWindowActorChild {
+  #start = null;
+  #fired = false;
+  #suppressMenu = false;
+  #moveTarget = null;
+
+  #track(on) {
+    if (on == !!this.#moveTarget) {
+      return;
+    }
+    if (on) {
+      const target = this.docShell?.chromeEventHandler;
+      if (target) {
+        target.addEventListener("mousemove", this, true);
+        this.#moveTarget = target;
+      }
+    } else {
+      this.#moveTarget.removeEventListener("mousemove", this, true);
+      this.#moveTarget = null;
+    }
+  }
+
+  didDestroy() {
+    this.#track(false);
+  }
+
+  handleEvent(event) {
+    switch (event.type) {
+      case "mousedown":
+        this.#onDown(event);
+        break;
+      case "mousemove":
+        this.#onMove(event);
+        break;
+      case "mouseup":
+        this.#onUp(event);
+        break;
+      case "contextmenu":
+        if (this.#suppressMenu) {
+          event.preventDefault();
+          event.stopPropagation();
+          this.#suppressMenu = false;
+        }
+        break;
+    }
+  }
+
+  #enabled() {
+    return Services.prefs.getBoolPref("lumen.gestures.enabled", true);
+  }
+
+  #onDown(event) {
+    this.#start = null;
+    this.#fired = false;
+    this.#suppressMenu = false;
+    if (event.button !== 2 || !this.#enabled()) {
+      this.#track(false);
+      return;
+    }
+    this.#start = { x: event.screenX, y: event.screenY };
+    this.#track(true);
+  }
+
+  #onMove(event) {
+    if (!this.#start) {
+      return;
+    }
+    if (!(event.buttons & 2)) {
+      this.#start = null;
+      this.#track(false);
+      return;
+    }
+    const dx = event.screenX - this.#start.x;
+    const dy = event.screenY - this.#start.y;
+    if (Math.abs(dx) < LUMEN_GESTURE_STEP && Math.abs(dy) < LUMEN_GESTURE_STEP) {
+      return;
+    }
+    let direction;
+    if (Math.abs(dx) >= Math.abs(dy)) {
+      direction = dx < 0 ? "left" : "right";
+    } else {
+      direction = dy < 0 ? "up" : "down";
+    }
+    this.#fired = true;
+    this.#suppressMenu = true;
+    this.#start = null;
+    this.#track(false);
+    this.sendAsyncMessage("Lumen:Gesture", { direction });
+  }
+
+  #onUp(event) {
+    if (event.button === 2 && this.#fired) {
+      this.#suppressMenu = true;
+    }
+    this.#start = null;
+    this.#track(false);
+  }
+}

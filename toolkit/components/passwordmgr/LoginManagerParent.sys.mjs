@@ -12,6 +12,40 @@ const LoginInfo = new Components.Constructor(
 
 const lazy = {};
 
+// Ist der Tresor offen, fragt Lunera Vault selbst nach dem Speichern
+function vaultOpen() {
+  try {
+    const { LumenAccounts } = ChromeUtils.importESModule(
+      "chrome://browser/content/LumenAccounts.sys.mjs"
+    );
+    const state = LumenAccounts.state();
+    return (
+      state.signedIn &&
+      !state.locked &&
+      !!WebExtensionPolicy.getByID("lock@lumen.browser")?.active
+    );
+  } catch {
+    return false;
+  }
+}
+
+// Das Master-Passwort gehoert nicht in den eingebauten Passwortspeicher
+function isVaultPage(origin) {
+  const policy = WebExtensionPolicy.getByID("lock@lumen.browser");
+  return !!policy && policy.getURL("/").startsWith(origin + "/");
+}
+
+// Fragt der Vault nicht innerhalb der Frist, fragt der Browser
+async function vaultAsks(browser) {
+  if (!vaultOpen()) {
+    return false;
+  }
+  const { LumenAccounts } = ChromeUtils.importESModule(
+    "chrome://browser/content/LumenAccounts.sys.mjs"
+  );
+  return LumenAccounts.vaultAsksToSave(browser.browserId);
+}
+
 ChromeUtils.defineLazyGetter(lazy, "LoginRelatedRealmsParent", () => {
   const { LoginRelatedRealmsParent } = ChromeUtils.importESModule(
     "resource://gre/modules/LoginRelatedRealms.sys.mjs"
@@ -1021,7 +1055,7 @@ export class LoginManagerParent extends JSWindowActorParent {
     }
 
     // If password storage is disabled, bail out.
-    if (!lazy.LoginHelper.storageEnabled) {
+    if (!lazy.LoginHelper.storageEnabled || isVaultPage(formOrigin)) {
       return;
     }
 
@@ -1155,6 +1189,10 @@ export class LoginManagerParent extends JSWindowActorParent {
       return;
     }
 
+    // Der Vault sieht nur das oberste Dokument, nicht eingebettete Rahmen
+    if (!browsingContext.parent && (await vaultAsks(promptBrowser))) {
+      return;
+    }
     // Prompt user to save login (via dialog or notification bar)
     prompter.promptToSavePassword(
       promptBrowser,
@@ -1203,7 +1241,7 @@ export class LoginManagerParent extends JSWindowActorParent {
     );
 
     // If password storage is disabled, bail out.
-    if (!lazy.LoginHelper.storageEnabled) {
+    if (!lazy.LoginHelper.storageEnabled || isVaultPage(formOrigin)) {
       return;
     }
 
@@ -1509,6 +1547,9 @@ export class LoginManagerParent extends JSWindowActorParent {
           );
         }
       }
+      return;
+    }
+    if (vaultOpen()) {
       return;
     }
     lazy.log("No matching login to save/update.");

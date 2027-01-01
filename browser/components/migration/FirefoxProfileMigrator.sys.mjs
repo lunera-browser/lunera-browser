@@ -18,6 +18,7 @@ const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
   FileUtils: "resource://gre/modules/FileUtils.sys.mjs",
   PlacesBackups: "resource://gre/modules/PlacesBackups.sys.mjs",
+  PlacesUtils: "resource://gre/modules/PlacesUtils.sys.mjs",
   ProfileAge: "resource://gre/modules/ProfileAge.sys.mjs",
   SessionMigration: "resource:///modules/sessionstore/SessionMigration.sys.mjs",
 });
@@ -461,5 +462,290 @@ export class FirefoxProfileMigrator extends MigratorBase {
 
   get startupOnlyMigrator() {
     return true;
+  }
+}
+
+/**
+ * Lunera: imports bookmarks and history from another Gecko based browser
+ * (Firefox, Zen, LibreWolf, Waterfox, Floorp) while Lunera is running. The
+ * source profiles are read from that browser's own profiles.ini.
+ */
+class GeckoBrowserMigrator extends MigratorBase {
+  static get displayNameL10nID() {
+    return "migration-wizard-migrator-display-name-" + this.key;
+  }
+
+  static get brandImage() {
+    return this.key == "mozilla-firefox"
+      ? "chrome://browser/content/migration/brands/firefox.png"
+      : "chrome://global/skin/icons/defaultFavicon.svg";
+  }
+
+  get _appDataDir() {
+    return [];
+  }
+
+  async _baseDir() {
+    try {
+      let path = PathUtils.join(
+        Services.dirsvc.get("AppData", Ci.nsIFile).path,
+        ...this._appDataDir
+      );
+      return (await IOUtils.exists(PathUtils.join(path, "profiles.ini")))
+        ? path
+        : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async getSourceProfiles() {
+    let base = await this._baseDir();
+    if (!base) {
+      return [];
+    }
+    let text = await IOUtils.readUTF8(PathUtils.join(base, "profiles.ini"));
+    let profiles = [];
+    let cur = null;
+    for (let raw of text.split(/\r?\n/)) {
+      let line = raw.trim();
+      if (line.startsWith("[")) {
+        cur = /^\[Profile\d+\]$/i.test(line) ? {} : null;
+        if (cur) {
+          profiles.push(cur);
+        }
+        continue;
+      }
+      let eq = line.indexOf("=");
+      if (cur && eq > 0) {
+        cur[line.slice(0, eq)] = line.slice(eq + 1);
+      }
+    }
+    let out = [];
+    for (let p of profiles) {
+      if (!p.Path) {
+        continue;
+      }
+      let parts = p.Path.split(/[\\/]/).filter(Boolean);
+      let dir =
+        p.IsRelative == "1" ? PathUtils.join(base, ...parts) : p.Path;
+      if (await IOUtils.exists(PathUtils.join(dir, "places.sqlite"))) {
+        out.push({ id: dir, name: p.Name || parts[parts.length - 1] });
+      }
+    }
+    return out;
+  }
+
+  getLastUsedDate() {
+    return Promise.resolve(new Date(0));
+  }
+
+  async getResources(aProfile) {
+    if (!aProfile || !aProfile.id) {
+      return null;
+    }
+    let placesPath = PathUtils.join(aProfile.id, "places.sqlite");
+    if (!(await IOUtils.exists(placesPath))) {
+      return null;
+    }
+    let count = async query => {
+      try {
+        let rows = await MigrationUtils.getRowsFromDBWithoutLocks(
+          placesPath,
+          "Gecko places",
+          query
+        );
+        return rows[0].getResultByIndex(0);
+      } catch (e) {
+        console.error(e);
+        return 0;
+      }
+    };
+    let resources = [];
+    if (await count("SELECT COUNT(*) FROM moz_bookmarks WHERE type = 1")) {
+      resources.push(geckoBookmarksResource(placesPath));
+    }
+    if (await count("SELECT COUNT(*) FROM moz_historyvisits")) {
+      resources.push(geckoHistoryResource(placesPath));
+    }
+    return resources;
+  }
+}
+
+function geckoBookmarksResource(placesPath) {
+  return {
+    type: MigrationUtils.resourceTypes.BOOKMARKS,
+    migrate(aCallback) {
+      (async () => {
+        let rows = await MigrationUtils.getRowsFromDBWithoutLocks(
+          placesPath,
+          "Gecko bookmarks",
+          `SELECT b.id, b.parent, b.type, b.title, b.guid, p.url
+             FROM moz_bookmarks b LEFT JOIN moz_places p ON p.id = b.fk
+             ORDER BY b.parent, b.position`
+        );
+        let B = lazy.PlacesUtils.bookmarks;
+        let children = new Map();
+        let rootIds = new Map();
+        for (let r of rows) {
+          let item = {
+            id: r.getResultByName("id"),
+            parent: r.getResultByName("parent"),
+            type: r.getResultByName("type"),
+            title: r.getResultByName("title") || "",
+            guid: r.getResultByName("guid"),
+            url: r.getResultByName("url"),
+          };
+          rootIds.set(item.guid, item.id);
+          if (!children.has(item.parent)) {
+            children.set(item.parent, []);
+          }
+          children.get(item.parent).push(item);
+        }
+        let convert = parentId => {
+          let out = [];
+          for (let it of children.get(parentId) || []) {
+            if (it.type == 1) {
+              if (it.url && /^(https?|ftp|file):/i.test(it.url)) {
+                out.push({ url: it.url, title: it.title });
+              }
+            } else if (it.type == 2) {
+              let kids = convert(it.id);
+              if (kids.length) {
+                out.push({
+                  type: B.TYPE_FOLDER,
+                  title: it.title,
+                  children: kids,
+                });
+              }
+            } else if (it.type == 3) {
+              out.push({ type: B.TYPE_SEPARATOR });
+            }
+          }
+          return out;
+        };
+        let targets = [
+          ["toolbar_____", B.toolbarGuid],
+          ["menu________", B.menuGuid],
+          ["unfiled_____", B.unfiledGuid],
+          ["mobile______", B.unfiledGuid],
+        ];
+        for (let [srcGuid, destGuid] of targets) {
+          let id = rootIds.get(srcGuid);
+          if (id === undefined) {
+            continue;
+          }
+          let items = convert(id);
+          if (items.length) {
+            await MigrationUtils.insertManyBookmarksWrapper(items, destGuid);
+          }
+        }
+      })().then(
+        () => aCallback(true),
+        e => {
+          console.error(e);
+          aCallback(false);
+        }
+      );
+    },
+  };
+}
+
+function geckoHistoryResource(placesPath) {
+  return {
+    type: MigrationUtils.resourceTypes.HISTORY,
+    migrate(aCallback) {
+      (async () => {
+        let limit = Services.prefs.getIntPref(
+          "browser.migrate.chrome.history.limit",
+          2000
+        );
+        let maxAge =
+          (Date.now() - MigrationUtils.HISTORY_MAX_AGE_IN_MILLISECONDS) * 1000;
+        let rows = await MigrationUtils.getRowsFromDBWithoutLocks(
+          placesPath,
+          "Gecko history",
+          `SELECT p.url AS url, p.title AS title, p.typed AS typed,
+                  MAX(v.visit_date) AS d
+             FROM moz_places p JOIN moz_historyvisits v ON v.place_id = p.id
+             WHERE p.hidden = 0 AND v.visit_date > ${Math.floor(maxAge)}
+             GROUP BY p.id ORDER BY d DESC LIMIT ${limit}`
+        );
+        let T = lazy.PlacesUtils.history.TRANSITIONS;
+        let pageInfos = [];
+        for (let r of rows) {
+          try {
+            let url = new URL(r.getResultByName("url"));
+            if (!/^(https?|ftp):$/.test(url.protocol)) {
+              continue;
+            }
+            pageInfos.push({
+              url,
+              title: r.getResultByName("title") || "",
+              visits: [
+                {
+                  transition: r.getResultByName("typed") ? T.TYPED : T.LINK,
+                  date: new Date(r.getResultByName("d") / 1000),
+                },
+              ],
+            });
+          } catch (e) {}
+        }
+        if (pageInfos.length) {
+          await MigrationUtils.insertVisitsWrapper(pageInfos);
+        }
+      })().then(
+        () => aCallback(true),
+        e => {
+          console.error(e);
+          aCallback(false);
+        }
+      );
+    },
+  };
+}
+
+export class MozillaFirefoxMigrator extends GeckoBrowserMigrator {
+  static get key() {
+    return "mozilla-firefox";
+  }
+  get _appDataDir() {
+    return ["Mozilla", "Firefox"];
+  }
+}
+
+export class ZenBrowserMigrator extends GeckoBrowserMigrator {
+  static get key() {
+    return "zen";
+  }
+  get _appDataDir() {
+    return ["zen"];
+  }
+}
+
+export class LibreWolfMigrator extends GeckoBrowserMigrator {
+  static get key() {
+    return "librewolf";
+  }
+  get _appDataDir() {
+    return ["librewolf"];
+  }
+}
+
+export class WaterfoxMigrator extends GeckoBrowserMigrator {
+  static get key() {
+    return "waterfox";
+  }
+  get _appDataDir() {
+    return ["Waterfox"];
+  }
+}
+
+export class FloorpMigrator extends GeckoBrowserMigrator {
+  static get key() {
+    return "floorp";
+  }
+  get _appDataDir() {
+    return ["Floorp"];
   }
 }

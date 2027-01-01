@@ -738,3 +738,35 @@ input:checked + .slider::before {
     justify-self: center;
   }
 }
+
+/* Lunera: alle Knoepfe gleich (rund, dunkel auf dem Bild), ein heller Ring als Fokus */
+.control-button,
+.control-item:focus-visible::after,
+.control-item:hover::after {
+  border-radius: 10px;
+}
+
+.control-item:focus-visible::after,
+.control-item:hover::after {
+  padding: 4px 8px;
+  background: rgb(18, 26, 34);
+  font-size: 12px;
+}
+
+#close,
+#unpip {
+  background-color: rgba(18, 26, 34, 0.72);
+  fill: #fff;
+}
+
+#close:is(:hover, :focus-visible),
+#unpip:is(:hover, :focus-visible) {
+  background-color: rgba(18, 26, 34, 0.9);
+}
+
+#controls button:focus-visible,
+#controls input:focus-visible,
+.switch > input:focus-visible + .slider {
+  outline: 2px solid #fff;
+  box-shadow: none;
+}

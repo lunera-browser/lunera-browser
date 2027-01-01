@@ -44,6 +44,7 @@
 #include "mozJSModuleLoader.h"
 
 #include "nsAppRunner.h"
+#include "LuneraVersion.h"
 #include "mozilla/XREAppData.h"
 #include "mozilla/Bootstrap.h"
 #if defined(MOZ_UPDATER) && !defined(MOZ_WIDGET_ANDROID)
@@ -2187,14 +2188,13 @@ static void DumpHelp() {
 #ifdef XP_UNIX
   printf(
       "  --g-fatal-warnings Make all warnings fatal\n"
-      "\n%s options\n",
-      (const char*)gAppData->name);
+      "\nLunera options\n");
 #endif
 
   printf(
       "  -h or --help       Print this message.\n"
-      "  -v or --version    Print %s version.\n"
-      "  --full-version     Print %s version, build and platform build ids.\n"
+      "  -v or --version    Print Lunera version.\n"
+      "  --full-version     Print Lunera version, build and platform build ids.\n"
       "  -P <profile>       Start with <profile>.\n"
       "  --profile <path>   Start with profile at <path>.\n"
       "  --migration        Start with migration wizard.\n"
@@ -2218,12 +2218,10 @@ static void DumpHelp() {
       "an\n"
       "                     argument or as an environment variable, logging "
       "will be\n"
-      "                     written to stdout.\n",
-      (const char*)gAppData->name, (const char*)gAppData->name);
+      "                     written to stdout.\n");
 
 #if defined(XP_WIN)
-  printf("  --console          Start %s with a debugging console.\n",
-         (const char*)gAppData->name);
+  printf("  --console          Start Lunera with a debugging console.\n");
 #endif
 
 #if defined(XP_WIN) || defined(MOZ_WIDGET_GTK) || defined(XP_MACOSX)
@@ -2244,38 +2242,12 @@ static void DumpHelp() {
   DumpArbitraryHelp();
 }
 
-static inline void DumpVersion() {
-  if (gAppData->vendor && *gAppData->vendor) {
-    printf("%s ", (const char*)gAppData->vendor);
-  }
-  printf("%s ", (const char*)gAppData->name);
-
-  // Use the displayed version
-  // For example, for beta, we would display 42.0b2 instead of 42.0
-  printf("%s", MOZ_STRINGIFY(MOZ_APP_VERSION_DISPLAY));
-
-  if (gAppData->copyright && *gAppData->copyright) {
-    printf(", %s", (const char*)gAppData->copyright);
-  }
-  printf("\n");
-}
+static inline void DumpVersion() { printf("Lunera %s\n", LUNERA_VERSION); }
 
 static inline void DumpFullVersion() {
-  if (gAppData->vendor && *gAppData->vendor) {
-    printf("%s ", (const char*)gAppData->vendor);
-  }
-  printf("%s ", (const char*)gAppData->name);
-
-  // Use the displayed version
-  // For example, for beta, we would display 42.0b2 instead of 42.0
-  printf("%s ", MOZ_STRINGIFY(MOZ_APP_VERSION_DISPLAY));
-
-  printf("%s ", (const char*)gAppData->buildID);
-  printf("%s ", (const char*)PlatformBuildID());
-  if (gAppData->copyright && *gAppData->copyright) {
-    printf(", %s", (const char*)gAppData->copyright);
-  }
-  printf("\n");
+  printf("Lunera %s %s %s %s\n", LUNERA_VERSION,
+         MOZ_STRINGIFY(MOZ_APP_VERSION_DISPLAY), (const char*)gAppData->buildID,
+         (const char*)PlatformBuildID());
 }
 
 void XRE_InitOmnijar(nsIFile* greOmni, nsIFile* appOmni) {
@@ -3072,7 +3044,7 @@ static ReturnAbortOnError ShowProfileDialog(
       }
       nsCOMPtr<mozIDOMWindowProxy> newWindow;
       rv = windowWatcher->OpenWindow(nullptr, nsDependentCString(aDialogURL),
-                                     "_blank"_ns, features, ioParamBlock,
+                                     u"_blank"_ns, features, ioParamBlock,
                                      getter_AddRefs(newWindow));
 
       NS_ENSURE_SUCCESS_LOG(rv, rv);
@@ -3580,7 +3552,7 @@ static ReturnAbortOnError HandleDetectedDowngrade(
       }
       nsCOMPtr<mozIDOMWindowProxy> newWindow;
       rv = windowWatcher->OpenWindow(
-          nullptr, nsDependentCString(kProfileDowngradeURL), "_blank"_ns,
+          nullptr, nsDependentCString(kProfileDowngradeURL), u"_blank"_ns,
           features, paramBlock, getter_AddRefs(newWindow));
       NS_ENSURE_SUCCESS(rv, rv);
 
@@ -3693,6 +3665,33 @@ int32_t CompareCompatVersions(const nsACString& aOldCompatVersion,
  * Finally, aIsDowngrade is set to true if the current application is older
  * than that previously used by the profile.
  */
+// Size and modification time of the packaged omni.ja files. The startup
+// caches hold compiled scripts from these archives, so they must be dropped
+// whenever a package is replaced, even if the build ID stays the same.
+static void BuildPackageStamp(nsIFile* aXULRunnerDir, nsIFile* aAppDir,
+                              nsACString& aBuf) {
+  aBuf.Truncate();
+  for (nsIFile* dir : {aXULRunnerDir, aAppDir}) {
+    PRTime mtime = 0;
+    int64_t size = 0;
+    nsCOMPtr<nsIFile> omni;
+    if (dir && NS_SUCCEEDED(dir->Clone(getter_AddRefs(omni))) &&
+        NS_SUCCEEDED(omni->AppendNative("omni.ja"_ns))) {
+      if (NS_FAILED(omni->GetLastModifiedTime(&mtime)) ||
+          NS_FAILED(omni->GetFileSize(&size))) {
+        mtime = 0;
+        size = 0;
+      }
+    }
+    if (!aBuf.IsEmpty()) {
+      aBuf.Append('/');
+    }
+    aBuf.AppendInt(static_cast<int64_t>(mtime));
+    aBuf.Append('-');
+    aBuf.AppendInt(size);
+  }
+}
+
 static bool CheckCompatibility(nsIFile* aProfileDir, const nsCString& aVersion,
                                const nsCString& aOSABI, nsIFile* aXULRunnerDir,
                                nsIFile* aAppDir, nsIFile* aFlagFile,
@@ -3769,6 +3768,13 @@ static bool CheckCompatibility(nsIFile* aProfileDir, const nsCString& aVersion,
     if (NS_FAILED(rv) || !eq) return false;
   }
 
+  nsAutoCString packageStamp;
+  BuildPackageStamp(aXULRunnerDir, aAppDir, packageStamp);
+  rv = parser.GetString("Compatibility", "LastPackageStamp", buf);
+  if (NS_FAILED(rv) || !packageStamp.Equals(buf)) {
+    return true;
+  }
+
   // If we see this flag, caches are invalid.
   rv = parser.GetString("Compatibility", "InvalidateCaches", buf);
   *aCachesOK = (NS_FAILED(rv) || !buf.EqualsLiteral("1"));
@@ -3837,6 +3843,12 @@ static void WriteVersion(nsIFile* aProfileDir, const nsCString& aVersion,
     PR_Write(fd, kAppDirHeader, sizeof(kAppDirHeader) - 1);
     PR_Write(fd, appDir.get(), appDir.Length());
   }
+
+  nsAutoCString packageStamp;
+  BuildPackageStamp(aXULRunnerDir, aAppDir, packageStamp);
+  static const char kPackageStampHeader[] = NS_LINEBREAK "LastPackageStamp=";
+  PR_Write(fd, kPackageStampHeader, sizeof(kPackageStampHeader) - 1);
+  PR_Write(fd, packageStamp.get(), packageStamp.Length());
 
   static const char kInvalidationHeader[] = NS_LINEBREAK "InvalidateCaches=1";
   if (invalidateCache)
@@ -4169,16 +4181,12 @@ static bool CheckForUserMismatch() { return false; }
 
 void mozilla::startup::IncreaseDescriptorLimits() {
 #ifdef XP_UNIX
-  // Increase the fd limit to accomodate IPC resources like shared memory.
-#  ifdef XP_DARWIN
-  // We use Mach IPC for shared memory, so a lower limit suffices.
-  // See also the Darwin case in config/external/nspr/pr/moz.build
-  static constexpr rlim_t kFDs = 4096;
-#  else   // Unix but not Darwin
+  // Increase the fd limit to accommodate IPC resources like shared memory.
   // This can be increased if needed, but also be aware that Linux
-  // distributions may impose hard limits less than this.
+  // distributions may impose hard limits less than this. macOS accepts any
+  // value and caps the effective limit at kern.maxfilesperproc, and it must
+  // not exceed the FD_SETSIZE in config/external/nspr/pr/moz.build.
   static constexpr rlim_t kFDs = 65536;
-#  endif  // Darwin or not
   struct rlimit rlim;
 
   if (getrlimit(RLIMIT_NOFILE, &rlim) != 0) {
@@ -4593,6 +4601,8 @@ int XREMain::XRE_mainInit(bool* aExitFlag,
     nsDependentCString releaseChannel(MOZ_STRINGIFY(MOZ_UPDATE_CHANNEL));
     CrashReporter::RecordAnnotationNSCString(
         CrashReporter::Annotation::ReleaseChannel, releaseChannel);
+
+    CrashReporter::RecordPlatformAnnotations();
 
 #ifdef XP_WIN
     nsAutoString appInitDLLs;
@@ -5829,6 +5839,9 @@ nsresult XREMain::XRE_mainRun() {
     rv = mScopedXPCOM->SetWindowCreator(mNativeApp);
     NS_ENSURE_SUCCESS(rv, NS_ERROR_FAILURE);
 
+    // Record platform annotations which need XPCOM initialized.
+    CrashReporter::RecordXPCOMPlatformAnnotations();
+
     // tell the crash reporter to also send the release channel
     nsCOMPtr<nsIPrefService> prefs =
         do_GetService("@mozilla.org/preferences-service;1", &rv);
@@ -6185,26 +6198,18 @@ nsresult XREMain::XRE_mainRun() {
         tempArgv[i] = strdup(gArgv[i]);
       }
       CommandLineServiceMac::SetupMacCommandLine(gArgc, tempArgv, false);
-
-      // All startup URLs have been consumed by SetupMacCommandLine. From this
-      // point, any URLs received via Apple Events (application:openURLs:) will
-      // be handled immediately by nsICommandLineRunner instead of being
-      // buffered. See bug 2036237.
-      StartupURLCollectionComplete();
-
       rv = cmdLine->Init(gArgc, tempArgv, workingDir,
                          nsICommandLine::STATE_INITIAL_LAUNCH);
       free(tempArgv);
       NS_ENSURE_SUCCESS(rv, NS_ERROR_FAILURE);
 
-#  ifdef MOZILLA_OFFICIAL
       // Check if we're running from a DMG or an app translocated location and
       // allow the user to install to the Applications directory.
-      if (MacRunFromDmgUtils::MaybeInstallAndRelaunch()) {
+      if (!gfxPlatform::IsHeadless() &&
+          MacRunFromDmgUtils::MaybeInstallAndRelaunch()) {
         bool userAllowedQuit = true;
         appStartup->Quit(nsIAppStartup::eForceQuit, 0, &userAllowedQuit);
       }
-#  endif
 #endif
 
       nsCOMPtr<nsIObserverService> obsService =

@@ -96,9 +96,9 @@ class HTMLVideoElement final : public HTMLMediaElement {
     SetUnsignedIntAttr(nsGkAtoms::height, aValue, 0, aRv);
   }
 
-  uint32_t VideoWidth();
+  uint32_t VideoWidth() const;
 
-  uint32_t VideoHeight();
+  uint32_t VideoHeight() const;
 
   VideoRotation RotationDegrees() const { return mMediaInfo.mVideo.mRotation; }
 
@@ -178,8 +178,9 @@ class HTMLVideoElement final : public HTMLMediaElement {
   bool ShouldCreateVideoWakeLock() const;
   void CreateVideoWakeLockIfNeeded();
   void ReleaseVideoWakeLockIfExists();
+  void UpdateAutoplayAfterVisibilityChange(bool aSync);
 
-  gfx::IntSize GetVideoIntrinsicDimensions();
+  gfx::IntSize GetVideoIntrinsicDimensions() const;
 
   RefPtr<WakeLock> mScreenWakeLock;
 

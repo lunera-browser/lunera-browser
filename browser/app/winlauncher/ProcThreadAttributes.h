@@ -54,8 +54,13 @@ class MOZ_RAII ProcThreadAttributes final {
   template <size_t N>
   bool AddInheritableHandles(HANDLE (&aHandles)[N]) {
     bool ok = true;
-    for (auto handle : aHandles) {
-      ok &= AddInheritableHandle(handle);
+    for (auto& handle : aHandles) {
+      if (!AddInheritableHandle(handle)) {
+        // Not inherited, so its value would name an unrelated object in the
+        // child process.
+        handle = nullptr;
+        ok = false;
+      }
     }
 
     return ok;

@@ -156,7 +156,7 @@ nsresult txMozillaXMLOutput::attributeInternal(nsAtom* aPrefix,
 
   NS_ASSERTION(!mBadChildLevel, "mBadChildLevel set when element is opened");
 
-  return mOpenedElement->SetAttr(aNsID, aLocalName, aPrefix, aValue, false);
+  return mOpenedElement->SetAttr(aNsID, aLocalName, aPrefix, aValue, true);
 }
 
 nsresult txMozillaXMLOutput::characters(const nsAString& aData, bool aDOE) {
@@ -283,6 +283,7 @@ nsresult txMozillaXMLOutput::endElement() {
     } else if (nsIContent::RequiresDoneAddingChildren(
                    element->NodeInfo()->NamespaceID(),
                    element->NodeInfo()->NameAtom())) {
+      nsAutoScriptBlocker scriptBlocker;
       element->DoneAddingChildren(true);
     }
   }
@@ -512,7 +513,7 @@ nsresult txMozillaXMLOutput::closePrevious(bool aFlushText) {
     }
 
     ErrorResult error;
-    mCurrentNode->AppendChildTo(mOpenedElement, true, error);
+    mCurrentNode->AppendChild(*mOpenedElement, error);
     if (error.Failed()) {
       return error.StealNSResult();
     }
@@ -588,10 +589,8 @@ nsresult txMozillaXMLOutput::createTxWrapper() {
       ++j;
 #endif
     } else {
-      mDocument->RemoveChildNode(childContent, true);
-
       ErrorResult error;
-      wrapper->AppendChildTo(childContent, true, error);
+      wrapper->AppendChild(*childContent, error);
       if (error.Failed()) {
         return error.StealNSResult();
       }
@@ -605,7 +604,7 @@ nsresult txMozillaXMLOutput::createTxWrapper() {
   NS_ASSERTION(rootLocation == mDocument->GetChildCount(),
                "Incorrect root location");
   ErrorResult error;
-  mDocument->AppendChildTo(wrapper, true, error);
+  mDocument->AppendChild(*wrapper, error);
   return error.StealNSResult();
 }
 
